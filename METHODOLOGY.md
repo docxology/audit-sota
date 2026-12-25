@@ -208,3 +208,31 @@ errata supersedes them.
    the removal of self-scoping caveats on republished entries.
 4. Operator identity, license, and autonomy/oversight statement.
 5. Independent statement-faithfulness review and expert novelty review.
+
+## 9. Scope-v2 expansion (2026-12-25)
+
+Following the initial audit and red-team pass, the scope was expanded to **all public
+repositories of `continuable-intelligence`** — `continuable-intelligence-mathematical-results`
+and `RNT-LIGHT` — under the four-tier rating in [`red-team/SCOPE-V2.md`](red-team/SCOPE-V2.md)
+(`critical / major / medium / minor`). The expansion is candidate-level and private: it drafts
+itemized issues with reproduction evidence and does not submit, comment on, or otherwise write
+to GitHub.
+
+| Input | Artifact |
+|---|---|
+| Public repo inventory and metadata | `red-team/live/all-repos/` |
+| RNT-LIGHT snapshot at pinned HEAD | `sources/rnt-light/` (+ `MANIFEST.json`) |
+| Catalogue record hunt (10 chunks) | `red-team/record-hunt/chunk-*.json` |
+| Statement-faithfulness hunt (3 chunks) | `red-team/statement-hunt/chunk-*.json` |
+| Schema-v2 candidates | `red-team/candidates/wave2-math-results.json`, `red-team/candidates/rnt-light.json` (+ generated `.md` mirrors via `scripts/render_candidates_v2.py`) |
+| Collector and checks | `scripts/collect_candidates_v2.py` → `issues/candidates-wave2.json`, `issues/candidates-all-v2.json` |
+
+Each candidate applies the core CogSecSkills methods used for the per-result layer
+(`critical_review.claim_evidence_audit`, `critical_review.citation_integrity_review`,
+`critical_review.reproducibility_assessment`, `osint_integrity.claim_provenance_verification`,
+`research_methods.evidence_grading`) and records an observed-vs-expected contrast, a
+reproduction command, affected paths, acceptance criteria, confidence, and whether it is
+ready to submit. Candidates that overlap an existing issue carry an explicit
+`relationship` (`expands`/`duplicate`) and `related_issue_id` instead of duplicating it.
+Results for this expansion: 16 candidates (8 math-results, 8 RNT-LIGHT; 7 medium, 9 minor;
+10 new, 6 expanding existing issues; 0 validation errors).

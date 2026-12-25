@@ -57,7 +57,7 @@ Eight independent parts re-probed the prior claims against raw artifacts (clone 
 - [`summary.json`](summary.json) / [`SUMMARY.md`](SUMMARY.md) — aggregated red-team results and error table.
 - [`parts/`](parts/) — eight part JSON + Markdown reports (`rt-*.json`, `rt-*.md`) with every claim verdict, evidence, probe, limitations, and next checks.
 - [`live/guide_claims_canonical.json`](live/guide_claims_canonical.json) — canonical 202-GUIDE census (195/45/150/7).
-- [`candidates/`](candidates/) — fresh-audit candidate issues (separate issue-curation lane): v1 files plus schema-v2 wave-2 candidates `rnt-light.json` (8) and `wave2-math-results.json` (8), collected into `issues/candidates-wave2.json` / `candidates-all-v2.json`.
+- [`candidates/`](candidates/) — fresh-audit candidate issues (separate issue-curation lane): v1 files plus schema-v2 wave-2 candidates `rnt-light.json` (8) and `wave2-math-results.json` (8) with generated `.md` mirrors (`scripts/render_candidates_v2.py`), collected into `issues/candidates-wave2.json` / `candidates-all-v2.json`.
 
 ## Limitations
 
