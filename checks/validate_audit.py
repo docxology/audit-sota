@@ -59,6 +59,12 @@ ROOT_DOCS = [
     "FINDINGS.md",
     "METHOD_MATRIX.md",
     "findings.json",
+    "ERRATA.md",
+    "red-team/README.md",
+    "red-team/summary.json",
+    "issues/README.md",
+    "issues/issues.json",
+    "issues/COVERAGE.md",
     "results/result-audits.md",
     "results/result-audits.json",
     "results/result-flags.json",
@@ -196,7 +202,40 @@ def main() -> int:
     )
     # README should carry reconciled counts
     rd = (ROOT / "README.md").read_text()
-    check("194/202" in rd and "45/202" in rd, "README carries 194/202 and 45/202 guide counts")
+    check("195/202" in rd and "45/202" in rd, "README carries 195/202 and 45/202 guide counts")
+    md = (ROOT / "METHODOLOGY.md").read_text()
+    check(
+        not re.search(r"\b(194/202|149/202|8/202)\b", rd + "\n" + md),
+        "README/METHODOLOGY contain no superseded 194/149/8 guide counts",
+    )
+    check("ERRATA.md" in rd and "issues/README.md" in rd, "README links errata and private issue pack")
+
+    # Red-team coverage
+    rt = json.loads((ROOT / "red-team" / "summary.json").read_text())
+    check(not rt["meta"].get("missing_finding_ids"), "red-team checked all 250 top-level findings")
+    check(rt["meta"].get("claims_checked", 0) >= 250, "red-team claims_checked >= 250")
+    check(rt["meta"].get("errors_found_total", 0) >= 60, "red-team errors_found >= 60")
+    cj = ROOT / "red-team" / "CORRECTIONS.json"
+    check(cj.exists(), "red-team/CORRECTIONS.json exists")
+
+    # Issue pack
+    ij = ROOT / "issues" / "issues.json"
+    if ij.exists():
+        im = json.loads(ij.read_text())
+        check(im.get("validation", {}).get("ok") is True, "issue pack validation ok")
+        check(im.get("counts", {}).get("total", 0) >= 50, f"issue pack has >=50 active issues ({im.get('counts', {}).get('total')})")
+        active = im.get("issues", [])
+        check(all((ROOT / x["draft_file"]).exists() for x in active), "all issue draft files exist")
+        check(all(x.get("red_team_verdict") in {"CONFIRMED", "CORRECTED", "HOLD"} for x in active), "all issues have a red-team verdict")
+        check(any(x.get("submit_ready") is False for x in active), "held issues retain submit_ready=false")
+        reviews = sorted((ROOT / "issues" / "red-team").glob("review-*.json"))
+        check(len(reviews) == 3, f"3 independent issue reviews present ({len(reviews)})")
+        cov = (ROOT / "issues" / "COVERAGE.md").read_text()
+        check("UNMAPPED" not in cov, "all issue candidates mapped or merged")
+        draft_txt = "\n".join((ROOT / x["draft_file"]).read_text() for x in active)
+        check("194/202" not in draft_txt and "149/202" not in draft_txt, "issue drafts use corrected guide counts")
+    else:
+        check(False, "issues/issues.json missing")
 
     passed = sum(1 for ok, _ in checks if ok)
     failed = [(msg) for ok, msg in checks if not ok]

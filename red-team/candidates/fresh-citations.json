@@ -1,0 +1,537 @@
+{
+  "area": "citations",
+  "candidates": [
+    {
+      "candidate_id": "FRESH-CITATIONS-01",
+      "suggested_issue_title": "Add missing credited coauthors to the site author index",
+      "severity": "minor",
+      "category": "attribution",
+      "labels": [
+        "bug",
+        "documentation",
+        "metadata"
+      ],
+      "affected": [
+        "alternating-projections-quadratic",
+        "barycenter-support-three",
+        "borcea-one-variance-degree-four",
+        "dominated-competitive-spectral-radius",
+        "e8-classical-bound",
+        "lieb-thirring-sum-three",
+        "qubit-ppt-no-symmetric-extension",
+        "qutrit-superactivation-certificate",
+        "rational-plateau-gap",
+        "root-lines-grothendieck",
+        "spider-path-covers",
+        "tree-path-covers",
+        "zames-falb-discrete-no-multiplier",
+        "zames-falb-two-frequencies",
+        "sources/site/assets/papers.js",
+        "sources/site/assets/results.js",
+        "sources/site/invitation.html"
+      ],
+      "summary": "The site author index (generated from paperData.evidence into catalogueData.authors and invitation.html) omits coauthors of evidence papers even when those coauthors are named in the record's README. Comparing all 132 records with evidence entries against arXiv/DataCite metadata found 20 (record, author) pairs across 14 records where a README explicitly credits an author of the linked evidence paper but the author is absent from that record's author list; 17 of those names (e.g. Jonathan M. Borwein, Sebastian Pokutta, Lukas Schimmer, Jon Yard, Maris Ozols, Tsuyoshi Yagita) appear nowhere in the 169-name index. In lieb-thirring-sum-three the evidence URL arXiv:2203.06051v1 is Lukas Schimmer's paper but is keyed under E. H. Lieb, who is not an author of it, while Schimmer is missing.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/results.js authors map (catalogueData.authors)",
+          "observed": "169 author keys and 368 record assignments; invitation.html has the same 169 entries and 368 sum (verified by diff). Missing names include 'Ethan Anderes', 'Jacob Miller', 'Jonathan M. Borwein', 'Sebastian Pokutta', 'Lukas Schimmer', 'Jon Yard', 'Maris Ozols', 'Tsuyoshi Yagita'."
+        },
+        {
+          "ref": "sources/site/assets/papers.js evidence['S. Borgwardt'] / evidence['E. H. Lieb']",
+          "observed": "S. Borgwardt carries barycenter-support-three via https://arxiv.org/abs/1507.07218 with no E. Anderes or J. Miller entry; E. H. Lieb carries lieb-thirring-sum-three with label 'Optimal constants · Schimmer, §4.1' and url https://arxiv.org/abs/2203.06051v1."
+        },
+        {
+          "ref": "arXiv API export.arxiv.org/api/query?id_list=1507.07218,1006.2117v2,2409.03739v4,2112.07456v1,2008.11975,2203.06051v1,2505.22468,1010.5167v2,1305.0848v2,0807.4935v2,1911.03026v2",
+          "observed": "1507.07218 authors: Ethan Anderes, Steffen Borgwardt, Jacob Miller; 1006.2117v2: K. G. Hare, I. D. Morris, Nikita Sidorov, Jacques Theys; 2409.03739v4: S. Designolle, T. Vértesi, Sebastian Pokutta; 2203.06051v1: Lukas Schimmer (sole author); 2505.22468: M. Akian, S. Gaubert, L. Marchesini, I. Morris; 1305.0848v2: Maris Ozols, Graeme Smith, John A. Smolin; 0807.4935v2: Graeme Smith, Jon Yard; 1911.03026v2: Duc A. Hoang, Akira Suzuki, Tsuyoshi Yagita."
+        },
+        {
+          "ref": "problems/barycenter-support-three/README.md:3; problems/rational-plateau-gap/README.md:3; problems/alternating-projections-quadratic/README.md:3; problems/dominated-competitive-spectral-radius/README.md:11; problems/zames-falb-discrete-no-multiplier/README.md:7; problems/zames-falb-two-frequencies/README.md:3; problems/spider-path-covers/README.md:27; problems/tree-path-covers/README.md:29",
+          "observed": "READMEs name all coauthors (e.g. 'Anderes, Borgwardt and Miller', 'Hare, Morris, Sidorov and Theys', 'Borwein, Li and Yao', 'Akian, Gaubert, Marchesini and Morris', 'Seiler, Su and Khong', 'Zhang, Carrasco and Heath', 'Hoang, Suzuki and Yagita') while the site index lists only a subset for that record."
+        },
+        {
+          "ref": "problems/lieb-thirring-sum-three/README.md:3",
+          "observed": "Names Lukas Schimmer as the author of arXiv:2203.06051v1 form ('in the form recalled by L. Schimmer (arXiv:2203.06051v1, Section 4.1)'); site evidence key is E. H. Lieb."
+        }
+      ],
+      "reproduction": "Fetch arXiv metadata for the 12 evidence papers (e.g. `curl -s 'https://export.arxiv.org/api/query?id_list=1507.07218' | grep '<name>'`), load `sources/site/assets/papers.js` (`paperData.evidence`) and `results.js` (`catalogueData.authors`), and for each evidence URL compare the paper's author list to the author keys mapped to that record. Look for missing surnames.",
+      "expected": "Every coauthor credited in a README (and every author of an evidence paper) is represented in the author index for that record, with generated counts in results.js and invitation.html updated; an evidence URL is keyed under an author of that paper.",
+      "actual": "Only one or two coauthors per evidence paper are credited; 20 (record, author) pairs across 14 records are missing, 17 names are absent from the whole index, and arXiv:2203.06051v1 is keyed under E. H. Lieb instead of Lukas Schimmer.",
+      "proposed_fix": "Regenerate the author/evidence mapping from each evidence URL's author metadata (or parse the credit line in the README), add the missing authors listed in the evidence JSON, replace the E. H. Lieb key for 2203.06051v1 with Lukas Schimmer (or, if Lieb is meant as originator of the 1976 conjecture, change the evidence URL/label to the 1976 paper and add Schimmer), then rebuild results.js and invitation.html.",
+      "acceptance_criteria": [
+        "All 20 missing (record, author) pairs for commit fa9259a are present in catalogueData.authors and invitation.html with consistent counts.",
+        "No evidence URL is keyed under an author absent from that URL's paper metadata (or a deliberate originator mapping is documented)."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "Counts are derived from fresh arXiv/DataCite metadata; 2 additional Yagita pairs in tree-slides-not-quadratic and exact-detours belong to an evidence paper absent from those READMEs (see FRESH-CITATIONS-02) and are not included in the 20 README-named pairs."
+    },
+    {
+      "candidate_id": "FRESH-CITATIONS-02",
+      "suggested_issue_title": "Align site author evidence map with README citations",
+      "severity": "minor",
+      "category": "attribution",
+      "labels": [
+        "bug",
+        "documentation",
+        "metadata"
+      ],
+      "affected": [
+        "b3-lower-limit",
+        "copositive-hierarchy-strictness",
+        "exact-detours",
+        "five-point-fuglede",
+        "four-point-fuglede",
+        "graph-complement-nu",
+        "hamiltonian-cayley-p-times-two",
+        "harmonic-interval-connected",
+        "kalman-discrete-period-three",
+        "orthonormal-bases-dimensions",
+        "orthonormal-bases-sharpness",
+        "orthonormal-bases-spark",
+        "pair-mortality-rational-parameters",
+        "small-maximal-sidon-sets",
+        "spider-path-covers",
+        "switched-minimal-realization",
+        "switched-observability-conjecture",
+        "tetrablock-parrott-four-by-four",
+        "totient-pair-omega",
+        "tree-cover-degeneracy",
+        "tree-path-covers",
+        "tree-slides-not-quadratic",
+        "zames-falb-discrete-no-multiplier",
+        "sources/site/assets/papers.js",
+        "sources/site/assets/results.js"
+      ],
+      "summary": "The site's author→record evidence map includes 32 (author, record) evidence links across 23 records whose URL does not occur anywhere in the corresponding README's links. Seven of these credits also name an author who is absent from the README and from any paper linked there: O. Bournez and M. Branicky (pair-mortality-rational-parameters, citing the Lix chapter), M. Engelaar (switched-minimal-realization, thesis URL), G. Ge and T. Zhang (orthonormal-bases-sharpness, arXiv:2401.15571), and A. Suzuki (tree-slides-not-quadratic and exact-detours, arXiv:1911.03026v2).",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/papers.js paperData.evidence compared with all markdown links in problems/<id>/README.md",
+          "observed": "32 (author, record) entries whose evidence URL is not linked in that README, spanning 23 records; examples: pair-mortality-rational-parameters (Bournez/Branicky -> https://www.lix.polytechnique.fr/~bournez/load/Chapitre-Mortality.pdf), switched-minimal-realization (Engelaar -> https://fse.studenttheses.ub.rug.nl/25519/), orthonormal-bases-sharpness (Ge/Zhang -> https://arxiv.org/abs/2401.15571), tree-slides-not-quadratic and exact-detours (Suzuki -> https://arxiv.org/abs/1911.03026v2)."
+        },
+        {
+          "ref": "problems/pair-mortality-rational-parameters/README.md:1-93 (no http URL); problems/switched-minimal-realization/README.md:3 (only Hossain–Trenn DOI); problems/orthonormal-bases-sharpness/README.md:3 (only HAL and 2109.07782); problems/tree-slides-not-quadratic/README.md:3 and problems/exact-detours/README.md:11 (only 2610.31261 links)",
+          "observed": "The 7 unsupported author-record pairs are not mentioned in their READMEs: e.g. `grep -ci 'Bournez\\|Branicky\\|Problem 14' problems/pair-mortality-rational-parameters/README.md` -> 0; `grep -ci 'Suzuki\\|1911.03026' problems/tree-slides-not-quadratic/README.md` -> 0; `grep -ci 'Ge\\|Zhang' problems/orthonormal-bases-sharpness/README.md` -> 0. (The Lix PDF is by Olivier Bournez and Michael Branicky and its title is 'On matrix mortality in low dimensions'.)"
+        },
+        {
+          "ref": "sources/site/assets/results.js authors counts for affected records",
+          "observed": "Author counts include these unlinked evidence pairs, e.g. H. Gupta/Z. Li on tree-cover-degeneracy and K. O'Bryant on b3-lower-limit (authors named in README via text-only references), but the evidence URL itself is absent from the README."
+        }
+      ],
+      "reproduction": "For each record load `paperData.evidence` from sources/site/assets/papers.js and the URLs from `[text](url)` markdown in problems/<id>/README.md; report evidence URLs absent from the README URL set; then check whether the author surname occurs in the README text (ignoring math).",
+      "expected": "Author-index evidence links either appear in the corresponding README as citations, or the site evidence map distinguishes external/upstream evidence from README citations and the author index does not attribute authors absent from the README.",
+      "actual": "32 evidence links across 23 records are absent from READMEs; in 7 pairs across 5 records the credited author is not named in the README at all.",
+      "proposed_fix": "Decide the intended contract for evidence: if evidence should mirror README citations, rebuild it from README links (remove or re-source entries not cited); if upstream evidence should remain, add the source citations/named authors to the READMEs (Bournez–Branicky chapter; Engelaar thesis; Zhang–Ge arXiv:2401.15571; Hoang–Suzuki–Yagita arXiv:1911.03026v2) and document that evidence is broader than the READMEs.",
+      "acceptance_criteria": [
+        "Every author/evidence entry in papers.js is either linked in that record's README or clearly documented as an upstream source.",
+        "The 7 author-record pairs absent from both README and linked papers are resolved (citation added or author entry removed)."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": false,
+      "notes": "Some absent evidence URLs are legitimate upstream sources not repeated in the README (e.g. forum comments, author-hosted slide/PDF, internal PDF page). Needs maintainer confirmation of the evidence-vs-README contract; the 7 authors absent from READMEs are the clearest items."
+    },
+    {
+      "candidate_id": "FRESH-CITATIONS-03",
+      "suggested_issue_title": "Hyperlink plain-text citations in READMEs (3 records have no external links)",
+      "severity": "minor",
+      "category": "citations",
+      "labels": [
+        "documentation",
+        "citations"
+      ],
+      "affected": [
+        "binary-rota-basis-ranks-four-five",
+        "hadwiger-matching-reduction-plane-seven",
+        "hamiltonian-cayley-p-times-two",
+        "affine-recovery-gap",
+        "atomic-dual-ternary-sextics",
+        "b3-liminf-limsup-block-law",
+        "bcmp-k10-reset-uniformisation",
+        "bcmp-k11-landing-ambiguity",
+        "bcmp-k8-residual-index",
+        "binary-tree-minors-in-bipartite-doubles",
+        "cell-gramian-output-control",
+        "chebyshev-center-regularization",
+        "chowla-cosine-doubling",
+        "depolarizing-threshold-bracket",
+        "dominated-competitive-spectral-radius",
+        "e8-classical-bound",
+        "exact-mass-closure",
+        "exact-query-all-gaps",
+        "frozen-semigroup-products",
+        "graph-complement-nu",
+        "harmonic-interval-value-two-count",
+        "inexact-gradient-worst-case",
+        "lieb-thirring-sum-three",
+        "low-rank-kalman-bucy",
+        "metzler-reachable-reduction",
+        "mub-ten-six-parity-classes",
+        "odd-coefficient-lehmer-constant",
+        "oja-subspace-tracking",
+        "passive-projection-products",
+        "positive-realization-order",
+        "sector-three-by-three-excess",
+        "sector-two-by-two-constant",
+        "sectorial-product-eigenvalues",
+        "thrackle-pattern-laws-even-eight",
+        "tree-cover-degeneracy",
+        "tridisc-tetrablock-least-size-three",
+        "witte-pgroup-hamiltonian",
+        "zaremba-bound-five-powers-of-seven",
+        "zaremba-two-seven-family"
+      ],
+      "summary": "Three READMEs contain no http(s) links at all: their references are bare arXiv IDs, bare DOIs or journal strings, so readers cannot resolve them without copying identifiers by hand. Across the corpus the same pattern appears in 42 bare arXiv-ID mentions (23 records), 12 bare DOI mentions (5 records) and 29 journal/volume/year references without an identifier (18 records), plus unlinked secondary references such as 'a later report' in orthonormal-bases-sharpness:3.",
+      "evidence": [
+        {
+          "ref": "grep -c 'http' problems/{binary-rota-basis-ranks-four-five,hadwiger-matching-reduction-plane-seven,hamiltonian-cayley-p-times-two}/README.md",
+          "observed": "0, 0, 0 (line counts 81, 172, 146 respectively)."
+        },
+        {
+          "ref": "problems/binary-rota-basis-ranks-four-five/README.md:3,20,48,69",
+          "observed": "Cites 'E. Ercan (arXiv:2612.11136v1)', 'Zenodo 10.5281/zenodo.24865975', '10.5281/zenodo.25128724', 'M. Kuehn, arXiv:2612.13854v1', 'R. Rado, Quart. J. Math. Oxford 13 (1942)' as plain text; no URL anywhere in the file."
+        },
+        {
+          "ref": "problems/hadwiger-matching-reduction-plane-seven/README.md:8,158-160",
+          "observed": "Bare 'arXiv:1804.02385' and journal references with years but no links; zero http(s) URLs in file."
+        },
+        {
+          "ref": "problems/hamiltonian-cayley-p-times-two/README.md:7,29-30,130-135",
+          "observed": "Bare 'arXiv:1111.6216', 'arXiv:1009.5795', 'arXiv:2611.13415', 'arXiv:2607.14440' and full credits list with no hyperlinks."
+        },
+        {
+          "ref": "regex scan across all 202 READMEs (strip markdown link targets first)",
+          "observed": "42 bare arXiv:ID mentions in 23 records; 12 bare DOI/doi: mentions in 5 records (binary-rota-basis-ranks-four-five, depolarizing-threshold-bracket, exact-query-all-gaps, inexact-gradient-worst-case, zaremba-bound-five-powers-of-seven); 29 journal/volume/year strings in 18 records; union of affected records = 39."
+        },
+        {
+          "ref": "problems/orthonormal-bases-sharpness/README.md:3",
+          "observed": "Quotes 'it is not known in general when the estimate is sharp' attributed only to 'a later report' without title or link. A web search attributes the sentence to Gribonval and Nielsen, 'Highly sparse representations from dictionaries are unique and independent of the sparseness measure' (DOI 10.1016/j.acha.2006.09.003, Crossref verified); the README does not supply this identifier. (Inference from search, not verified against the full text here.)"
+        },
+        {
+          "ref": "problems/b3-liminf-limsup-block-law/README.md:65; problems/bcmp-k11-landing-ambiguity/README.md:22,28",
+          "observed": "Line 65 lists O'Bryant, Parobek's repository, Helm's papers, dhhjejjd's repository and others with no links; bcmp-k11 names S. Manthe's thesis in line 22 but only bcmp-k12 links the handle https://hdl.handle.net/20.500.11811/14650."
+        }
+      ],
+      "reproduction": "`grep -c 'http' problems/<id>/README.md` for the three zero-link records; use `python3` to strip markdown links and scan for `arXiv:...`, `10.\\d{4,}/...`, and journal-year patterns across all READMEs.",
+      "expected": "Every cited arXiv ID, DOI and journal reference is a markdown link (or has a DOI/URL identifier), and quoted secondary sources identify the report/paper they quote.",
+      "actual": "3 READMEs have no links at all; 42 bare arXiv IDs in 23 records, 12 bare DOIs in 5 records and 29 unlinked journal refs in 18 records remain plain text.",
+      "proposed_fix": "Convert bare arXiv IDs and DOIs to https://arxiv.org/abs/<id> and https://doi.org/<doi> links; add DOI/URLs to the journal references where available; identify the Gribonval–Nielsen report DOI in orthonormal-bases-sharpness:3; start with the three zero-link READMEs.",
+      "acceptance_criteria": [
+        "The three zero-link READMEs contain hyperlinks for their cited sources.",
+        "Corpus scan finds no bare arXiv:ID or DOI outside markdown links (or remaining plain-text references are explicitly justified)."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "CP-06"
+      ],
+      "submit_ready": true,
+      "notes": "Overlaps prior CP-06 (43 text-only journal refs); this fresh scan also finds 3 records with zero external links and bare arXiv/DOI identifiers. Journal-ref regex is conservative; exact counts may grow with a broader parser."
+    },
+    {
+      "candidate_id": "FRESH-CITATIONS-04",
+      "suggested_issue_title": "Cite the 13 December version DOI for the Goel Zenodo priority claim",
+      "severity": "minor",
+      "category": "citations",
+      "labels": [
+        "documentation",
+        "citations"
+      ],
+      "affected": [
+        "problems/depolarizing-threshold-bracket/README.md:13,23,59",
+        "https://doi.org/10.5281/zenodo.25162752",
+        "https://doi.org/10.5281/zenodo.25162753"
+      ],
+      "summary": "The README dates Goel's claimed Schwarz criterion to 13 December 2026 'before the proof here' and links the concept DOI 10.5281/zenodo.25162752. That DOI now resolves to version v5 (record 25567425, publication date 24 December 2026); the 13 December version is v1.04 under the version DOI 10.5281/zenodo.25162753. A reader following the citation to verify the priority date sees a record published a day after the collection's 23 December release. (The README's 'Theorem 3 and Proposition 4' are its own theorem numbers, not Goel's; no claim is made here that those labels changed.)",
+      "evidence": [
+        {
+          "ref": "problems/depolarizing-threshold-bracket/README.md:13",
+          "observed": "'claimed by Goel (Zenodo [10.5281/zenodo.25162752](https://doi.org/10.5281/zenodo.25162752), 13 December 2026, before the proof here; ...)'"
+        },
+        {
+          "ref": "problems/depolarizing-threshold-bracket/README.md:23",
+          "observed": "'This coincides with the claim of Goel (Zenodo 10.5281/zenodo.25162752, 13 December 2026), dated bef...' (plain text reference)."
+        },
+        {
+          "ref": "curl -sSIL https://doi.org/10.5281/zenodo.25162752; curl -sSL -o /dev/null -w '%{url_effective}' https://doi.org/10.5281/zenodo.25162752",
+          "observed": "302 to zenodo; final URL https://zenodo.org/records/25567425."
+        },
+        {
+          "ref": "https://zenodo.org/api/records/25162752",
+          "observed": "metadata.version='v5', metadata.publication_date='2026-12-24', doi='10.5281/zenodo.25567425', conceptdoi='10.5281/zenodo.25162752'; API record for 25162753: version '1.04', publication_date '2026-12-13'."
+        },
+        {
+          "ref": "https://zenodo.org/api/records/25162752 PDF (v5) page 2 chronology; v1.04 PDF",
+          "observed": "v5 chronology lists '2026-12-13, 18:07 UTC — v1.04: doi:10.5281/zenodo.25162753 (latest 25162752)'; v1.04 record files include paper_S013_v1.04_1b4f0303.pdf."
+        }
+      ],
+      "reproduction": "Resolve both DOIs with curl -sSL; query the Zenodo API records 25162752 and 25162753 and compare metadata.version/publication_date.",
+      "expected": "The link supporting a date-sensitive priority claim points to the 13 December version (10.5281/zenodo.25162753, v1.04) or the README states the version it cites.",
+      "actual": "Both references point to the concept DOI, which resolves to v5 dated 24 December 2026.",
+      "proposed_fix": "Change the line-13 link (and line-23/59 plain references) to https://doi.org/10.5281/zenodo.25162753 and label it v1.04, 13 December 2026; keep 25162752 only if referring to the latest version.",
+      "acceptance_criteria": [
+        "Every Goel citation in depolarizing-threshold-bracket links to 25162753 for the 13 December priority claim or explicitly states which version is cited.",
+        "The linked record's publication date matches the date stated in the README."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "DataCite/Crossref metadata for 25162752 carries created 2026-12-13 but updated 2026-12-24; the Zenodo landing page follows the latest version. Other Zenodo citations checked (Correia 25098858, Schubr 25109672, Li 25252842, Yu 25136213, Uyar 25121252, Houlberg 25348903) matched their claims/versions or had no date-sensitive locator."
+    },
+    {
+      "candidate_id": "FRESH-CITATIONS-05",
+      "suggested_issue_title": "Update stale arXiv version pins and note version-specific source questions",
+      "severity": "minor",
+      "category": "citations",
+      "labels": [
+        "documentation",
+        "citations"
+      ],
+      "affected": [
+        "problems/unitary-evolution-dilations/README.md:3",
+        "problems/golomb-ruler-distribution/README.md:3",
+        "problems/tridisc-tetrablock-least-size-three/README.md:20",
+        "https://arxiv.org/abs/2501.16314v4",
+        "https://arxiv.org/abs/2501.16314v6",
+        "https://arxiv.org/abs/2610.36207v1",
+        "https://arxiv.org/abs/2610.36207v2"
+      ],
+      "summary": "Only 3 of 226 pinned arXiv link mentions are older than the current arXiv version. The unitary-evolution-dilations citation to v4 §7.2 is materially stale: in the latest v6 (27 Jan 2026) §7.2 is 'Partition systems' and the cited Problem 7.4 ('Dilation of evolution families', with its 'Does there exist a unitary dilation' question) is absent; the README should say it cites v4 or update the locator. golomb-ruler-distribution pins v1 while v2 is latest (Conjecture 4.1 and Theorems 2.4/2.5 remain present). tridisc-tetrablock-least-size-three:20 cites v1 deliberately as historical context and is not a defect.",
+      "evidence": [
+        {
+          "ref": "arXiv API versions for all 187 linked IDs; 226 versioned link mentions",
+          "observed": "Outdated pins: unitary-evolution-dilations -> 2501.16314v4 (latest v6); golomb-ruler-distribution -> 2610.36207v1 (latest v2); tridisc-tetrablock-least-size-three -> 1712.05707v1 (latest v3)."
+        },
+        {
+          "ref": "problems/unitary-evolution-dilations/README.md:3",
+          "observed": "'Dahya asks whether a single fixed embedding can realize every jointly strongly continuous contractive evolution on a Hilbert space as a compression of a strongly continuous unitary evolution. ... [Source paper, §7.2](https://arxiv.org/abs/2501.16314v4)'"
+        },
+        {
+          "ref": "pdftotext of arXiv:2501.16314v4 and v6",
+          "observed": "v4 §7.2 'Non-autonomous systems' contains 'Problem 7.4 (Dilation of evolution famlies)... Does there exist a unitary dilation...' (3 occurrences of 'Does there exist a unitary dilation'); v6 §7.2 is 'Partition systems' and has 0 occurrences of Problem 7.4 / 'Does there exist a unitary dilation' (v6 only has Problems 7.3 and 7.5)."
+        },
+        {
+          "ref": "problems/tridisc-tetrablock-least-size-three/README.md:20",
+          "observed": "Explicitly discusses version 1: 'Version 1 of arXiv:1712.05707 ... was titled ... and gave an infinite-dimensional example; versions 2 and 3 remove the section on failure...'"
+        },
+        {
+          "ref": "pdftotext of arXiv:2610.36207v1 and v2",
+          "observed": "Both contain Conjecture 4.1 and Theorems 2.4/2.5; v2 is a minor revision."
+        }
+      ],
+      "reproduction": "arXiv API query for id_list=2501.16314,2610.36207,1712.05707; download the two versions of 2501.16314 and grep for 'Problem 7.4' / 'Non-autonomous systems' / 'Partition systems'.",
+      "expected": "Citations point to the latest arXiv version when the cited statement is there, or explicitly note that an older version is cited for a statement that moved/was removed; version-specific locators match that version.",
+      "actual": "unitary-evolution-dilations cites v4 §7.2 for a problem no longer present in v6 with §7.2 now a different section; golomb-ruler-distribution pins v1 where v2 retains the statement.",
+      "proposed_fix": "For unitary-evolution-dilations, either label the link 'arXiv:2501.16314v4, §7.2 (Problem 7.4; removed in v6)' or move to the current source; for golomb-ruler-distribution update the link to v2 after confirming the quoted constants are unchanged; do not change tridisc's intentional v1 reference.",
+      "acceptance_criteria": [
+        "No README links to an older arXiv version without saying so, or the stale pins are updated to versions containing the cited statement.",
+        "The tridisc historical version reference remains intact."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "CP-02"
+      ],
+      "submit_ready": true,
+      "notes": "Confirms prior CP-02's three outdated pins, with the correction that tridisc's v1 pin is deliberate (README line 20 explains it). Only unitary-evolution-dilations shows material content/section drift; golomb's v1->v2 change does not affect the cited conjecture."
+    },
+    {
+      "candidate_id": "FRESH-CITATIONS-06",
+      "suggested_issue_title": "Fix off-by-one slide citation for Morris's UCLA talk",
+      "severity": "minor",
+      "category": "citations",
+      "labels": [
+        "documentation",
+        "citations"
+      ],
+      "affected": [
+        "problems/witte-pgroup-hamiltonian/README.md:23",
+        "problems/hamiltonian-cayley-p-times-two/README.md:3",
+        "https://deductivepress.ca/dmorris/talks/HamCyc-Easy-UCLA-2-2015.pdf"
+      ],
+      "summary": "Two READMEs cite 'slide 6' of D. W. Morris's UCLA 2015 talk for the open problem 'Find ham cycle when r = 2 (and |P₂| = Z₂)', but that slide is slide 5 of 18. Slide 6 of the deck is the separate 'G almost abelian' problem.",
+      "evidence": [
+        {
+          "ref": "problems/witte-pgroup-hamiltonian/README.md:23",
+          "observed": "'Morris ([slides, UCLA 2015, slide 6](https://deductivepress.ca/dmorris/talks/HamCyc-Easy-UCLA-2-2015.pdf)) poses the problem \"Find ham cycle when r = 2 (and |P₂| = ℤ₂)\" ...'"
+        },
+        {
+          "ref": "problems/hamiltonian-cayley-p-times-two/README.md:3",
+          "observed": "'In his talk ... (UCLA, February 2015, slide 6), D. W. Morris ... states: \"Open Problem. Find ham cycle when r = 2 (and |P₂| = Z₂).\"'"
+        },
+        {
+          "ref": "pdftotext of https://deductivepress.ca/dmorris/talks/HamCyc-Easy-UCLA-2-2015.pdf (18 slides; HTTP 200)",
+          "observed": "The slide containing 'Open Problem | Find ham cycle when r = 2 | (and |P2| = Z2)' has footer '5 / 18'; the next slide ('Find a ham cycle in Cay(G; S) if G is almost abelian') has footer '6 / 18'."
+        }
+      ],
+      "reproduction": "curl -sSL the talk PDF, run pdftotext, locate 'Find ham cycle when r = 2'; note the footer '5 / 18' immediately after it.",
+      "expected": "The slide number cited matches the deck footer/page containing the quoted open problem (slide 5).",
+      "actual": "Both READMEs say slide 6.",
+      "proposed_fix": "Change 'slide 6' to 'slide 5' in the two READMEs (and update any site-generated snippet if regenerated).",
+      "acceptance_criteria": [
+        "Both READMEs cite slide 5 for the r=2 open problem."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "The text of the quote itself is verbatim (with unicode subscript substitutions). The same deck's 'almost abelian' problem is on slide 6."
+    },
+    {
+      "candidate_id": "FRESH-CITATIONS-07",
+      "suggested_issue_title": "Identify the unnamed 'list of open problems' cited by 50 READMEs",
+      "severity": "minor",
+      "category": "attribution",
+      "labels": [
+        "documentation",
+        "attribution"
+      ],
+      "affected": [
+        "aliquot-smooth-totients:3",
+        "almost-periodic-cesaro:3",
+        "arborescence-packing-distances:3",
+        "b3-lower-limit:3",
+        "barrier-degree-margin:3",
+        "bipartite-three-moves:3",
+        "bipyramid-fuglede:3",
+        "block-jacobi-lieb-thirring:3",
+        "commuting-dilation-lower-bound:3",
+        "cyclic-sign-ppt-squared-four:3",
+        "drift-p-minimum-time:3",
+        "five-point-fuglede:3",
+        "foguel-hankel-car-bound:3",
+        "four-point-fuglede:3",
+        "harmonic-interval-connected:3",
+        "harmonic-interval-region:3",
+        "harmonic-interval-second-floor:3",
+        "harmonic-interval-unit-fraction:3",
+        "isoholonomic-mixed-tightness:3",
+        "kalman-discrete-period-three:3",
+        "kochen-specker-measure:3",
+        "laplacian-signed-forts:3",
+        "lattice-irreducible-transference:3",
+        "matrix-moments-crossed-lines:3",
+        "matrix-moments-least-rank:3",
+        "path-cover-route-search:3",
+        "pauli-layer-t-count:3",
+        "pentablock-rational-dilation:3",
+        "pointwise-noise-multipliers:3",
+        "polyak-target-misspecification:3",
+        "quantum-reset-speed-limit:3",
+        "qubit-mub-blocks:3",
+        "qubit-mub-incompatibility:3",
+        "qutrit-superactivation-certificate:3",
+        "real-complex-output-feedback:3",
+        "sector-three-by-three-excess:3",
+        "sector-two-by-two-constant:3",
+        "sectorial-product-eigenvalues:3",
+        "sinkhorn-uniform-contraction:3",
+        "spider-path-covers:3",
+        "switched-lyapunov-pieces:3",
+        "switched-lyapunov-ratio:3",
+        "switched-minimal-generic:3",
+        "switched-minimal-realization:3",
+        "tree-path-covers:3",
+        "tree-slides-not-quadratic:3",
+        "varopoulos-quadratic-constant:3",
+        "weyl-divisible-not-generated:3",
+        "witsenhausen-cheap-control-rate:3",
+        "zames-falb-two-frequencies:3"
+      ],
+      "summary": "50 READMEs state that the problem 'comes from a list of open problems drawn from the research literature' (a few say 'a list of 100 open problems') without identifying, linking or dating that list. In many of these records the README names the originating paper/author for the specific question, but the selection process/provenance remains an unnamed, unlinked prior artifact; 18 records have no identifier adjacent to the phrase.",
+      "evidence": [
+        {
+          "ref": "regex 'list of (?:[\\w-]+ )?open problems|open problems drawn|list of 100 open' over all problems/*/README.md",
+          "observed": "50 matching records, all at line 3 (save for no other lines); e.g. almost-periodic-cesaro:3, barrier-degree-margin:3, switched-minimal-realization:3, kalman-discrete-period-three:3."
+        },
+        {
+          "ref": "problems/almost-periodic-cesaro/README.md:3",
+          "observed": "'The problem comes from a list of open problems drawn from the research literature; we know of no source that asks for the second theorem.' The record's only external link is arXiv:2204.13411v1."
+        },
+        {
+          "ref": "problems/barrier-degree-margin/README.md:3",
+          "observed": "'The problem comes from a list of open problems drawn from the research literature; we found no source that asks for a lower bound ...' Only external link is arXiv:1308.6833v1."
+        },
+        {
+          "ref": "problems/kalman-discrete-period-three/README.md:3",
+          "observed": "'The problem comes from a list of 100 open problems drawn from the research literature ...' (links only Kharitenko 2607.23599 and Seiler–Carrasco 2009.02468)."
+        },
+        {
+          "ref": "grep across all READMEs and site sources for other mentions of the list",
+          "observed": "No definition, title, URL or owner of the list appears anywhere in the repository."
+        }
+      ],
+      "reproduction": "Search all READMEs for 'list of .*open problems' / 'open problems drawn'; inspect the surrounding sentence and all links in the record for any identifier of the list. The phrase has no link in any of the 50 records.",
+      "expected": "Either the open-problem list is named and linked in each README (or in the root README), or the provenance statement states that the list is internal/unpublished and does not imply an external citable source.",
+      "actual": "The list is unnamed and unlinked in all 50 READMEs; the repository contains no definition or link for it.",
+      "proposed_fix": "Add the list's identity (owner, title, date, URL if public) to the root README and/or the records, or reword the sentence to 'selected from an internal list of open problems' if it is not public; where the specific source paper is already cited, keep that citation.",
+      "acceptance_criteria": [
+        "Every occurrence of the phrase identifies the list or explicitly states it is internal/unpublished.",
+        "No unnamed 'list of open problems' remains in READMEs."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": false,
+      "notes": "Needs maintainer information about what the list actually is; 50 affected record:line pairs are listed in `affected`. Only 18 lack any adjacent identifier, but none link the list itself."
+    },
+    {
+      "candidate_id": "FRESH-CITATIONS-08",
+      "suggested_issue_title": "Replace the 'SOTA PROJECT' placeholder in citation metadata",
+      "severity": "minor",
+      "category": "metadata",
+      "labels": [
+        "documentation",
+        "metadata"
+      ],
+      "affected": [
+        "README.md:5,475",
+        "sources/site/about.html:69",
+        "sources/site/assets/publication.js:77-79",
+        "problems/*/lean/README.md (128 files)"
+      ],
+      "summary": "Citation instructions and generated BibTeX/text citations use the literal placeholder author 'SOTA PROJECT' (e.g. `author = {{SOTA PROJECT}}`), while the site elsewhere uses 'SOTA RESEARCH' and the repository owner is `continuable-intelligence`. No named author, organization or licensing identity is given for citation, so exported citations are not attributable to a person or registered organization as written.",
+      "evidence": [
+        {
+          "ref": "README.md:5,475",
+          "observed": "Line 5: '**SOTA PROJECT**'; line 475: 'Cite the research note by SOTA PROJECT under its title and include the Git commit you checked.'"
+        },
+        {
+          "ref": "sources/site/about.html:69",
+          "observed": "'Cite the paper by <strong>SOTA PROJECT</strong> under its title and include the Git commit you checked. Choose Cite in a result to copy a reference or download BibTeX.'"
+        },
+        {
+          "ref": "sources/site/assets/publication.js:77-79",
+          "observed": "Text citation: `SOTA PROJECT. ${r.title}. ...`; BibTeX: `author = {{SOTA PROJECT}}`."
+        },
+        {
+          "ref": "problems/*/lean/README.md",
+          "observed": "128 files contain 'SOTA PROJECT' (e.g. problems/adversarial-estimation-radius/lean/README.md:4)."
+        }
+      ],
+      "reproduction": "grep -rn 'SOTA PROJECT' README.md sources/site/about.html sources/site/assets/publication.js problems/*/lean/README.md; open a result's Cite dialog and inspect the generated citation/BibTeX.",
+      "expected": "Citation metadata names a real author or organization (e.g. the SOTA RESEARCH/Continuable Intelligence team) consistently with the site branding, or explicitly explains that 'SOTA PROJECT' is the intended collective author.",
+      "actual": "All citation strings and BibTeX use the placeholder 'SOTA PROJECT' with no explanation of its relation to SOTA RESEARCH/Continuable Intelligence.",
+      "proposed_fix": "Replace 'SOTA PROJECT' with the intended author/organization name consistently in README.md, about.html, publication.js and lean READMEs, or add documentation defining 'SOTA PROJECT' as the collective author and align the SOTA RESEARCH naming.",
+      "acceptance_criteria": [
+        "Citation text and generated BibTeX use the same defined author/organization identity.",
+        "No undocumented placeholder remains in citation instructions."
+      ],
+      "confidence": "medium",
+      "source_finding_ids": [],
+      "submit_ready": false,
+      "notes": "Overlaps FRESH-SITE-FRONTEND-09 (SOTA PROJECT vs SOTA RESEARCH naming); this candidate focuses on the citation generator/BibTeX and README instructions. Marked not submit-ready because the intended collective identity is a maintainer decision."
+    }
+  ],
+  "coverage": "Fresh clone /Volumes/GitVault/Local/tmp/sota-live at fa9259a13ae1a2f902e2bbe50e4909ff180f4154: all 202 problems/*/README.md parsed for markdown links (362 external link mentions, 271 unique URLs: 269 arXiv mentions over 187 IDs, 37 DOI mentions over 26 DOIs, 56 other mentions over 44 URLs) and every link target probed (arXiv API for all IDs; doi.org + Crossref/DataCite for all DOIs; curl for 70 non-arXiv/DOI URLs). All targets resolved; publisher anti-bot responses (Springer/AIP/APS/RSTA 403/503, JTNB 405 on range, HKUST captcha loop) are not treated as dead. All 226 versioned arXiv link mentions checked against arXiv latest versions; all 42 bare arXiv-ID mentions and 12 bare DOI mentions validated. Compared link text/author mentions against arXiv/Crossref/DataCite metadata, checked 100 result/section-number references against downloaded source PDFs (100/100 found), downloaded and checked 109 quoted statements from 52 records against 83 source PDFs plus selected web/Zenodo sources. Checked 26 DOI metadata records, 9 Zenodo records/concept-vs-version DOIs and 5 Zenodo PDFs. Compared site papers.js evidence/authors (169 names, 368 assignments) with results.js, invitation.html and READMEs; all 169/368 counts match between results.js and invitation.html. Probed all 5 Zenodo records previously flagged as unresolved; all now resolve. No live GitHub/site writes; no commits.",
+  "limitations": [
+    "Publisher paywalls/anti-bot blocked full-text checks for Springer, APS, AIP, RSTA and HKUST; their DOI metadata resolved, but full-text theorem/quote checks were not possible there.",
+    "arXiv PDF downloads were sampled (about 125 of 187 linked IDs, chosen for quote/number checks); quotes sourced from theses, slides, Zenodo records or papers not downloaded remain unverified beyond metadata.",
+    "Priority/novelty check is a bounded consistency scan plus targeted web searches (OpenRouter search used after Exa/Parallel 429s), not a comprehensive priority search.",
+    "Author-index omissions/evidence mismatch counts rely on arXiv/DataCite metadata at 2026-12-25; Zenodo author strings were parsed family/given.",
+    "GitHub REST API remained rate-limited/unused; repository metadata came from the supplied prior snapshot.",
+    "Quote verification for the Gribonval–Nielsen 'later report' relied on a search-engine synthesized answer plus Crossref DOI check, not a direct full-text PDF check."
+  ],
+  "next_checks": [
+    "Rebuild site author/evidence from resolved metadata and diff against results.js/invitation.html.",
+    "Spot-check the 3 zero-link READMEs after hyperlinking.",
+    "Check whether the 50 README 'list of open problems' refers to a public list that can be linked.",
+    "Confirm the intended 13 December Goel version citation (25162753) and whether other concept DOIs should be version-pinned."
+  ]
+}

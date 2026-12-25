@@ -1,0 +1,551 @@
+{
+  "part": "rt-per-result",
+  "scope": "Adversarial re-derivation of the 202-record per-result audit layer (results/chunks/chunk-01..20.json+md, results/result-audits.json, results/result-audits.md, results/result-flags.json) against the fresh clone at fa9259a13ae1a2f902e2bbe50e4909ff180f4154 and the final data/lean_static_audit.json and data/citation_verification.json snapshots.",
+  "sources": [
+    "results/result-audits.json",
+    "results/result-flags.json",
+    "results/result-audits.md",
+    "results/chunks/chunk-01..20.json",
+    "results/chunks/chunk-01..20.md",
+    "data/records/*.json",
+    "data/catalogue.json",
+    "data/catalogue_integrity.json",
+    "data/lean_static_audit.json",
+    "data/citation_verification.json",
+    "data/citation_cache.json",
+    "data/papers.json",
+    "/Volumes/GitVault/Local/tmp/sota-live/problems/*/README.md"
+  ],
+  "claims_checked": [
+    {
+      "finding_id": "PR-01",
+      "source": "per-result-layer",
+      "original_claim": "All 202 catalogue records are audited exactly once in 20 chunks and consolidated result-audits.json; IDs/titles/fields/dates and required schema keys are present; result-flags mirrors the audited records.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "python3 scan: chunk files 20; chunk records 202, unique 202; consolidated records 202, unique 202; catalogue IDs 202 identical and in same order",
+        "results/chunks/*.json record dicts equal results/result-audits.json records after adding the chunk field (0 diffs); result-flags.meta == result-audits.meta and 202 flag records match fields exactly",
+        "all 202 records have required 18 keys; summary_accuracy/lean/citations/reproducibility/priority_claims/claims/findings nested keys present; all 202 one_line <= 30 words; at least 3 claims and 3 findings per record"
+      ],
+      "probe": "python3 deterministic comparison of results/chunks/chunk-*.json, results/result-audits.json, results/result-flags.json and data/catalogue.json",
+      "notes": "202/202 coverage is exact. Schema-level exceptions are listed in PR-03 (invalid citation kind, label normalization, severity coherence) and PR-04 (Markdown material table)."
+    },
+    {
+      "finding_id": "PR-02",
+      "source": "per-result-layer",
+      "original_claim": "Reported meta statistics: verdicts 28 supported / 158 supported-with-caveats / 16 minor-issues; severities 52 info / 142 low / 8 medium; confidence 86 high / 116 medium; summary accuracy 191 match / 11 partial; 764 claims (403 well-supported / 254 hedged-adequately / 104 not-assessable / 2 overclaim / 1 unsupported); 787 findings (489 info / 289 low / 9 medium).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "recomputed from results/result-audits.json records: verdicts {supported:28, supported_with_caveats:158, minor_issues:16}",
+        "recomputed record severities {info:52, low:142, medium:8}; confidences {high:86, medium:116}; summary_accuracy {match:191, partial:11}",
+        "recomputed claims total 764 {well-supported:403, hedged-adequately:254, not-assessable:104, overclaim:2, unsupported:1}; findings total 787 {info:489, low:289, medium:9}",
+        "results/result-audits.md distribution lines contain the same counts; all 10 by_field counts match record fields after underscore/hyphen normalization"
+      ],
+      "probe": "python3 Counter recomputation over records/claims/findings in results/result-audits.json",
+      "notes": "The numeric meta itself is correct. Label spelling differs: record values use underscores (supported_with_caveats, minor_issues) while meta.stats and result-audits.md use hyphens (supported-with-caveats, minor-issues)."
+    },
+    {
+      "finding_id": "PR-03",
+      "source": "per-result-layer",
+      "original_claim": "Schema enums are valid and meta.validation PASS (0 errors, 0 warnings); citation kinds, severity/verdict coherence and citation counters are internally consistent.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Most keys/enums are valid, but: (a) big-match-two-horizons uses citations.kinds=['publisher'], which is not in the AUDIT_SCHEMA enum {arxiv,doi,url,book,none}; (b) 14 records have record severity 'info' while carrying low-severity findings and/or claims; (c) 4 records have audit_verdict 'supported' with severity 'low' and low findings (bcmp-k5/k6/k7/k8); (d) citations.not_read_mentions disagrees with citation_verification.cited_not_read lengths for 4 records; (e) meta.stats and Markdown use hyphenated labels while record values and AUDIT_SCHEMA use underscores; (f) meta.validation reports PASS 0/0 because consolidate_results.py does not validate citation kinds or severity coherence.",
+      "severity_before": "info",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "results/result-audits.json records[id=big-match-two-horizons].citations.kinds = ['publisher']; AUDIT_SCHEMA.md cites kinds enum arxiv|doi|url|book|none",
+        "14 info-severity records with low findings/claims: passive-projection-products, unitary-evolution-dilations, isoholonomic-exact-minimum, kuramoto-four-cluster-saddle, inexact-gradient-worst-case, kalman-discrete-period-three, dominated-competitive-spectral-radius, equiangular-seventh-triangle-free, exact-detours, e8-classical-bound, isoholonomic-mixed-tightness, two-colour-rado-numbers, ssm-one-family, dual-mean-value-two-critical",
+        "4 supported-with-low records: bcmp-k7-hs-memory, bcmp-k5-binary-simulation, bcmp-k6-profile-tower, bcmp-k8-residual-index",
+        "not_read_mentions mismatches (audit vs citation_verification cited_not_read count): pentablock-rational-dilation 1 vs 2; barycenter-support-three 2 vs 1; polyak-target-misspecification 0 vs 1; witte-pgroup-hamiltonian 2 vs 4; totals 130 vs 133",
+        "scripts/consolidate_results.py validation checks verdict/severity/confidence/summary/claim/finding enum values but never validates citations.kinds or record severity >= max finding/claim severity"
+      ],
+      "probe": "python3 enum and cross-count validation over results/result-audits.json vs data/citation_verification.json and results/AUDIT_SCHEMA.md",
+      "notes": "No missing required keys were found. Corrected schema option: fix big-match kind to 'url' (or extend the enum explicitly), recompute not_read_mentions from citation_verification, and either normalize meta/MD labels to underscores or document hyphen normalization."
+    },
+    {
+      "finding_id": "PR-04",
+      "source": "per-result-layer",
+      "original_claim": "results/result-audits.md mirrors result-audits.json: distribution tables and 'Records with material issues' are populated consistently.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "All six distribution lines match meta.stats and all 10 by_field rows match, and 202 chunk Markdown rows match JSON after normalizing underscores/hyphens (3 punctuation-only one_line differences). However the 'Records with material issues' table renders the empty placeholder ('| — | — | — | — | — |') even though 16 records have audit_verdict minor_issues (22 records if the 8 medium-severity records are included). The generator condition at scripts/consolidate_results.py:320 normalizes underscores to hyphens but compares against {'material_issues','minor_issues'} (underscores), so it can never match. The high-signal-findings table is also empty because no finding has severity high/critical.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "results/result-audits.md:33-37 '## Records with material issues' followed by '| — | — | — | — | — |'",
+        "scripts/consolidate_results.py:320 `if norm(r.get(\"audit_verdict\")) in {\"material_issues\", \"minor_issues\"}` while norm() at line ~72 replaces '_' with '-'",
+        "16 minor_issues IDs: foguel-hankel-car-bound, cone-filtrations-general, orthonormal-bases-dimensions, orthonormal-bases-spark, orthonormal-bases-sharpness, pair-mortality-rational-parameters, path-cover-route-search, graph-complement-nu, partition-polytope-distances, bipartite-three-moves, arborescence-exchange-distances, partition-polytope-diameter, depolarizing-threshold-bracket, exact-query-unbalance-eight, zaremba-bound-five-powers-of-seven, harmonic-valence-quadratic-pencils",
+        "chunk Markdown vs JSON: row counts/verdict/severity/confidence match all 202 rows; one_line differs only by quote/Unicode punctuation in graph-complement-nu, switched-minimal-realization, tetrablock-parrott-four-by-four; heading formats vary but claim counts are present"
+      ],
+      "probe": "python3 table parser over results/chunks/chunk-*.md and results/result-audits.md plus line inspection of scripts/consolidate_results.py:320",
+      "notes": "Concrete patch: change the set to {'material-issues','minor-issues'} (and decide whether medium severity should also be listed). Then regenerate result-audits.md; the material table should list at least the 16 minor_issues records. The high-signal table could optionally include the 9 medium findings."
+    },
+    {
+      "finding_id": "PR-05",
+      "source": "per-result-layer",
+      "original_claim": "Per-record citations are largely unresolved/not attempted because citation_verification.json records resolution 'not attempted' (asserted for 117 records across chunks; chunk-05/07/10/13/16/18/19 markdown repeat this globally).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Final citation_verification.json (generated 2026-12-25T01:58:50Z) resolves 352/360 scholarly (arxiv+doi) link mentions: 352 ok, 6 failed (HTTP 429 Zenodo DOIs), 2 not attempted (arxiv.org/html URLs); all 53 other-URL mentions are 2xx/3xx (42 unique URLs: 41 2xx, 1 3xx). 114 records assert 'not attempted' with zero remaining not-attempted links on that record and are stale; only 3 of 117 remain partly correct: guarded-forest-certificates (arxiv html not attempted; PMLR now ok), binary-tree-minors-in-bipartite-doubles (arxiv html not attempted), exact-query-all-gaps (2 self links not attempted; 8 ok, 1 failed). Statements that source texts were not read/compared remain true because citation_verification only resolves metadata/HTTP, not full text.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "data/citation_verification.json summary.scholarly_resolution = {ok:352, failed:6, not_attempted:2}; link resolutions over all 416 mentions = {ok:405, failed:6, not attempted:5}",
+        "data/citation_verification.json summary.status_mentions = {2xx:52, 3xx:1}; status_unique_urls = {2xx:41, 3xx:1}; cache http 42 URLs (40x200, 1x206, 1x302)",
+        "114 stale records by chunk: chunk-03 [block-jacobi-lieb-thirring]; chunk-04 [casas-alvero-support-f1]; chunk-05 [coatom-fiber-certificates, common-compact-support, commuting-dilation-lower-bound, cone-filtrations-general, copositive-hierarchy-strictness, coprime-density-bound, cyclic-sign-ppt-squared-four, depolarizing-threshold-bracket, direct-lifts-of-flow-moves, divisible-cptp-intrinsic-time]; chunk-06 [dominated-competitive-spectral-radius, dual-mean-value-two-critical, e8-classical-bound, equiangular-seventh-triangle-free, evolution-dilations, exact-detours, exact-mass-closure, exact-query-unbalance-eight]; chunk-07 [exact-query-unbalance-five, exact-query-unbalance-four, exact-query-unbalance-seven, exact-query-unbalance-six, five-point-fuglede, fixed-signal-realization, foguel-hankel-car-bound, four-point-fuglede, frozen-semigroup-products, g1-absolute-stability-interval]; chunk-08 [g1-stability-and-zames-falb, gaussian-line-coprime-mappings, gaussian-ridge-approximation, golomb-ruler-distribution, graph-complement-nu, hadwiger-matching-reduction-plane-seven, hamiltonian-cayley-p-times-two, harmonic-cubic-chebyshev-four, harmonic-cubic-chebyshev-ratio]; chunk-10 [inexact-gradient-worst-case, isoholonomic-exact-minimum, isoholonomic-mixed-tightness, kalman-discrete-period-three, kippenhahn-seven-irreducible-pair, kochen-specker-measure, kuramoto-four-cluster-saddle, laplacian-signed-forts, lattice-irreducible-transference, lieb-thirring-sum-three]; chunk-11 [lipsdp-exactness, matrix-completion-threshold, matrix-moments-crossed-lines, matrix-moments-least-rank, metzler-reachable-reduction, mub-ten-six-parity-classes, nuclear-bias-dimension, nuclear-bias-pairs, odd-coefficient-lehmer-constant]; chunk-12 [oja-subspace-tracking, order-convexity-of-exact-masses, orthonormal-bases-dimensions, orthonormal-bases-sharpness, orthonormal-bases-spark, pair-mortality-rational-parameters, partition-polytope-diameter, partition-polytope-distances, passive-projection-products, path-cover-route-search]; chunk-13 [pauli-layer-t-count, pentablock-rational-dilation, pointwise-noise-multipliers, polyak-target-misspecification, positive-polynomial-adiabatic-reductions, positive-realization-order, posterior-compression-regret, power-domination-reconstruction, ppt-squared-four-cptp-bridge, prescribed-rates-range]; chunk-15 [reachable-predecessors, real-complex-output-feedback, ridge-depth-separation, root-lines-grothendieck, scalar-target-sdp, sector-two-by-two-constant, sectorial-product-eigenvalues, seidel-volume-sampling, sharp-sdp-regularizer]; chunk-16 [sinkhorn-uniform-contraction, small-maximal-sidon-sets, small-noise-recovery, sparse-moment-extensions, spider-path-covers, ssm-function-composition, ssm-one-family, ssm-one-family-explicit, stabilizer-rank-galois, subdivided-trees-e-positivity]; chunk-19 [two-colour-rado-numbers, two-column-equality, two-moves-on-bipartite-polytopes, unitary-evolution-dilations, varopoulos-quadratic-constant, vertex-cover-reconfiguration-kernel, vicinal-prefix-counting, volume-sampling-gap, weyl-divisible-not-generated, wigner-dilation-bounds]; chunk-20 [wilmshurst-column-two-excess, witsenhausen-cheap-control-rate, witte-pgroup-hamiltonian, zames-falb-discrete-no-multiplier, zaremba-bound-five-powers-of-seven, zaremba-powers-of-ten, zero-diagonal-two-paving]",
+        "chunk Markdown also repeats the stale blanket claim: chunk-05.md:20, chunk-07.md:26, chunk-10.md:27, chunk-13.md:20, chunk-16.md:28, chunk-18.md:26, chunk-19.md:39"
+      ],
+      "probe": "python3 text scan for /not[ _-]?attempted/i across record one_line, citations.notes, attribution_flags, claims, findings, gaps joined to final citation_verification link resolutions",
+      "notes": "Temporal cause is visible in mtimes: chunks were written 2026-12-24 17:48-17:51 local (01:48-01:51 UTC Dec 25) before final citation_verification (generated_at 2026-12-25T01:58:50Z); consolidation at 18:12 local did not refresh content. Patch: bulk replace 'not attempted' with final per-record resolution summary and retain only 'full text not compared' caveats."
+    },
+    {
+      "finding_id": "PR-06",
+      "source": "per-result-layer",
+      "original_claim": "Specific records report links unresolved/HTTP 429/failed (e.g., Foucart PDF, arborescence DOI, erdosproblems pages, Weiss-Zarikian DOI, Borsuk links, chowla repo, TruReTuring dossier, Casas repos).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "These link-resolution claims are stale against final citation_verification.json: triangular-two-paving and triangular-two-paving-limit DOI 10.7153/oam-04-17 is ok (Crossref, Weiss & Zarikian 2010); affine-recovery-gap Foucart PDF is HTTP 200 application/pdf; arborescence-exchange-distances DOI 10.1007/s00453-025-01310-2 is ok; b3-liminf-limsup-block-law and b3-lower-limit erdosproblems.com/41 is HTTP 200; aliquot-smooth-totients erdosproblems.com/955 is HTTP 200; chowla-cosine-doubling erdosproblems.com/510 and GitHub shengtongz repo are HTTP 200; borsuk-projectors-eleven all 6 links are HTTP 200; chebyshev-center-regularization TruReTuring dossier repo is HTTP 200 (3/3 links ok); casas-alvero-support-f1 all 5 links are ok (Cuixjnoob repo, arXiv math/0605090v2, zxcipo repo).",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "data/citation_verification.json records[triangular-two-paving].links[0].checks.resolution='ok' (DOI 10.7153/oam-04-17); same for triangular-two-paving-limit",
+        "records[affine-recovery-gap].links[0].checks = {resolution:'ok', http_status:200}; records[arborescence-exchange-distances].links[0].checks.resolution='ok'",
+        "records[b3-liminf-limsup-block-law] and [b3-lower-limit] links to erdosproblems.com/41 both http_status 200; aliquot erdosproblems.com/955 http_status 200; chowla erdosproblems.com/510 and github repo http_status 200",
+        "records[borsuk-projectors-eleven]: 6 links all http_status 200; records[chebyshev-center-regularization]: 3 links all ok (dossier repo http 200); records[casas-alvero-support-f1]: 5 links all ok (Cuixjnoob repo 200, math/0605090v2 ok, zxcipo repo 200)",
+        "affected records outside the PR-05 list: triangular-two-paving, triangular-two-paving-limit, affine-recovery-gap, arborescence-exchange-distances, b3-liminf-limsup-block-law, b3-lower-limit, aliquot-smooth-totients, chowla-cosine-doubling, borsuk-projectors-eleven, chebyshev-center-regularization, big-match-two-horizons (also PR-07/08), casas-alvero-support-f1 (also PR-05)"
+      ],
+      "probe": "python3 join of each record's audit text with data/citation_verification.json link checks; citation_cache.json HTTP/DOI entries",
+      "notes": "Chunk-18.md:27 also asserts the cached DOI was 429; citation_cache.json doi['10.7153/oam-04-17'] is ok=true with Crossref title 'Paving small matrices and the Kadison-Singer extension problem'. Full-text passages remain unread/uncompared; only link resolution changed."
+    },
+    {
+      "finding_id": "PR-07",
+      "source": "per-result-layer",
+      "original_claim": "Citation resolution failures are accurately represented: borcea says 3/6 resolved (Li DOI resolved; Schubr Zenodo and two repos unresolved), binary-rota says both Zenodo DOIs resolved, exact-query-all-gaps and inexact-gradient say resolution not attempted, guarded-forest says PMLR failed, big-match says citation record failed.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Final unresolved links are: failed (HTTP 429) — binary-rota Correia DOI 10.5281/zenodo.24865975 (3 mentions), borcea Li DOI 10.5281/zenodo.25252842 (1), exact-query-all-gaps Zenodo 10.5281/zenodo.23509172 (1), inexact-gradient-worst-case Zenodo 10.5281/zenodo.23539836 (1); not attempted — arxiv.org/html/1610.03766v1 (binary-tree-minors-in-bipartite-doubles), arxiv.org/html/2610.13569v1 (guarded-forest-certificates), and 3 self links (bordered-horn-copositive-six-parrilo 1, exact-query-all-gaps 2). Therefore borcea statuses are inverted (5/6 ok; Li failed), binary-rota misses the failed Correia DOI, exact-query-all-gaps and inexact-gradient miss their failed Zenodo DOIs, guarded-forest's PMLR is ok 200 (only arxiv html remains not attempted), big-match pure.au.dk PDF is ok 200. binary-tree-minors is correct.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "data/citation_verification.json records[borcea-one-variance-degree-four].links: arxiv 1010.5167v2 ok; zenodo 25109672 http 200; github Mengxu3 200; doi 25252842 failed HTTP 429; arxiv 2610.02035v1 ok; github TaifengYi 200",
+        "records[binary-rota-basis-ranks-four-five].links: zenodo 24865975 failed x3; zenodo 25128724 ok; arxiv 2612.11136v1 ok; arxiv 2612.13854v1 ok",
+        "records[exact-query-all-gaps].links: 8 ok, 1 failed (zenodo 23509172), 2 self not attempted; records[inexact-gradient-worst-case].links: 2 ok, 1 failed (zenodo 23539836); records[guarded-forest-certificates].links: pmlr ok 200, arxiv html 2610.13569v1 not attempted; records[binary-tree-minors-in-bipartite-doubles].links: arxiv html 1610.03766v1 not attempted",
+        "records[big-match-two-horizons].links[0].checks = {resolution:'ok', http_status:200} for pure.au.dk PDF; audit citations.notes says record marks failed but cache shows 200"
+      ],
+      "probe": "python3 enumeration of non-ok links in data/citation_verification.json and comparison with audit claims/notes",
+      "notes": "Correction: add the 4 failed Zenodo DOIs (6 mentions) and 2 arxiv html not-attempted records to the audit layer; reverse borcea's resolved/unresolved list; update big-match and guarded-forest."
+    },
+    {
+      "finding_id": "PR-08",
+      "source": "per-result-layer",
+      "original_claim": "Cross-references to citation_verification findings and flags are correct (CP-04 author mismatch, CP-06 unresolved, CP-09 duplicate links, author_mismatch flags).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Final citation_verification findings are CP-01 single-source, CP-02 outdated versions, CP-03 failing/unresolvable links, CP-04 cited-not-read, CP-05 repeated URLs, CP-06 text-only refs, CP-07 self-links, CP-08 priority inventory, CP-09 bounded novelty search. Stale references: big-match-two-horizons cites CP-06 for unresolved links (should be CP-03); binary-rota cites CP-04 for author_mismatch and CP-09 for duplicate URLs (should be CP-05); bcmp-k8-residual-index and bordered-horn-copositive-six-parrilo cite CP-09 for duplicate-URL flags (should be CP-05); b3-liminf-limsup-block-law describes an 'author_mismatch flag' that does not exist in final citation_verification (final author_overlap=['Bryant'], author_names_checked=['Bryant'] with no flag).",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "data/citation_verification.json findings IDs/titles: CP-03 'Failing or unresolvable external links', CP-05 'Repeated source URL mentions within a record', CP-06 'Text-only journal references without an identifier', CP-09 'Bounded novelty search...'",
+        "results/result-audits.json records[big-match-two-horizons] citations.notes/claims cite CP-06; records[binary-rota-basis-ranks-four-five] citations.attribution_flags cite CP-04 and CP-09; records[bcmp-k8-residual-index] notes cite CP-09; records[bordered-horn-copositive-six-parrilo] finding evidence_ref cites CP-07, CP-09",
+        "records[b3-liminf-limsup-block-law].links[1].checks.author_names_checked=['Bryant'], author_overlap=['Bryant']; record flags=[] in final data"
+      ],
+      "probe": "python3 extract CP-\\d\\d refs from result-audits JSON and compare with citation_verification findings titles; inspect b3 link checks",
+      "notes": "These are wording/reference errors only; the underlying citation observations (e.g., duplicate URLs) are mostly correct under the correct CP IDs."
+    },
+    {
+      "finding_id": "PR-09",
+      "source": "per-result-layer",
+      "original_claim": "CI status per record matches lean_static_audit: records with direct pinned success in groups 2-5 are not reported as no success/cancelled; e.g., lieb-thirring, pair-mortality, ppt-squared, mub-ten-six, harmonic-valence.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Five records omit or contradict direct pinned job success at fa9259a: lieb-thirring-sum-three (LiebThirringPair group 4 success at fa9259a; LiebThirringSum has identical-input recovered build at 00d8007 run 12 group 4), pair-mortality-rational-parameters (PairMortalityFinite group 5 success at fa9259a; PairMortalityOrbit ancestor run 10 group 4), ppt-squared-four-cptp-bridge (group 5 success at fa9259a), mub-ten-six-parity-classes (MubTenMaximum group 4 success at fa9259a; MubSixMaximum recovered at 00d8007 run 12 group 2; note says only ancestor-reused and gap says no direct HEAD success), harmonic-valence-quadratic-pencils (ColumnTwoPencil group 4 success at fa9259a; LundbergFamilyCap ancestor run 10 group 4; note says not inspected and finding says no per-record CI verification). exact-query-all-gaps and hadwiger-matching-reduction-plane-seven notes are substantively correct at record level (mixed roots / no single fully green run) but should name the successful job explicitly.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "data/lean_static_audit.json ci.coverage: lieb-thirring-sum-three [LiebThirringPair direct_pinned_success group 4 success; LiebThirringSum reuse_recovered_00d8007 run 12 group 4]; pair-mortality [PairMortalityFinite direct_pinned_success group 5; PairMortalityOrbit reuse_ancestor_direct run 10 group 4]; ppt-squared [direct_pinned_success group 5]; mub-ten-six [MubTenMaximum direct_pinned_success group 4; MubSixMaximum reuse_recovered_00d8007 run 12 group 2]; harmonic-valence [ColumnTwoPencil direct_pinned_success group 4; LundbergFamilyCap reuse_ancestor_direct run 10 group 4]",
+        "ci.summary.dispositions = {reuse_ancestor_direct:191, reuse_recovered_00d8007:6, direct_pinned_success:12, pinned_attempt_cancelled:1}; no_success_evidence=[]",
+        "All direct/recovered coverage entries have match_commits containing fa9259a13ae1a2f902e2bbe50e4909ff180f4154"
+      ],
+      "probe": "python3 mapping of ci.coverage per problem and comparison with reproducibility.ci_note and findings; inspect ci.runs for run 15 groups 2-5 success",
+      "notes": "Corrected wording: no single fully green run covers HEAD (run 15 overall cancelled due group 1), but successful jobs exist for the named roots. Also update claim[2]/[5] notes for lieb, claim[0] for binary-rota, etc."
+    },
+    {
+      "finding_id": "PR-10",
+      "source": "per-result-layer",
+      "original_claim": "binary-rota-basis-ranks-four-five and depolarizing-threshold-bracket have no successful CI build evidence (medium findings; no ancestor success; group mapping unavailable).",
+      "verdict": "REFUTED",
+      "corrected_claim": "Both roots have a successful direct group 2 build at 00d8007 in run 51430986641: binary-rota (run 12 group 2 success) and depolarizing (run 12 group 2 success), with identical input-tuple hashes to fa9259a (match_commits includes fa9259a; disposition reuse_recovered_00d8007). They lack a direct fa9259a group 1/other build and lack an overall successful run, but 'no success evidence' / 'no ancestor success' / 'group mapping unavailable' is false. Keep the caveat as no pinned-HEAD direct job and no fully green workflow run; downgrade the CI finding from medium to low and correct the record severity.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "data/lean_static_audit.json ci.coverage[problem=binary-rota-basis-ranks-four-five].disposition=reuse_recovered_00d8007; ancestor_direct={run_id:51430986641, run_number:12, sha:00d80073..., group:2}; match_commits includes fa9259a13ae1a2f902e2bbe50e4909ff180f4154",
+        "ci.coverage[problem=depolarizing-threshold-bracket] identical disposition/run/group; ci.runs[51430986641] jobs group 2 conclusion=success (group 3/1/5 failed, group 4 success)",
+        "results/chunks/chunk-03.json binary-rota finding severity medium claims no successful CI build and no ancestor success; chunk-05.json depolarizing finding medium claims group-level mixed/cancelled and mapping unavailable"
+      ],
+      "probe": "python3 inspect ci.coverage, ci.runs[51430986641] jobs, and match_commits for both records",
+      "notes": "Depolarizing also has a genuine summary partial issue (low), so its record severity should become low unless the summary omission is re-rated medium on its own. Binary-rota retains record severity medium solely because of its separate summary-overclaim finding (claim[2], medium)."
+    },
+    {
+      "finding_id": "PR-11",
+      "source": "per-result-layer",
+      "original_claim": "29 records have no per-record CI evidence / were not inspected per-record / no success evidence at pinned commit (chunks 09, 16, 19).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "All 29 records map to a successful ancestor direct build of the identical input tuple (match_commits includes fa9259a); 28 map to run 7 (7ee92fce) with groups 9/16/19 listed in notes, and harmonic-interval-value-two-count maps to run 10 (e7d8a147 group 5). Correct ci_note to 'ancestor-reused (run 7 at 7ee92fce group N; pinned run 15 cancelled overall)' (or run 10 for harmonic-interval-value-two-count), and fix findings claiming no per-record CI evidence/not inspected.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "chunk-09 (9): hyperplane-cells-circumradius (run 7 g2), harmonic-interval-value-two-count (run 10 g5, e7d8a147), harmonic-interval-value-two (run 7 g5), harmonic-interval-second-floor (run 7 g3), harmonic-interval-region (run 7 g4), harmonic-interval-unit-fraction (run 7 g3), harmonic-interval-comparable (run 7 g5), harmonic-interval-connected (run 7 g4), harmonic-valence-column-two (run 7 g5)",
+        "chunk-16 (10): sparse-moment-extensions (g4), small-noise-recovery (g2), sinkhorn-uniform-contraction (g2), spider-path-covers (g4), subdivided-trees-e-positivity (g2), stabilizer-rank-galois (g5), small-maximal-sidon-sets (g4), ssm-one-family-explicit (g3), ssm-function-composition (g3), ssm-one-family (g4) — all run 7 at 7ee92fce",
+        "chunk-19 (10): unitary-evolution-dilations (g5), weyl-divisible-not-generated (g5), wigner-dilation-bounds (g3), varopoulos-quadratic-constant (g5), volume-sampling-gap (g3), two-column-equality (g4), vertex-cover-reconfiguration-kernel (g4), vicinal-prefix-counting (g5), two-moves-on-bipartite-polytopes (g5), two-colour-rado-numbers (g2) — all run 7 at 7ee92fce",
+        "ci.coverage each has disposition reuse_ancestor_direct and match_commits includes fa9259a13ae1a2f902e2bbe50e4909ff180f4154; findings in sinkhorn-uniform-contraction (F3), small-noise-recovery (F3), spider-path-covers (F3), ssm-function-composition (F3), ssm-one-family (F3), ssm-one-family-explicit (F3), stabilizer-rank-galois (F3), subdivided-trees-e-positivity (F3), harmonic-interval-comparable (F2), and gaps in harmonic-interval-* / harmonic-valence-column-two / hyperplane-cells / small-maximal-sidon-sets repeat the stale claim"
+      ],
+      "probe": "python3 per-problem ci.coverage join vs ci_note keyword scan",
+      "notes": "No direct fa9259a build is claimed for these; the correction is that a successful identical-content ancestor build exists and is mapped per record."
+    },
+    {
+      "finding_id": "PR-12",
+      "source": "per-result-layer",
+      "original_claim": "ExactGapFamilyTwo (exact-query-all-gaps) is the only Lake root with no successful CI build; exact-query-all-gaps medium severity is justified.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "data/lean_static_audit.json ci.coverage: 210 roots — 191 reuse_ancestor_direct + 6 reuse_recovered_00d8007 + 12 direct_pinned_success + 1 pinned_attempt_cancelled; no_success_evidence=[]",
+        "the cancelled root is problems/exact-query-all-gaps/lean/ExactGapFamilyTwo (run 15 group 1, 350-minute timeout; ci.pinned_group1.conclusion=cancelled; basepackg5_seconds=5096; baseh4_started=true)",
+        "exact-query-all-gaps other roots: ExactQueryAllGaps direct_pinned_success group 4; ExactUnbalanceEight reuse_ancestor_direct run 7 group 1; match_commits includes fa9259a",
+        "ci.summary: direct_pinned=12; ancestor_direct=209; no_success_evidence=[]"
+      ],
+      "probe": "python3 inspect ci.coverage, ci.summary, ci.runs[51438228280] and ci.pinned_group1",
+      "notes": "Per-record CI accounting: 12 records have a direct_pinned_success root; 3 records rely solely on a 00d8007 recovered root (binary-rota, depolarizing, hamiltonian-cayley-p-times-two); 187 records have only ancestor-reused roots; all 202 records have at least one successful root; only the ExactGapFamilyTwo root inside exact-query-all-gaps lacks any success evidence."
+    },
+    {
+      "finding_id": "PR-13",
+      "source": "per-result-layer",
+      "original_claim": "Summary accuracy is 191 match / 11 partial; all 11 partial findings are substantiated; no material missed mismatch among claimed matches.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "11 partial IDs verified against data/records summaries and fresh READMEs: binary-rota-basis-ranks-four-five (README:1,3,36 conditional reduction/settle wording), bipartite-three-moves (README:3,12-13,19 roof/zigzag tests vs summary interval/greatest-feasible-set), chebyshev-center-regularization (README:17 Theorem 2 requires Lambda scaled projection), cone-filtrations-general (README:3,19 supported+nonnegative), depolarizing-threshold-bracket (README:1,19,45-46 headline Theorem 1 bracket omitted), exact-query-unbalance-four (README:22 R(4,0,2),R(6,0,3),R(8,0,4) vs eight-variable only), foguel-hankel-car-bound (README:3,13 l2-contractive vs summary row-bounded), g1-absolute-stability-interval (README:42 window-5 360-permutation certificate vs summary full-block), lieb-thirring-sum-three (README:9-10,19,33,39,59-60 subsidiary Propositions vs conditional Theorem 1), orthonormal-bases-sharpness (README:11,15 shortest dependence/m columns vs summary m prescribed vectors and every dependence), zaremba-bound-five-powers-of-seven (README:1,9,36,63 18-result package vs Theorem 5 summary)",
+        "wigner-dilation-bounds summary includes directed-gap formula absent from README/papers.result but present in research note Theorem 3 and Lean GUEExactInterval.lean:30-31; audit note explains it and I confirmed formula consistency",
+        "hadwiger-matching-reduction-plane-seven summary says 'covering all but two' while README:44 says 'at most two' (README:25 says 'all but two'); noted as borderline wording, not material",
+        "bcmp-k1-h1 summary omits W1/W2 condition (README:14/24); lipsdp-exactness omits 'no zero rows' attainment hypothesis; orthonormal-bases-dimensions omits explicit n0 caveat; these are editorial omissions without contradiction"
+      ],
+      "probe": "python3 extraction of partial records; read README lines in /Volumes/GitVault/Local/tmp/sota-live/problems/*/README.md; compare summaries and papers.result",
+      "notes": "No change to 11 partial/191 match counts recommended. If stricter provenance is desired, wigner-dilation-bounds summary could be 'match (note-derived)' rather than change verdict; hadwiger wording could be clarified."
+    },
+    {
+      "finding_id": "PR-14",
+      "source": "per-result-layer",
+      "original_claim": "Per-record author/attribution flags and catalogue author-credit observations are consistent with data/catalogue.json and data/papers.json evidence maps.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "data/catalogue.json authors maps 169 names to 132 distinct problem IDs; data/papers.json evidence maps agree exactly on those 132 IDs; 70 records uncredited",
+        "all explicit 'no credited name / authors map empty / evidence map missing' claims checked are true: evolution-dilations, exact-mass-closure, block-jacobi-lieb-thirring, common-compact-support, bipyramid-fuglede, foguel-hankel-car-bound, drift-p-minimum-time, reachable-predecessors, real-complex-output-feedback, seidel-volume-sampling, binary-rota-basis-ranks-four-five, binary-tree-minors-in-bipartite-doubles, coatom-fiber-certificates, direct-lifts-of-flow-moves, depolarizing-threshold-bracket, sectorial-product-eigenvalues, order-convexity-of-exact-masses, affine-recovery-gap (S. Foucart credited), root-lines-grothendieck (evidence map omits S. Pokutta; catalogue authors = 5 names without Pokutta)",
+        "checked positive credit claims: cone-filtrations-general (C. Goel/S. Hess/S. Kuhlmann), coprime-density-bound (Harrington/Klein/Lowrance/Trifonov), divisible-cptp-intrinsic-time (R. Dahya), scalar-target-sdp and sharp-sdp-regularizer (S. Foucart/C. Liao), commuting-dilation-lower-bound (Gerhold/Scherer/Shalit), harmonic-valence-quadratic-pencils (E. Lundberg), tridisc-tetrablock-least-size-three (S. Pal)",
+        "citation extraction anomalies confirmed: weyl-divisible-not-generated cited_author_mentions maps 'Davalos, Ziman and Pineda' to arXiv:2009.06666v3 instead of 1812.11437v4; affine-recovery-gap cited_author_mentions=[] despite S. Foucart; threshold-entropy-product-measures and word-hankel-rank-one mention no authors; root-lines-grothendieck cited_author_mentions maps Designolle/Vertesi/Pokutta to 2611.22893v1 instead of 2409.03739v4 (not noted in audit)",
+        "harmonic-valence-quadratic-pencils README:11 contains literal 'SOTA PROJECT' placeholder; audit's unsupported attribution finding confirmed"
+      ],
+      "probe": "python3 rebuild author/evidence maps from data/catalogue.json and data/papers.json; compare to audit attribution_flags and README text",
+      "notes": "Only 28 audit records mention attribution maps/CI-04 and 17 of the 70 uncredited records are called out per record; the global CI-04 finding covers the rest. This is a per-record coverage limitation, not a false claim."
+    },
+    {
+      "finding_id": "PR-15",
+      "source": "per-result-layer",
+      "original_claim": "All 1270 README declaration links per record match data/lean_static_audit.json readme_links: declaration_links == links_checked == link_count and broken_links empty.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "data/lean_static_audit.json readme_links.totals: found=1270, links=1270, kind_theorem=1207, kind_def=61, kind_abbrev=1, kind_lemma=1, problems=202, problems_zero_links=0, mismatches=0, no_declaration=0",
+        "sum of result-audits lean.declaration_links=1270 and links_checked=1270; broken_links total=0; per-problem audits match per_problem link_count and all 1270 per_problem links have exists/line_ok/found true and body_has_sorry false",
+        "all 202 records have declaration_links > 0 and match their chunk JSON"
+      ],
+      "probe": "python3 comparison of results/result-audits.json lean fields to data/lean_static_audit.json readme_links.per_problem",
+      "notes": "Note: data/lean_static_audit.json statement_files/statement_present differs from audit lean.statement_file for 28 records (audit counts non-'Statement.lean' statement files such as isoholonomic-exact-minimum ExactLengthStatement.lean); this is a heuristic difference, not a declaration-link error."
+    },
+    {
+      "finding_id": "PR-16",
+      "source": "per-result-layer",
+      "original_claim": "Claim-verdict overclaim/unsupported findings are limited to 2 overclaim (binary-rota, graph-complement-nu) and 1 unsupported (harmonic-valence-quadratic-pencils); no other overclaims were missed.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "recomputed claim verdicts: 2 overclaim (binary-rota claim[2] catalogue summary; graph-complement-nu claim[2] 'We settle' priority), 1 unsupported (harmonic-valence claim[2] SOTA PROJECT); priority_claims.assessment overclaim only graph-complement-nu; unsupported attribution only harmonic-valence",
+        "README confirmations in fresh clone: binary-rota README:3,12,36,61 expressly calls rank five a reduction with DoublyOccupiedStatement/SinglyOccupiedStatement as def hypotheses; graph-complement-nu README:3 vs 17,27 discloses Hall one-line derivation and Holden prior; harmonic-valence README:11 literal 'SOTA PROJECT'; lean/RotaBinary/OccupancySplit.lean:41,50 defines both statements as Prop and :60/:79 assume them as arguments",
+        "keyword scan of all 202 READMEs/priority sentences found other strong verbs ('we settle', 'we answer', 'first') but each is scoped/credit-disclosed; tree-cover-degeneracy summary and README disclose Bozeman/Hall connected-case consequence; borsuk-projectors-eleven discloses earlier certification; seidel-volume-sampling credits Holden lower bound"
+      ],
+      "probe": "python3 enumerate claim verdicts and priority_claims; grep fresh clone README/Lean lines; keyword scan for unhedged priority terms",
+      "notes": "No additional overclaim/unsupported claim verdicts recommended; borderline summary wording issues are captured under PR-13. harmonic-valence's claim could alternatively be labelled not-assessable rather than unsupported, but the placeholder attribution is unsupported by any resolvable source."
+    },
+    {
+      "finding_id": "PR-17",
+      "source": "per-result-layer",
+      "original_claim": "Record severity calibration is correct for the 8 medium-severity records and 16 minor_issues records, including ExactGapFamilyTwo/depolarizing/lieb-thirring/binary-rota.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Calibration has two missed medium findings and two over-severe CI findings: (1) harmonic-interval-value-two-count was first added 2026-12-21 at b520eda, withdrawn at e18ec6c and re-added at fa9259a; its audit finding is only info, while borcea/casas/bordered have the same finding as medium -> upgrade to medium. (2) ppt-squared-four-cptp-bridge has the same withdrawal history but no provenance finding -> add medium finding. (3) lieb-thirring-sum-three and depolarizing-threshold-bracket medium CI findings are refuted by successful build evidence (PR-09/PR-10) -> downgrade to low; with their remaining summary/citation issues their record severity becomes low under the audit's own calibration. (4) binary-rota's CI medium finding should be low, but record severity remains medium because of its separate summary-overclaim finding (medium). (5) exact-query-all-gaps medium severity for ExactGapFamilyTwo is confirmed (PR-12). Under these patches the record severity totals remain 52 info / 142 low / 8 medium but the medium set changes: remove lieb-thirring and depolarizing; add harmonic-interval-value-two-count and ppt-squared-four-cptp-bridge; medium set = binary-rota, exact-query-all-gaps, harmonic-valence-quadratic-pencils, borcea, casas, bordered, harmonic-interval-value-two-count, ppt-squared-four-cptp-bridge.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "data/records publication_history: 5 records first_added b520eda 2026-12-21, present_at {b520eda:true,e18ec6c:false,00d80073:false,fa9259a:true}: borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, ppt-squared-four-cptp-bridge; catalogue_integrity CI-02 and cross_result_audit XR-03 confirm 5 withdrawn/re-added records",
+        "results/chunks/chunk-09.json harmonic-interval-value-two-count finding is info ('Publication history shows ... withdrawn and re-added ... no content contradiction found'); chunk-13.json ppt-squared has no provenance finding",
+        "data/lean_static_audit.json coverage proves lieb/depolarizing/binary-rota CI success; lieb and depolarizing record severity medium is held only by medium CI finding",
+        "record severity distribution current {info:52,low:142,medium:8}; 16 minor_issues; after four swaps totals unchanged, medium membership corrected"
+      ],
+      "probe": "python3 check publication_history for b520eda/e18ec6c/fa9259a; inspect findings severity for 16 minor_issues and 8 medium records; compare ci.coverage",
+      "notes": "Finding-level counts after patches: lieb medium->low, depolarizing medium->low, binary-rota CI medium->low, harmonic-interval-value-two-count provenance info->medium, plus new medium ppt provenance finding; findings total 788, severities {info:488, low:292, medium:8} (from currently 787: {info:489, low:289, medium:9})."
+    },
+    {
+      "finding_id": "PR-18",
+      "source": "per-result-layer",
+      "original_claim": "Chunk Markdown tables and result-audits.md match chunk JSON row counts/verdict/severity/confidence.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "all 20 chunk Markdown files parsed: row counts 11,11,10... sum 202 equal JSON; id order matches; verdict strings match after underscore-to-hyphen normalization; severity/confidence match all 202",
+        "one_line differs only by punctuation/Unicode in 3 rows: chunk-08 graph-complement-nu double vs single quotes, chunk-17 switched-minimal-realization hyphen vs en dash, chunk-17 tetrablock-parrott-four-by-four 4x4 vs 4×4",
+        "heading format varies (some lack '— N records' but row tables have exact counts); chunk-05/07/18 narrative accurately describe summary partials even when word 'partial' is absent"
+      ],
+      "probe": "python3 parse Markdown tables in results/chunks/chunk-*.md and compare to chunk JSON; heading regex check",
+      "notes": "Stale citation/CI narrative in Markdown is covered by PR-05/06/09/11; table-level data matches JSON."
+    },
+    {
+      "finding_id": "PR-19",
+      "source": "per-result-layer",
+      "original_claim": "result-flags.json is a faithful consolidated derivative of result-audits.json and all 202 flags records are present.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "result-flags.meta == result-audits.meta exactly; 202 flag records; 0 field diffs across id,title,field,audit_verdict,severity,confidence,one_line,findings,gaps,next_check,chunk"
+      ],
+      "probe": "python3 deep comparison result-audits.json vs result-flags.json",
+      "notes": "Inherits the same underlying stale per-record notes and underscore/hyphen label issue; no independent flags errors."
+    },
+    {
+      "finding_id": "PR-20",
+      "source": "per-result-layer",
+      "original_claim": "All 202 records' declaration-link/statement metadata, summary-accuracy notes, claim/finding minimums, and core method IDs obey the schema rules.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "all 20 chunks methods_applied contain the 7 core methods; every finding method_ids nonempty and all values in core_methods; no unknown method IDs (counts 232-343 per method)",
+        "every record has >=1 claim (min 3, max 8) and >=1 finding (min 3, max 7); every summary_accuracy.notes, lean.notes, citations.notes, reproducibility.notes, gaps, next_check nonempty; all dates and titles/fields match data/records",
+        "all claim verdicts/evidence_types/severities and finding severities/confidences are in AUDIT_SCHEMA enums except the separate citation.kinds issue in PR-03"
+      ],
+      "probe": "python3 schema validation over results/result-audits.json and results/chunks/chunk-*.json",
+      "notes": "The consolidate_results.py meta.validation PASS is accurate for the checks it performs, but incomplete (see PR-03/PR-04)."
+    }
+  ],
+  "errors_found": [
+    {
+      "error_id": "RT-PER-01",
+      "finding_ids": ["PR-05"],
+      "error": "Per-result audit chunks and consolidated result-audits.json claim citation link resolution was 'not attempted' for 117 records, while the final citation_verification.json resolves 352/360 scholarly link mentions (ok 352, failed 6, not_attempted 2) and 53/53 other-URL mentions (42 unique URLs: 41 2xx, 1 3xx). 114 records have zero remaining not-attempted links and are stale; 3 are partly correct.",
+      "correction": "Replace stale 'not attempted' blanket text with final per-record link status. 114 stale records by chunk: chunk-03 block-jacobi-lieb-thirring; chunk-04 casas-alvero-support-f1; chunk-05 all 10 (coatom-fiber-certificates, common-compact-support, commuting-dilation-lower-bound, cone-filtrations-general, copositive-hierarchy-strictness, coprime-density-bound, cyclic-sign-ppt-squared-four, depolarizing-threshold-bracket, direct-lifts-of-flow-moves, divisible-cptp-intrinsic-time); chunk-06 8 (dominated-competitive-spectral-radius, dual-mean-value-two-critical, e8-classical-bound, equiangular-seventh-triangle-free, evolution-dilations, exact-detours, exact-mass-closure, exact-query-unbalance-eight); chunk-07 all 10 (exact-query-unbalance-five/four/seven/six, five-point-fuglede, fixed-signal-realization, foguel-hankel-car-bound, four-point-fuglede, frozen-semigroup-products, g1-absolute-stability-interval); chunk-08 9 (g1-stability-and-zames-falb, gaussian-line-coprime-mappings, gaussian-ridge-approximation, golomb-ruler-distribution, graph-complement-nu, hadwiger-matching-reduction-plane-seven, hamiltonian-cayley-p-times-two, harmonic-cubic-chebyshev-four/ratio); chunk-10 all 10 (inexact-gradient-worst-case, isoholonomic-exact-minimum/mixed-tightness, kalman-discrete-period-three, kippenhahn-seven-irreducible-pair, kochen-specker-measure, kuramoto-four-cluster-saddle, laplacian-signed-forts, lattice-irreducible-transference, lieb-thirring-sum-three); chunk-11 9 (lipsdp-exactness, matrix-completion-threshold, matrix-moments-crossed-lines/least-rank, metzler-reachable-reduction, mub-ten-six-parity-classes, nuclear-bias-dimension/pairs, odd-coefficient-lehmer-constant); chunk-12 all 10 (oja-subspace-tracking, order-convexity-of-exact-masses, orthonormal-bases-dimensions/sharpness/spark, pair-mortality-rational-parameters, partition-polytope-diameter/distances, passive-projection-products, path-cover-route-search); chunk-13 all 10 (pauli-layer-t-count, pentablock-rational-dilation, pointwise-noise-multipliers, polyak-target-misspecification, positive-polynomial-adiabatic-reductions, positive-realization-order, posterior-compression-regret, power-domination-reconstruction, ppt-squared-four-cptp-bridge, prescribed-rates-range); chunk-15 9 (reachable-predecessors, real-complex-output-feedback, ridge-depth-separation, root-lines-grothendieck, scalar-target-sdp, sector-two-by-two-constant, sectorial-product-eigenvalues, seidel-volume-sampling, sharp-sdp-regularizer); chunk-16 all 10 (sinkhorn-uniform-contraction, small-maximal-sidon-sets, small-noise-recovery, sparse-moment-extensions, spider-path-covers, ssm-function-composition/one-family/one-family-explicit, stabilizer-rank-galois, subdivided-trees-e-positivity); chunk-19 all 10 (two-colour-rado-numbers, two-column-equality, two-moves-on-bipartite-polytopes, unitary-evolution-dilations, varopoulos-quadratic-constant, vertex-cover-reconfiguration-kernel, vicinal-prefix-counting, volume-sampling-gap, weyl-divisible-not-generated, wigner-dilation-bounds); chunk-20 7 (wilmshurst-column-two-excess, witsenhausen-cheap-control-rate, witte-pgroup-hamiltonian, zames-falb-discrete-no-multiplier, zaremba-bound-five-powers-of-seven/ten, zero-diagonal-two-paving). Keep 'full text not compared' caveats; final link resolution is metadata/HTTP only.",
+      "impact": "Audit-layer citation evidence is misleading across 114/202 records (14 chunk JSON files and repeated Markdown summaries); no headline conclusion changes, but readers would wrongly think most external links were never resolved.",
+      "evidence": [
+        "data/citation_verification.json summary.scholarly_resolution={ok:352,failed:6,not_attempted:2}; summary.status_unique_urls={2xx:41,3xx:1}; all link resolution counts {ok:405,failed:6,not attempted:5} over 416 mentions",
+        "results/chunks/chunk-05.md:20, chunk-07.md:26, chunk-10.md:27, chunk-13.md:20, chunk-16.md:28, chunk-18.md:26, chunk-19.md:39 stale blanket claims",
+        "results/chunks/chunk-05.json..chunk-20.json record notes/claims/findings scanned for 'not attempted'"
+      ],
+      "probe": "python3 regex scan over results/result-audits.json / chunks and join to citation_verification.json per-record link checks"
+    },
+    {
+      "error_id": "RT-PER-02",
+      "finding_ids": ["PR-06"],
+      "error": "Specific 'unresolved/HTTP 429/failed' link claims are stale for 11 records (triangular-two-paving, triangular-two-paving-limit, affine-recovery-gap, arborescence-exchange-distances, b3-liminf-limsup-block-law, b3-lower-limit, aliquot-smooth-totients, chowla-cosine-doubling, borsuk-projectors-eleven, chebyshev-center-regularization, casas-alvero-support-f1; plus big-match-two-horizons noted in PR-07, and borcea/binary-rota status inversions in RT-PER-03), including triangular-two-paving DOI 10.7153/oam-04-17 (final ok Crossref), affine-recovery-gap Foucart PDF (ok 200), arborescence DOI (ok), b3/aliquot erdosproblems pages (200), chowla 510+GitHub repo (200), borsuk six links (200), chebyshev-center TruReTuring dossier (200), casas five links (all ok).",
+      "correction": "Update these records to final link statuses; see PR-06 corrected_claim for exact per-record links. Chunk-18.md:27 must remove the cached 429 claim; chunk-04.md 'Citations — mostly resolved' table is wrong for borcea (5/6 ok, Li failed), casas (5/5), borsuk (6/6), chowla (4/4), chebyshev (3/3). Keep full-text comparison caveats.",
+      "impact": "Citation provenance/priority confidence and record one_line summaries overstate link failures; citation link resolution section of chunk-04/18 Markdown is inaccurate.",
+      "evidence": [
+        "data/citation_verification.json link checks for triangular-two-paving (DOI ok), affine-recovery-gap (http 200), arborescence-exchange-distances (DOI ok), b3-liminf/b3-lower/aliquot/chowla/borsuk/chebyshev-center/casas",
+        "data/citation_cache.json doi['10.7153/oam-04-17']={ok:true, title:'Paving small matrices and the Kadison-Singer extension problem', authors:['Gary Weiss','Vrej Zarikian'], year:2010}; http['https://foucart.github.io/publi/OR_Multivalued_v_final.pdf']={ok:true,status:200}"
+      ],
+      "probe": "python3 compare each audit unresolved statement to data/citation_verification.json records links"
+    },
+    {
+      "error_id": "RT-PER-03",
+      "finding_ids": ["PR-07"],
+      "error": "Actual final unresolved links are misreported or omitted: borcea reverses 5 ok / 1 failed (audit claims Li 25252842 resolved and Schubr/2 repos unresolved); binary-rota says both Zenodo DOIs resolved while Correia 24865975 failed 3x; exact-query-all-gaps and inexact-gradient say resolution not attempted while Zenodo 23509172 and 23539836 failed; guarded-forest says PMLR failed while PMLR is 200 (only arxiv html 2610.13569v1 not attempted).",
+      "correction": "Correct resolved/unresolved lists to final statuses: failed DOIs are 10.5281/zenodo.24865975 (binary-rota, 3 mentions), 25252842 (borcea), 23509172 (exact-query-all-gaps), 23539836 (inexact-gradient-worst-case); not attempted arxiv html 1610.03766v1 (binary-tree-minors, correct) and 2610.13569v1 (guarded-forest); 3 self links not attempted. All other record links are ok. Update affected claims/findings/gaps.",
+      "impact": "Four genuinely unresolved scholarly DOIs (6 mentions) are hidden or inverted, while fully reachable links are flagged as failed; this is the most material citation evidence error in the per-result layer.",
+      "evidence": [
+        "data/citation_verification.json records[borcea-one-variance-degree-four].links[3] failed HTTP 429; links[1],[2],[5] ok 200",
+        "records[binary-rota-basis-ranks-four-five].links[0],[3],[9] failed; records[exact-query-all-gaps].links[9] failed; records[inexact-gradient-worst-case].links[2] failed",
+        "records[guarded-forest-certificates].links: pmlr 200, arxiv html not attempted; records[binary-tree-minors-in-bipartite-doubles].links[0] not attempted"
+      ],
+      "probe": "python3 filter data/citation_verification.json links for resolution != 'ok' and inspect records"
+    },
+    {
+      "error_id": "RT-PER-04",
+      "finding_ids": ["PR-09"],
+      "error": "Direct pinned-HEAD CI successes are omitted or contradicted in five records: lieb-thirring-sum-three, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge, mub-ten-six-parity-classes, harmonic-valence-quadratic-pencils. Examples: ci_note='no success evidence' for pair/ppt; 'ancestor-reused' for mub; 'not inspected' for harmonic-valence; lieb medium finding claims no successful CI build.",
+      "correction": "Use ci.coverage: lieb-thirring LiebThirringPair direct_pinned_success group 4 (LiebThirringSum recovered 00d8007 run 12 group 4); pair-mortality PairMortalityFinite direct_pinned_success group 5 (Orbit ancestor run 10 group 4); ppt-squared group 5 direct_pinned_success; mub-ten-six MubTenMaximum direct_pinned_success group 4 (MubSixMaximum recovered run 12 group 2); harmonic-valence ColumnTwoPencil direct_pinned_success group 4 (LundbergFamilyCap ancestor run 10 group 4). Overall run 51438228280 remains cancelled (group 1), but job groups 2-5 succeeded.",
+      "impact": "Five records' reproducibility/CI verdicts and findings wrong; lieb and ppt conclusions materially overstate absence of CI evidence. exact-query-all-gaps and hadwiger notes need only clarify job-level success.",
+      "evidence": [
+        "data/lean_static_audit.json ci.coverage entries for the five records (disposition direct_pinned_success, pinned_group 4/5, pinned_job_conclusion success, match_commits include fa9259a)",
+        "ci.runs[51438228280]: Build proof projects groups 2,3,4,5 conclusion=success; group 1 cancelled"
+      ],
+      "probe": "python3 compare ci.coverage per problem with ci_note/finding text"
+    },
+    {
+      "error_id": "RT-PER-05",
+      "finding_ids": ["PR-10"],
+      "error": "binary-rota-basis-ranks-four-five and depolarizing-threshold-bracket are claimed to have 'no success evidence' / 'no confirmed successful CI run' / 'no ancestor success' / 'group-level mapping unavailable'; both actually have a successful direct group 2 build at 00d8007 (run 12) on an identical input tuple to fa9259a.",
+      "correction": "Change ci_note to 'reuse_recovered_00d8007: direct run 12 group 2 success at 00d8007; identical inputs at fa9259a; no pinned-HEAD direct group and no overall green run'. Downgrade the medium CI findings to low (depolarizing record severity low; binary-rota record remains medium solely for summary overclaim).",
+      "impact": "Corrects two medium-severity findings and the CI conclusion for two records; removes false claim of no build evidence.",
+      "evidence": [
+        "data/lean_static_audit.json ci.coverage[problem=...] disposition=reuse_recovered_00d8007; ancestor_direct={run_id:51430986641, run_number:12, sha:00d80073..., group:2}; match_commits includes fa9259a",
+        "ci.runs[51430986641] jobs: group 2 success; overall conclusion failure"
+      ],
+      "probe": "python3 inspect coverage and run jobs for both problems"
+    },
+    {
+      "error_id": "RT-PER-06",
+      "finding_ids": ["PR-11"],
+      "error": "29 records in chunks 09/16/19 report 'no per-record CI evidence', 'not inspected per-record', or 'no success evidence at pinned commit', although ci.coverage maps them to successful identical-input ancestor builds (run 7 7ee92fce for 28; run 10 e7d8a147 for harmonic-interval-value-two-count). Findings/gaps in at least 15 records repeat the false claim.",
+      "correction": "Set ci_note/findings to ancestor-reused with exact run/group (list in PR-11 evidence): chunk-09 nine (hyperplane-cells-circumradius g2, harmonic-interval-value-two-count run10 g5, harmonic-interval-value-two g5, second-floor g3, region g4, unit-fraction g3, comparable g5, connected g4, valence-column-two g5); chunk-16 ten (sparse-moment-extensions g4, small-noise-recovery g2, sinkhorn-uniform-contraction g2, spider-path-covers g4, subdivided-trees-e-positivity g2, stabilizer-rank-galois g5, small-maximal-sidon-sets g4, ssm-one-family-explicit g3, ssm-function-composition g3, ssm-one-family g4); chunk-19 ten (unitary-evolution-dilations g5, weyl-divisible-not-generated g5, wigner-dilation-bounds g3, varopoulos-quadratic-constant g5, volume-sampling-gap g3, two-column-equality g4, vertex-cover-reconfiguration-kernel g4, vicinal-prefix-counting g5, two-moves-on-bipartite-polytopes g5, two-colour-rado-numbers g2). Also fix findings in sinkhorn-uniform-contraction F3, small-noise-recovery F3, spider-path-covers F3, ssm-function-composition F3, ssm-one-family F3, ssm-one-family-explicit F3, stabilizer-rank-galois F3, subdivided-trees-e-positivity F3, harmonic-interval-comparable F2 and gaps in harmonic-interval-* / harmonic-valence-column-two / hyperplane-cells-circumradius / small-maximal-sidon-sets.",
+      "impact": "29 records understate CI provenance; 15 findings state a false absence of per-record evidence. Does not change mathematical verdicts but undermines reproducibility audit.",
+      "evidence": [
+        "data/lean_static_audit.json ci.coverage each problem disposition=reuse_ancestor_direct with ancestor_direct run_number 7 (or 10 for harmonic-interval-value-two-count) and match_commits including fa9259a",
+        "results/chunks/chunk-09.json, chunk-16.json, chunk-19.json ci_note texts"
+      ],
+      "probe": "python3 per-problem coverage vs ci_note/findings keyword scan"
+    },
+    {
+      "error_id": "RT-PER-07",
+      "finding_ids": ["PR-17"],
+      "error": "Publication-withdrawal provenance is under-rated in harmonic-interval-value-two-count (finding info, record severity low) and entirely absent from ppt-squared-four-cptp-bridge, although both were first added 2026-12-21 at b520eda, withdrawn at e18ec6c, and re-added at fa9259a, the same history rated medium in borcea, casas-alvero, bordered-horn (catalogue_integrity CI-02 and cross_result_audit XR-03 list all five).",
+      "correction": "Upgrade harmonic-interval-value-two-count provenance finding info -> medium and record severity low -> medium; add a medium provenance finding to ppt-squared-four-cptp-bridge and raise its record severity low -> medium. List of five withdrawn/re-added records: borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, ppt-squared-four-cptp-bridge. With the paired CI downgrades below and adding one new finding, finding totals become 788: {info:488, low:292, medium:8} (currently 787: {info:489, low:289, medium:9}).",
+      "impact": "Adds two medium findings (one upgraded info->medium and one new medium; total findings 788; medium findings 8 after paired CI downgrades) and changes medium-set membership; keeps record severity total at 8 after paired CI downgrades.",
+      "evidence": [
+        "data/records/{harmonic-interval-value-two-count,ppt-squared-four-cptp-bridge}.json publication_history: first_added_commit b520eda, first_added_date 2026-12-21, present_at b520eda true / e18ec6c false / 00d80073 false / fa9259a true, commits_touching 3",
+        "data/catalogue_integrity.json CI-02 detail; data/cross_result_audit.json XR-03 detail",
+        "results/result-audits.json chunks chunk-09 and chunk-13 findings for these records"
+      ],
+      "probe": "python3 inspect publication_history and findings severity across all five records"
+    },
+    {
+      "error_id": "RT-PER-08",
+      "finding_ids": ["PR-10", "PR-17"],
+      "error": "Medium CI findings for lieb-thirring-sum-three and depolarizing-threshold-bracket are unsupported by coverage (CI builds exist), and binary-rota's medium CI finding is similarly wrong; exact-query-all-gaps medium remains valid. Keeping these record severities medium would misclassify failed vs successful Lean builds.",
+      "correction": "Downgrade lieb-thirring and depolarizing record severity medium -> low (their remaining issues are low summary/citation caveats; if the summary omission is deliberately rated medium, state that reason explicitly). Downgrade binary-rota CI finding medium -> low but keep record severity medium for its separate summary-overclaim finding. Keep exact-query-all-gaps medium for ExactGapFamilyTwo. Net record severity totals after paired swaps remain {info:52,low:142,medium:8} with corrected medium set in PR-17; findings severities change accordingly (see PR-17 notes).",
+      "impact": "Corrects medium-severity classification and prevents readers from treating successful builds as unverified.",
+      "evidence": [
+        "data/lean_static_audit.json ci.coverage for lieb/depolarizing/binary-rota/exact-query-all-gaps",
+        "results/result-audits.json record severity fields and findings severity for these IDs"
+      ],
+      "probe": "python3 compare record/finding severity against coverage disposition and findings text"
+    },
+    {
+      "error_id": "RT-PER-09",
+      "finding_ids": ["PR-03"],
+      "error": "Schema/output inconsistencies pass meta.validation: big-match-two-horizons has invalid citation kind 'publisher'; 14 records have severity info while findings/claims include low; 4 supported records carry low severity/findings; 4 records' citations.not_read_mentions disagree with citation_verification cited_not_read counts; underscore/hyphen labels differ between records and meta/Markdown.",
+      "correction": "Change big-match-two-horizons citations.kinds to ['url'] (schema enum arxiv|doi|url|book|none) or extend schema; reconcile severity rule (raise the 14 record severities info->low or downgrade their low findings/claims to info); decide bcmp-k5/k6/k7/k8 as supported_with_caveats (supported 28->24, swc 158->162) or set their low findings to info; recompute citations.not_read_mentions for pentablock-rational-dilation (1->2), barycenter-support-three (2->1), polyak-target-misspecification (0->1), witte-pgroup-hamiltonian (2->4); normalize labels to underscore or hyphen consistently in meta, records, and Markdown.",
+      "impact": "Schema validation PASS is overbroad; counts/labels are internally inconsistent across machine and human outputs; no mathematical claim changes.",
+      "evidence": [
+        "results/result-audits.json meta.validation.errors=[], warnings=[]",
+        "results/AUDIT_SCHEMA.md citation kinds enum and 'severity is highest material issue' rule",
+        "scripts/consolidate_results.py validation only checks selected fields and doesn't validate citation kinds/severity coherence"
+      ],
+      "probe": "python3 enum/coherence/count validation over results/result-audits.json"
+    },
+    {
+      "error_id": "RT-PER-10",
+      "finding_ids": ["PR-04"],
+      "error": "results/result-audits.md 'Records with material issues' table is empty (placeholder row) despite 16 minor_issues and 8 medium-severity records; generator compares hyphen-normalized verdict to underscore literals.",
+      "correction": "Fix scripts/consolidate_results.py:320 to compare against {'material-issues','minor-issues'} (and optionally include severity medium), regenerate result-audits.md; expected table rows: 16 minor_issues (foguel-hankel-car-bound, cone-filtrations-general, orthonormal-bases-dimensions, orthonormal-bases-spark, orthonormal-bases-sharpness, pair-mortality-rational-parameters, path-cover-route-search, graph-complement-nu, partition-polytope-distances, bipartite-three-moves, arborescence-exchange-distances, partition-polytope-diameter, depolarizing-threshold-bracket, exact-query-unbalance-eight, zaremba-bound-five-powers-of-seven, harmonic-valence-quadratic-pencils) or 22 rows if medium-severity supported_with_caveats records are also intended.",
+      "impact": "Human-facing summary hides all minor-issue records; mismatch with JSON despite validation PASS.",
+      "evidence": [
+        "results/result-audits.md:33-37",
+        "scripts/consolidate_results.py:320"
+      ],
+      "probe": "inspected Markdown line 33-37 and generator condition"
+    },
+    {
+      "error_id": "RT-PER-11",
+      "finding_ids": ["PR-08"],
+      "error": "Stale citation finding/flag references: big-match cites CP-06 (text-only refs) instead of CP-03 (failing links); binary-rota cites CP-04 author_mismatch and CP-09 duplicate URLs; bcmp-k8 and bordered cite CP-09 for duplicate links; b3-liminf cites a nonexistent author_mismatch flag (final author_overlap only).",
+      "correction": "Update CP references: big-match CP-06 -> CP-03; binary-rota CP-04 author_mismatch -> use final author_overlap/no flag, CP-09 -> CP-05; bcmp-k8 CP-09 -> CP-05; bordered CP-09 -> CP-05; b3-liminf rewrite to final author_overlap=['Bryant']/author_names_checked=['Bryant'] without claiming a flag. Also note citation cache/verification final flags are duplicate_link 45, unresolved 6, outdated_version 3, redirect 2.",
+      "impact": "Wording/reference errors only; no conclusion changes but citation traceability improves.",
+      "evidence": [
+        "data/citation_verification.json findings CP-03..CP-09 titles",
+        "data/citation_verification.json record flags counts; b3 link author_overlap",
+        "results/result-audits.json records big-match-two-horizons, binary-rota-basis-ranks-four-five, bcmp-k8-residual-index, bordered-horn-copositive-six-parrilo, b3-liminf-limsup-block-law"
+      ],
+      "probe": "python3 CP-ID extraction and comparison to citation_verification"
+    },
+    {
+      "error_id": "RT-PER-12",
+      "finding_ids": ["PR-03"],
+      "error": "The audit layer does not state the corrected citation/CI counts in one place; meta lacks citation/CI rollups, and several per-record citations.count_external values differ in definition from citation_verification n_external/n_scholarly (11 records).",
+      "correction": "Add/report canonical final counts: scholarly 352 ok / 6 failed / 2 not attempted of 360 mentions; other URLs 52 2xx + 1 3xx of 53 mentions (42 unique URLs: 41 2xx + 1 3xx); CI 210 roots = 191 ancestor + 6 recovered + 12 direct + 1 cancelled, 209/210 roots with success evidence; per-record 12 direct, 3 recovered-only, 187 ancestor-only, 1 mixed cancelled root inside exact-query-all-gaps. Define count_external (link mentions vs unique scholarly URLs) in AUDIT_SCHEMA and normalize the 11 differing records (tridisc, g1-stability, pair-mortality, bcmp-k12, order-convexity, orthonormal-bases x3, path-cover, partition-polytope x2).",
+      "impact": "Improves reproducibility and prevents reinterpretation of counts; no claim verdict changes.",
+      "evidence": [
+        "data/citation_verification.json summary.scholarly_resolution/status counts",
+        "data/lean_static_audit.json ci.summary.dispositions/direct_runs",
+        "results/result-audits.json citations.count_external vs citation_verification n_external for 11 records"
+      ],
+      "probe": "python3 count comparison and summary rollups"
+    }
+  ],
+  "coverage": {
+    "assigned_findings": 202,
+    "checked": 202,
+    "confirmed": 58,
+    "corrected": 144,
+    "refuted": 0,
+    "plausible": 0,
+    "unverified": 0,
+    "duplicate": 0
+  },
+  "limitations": [
+    "Mathematical proof validity was not re-proved; Lean kernel builds and #print axioms were not run (static audit only, as stated in the layer).",
+    "Citation resolution checks metadata/HTTP only; quoted passages and source theorem wording remain unread/uncompared even where links now resolve.",
+    "statement_file differs from lean_static_audit inventory statement_present for 28 records (audit recognizes non-'Statement.lean' statement files such as isoholonomic-exact-minimum ExactLengthStatement.lean); treated as heuristic difference, not error.",
+    "The record-level coverage counts treat any record with a stale citation/CI note, schema inconsistency, or severity change as 'corrected' (144) and all others as confirmed (58); the claims_checked verdict counts are separate (10 CONFIRMED, 9 CORRECTED, 1 REFUTED).",
+    "No live network probes were run by this part; citation/CI evidence comes from the supplied 2026-12-25 snapshots and fresh clone at fa9259a.",
+    "Some citation_verification fields (e.g., cited_not_read totals, count_external definitions) are not fully self-consistent with audit counters; exact semantics need schema clarification."
+  ],
+  "next_checks": [
+    "Regenerate results/result-audits.json, result-flags.json, result-audits.md and chunk Markdown after applying all citation/CI corrections; confirm meta.validation adds checks for citation.kinds and severity coherence.",
+    "Patch scripts/consolidate_results.py material-issues condition and rerun; verify the table lists 16 minor_issues (or 22 if medium severity included).",
+    "Recompute citations.not_read_mentions and citations.count_external against data/citation_verification.json and document the counting unit in AUDIT_SCHEMA.md.",
+    "Decide severity policy for 14 info-with-low-findings records and 4 supported-with-low records; update counts accordingly.",
+    "Verify root-lines-grothendieck derived cited_author_mentions link (Designolle/Vertesi/Pokutta assigned to 2611.22893v1 instead of 2409.03739v4) and site evidence map missing Pokutta; also check weyl-divisible metadata mislink.",
+    "If live citation/CI snapshots are refreshed, rejoin once more because the current audit layer was written before the final 01:58Z citation snapshot."
+  ]
+}

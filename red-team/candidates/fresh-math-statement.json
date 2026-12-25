@@ -1,0 +1,325 @@
+{
+  "area": "math-statement",
+  "candidates": [
+    {
+      "candidate_id": "FRESH-MATH-01",
+      "suggested_issue_title": "ExactGapFamilyTwo has no completed build at the pinned commit; qualify the every-statement Lean-checked claim",
+      "severity": "major",
+      "category": "verification",
+      "labels": ["bug", "documentation", "verification"],
+      "affected": [
+        "exact-query-all-gaps",
+        "problems/exact-query-all-gaps/README.md",
+        "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/",
+        "GitHub Actions run 51438228280 (node 159134136944)"
+      ],
+      "summary": "The problem README says the three Lean projects and every numbered statement are Lean-checked. At the pinned commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154, the only run touching the changed ExactGapFamilyTwo project was cancelled while building its heavy-module list, before the default ExactGapFamilyTwo target was built. Definition 1 in the table is explicitly labeled a conjecture and links a `def Statement : Prop` (ExactQueryAllGaps.Statement), so the literal 'every numbered statement' wording and the cancelled build leave the verification claim unsupported at this commit.",
+      "evidence": [
+        {
+          "ref": "problems/exact-query-all-gaps/README.md:7",
+          "observed": "States the note uses three Lean projects and that the Theorems proved here are each checked by the Lean kernel."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/README.md:49-53",
+          "observed": "States 'Lean proves every numbered statement of the note' and the formal-verification table labels Definition 1 as 'Conjecture 1 ... as one Lean proposition' with a link to ExactQueryAllGaps.Statement."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean:65-69",
+          "observed": "Definition 1's linked target is a proposition: `def Statement : Prop := ∀ n k l, ... IsLeast {T | ComputesExactly ...} (max (n-k) l - 1)`; it is an open-conjecture definition, not a proved theorem."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean:56-59",
+          "observed": "The family `k=2, l=n-2` target is also `def Statement : Prop := ∀ n, 6≤n → IsLeast ...`; Theorem 14 in ExactGapFamilyTwo is the conditional `statement_of_ESD_weight_one`, and no theorem proves this `Statement` unconditionally."
+        },
+        {
+          "ref": "sources/github/workflow_runs.json (run 51438228280)",
+          "observed": "head_sha=fa9259a13ae1a2f902e2bbe50e4909ff180f4154, name='Lean checked', conclusion='cancelled'."
+        },
+        {
+          "ref": "sources/github/jobs/51438228280.json (job 159134136944)",
+          "observed": "Job 'Build proof projects (group 1)' status completed, conclusion cancelled, started 2026-12-24T02:38:52Z, completed 2026-12-24T08:28:57Z."
+        },
+        {
+          "ref": "sources/github/logs/run-51438228280.log:2639,2668-2669,2690",
+          "observed": "Group 1 runs the custom heavy-module loop: 'Building ExactGapFamilyTwo.BasePackG5' (line 2639, 8733 jobs completed at line 2668), then 'Building ExactGapFamilyTwo.BaseH4' (line 2669) and finally '##[error]The operation was canceled.' (line 2690). The script's final default `lake build` after the heavy loop was never reached."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/lakefile.toml:1-2",
+          "observed": "`defaultTargets = [\"ExactGapFamilyTwo\"]`; root ExactGapFamilyTwo.lean:1-50 imports BaseH4 and many later modules, so the completed heavy-module prefix is not a completed project target."
+        },
+        {
+          "ref": "sources/github/logs/run-51438228280.log:1429 (group 4)",
+          "observed": "ExactQueryAllGaps build completed in group 4; group 1's ExactGapFamilyTwo job was the only cancelled job. Group 4 job 159134136928 concluded success."
+        }
+      ],
+      "reproduction": "In the fresh clone and audit repo: (1) grep -n 'three Lean projects\\|Theorems proved here\\|every numbered statement' problems/exact-query-all-gaps/README.md; (2) sed -n '2639,2695p' sources/github/logs/run-51438228280.log; (3) inspect sources/github/jobs/51438228280.json for job 159134136944; (4) inspect problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean:58.",
+      "expected": "README should only claim kernel-checking that is supported by a completed pinned build of all three projects, or explicitly mark ExactGapFamilyTwo as not fully built/verified at the pinned commit. The literal every-numbered-statement sentence should distinguish open-conjecture `def Statement`s (Definition 1 and the family target) from proved theorems.",
+      "actual": "README makes an unqualified Lean-checked/all-numbered-statements claim, while the pinned group-1 job for ExactGapFamilyTwo was cancelled during heavy-module compilation (BaseH4) and the root default target was not built. Definition 1 is correctly called a conjecture in its table row, but the literal 'every numbered statement' sentence does not exclude it or the family target `def Statement`.",
+      "proposed_fix": "Split/schedule the remaining ExactGapFamilyTwo heavy modules and the root target within the runner budget (or build the root target directly after heavy modules with adequate memory) so the pinned workflow succeeds; meanwhile update README lines 7 and 49 to distinguish definitions/conjectures from proved theorems and to record the current unbuilt status. Keep Definition 1's table label as a conjecture/proposition, and add the same label to the unproved family `Statement` if it is listed.",
+      "acceptance_criteria": [
+        "A pinned workflow run at the current commit has all group jobs and the default ExactGapFamilyTwo target completed successfully (or README explicitly records ExactGapFamilyTwo as unverified).",
+        "README's every-numbered-statement/Lean-checked wording is qualified so Definition 1 and the family target are clearly labeled definitions/conjectures rather than proved theorems.",
+        "The formal-verification table and badges no longer contradict the CI conclusion for this project."
+      ],
+      "confidence": "high",
+      "source_finding_ids": ["SF-03"],
+      "submit_ready": true,
+      "notes": "Prior audit SF-03/statement-faithfulness sample touched the definition issue; this candidate adds the stronger fresh CI/timing evidence from run 51438228280 at the exact pinned SHA. The observation is about build completion and wording, not evidence that the existing compiled modules are mathematically wrong. Definition 1 is explicitly called a conjecture in the table, so the main new defect is the missing full build of ExactGapFamilyTwo rather than an accusation that its Definition 1 row claims a proof."
+    },
+    {
+      "candidate_id": "FRESH-MATH-02",
+      "suggested_issue_title": "Thrackle table lists Conway's conjecture as a proved 'Theorem 1' via an unproved `def Statement`",
+      "severity": "medium",
+      "category": "statement-fidelity",
+      "labels": ["bug", "documentation", "verification"],
+      "affected": [
+        "thrackle-pattern-laws-even-eight",
+        "problems/thrackle-pattern-laws-even-eight/README.md:61-70",
+        "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean:55-56"
+      ],
+      "summary": "The README says Lean proves every numbered statement of the note, but its main declaration table labels Conway's conjecture as 'Theorem 1' and links it to `ConwayThrackle.Statement`, which is only a `def Statement : Prop`. The note's actual Theorem 1 is the three-part restriction/pullback/bicyclic result at README:36 and PDF Theorem 1, and no theorem proves `ConwayThrackle.Statement`.",
+      "evidence": [
+        {
+          "ref": "problems/thrackle-pattern-laws-even-eight/README.md:61-70",
+          "observed": "Line 61 claims 'Lean proves every numbered statement of the note'; the table row at line 67 says 'Theorem 1 | Conway's conjecture as a proposition ... | Statement.lean:55 `Statement`'; rows 68-70 then map Theorem 1(a)-(c) to `restrict`, `condK_comap`, and `bicyclic_of_card`."
+        },
+        {
+          "ref": "problems/thrackle-pattern-laws-even-eight/README.md:36",
+          "observed": "README Result Theorem 1 is actually: a thrackle restricts to subgraphs; (K) pulls back along embeddings; |E|>|V| gives two disjoint cycles, a figure-eight or a theta graph."
+        },
+        {
+          "ref": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean:52-56",
+          "observed": "The declaration is `def Statement : Prop := ∀ ... Thrackle G → Nat.card G.edgeSet ≤ Nat.card V` (only a proposition/type, no proof)."
+        },
+        {
+          "ref": "grep -rn '\\bStatement\\b' problems/thrackle-pattern-laws-even-eight/lean --include='*.lean'",
+          "observed": "The only definition is `ConwayThrackle/Statement.lean:55:def Statement`; occurrences elsewhere are imports and `Sanity.lean` examples of its hypotheses. No theorem has type `Statement` or proves the Conway inequality."
+        },
+        {
+          "ref": "problems/thrackle-pattern-laws-even-eight/thrackle-pattern-laws-even-eight.pdf (pdftotext -layout, line 54)",
+          "observed": "The note's 'Theorem 1. (a) A thrackle of G restricts to a thrackle of every subgraph G′ ≤ G...' is the restriction/pullback/bicyclic theorem, not Conway's conjecture."
+        }
+      ],
+      "reproduction": "Run: sed -n '59,71p' problems/thrackle-pattern-laws-even-eight/README.md; sed -n '52,57p' problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean; grep -rn '\\bStatement\\b' problems/thrackle-pattern-laws-even-eight/lean --include='*.lean'; pdftotext -layout problems/thrackle-pattern-laws-even-eight/thrackle-pattern-laws-even-eight.pdf - | grep -n -A2 '^Theorem 1'.",
+      "expected": "The theorem table should not present Conway's conjecture as a proved numbered theorem or as 'Theorem 1'. If the proposition is listed for context, label it as an unproved conjecture/definition outside the proved-theorem table; list the actual Theorem 1 clauses and their Lean proof terms.",
+      "actual": "Row 67 is labeled Theorem 1 and lists the unproved `def Statement`; the actual Theorem 1 rows follow at 68-70, so the numbering and proved-status labeling are inconsistent.",
+      "proposed_fix": "Remove row 67 from the proved-theorem table or relabel it 'Conway's conjecture (definition, not proved in Lean)' and place it in an unproved/context section. Update the sentence at README:61 and formalization notes to match the rewritten table; retain the Theorem 1(a)-(c) rows.",
+      "acceptance_criteria": [
+        "No table row calls Conway's conjecture 'Theorem 1' or implies the `def Statement` is proved.",
+        "The table's Theorem 1 rows match the note's Theorem 1 (restriction/pullback/bicyclic clauses).",
+        "README:61 and lean/README.md wording no longer claim every numbered statement is proved when the Conway `Statement` is unproved."
+      ],
+      "confidence": "high",
+      "source_finding_ids": ["SF-02"],
+      "submit_ready": true,
+      "notes": "Prior SF-02 flagged this; fresh evidence sharpens it: the note's Theorem 1 is the restriction/bicyclic result (PDF line 54 and README:36), while the table's line 67 mislabels the preliminary Conway proposition as Theorem 1. Row 68's `def restrict` is a proof term for existence/restriction rather than a theorem declaration, which is unproblematic by itself; the unproved Conway row is the defect. No claim that Conway's conjecture is false."
+    },
+    {
+      "candidate_id": "FRESH-MATH-03",
+      "suggested_issue_title": "Main `Statement` lacks the fixed level in two copositive-six README theorems",
+      "severity": "medium",
+      "category": "statement-fidelity",
+      "labels": ["bug", "documentation", "verification"],
+      "affected": [
+        "circulant-copositive-six-parrilo",
+        "bordered-horn-copositive-six-parrilo",
+        "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Statement.lean",
+        "problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Statement.lean"
+      ],
+      "summary": "Both READMEs display a theorem at an exact cone level (K_6^(2) for circulant, K_6^(1) for bordered Horn), but the linked main `Statement` only asserts existence of some level r. Separate declarations prove the exact level, and the `main` proofs even supply the concrete level, but the main theorem types do not.",
+      "evidence": [
+        {
+          "ref": "problems/circulant-copositive-six-parrilo/README.md:16,61,65",
+          "observed": "Theorem states `M ∈ K_6^(2)`; line 61 formally says Lean proves the some-r form; line 65 links `Extras.circulant_mem_parrilo_two` as 'The level is 2 for every such matrix'."
+        },
+        {
+          "ref": "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Statement.lean:44-46",
+          "observed": "`def Statement : Prop := ∀ M, ... → ∃ r : ℕ, M ∈ parrilo 6 r`."
+        },
+        {
+          "ref": "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Main.lean:243-249",
+          "observed": "`theorem main : Statement` proves the theorem, but the `main` proof returns `⟨2, circ6_mem_parrilo_two ...⟩`; the type drops the `2`."
+        },
+        {
+          "ref": "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Extras.lean:56-64",
+          "observed": "`theorem circulant_mem_parrilo_two ... : M ∈ parrilo 6 2` is the separate stronger theorem linked at README:65."
+        },
+        {
+          "ref": "problems/bordered-horn-copositive-six-parrilo/README.md:33,81-82",
+          "observed": "Theorem states `M_b ∈ K_6^(1)`; the table links both `main_explicit` (level one) and `main` ('Existence of a level')."
+        },
+        {
+          "ref": "problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Statement.lean:69-72",
+          "observed": "`def Statement : Prop := ∀ b, ... → ∃ r : ℕ, borderedHorn b ∈ parrilo 6 r`."
+        },
+        {
+          "ref": "problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Main.lean:16-18,32-33",
+          "observed": "`main_explicit` proves `borderedHorn b ∈ parrilo 6 1`, while `theorem main : Statement := fun b h => ⟨1, main_explicit b h⟩` has only the existential type."
+        }
+      ],
+      "reproduction": "Compare the displayed theorem lines with `Statement.lean` definitions and with the `main` theorem signatures; then check `Extras.lean` and `main_explicit` for the exact-level declarations.",
+      "expected": "A single main `Statement` should state the fixed-level theorem displayed in the README: `M ∈ parrilo 6 2` for every circulant copositive unit-diagonal matrix, and `borderedHorn b ∈ parrilo 6 1` for every copositive bordered Horn matrix. The main theorem name should then have exactly the advertised conclusion.",
+      "actual": "The main `Statement` types are existential over `r : ℕ`; the concrete levels are only in auxiliary declarations (`circulant_mem_parrilo_two`, `main_explicit`) and inside the proofs of `main`.",
+      "proposed_fix": "Change the two `Statement` definitions (and corresponding `main` declarations) to the fixed-level conclusions `M ∈ parrilo 6 2` and `borderedHorn b ∈ parrilo 6 1`; keep any some-r corollary under a separate name if needed. Update formal-verification wording to match.",
+      "acceptance_criteria": [
+        "CirculantCopositiveSix.Statement and main have type `M ∈ parrilo 6 2` for the advertised hypotheses.",
+        "BorderedHornSix.Statement and main have type `borderedHorn b ∈ parrilo 6 1` for copositive borders.",
+        "README theorem tables and formal-verification prose agree with the strengthened types."
+      ],
+      "confidence": "high",
+      "source_finding_ids": ["SF-01"],
+      "submit_ready": true,
+      "notes": "Prior SF-01 noted weakened main statements; circulant is a fresh instance. Both READMEs disclose the some-r form and link the stronger declarations, so this is a formal-statement fidelity issue, not a claim that the mathematical theorems or proofs are wrong. `bordered-horn` was in the prior sample; circulant was not."
+    },
+    {
+      "candidate_id": "FRESH-MATH-04",
+      "suggested_issue_title": "Six main `Statement` declarations omit explicit witnesses, uniqueness, or crossing-equality clauses stated in their README theorems",
+      "severity": "medium",
+      "category": "statement-fidelity",
+      "labels": ["bug", "documentation", "verification"],
+      "affected": [
+        "kalman-discrete-period-three",
+        "barycenter-support-three",
+        "switched-observability-conjecture",
+        "almost-periodic-cesaro",
+        "zames-falb-two-frequencies",
+        "subsampled-gaussian-privacy"
+      ],
+      "summary": "In these six records the README Result theorem states specific constants/witnesses, distinctness, uniqueness, or equality at the crossing point, while the main `Statement` (the type of the linked `main`/`main_crossing` theorem) is only existential/inequality form. Stronger auxiliary declarations exist in each Lean project (some linked in footers, some only in source), so the main formal statements do not match the displayed theorem as written.",
+      "evidence": [
+        {
+          "ref": "problems/kalman-discrete-period-three/README.md:15-21 vs lean/KalmanPeriodThree/Statement.lean:74-81 and Main.lean:41-46",
+          "observed": "README gives explicit φ*(x)=(73/34)min(max(x-2166,0),3774), orbit x=(2166,-4383,5940), y=(0,0,8103), u1=(-2970,1674,0,...). Statement only existentially quantifies φ, x, y, u1; `main` instantiates `phiStar`, `orbitX`, `orbitY`, `inputStar` from Orbit.lean, where explicit value lemmas live (e.g. Orbit.lean:19,31,46,51,56,64,174)."
+        },
+        {
+          "ref": "problems/barycenter-support-three/README.md:11 vs lean/BarycenterSupport/Statement.lean:44-48 and Lower.lean:113-115, Points.lean:117-130",
+          "observed": "README says there are x,y,z ∈ (R^18)^3, each with distinct points, with no 6-point barycenter. Statement has `∃ (d : ℕ) (x y z : Fin 3 → E d), ...` with no d=18 and no injectivity condition; `lower` supplies d=18 and Points.lean proves the three injectivity lemmas separately."
+        },
+        {
+          "ref": "problems/switched-observability-conjecture/README.md:9-11 vs lean/SwitchedObservability/Statement.lean:106-110 and Main.lean:437,449,594,600-604",
+          "observed": "README states two systems with exactly l=2 and l=1 and specific dimensions. Statement says `∃ p q l t S S'` and `∃ i < l` / `∀ i ≤ l` without requiring l=2 or l=1; `main` supplies the witnesses with l=2 and l=1 and dimension facts `sysA_minimal`, `sysA_tail_not_observable`, `sysB_not_minimal`."
+        },
+        {
+          "ref": "problems/almost-periodic-cesaro/README.md:13 vs lean/AlmostPeriodicCesaro/Statement.lean:67-74 and Sanity.lean:139-144",
+          "observed": "README Theorem 1 says 'there is a unique z ∈ X' with Mz=z and x-z in closure ran(M-1). Statement states only `∃ z : X, ...`; uniqueness is proved separately as `fixed_unique` in Sanity.lean:140-144, not in `Statement`."
+        },
+        {
+          "ref": "problems/zames-falb-two-frequencies/README.md:15 vs lean/ZamesFalbFrequencies/Statement.lean:59-61 and Main.lean:132,258-263",
+          "observed": "README Theorem 1 names the explicit plant G(z)=8+2z^-1+12z^-2+4z^-3+7z^-4+3z^-5, frequencies π/3,2π/3, weights 1,1/3. Statement is only `∃ d a, ¬ HasSuitable IsMultiplier (response a) ∧ ExcludedBy 2 (response a) ∧ ¬ ExcludedBy 1 (response a)`; `main` instantiates `plantA` and explicit weighted/frequency facts in Main.lean (twoFreq_A:132-134, weighted_A_le:119-131, weighted_A_zero:115-117)."
+        },
+        {
+          "ref": "problems/subsampled-gaussian-privacy/README.md:18 vs lean/SubsampledGaussian/Statement.lean:53-57 and Main.lean:13-28",
+          "observed": "README states ε*>0, δ_D(ε*)=δ_P(ε*), strict inequalities on both sides, exactly one equality point on [0,∞), and T=1 coincidence. `StatementCrossing` only asserts `∃ ε₀ ε₁, 0≤ε₀ ∧ 0≤ε₁ ∧ ε₀=ε₁ ∧ Separates σ T ε₀ ε₁`; it omits the equality at the crossing, positivity of ε*, uniqueness, and T=1. `exists_crossing` (Main.lean:21-23) and `existsUnique_crossing` (26-28) carry the omitted clauses separately."
+        }
+      ],
+      "reproduction": "For each row, read the displayed README theorem, then `grep -n 'def Statement\\|theorem main'` and inspect the main theorem type and its witness declarations. The cited line ranges show the type mismatch directly.",
+      "expected": "The main theorem/Statement advertised for each record should include the explicit data, distinctness/uniqueness, and equality clauses displayed in the README theorem (or the README should identify the main declaration as a weaker existential core and explicitly link the theorem that states the full displayed result).",
+      "actual": "The linked main declarations have weaker existential/inequality types; full claims are distributed across auxiliary declarations that are sometimes linked and sometimes not. For example, `AlmostPeriodicCesaro.fixed_unique` is not named in the root README theorem, and `ZamesFalbFrequencies`'s explicit plant/frequency facts are separate from `main`'s type.",
+      "proposed_fix": "Add/rename a full-statement theorem for each record whose type includes the explicit witnesses, distinctness, uniqueness, and crossing-equality clauses; have `main` match it or prominently link both the existential core and the strengthened witness theorem. At minimum, amend the README theorem tables to state that the linked `main` is existential and name the stronger declarations.",
+      "acceptance_criteria": [
+        "Each record's advertised main theorem/Statement has a Lean type containing its displayed explicit witnesses/uniqueness/equality clauses, or README explicitly labels the main type as weaker and links the stronger declaration.",
+        "No record's formal-verification table maps a README theorem to a main declaration that omits a clause of that theorem without a nearby stronger link.",
+        "All changed Lean declarations build under the pinned project toolchains."
+      ],
+      "confidence": "high",
+      "source_finding_ids": ["SF-01"],
+      "submit_ready": true,
+      "notes": "Prior SF-01 covered kalman, barycenter, and switched-observability; almost-periodic-cesaro, zames-falb-two-frequencies, and subsampled-gaussian-privacy are fresh extensions. No theorem-falsity claim: every omitted condition here is proved somewhere in the corresponding Lean project in the cases inspected. This is grouped as one repeated statement-packaging defect; each affected record is independently actionable, so maintainers may split the fix."
+    },
+    {
+      "candidate_id": "FRESH-MATH-05",
+      "suggested_issue_title": "Root README proof links point to weaker or partial declarations instead of the headline theorems in three projects",
+      "severity": "minor",
+      "category": "docs",
+      "labels": ["bug", "documentation"],
+      "affected": [
+        "fixed-signal-realization",
+        "direct-lifts-of-flow-moves",
+        "exact-mass-closure"
+      ],
+      "summary": "In three problem READMEs, the only Lean link in the Files/verification line targets a supporting declaration rather than the theorem that proves the main displayed claim, although the proof task says Lean verifies the headline result. The full declarations exist and are listed in `lean/README.md`, so this is an under-linkage/documentation defect rather than a missing proof.",
+      "evidence": [
+        {
+          "ref": "problems/fixed-signal-realization/README.md:3-11,21,27 and lean/SwitchedRealization.lean:6-11",
+          "observed": "README headline gives exact dimensions (1,2,1) when cos τ≠0 and (1,1,1) when cos τ=0 and says Lean verifies explicit realizations and rank lower bounds. The sole linked Lean theorem is `smaller_than_algorithm` at SwitchedRealization.lean:8, whose conclusion is only `Realizes (reduced s) s ∧ 1+2+1 < algorithm dimension total`; the exact threshold theorems are `minimum_nonzero`/`minimum_zero` at Minimum.lean:264-276."
+        },
+        {
+          "ref": "problems/direct-lifts-of-flow-moves/README.md:3-7,18,24 and lean/ModularFlowLifting/Direct.lean:194-197",
+          "observed": "README headline gives two binary feasibility tests for a one-step integer lift. The sole linked theorem, Cycles.lean:332 `obstruction_and_bypass`, proves the k≥6 obstruction/witness; the actual criterion `directLift_iff : DirectLift ↔ UpperTest ∨ LowerTest` is in Direct.lean:194-197 and is not linked from the README."
+        },
+        {
+          "ref": "problems/exact-mass-closure/README.md:3-9,21,27 and lean/ExactAtomicMasses/IntervalMeasured.lean:133-147, Closure.lean:39-40,78-79",
+          "observed": "README headline gives exact attainable-mass condition, full closure slice, and missing segment. The sole linked theorem `measuredInterval_iff` (IntervalMeasured.lean:133) states the exact-mass condition only; the closure and missing-boundary theorems `measuredInterval_closure`, `measuredInterval_missing` (and `closure_exactMass`, `missing_masses`) are in the same project but not linked from the problem README."
+        }
+      ],
+      "reproduction": "For each problem, grep the README for `lean/` links and read the linked theorem's signature; then grep `lean/README.md` for the stronger declarations cited above.",
+      "expected": "The root problem README's Lean links should target the declarations that state the headline theorem (or list both the headline theorem and any auxiliary comparison theorem), so readers landing from the claim can open its actual formal statement.",
+      "actual": "The Files and verification line links only `smaller_than_algorithm`, `obstruction_and_bypass`, and `measuredInterval_iff` respectively; the headline exact-dimension, direct-lift-criterion, and closure/missing-boundary theorems are not directly linked from the problem README.",
+      "proposed_fix": "Add direct links in each problem README to `SwitchedRealization.Minimum.minimum_nonzero` and `minimum_zero`, `ModularFlowLifting.Direct.directLift_iff`, and `ExactAtomicMasses.IntervalMeasured.measuredInterval_closure`/`measuredInterval_missing` (or the equivalent `Closure` declarations). Keep the existing links as secondary.",
+      "acceptance_criteria": [
+        "Each of the three root READMEs links directly to the Lean declaration proving its main displayed theorem.",
+        "Link line numbers and declaration names match the fresh clone/current Lean sources.",
+        "No claim in the README is left supported only by an auxiliary theorem in the sole proof link."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "This overlaps a prior cross-result audit lead for fixed-signal-realization's CI-selected main theorem; it is included here because the same under-linkage pattern occurs in the other two projects and directly affects statement verification. `lean/README.md` files do list stronger declarations, so the missing proof is not alleged."
+    },
+    {
+      "candidate_id": "FRESH-MATH-06",
+      "suggested_issue_title": "Catalogue titles or H1s omit binding hypotheses or overstate the gap range in three records",
+      "severity": "minor",
+      "category": "metadata",
+      "labels": ["bug", "documentation"],
+      "affected": [
+        "wilmshurst-column-two-excess",
+        "hamiltonian-cayley-p-times-two",
+        "exact-query-all-gaps",
+        "README.md catalogue entries and problem H1s"
+      ],
+      "summary": "The catalogue's display title/H1 drops a central restriction in two entries and says 'at every gap' for a record whose proved and stated scope is even gaps (with the odd case left open). The summaries on the same pages mostly state the restriction, so the misleading wording is in the title/H1 metadata rather than the full theorem text.",
+      "evidence": [
+        {
+          "ref": "README.md:449-450 and problems/wilmshurst-column-two-excess/README.md:1",
+          "observed": "Catalogue title is 'At least 3n + 2 zeros in Wilmshurst’s quadratic column' with no n≡2 (mod 4) restriction; the summary immediately below (README.md:450) and the problem H1 ('... with at least 3n + 2 zeros when n ≡ 2 (mod 4)') state the restriction. The recorded catalogue row has the same unrestricted title field."
+        },
+        {
+          "ref": "README.md:265-266 and problems/hamiltonian-cayley-p-times-two/README.md:1",
+          "observed": "Catalogue title is 'Hamiltonian cycles on products of odd p-groups with the group of order two'; summary line 266 requires commutator subgroup exponent p and order at most p², and the problem H1 mentions that restriction plus the exact reduction. The title alone asserts the unrestricted topic."
+        },
+        {
+          "ref": "README.md:326-327 and problems/exact-query-all-gaps/README.md:1-3",
+          "observed": "Catalogue title says 'even Hamming-weight gaps', and summary says 'For every even gap d≥4'; problem H1 says 'Toward the exact quantum query complexity of EXACT at every gap'. The README result covers even gaps d≥4 and the d=8 unbalance record; odd gaps are not proved. The 'at every gap' phrasing overstates the proved range."
+        }
+      ],
+      "reproduction": "Compare `README.md` title/summary lines 265-266, 326-327 and 449-450 with the corresponding problem README H1 and Result section; inspect `data/records.json` title/summary if needed for the rendered catalogue.",
+      "expected": "Titles/H1s should carry any condition that changes the truth of the headline claim: n≡2 (mod 4) for Wilmshurst, the commutator-subgroup hypothesis/reduction scope for Hamiltonian products, and 'even gaps' (or 'towards every gap') for the exact-query record.",
+      "actual": "The catalogue titles omit the Wilmshurst congruence and Hamiltonian commutator hypotheses, and the exact-query H1 says 'at every gap' while the summary/results are about even gaps.",
+      "proposed_fix": "Adjust the three display titles/H1s (and any `results.js`/catalogue title fields derived from them): add 'for n ≡ 2 (mod 4)' to the Wilmshurst title, add the commutator exponent/order restriction or 'partial results' to the Hamiltonian title, and change exact-query's H1 to 'at even gaps' or 'towards every gap'. Also regenerate any static site assets derived from the catalogue metadata.",
+      "acceptance_criteria": [
+        "Catalogue titles/H1s include the binding hypotheses or scope needed to make each headline true as written.",
+        "The displayed summaries and problem README H1s remain consistent after the title/H1 edits.",
+        "The static site results payload is refreshed if it embeds the changed titles."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "The first two are title-only omissions (summaries immediately below are accurate); the third is a stronger wording overstatement in the problem H1. Exact-query also has the separate unbuilt-project issue FRESH-MATH-01."
+    }
+  ],
+  "coverage": "Fresh clone /Volumes/GitVault/Local/tmp/sota-live at fa9259a13ae1a2f902e2bbe50e4909ff180f4154 (remote main verified by ls-remote per intake context); all 202 records: extracted 202 research-note PDFs with `pdftotext -layout` to /tmp/sota_pdf_text/<id>.txt; parsed READMEs, selected `results.js`/catalogue records, and Lean files with custom scans for README theorem/table entries, Lean `Statement`/main declarations, unproved `def` declarations, theorem table link kinds, numeric summary-vs-README/PDF tokens, and title/H1/summary comparisons. Manually inspected 60+ records, including the prior 45-record statement-faithfulness sample and all records named in these candidates; re-ran targeted grep/sed/nl probes for every evidence line. Also checked pinned GitHub workflow run 51438228280 jobs/logs in sources/github and the site/repo baseline notes. Prior findings SF-01..SF-06 were treated as leads and re-derived from the fresh clone; zaremba Corollary 2, power-domination extraction, and similar outside-Lean passages are disclosed in their READMEs and were not counted as standalone defects here.",
+  "limitations": [
+    "The target Lean projects were not rebuilt locally (Mathlib and certificate builds are multi-GB/long-running); verification-state conclusions rely on the pinned CI job/log snapshot and static source inspection. Source declarations cited as existing were not kernel-checked in this pass.",
+    "All 202 record metadata/PDFs/Lean sources were scanned, but only 60+ were manually read at detail; the remaining records may contain additional subtle statement mismatches not caught by token/heuristic scans.",
+    "This is a math-statement documentation fidelity review, not a proof audit: no theorem is asserted mathematically false, and no claim is made about the truth of open conjectures such as Conway's thrackle conjecture.",
+    "PDF text extraction can lose mathematical formatting; PDF citations are used only to corroborate numbering/scope already stated in the README and Lean source.",
+    "Exact-query CI evidence is tied to run 51438228280 at fa9259a; a later run after this snapshot could change the build status, though the README/Statement wording issue would still need fixing."
+  ],
+  "next_checks": [
+    "After maintainers complete a full ExactGapFamilyTwo build at the pinned/next commit, re-check the README Lean-checked claim and badge.",
+    "Add automated checks that every README theorem/table link resolves to a declaration whose type includes the theorem's fixed constants/witnesses (not merely an existential core).",
+    "Review the remaining ~140 manually unread records with a stricter parser for quantifier/constant differences between README Result blocks and Lean Statement/main types.",
+    "For the six weakened-Statement records, decide per project whether to strengthen Statement/main or to relabel the main theorem as the existential core and link the stronger auxiliary declarations; then rebuild and re-scan."
+  ]
+}

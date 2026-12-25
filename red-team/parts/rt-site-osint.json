@@ -1,0 +1,764 @@
+{
+  "part": "rt-site-osint",
+  "scope": "Adversarial re-verification of site-entity (16 findings) and method:osint-integrity (22 findings): live site/DNS/WHOIS/TLS, badge and GitHub metadata/runs, fresh read-only clone fa9259a, 202-guide phrase/footnote scan, 404-PDF timestamp/metadata census, catalogue author/evidence counts, privacy/security/contact behavior, identity facts, autonomy/audit claims, chain-of-custody and structural consistency.",
+  "sources": ["site-entity", "method:osint-integrity"],
+  "claims_checked": [
+    {
+      "finding_id": "SE-01",
+      "source": "site-entity",
+      "original_claim": "Lean checked badge is failing; pinned commit fa9259a1 has a cancelled run, the preceding publication run failed 3 of 5 build groups, and the last successful run predates the 18 newest results; no successful CI attestation of the 202-result catalogue at the published revision.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "Live badge 2026-12-25T02:20Z: <title>Lean checked - failing</title>, 2296 B, sha256 9447ae8fe475466f2337f36c7626ba56c7053ef85b03bf18b2d8ea679bc6e1e5 (identical to red-team/live/badge.svg)",
+        "sources/github/workflow_runs.json: total_count=15 (5 success, 2 failure, 8 cancelled); run 51438228280 head fa9259a -> cancelled; run 51430986641 head 00d8007 -> failure; latest success run 50964215943 head e18ec6c 2026-12-22T03:34:03Z",
+        "sources/github/jobs/51430986641.json: groups 1, 3, 5 failure; groups 2, 4 success; group 3/5 log errors are 100-character style lints; group 1 exit 143 after runner shutdown",
+        "sources/github/logs/run-51438228280.log: 'Building 13 of 210 Lake projects; reusing 197 verified projects'; group 1 ExactGapFamilyTwo cancelled after 350 min; groups 2-5 success",
+        "sources/github/logs/run-50964215943.log: 'scope: 13 project(s) changed', count=0, build job skipped; last substantive success run 50927171072 on e7d8a14 built the 13 later-withdrawn projects at 197 results",
+        "README.md:3 (badge), sources/site/about.html:56 ('builds every project')"
+      ],
+      "probe": "curl live badge; jq workflow_runs.json and jobs; grep run logs; git log/relevant commits in /Volumes/GitVault/Local/tmp/sota-live",
+      "notes": "The last conclusion-success run at e18ec6c (184 results) built zero projects (build skipped); the last substantive green build was e7d8a14 at 197 results, and that verified the 13 subsequently withdrawn 21 Dec studies. Either way no green run covers the 18 newest results, so the high-severity finding stands. See RT-SITE-OSINT-04."
+    },
+    {
+      "finding_id": "SE-02",
+      "source": "site-entity",
+      "original_claim": "194/202 GUIDE.pdfs contain both 'independent audit' and 'complete proof checked by the Lean proof assistant'; 45/202 carry the detailed SHA-256+axiom footnote; 149/202 mention independent audit without detail; 8/202 lack the phrase; no auditor, audit report, per-file hash list, or axiom output is published, and the public workflow implements none of those checks.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh 202-GUIDE scan (pdftotext normalized): 194 contain 'independent audit'; 45 contain 'SHA-256' plus propext/axiom language; all 45 detailed guides contain both phrases; 8 lack 'independent audit': borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, harmonic-valence-quadratic-pencils, lieb-thirring-sum-three, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge",
+        "Naive whitespace-normalized pdftotext strict match gives 193 both / 148 phrase-only / 9 lack-both because problems/golomb-ruler-distribution/GUIDE.pdf extracts a stray 'γ' between 'by' and 'the Lean proof assistant'; the rendered sentence has the phrase (prior method report records the same strict-193 caveat)",
+        "problems/affine-recovery-gap/GUIDE.pdf p.1 footnote: 'Independent audit: for each package, the delivered Lean project was extracted from the archive and built with its pinned dependencies; its proofs were found to use only the axioms propext, Classical.choice and Quot.sound; the delivered files were bound to their audited versions by SHA-256; and the note was compared with its formal statements.'",
+        "git ls-tree -r HEAD outside problems/: only .github/workflows/lean.yml, .gitignore, README.md; no audit manifest/script; 0/202 guides contain a 64-hex digest",
+        "grep of .github/workflows/lean.yml: no audit, propext, SHA-256 or axiom check step"
+      ],
+      "probe": "Python loop pdftotext over all 202 GUIDE.pdf files; git ls-tree; grep workflow; grep for 64-hex",
+      "notes": "The exact 8 absent IDs were re-derived and match the finding. lieb-thirring-sum-three is the one of the 8 that still contains 'complete proof checked by the Lean proof assistant' but lacks 'independent audit'; the other 7 lack both. Counts 194/45/149/8 hold for rendered PDF reading; report should keep the strict-extraction caveat visible. Duplicate OS-19."
+    },
+    {
+      "finding_id": "SE-03",
+      "source": "site-entity",
+      "original_claim": "Site/README assert fully autonomous mathematical research and autonomous proof production, but no public artifact identifies system/model/version, prompts/agent architecture, human review, autonomy boundary, failure rate, or evaluation; core claim unverified, not disproven.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "medium",
+      "evidence": [
+        "sources/site/about.html:35 'Our goal is fully autonomous mathematical research.'; :36 'We are building Continuable Intelligence to pose its own questions...'",
+        "README.md:16 'Continuable Intelligence autonomously produces mathematical proofs.'",
+        "sources/site/index.html:13 og:title 'Autonomous mathematical research'",
+        "git ls-tree -r HEAD outside problems/: only README.md, .github/workflows/lean.yml, .gitignore; no methodology/model/oversight/failure-log artifact",
+        "sources/site/sitemap.xml contains only 5 site pages + 202 research pages; no methodology page"
+      ],
+      "probe": "grep HTML/README; git ls-tree; curl sitemap/live site",
+      "notes": "About wording is aspirational ('goal', 'building'); README is present tense. The alternative human-directed agentic pipeline is not excluded. The duplicate OS-18 is rated medium; canonical severity should be harmonized (high here, RT-SITE-OSINT-05). High reflects that autonomy is the project's headline trust claim."
+    },
+    {
+      "finding_id": "SE-04",
+      "source": "site-entity",
+      "original_claim": "SOTA RESEARCH, Continuable Intelligence and SOTA PROJECT resolve to one renamed GitHub User account created 2011 (display name Artist 0.4, 3 followers, 2 public repos); repo created 2026-12-02, one contributor, no legal entity/team/funding disclosure; Google Form contact, no MX.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "gh api users/continuable-intelligence: id=741586, type=User, name='Artist 0.4', created_at=2011-04-20T14:52:23Z, followers=3, following=2, public_repos=2, hireable=true",
+        "gh api repos/continuable-intelligence/continuable-intelligence-mathematical-results: created_at=2026-12-02T22:11:43Z, pushed_at=2026-12-23T21:06:57Z, owner type User, stars/forks=0, contributors len=1",
+        "gh api orgs/continuable-intelligence -> 404 (not an organization); gh api users/alvovich -> 404",
+        "sources/github/commits.json: initial commit dc2042a email 741586+alvovich@users.noreply.github.com; later commits 741586+continuable-intelligence@users.noreply.github.com",
+        "gh api repos/continuable-intelligence/RNT-LIGHT/readme: badge links github.com/alvovich/RNT-LIGHT; repo created 2025-10-07, Apache-2.0, 0 stars; public project attribution present (personal name not reproduced here)",
+        "sources/site/contact.html:36 Google Forms endpoint; dig MX sotaresearch.org empty"
+      ],
+      "probe": "gh api user/repo/org/readme; jq commits.json; dig MX; read contact.html",
+      "notes": "Rename is strongly supported by same numeric ID 741586 across two noreply local-parts and the prior RNT-LIGHT alvovich link; a 404 alone would not prove direction. Anonymity is not misconduct; prior Apache-2.0 repo shows continuity. Duplicate OS-07."
+    },
+    {
+      "finding_id": "SE-05",
+      "source": "site-entity",
+      "original_claim": "The only privacy notice is a JS modal; there is no standalone policy URL, footer link, data-controller identity, jurisdiction, legal basis, contact-submission retention, or terms; contact goes to Google Forms; 169 named authors have no specific notice or removal path beyond the general form.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/assets/visits.js:92-115 builds the only 'Privacy & cookies' dialog; it discloses hosting-log fields/30-day retention, optional GA4, and Google Forms contact handling but no controller identity, jurisdiction, legal basis, contact retention, or rights process",
+        "Live curl 2026-12-25: https://sotaresearch.org/privacy.html, /privacy, /terms.html, /terms, /license all 404",
+        "grep of index/about/catalogue/invitation/contact HTML: no privacy or terms link; footers contain only wordmark/back/catalogue",
+        "sources/site/contact.html:36-45 form posts name/email/6000-char message to docs.google.com/forms; invitation 169 names at sources/site/invitation.html:44-50",
+        "Google partner-sites policy link present inside modal at visits.js:113-114"
+      ],
+      "probe": "grep/read visits.js and HTML; curl privacy/terms/license endpoints",
+      "notes": "Consent engineering is strong (opt-in, GPC/DNT, no ads), but legal transparency remains incomplete; conditional EU/UK framing is appropriate. Medium severity stands."
+    },
+    {
+      "finding_id": "SE-06",
+      "source": "site-entity",
+      "original_claim": "No CSP, X-Frame-Options, Permissions-Policy, COOP or CORP; HSTS max-age=31556926 without includeSubDomains/preload; no security.txt; the Firebase default domain serves the same catalogue with no canonical link.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "Live curl -D - https://sotaresearch.org/about.html: only referrer-policy strict-origin-when-cross-origin, strict-transport-security max-age=31556926, x-content-type-options nosniff; no CSP/XFO/Permissions-Policy/COOP/CORP",
+        "Live curl 2026-12-25: /.well-known/security.txt 404 on both sotaresearch.org and sotaresearch-org.web.app",
+        "Live https://sotaresearch-org.web.app/catalogue.html sha256 aefd3dd8cba7103fd4be14d4ca19af96ecd9a34fa6d4c2f425b18a7fa5655b7a equals sources/site/catalogue.html; no canonical link; web.app HSTS includes includeSubDomains;preload while root does not",
+        "sources/site/MANIFEST.json files[0].headers confirms same header set on custom domain"
+      ],
+      "probe": "curl -D - live root/about/web.app; grep headers; curl security.txt; sha256 compare catalogue",
+      "notes": "Static hosting, escaped generated templates and no auth/session pre-consent reduce exploitability; no full XSS-sink audit was repeated. Medium is defensible for a PII contact surface, though low-medium is also arguable."
+    },
+    {
+      "finding_id": "SE-07",
+      "source": "site-entity",
+      "original_claim": "No LICENSE file or license field, no site terms or copyright statement; 202 papers/guides, 4,232 Lean files and catalogue data have no explicit reuse terms despite robots.txt opting out of AI training; prior RNT-LIGHT was Apache-2.0.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "red-team/live/repo.json and gh api repo: license=null; git ls-tree -r HEAD has no LICENSE; git ls-files count 5684",
+        "Live site footers (index/about/catalogue/contact/invitation) contain no terms/copyright/license link; /terms and /license 404",
+        "gh api repos/continuable-intelligence/RNT-LIGHT: license spdx Apache-2.0",
+        "sources/site/robots.txt: disallows 10 named training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent, Amazonbot, Bytespider, cohere-ai, AI2Bot), allows 3 search bots (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and wildcard"
+      ],
+      "probe": "gh api repo/RNT-LIGHT; git ls-tree; grep footers; cat robots.txt; curl terms/license",
+      "notes": "robots.txt is an opt-out aimed at named crawlers, not a universal training prohibition or a license; wording should stay qualified. Duplicate OS-06. Medium stands for reuse ambiguity."
+    },
+    {
+      "finding_id": "SE-08",
+      "source": "site-entity",
+      "original_claim": "The site logs 27 Nov and 4 Dec releases, but the public repo was created 2 Dec and the domain 23 Dec; no public artifact exists for the first two dates. A 13-result 21 Dec release was withdrawn on 22 Dec and is absent from the site log; only git history records it.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Only the 27 Nov 2026 release (45 results) lacks a public artifact predating the public repo: the first commit dc2042a on 2 Dec already contains all 45 bundles. The 4 Dec release (50 results) does have a public commit: 99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee at 2026-12-04T17:06:13-08:00 (2026-12-05T01:06:13Z), message 'Publish 50 new results'. The 13-result 21 Dec release was withdrawn in e18ec6c6 at 2026-12-22T03:32:39Z (2026-12-21T19:32 PST) and is absent from both the site and README logs; git b520eda/e18ec6c records it.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:43-46 logs 27 Nov, 4 Dec, 11 Dec, 23 Dec releases; README.md:11-14 same table, no 21 Dec row",
+        "sources/github/repo.json created_at=2026-12-02T22:11:43Z; sources/github/commits.json dc2042a 2026-12-02T22:01:36Z; git ls-tree -r dc2042a problems contains 45 GUIDE.pdf",
+        "commit 99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee: 2026-12-04T17:06:13-08:00 (2026-12-05T01:06:13Z), 'Publish 50 new results'",
+        "commit e18ec6c6a430dd85026b8e6f919210b4a71fa3b7: 2026-12-22T03:32:39Z (2026-12-21T19:32:39-08:00), 'Withdraw the publication of 21 December 2026: 13 results, 184 in the collection'",
+        "whois Creation Date 2026-12-23T18:46:42Z"
+      ],
+      "probe": "git log --format local/UTC; git ls-tree dc2042a; read about/README logs; whois",
+      "notes": "The prior sentence 'no public artifact exists for the first two dates' mixes UTC commit dates with local release labels: 4 Dec release is public on 4 Dec America/Los_Angeles (5 Dec UTC). Holds: 27 Nov lacks public pre-repo evidence; 21 Dec withdrawal omitted from the public log. Medium retained because the public chronology is still incomplete and 27 Nov unverifiable; see RT-SITE-OSINT-02."
+    },
+    {
+      "finding_id": "SE-09",
+      "source": "site-entity",
+      "original_claim": "169 real mathematicians are listed as 'whose questions inspired this collection', with 368 record links and 169/169 evidence URLs; sample checks match arXiv author lists; the page disclaims ambiguous initials/surnames but has no 'no endorsement implied' statement, public consent/notification record, or specific removal process.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "169 names are listed with 368 record links mapping to 132 distinct records; all 169 names have evidence URLs (368/368 URLs) and sampled arXiv author matches hold. The page disclaims ambiguous initials/surnames but has no no-endorsement statement, public consent/notification record, or specific removal process. Because names are public authors and standard scholarly credit, the residual risk is modest: low severity.",
+      "severity_before": "medium",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "sources/site/invitation.html:34 'To the mathematicians whose questions inspired this collection'; :44 shows 169; :49 'Names follow the printed credits. The same initials and surname may refer to different people.'",
+        "Parsed invitation.html: 169 <li> author links, sum of per-name counts = 368; papers.js evidence has 169 authors, 368 refs, 132 distinct record IDs, 368 URLs; 0 dangling",
+        "arXiv API checks: 1608.02374 authors Ambainis/Iraids/Nagaj; 2610.36207 Carter/O'Bryant/Tao; 2604.14501 Zubić/Li/Wang/Scaramuzza",
+        "No 'no endorsement'/removal text in invitation.html or contact.html; contact is general Google Form"
+      ],
+      "probe": "Python parse invitation/results/papers; curl export.arxiv.org API for 3 IDs; grep invitation/contact",
+      "notes": "368 links span 132 distinct records, not 368 records; the finding's wording '368 record links' is accurate. Severity lowered from medium to low and harmonized with duplicate OS-20 (RT-SITE-OSINT-05)."
+    },
+    {
+      "finding_id": "SE-10",
+      "source": "site-entity",
+      "original_claim": "The site calls each PDF a research paper and supplies BibTeX/@misc plus ScholarlyArticle metadata, but notes are self-published with collective author SOTA PROJECT and no venue/DOI/peer-review status; readers may over-cite as peer-reviewed.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The site labels PDFs 'Paper PDF'/research paper and supplies @misc BibTeX and ScholarlyArticle JSON-LD with collective author SOTA PROJECT, but makes no venue, journal, DOI, or peer-review claim. @misc and ScholarlyArticle are standard for preprints/notes; the over-citation risk is mild. Low severity.",
+      "severity_before": "medium",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "Live https://sotaresearch.org/research/tetrablock-parrott-four-by-four/: citation_title, citation_author 'SOTA PROJECT', citation_publication_date 2026/12/11, citation_public_url, citation_pdf_url; JSON-LD @type ScholarlyArticle with Organization author and no venue/DOI/peer-review field",
+        "Live citation.bib is @misc with author {{SOTA PROJECT}}, title, year, date, note Git revision, url; no journal/booktitle/doi",
+        "sources/site/about.html:37 calls it a research paper; :69 cites by SOTA PROJECT and Git commit; sources/site/assets/publication.js:66-86 emits @misc",
+        "README.md:16 calls entries research notes"
+      ],
+      "probe": "curl live research page and citation.bib; parse meta/JSON-LD; read publication.js/about/README",
+      "notes": "No explicit peer-review claim was found; severity lowered medium to low (RT-SITE-OSINT-06). An explicit 'not peer reviewed' label would still be an improvement."
+    },
+    {
+      "finding_id": "SE-11",
+      "source": "site-entity",
+      "original_claim": "Metadata anomalies: 139/202 paper PDFs CreationDate=ModDate 'Mon Nov 24 08:00:00 2025 PST'; 45 'Thu Nov 26 16:xx 2025'; 18 Dec 22-23 2026; commits unsigned; sitemap has no lastmod; papers.js has no SHA-256 audit hashes.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "139/202 note PDFs have CreationDate=ModDate 'Mon Nov 24 08:00:00 2025 PST'; 45 notes have 'Thu Nov 26 16:00:00 2026 PST' (2026, not 2025); 18 notes vary 2026-12-22/23; 6 guides share the 2025-11-24 placeholder. All 15 commits are verified=false; sitemap.xml has 0 lastmod elements; papers.js contains 0 SHA-256/64-hex audit hashes. HTTP Last-Modified, WHOIS, TLS and commit dates are coherent with a fresh deploy.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh pdfinfo census: notes 139 'Mon Nov 24 08:00:00 2025 PST', 45 'Thu Nov 26 16:00:00 2026 PST', 18 varied Dec 22-23 2026; CreationDate=ModDate for all 202 notes",
+        "Guides: 6 'Mon Nov 24 08:00:00 2025 PST' placeholder; 45 first-release guides 'Fri Nov 27 2026'; remaining varied Nov/Dec 2026",
+        "sources/github/commits.json: 15/15 .commit.verification.verified=false",
+        "sources/site/sitemap.xml: 207 locs, 0 <lastmod>",
+        "sources/site/assets/papers.js: 0 occurrences of sha256/SHA-256 and 0 64-hex strings",
+        "Live header Last-Modified Fri, 25 Dec 2026 01:01:48 GMT; WHOIS Creation Date 2026-12-23T18:46:42Z; TLS notBefore 2026-12-24T01:08:50Z"
+      ],
+      "probe": "Python pdfinfo over all 404 PDFs; grep commits/sitemap/papers; curl headers; whois/openssl",
+      "notes": "Prior evidence's year for the 45-note epoch was off by one (2025 vs 2026); fixed (RT-SITE-OSINT-01). 'most paper PDFs ... a year before publication' applies to the 139/202 placeholder group; the 45 are ~1 month before. Likely deterministic build epoch, not evidence of falsification; low stands."
+    },
+    {
+      "finding_id": "SE-12",
+      "source": "site-entity",
+      "original_claim": "A public unauthenticated Google Form accepts name/email/6000-char message with no visible CAPTCHA/honeypot; the invitation asks mathematicians to write; the domain is new and legal identity undisclosed; inference: credible impersonation/phishing and spam surface, no abuse observed.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "sources/site/contact.html:36-45 form fields Name/Email/Message(max 6000) and Google Forms formResponse action; no CAPTCHA/hidden honeypot field present",
+        "Live https://sotaresearch.org/assets/contact.js (1974 B, 200): form POST via fetch mode no-cors, credentials omit, referrerPolicy no-referrer, 30s AbortController; no captcha/honeypot",
+        "sources/site/invitation.html:35-39 invites mathematicians to write; footer links only GitHub/contact",
+        "whois domain created 2026-12-23T18:46:42Z; no MX; site discloses no legal entity"
+      ],
+      "probe": "curl live contact.js; read contact.html/invitation.html; dig MX; whois",
+      "notes": "The surface exists; the impersonation/phishing inference is speculative and no abuse was observed. Low is appropriate; Google Forms may apply its own abuse detection."
+    },
+    {
+      "finding_id": "SE-13",
+      "source": "site-entity",
+      "original_claim": "SOTA RESEARCH collides with unrelated SOTA2 Research benchmark pages and sota.io; the site does not disambiguate; search/name confusion risk, not evidence of deception.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "curl https://www.sota2.com/research/sota/formal-mathematics-on-lean-workbook-2-500-problem-test -> 200, title 'Formal Mathematics on Lean-Workbook 2,500-problem (test) benchmark leaderboard · SOTA2 Research'",
+        "curl https://sota.io/ -> 200, title 'sota.io — EU-Native PaaS | Deploy Node.js, Next.js & Python to Europe'",
+        "sources/site/about.html has no disambiguation; site canonical domain is sotaresearch.org"
+      ],
+      "probe": "curl titles of two collision URLs; read about.html; web search",
+      "notes": "SOTA is a generic acronym; collision is naming hygiene, not deception. Low is the right ceiling."
+    },
+    {
+      "finding_id": "SE-14",
+      "source": "site-entity",
+      "original_claim": "Substantive reproducible artifacts and privacy-positive controls verified: 202 unique records/10 fields/4 releases; 202 guides and 202 paper PDFs; every record has at least one Lean declaration; all Lean pins and Mathlib revisions match; every author name has an evidence URL; analytics opt-in, GPC/DNT honored, ads off, fixed page identity, cookies deleted on decline; contact no-referrer/credentials omit; generated text escaped and KaTeX trust:false.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "results.js: 202 records/202 unique ids, 10 fields, 169 authors, releases 45+50+89+18=202",
+        "papers.js: 202 papers matching record ids, 206 edges, 368 evidence refs (169 authors, 368 URLs, 132 distinct records), 1267 declarations across 202 records, 0 malformed/dangling",
+        "Clone: 202 GUIDE.pdf, 202 note PDFs (404 total), 210 lean-toolchain files all leanprover/lean4:v4.33.1, 210 lake-manifest.json all Mathlib rev 0df444a360eaa60ab8c11dca51a86af692955474, 4232 .lean files, 5684 tracked files",
+        "sources/site/assets/visits.js: opt-in default denied, GPC/DNT checked (lines 18-20), ads denied and data redaction (15,37-41), fixed page identity/referrer (44-58), cookie deletion on stop (67-79)",
+        "Live contact.js:35-38 credentials omit/no-referrer; sources/site/assets/publication.js:4 esc(), :10 KaTeX trust:false"
+      ],
+      "probe": "Python counts on results/papers and clone; grep/pdfinfo toolchain/manifests; read visits.js/publication.js/contact.js",
+      "notes": "All positive controls reproduced. One report-prose count is off (25 manifests use inputRev v4.33.1 alias, not 24); see RT-SITE-OSINT-07, but all 210 still resolve to the same Mathlib rev, so this finding holds."
+    },
+    {
+      "finding_id": "SE-15",
+      "source": "site-entity",
+      "original_claim": "Every substantive claim traces to the same operator's site/repo; no independent review, citation, archive capture, or press mention was found; self-referential provenance expected for a two-day-old project and not evidence of misconduct.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "gh api repo: 0 stars, 0 forks, 0 open issues, 0 pulls, 0 releases, 0 tags; contributors len=1; has_discussions=false",
+        "Web search for \"sotaresearch.org\" / \"Continuable Intelligence\" mathematical results returned only the GitHub repo plus unrelated papers; no third-party review, press, or institutional coverage",
+        "Wayback CDX query returned HTTP 503 Internet Archive Temporarily Offline at re-probe; prior audit recorded empty CDX",
+        "Site links only internal pages, GitHub, and the Google Form; no social/third-party profile links"
+      ],
+      "probe": "gh api engagement endpoints; web_search; curl web.archive.org CDX; grep site links",
+      "notes": "Wayback could not be re-queried (503), so the archive-emptiness leg is from the prior snapshot; web search and repo engagement support no external corroboration. Negative search is not proof of absence. Duplicate OS-21."
+    },
+    {
+      "finding_id": "SE-16",
+      "source": "site-entity",
+      "original_claim": "The About page says the workflow 'builds every project'; the Lean tab and workflow implement changed-only builds by default and retain previous verification; wording overstates a qualified process.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:56 'Our GitHub workflow builds every project.'",
+        "sources/site/assets/publication.js:123 'The workflow builds new or changed Lean projects. Identical projects retain their previous verification.'",
+        "sources/github/workflow_file_lean.yml: workflow_dispatch scope default changed; push runs changed; plan reuses verified inputs from successful ancestors; run 51438228280 log 'Building 13 of 210 Lake projects; reusing 197 verified projects'",
+        "README.md:460 accurately says builds new and changed Lean projects and reuses matching verified projects"
+      ],
+      "probe": "read about/publication/workflow/README; grep run log",
+      "notes": "Low severity; About wording should align with publication.js and README."
+    },
+    {
+      "finding_id": "OS-01",
+      "source": "method:osint-integrity",
+      "original_claim": "Custom domain and TLS are 2 days old at capture; the domain cannot corroborate pre-23-Dec dates.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The domain was created 2026-12-23T18:46:42Z (updated 18:46:43Z) and the TLS certificate notBefore is 2026-12-24T01:08:50Z (notAfter 2027-03-23T20:56:59Z, SAN only sotaresearch.org). At the 2026-12-25T01:33-02:20Z capture/re-probe this is ~31 hours (1.3 days) for the domain and ~25 hours for TLS, not a full 2 days. The domain/TLS still cannot corroborate pre-23-Dec dates.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "whois sotaresearch.org: Creation Date 2026-12-23T18:46:42Z, Updated 2026-12-23T18:46:43Z, Expiry 2028-12-23T18:46:42Z, Registrar GoDaddy, DNSSEC unsigned",
+        "openssl x509: issuer Google Trust Services WR3, subject CN=sotaresearch.org, notBefore Dec 24 01:08:50 2026 GMT, notAfter Mar 23 20:56:59 2027 GMT, SAN DNS:sotaresearch.org only",
+        "sources/site/MANIFEST.json Last-Modified 2026-12-25T01:01:48Z; repo created 2026-12-02T22:11:43Z",
+        "dig: A 199.36.158.100, no AAAA, MX empty, TXT hosting-site=sotaresearch-org, NS ns59/ns60.domaincontrol.com"
+      ],
+      "probe": "whois; openssl s_client/x509; dig; live curl headers",
+      "notes": "Corrected '2 days' to ~31 hours (spans 23-25 Dec calendar dates); core provenance limitation unchanged. See RT-SITE-OSINT-03."
+    },
+    {
+      "finding_id": "OS-02",
+      "source": "method:osint-integrity",
+      "original_claim": "The 27 Nov 2026 first release has no Git-history evidence; the first commit (2 Dec) already contains all 45 bundles; guide PDFs carry 27 Nov 2026 timestamps, while the 45 notes carry Thu Nov 26 16:00:00 2026 PST.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/commits.json dc2042a 2026-12-02T22:01:36Z; git ls-tree -r dc2042a problems has 45 GUIDE.pdf",
+        "For the 45 records with release date 2026-11-27: 45/45 GUIDE.pdf CreationDate prefix 'Fri Nov 27 ' 2026 (no ModDate); 45/45 note PDF CreationDate=ModDate 'Thu Nov 26 16:00:00 2026 PST'",
+        "Repo created 2026-12-02T22:11:43Z; guide timestamps are same-publisher PDF metadata",
+        "Alternative: batch built 27 Nov and held privately until the 2 Dec commit"
+      ],
+      "probe": "git ls-tree; Python pdfinfo over 45 first-release GUIDE/note pairs; jq commits",
+      "notes": "The 27 Nov date has no independent/public pre-2-Dec evidence; guide timestamps are generated artifacts. Medium is defensible for chronology provenance."
+    },
+    {
+      "finding_id": "OS-03",
+      "source": "method:osint-integrity",
+      "original_claim": "Note PDF CreationDate is synthetic for 184/202: 139 share Mon Nov 24 08:00:00 2025 PST (plus 6 guides), 45 share Thu Nov 26 16:00:00 2026 PST; 18 varied; timestamps cannot date authoring.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Note PDF CreationDate is fixed/placeholder for 184/202: 139 notes share 'Mon Nov 24 08:00:00 2025 PST' (plus 6 guides), 45 notes share 'Thu Nov 26 16:00:00 2026 PST', and 18 notes vary over 2026-12-22/23. CreationDate=ModDate for all 202 notes. This prevents dating from PDF metadata and is consistent with a deterministic build epoch, not proof of falsification. Low severity.",
+      "severity_before": "medium",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh 404-PDF pdfinfo census: notes 139 placeholder 2025-11-24 08:00 PST, 45 epoch 2026-11-26 16:00 PST, 18 varied; guides 6 placeholder 2025-11-24 08:00 PST, 196 varied",
+        "Combined placeholder total = 145 PDFs (139 notes + 6 guides); epoch total = 45 notes",
+        "All 202 notes have CreationDate == ModDate",
+        "Alternative: SOURCE_DATE_EPOCH or template default; no evidence of tampering"
+      ],
+      "probe": "Python pdfinfo over 404 PDFs; cross-tab by release date",
+      "notes": "Changed 'synthetic' to fixed/placeholder to avoid implying falsification, and lowered medium to low to harmonize with SE-11 (RT-SITE-OSINT-05)."
+    },
+    {
+      "finding_id": "OS-04",
+      "source": "method:osint-integrity",
+      "original_claim": "“Our GitHub workflow builds every project” is not supported at the pinned commit: badge failing; 12 direct builds + 197 reused + 1 never built; HEAD run cancelled with group 1 timing out at 350 min.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:56 'builds every project'; sources/site/assets/publication.js:123 changed-only/retain verification; badge <title>Lean checked - failing</title>",
+        "sources/github/logs/run-51438228280.log: 'Building 13 of 210 Lake projects; reusing 197 verified projects'; groups 2-5 success; group 1 ExactGapFamilyTwo cancelled at 2026-12-24T08:28:57Z after 350.08 min (built BasePackG5 in 5096s then started BaseH4 and was cancelled)",
+        "Workflow timeout-minutes is 350 for a group containing problems/exact-query-all-gaps/lean/ExactGapFamilyTwo, else 300",
+        "Prior run 51430986641 on 00d8007 group 1 failed after runner shutdown (exit 143) at 27 built modules; preceding groups 3/5 failed on 100-char style lint",
+        "Badge failing live; workflow_runs total 15 (5 success/2 failure/8 cancelled); last success e18ec6c built nothing (see SE-01)"
+      ],
+      "probe": "grep run logs; jq jobs; read workflow YAML; curl badge",
+      "notes": "ExactGapFamilyTwo is the one project with no completed public CI build (it built 28 modules in the HEAD run and reached BaseH4; external build/scope=all may pass). 'never built' should be read as 'no completed CI build'. 12 successful direct builds +197 reused =209 verified projects; 1 unbuilt. High holds."
+    },
+    {
+      "finding_id": "OS-05",
+      "source": "method:osint-integrity",
+      "original_claim": "The catalogue generator build-catalogue.cjs is absent; summaries are editorial paraphrases (sampled longest verbatim run 5-6 tokens); the 169-author index derives from PDF bibliographies; the transform is not reproducible.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/assets/results.js:1 'Generated by build-catalogue.cjs from the public Git snapshot'; papers.js:1 'Generated by build-catalogue.cjs'",
+        "git ls-files has 0 .cjs; git ls-tree -r HEAD outside problems/ has only .github/workflows/lean.yml, .gitignore, README.md",
+        "Summary vs PDF text: 3 sampled records had longest common token runs of 3-5 tokens against 38-137-token summaries (prior 5-6 with a different sample/tokenization); clearly paraphrase, not verbatim",
+        "11 name-to-record refs have surname absent from the record README; sampled names (Bournez, Branicky, Engelaar, Mann, Suzuki, Tamura, Zhang) were found in corresponding note PDFs; invitation says 'Names follow the printed credits.'",
+        "Evidence index: 169 names / 368 refs / 132 distinct records / 368 URLs"
+      ],
+      "probe": "Python load JS objects; git ls-files/tree; difflib/token-run vs PDFs; surname check README vs note PDFs",
+      "notes": "The exact 5-6 token figure is sample-dependent; paraphrase/editorial conclusion is robust. Medium stands for missing generator/reproducibility."
+    },
+    {
+      "finding_id": "OS-06",
+      "source": "method:osint-integrity",
+      "original_claim": "No license or terms for code, papers, or catalogue data: license=null, no LICENSE, no site terms; reuse rights ambiguous; robots.txt is not a license.",
+      "verdict": "DUPLICATE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": ["Same evidence as SE-07: repo license=null; no LICENSE; /terms, /license 404; no footers; robots named-crawler policy only"],
+      "probe": "Same as SE-07",
+      "notes": "Canonical finding: SE-07. Exact duplicate content; listed separately per source IDs."
+    },
+    {
+      "finding_id": "OS-07",
+      "source": "method:osint-integrity",
+      "original_claim": "Identity transparency is thin: three institutional names resolve to one 2011 personal GitHub User account (id 741586, 'Artist 0.4'), 1 contributor, 0 stars/forks, no named humans, no legal entity/funding, contact only via Google Form, no MX.",
+      "verdict": "DUPLICATE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": ["Same evidence as SE-04: gh api user 741586/Artist 0.4/created 2011-04-20/User; repo created 2026-12-02; 1 contributor; contact Google Form; MX empty; org 404"],
+      "probe": "Same as SE-04",
+      "notes": "Canonical finding: SE-04. Exact duplicate content."
+    },
+    {
+      "finding_id": "OS-08",
+      "source": "method:osint-integrity",
+      "original_claim": "Commit authorship is unsigned and self-asserted; two noreply local-parts share ID 741586, consistent with a login rename; /users/alvovich 404; no cryptographic attestation.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "sources/github/commits.json: 15/15 verification.verified=false",
+        "Commit emails: dc2042a 741586+alvovich@users.noreply.github.com; all later commits 741586+continuable-intelligence@users.noreply.github.com",
+        "gh api users/alvovich -> 404; gh api users/continuable-intelligence -> id 741586",
+        "RNT-LIGHT README still links github.com/alvovich/RNT-LIGHT"
+      ],
+      "probe": "jq commits; gh api users; gh api RNT-LIGHT readme",
+      "notes": "Same numeric ID plus prior alvovich link strongly supports rename; 404 alone not definitive. No signing/tag attestation present."
+    },
+    {
+      "finding_id": "OS-09",
+      "source": "method:osint-integrity",
+      "original_claim": "No evidence of a sock-puppet or coordinated inauthentic network: one contributor, no follower/engagement manipulation, no account cluster, no social posting; the 169 names are cited authors, not accounts.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "gh api contributors: len=1; repo 0 stars/forks/issues/pulls/releases/tags; has_discussions=false",
+        "sources/site/invitation.html 169 names are author links, not social accounts; site links no social profiles",
+        "Account id 741586 created 2011; org endpoint 404; no follower/engagement manipulation observed"
+      ],
+      "probe": "gh api contributors/repo; grep site social links; inspect invitation",
+      "notes": "Negative finding; cannot exclude undisclosed operators behind one account or a platform-level graph. Info/negative is correct."
+    },
+    {
+      "finding_id": "OS-10",
+      "source": "method:osint-integrity",
+      "original_claim": "Media forensics surface is minimal: 404 PDFs, no embedded raster images in 3 sampled, all fonts embedded, 202 generated 1200x630 JFIF preview cards without EXIF, one 257-B SVG.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "pdfimages -list empty for both note and guide of affine-recovery-gap, tetrablock-parrott-four-by-four, chowla-cosine-doubling (6 sampled PDFs)",
+        "pdffonts lists embedded fonts (yes) for sampled GUIDE/note",
+        "Live https://sotaresearch.org/research/tetrablock-parrott-four-by-four/preview.jpg: JPEG JFIF 1200x630, 56040 B, no EXIF strings; sampled research page emits preview.jpg OG metadata (prior audit records 202 generated cards)",
+        "sources/site/assets/ring.svg 257 B; live assets/sota-ring.png 1200x630 PNG 476530 B (not in snapshot)"
+      ],
+      "probe": "pdfimages/pdffonts; curl preview.jpg/file/strings; ls assets; count preview refs in research HTML",
+      "notes": "Sample-only for PDF images; media surface still minimal. The report's '202 preview cards' is consistent with per-research OG preview.jpg; live sota-ring.png is an additional PNG asset not in the 20 saved assets."
+    },
+    {
+      "finding_id": "OS-11",
+      "source": "method:osint-integrity",
+      "original_claim": "Geolocation verification is not applicable: no physical-event claims, place imagery, or addresses; DNS/IP/NS/TLS/edge-cache data are infrastructure metadata, not person location.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/network.txt and live dig/whois: A 199.36.158.100, NS domaincontrol, TXT hosting-site=sotaresearch-org, no AAAA/MX",
+        "Live TLS Google Trust Services; X-Served-By cache-pao-kpao...PAO; Firebase Hosting",
+        "Clone git log offsets -0800; PDF metadata PST; no address/place/event claims in site pages"
+      ],
+      "probe": "dig/whois/openssl/curl headers; grep site for address/place claims",
+      "notes": "No geographic claim to test; infrastructure location is not author location."
+    },
+    {
+      "finding_id": "OS-12",
+      "source": "method:osint-integrity",
+      "original_claim": "Structural consistency is strong: 202 records = 202 dirs = 202 READMEs = 202 notes = 202 guides = 202 sitemap URLs; 10 fields; 4 releases sum 202; 169 authors; 1,267 declarations; 0 dangling refs; commit/tree hashes match.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "results.js: 202 records, 202 unique ids, 10 fields, 169 authors dict, 4 releases 45/50/89/18=202; record dates exactly these four",
+        "papers.js: 202 papers matching ids, 206 edges (all endpoints valid), 368 evidence refs (all ids valid), 1267 declarations (all 202 records >=1, 0 malformed, paths present)",
+        "Clone: 202 problem dirs, 202 README.md, 202 GUIDE.pdf, 202 note PDFs (404 PDFs), 5684 tracked files",
+        "sitemap.xml: 207 locs = 5 site pages + 202 research pages; README.md:11-14 table ends 202",
+        "git rev-parse HEAD=fa9259a13ae1a2f902e2bbe50e4909ff180f4154; HEAD^{tree}=ad6a2adb53f24cebe37bbd030cd6cf1b0f4bd622; status clean"
+      ],
+      "probe": "Python parse results/papers; git rev-parse/ls-tree; find counts; parse sitemap/README",
+      "notes": "Internal coherence is strong but not independent corroboration."
+    },
+    {
+      "finding_id": "OS-13",
+      "source": "method:osint-integrity",
+      "original_claim": "The citation ecosystem is heavily contemporaneous: 170 distinct arXiv IDs, 55 (32%) from 2026; 114/368 evidence links are 2026 arXiv; 26 DOIs include 2026 Zenodo; citations corroborate existence, not correctness or independence.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "README links contain 170 distinct arXiv IDs, 55 (32%) from 2026; 114/368 papers.js evidence links are 2026 arXiv; 26 distinct DOI links include 13 Zenodo DOIs (at least one 2026). Citations establish existence, not correctness or independence. Because the project is from Dec 2026, citing 2026 preprints is expected and is not by itself a defect; low severity.",
+      "severity_before": "medium",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "README link census: distinct arXiv IDs 170, 2026-starting IDs 55",
+        "papers.js evidence URLs: 310 arxiv.org links and 38 doi.org links over 368 refs; 114 arxiv links resolve to 2026 IDs",
+        "README DOI link census: 26 distinct DOIs (including 13 10.5281/zenodo.* DOIs); resolved example Zenodo 25162752/v5 dated 2026-12-24",
+        "sources/site/assets/papers.js evidence labels/URLs; no self-citation/independence proof in evidence"
+      ],
+      "probe": "Python regex over 202 READMEs and papers.js evidence; Zenodo API sample",
+      "notes": "Severity lowered medium to low (RT-SITE-OSINT-06): recency alone is a caveat, not a demonstrated defect; alternative independent 2026 human work remains possible."
+    },
+    {
+      "finding_id": "OS-14",
+      "source": "method:osint-integrity",
+      "original_claim": "Cited-DOI/version drift: README cites Zenodo 10.5281/zenodo.25162752 as 13 December 2026; the DOI resolves to v5 25567425 dated 2026-12-24; v1 25162753 is dated 2026-12-13.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "curl -I -L https://doi.org/10.5281/zenodo.25162752 -> final https://zenodo.org/records/25567425",
+        "Zenodo API 25567425: doi 10.5281/zenodo.25567425, conceptdoi 10.5281/zenodo.25162752, created 2026-12-24T05:06:09Z, version v5, title 'A Universal Quadratic Criterion...'",
+        "Zenodo API 25162753: conceptdoi 10.5281/zenodo.25162752, created 2026-12-13T18:07:08Z, version 1.04, publication_date 2026-12-13",
+        "problems/depolarizing-threshold-bracket/README.md:23 cites 'Zenodo 10.5281/zenodo.25162752, 13 December 2026'"
+      ],
+      "probe": "curl doi.org; curl Zenodo API records 25162752 (redirect)/25567425/25162753; read README",
+      "notes": "Concept DOI intentionally resolves latest; fix by citing version DOI 25162753 or labeling concept DOI + version/date. Low stands."
+    },
+    {
+      "finding_id": "OS-15",
+      "source": "method:osint-integrity",
+      "original_claim": "PDF Title/Author metadata inconsistent: 54/202 note titles <0.9 similarity to README H1; 184/202 guides lack Author; 220 PDFs carry 'SOTA PROJECT'.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Python pdfinfo + difflib SequenceMatcher(README H1, note Title): 54/202 <0.9",
+        "Guide Author: 184 '<none>', 18 'SOTA PROJECT' (202 guides); Note Author: 202/202 'SOTA PROJECT'; total SOTA PROJECT = 220/404 PDFs",
+        "Guide Title/Author extraction via pdfinfo; note titles use shortened/display variants"
+      ],
+      "probe": "Python pdfinfo over 404 PDFs; README H1 extraction; SequenceMatcher",
+      "notes": "Info; titles may be intentionally shortened for PDF display."
+    },
+    {
+      "finding_id": "OS-16",
+      "source": "method:osint-integrity",
+      "original_claim": "Web timestamps are deployment-level only: all 27 fetched files share Last-Modified 2026-12-25T01:01:48Z; sitemap has no lastmod; research pages carry no per-result publication date beyond the release label.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/MANIFEST.json: 30 entries; 27 hashed; all 28 HTTP-200 responses (incl web.app catalogue) carry Last-Modified Fri, 25 Dec 2026 01:01:48 GMT; 2 entries are 404 (favicon, security.txt)",
+        "Live curl headers root/results.js/sitemap all Last-Modified 2026-12-25T01:01:48 GMT",
+        "sources/site/sitemap.xml: 0 <lastmod>; sitemap only loc URLs",
+        "Research page meta has citation_publication_date (release label), not per-record web publication date"
+      ],
+      "probe": "jq MANIFEST; curl -D; grep sitemap; read research meta",
+      "notes": "Count is 28 fetched 200 responses incl web.app; the statement about 27 hashed files is a subset and true."
+    },
+    {
+      "finding_id": "OS-17",
+      "source": "method:osint-integrity",
+      "original_claim": "Chain-of-custody gaps: 27/27 site and 7/7 log hashes verify, but 3 site entries are unhashed (2x404, 1 web.app save error), clone has no capture manifest, live probes/Wayback are unarchived.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/MANIFEST.json: 27/27 saved-file sha256 match; 3 unhashed entries: favicon.ico 404, .well-known/security.txt 404, https://sotaresearch-org.web.app/catalogue.html 200",
+        "sources/github/logs/MANIFEST.json: 7/7 log sha256 and byte sizes match",
+        "sources/github/SNAPSHOT.json has only repo/pinned_commit/fetched_at; no per-file hashes; data/source_manifest.json records clone head/tree but not file manifest; red-team/live/clone_info.json records head/tree/log",
+        "curl Wayback CDX -> HTTP 503 Internet Archive Temporarily Offline"
+      ],
+      "probe": "Python sha256 verify site/log manifests; inspect SNAPSHOT/source_manifest/clone_info; curl web.archive.org",
+      "notes": "Red-team baseline adds clone_info/site_compare/repo snapshots, but API/live probes still lack a full hash manifest; Wayback unavailable. Low stands."
+    },
+    {
+      "finding_id": "OS-18",
+      "source": "method:osint-integrity",
+      "original_claim": "The “fully autonomous” claim is unverifiable from public artefacts: no method/model/oversight disclosure; artefacts consistent with a scripted pipeline but do not establish degree of human involvement.",
+      "verdict": "DUPLICATE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "high",
+      "confidence_after": "medium",
+      "evidence": ["Same evidence as SE-03: about.html:35-36 aspirational autonomy; README.md:16 present-tense autonomy; repo tree only README/workflow/gitignore outside problems/; no methodology/oversight artifact"],
+      "probe": "Same as SE-03",
+      "notes": "Canonical finding: SE-03 (high). This method-report duplicate was rated medium; harmonized to high (RT-SITE-OSINT-05)."
+    },
+    {
+      "finding_id": "OS-19",
+      "source": "method:osint-integrity",
+      "original_claim": "The “independent audit” claim is unverifiable: 194/202 guides contain it and 45/202 carry the detailed SHA-256+axiom footnote; no auditor, report, per-file hash list, or axiom output is published; the workflow has no such steps.",
+      "verdict": "DUPLICATE",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": ["Same evidence as SE-02: 202-GUIDE scan 194/45/149/8 (strict 193/45/148/9 due golomb γ extraction artifact); no audit artifacts in repo; workflow has no audit/sha/axiom step"],
+      "probe": "Same as SE-02",
+      "notes": "Canonical finding: SE-02. Exact duplicate content."
+    },
+    {
+      "finding_id": "OS-20",
+      "source": "method:osint-integrity",
+      "original_claim": "The 169-name “Invitation” index risks implied association: cited authors are listed under an invitation framing without consent/removal notice; contact is a Google Form.",
+      "verdict": "DUPLICATE",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": ["Same evidence as SE-09: invitation.html 169 names/368 links/132 records; 169/169 evidence URLs; no no-endorsement/removal notice; general contact form"],
+      "probe": "Same as SE-09",
+      "notes": "Canonical finding: SE-09 (corrected medium->low). This source already rated it low; severity inconsistency noted in RT-SITE-OSINT-05."
+    },
+    {
+      "finding_id": "OS-21",
+      "source": "method:osint-integrity",
+      "original_claim": "No independent external corroboration was found: 0 stars/forks, no third-party reviews, no social accounts, Wayback offline; all agreement is internal to one publisher.",
+      "verdict": "DUPLICATE",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": ["Same as SE-15: gh engagement endpoints all 0 (issues/pulls/releases/tags too); web search only repo; Wayback CDX 503 at re-probe; no social links on site"],
+      "probe": "Same as SE-15",
+      "notes": "Canonical finding: SE-15. Exact duplicate content."
+    },
+    {
+      "finding_id": "OS-22",
+      "source": "method:osint-integrity",
+      "original_claim": "The 23 Dec “+18” is 9 new + 9 re-releases of the withdrawn 21 Dec entries, and the 21 Dec withdrawal is omitted from the public release log; the count is true, the novelty implied is not.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "Withdrawn 13 at e18ec6c vs b520eda: 13 record IDs (including symmetrized-tridisc-parrott-four-by-four, 3 G1 entries, column-two-pencil-separated-regime, lundberg-family-column-two-cap, 2 pair-mortality entries)",
+        "Added 10 at 00d8007 and 8 at fa9259a: 9 genuinely new IDs (binary-rota-basis-ranks-four-five, depolarizing-threshold-bracket, exact-query-all-gaps, hadwiger-matching-reduction-plane-seven, hamiltonian-cayley-p-times-two, lieb-thirring-sum-three, mub-ten-six-parity-classes, thrackle-pattern-laws-even-eight, zaremba-bound-five-powers-of-seven) + 5 exact withdrawn IDs re-added (borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, ppt-squared-four-cptp-bridge) + 4 consolidated studies replacing 8 withdrawn IDs (tridisc-tetrablock-least-size-three from symmetrized-tridisc; g1-stability-and-zames-falb from 3 G1 entries; harmonic-valence-quadratic-pencils from 2 polynomial entries; pair-mortality-rational-parameters from 2 pair-mortality entries) = 9 re-releases",
+        "Workflow run 51438228280 log confirms G1Odd/G1Window identical to withdrawn G1 entries, LundbergFamilyCap identical to lundberg-family-column-two-cap, PairMortalityOrbit identical to pair-mortality-orbit-padic-trap, casas/harmonic-interval identical at e7d8a14",
+        "sources/site/about.html:43-46 and README.md:11-14 omit 21 Dec; git b520eda/e18ec6c record publication and withdrawal"
+      ],
+      "probe": "git diff --name-only between commits; compare README titles; grep workflow run 'identical to verified'; read site/README logs",
+      "notes": "Exact ID overlap between withdrawn 13 and added 18 is only 5; the 9 re-release count requires recognizing the 4 consolidated studies that replace 8 withdrawn IDs (5+4=9). The headline 9 new + 9 re-releases and omitted withdrawal are correct. Medium stands."
+    }
+  ],
+  "errors_found": [
+    {
+      "error_id": "RT-SITE-OSINT-01",
+      "finding_ids": ["SE-11"],
+      "error": "SE-11 evidence lists the 45-note fixed timestamp as 'Thu Nov 26 16:xx 2025'. Actual pdfinfo CreationDate and ModDate are 'Thu Nov 26 16:00:00 2026 PST' for all 45 first-release notes.",
+      "correction": "45 notes are 2026-11-26 16:00:00 PST; 139 notes are 2025-11-24 08:00:00 PST; 18 notes vary 2026-12-22/23; 6 guides share the 2025-11-24 placeholder. The year in the evidence should be 2026.",
+      "impact": "Fixes a year typo; the metadata-anomaly conclusion and low severity are unchanged.",
+      "evidence": ["pdfinfo census: notes 139 'Mon Nov 24 08:00:00 2025 PST', 45 'Thu Nov 26 16:00:00 2026 PST', 18 varied", "problems/<first-release>/<id>.pdf for 45 records with date 2026-11-27"],
+      "probe": "Python pdfinfo over all 202 note PDFs and 45 first-release guide/note pairs"
+    },
+    {
+      "error_id": "RT-SITE-OSINT-02",
+      "finding_ids": ["SE-08"],
+      "error": "SE-08 says 'no public artifact exists for the first two dates' (27 Nov and 4 Dec) and describes the 21 Dec withdrawal as 'on 22 Dec'. The 4 Dec release has public commit 99d5fe0f at 2026-12-04T17:06:13-08:00 (2026-12-05T01:06:13Z), and the withdrawal commit e18ec6c6 is 2026-12-22T03:32:39Z = 2026-12-21T19:32 PST. The finding mixes local release-label dates with UTC commit dates.",
+      "correction": "Only the 27 Nov release lacks a public artifact predating the public repo (first commit dc2042a on 2 Dec already contains all 45). The 4 Dec release is publicly committed on 4 Dec America/Los_Angeles / 5 Dec UTC. The 21 Dec release was withdrawn 21 Dec local / 22 Dec UTC and is omitted from the site/README log. Core chronology and omission points remain.",
+      "impact": "Narrows one half of the chronology claim; no change to medium severity or to the 27 Nov/withdrawal conclusions.",
+      "evidence": ["git log: 99d5fe0f 2026-12-04T17:06:13-08:00 'Publish 50 new results'", "git log: e18ec6c6 2026-12-21T19:32:39-08:00 / 2026-12-22T03:32:39Z 'Withdraw ...'", "README.md:11-14 and about.html:43-46 omit 21 Dec"],
+      "probe": "git log local/UTC; git ls-tree dc2042a; read site/README logs"
+    },
+    {
+      "error_id": "RT-SITE-OSINT-03",
+      "finding_ids": ["OS-01"],
+      "error": "OS-01 says the domain and TLS are '2 days old at capture'. WHOIS creation is 2026-12-23T18:46:42Z and TLS notBefore is 2026-12-24T01:08:50Z; at the 2026-12-25T01:33-02:20Z baseline that is ~31 hours (1.3 days) and ~25 hours respectively (spanning 23-25 Dec calendar dates, not 48 hours).",
+      "correction": "Say ~31 hours old for the domain and ~25 hours for TLS; the domain/TLS still cannot corroborate pre-23-Dec dates.",
+      "impact": "Wording/age precision only; medium severity and provenance conclusion unchanged.",
+      "evidence": ["whois Creation Date 2026-12-23T18:46:42Z", "openssl x509 notBefore Dec 24 01:08:50 2026 GMT", "live Date header 2026-12-25T02:20Z"],
+      "probe": "whois; openssl s_client/x509; curl -D"
+    },
+    {
+      "error_id": "RT-SITE-OSINT-04",
+      "finding_ids": ["SE-01", "OS-04"],
+      "error": "SE-01/OS-04 cite 'last success e18ec6c 2026-12-22T03:34:03Z (184 results)' without noting that run 50964215943 built zero projects: its log shows 'scope: 13 project(s) changed' after withdrawal, count=0, and the build job skipped. The last substantive successful build was run 50927171072 on e7d8a14 at 197 results (the 13 later-withdrawn studies).",
+      "correction": "The last conclusion-success run e18ec6c verified nothing; the last substantive green build was e7d8a14 at 197 results, and neither attests the 18 newest results. This strengthens rather than weakens the failing-badge/no-green-run conclusion.",
+      "impact": "Evidence characterization correction; supports high severity.",
+      "evidence": ["sources/github/logs/run-50964215943.log: count=0, Build proof projects job skipped", "sources/github/logs/run-50927171072.log: 13 changed projects built, all groups success", "sources/github/workflow_runs.json: run 50964215943 conclusion success at e18ec6c"],
+      "probe": "grep run logs; jq workflow_runs/jobs"
+    },
+    {
+      "error_id": "RT-SITE-OSINT-05",
+      "finding_ids": ["SE-03", "OS-18", "SE-09", "OS-20", "OS-03", "SE-11"],
+      "error": "The prior audit rates the same/overlapping claims inconsistently: autonomy is high (SE-03) vs medium (OS-18); the 169-author index is medium (SE-09) vs low (OS-20); fixed note-PDF timestamps are medium (OS-03) vs low (SE-11).",
+      "correction": "Harmonized severities: autonomy high for both (headline trust claim; unverified, not disproven); 169-author index low for both (public authors, standard scholarly credit, modest endorsement risk); fixed note-PDF timestamps low for both (likely deterministic build epoch, no falsification evidence).",
+      "impact": "Severity fields only; no factual change.",
+      "evidence": ["findings.json: SE-03 high / OS-18 medium; SE-09 medium / OS-20 low; OS-03 medium / SE-11 low"],
+      "probe": "jq findings.json severity/confidence by ID"
+    },
+    {
+      "error_id": "RT-SITE-OSINT-06",
+      "finding_ids": ["SE-10", "OS-13"],
+      "error": "SE-10 is rated medium for implying peer-review status, but the live page/BibTeX/JSON-LD make no venue, journal, DOI, or peer-review claim; @misc and ScholarlyArticle are standard for preprints/notes. OS-13 is rated medium for citing 2026 preprints, but recency is expected for a Dec 2026 project and citation existence is not a defect.",
+      "correction": "Lower SE-10 and OS-13 to low severity: keep the caveats/recommendations (add 'not peer reviewed'; distinguish recent preprints) without medium-risk framing.",
+      "impact": "Severity only; no factual change.",
+      "evidence": ["Live research page meta/JSON-LD and citation.bib @misc have no venue/DOI/peer-review field", "README census: 170 arXiv IDs, 55 2026; 114/368 evidence links 2026 arXiv"],
+      "probe": "curl live research page/citation.bib; Python link census"
+    },
+    {
+      "error_id": "RT-SITE-OSINT-07",
+      "finding_ids": ["SE-14", "OS-12"],
+      "error": "The prior reports' positive-control prose says '24 lakefiles use the tag alias v4.33.1'. Across all 210 lake-manifest.json files, 25 mathlib entries use inputRev 'v4.33.1' (185 use the exact 40-char revision); all 210 resolve to the same Mathlib rev 0df444a360eaa60ab8c11dca51a86af692955474.",
+      "correction": "Correct the count to 25/210 manifests using the v4.33.1 tag alias; the all-pins-match finding remains true.",
+      "impact": "Report count/wording only; no finding verdict change.",
+      "evidence": ["Python manifest scan: manifests 210, mathlib revs {0df444a...: 210}, inputRevs {0df444a...:185, v4.33.1:25}", "25 paths listed including positive-realization-order, posterior-compression-regret, etc."],
+      "probe": "Python glob problems/**/lake-manifest.json; count mathlib inputRev values"
+    }
+  ],
+  "coverage": {
+    "assigned_findings": 38,
+    "checked": 38,
+    "confirmed": 25,
+    "corrected": 7,
+    "refuted": 0,
+    "plausible": 0,
+    "unverified": 0,
+    "duplicate": 6
+  },
+  "limitations": [
+    "GitHub unauthenticated REST curl was rate-limited (403); authenticated gh api worked for user/repo/org/RNT-LIGHT/contributors/issues/pulls/releases/tags/branch protection, and sources/github/* plus red-team/live/* prior snapshots supplied workflow/job/log data. Some metadata (e.g., branch protection) was 404/not found.",
+    "Wayback CDX returned HTTP 503 during re-probe, so archive emptiness could not be independently re-derived live; it relies on the prior snapshot. Web search found only the project repo/unrelated hits.",
+    "Guide phrase counts: 194/45/149/8 use rendered-PDF phrase reading; naive pdftotext whitespace-normalized extraction yields 193/148/9 because golomb-ruler-distribution/GUIDE.pdf extracts a stray gamma into the sentence. The prior method report records this caveat; exact 8 absent IDs and 45 detailed guides were independently re-derived.",
+    "No Lean builds or mathematical correctness checks were performed; findings concern public provenance, metadata, policy and structural consistency only. Whether a private independent audit occurred, who operates the project, and the degree of human/automation involvement cannot be determined from public artifacts.",
+    "Media/sample checks: pdfimages/pdffonts were run on 3 records (6 PDFs), not all 404; one preview JPG was sampled live plus the prior 3-sample claim; sota-ring.png and live contact.js/pages.js/KaTeX assets are live but absent from the 20 saved site assets.",
+    "PDF Title similarity uses a SequenceMatcher ratio on lowercased strings; counts matched the prior audit (54/202) but alternative similarity metrics may differ. Summary verbatim-run lengths are tokenization/sample dependent (3-5 in our 3 samples vs prior 5-6).",
+    "No personal name or non-noreply email from the prior RNT-LIGHT repository was reproduced; only public account ID/username, display name Artist 0.4, noreply commit addresses, and the fact of public project attribution are included."
+  ],
+  "next_checks": [
+    "Run workflow_dispatch scope=all at fa9259a13ae1a2f902e2bbe50e4909ff180f4154 (or build problems/exact-query-all-gaps/lean/ExactGapFamilyTwo with adequate timeout/swap) and publish a green run or per-record verification status; this retires SE-01/OS-04 and the unbuilt ExactGapFamilyTwo.",
+    "Publish the audit manifest (auditor/process, per-project commit, per-file SHA-256, build log, axiom output) or reword the 45 detailed and 149 generic guide claims; reconcile the 8 guides lacking 'independent audit'.",
+    "Publish build-catalogue.cjs with input manifest and a per-record derivation note; add explicit code/data/content licenses and /privacy + /terms pages with controller, purposes, retention, rights and subprocessors.",
+    "Add CSP (self + consent-gated googletagmanager), frame-ancestors/X-Frame-Options, Permissions-Policy, COOP/CORP, security.txt; canonicalize/redirect sotaresearch-org.web.app and consider HSTS includeSubDomains/preload on the custom domain.",
+    "Correct the public release log to record the withdrawn 21 Dec release and label 23 Dec as 9 new + 9 re-published/consolidated; clarify 27 Nov vs 4 Dec public-artifact chronology.",
+    "Capture sotaresearch.org in Wayback/WARC and add hash manifests for clone/API/live snapshots; re-run the full 404-PDF pdfimages/pdffonts scan.",
+    "Add a no-endorsement/removal notice to the 169-name invitation page, an explicit 'not peer reviewed' label to research pages, and clarify robots.txt's named-crawler scope."
+  ]
+}

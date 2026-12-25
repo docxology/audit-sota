@@ -3,6 +3,7 @@
 **Audit date:** 2026-12-24 (America/Los_Angeles; evidence snapshots 2026-12-25 UTC)
 **Target:** `https://sotaresearch.org/catalogue.html` and `continuable-intelligence/continuable-intelligence-mathematical-results` at pinned commit `fa9259a13ae1a2f902e2bbe50e4909ff180f4154`
 **Audit repository:** `docxology/audit-sota` (private) at `/Volumes/GitVault/Username/docxology/Private/audit-sota`
+**Errata:** red-team corrections to this methodology and the audit figures are authoritative in [`ERRATA.md`](ERRATA.md).
 
 ## 1. Question and boundaries
 
@@ -77,7 +78,8 @@ forced into findings.
    - `research_methods.evidence_grading`
    - `research_methods.analytic_confidence_assessment`
 4. **Consolidation**: `findings.json` / `FINDINGS.md` aggregate all top-level
-   findings with source IDs preserved (overlaps left visible as convergence).
+   findings with source IDs preserved (overlaps left visible; cross-report
+   restatements are **not** independent corroboration — see `ERRATA.md`).
    `results/result-audits.json` merges the 20 per-result chunks (202/202 coverage,
    schema-validated). `data/method_coverage.json` validates 100/100 method
    application.
@@ -90,7 +92,8 @@ forced into findings.
   `extern`, `native_decide`, `bv_decide`, `#exit`, `run_cmd`, `elab`, `macro`,
   `#eval`, `initialize`, `partial def`, `addDecl`; inventory 210 Lake roots,
   toolchains, Mathlib revisions, manifests, statement files; verify 1,270 README
-  declaration links against file, line, namespace, symbol, and theorem status.
+  declaration-link instances (1,267 unique declarations: 1,207 theorem, 1 lemma,
+  61 def, 1 abbrev) against file, line, namespace, symbol, and declaration kind.
 - **CI coverage reconstruction** (`scripts/analyze_history.py` and
   `scripts/audit_lean.py`): parse GitHub jobs/logs and reproduce the workflow's
   content-addressed input inventory offline to map each Lake root to direct build,
@@ -139,33 +142,54 @@ into proof of misconduct; intent is not inferred from artifacts that have benign
 explanations. Where reports disagree, the consolidated register retains both and
 the README states the reconciled figure.
 
-## 6. Orchestration and independence
+## 6. Orchestration, red-team re-verification, and independence
 
-The audit was executed as 37 parallel read-only task agents: six collection-level
-audits, nine CogSecSkills method reports, twenty per-result chunks, and two
-cross-cutting audits (cross-result duplication; informal-to-formal statement
-faithfulness). Each owned disjoint files; no subagent committed, pushed, or ran
+The audit produced **36 report artifacts**: five collection-level technical audits
+(site/entity, github-history-ci, lean-verification, citations-provenance,
+catalogue-integrity), two cross-cutting audits (cross-result-consistency and
+statement-faithfulness), nine CogSecSkills method reports, and twenty per-result
+chunks. The process count was 37 parallel/read-only task agents including the
+orchestrator; the earlier “six collection-level audits” wording is unsupported
+by the report artifacts and is corrected here (see `ERRATA.md`,
+RT-NUMERICS-03/NUM-35). Each lane owned disjoint files; no subagent committed, pushed, or ran
 project-wide gates. The orchestrator verified artifact coverage, ran consolidation
 and validation scripts, reconciled numeric conflicts against raw evidence, and
-wrote the final README/METHODOLOGY synthesis. Per-result agents could read
-sibling audits that existed at the time but were not required to; independent
-convergence of the same findings across reports is therefore an evidence signal,
-not an assumption.
+wrote the final README/METHODOLOGY synthesis.
+
+Per-result agents could read sibling audits that existed at the time but were not
+required to; **overlap across reports is not independent corroboration** and risks
+double-counting (for example, cogsec-01 and cogsec-02 restate the same underlying
+defects; see RT-COGSEC-08). The independent layer is the red-team re-verification
+pass (8 parts; 310 grouped claims: 221 CONFIRMED, 72 CORRECTED, 8 PLAUSIBLE,
+7 DUPLICATE, 2 REFUTED), which recorded 63 distinct errors and is summarized in
+[`red-team/README.md`](red-team/README.md), [`red-team/CORRECTIONS.json`](red-team/CORRECTIONS.json),
+and [`ERRATA.md`](ERRATA.md). Source reports retain their original figures; the
+errata supersedes them.
 
 ## 7. Limitations
 
 - **No local kernel rebuild.** The host has Lean `v4.35.0`/`v4.36.0`; the projects
   pin `v4.33.1`. Static scan and CI receipts are not a substitute for a full
-  `lake build` at the pin. At the pin, 197/210 roots rest on ancestor-verified
-  identical inputs, 12 were built directly, and `ExactGapFamilyTwo` has no
-  successful build evidence.
+  `lake build` at the pin. At the pin, the cancelled run selected 13/210 roots:
+  197 rest on ancestor-verified identical inputs, 12 were built directly, and
+  `ExactGapFamilyTwo` has no successful build evidence. The latest overall
+  success (`e18ec6c`) built zero projects; the last substantive green build was
+  `e7d8a14` at 197 results.
 - **No full mathematical correctness or statement-faithfulness proof.** Static
   linkage shows Lean declarations exist and are not `sorry`-based; whether a
   formal statement matches its prose claim requires specialist review and is
-  sampled in `audits/statement-faithfulness.md`.
+  sampled in `audits/statement-faithfulness.md`. In that 45-record sample,
+  SF-01 flags 7 records whose main/Statement proposition is strictly weaker than
+  the README (3 verdict-level `weakened_or_restated` plus 4 disclosed caveats),
+  and one record (`thrackle-pattern-laws-even-eight`) has a theorem-table row
+  pointing to an unproved `def Statement : Prop` (Conway); there are 0 direct
+  contradictions in the sample.
 - **Citation resolution is metadata-level and time-stamped.** 352/360 arXiv/DOI
-  mentions resolved; 4 Zenodo DOIs hit DataCite rate limits; 2 `arxiv.org/html`
-  links were parser gaps. Quote-level verification was sampled, not exhaustive.
+  mentions resolved; 4 Zenodo DOIs (6 mentions) hit DataCite rate limits
+  (unresolved HTTP 429); 2 `arxiv.org/html` links were parser gaps. Quote-level
+  verification was sampled, not exhaustive. Per-result chunks retain stale
+  “not attempted” / unresolved narratives that predate the final citation cache;
+  see `ERRATA.md` and `red-team/CORRECTIONS.json` (`PR-05`–`PR-08`).
 - **Novelty is not established.** The bounded search on 15 claims found related
   literature but no proven precedence; “not found” is not “new”.
 - **No internal records.** Generation logs, human/AI contribution split, audit

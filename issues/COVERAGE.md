@@ -1,0 +1,86 @@
+# Issue coverage map
+
+Candidates: 72 · mapped to active issues: 72 · merged: 1 groups · unmapped: 0
+
+| candidate | severity | issue | title |
+|---|---|---|---|
+| FRESH-CATALOGUE-DOCS-01 | medium | ISSUE-004 | Restore the withdrawn 21 December release and distinguish 9 new results from 9 re-released results |
+| FRESH-CATALOGUE-DOCS-02 | minor | ISSUE-016 | 27 November 2026 release/verification date predates the repository and its first workflow run |
+| FRESH-CATALOGUE-DOCS-03 | medium | ISSUE-013 | Fifty-seven problem/Lean READMEs and 44 site commands omit the required `lake exe cache get` build step |
+| FRESH-CATALOGUE-DOCS-04 | medium | ISSUE-015 | Fix synthetic PDF CreationDate/ModDate timestamps (139 notes dated 2025 and 6 guides) |
+| FRESH-CATALOGUE-DOCS-05 | medium | ISSUE-009 | Define or replace the placeholder 'SOTA PROJECT' author name across citations, PDFs and metadata |
+| FRESH-CATALOGUE-DOCS-06 | minor | ISSUE-042 | Define one canonical title per record across catalogue, README H1 and PDF metadata |
+| FRESH-CATALOGUE-DOCS-07 | medium | ISSUE-011 | Restore dropped ownership/'precise form' caveats in seven re-published records |
+| FRESH-CATALOGUE-DOCS-08 | medium | ISSUE-012 | Retain the 'precise form / stated by us' hedge in 68 catalogue summaries |
+| FRESH-CATALOGUE-DOCS-09 | medium | ISSUE-025 | Make the binary-rota rank-five summary state its conditionality on two unproved occupancy statements |
+| FRESH-CATALOGUE-DOCS-10 | minor | ISSUE-038 | Add omitted main theorems to 11 catalogue summaries |
+| FRESH-CATALOGUE-DOCS-11 | medium | ISSUE-010 | Add credited coauthors missing from record READMEs and regenerate the 169-name author index |
+| FRESH-CATALOGUE-DOCS-12 | minor | ISSUE-024 | Retire or redirect the duplicate web.app origin and align repository links/metadata to sotaresearch.org |
+| FRESH-CATALOGUE-DOCS-13 | minor | ISSUE-053 | Document or uniformize Statement.lean, per-root notes and literature sections across Lean projects |
+| FRESH-CITATIONS-01 | minor | ISSUE-010 | Add credited coauthors missing from record READMEs and regenerate the 169-name author index |
+| FRESH-CITATIONS-02 | minor | ISSUE-033 | Align the site author-evidence map with README citations (32 links; 7 author pairs absent from README) |
+| FRESH-CITATIONS-03 | minor | ISSUE-034 | Hyperlink plain-text arXiv, DOI and journal citations in record READMEs |
+| FRESH-CITATIONS-04 | minor | ISSUE-035 | Cite the 13 December version DOI for the Goel Zenodo priority claim |
+| FRESH-CITATIONS-05 | minor | ISSUE-036 | Label or update stale arXiv version pins (unitary-evolution-dilations v4; golomb v1) |
+| FRESH-CITATIONS-06 | minor | ISSUE-037 | Fix off-by-one slide citation for Morris's UCLA talk (slide 5, not 6) |
+| FRESH-CITATIONS-07 | minor | ISSUE-032 | Identify or qualify the unnamed 'list of open problems' cited by 50 READMEs |
+| FRESH-CITATIONS-08 | minor | ISSUE-009 | Define or replace the placeholder 'SOTA PROJECT' author name across citations, PDFs and metadata |
+| FRESH-LEAN-CI-01 | major | ISSUE-005 | ExactGapFamilyTwo cannot finish in the hosted Lean job, leaving one of 210 roots unbuilt and its README kernel-checked wording unqualified |
+| FRESH-LEAN-CI-02 | major | ISSUE-006 | Published HEAD has no green Lean run, the live badge says failing, and the About page says the workflow builds every project |
+| FRESH-LEAN-CI-03 | major | ISSUE-007 | Release-log updates are not gated on green Lean verification and main has no required status check |
+| FRESH-LEAN-CI-04 | medium | ISSUE-030 | Verification reuse trusts whole base trees and omits the workflow/checker version from the reuse key |
+| FRESH-LEAN-CI-05 | minor | ISSUE-056 | Group recovery ignores cancelled and timed-out runs, discarding successful groups |
+| FRESH-LEAN-CI-06 | major | ISSUE-008 | CI has no axiom, sorry, or native_decide gate and no independent kernel re-check |
+| FRESH-LEAN-CI-07 | medium | ISSUE-054 | Widespread linter suppression and very high heartbeat limits weaken CI checks and hide build cost |
+| FRESH-LEAN-CI-08 | minor | ISSUE-013 | Fifty-seven problem/Lean READMEs and 44 site commands omit the required `lake exe cache get` build step |
+| FRESH-LEAN-CI-09 | minor | ISSUE-044 | Twenty-five lakefiles declare Mathlib by mutable tag v4.33.1 instead of its pinned commit |
+| FRESH-LEAN-CI-10 | minor | ISSUE-057 | Ten lean_lib targets in nine lakefiles refer to non-existent root modules |
+| FRESH-LEAN-CI-11 | minor | ISSUE-058 | Workflow keeps stale G1 path conditions and hardcoded heavy-project keys |
+| FRESH-LEAN-CI-12 | medium | ISSUE-020 | Manual Mathlib cache download is an unverified binary trust boundary |
+| FRESH-LEAN-CI-13 | medium | ISSUE-021 | pull_request runs untrusted Lean/lake code and PR workflow edits on hosted runners |
+| FRESH-LEAN-CI-14 | medium | ISSUE-031 | Single concurrency group serializes every main push behind the multi-hour heavy job |
+| FRESH-LEAN-CI-15 | minor | ISSUE-040 | G1Odd and G1Window lake roots lack per-root README.md files |
+| FRESH-LEAN-CI-16 | minor | ISSUE-017 | Add release tags, GitHub Releases and CITATION.cff for citable catalogue snapshots |
+| FRESH-LEAN-CI-17 | medium | ISSUE-016 | 27 November 2026 release/verification date predates the repository and its first workflow run |
+| FRESH-LEAN-CI-18 | minor | ISSUE-026 | Thrackle table lists Conway's conjecture as a proved Theorem 1 via an unproved `def Statement` |
+| FRESH-MATH-01 | major | ISSUE-005 | ExactGapFamilyTwo cannot finish in the hosted Lean job, leaving one of 210 roots unbuilt and its README kernel-checked wording unqualified |
+| FRESH-MATH-02 | medium | ISSUE-026 | Thrackle table lists Conway's conjecture as a proved Theorem 1 via an unproved `def Statement` |
+| FRESH-MATH-03 | medium | ISSUE-027 | Main `Statement` lacks the fixed level in two copositive-six README theorems |
+| FRESH-MATH-04 | medium | ISSUE-028 | Six main `Statement` declarations omit explicit witnesses, uniqueness, or crossing-equality clauses stated in their README theorems |
+| FRESH-MATH-05 | minor | ISSUE-041 | Root README proof links point to supporting or partial declarations instead of the headline theorems in three projects |
+| FRESH-MATH-06 | minor | ISSUE-042 | Define one canonical title per record across catalogue, README H1 and PDF metadata |
+| FRESH-OPS-GOV-01 | major | ISSUE-003 | Add a LICENSE and state reuse terms for the Lean code, papers, and catalogue data |
+| FRESH-OPS-GOV-02 | major | ISSUE-004 | Restore the withdrawn 21 December release and distinguish 9 new results from 9 re-released results |
+| FRESH-OPS-GOV-03 | medium | ISSUE-004 | Restore the withdrawn 21 December release and distinguish 9 new results from 9 re-released results |
+| FRESH-OPS-GOV-04 | major | ISSUE-005 | ExactGapFamilyTwo cannot finish in the hosted Lean job, leaving one of 210 roots unbuilt and its README kernel-checked wording unqualified |
+| FRESH-OPS-GOV-05 | medium | ISSUE-006 | Published HEAD has no green Lean run, the live badge says failing, and the About page says the workflow builds every project |
+| FRESH-OPS-GOV-06 | major | ISSUE-001 | Publish the independent-audit evidence or qualify the audit claim in the guides |
+| FRESH-OPS-GOV-07 | medium | ISSUE-002 | Disclose the method, model, and human-oversight boundary behind the autonomy claim |
+| FRESH-OPS-GOV-08 | medium | ISSUE-018 | Add SECURITY.md, issue templates, and contributing guidance |
+| FRESH-OPS-GOV-09 | medium | ISSUE-017 | Add release tags, GitHub Releases and CITATION.cff for citable catalogue snapshots |
+| FRESH-OPS-GOV-10 | medium | ISSUE-029 | Publish the site catalogue generator and data schema so the site can be rebuilt from the repository |
+| FRESH-OPS-GOV-11 | medium | ISSUE-022 | Add a non-endorsement and correction/removal notice to the 169-name author index |
+| FRESH-OPS-GOV-12 | medium | ISSUE-023 | Publish a standalone privacy policy and terms page with controller, retention, and contact details |
+| FRESH-OPS-GOV-13 | medium | ISSUE-014 | Enable branch protection and signed commits for main |
+| FRESH-OPS-GOV-14 | minor | ISSUE-024 | Retire or redirect the duplicate web.app origin and align repository links/metadata to sotaresearch.org |
+| FRESH-OPS-GOV-15 | minor | ISSUE-055 | Add an automated link and citation integrity check |
+| FRESH-OPS-GOV-16 | minor | ISSUE-039 | Pin README local-verification commands to the cited commit |
+| FRESH-SITE-FRONTEND-01 | minor | ISSUE-046 | Fix cross-paper links in the Compare view so they open site pages, not GitHub |
+| FRESH-SITE-FRONTEND-02 | medium | ISSUE-024 | Retire or redirect the duplicate web.app origin and align repository links/metadata to sotaresearch.org |
+| FRESH-SITE-FRONTEND-03 | minor | ISSUE-047 | Add canonical and social metadata to catalogue, about, invitation and contact pages |
+| FRESH-SITE-FRONTEND-04 | medium | ISSUE-019 | Add CSP, frame-ancestors/X-Frame-Options and Permissions-Policy headers |
+| FRESH-SITE-FRONTEND-05 | minor | ISSUE-048 | Provide a valid /favicon.ico fallback |
+| FRESH-SITE-FRONTEND-06 | minor | ISSUE-045 | Publish /.well-known/security.txt |
+| FRESH-SITE-FRONTEND-07 | minor | ISSUE-049 | Give inline prose links a non-color visual cue |
+| FRESH-SITE-FRONTEND-08 | minor | ISSUE-050 | Restore a visible focus indicator on compare columns |
+| FRESH-SITE-FRONTEND-09 | minor | ISSUE-009 | Define or replace the placeholder 'SOTA PROJECT' author name across citations, PDFs and metadata |
+| FRESH-SITE-FRONTEND-10 | minor | ISSUE-051 | Keep the reader Copy button label from sticking after rapid clicks |
+| FRESH-SITE-FRONTEND-11 | minor | ISSUE-052 | Use a logical heading hierarchy on static research pages |
+
+## Review verdicts (issues)
+
+| review result | count |
+|---|---:|
+| CONFIRMED | 41 |
+| CORRECTED | 14 |
+| HOLD | 2 |

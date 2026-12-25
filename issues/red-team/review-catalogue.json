@@ -1,0 +1,662 @@
+{
+  "reviewer": "catalogue",
+  "assigned_issue_ids": [
+    "ISSUE-004",
+    "ISSUE-009",
+    "ISSUE-010",
+    "ISSUE-011",
+    "ISSUE-012",
+    "ISSUE-015",
+    "ISSUE-016",
+    "ISSUE-017",
+    "ISSUE-025",
+    "ISSUE-032",
+    "ISSUE-033",
+    "ISSUE-034",
+    "ISSUE-035",
+    "ISSUE-036",
+    "ISSUE-037",
+    "ISSUE-038",
+    "ISSUE-039",
+    "ISSUE-042",
+    "ISSUE-043"
+  ],
+  "reviews": [
+    {
+      "issue_id": "ISSUE-004",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Re-probed fresh clone fa9259a and live routes. README.md:11-14 has only four release rows (45/50/89/18), sources/site/about.html:43-46 and results.js releases also have four, and no errata exists. b520eda (2026-12-21T13:56:17-08:00) adds and e18ec6c (2026-12-21T19:32:39-08:00) deletes exactly the same 13 problem directories. 00d8007 adds 10 directories (9 new plus tridisc-tetrablock-least-size-three) and fa9259a adds 8 (5 same-path restorations plus 3 consolidated studies). The 18 records dated 2026-12-23 split by first-added commit into 10/5/3; the consolidation content covers 3+2+2=7 withdrawn IDs and tridisc replaces symmetrized-tridisc-parrott-four-by-four. Live probes: 5 reused slugs return 200, 8 non-reused return 404. 45+50+89+18=202.",
+      "probes": [
+        "fresh clone /Volumes/GitVault/Local/tmp/sota-live HEAD fa9259a13ae1a2f902e2bbe50e4909ff180f4154, clean",
+        "nl -ba README.md | sed -n '9,14p' -> four rows 27 Nov 45, 4 Dec 50, 11 Dec 89, 23 Dec 18; no 21 Dec row",
+        "nl -ba sources/site/about.html | sed -n '43,46p' -> four release li items (2026-11-27/12-04/12-11/12-23); results.js releases array -> same four objects",
+        "git show -s --format='%H %aI %s' b520eda e18ec6c 00d8007 fa9259a -> b520eda 2026-12-21T13:56:17-08:00 'Publish 21 December 2026: 13 new result(s), 197 in the collection'; e18ec6c 2026-12-21T19:32:39-08:00 'Withdraw the publication of 21 December 2026: 13 results, 184 in the collection'; 00d8007 2026-12-23T12:28:43-08:00; fa9259a 2026-12-23T13:05:24-08:00",
+        "git show --name-status b520eda/e18ec6c -> both touch the same 13 problems/ directories; 00d8007 10 dirs; fa9259a 8 dirs (borcea, bordered-horn, casas, harmonic-interval-value-two-count, ppt-squared, g1-stability-and-zames-falb, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters)",
+        "python over data/records.json publication_history -> 2026-11-27:45, 2026-12-04:50, 2026-12-11:89, 2026-12-23:18; Dec-23 first_added_commit = 00d8007 x10, b520eda x5, fa9259a x3",
+        "git show b520eda:problems/<withdrawn>/README.md titles -> column-two-pencil-separated-regime and lundberg-family-column-two-cap are parts of harmonic-valence-quadratic-pencils; g1-absolute/g1-odd/g1-window parts of g1-stability-and-zames-falb; pair-mortality-finitely-many-bases and pair-mortality-orbit-padic-trap parts of pair-mortality-rational-parameters; symmetrized-tridisc-parrott-four-by-four restructured into tridisc-tetrablock-least-size-three",
+        "curl live https://sotaresearch.org/research/<slug>/ for the 13 withdrawn ids -> borcea, bordered-horn, casas, harmonic-interval-value-two-count, ppt-squared return 200; the other 8 return 404",
+        "jq README.md:14 and about.html:46 -> 23 Dec row shows 18 and +18; sum 45+50+89+18=202"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-009",
+      "verdict": "HOLD",
+      "confidence": "high",
+      "summary": "All factual claims re-probed and confirmed; submit_ready:false is justified because choosing the author-of-record identity (SOTA PROJECT vs SOTA RESEARCH vs Continuable Intelligence) is a maintainer decision. README.md:5 is '**SOTA PROJECT**' and :475 cites the note by SOTA PROJECT; about.html:69 and publication.js:77-79 emit SOTA PROJECT text and BibTeX author {{SOTA PROJECT}}; pdfinfo shows 202/202 notes Author=SOTA PROJECT and guides split 18 SOTA PROJECT / 184 missing Author; pdftotext page 1 contains SOTA PROJECT for all 202 notes; 128 lean READMEs mention SOTA PROJECT; live token-sliding-distances meta/citation_author/JSON-LD and citation.bib use SOTA PROJECT while title ends '· SOTA RESEARCH'; README title uses Continuable Intelligence.",
+      "probes": [
+        "nl -ba README.md | sed -n '5p;475p' -> '**SOTA PROJECT**' and 'Cite the research note by SOTA PROJECT under its title...'",
+        "nl -ba sources/site/about.html | sed -n '69p' -> 'Cite the paper by <strong>SOTA PROJECT</strong>...'; page title/wordmark 'SOTA RESEARCH' at lines 7-8,21,76",
+        "nl -ba sources/site/assets/publication.js | sed -n '77,79p' -> ref `SOTA PROJECT. ${r.title}...`; bib `author = {{SOTA PROJECT}}`",
+        "pdfinfo over problems/*/*.pdf -> 202 notes all Author=SOTA PROJECT; guides: 18 Author=SOTA PROJECT, 184 no Author",
+        "pdftotext -f 1 -l 1 over all 202 note PDFs -> 0 missing SOTA PROJECT byline",
+        "grep -rl 'SOTA PROJECT' problems/*/lean/README.md | wc -l -> 128",
+        "curl -sSL https://sotaresearch.org/research/token-sliding-distances/ -> <title>... · SOTA RESEARCH; citation_author and JSON-LD author SOTA PROJECT",
+        "curl -sSL https://sotaresearch.org/research/token-sliding-distances/citation.bib -> @misc author = {{SOTA PROJECT}}, year 2026, note Git revision fa9259a"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "hold"
+    },
+    {
+      "issue_id": "ISSUE-010",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "Core facts confirmed: results.js has 169 author keys / 368 record assignments; 70/202 records are uncredited, 55 of them arXiv-citing (52 URLs: 49 /abs/ + 3 /html/, plus 3 text-only: binary-rota, hadwiger, sectorial-product-eigenvalues); 20 (record, author) pairs across the 14 listed records are absent from the index (e.g. barycenter-support-three lists only S. Borgwardt for Anderes/Borgwardt/Miller; rational-plateau-gap lists Hare/Morris for Hare/Morris/Sidorov/Theys); arXiv:2203.06051v1 is keyed under E. H. Lieb with label 'Optimal constants · Schimmer, §4.1' and is sole-authored by Lukas Schimmer; PDFs of pair-mortality, orthonormal-bases-sharpness and two-moves contain the quoted attributions. However, the 12-pair README-omission enumeration is wrong: exact-detours DOES name D. A. Hoang (README.md:11 'D. A. Hoang's question'), while orthonormal-bases-sharpness also omits G. Ge (README.md:3 names only Gribonval and Nielsen; PDF says 'Zhang and Ge ask [6, Problem 1]'). The correct 12 pairs across six records are: orthonormal-bases-sharpness G. Ge and T. Zhang; pair-mortality-rational-parameters M. Branicky and O. Bournez; switched-minimal-realization M. Engelaar; tree-slides-not-quadratic A. Suzuki; exact-detours A. Suzuki; two-moves-on-bipartite-polytopes A. Suzuki, K. Mann, T. Suzuki, X. Zhou, Y. Tamura. The proposed fix already says Zhang and Ge, so the evidence list contradicts its own remediation.",
+      "probes": [
+        "python over fresh problems/*/README.md + data/records.json papers.evidence_authors -> 368 evidence pairs; surname-absent pairs = exactly 12 in six records (orthonormal: G. Ge, T. Zhang; pair-mortality: M. Branicky, O. Bournez; switched-minimal: M. Engelaar; tree-slides: A. Suzuki; exact-detours: A. Suzuki; two-moves: A. Suzuki, K. Mann, T. Suzuki, X. Zhou, Y. Tamura)",
+        "grep -n 'Hoang' problems/exact-detours/README.md -> line 11 'D. A. Hoang's question'; grep standalone 'Ge' in problems/orthonormal-bases-sharpness/README.md -> none",
+        "pdftotext problems/orthonormal-bases-sharpness/orthonormal-bases-sharpness.pdf -> 'Zhang and Ge ask [6, Problem 1]' and reference [6] arXiv:2401.15571",
+        "pdftotext problems/pair-mortality-rational-parameters/pair-mortality-rational-parameters.pdf -> 'Bournez and Branicky [1, Section 1.1]' and 'Problem 14'",
+        "pdftotext problems/two-moves-on-bipartite-polytopes/two-moves-on-bipartite-polytopes.pdf -> reference [1] J. Cardinal, K. Mann, A. Suzuki, T. Suzuki, Y. Tamura, X. Zhou",
+        "sources/site/assets/results.js authors -> 169 keys, 368 assignments; unique records credited = 132 -> 70 uncredited",
+        "python arXiv check on 70 uncredited records -> 55 cite arXiv (49 /abs/ URLs, 3 /html/ URLs, 3 text-only: binary-rota-basis-ranks-four-five, hadwiger-matching-reduction-plane-seven, sectorial-product-eigenvalues)",
+        "sources/site/assets/papers.js evidence -> 2203.06051v1 under 'E. H. Lieb' {label 'Optimal constants · Schimmer, §4.1'}; citation_cache.json arxiv metadata -> author Lukas Schimmer only",
+        "authors map for the 14 index-omission records -> 20 missing pairs; e.g. barycenter-support-three has only S. Borgwardt; rational-plateau-gap has only K. G. Hare and I. D. Morris"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "The 12-pair enumeration includes 'exact-detours: D. A. Hoang' although Hoang is named in problems/exact-detours/README.md:11, and omits 'orthonormal-bases-sharpness: G. Ge' who is absent from that README (only Gribonval and Nielsen are named) while the PDF cites Zhang and Ge and the proposed fix itself says 'add Zhang and Ge'. The count remains 12 across six records only after swapping Hoang for Ge.",
+          "fix": "Replace the first evidence bullet's list with the verified 12 pairs: orthonormal-bases-sharpness: G. Ge, T. Zhang; pair-mortality-rational-parameters: M. Branicky, O. Bournez; switched-minimal-realization: M. Engelaar; tree-slides-not-quadratic: A. Suzuki; exact-detours: A. Suzuki; two-moves-on-bipartite-polytopes: A. Suzuki, K. Mann, T. Suzuki, X. Zhou, Y. Tamura. Remove D. A. Hoang. Keep the 12/six-record count and reproduce with full-surname checks."
+        }
+      ],
+      "required_fixes": [
+        "Replace D. A. Hoang with G. Ge in the 12 README-omission enumeration (exact-detours has only A. Suzuki absent; orthonormal-bases-sharpness has both G. Ge and T. Zhang absent).",
+        "Keep the corrected 12-pair/six-record list and update the reproduction wording to check both coauthors for orthonormal-bases-sharpness."
+      ],
+      "corrected_fields": {
+        "evidence": [
+          "`data/records.json evidence_authors vs README word-boundary check` — 12 (record, author) assignments with a credited author absent from readme_text: orthonormal-bases-sharpness: G. Ge, T. Zhang; pair-mortality-rational-parameters: M. Branicky, O. Bournez; switched-minimal-realization: M. Engelaar; tree-slides-not-quadratic: A. Suzuki; exact-detours: A. Suzuki; two-moves-on-bipartite-polytopes: A. Suzuki, K. Mann, T. Suzuki, X. Zhou, Y. Tamura. (D. A. Hoang appears in exact-detours README.md:11 and is not in this list.)",
+          "`pdftotext problems/pair-mortality-rational-parameters/pair-mortality-rational-parameters.pdf vs README.md:3-11` — PDF mentions 'Bournez and Branicky [1, Section 1.1]' and 'Problem 14'; current README never names them.",
+          "`pdftotext problems/orthonormal-bases-sharpness/orthonormal-bases-sharpness.pdf vs README.md:3` — PDF: 'Zhang and Ge ask [6, Problem 1]' and cites arXiv:2401.15571; README mentions only Gribonval and Nielsen and does not link 2401.15571.",
+          "`problems/two-moves-on-bipartite-polytopes/*.pdf vs README.md:3` — Reference [1] lists J. Cardinal, K. Mann, A. Suzuki, T. Suzuki, Y. Tamura, X. Zhou; README says 'Cardinal and coauthors'.",
+          "`sources/site/assets/results.js authors map and invitation.html` — 169 author keys and 368 record assignments; missing names include Ethan Anderes, Jacob Miller, Jonathan M. Borwein, Sebastian Pokutta, Lukas Schimmer, Jon Yard, Maris Ozols and Tsuyoshi Yagita; 17 missing names appear nowhere in the index.",
+          "`arXiv metadata for evidence papers (1507.07218, 1006.2117v2, 2409.03739v4, 2203.06051v1, 2505.22468, 1010.5167v2, 1305.0848v2, 0807.4935v2, 1911.03026v2)` — Evidence-paper author lists include coauthors missing from the record's author list; 2203.06051v1 is sole-authored by Lukas Schimmer.",
+          "`coverage check on data/records.json and data/catalogue.json` — 70/202 records have no credited author; 55 of those cite arXiv (52 via an arXiv URL in README, including 49 /abs/ and 3 /html/, plus 3 text-only arXiv IDs). This corrects stale figures of 49 or 52."
+        ]
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-011",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "The specific removed phrases are confirmed for all seven records: borcea lean/README.md:35,38 ('the restriction to degree four is ours'; 'the restriction to real zeros and to an extreme zero is ours'), bordered-horn lean/README.md:25 ('The restriction to this family is ours'), casas/ppt/harmonic/g1-absolute/pair-mortality README line 3 ('We prove, in a precise form that we state...' / 'stated by us') at b520eda are absent at fa9259a; all 3+2 constituent withdrawn records of the two consolidations carried the hedge. However, the summary and Actual overstate: all seven current READMEs have a '## Our contribution' section (plus titles/intros) that states what is proved, and the issue's own Expected accepts 'or an explicit \"Our contribution\" statement of novelty', so acceptance criterion 1 is arguably already satisfied. Also the ppt docstring reference is wrong: the old phrase 'the statement below is ours' is in problems/ppt-squared-four-cptp-bridge/lean/CptpBridgeFour/Statement.lean:16 (not Statement.lean:11) and current lines 11-17 rephrase it with 'We show'. The claim needs narrowing to the dropped explicit self-scoping/priority phrases and the acceptance criterion tightened.",
+      "probes": [
+        "git show b520eda:problems/casas-alvero-support-f1/README.md:3 -> 'We prove, in a precise form that we state, that over every algebraically closed field...'; current line 3 opens with the Casas-Alvero conjecture and '## Our contribution' says 'We give an independent Lean proof for the family...'",
+        "git show b520eda:problems/ppt-squared-four-cptp-bridge/README.md:3 -> 'We prove, in a precise form that we state...'; current line 3 opens with the PPT squared question and '## Our contribution' says 'We prove that the two formulations are equivalent...'",
+        "git show b520eda:problems/ppt-squared-four-cptp-bridge/lean/CptpBridgeFour/Statement.lean | nl -ba | sed -n '15,17p' -> line 16 'the statement below is ours'; current lines 11-17 say 'The equivalence below compares... We show...'",
+        "git show b520eda:problems/borcea-one-variance-degree-four/lean/README.md | grep -n 'ours' -> lines 35,38 include 'the restriction to degree four is ours' and 'the restriction to real zeros and to an extreme zero is ours'; current lean/README.md has neither",
+        "git show b520eda:problems/bordered-horn-copositive-six-parrilo/lean/README.md | grep -n 'ours' -> line 25 'The restriction to this family is ours'; current lean/README.md drops it but still says 'This is Question 5.1 ... answered affirmatively for the matrices whose leading 5x5 block is the Horn matrix'",
+        "git show b520eda:problems/harmonic-interval-value-two-count/README.md:3 -> 'We prove, in a precise form that we state, two theorems...'; current line 3 rewritten without the phrase",
+        "git show b520eda:problems/g1-absolute-stability-exact/README.md:3, g1-odd-zames-falb-threshold:3, g1-window-hierarchy-reaches-margin:3 -> each has 'precise form, stated by us' / 'precise form that we state'; g1-stability-and-zames-falb current intro says 'We formulate and answer this question for the discrete-time plant G1' plus '## Our contribution'",
+        "git show b520eda:problems/pair-mortality-finitely-many-bases/README.md:3 and pair-mortality-orbit-padic-trap:3 -> both 'precise form that we state'; consolidated pair-mortality README has '## Our contribution'",
+        "grep -n 'Our contribution' current seven READMEs -> present in all seven (borcea, bordered-horn, casas, harmonic, ppt, g1, pair-mortality)"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "Summary/Actual say the current READMEs 'no longer state which precise formulation is the authors' own' and that readers cannot distinguish a restatement, but every current README has a '## Our contribution' section (and title/intro scope) stating what is proved; the issue's own Expected already accepts an explicit 'Our contribution' statement, making criterion 1 already satisfied and the claim contestable.",
+          "fix": "Narrow the summary/actual/impact to the loss of the explicit withdrawn phrases ('the restriction ... is ours', 'a precise form that we state'); acknowledge the current '## Our contribution' sections; rewrite Expected and acceptance criterion 1 to require an explicit statement that the restricted/precise formulation (not merely a result) is the authors' own, or drop the 'Our contribution' alternative."
+        },
+        {
+          "severity": "minor",
+          "problem": "Evidence cites 'ppt Statement.lean:11'; the actual file is problems/ppt-squared-four-cptp-bridge/lean/CptpBridgeFour/Statement.lean:16 at b520eda (a nested path, not a top-level Statement.lean), and current lines 11-17 rephrase the docstring rather than leave nothing.",
+          "fix": "Cite problems/ppt-squared-four-cptp-bridge/lean/CptpBridgeFour/Statement.lean:16 and describe the current lines 11-17 rephrase."
+        },
+        {
+          "severity": "minor",
+          "problem": "For the two consolidated entries the evidence cites only g1-absolute-stability-exact and pair-mortality-finitely-many-bases, although g1-odd-zames-falb-threshold, g1-window-hierarchy-reaches-margin and pair-mortality-orbit-padic-trap also carried the hedge.",
+          "fix": "List all five constituent withdrawn READMEs (or state the full group) when documenting the consolidation loss."
+        }
+      ],
+      "required_fixes": [
+        "Replace the ppt reference with problems/ppt-squared-four-cptp-bridge/lean/CptpBridgeFour/Statement.lean:16 and note the current rephrase at lines 11-17.",
+        "Revise Summary/Actual/Impact and acceptance criteria to acknowledge the seven existing '## Our contribution' sections and narrow the defect to the removed explicit self-scoping phrases; remove the 'or an explicit Our contribution statement' alternative from Expected or make the criterion require explicit author ownership of the restricted/precise formulation.",
+        "Add the other constituent withdrawn records (g1-odd-zames-falb-threshold, g1-window-hierarchy-reaches-margin, pair-mortality-orbit-padic-trap) to the consolidated-entry evidence."
+      ],
+      "corrected_fields": {
+        "summary": "Seven entries restored or consolidated on 23 December had an explicit first-paragraph ownership/priority caveat in their withdrawn 21 December versions. The current READMEs were rewritten, still contain '## Our contribution' sections describing what is proved, but no longer carry the withdrawn phrases stating that the restricted or 'precise form' formulation is the authors' own: five restored entries (borcea, bordered-horn, casas, harmonic-interval-value-two-count, ppt-squared) and two consolidated entries (g1-stability-and-zames-falb, pair-mortality-rational-parameters). Prior audit reported four such drops; fresh diff finds seven current entries.",
+        "impact": "Readers comparing a re-published result to the source literature no longer see the explicit withdrawn self-scoping caveat; the current contribution sections state the results but do not always identify the source's broader question or state that the restriction/precise form is the authors' own.",
+        "actual": "The withdrawn explicit self-scoping phrases are absent from all seven current READMEs, although each current README has a '## Our contribution' section and scope statement in its title/intro.",
+        "proposed_fix": "Add one sentence to each affected record (top-level README or lean/README as appropriate) explicitly identifying the restricted/precise formulation as the authors' own while keeping the new exposition; for ppt decide whether to restore the Statement.lean docstring caveat; keep Lean statements unchanged.",
+        "acceptance_criteria": [
+          "Each of the seven records explicitly states that the specific family/restricted/precise formulation is the authors' own (not merely that they prove a result).",
+          "Site/root summaries are consistent with that hedge.",
+          "No Lean statement linkage or theorem statement changes as a result of the edit."
+        ],
+        "notes": "Red-team GH-06 verified the borcea/bordered-horn caveats lived in lean/README.md and casas/ppt in top-level README; fresh diff additionally verifies harmonic and the two consolidated READMEs. All seven now have '## Our contribution' sections, so if maintainers consider those sufficient this issue could be closed or reduced to minor. Corrected ppt path: problems/ppt-squared-four-cptp-bridge/lean/CptpBridgeFour/Statement.lean:16. Lean statement code is unchanged. Related to ISSUE-012."
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-012",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "Counts and examples re-probed exactly: 76 records match ('stated by us' 66 + 'in a precise form that we state' 10, disjoint); 8 catalogue summaries retain the hedge (kuramoto-four-cluster-saddle, qutrit-superactivation-certificate, aliquot-smooth-totients, b3-lower-limit, chowla-cosine-doubling, harmonic-interval-comparable, harmonic-interval-connected, totient-pair-omega) and 68 drop it; all 68 dropped IDs are present in affected. almost-periodic-cesaro and adversarial-estimation-radius READMEs have 'We prove a precise form, stated by us...' while their catalogue summaries omit it. One evidence line reference is wrong: the adversarial-estimation-radius summary is README.md:213-214; README.md:130 is the affine-recovery-gap summary.",
+      "probes": [
+        "python over data/records.json readme_text -> 'stated by us' 66, 'precise form that we state' 10, union 76, overlap 0; data/statement_faithfulness.json precise_form_records length 76",
+        "python over data/catalogue.json summaries -> kept 8 (kuramoto-four-cluster-saddle, qutrit-superactivation-certificate, totient-pair-omega, harmonic-interval-comparable, aliquot-smooth-totients, b3-lower-limit, chowla-cosine-doubling, harmonic-interval-connected); dropped 68; 0 dropped IDs missing from affected",
+        "grep -n 'adversarial-estimation-radius' README.md -> line 213; line 213-214 summary lacks 'stated by us'/'precise form'",
+        "nl -ba README.md | sed -n '130p' -> affine-recovery-gap entry, not adversarial-estimation-radius",
+        "problems/almost-periodic-cesaro/README.md:3 -> 'We prove a precise form, stated by us, of the question...' while catalogue summary omits hedge"
+      ],
+      "problems": [
+        {
+          "severity": "minor",
+          "problem": "Evidence says `problems/adversarial-estimation-radius/README.md:3 vs README.md:130`; README.md:130 is the affine-recovery-gap summary. The adversarial-estimation-radius summary is at README.md:213-214.",
+          "fix": "Change README.md:130 to README.md:213-214 (or cite line 213-214) in the Evidence section."
+        }
+      ],
+      "required_fixes": [
+        "Correct the adversarial-estimation-radius root summary line reference from README.md:130 to README.md:213-214."
+      ],
+      "corrected_fields": {
+        "evidence": [
+          "`data/statement_faithfulness.json precise_form_records and fresh README scan` — 76 records with 'precise form' or 'stated by us'; 66 contain 'stated by us'; 10 contain 'precise form that we state' with no overlap.",
+          "`catalogue summary comparison` — Summaries retaining 'stated by us'/'precise form': kuramoto-four-cluster-saddle, qutrit-superactivation-certificate, aliquot-smooth-totients, b3-lower-limit, chowla-cosine-doubling, harmonic-interval-comparable, harmonic-interval-connected, totient-pair-omega (8). The remaining 68 are listed in affected.",
+          "`problems/almost-periodic-cesaro/README.md:3 vs README.md summary` — README: 'We prove a precise form, stated by us, of the question...'; summary states the result without the hedge.",
+          "`problems/adversarial-estimation-radius/README.md:3 vs README.md:213-214` — README: 'We prove a precise form, stated by us...'; summary states the exact Chebyshev radius without the hedge."
+        ]
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-015",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "PDF timestamps re-probed exactly over all 404 PDFs: 139 notes (50 dated 4 Dec + 89 dated 11 Dec) have CreationDate=ModDate 'Mon Nov 24 08:00:00 2025 PST'; 45 notes dated 27 Nov have 'Thu Nov 26 16:00:00 2026 PST'; the 18 notes dated 23 Dec have varied 22-23 Dec 2026 timestamps; all 202 notes have CreationDate=ModDate. Six guide PDFs share the 2025-11-24 date and are exactly the six listed. Initial commit is 2026-12-02. Two problems: the proposed fix's requirement that all dates be at or after repository creation (2026-12-02) conflicts with the 45 notes whose public release date is 2026-11-27 (ISSUE-016); and severity medium/P2 conflicts with canonical red-team RT-SITE-OSINT-05 harmonizing fixed note-PDF timestamps to low (SE-11/OS-03).",
+      "probes": [
+        "python pdfinfo over 202 note PDFs -> 139 ('Mon Nov 24 08:00:00 2025 PST' = 50 date 12-04 + 89 date 12-11), 45 ('Thu Nov 26 16:00:00 2026 PST' = 27 Nov notes), 18 varied Tue/Wed Dec 22-23 2026; CreationDate equals ModDate for all 202",
+        "python pdfinfo over 202 GUIDE PDFs -> 6 with 'Mon Nov 24 08:00:00 2025 PST': balanced-nyman-positive-gain, exact-query-unbalance-five, harmonic-interval-region, harmonic-interval-second-floor, quadratic-line-coprime-mappings, tree-path-covers",
+        "git show -s --format='%aI' dc2042a -> 2026-12-02T14:01:36-08:00; sources/github/repo.json created_at 2026-12-02T22:11:43Z",
+        "README.md:11 -> release row 27 November 2026; thus 27 Nov notes cannot both match release window and be >= 2026-12-02",
+        "ERRATA.md RT-SITE-OSINT-05 -> fixed note-PDF timestamps harmonized to low for SE-11/OS-03; RT-SATINFO-02 says synthetic is not evidence of falsification"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "Proposed fix requires all PDF dates to be 'at or after repository creation (2026-12-02) and fall in the relevant release window', which is contradictory for the 45 records whose release row is 2026-11-27 (pre-repository per ISSUE-016). Following it would either rewrite timestamps away from the stated release or force ISSUE-016's date correction.",
+          "fix": "State that dates, if present, must be generated reproducibly from the documented release chronology or omitted; for the 27 Nov records allow 26-27 Nov 2026 only if the release date is retained (with ISSUE-016), otherwise use the resolved repository/release date. Do not impose both >= 2026-12-02 and the 27 Nov release window."
+        },
+        {
+          "severity": "minor",
+          "problem": "Severity medium/P2 contradicts the canonical red-team correction RT-SITE-OSINT-05/RT-SATINFO-02 lowering fixed note-PDF timestamps to low, noting likely deterministic build epoch and no falsification evidence.",
+          "fix": "Set severity minor and priority P3 (or justify medium explicitly against the canonical low)."
+        }
+      ],
+      "required_fixes": [
+        "Rewrite the proposed fix/acceptance criteria to remove the contradiction between '>= 2026-12-02' and the 27 Nov 2026 release window; allow omitting timestamps or tying them to the documented release chronology.",
+        "Change severity to minor and priority to P3 to align with RT-SITE-OSINT-05/RT-SATINFO-02 (or record a reason for medium)."
+      ],
+      "corrected_fields": {
+        "severity": "minor",
+        "priority": "P3",
+        "proposed_fix": "Rebuild PDFs with SOURCE_DATE_EPOCH/FORCE_SOURCE_DATE tied to the documented release date or commit, or strip CreationDate/ModDate consistently; dates, if present, must match the retained release chronology (for the 45 notes dated 27 Nov 2026, use 26-27 Nov 2026 only if ISSUE-016 retains that date, not a forced 2 Dec date) and fall in the relevant release window; add a reproducibility check preventing regressions.",
+        "acceptance_criteria": [
+          "pdfinfo shows either no CreationDate/ModDate or dates consistent with the documented release chronology/build for all notes and guides.",
+          "No PDF carries the unexplained 2025-11-24 placeholder or the fixed 2026-11-26 16:00:00 placeholder; any fixed timestamp is documented as derived from SOURCE_DATE_EPOCH.",
+          "A reproducibility check detects future timestamp regressions."
+        ],
+        "notes": "Corrects prior SE-11 wording: the 45 notes dated 27 November carry 'Thu Nov 26 16:00:00 2026 PST', not 2025. Fresh pdfinfo confirms 139 2025-dated notes and 6 2025-dated guides. All 202 note CreationDate values equal ModDate. No falsification is alleged. Red-team RT-SITE-OSINT-05 harmonized fixed note-PDF timestamps to low severity."
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-016",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "Chronology facts confirmed: dc2042a is 2026-12-02T14:01:36-08:00 (22:01:36Z); all 45 records dated 2026-11-27 were first added in dc2042a on 2026-12-02; repo created_at 2026-12-02T22:11:43Z; first workflow run 46982714685 (workflow_dispatch) created 2026-12-02T22:13:24Z; dc2042a README:131 says 'The 27 November 2026 verification built all 45 projects and audited their declarations...'; the dc2042a workflow builds projects only and has no declaration/axiom audit step; git has no tags/releases/commits/runs from 27 Nov. Two nuances: the verification sentence was removed from README in commit 99d5fe0 (2026-12-04) and is absent from the current README (only the 27 Nov publication row remains), so the remediation should not imply it is still current; and affected cites results.js:46 (a record date) but not the site releases array entry for 2026-11-27.",
+      "probes": [
+        "git show -s --format='%H author=%aI committer=%cI %s' dc2042a -> 2026-12-02T14:01:36-08:00 / 22:01:36Z 'Publish SOTA PROJECT mathematical results'",
+        "git show dc2042a:README.md | nl -ba | sed -n '131p' -> 'The 27 November 2026 verification built all 45 projects and audited their declarations. It found only propext, Classical.choice and Quot.sound across the collection.'",
+        "git log -S '27 November 2026 verification' --format='%h %ad %s' --date=short -- README.md -> dc2042a and 99d5fe0 only; grep current README for '27 November 2026 verification' -> 0; current README.md:11 still has | 27 November 2026 | 45 | 45 |",
+        "sources/github/repo.json -> created_at 2026-12-02T22:11:43Z; workflow_runs.json -> first run 46982714685 workflow_dispatch 2026-12-02T22:13:24Z success head dc2042a",
+        "git show dc2042a:.github/workflows/lean.yml -> checkout, lake cache get, lake build; no declaration/axiom audit step",
+        "python data/records.json -> 45 records date 2026-11-27 all publication_history first_added_commit dc2042a, first_added_date 2026-12-02",
+        "sources/site/about.html:43 -> 27 November 2026 45 results; results.js releases -> 2026-11-27 count 45; results.js:46 -> date 2026-11-27 on passive-projection-products"
+      ],
+      "problems": [
+        {
+          "severity": "minor",
+          "problem": "The proposed fix and Impact imply the declaration-audit claim is still present, but it was removed from README.md in commit 99d5fe0 (2026-12-04); current README.md has only the 27 Nov publication row.",
+          "fix": "State in Summary/Notes that the verification sentence was removed in 99d5fe0 and is absent from current docs; adjust the proposed fix to target the remaining publication row/record/site dates or an errata/history qualification rather than removing a current-reader claim."
+        },
+        {
+          "severity": "minor",
+          "problem": "Affected cites sources/site/assets/results.js:46, which is a single record's date; the site publication log is the results.js releases array entry for 2026-11-27.",
+          "fix": "Cite both the results.js releases array (2026-11-27) and the record date line, or use 'results.js releases'."
+        }
+      ],
+      "required_fixes": [
+        "Add to Summary/Notes/Proposed fix that the initial README's 27 Nov verification sentence was removed in commit 99d5fe0 (2026-12-04) and current docs contain only the 27 Nov row/record dates; target the remaining rows or an errata/history note.",
+        "Update the results.js reference to include the releases array entry (and optionally :46)."
+      ],
+      "corrected_fields": {
+        "summary": "The public log and 45 record dates say 27 November 2026, but all 45 records were first added in initial commit dc2042a dated 2 December 2026 and the repository was created 2026-12-02T22:11:43Z. The initial README (dc2042a) also claimed 'The 27 November 2026 verification built all 45 projects and audited their declarations', while the first recorded workflow run is workflow_dispatch run 46982714685 at 2026-12-02T22:13:24Z and the initial workflow had no declaration/axiom audit step; that sentence was removed in commit 99d5fe0 (2026-12-04) and is absent from the current README, leaving the 27 Nov row/record dates. No tag, release, commit or run from 27 November exists in the available evidence.",
+        "affected": [
+          "README.md:11",
+          "sources/site/about.html:43",
+          "sources/site/assets/results.js releases array (2026-11-27) and :46 record date",
+          "data/records.json: 45 records dated 2026-11-27",
+          "sources/github/repo.json",
+          "sources/github/workflow_runs.json",
+          "commit dc2042a (initial commit 2026-12-02T22:01:36Z)",
+          "commit 99d5fe0 (removed the initial verification sentence, 2026-12-04)",
+          "workflow run 46982714685 (first run 2026-12-02T22:13:24Z)"
+        ],
+        "proposed_fix": "Either correct the first release/record dates (and site/README rows) to 2 December 2026, or add a footnote defining 27 November 2026 as an external pre-release verification date with environment, commands and artifacts, and align README/site/results.js. The initial README's declaration-audit sentence was removed in 99d5fe0; if historical copies are treated as public claims, add an errata/changelog qualification and ensure no current document repeats it.",
+        "acceptance_criteria": [
+          "README, site and record dates are consistent with documented provenance.",
+          "The 27 November 2026 publication/verification date either maps to a reproducible artifact/run or is explicitly labeled as an external pre-repository event with details.",
+          "No current public verification claim lacks a reproducible receipt; any historical claim is qualified in an errata/history note."
+        ],
+        "notes": "Merges FRESH-CATALOGUE-DOCS-02 and FRESH-LEAN-CI-17. A pre-repository local verification on 27 November is plausible; the issue is missing provenance, not an allegation of falsity. submit_ready=false because the correct historical accounting requires maintainer clarification. The 45 records affected are listed in data/records.json (date 2026-11-27, first_added_commit dc2042a). Current README no longer contains the declaration-audit sentence (removed in 99d5fe0)."
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-017",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Tags/releases/CITATION facts confirmed: git tag -l and git ls-remote --tags origin are empty; sources/github/tags.json and releases.json both have length 0; root tree at fa9259a has no CITATION.cff; README.md:7-14 is a four-row plain-text publication log and :473-475 instructs citing the note by SOTA PROJECT under its title plus the Git commit checked. Minor advisory on the proposed fix: tagging the withdrawn 21 Dec snapshot should explicitly annotate it as withdrawn or tag the withdrawal commit, not present it as a normal release.",
+      "probes": [
+        "git -C /Volumes/GitVault/Local/tmp/sota-live tag -l -> empty; git ls-remote --tags origin -> empty",
+        "jq 'length' sources/github/tags.json sources/github/releases.json -> 0 and 0",
+        "git ls-tree --name-only HEAD -> README.md, problems (plus .github and .gitignore in full tree); test -f CITATION.cff -> absent",
+        "nl -ba README.md | sed -n '7,14p;473,475p' -> four-row log and citation instruction with no tag/release links"
+      ],
+      "problems": [
+        {
+          "severity": "minor",
+          "problem": "The proposed fix says to create tags/Releases 'at the publication commits (including the withdrawn 21 December release and the current 23 December snapshot)'. A normal tag/GitHub Release on b520eda would present the 13 withdrawn records as a release.",
+          "fix": "Recommend tagging the current 23 Dec snapshot and, if preserving the withdrawn point, tagging e18ec6c or annotating the 21 Dec tag/release explicitly as withdrawn and excluding it from public release lists."
+        }
+      ],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-025",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "The binary-rota half is confirmed: README.md:261-262 says two occupancy conditions 'suffice to settle the remaining frames and hence the binary rank-five case'; problems/binary-rota-basis-ranks-four-five/README.md:3,36 calls rank five a reduction to two statements; OccupancySplit.lean:41,50 defines DoublyOccupiedStatement and SinglyOccupiedStatement as unproved def ... : Prop, used as theorem hypotheses at 60-61 and 79-80 (no theorem proves either definition), and FullFlat.lean:13 calls NoFullFlatStatement the one open formula. However the exact-query half is contested and should be dropped from this issue: the H1 is 'Toward the exact quantum query complexity of EXACT at every gap...', the README first paragraph explicitly says it reduces every even gap d>=4, covers d=8 from an earlier note, reduces k=2 to two rows, states the conjecture for every gap as one Lean proposition, and Theorem 2 proves the lower bound for every gap. Calling that H1 'overstating what is proved' is weak; title consistency for the H1 belongs in ISSUE-042.",
+      "probes": [
+        "nl -ba README.md | sed -n '261,262p' -> 'Two conditions on the occupancy of codimension-two flats suffice to settle the remaining frames and hence the binary rank-five case.'",
+        "nl -ba problems/binary-rota-basis-ranks-four-five/README.md | sed -n '3p;36p' -> 'reduce binary rank five to two statements on the occupancy'; Theorem 6 conditional on DoublyOccupiedStatement and SinglyOccupiedStatement",
+        "nl -ba problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean | sed -n '41,50p;60,61p;79,80p' -> defs DoublyOccupiedStatement/SinglyOccupiedStatement : Prop; theorems take them as hypotheses; grep for theorem/lemma proving either -> none",
+        "nl -ba problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean | sed -n '13p;43p' -> 'NoFullFlatStatement is the one open formula of the step'; def NoFullFlatStatement",
+        "nl -ba problems/exact-query-all-gaps/README.md | sed -n '1p;3p' -> H1 'Toward ... at every gap'; intro states reductions for every even gap d>=4, d=8 from earlier note, k=2 family reduction, and states the conjecture for every gap as one Lean proposition",
+        "nl -ba README.md | sed -n '326,327p' -> catalogue title 'Finite reductions for exact quantum queries at even Hamming-weight gaps' and summary for every even gap d>=4"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "The exact-query H1 is qualified by 'Toward' and the README explicitly states the every-gap conjecture as a Lean proposition, the lower bound for every gap, d=8, and the k=2 reduction; treating its H1 as overstating what is proved is contestable and overlaps ISSUE-042 title consistency. Keeping it in a submit_ready issue risks a disputed claim.",
+          "fix": "Remove exact-query-all-gaps from ISSUE-025 and leave its title consistency/scope wording to ISSUE-042; retitle and narrow ISSUE-025 to the binary-rota rank-five summary conditional-reduction defect."
+        }
+      ],
+      "required_fixes": [
+        "Drop README:326, problems/exact-query-all-gaps/README.md:1 and the exact-query H1 overstatement from the title, summary, affected, evidence, expected/actual, proposed fix and acceptance criteria; handle exact-query title consistency in ISSUE-042.",
+        "Retitle to the binary-rota rank-five summary defect and state that rank five is reduced to two unproved occupancy statements."
+      ],
+      "corrected_fields": {
+        "title": "Make the binary-rota rank-five summary state its conditionality on two unproved occupancy statements",
+        "summary": "For binary-rota-basis-ranks-four-five, the root README summary says two occupancy conditions 'suffice to settle the remaining frames and hence the binary rank-five case', but in Lean DoublyOccupiedStatement and SinglyOccupiedStatement are unproved def ... : Prop assumptions used as hypotheses (OccupancySplit.lean:41,50,60,79), the record README calls rank five a reduction to two statements, and FullFlat.lean:13 documents NoFullFlatStatement as the one open formula of the step. The summary presents an open conditional reduction as a settled result.",
+        "affected": [
+          "problems/binary-rota-basis-ranks-four-five",
+          "README.md:261-262",
+          "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean:41,50,60,79",
+          "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean:13,43"
+        ],
+        "evidence": [
+          "`README.md:261-262` — 'Two conditions on the occupancy of codimension-two flats suffice to settle the remaining frames and hence the binary rank-five case.'",
+          "`problems/binary-rota-basis-ranks-four-five/README.md:3,36` — Intro says 'reduce binary rank five to two statements on the occupancy'; Theorem 6 says if every frame without a full flat has one then R2'(4) and the vector form hold, and that hypothesis follows from DoublyOccupiedStatement and SinglyOccupiedStatement.",
+          "`problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean:41,50,60,79` — def DoublyOccupiedStatement : Prop; def SinglyOccupiedStatement : Prop; used as theorem hypotheses; no theorem proves either definition.",
+          "`problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean:13,43` — Comment 'NoFullFlatStatement is the one open formula of the step'; def NoFullFlatStatement and theorem r2'_four_of_noFullFlat (h : NoFullFlatStatement)."
+        ],
+        "expected": "The binary-rota root/site summary states that the rank-five case is reduced to two unproved occupancy statements (DoublyOccupiedStatement and SinglyOccupiedStatement), not that it is settled.",
+        "actual": "Root summary uses 'suffice to settle ... binary rank-five case' without saying the two occupancy statements are unproved; Lean defines them as unproved propositions.",
+        "proposed_fix": "Reword the binary-rota root/site summary to 'reduces the binary rank-five case to two unproved occupancy statements' and regenerate results.js; keep Lean statements unchanged. Handle the exact-query H1 title consistency separately in ISSUE-042.",
+        "acceptance_criteria": [
+          "The binary-rota root/site summary is explicitly conditional on the two unproved occupancy statements (DoublyOccupiedStatement, SinglyOccupiedStatement).",
+          "The regenerated results.js matches the revised summary.",
+          "No Lean statement or proof is weakened by the wording change."
+        ],
+        "notes": "The exact-query H1 'Toward the exact quantum query complexity of EXACT at every gap' is qualified by 'Toward' and the README states coverage (lower bound every gap, d=8, k=2, conjecture as one Lean proposition); its title-consistency edit belongs in ISSUE-042. The binary-rota occupancy statements are correctly stated as hypotheses in the record README and Lean; only the public summary omits the unproved status."
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-032",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "Core defect confirmed: 50 record READMEs match the list-of-open-problems phrase at line 3; no definition, owner, title or URL of the list exists in the repository (the phrase only propagates into generated site papers.js from the READMEs). Examples almost-periodic-cesaro:3 and kalman-discrete-period-three:3 match; exactly one record (kalman-discrete-period-three) says 'list of 100 open problems'. However affected lists only 26 of the 50 records as examples and points to the private candidate cite 'FRESH-CITATIONS-07 affected'; 24 records are missing (cyclic-sign-ppt-squared-four, drift-p-minimum-time, five-point-fuglede, foguel-hankel-car-bound, four-point-fuglede, isoholonomic-mixed-tightness, laplacian-signed-forts, lattice-irreducible-transference, pentablock-rational-dilation, pointwise-noise-multipliers, qubit-mub-blocks, qubit-mub-incompatibility, qutrit-superactivation-certificate, real-complex-output-feedback, sector-three-by-three-excess, sector-two-by-two-constant, sectorial-product-eigenvalues, switched-lyapunov-pieces, switched-lyapunov-ratio, switched-minimal-generic, switched-minimal-realization, varopoulos-quadratic-constant, weyl-divisible-not-generated, witsenhausen-cheap-control-rate). The '18 have no identifier adjacent' count only reproduces with an unspecified ~300-character window (about 37 records with a 100-char window), so state the criterion or drop the number.",
+      "probes": [
+        "grep/regex over problems/*/README.md -> 50 matching records, all at line 3; candidate FRESH-CITATIONS-07 affected has all 50",
+        "python compare 50 hits vs ISSUE-032 affected text -> 26 present, 24 missing",
+        "grep -rl 'list of 100 open' problems/*/README.md | wc -l -> 1 (kalman-discrete-period-three)",
+        "grep -rn phrase in README.md and .github -> none; sources/site/assets/papers.js contains only record texts mirrored from READMEs; no list definition",
+        "adjacency window test -> +/-300 chars no identifier 18 records; +/-100 chars 37 records; same-sentence 40 records"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "Affected lists only 26 of 50 occurrences as examples and refers to 'FRESH-CITATIONS-07 affected' (a private candidate file) for the complete list, violating the requirement to list every affected record/path in the issue.",
+          "fix": "Enumerate all 50 record:line pairs in affected (the 24 missing are listed in the review summary) or add a reproducible grep command in the body/affected and avoid relying on a private candidate ID."
+        },
+        {
+          "severity": "minor",
+          "problem": "Summary says 'a few say a list of 100 open problems' but only one record (kalman-discrete-period-three) does; and the 18 no-adjacent-identifier count depends on an unstated ~300-character window.",
+          "fix": "Change 'a few' to 'one' and either state the adjacency criterion for 18 or drop the sub-count."
+        }
+      ],
+      "required_fixes": [
+        "Add the missing 24 record:line pairs to affected (or replace the private FRESH-CITATIONS-07 reference with a reproducible grep command covering all 50).",
+        "Change 'a few say' to 'one says' and specify the adjacency criterion for the 18 count (or remove the count)."
+      ],
+      "corrected_fields": {
+        "summary": "Fifty READMEs state that the problem 'comes from a list of open problems drawn from the research literature' (one says 'a list of 100 open problems') without identifying, linking or dating that list. In many records the README names the originating paper/author for the specific question, but the selection process/provenance remains an unnamed, unlinked prior artifact; with a 300-character adjacency window 18 records have no identifier near the phrase.",
+        "affected": [
+          "50 problems/*/README.md line 3 occurrences: aliquot-smooth-totients:3, almost-periodic-cesaro:3, arborescence-packing-distances:3, b3-lower-limit:3, barrier-degree-margin:3, bipartite-three-moves:3, bipyramid-fuglede:3, block-jacobi-lieb-thirring:3, commuting-dilation-lower-bound:3, cyclic-sign-ppt-squared-four:3, drift-p-minimum-time:3, five-point-fuglede:3, foguel-hankel-car-bound:3, four-point-fuglede:3, harmonic-interval-connected:3, harmonic-interval-region:3, harmonic-interval-second-floor:3, harmonic-interval-unit-fraction:3, isoholonomic-mixed-tightness:3, kalman-discrete-period-three:3, kochen-specker-measure:3, laplacian-signed-forts:3, lattice-irreducible-transference:3, matrix-moments-crossed-lines:3, matrix-moments-least-rank:3, path-cover-route-search:3, pauli-layer-t-count:3, pentablock-rational-dilation:3, pointwise-noise-multipliers:3, polyak-target-misspecification:3, quantum-reset-speed-limit:3, qubit-mub-blocks:3, qubit-mub-incompatibility:3, qutrit-superactivation-certificate:3, real-complex-output-feedback:3, sector-three-by-three-excess:3, sector-two-by-two-constant:3, sectorial-product-eigenvalues:3, sinkhorn-uniform-contraction:3, spider-path-covers:3, switched-lyapunov-pieces:3, switched-lyapunov-ratio:3, switched-minimal-generic:3, switched-minimal-realization:3, tree-path-covers:3, tree-slides-not-quadratic:3, varopoulos-quadratic-constant:3, weyl-divisible-not-generated:3, witsenhausen-cheap-control-rate:3, zames-falb-two-frequencies:3"
+        ],
+        "notes": "Needs maintainer information about what the list actually is; submit_ready=false. All 50 record:line pairs are now enumerated (previously 26 examples only); 18 have no identifier within 300 characters of the phrase under a stated window, but none link the list itself."
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-033",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "The 32/23 and 7/5 counts reproduce exactly: paperData.evidence has 32 (author, record) URLs absent from the corresponding README link sets across 23 records, and 7 author-record credits across 5 records name authors absent from the README (exact-detours/tree-slides A. Suzuki; orthonormal-bases-sharpness G. Ge and T. Zhang; pair-mortality-rational-parameters O. Bournez and M. Branicky; switched-minimal-realization M. Engelaar). The affected lists are complete. One evidence statement is false: pair-mortality-rational-parameters/README.md:1-93 does have http URLs (two arXiv links at line 11: 1404.0644v3 and 2611.06562v1), so 'No http URL' must become 'no link to the Bournez-Branicky chapter and no mention of Bournez/Branicky/Problem 14'.",
+      "probes": [
+        "python parse papers.js evidence vs README URLs -> 32 (author, record) pairs absent across 23 records; records list matches affected",
+        "python surname check for those 32 pairs -> 7 author absent pairs across 5 records: exact-detours A. Suzuki; orthonormal G. Ge, T. Zhang; pair-mortality M. Branicky, O. Bournez; switched-minimal M. Engelaar; tree-slides A. Suzuki",
+        "wc -l problems/pair-mortality-rational-parameters/README.md -> 93; line 11 contains https://arxiv.org/abs/1404.0644v3 and https://arxiv.org/abs/2611.06562v1",
+        "grep -ci 'Bournez|Branicky|Problem 14' problems/pair-mortality-rational-parameters/README.md -> 0",
+        "grep -o 'https?://[^)]*' problems/switched-minimal-realization/README.md -> doi.org/10.1016/j.automatica.2023.111065 only; orthonormal -> hal.science/inria-00071943 and arxiv.org/abs/2109.07782; tree-slides -> 2610.31261v1; exact-detours -> 2610.31261v1 (html/abs)"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "Evidence says `problems/pair-mortality-rational-parameters/README.md:1-93 — No http URL`; the current README has two http arXiv links at line 11, so a reader running the stated check will find the evidence false.",
+          "fix": "Replace 'No http URL' with 'No link to the Bournez-Branicky chapter; grep for Bournez/Branicky/Problem 14 returns 0; the README links only Cassaigne et al. (arXiv:1404.0644v3) and Quartz et al. (arXiv:2611.06562v1).'"
+        }
+      ],
+      "required_fixes": [
+        "Correct the pair-mortality README evidence bullet to say there is no link to the extra Bournez-Branicky chapter URL and no mention of Bournez, Branicky or Problem 14, while noting the two existing arXiv links."
+      ],
+      "corrected_fields": {
+        "evidence": [
+          "`sources/site/assets/papers.js paperData.evidence vs markdown links in problems/<id>/README.md` — 32 (author, record) entries whose evidence URL is not linked in that README across 23 records.",
+          "`problems/pair-mortality-rational-parameters/README.md:1-93` — No link to the Bournez-Branicky chapter and grep -ci 'Bournez|Branicky|Problem 14' returns 0; the README links only Cassaigne et al. (arXiv:1404.0644v3) and Quartz et al. (arXiv:2611.06562v1) at line 11. Extra site evidence URL: https://www.lix.polytechnique.fr/~bournez/load/Chapitre-Mortality.pdf.",
+          "`problems/switched-minimal-realization/README.md:3` — Only the Hossain-Trenn DOI; the site evidence cites Engelaar's thesis https://fse.studenttheses.ub.rug.nl/25519/.",
+          "`problems/orthonormal-bases-sharpness/README.md:3` — Only HAL and 2109.07782 links; site evidence cites https://arxiv.org/abs/2401.15571 and names Ge/Zhang; grep for surnames returns 0.",
+          "`problems/tree-slides-not-quadratic/README.md:3 and problems/exact-detours/README.md:11` — Only 2610.31261 links; site evidence cites arXiv:1911.03026v2 (A. Suzuki) absent from the READMEs."
+        ]
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-034",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Re-probed: binary-rota-basis-ranks-four-five, hadwiger-matching-reduction-plane-seven and hamiltonian-cayley-p-times-two have 0 http links. Stripping markdown links and code gives 42 bare arXiv:ID mentions in 23 records and 12 bare DOI mentions in 5 records (binary-rota, depolarizing-threshold-bracket, exact-query-all-gaps, inexact-gradient-worst-case, zaremba-bound-five-powers-of-seven); the 39-record union list in affected matches candidate FRESH-CITATIONS-03 exactly. Line references verified: binary-rota lines 3/20/48/69 contain the cited Zenodo/Ercan/Kuehn/Rado items; hadwiger 8/158-160; hamiltonian 7/29-30/130-135; orthonormal-bases-sharpness:3 quotes 'a later report' without a link. The 29 journal/volume/year count is regex-dependent and was not independently re-derived but is non-load-bearing.",
+      "probes": [
+        "grep -c http problems/{binary-rota-basis-ranks-four-five,hadwiger-matching-reduction-plane-seven,hamiltonian-cayley-p-times-two}/README.md -> 0,0,0",
+        "python strip markdown links/code over problems/*/README.md -> 42 bare arXiv:ID mentions in 23 records; 12 bare DOI mentions in 5 records (listed above)",
+        "affected list comparison vs FRESH-CITATIONS-03 -> all 39 records present",
+        "nl -ba binary-rota README lines 3,20,48,69 -> Zenodo 24865975/25128724 (3), E. Ercan arXiv:2612.11136v1 (20,48,69), M. Kuehn arXiv:2612.13854v1 and R. Rado Quart. J. Math. Oxford 13 (1942) (69); 0 http links",
+        "nl -ba hadwiger 8,158-160; hamiltonian 7,29-30,130-135 -> bare arXiv/journal references as quoted",
+        "nl -ba orthonormal-bases-sharpness README:3 -> 'wrote in a later report that ...' with no identifier/link"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-035",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "All facts confirmed live: README.md:13,23,59 cite Zenodo 10.5281/zenodo.25162752 as Goel's 13 December 2026 priority claim. doi.org/10.5281/zenodo.25162752 redirects to zenodo.org/records/25567425, whose API metadata is version v5, publication_date 2026-12-24, doi 10.5281/zenodo.25567425, conceptdoi 25162752. Zenodo API record 25162753 is version 1.04, publication_date 2026-12-13. The four formerly 429 DOIs (24865975, 25252842, 23509172, 23539836) now return 302 DOI redirects and resolve live (not dead).",
+      "probes": [
+        "nl -ba problems/depolarizing-threshold-bracket/README.md | sed -n '13p;23p;59p' -> lines 13 and 59 link https://doi.org/10.5281/zenodo.25162752; line 23 plain text 25162752, all dated 13 December 2026",
+        "curl -sSIL https://doi.org/10.5281/zenodo.25162752 -> 302 to zenodo.org/doi/10.5281/zenodo.25162752 then 302 to zenodo.org/records/25567425 then 200",
+        "curl -sSIL https://doi.org/10.5281/zenodo.25162753 -> 302 to zenodo.org/records/25162753 then 200",
+        "Zenodo API /api/records/25567425 -> metadata.version v5, publication_date 2026-12-24, doi 10.5281/zenodo.25567425, conceptdoi 10.5281/zenodo.25162752",
+        "Zenodo API /api/records/25162753 -> version 1.04, publication_date 2026-12-13, conceptdoi 25162752",
+        "curl -o /dev/null -w '%{http_code}' https://doi.org/10.5281/zenodo.{24865975,25252842,23509172,23539836} -> 302 for all four (resolve live)"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-036",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "Stale-pin substance confirmed: unitary-evolution-dilations/README.md:3 links arXiv:2501.16314v4 (latest v6, 27 Jan 2026); downloaded v4 and v6 confirm v4 §7.2 'Non-autonomous systems' contains Problem 7.4 'Dilation of evolution famlies' and 'Does there exist a unitary dilation', while v6 §7.2 is 'Partition systems' with no Problem 7.4 or 'Dilation of evolution' occurrences. golomb-ruler-distribution/README.md:3 pins v1; latest v2 (14 Dec 2026) and both v1/v2 PDFs contain Conjecture 4.1 and Theorems 2.4/2.5. tridisc's v1 reference is deliberate and documented at README.md:20. Comparing cached latest_version over all READMEs confirms the same three records as stale, but the stale version also occurs in lean/README.md files (unitary lean/README.md:27,45 cite v4; golomb lean/README.md:51 cites v1), which the affected list and proposed fix omit. The denominator '226 pinned link mentions' is not reproducible: I count 221 versioned arXiv URL mentions across record+lean READMEs (219 in record READMEs; 212 unique record/id/version), with stale mention sites in 5 files (unitary README:3, unitary lean:27,45, golomb README:3, golomb lean:51, tridisc README:20).",
+      "probes": [
+        "curl abs pages -> 2501.16314 submission history v1..v6 with v6 Tue 27 Jan 2026; 2610.36207 v1/v2 (v2 Mon 14 Dec 2026); 1712.05707 v1/v2/v3",
+        "pdfinfo/pdftotext downloaded 2501.16314v4 vs v6 -> v4 §7.2 'Non-autonomous systems' with Problem 7.4 at text line 3180 and 'Dilation of evolution famlies'; v6 §7.2 'Partition systems' at line 3145, 0 hits for Problem 7.4 / Dilation of evolution / Does there exist a unitary dilation",
+        "pdftotext 2610.36207v1 and v2 -> both contain Conjecture 4.1, Theorem 2.4, Theorem 2.5",
+        "grep -rn '2501.16314v4|2610.36207v1|1712.05707v1' problems --include=README.md -> unitary record:3; unitary lean:27,45; golomb record:3; golomb lean:51; tridisc record:20",
+        "python compare all README versioned arXiv tokens to data/citation_cache.json latest_version -> stale records only unitary (v4/v6), golomb (v1/v2), tridisc (v1/v3 deliberate); 5 files / 7 regex matches including lean READMEs",
+        "python count versioned arXiv URL mentions in record+lean READMEs -> 221 (219 record, 2 lean); unique record/id/version 212"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "Affected list and proposed fix cover only the top-level record READMEs, but stale pins also appear in problems/unitary-evolution-dilations/lean/README.md:27,45 (v4) and problems/golomb-ruler-distribution/lean/README.md:51 (v1). Fixing only the top-level READMEs leaves stale version pins in the Lean notes and would not satisfy the acceptance criterion.",
+          "fix": "Add the two lean/README.md paths/lines to affected and update/qualify them in the proposed fix; accept that tridisc's historical v1 note remains."
+        },
+        {
+          "severity": "minor",
+          "problem": "The 'Only 3 of 226 pinned arXiv link mentions' count does not reproduce with the fresh tree (221 versioned URL mentions across record+lean READMEs; 212 unique record/id/version; 3 stale records, 4 stale URL mentions plus 2 text mentions in lean READMEs).",
+          "fix": "State the extraction basis and corrected count (or drop the denominator), and use record/site-level wording ('three records have older pins, one deliberate')."
+        }
+      ],
+      "required_fixes": [
+        "Add problems/unitary-evolution-dilations/lean/README.md:27,45 and problems/golomb-ruler-distribution/lean/README.md:51 to affected and update/qualify them in the proposed fix and acceptance criteria.",
+        "Replace the unreproducible 226 denominator with a stated count/method (e.g. 3 stale records; 4 stale URL mentions and 2 text mentions across 5 README files) or drop it."
+      ],
+      "corrected_fields": {
+        "summary": "Three records have pinned arXiv versions older than the latest: unitary-evolution-dilations v4 (latest v6, 27 January 2026; v6 §7.2 is 'Partition systems' and the cited Problem 7.4 is absent), golomb-ruler-distribution v1 (latest v2; cited Conjecture 4.1 and Theorems 2.4/2.5 remain present), and the deliberate historical v1 reference in tridisc-tetrablock-least-size-three (do not change). The stale versions also occur in the corresponding lean/README.md notes (unitary lines 27 and 45; golomb line 51), which must be updated or qualified with the top-level README.",
+        "affected": [
+          "problems/unitary-evolution-dilations/README.md:3",
+          "problems/unitary-evolution-dilations/lean/README.md:27,45",
+          "problems/golomb-ruler-distribution/README.md:3",
+          "problems/golomb-ruler-distribution/lean/README.md:51",
+          "https://arxiv.org/abs/2501.16314v4",
+          "https://arxiv.org/abs/2501.16314v6",
+          "https://arxiv.org/abs/2610.36207v1",
+          "https://arxiv.org/abs/2610.36207v2",
+          "problems/tridisc-tetrablock-least-size-three/README.md:20 (intentional v1; do not change)"
+        ],
+        "evidence": [
+          "`fresh README scan + data/citation_cache.json latest_version` — stale pins: unitary-evolution-dilations v4 (latest v6), golomb-ruler-distribution v1 (latest v2), tridisc-tetrablock-least-size-three v1 (latest v3, deliberate); stale sites: unitary README:3, unitary lean/README.md:27,45, golomb README:3, golomb lean/README.md:51, tridisc README:20. Counts: 221 versioned arXiv URL mentions across record+lean READMEs (219 record; 212 unique record/id/version); 3 stale records.",
+          "`problems/unitary-evolution-dilations/README.md:3` — '[Source paper, §7.2](https://arxiv.org/abs/2501.16314v4)'.",
+          "`pdftotext of arXiv:2501.16314v4 and v6` — v4 §7.2 'Non-autonomous systems' contains 'Problem 7.4 (Dilation of evolution famlies)... Does there exist a unitary dilation...'; v6 §7.2 is 'Partition systems' and has 0 occurrences of Problem 7.4 / Dilation of evolution / Does there exist a unitary dilation.",
+          "`problems/tridisc-tetrablock-least-size-three/README.md:20` — Explicitly discusses version 1 and explains versions 2 and 3 differences.",
+          "`pdftotext of arXiv:2610.36207v1 and v2` — Both contain Conjecture 4.1 and Theorems 2.4/2.5; v2 is a minor revision."
+        ],
+        "proposed_fix": "For unitary-evolution-dilations, label README.md:3 and lean/README.md:27,45 as 'arXiv:2501.16314v4, §7.2 (Problem 7.4; removed in v6)' or move to the current source. For golomb-ruler-distribution update README.md:3 and lean/README.md:51 to v2 after confirming the quoted constants are unchanged. Do not change the intentional tridisc v1 reference.",
+        "acceptance_criteria": [
+          "No record or lean README cites an older arXiv version without saying so, or stale pins are updated to versions containing the cited statement.",
+          "The tridisc historical v1 reference remains intact."
+        ],
+        "notes": "Confirms prior CP-02 with the correction that tridisc's v1 pin is deliberate and that lean/README.md copies are also stale. Only unitary-evolution-dilations shows material content/section drift; golomb's v1->v2 change does not affect the cited conjecture. The '226' denominator is not reproducible; use the stated count/method."
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-037",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Re-probed both READMEs and the live talk PDF: witte-pgroup-hamiltonian/README.md:23 and hamiltonian-cayley-p-times-two/README.md:3 cite slide 6 of D. W. Morris's UCLA February 2015 talk. pdftotext shows the quoted 'Find ham cycle when r = 2 (and |P2| = Z2)' slide has footer '5 / 18'; slide 6 / 18 is the separate 'Find a ham cycle in Cay(G; S) if G is almost abelian' problem. The fix and acceptance criterion are precise.",
+      "probes": [
+        "nl -ba problems/witte-pgroup-hamiltonian/README.md | sed -n '23p' -> cites 'slides, UCLA 2015, slide 6' for the r=2 problem",
+        "nl -ba problems/hamiltonian-cayley-p-times-two/README.md | sed -n '3p' -> cites 'UCLA, February 2015, slide 6'",
+        "curl -sSL https://deductivepress.ca/dmorris/talks/HamCyc-Easy-UCLA-2-2015.pdf -o /tmp/morris.pdf; pdfinfo -> 3 pages (6 slides/page, 18 slides); pdftotext -> quote + footer '5 / 18' at line 127; footer '6 / 18' at line 133 with 'Find a ham cycle in Cay(G; S) if G is almost abelian'"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-038",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Re-probed the extraction counts and all 11 affected records. 166/202 READMEs with a '## Result' section match papers.result exactly; 36 have no '## Result' and 26 of those are non-verbatim condensed text. Detailed examples verified: lieb-thirring-sum-three summary gives two consequences and omits Theorem 1 (KI(N) for every N implies Sigma(V) <= L integral V^5/2); barrier-degree-margin summary gives only Theorem 1 bounds and omits Theorems 2 and 3; depolarizing-threshold-bracket summary omits Theorem 1 and the H1 bracket 8/100 <= p_th <= 1/4; mub-ten-six-parity-classes summary omits the N(d)=3 construction and parity laws; hadwiger summary covers only Proposition 5 and the plane equivalence. The remaining five (exact-query-all-gaps, harmonic-interval-value-two-count, harmonic-interval-value-two, borcea-one-variance-degree-four, gaussian-ridge-approximation, harmonic-interval-second-floor) each omit at least one main theorem/result stated in their README Result section (spot-checked headers and summaries). Severity minor and editorial framing are appropriate.",
+      "probes": [
+        "python compare README ## Result blocks to papers.js result -> 166 records with ## Result, 166 exact matches; 36 no ## Result, 26 non-verbatim",
+        "README.md:324-325 vs problems/depolarizing-threshold-bracket/README.md:19 -> summary omits Theorem 1; H1 line 1 contains 'bracket 8/100 <= p_th <= 1/4'",
+        "README.md summary vs problems/lieb-thirring-sum-three/README.md Theorem 1 -> summary gives oscillator/quartic consequences; Theorem 1 KI(N) implication absent",
+        "README.md summary vs problems/barrier-degree-margin/README.md Theorems 1-3 -> summary gives only Theorem 1; Theorems 2 (finite-dimensional classes fail) and 3 (irrational iff no polynomial separates) absent",
+        "README.md summary vs problems/mub-ten-six-parity-classes/README.md Result -> summary omits Theorem 1-2 construction N(d)=3 and Theorems 3/5 parity laws",
+        "README.md summary vs problems/hadwiger-matching-reduction-plane-seven/README.md Result -> summary covers Proposition 5 and plane part only; Theorems 3,7,9,10 etc absent",
+        "Result headers for harmonic-interval-value-two-count (Theorem 1 bound, Theorem 2 convergents, Theorem 11), borcea (Theorem 2 real zeros), gaussian-ridge (Theorems 1-4, Corollaries 3,5), harmonic-interval-second-floor (Theorem 1 second constraint, Theorem 2 count) -> summaries omit these"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-039",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Re-probed README.md:464-469 (git clone, cd directly into problems/token-sliding-distances/lean, lake exe cache get, lake build; no checkout) and sources/site/about.html:58-62 (clone, cd, git checkout --detach fa9259a13ae1a2f902e2bbe50e4909ff180f4154, cd, lake build). README.md:475 tells readers to cite the Git commit checked. The defect and fix are valid; one minor caution: the About recipe itself omits lake exe cache get (ISSUE-013), so the proposed alternative 'refer to the site recipe' would drop the cache step unless ISSUE-013 is fixed first.",
+      "probes": [
+        "nl -ba README.md | sed -n '464,469p;475p' -> clone/cd/cache get/lake build with no checkout; line 475 says include the Git commit you checked",
+        "nl -ba sources/site/about.html | sed -n '58,62p' -> clone sota-token-sliding-distances && cd && git checkout --detach fa9259a... && cd problems/token-sliding-distances/lean && lake build (no cache get)",
+        "ISSUE-013 probe -> 44 site papers.js commands and 44 record READMEs omit lake exe cache get; About recipe is another command without cache get"
+      ],
+      "problems": [
+        {
+          "severity": "minor",
+          "problem": "Proposed fix offers 'or refer to the site recipe', but the About page recipe omits the required lake exe cache get step (ISSUE-013), so pointing README readers to it would drop the cache step.",
+          "fix": "Prefer adding git checkout --detach <commit> to the README block, or update the About recipe (cache get + checkout) and README together and cross-reference ISSUE-013; do not refer to the site recipe as-is."
+        }
+      ],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-042",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Fresh NFKD-ASCII/lowercase/alnum comparison with x-fold confirms 25/202 catalogue titles differ from README H1 (all 25 listed in affected), 91/202 note PDF metadata titles differ from catalogue titles, and 17/202 differ in all three (draft ranges 86-91 and 12-17; prior audit 87/17). The three scope-sensitive examples are real: wilmshurst-column-two-excess catalogue title omits n = 2 (mod 4) while summary and H1 include it; hamiltonian-cayley-p-times-two catalogue title omits the commutator subgroup exponent/order restriction while summary and H1 include it; exact-query-all-gaps catalogue title says even Hamming-weight gaps while H1/PDF title says 'at every gap'. README.md:475 cites notes 'under its title' without defining the canonical title.",
+      "probes": [
+        "python NFKD/accent-fold/alnum/x->x comparison over data/catalogue.json, README H1 and pdfinfo Title -> catalogue!=H1 25; catalogue!=PDF 91; all three distinct 17; 25/25 H1 diffs in affected",
+        "nl -ba README.md | sed -n '449,450p' and problems/wilmshurst-column-two-excess/README.md:1 -> title lacks n=2 mod 4; summary:450 and H1 include it",
+        "nl -ba README.md | sed -n '265,266p' and problems/hamiltonian-cayley-p-times-two/README.md:1 -> catalogue title lacks commutator exponent/order restriction; H1 and summary include it",
+        "nl -ba README.md | sed -n '326,327p' and problems/exact-query-all-gaps/README.md:1 -> catalogue title 'even Hamming-weight gaps'; H1/PDF 'at every gap'",
+        "nl -ba README.md | sed -n '475p' -> 'Cite the research note by SOTA PROJECT under its title...' without canonical title definition"
+      ],
+      "problems": [
+        {
+          "severity": "minor",
+          "problem": "Affected enumerates the 25 H1-diff records but not the 86-91 records whose note PDF Title differs; the count is normalization-dependent.",
+          "fix": "Include the comparison command/normalizer or enumerate the PDF-title-diff records so the 86-91 range is reproducible; note that 91/17 result from the candidate NFKD+alnum normalizer."
+        }
+      ],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-043",
+      "verdict": "MERGE",
+      "confidence": "high",
+      "summary": "Facts confirmed: README.md:18 links https://sotaresearch-org.web.app/catalogue.html; results.js origin is https://sotaresearch.org; sitemap uses sotaresearch.org; both catalogue URLs return HTTP 200 with identical etag 8dc9e8e3ce3cb79ff969f525163ada9aa39f469b4eb27e2799b6c41cde2d23ae and length 8896; repo.json has homepage=null, topics=[], has_projects=true; no redirect observed. However this is a near-duplicate of ISSUE-024 (already reviewed/approved), which covers the same README:18 .web.app link and legacy-origin redirect/removal with live evidence, analytics/HSTS detail and acceptance criteria. Only the GitHub repository homepage/topics and the canonical results.js/sitemap references are unique to ISSUE-043. Merge the unique repository-metadata items into ISSUE-024 and close ISSUE-043, or narrow ISSUE-043 to repo homepage/topics and remove the duplicated README/redirect/alias fixes.",
+      "probes": [
+        "nl -ba README.md | sed -n '18p' -> [Research website](https://sotaresearch-org.web.app/catalogue.html)",
+        "grep -n origin sources/site/assets/results.js -> line 5 'https://sotaresearch.org'; sources/site/sitemap.xml -> all locs https://sotaresearch.org/",
+        "curl -sSI both catalogue URLs -> HTTP/2 200, etag 8dc9e8e3ce3cb79ff969f525163ada9aa39f469b4eb27e2799b6c41cde2d23ae, content-length 8896, no location header",
+        "jq '{homepage,topics,has_projects}' sources/github/repo.json -> null, [], true",
+        "ISSUE-024 review/draft -> same README:18 link, same alias byte-identical 200/no redirect, proposed redirect/remove + README fix"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "Two of the three proposed fixes (change README.md:18 and configure a legacy-domain redirect/document alias) duplicate ISSUE-024, which already covers the duplicate origin and README link and is approved; splitting the same root cause across two issues violates deduplication and produces conflicting issue counts/remediation ownership.",
+          "fix": "Merge ISSUE-043 into ISSUE-024 by appending repository homepage=null/topics=[] and the canonical results.js/sitemap/meta references to ISSUE-024; close ISSUE-043. If kept separate, narrow ISSUE-043 to 'populate GitHub repository homepage and topics' and cross-reference ISSUE-024 without repeating README/redirect fixes."
+        }
+      ],
+      "required_fixes": [
+        "Merge the unique GitHub repository homepage/topics item and canonical-origin metadata into ISSUE-024 and close ISSUE-043, or remove the duplicated README.md:18 and alias-redirect fixes and retitle/narrow ISSUE-043."
+      ],
+      "corrected_fields": {
+        "title": "Populate GitHub repository homepage and topics for the canonical sotaresearch.org site (merge into ISSUE-024)",
+        "summary": "The GitHub repository homepage is null and topics are empty, while README.md:18, results.js origin and sitemap point to different origins (web.app vs sotaresearch.org). The README link and legacy-origin redirect are already covered by ISSUE-024; only the repository homepage/topics metadata is unique here.",
+        "proposed_fix": "Merge into ISSUE-024: set the repository Homepage URL to https://sotaresearch.org/ and add topics (lean4, formal-verification, mathematics, catalogue); keep ISSUE-024's README link/redirect fix.",
+        "acceptance_criteria": [
+          "Repository homepage is set to the canonical https://sotaresearch.org/ and topics are populated.",
+          "README.md:18 and legacy-host redirect are handled by ISSUE-024."
+        ]
+      },
+      "merge_into": "ISSUE-024",
+      "final_recommendation": "merge"
+    }
+  ],
+  "overall_notes": "Reviewed all 19 assigned catalogue/citation/attribution issues against fresh clone /Volumes/GitVault/Local/tmp/sota-live at fa9259a13ae1a2f902e2bbe50e4909ff180f4154, the archived site/GitHub snapshots, the live site/DOI/arXiv endpoints, and the red-team canonical corrections. Manifest integrity: 58 issues, 52 submit_ready true / 6 false, severities 8 major / 23 medium / 27 minor, priorities 1 P0 / 5 P1 / 25 P2 / 27 P3, matching issues.json counts and draft front matter for all assigned issues. Results: 8 CONFIRMED (004, 017, 034, 035, 037, 038, 039, 042), 9 CORRECTED (010, 011, 012, 015, 016, 025, 032, 033, 036), 1 HOLD (009, submit_ready false pending author-identity decision), 1 MERGE (043 into 024). Key corrections required before posting: (1) ISSUE-010's 12 README-author list has Hoang (present in exact-detours:11) and misses G. Ge (absent from orthonormal-bases-sharpness); (2) ISSUE-011 overstates the caveat loss because all seven READMEs have '## Our contribution' sections and its ppt Statement path/line is wrong (lean/CptpBridgeFour/Statement.lean:16, not Statement.lean:11); (3) ISSUE-012 cites README.md:130 for adversarial-estimation-radius, which is actually at 213-214; (4) ISSUE-015's fix contradicts the 27 Nov release window and its medium severity conflicts with red-team RT-SITE-OSINT-05; (5) ISSUE-016's 27 Nov verification sentence was removed in 99d5fe0 and results.js:46 is not the releases array; (6) ISSUE-025 should drop the contested exact-query H1 half and keep only the confirmed binary-rota conditional-reduction summary defect; (7) ISSUE-032 affected lists only 26 of 50 records and references private FRESH-CITATIONS-07; (8) ISSUE-033's 'No http URL' for pair-mortality is false (two arXiv links at line 11); (9) ISSUE-036 omits stale lean/README.md pins and its 226 denominator is unreproducible. Overlaps: ISSUE-043 duplicates ISSUE-024 (merge recommended; 58 -> 57 issues if merged); ISSUE-010 and ISSUE-033 share the same 5-record/7-pair README-credit remediation (not merged because 033's 32-link evidence contract is broader; suppress duplicate remediation and cross-link); ISSUE-025 and ISSUE-042 both touched exact-query H1 (025 should drop it, leaving ISSUE-042); ISSUE-039's 'refer to site recipe' would lose the cache step covered by ISSUE-013; ISSUE-004/016/017 are distinct release-history defects and should cross-reference. Canonical facts checked: 195/45/150/7 guide claims (not used by assigned issues except indirectly), 12 built/197 reused/1 cancelled, 70/55 uncredited arXiv-citing, 166/202 result exact matches, 76/66+10 hedge records, 6,354 decide, 13 withdrawn/9 new+9 re-released etc. No intent accusations, PII, secrets, or private-only material found in the drafts. Submit-ready status after required fixes: 010, 011, 012, 015, 025, 036 remain true once revised; 016, 032, 033 remain false; 009 false; 043 merged. Issue count/submit_ready totals in issues.json are internally consistent but will change if 043 is merged (57 total) and no new issues are added.",
+  "coverage": {
+    "assigned": 19,
+    "reviewed": 19,
+    "confirmed": 8,
+    "corrected": 9,
+    "refuted": 0,
+    "hold": 1,
+    "merge": 1
+  }
+}

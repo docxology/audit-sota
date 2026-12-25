@@ -1,0 +1,440 @@
+{
+  "reviewer": "ops-site",
+  "assigned_issue_ids": [
+    "ISSUE-001",
+    "ISSUE-002",
+    "ISSUE-003",
+    "ISSUE-014",
+    "ISSUE-018",
+    "ISSUE-019",
+    "ISSUE-022",
+    "ISSUE-023",
+    "ISSUE-024",
+    "ISSUE-029",
+    "ISSUE-045",
+    "ISSUE-046",
+    "ISSUE-047",
+    "ISSUE-048",
+    "ISSUE-049",
+    "ISSUE-050",
+    "ISSUE-051",
+    "ISSUE-052",
+    "ISSUE-055"
+  ],
+  "reviews": [
+    {
+      "issue_id": "ISSUE-001",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Canonical 195/202 independent-audit claim, 45 detailed SHA-256+propext footnotes, 150 generic-only and 7 absent guides reproduced. The public tree and workflow contain no audit report, auditor, manifest or axiom/SHA-256 output; the issue accurately describes an unverifiable public claim without alleging fabrication.",
+      "probes": [
+        "jq '{total,independent_audit_claim,detailed_footnote,generic_only,absent,absent_ids}' red-team/live/guide_claims_canonical.json -> 202/195/45/150/7; absent_ids match the seven listed problem IDs",
+        "git -C /Volumes/GitVault/Local/tmp/sota-live ls-tree -r --name-only HEAD | grep -v '^problems/' -> .github/workflows/lean.yml, .gitignore, README.md only",
+        "git ls-tree ... | grep -c 'GUIDE.pdf' -> 202",
+        "pdftotext -raw problems/affine-recovery-gap/GUIDE.pdf - | grep 'Independent audit' -> footnote starts 'Independent audit: for each package...' and contains SHA-256; tetrablock-parrott-four-by-four and lieb-thirring-sum-three contain 'independent audit' but 0 'SHA-256' occurrences",
+        "grep -inE 'independent audit|sha.?256|axiom' .github/workflows/lean.yml -> no matches",
+        "rt-site-osint SE-02 verdict CONFIRMED severity high->high; duplicate OS-19"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "The README asserts present-tense autonomous proof production, the About page states a goal of fully autonomous research, and no methodology/model/oversight artifact exists in the repository or sitemap. The initial 'assembled and reviewed' wording was replaced in commit 99d5fe0 (2026-12-04) without a replacement methodology disclosure. Severity major matches red-team SE-03 high.",
+      "probes": [
+        "sed -n '16p' README.md -> 'Continuable Intelligence autonomously produces mathematical proofs. ...'",
+        "nl -ba sources/site/about.html | sed -n '35,36p' -> 'Our goal is fully autonomous mathematical research.' and 'We are building Continuable Intelligence...'",
+        "nl -ba sources/site/index.html | sed -n '9,24p' -> og:title 'Autonomous mathematical research'; visible title/wordmark is 'SOTA RESEARCH'",
+        "git diff dc2042a 99d5fe0 -- README.md -> 'We assembled and reviewed 45 mathematical results in a single 24-hour research session...' replaced by publication log and autonomy sentence; git show -s 99d5fe0 -> 2026-12-04T17:06:13-08:00",
+        "git ls-tree -r --name-only HEAD outside problems/ -> only README/.gitignore/workflow; sitemap.xml -> 207 locs (5 static + 202 research)",
+        "rt-site-osint SE-03 verdict CONFIRMED severity high->high"
+      ],
+      "problems": [
+        {
+          "severity": "minor",
+          "problem": "The summary says the site 'headlines' 'Autonomous mathematical research', but in the snapshot that string appears only as og:title metadata (index.html:13), not as a visible headline.",
+          "fix": "Change 'the site headlines' to 'the site's social title/metadata reads' to keep the summary exact."
+        }
+      ],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "No LICENSE/COPYING/NOTICE file exists, README has no license statement, GitHub snapshot reports license=null, and /terms, /terms.html, /license and /LICENSE return 404. The corpus size is 4,232 Lean files and 404 PDFs (202 notes + 202 guides).",
+      "probes": [
+        "git ls-tree -r --name-only HEAD | grep -iE '(^|/)(LICENSE|COPYING|NOTICE)' -> no matches; root outside problems/ has only README.md, .gitignore, .github/workflows/lean.yml",
+        "jq '{license,homepage,topics}' sources/github/repo.json -> license:null, homepage:null, topics:[]",
+        "grep -in license README.md -> no matches",
+        "curl -sS -o /dev/null -w '%{http_code}' live /terms /terms.html /license /LICENSE -> 404 each; grep -inE 'privacy|terms|license' sources/site/*.html -> no matches",
+        "git ls-tree -r --name-only HEAD | grep -c '\\.lean$' -> 4232; grep -c '\\.pdf$' -> 404 (202 GUIDE.pdf)"
+      ],
+      "problems": [
+        {
+          "severity": "minor",
+          "problem": "The impact text says '202 PDFs', but the repository tree contains 404 PDFs: 202 paper PDFs plus 202 GUIDE.pdf. If 202 paper PDFs are meant, the guide PDFs are omitted.",
+          "fix": "Say '202 paper PDFs plus 202 guide PDFs' or '404 PDFs'."
+        },
+        {
+          "severity": "minor",
+          "problem": "Severity major is above the canonical red-team severity medium for SE-07/OS-06 and all five cited source findings (GH-10, SE-07, CR-06, CI-07, OS-06 were medium). It is defensible only under the schema's 'legal gaps' clause; the draft gives no upgrade rationale.",
+          "fix": "Either lower to medium/P2 or state explicitly why a corpus-wide missing license is treated as a legal gap at major."
+        }
+      ],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-014",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "main is unprotected in the stored snapshot, all 15 commits through fa9259a are unsigned by one contributor account, and there are 0 pull requests/tags/releases. The draft's range notation is off by one: dc2042a..fa9259a is 14 commits; 15 total includes dc2042a.",
+      "probes": [
+        "jq . sources/github/branches.json -> main at fa9259a, protected:false",
+        "jq 'length,[.[].commit.verification.verified]|unique,[.[].commit.verification.reason]|unique,[.[].author.login]|unique' sources/github/commits.json -> 15, [false], [unsigned], [continuable-intelligence]",
+        "git -C /Volumes/GitVault/Local/tmp/sota-live log --format='%h %G?' -> 15 commits all 'N'; git rev-list --count dc2042a..fa9259a -> 14; git rev-list --count HEAD -> 15",
+        "jq 'map({login,contributions})' sources/github/contributors.json -> one contributor 15 contributions; jq length pulls/tags/releases.json -> 0/0/0"
+      ],
+      "problems": [
+        {
+          "severity": "minor",
+          "problem": "Affected list says '15 commits dc2042a..fa9259a'; git's exclusive range dc2042a..fa9259a contains 14 commits. There are 15 commits through fa9259a inclusive.",
+          "fix": "Change the affected entry to '15 commits through fa9259a (14 after dc2042a; all unsigned)'."
+        }
+      ],
+      "required_fixes": [
+        "Replace '15 commits dc2042a..fa9259a' in the affected list with '15 commits through fa9259a (14 after dc2042a)'."
+      ],
+      "corrected_fields": {
+        "affected": [
+          "main branch at fa9259a (protected=false)",
+          "15 commits through fa9259a (14 after dc2042a; all unsigned)",
+          "sources/github/branches.json, commits.json, contributors.json",
+          "sources/github/pulls.json (0 pull requests); tags.json/releases.json (0)"
+        ]
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-018",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "The repository has issues enabled and invites issue reports from README and the Invitation page, but .github contains only workflows/lean.yml and there is no SECURITY.md, issue template, CONTRIBUTING.md or CODE_OF_CONDUCT. The live site also serves no security.txt.",
+      "probes": [
+        "git ls-tree -r --name-only HEAD .github -> .github/workflows/lean.yml only; root tree has no SECURITY.md/CONTRIBUTING.md/CODE_OF_CONDUCT",
+        "jq '{has_issues,has_discussions,open_issues_count}' sources/github/repo.json -> true/false/0; jq length sources/github/issues.json -> 0",
+        "sed -n '479p' README.md -> 'Open an issue in this repository to reach us.'; nl invitation.html 39 -> links https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/new",
+        "curl -sSI https://sotaresearch.org/.well-known/security.txt -> HTTP/2 404",
+        "rt-sat-info line 676 confirms community profile health 28%"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-019",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Both live origins return only Referrer-Policy, HSTS and X-Content-Type-Options, with no CSP, X-Frame-Options/frame-ancestors or Permissions-Policy. The consent-gated Google tag is appended only after opt-in, and the contact form posts to Google Forms; the proposed header set and rollout caveats are technically sound.",
+      "probes": [
+        "curl -sSI https://sotaresearch.org/ and https://sotaresearch-org.web.app/ -> HTTP/2 200; referrer-policy, strict-transport-security, x-content-type-options only; no content-security-policy, x-frame-options, permissions-policy",
+        "jq '.files[] | select(.url==\"https://sotaresearch.org/index.html\") | .headers' sources/site/MANIFEST.json -> same three security headers",
+        "nl -ba sources/site/assets/visits.js | sed -n '32,41p;60,64p' -> measure() requires choice==='granted'; consent default analytics_storage denied; gtag script appended after grant",
+        "nl -ba sources/site/contact.html | sed -n '36,45p' -> form action docs.google.com/forms/.../formResponse; 6000-char textarea",
+        "grep -rnE ' on[a-z]+=' sources/site/*.html -> no inline event handlers"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-022",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "The 169-name Invitation index and README list lack a non-endorsement and specific removal/opt-out statement; the only caveat is the initials/surname ambiguity note. The defect is real, but the draft still rates it medium/P2 despite red-team correction RT-SITE-OSINT-05 lowering SE-09/OS-20 to low (public scholarly names, modest risk).",
+      "probes": [
+        "nl -ba sources/site/invitation.html | sed -n '34,49p' -> lead 'To the mathematicians...', 'Index of names 169', caveat 'The same initials and surname may refer to different people.'",
+        "grep -inE 'endorse|remov|opt.?out|consent' invitation.html about.html contact.html -> no matches",
+        "nl -ba README.md | sed -n '477,481p' -> author list / invitation; no endorsement or removal notice",
+        "grep -c 'catalogue.html#author=' invitation.html -> 169",
+        "jq '.claims_checked[] | select(.finding_id==\"SE-09\")' red-team/parts/rt-site-osint.json -> verdict CORRECTED, severity_before medium, severity_after low; correction says 'residual risk is modest: low severity'"
+      ],
+      "problems": [
+        {
+          "severity": "minor",
+          "problem": "Severity medium/P2 contradicts the canonical red-team correction of the cited source finding SE-09 (medium->low, harmonized with OS-20); no rationale for keeping medium is given.",
+          "fix": "Set severity minor and priority P3."
+        }
+      ],
+      "required_fixes": [
+        "Change severity to minor and priority to P3 to match RT-SITE-05/RT-SITE-OSINT-05 and the SE-09/OS-20 canonical low rating."
+      ],
+      "corrected_fields": {
+        "severity": "minor",
+        "priority": "P3"
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-023",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "No standalone privacy or terms pages exist; the only disclosure is the JS-injected 'Privacy & cookies' dialog. The dialog states 30-day hosting-log retention, optional GA4 and Google Forms contact handling, but gives no controller identity, legal basis, contact-submission retention or footer link, and the domain has no MX record.",
+      "probes": [
+        "curl -sS -o /dev/null -w '%{http_code}' live /privacy /privacy.html /terms /terms.html -> 404 each",
+        "nl -ba sources/site/assets/visits.js | sed -n '86,115p' -> injected settings button and dialog; text covers hosting logs/30 days, GA4 opt-in, Google Forms; no controller/legal basis/contact retention",
+        "nl -ba sources/site/contact.html | sed -n '36,45p' -> docs.google.com Form POST with name/email/message",
+        "nl -ba sources/site/network.txt | sed -n '19,23p' -> MX empty; TXT hosting-site=sotaresearch-org",
+        "grep -inE 'privacy|terms|license' sources/site/*.html -> no matches"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-024",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "The .web.app alias returns 200 with the same content hashes and ETag as the custom domain and no redirect. README.md:18 points at the alias, visits.js hard-codes the custom origin so analytics is inert on the alias, and the HSTS policy differs between origins.",
+      "probes": [
+        "curl -sSI both origins -> HTTP/2 200, identical etag 0ff46a..., no location; .web.app STS includes includeSubDomains;preload while .org does not",
+        "sha256 live /catalogue.html /robots.txt /sitemap.xml on both origins -> identical (aefd3dd8..., 9e788d8c..., 0864f9ec...)",
+        "nl -ba README.md | sed -n '18p' -> Research website link to https://sotaresearch-org.web.app/catalogue.html",
+        "nl -ba sources/site/assets/visits.js | sed -n '6p;14p;32p' -> origin hard-coded to sotaresearch.org; eligible=false on alias; measure() returns",
+        "nl -ba sources/site/assets/results.js | sed -n '5p' -> origin https://sotaresearch.org"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-029",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Both generated site assets declare build-catalogue.cjs, but the public repository contains no generator, package.json or site source; results.js is pinned to fa9259a and papers.js has an undocumented heterogeneous schema (contribution on 18/202 records). The generator/site source may be private, which the issue notes.",
+      "probes": [
+        "nl -ba sources/site/assets/results.js | sed -n '1,5p' -> 'Generated by build-catalogue.cjs from the public Git snapshot.'; repo/commit fa9259a/origin",
+        "nl -ba sources/site/assets/papers.js | sed -n '1p' -> 'Generated by build-catalogue.cjs.'; grep -o '\"contribution\"' papers.js | wc -l -> 18",
+        "git ls-tree -r --name-only HEAD | grep -v '^problems/' -> only README.md, .gitignore, .github/workflows/lean.yml; no .cjs/.js/package.json/site source",
+        "curl -sSI live results.js/papers.js content-length -> 141328 / 1715738; stat snapshot -> 141328 / 1715738; site_compare hashes match live"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-045",
+      "verdict": "HOLD",
+      "confidence": "high",
+      "summary": "Both security.txt locations return 404 and the archived manifest records the same, with no MX record or published email. The issue is factually correct and correctly marked submit_ready:false because selecting a monitored contact requires maintainer input.",
+      "probes": [
+        "curl -sSI https://sotaresearch.org/.well-known/security.txt and /security.txt -> HTTP/2 404 (text/html)",
+        "jq '.files[] | select(.url|test(\"security.txt\"))' sources/site/MANIFEST.json -> status 404, error 'HTTP Error 404: Not Found'",
+        "nl -ba sources/site/network.txt | sed -n '19,23p' -> MX empty; TXT only hosting-site=sotaresearch-org",
+        "rt-critical-counter CR-15 and rt-site-osint IE-PAR-05 -> CONFIRMED low"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "hold"
+    },
+    {
+      "issue_id": "ISSUE-046",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "The link-rewriting bug is real: compare.js rewrites relative `../<id>/` links to GitHub tree URLs before Publication.prose's crossref handling. However, only two of the four stored crossrefs are currently rendered in Compare (both in g1-absolute-stability-interval's result); the other two are in g1-stability-and-zames-falb's contribution field, which Compare does not render. The stated four-crossref repro/acceptance criterion is therefore wrong.",
+      "probes": [
+        "nl -ba sources/site/assets/compare.js | sed -n '55,62p' -> absolute rewrite for all non-http links to source('problems/'+id+'/README.md'); trailing slash blob->tree",
+        "nl -ba sources/site/assets/publication.js | sed -n '22,24p' -> publication.prose handles ^../[\\w-]+/$ as crossref",
+        "node parse papers.js -> 4 crossrefs total: g1-stability-and-zames-falb contribution has 2; g1-absolute-stability-interval result has 2",
+        "nl -ba sources/site/assets/compare.js | sed -n '108,136p' -> aspects summary/question/result/idea/open/lean; never renders paper.contribution; g1-stability result contains no crossref",
+        "simulated compare render of g1-absolute result -> links become https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/fa9259a13ae1a2f902e2bbe50e4909ff180f4154/problems/<id>/",
+        "live asset hashes compare.js 48da3cc2... and publication.js a18f2be7... match snapshot"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "The draft says four current cross-references open GitHub in Compare view and includes a g1-stability-and-zames-falb compare URL; in Compare that paper's crossrefs are in the contribution field, which compare.js never renders. Only two crossrefs (g1-absolute-stability-interval result) are currently visible in Compare.",
+          "fix": "Correct the count to two currently rendered crossrefs; note the other two are in contribution and not displayed in Compare; remove the invalid g1-stability repro URL; adjust acceptance criteria to all Compare-rendered crossrefs."
+        }
+      ],
+      "required_fixes": [
+        "Change 'Four current cross-references' to two current crossrefs in Compare (both in g1-absolute-stability-interval's result); mention the two stored crossrefs in g1-stability-and-zames-falb's contribution are not rendered by Compare.",
+        "Reproduction: use https://sotaresearch.org/catalogue.html#result=g1-absolute-stability-interval&compare=kalman-discrete-period-three and inspect the Results/Full statement columns; drop the g1-stability URL as a Compare repro.",
+        "Acceptance criterion: 'All cross-paper references rendered in the Compare view resolve to https://sotaresearch.org/research/<id>/' rather than 'All four cross-references'.",
+        "Update the affected list to describe the 2 Compare-visible + 2 contribution crossrefs accurately."
+      ],
+      "corrected_fields": {
+        "summary": "In the Compare view, relative cross-paper links such as `[a paper](../other-result/)` are pre-rewritten to GitHub tree URLs before Publication.prose can convert them into internal research pages. Two current cross-references (both in g1-absolute-stability-interval's result field) therefore open GitHub instead of the corresponding site research pages; the same links work in the Result tab and on static research pages. Two further stored crossrefs in g1-stability-and-zames-falb's contribution field are not currently rendered by Compare.",
+        "affected": [
+          "https://sotaresearch.org/catalogue.html#result=g1-absolute-stability-interval&compare=kalman-discrete-period-three",
+          "sources/site/assets/compare.js:55-62 (live hash 48da3cc2abfd30f8c8c64ca9a06c308e2ca20ff05e3938020df33c0f08102b92)",
+          "sources/site/assets/publication.js:22-24",
+          "sources/site/assets/papers.js (4 relative crossrefs: 2 rendered in Compare from g1-absolute-stability-interval result; 2 in g1-stability-and-zames-falb contribution not rendered by Compare)"
+        ],
+        "reproduction": "Open https://sotaresearch.org/catalogue.html#result=g1-absolute-stability-interval&compare=kalman-discrete-period-three; in the Compare columns (Results or Full statement) the two `../<id>/` links point to github.com/.../tree/fa9259a13ae1a2f902e2bbe50e4909ff180f4154/problems/<id>/ rather than sotaresearch.org/research/<id>/. Compare with the same links in the Result tab or static research pages, where they resolve internally.",
+        "acceptance_criteria": [
+          "All cross-paper references rendered in the Compare view resolve to https://sotaresearch.org/research/<id>/.",
+          "Existing local PDF/README links in Compare still resolve to the pinned GitHub commit.",
+          "No conflicting link rewriting between compare.js and publication.js."
+        ]
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-047",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "index.html has canonical plus OG/Twitter metadata; about, catalogue and invitation have neither canonical nor social tags; contact has only canonical; the live research page has canonical and OG/Twitter except twitter:description. Sitemap contains 207 URLs (5 static + 202 research).",
+      "probes": [
+        "grep -nE 'rel=\"canonical\"|property=\"og:|name=\"twitter:' sources/site/{index,about,catalogue,invitation,contact}.html -> index full; contact canonical only (line 13); about/catalogue/invitation none",
+        "curl -sS live https://sotaresearch.org/research/token-sliding-distances/ head -> canonical, og:type/url/title/description/image, twitter:card/title/image; no twitter:description",
+        "grep -c '<loc>' sources/site/sitemap.xml -> 207; non-research locs -> 5",
+        "site_compare.json hashes match live for all static pages"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-048",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "GET /favicon.ico returns a 404 HTML page, /assets/ring.svg returns 200 image/svg+xml, and every static page only declares the SVG icon. The manifest records the same favicon 404.",
+      "probes": [
+        "curl -sSI https://sotaresearch.org/favicon.ico -> HTTP/2 404, content-type text/html",
+        "curl -sS -o /dev/null -w '%{http_code} %{content_type}' https://sotaresearch.org/assets/ring.svg -> 200 image/svg+xml",
+        "grep -n 'rel=\"icon\"' sources/site/*.html -> only type=image/svg+xml; index line 25, other static pages line 9",
+        "jq '.files[] | select(.url|test(\"favicon.ico\"))' sources/site/MANIFEST.json -> status 404"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-049",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Global a { text-decoration:none } removes underlines, and inline prose links use #bad5ff against #bac4d4/#e0e4ec body text with contrast ratios 1.177:1 and 1.173:1, so links are distinguished only by hover color change on about/invitation/research pages. The computed contrast matches the draft.",
+      "probes": [
+        "nl -ba sources/site/assets/site.css | sed -n '7p;19p' -> --accent #bad5ff; a { text-decoration:none }",
+        "curl -sS live https://sotaresearch.org/assets/pages.css | nl -ba | sed -n '4p;8p' -> .notes main a color var(--accent); .copy-block color #bac4d4",
+        "nl -ba sources/site/assets/papers.css | sed -n '85,86p' -> #paperBody links accent; hover white; underline only on specific hover rules (23,97; visits.css:43)",
+        "python contrast calc -> #bad5ff/#bac4d4 1.177:1; #bad5ff/#e0e4ec 1.173:1; #bad5ff/#030305 13.786:1"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-050",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "compare.js jump() focuses the .cmp-column section (tabIndex=-1), but compare.css .cmp-column:focus { outline:none } overrides the global :focus-visible outline, leaving no visible focus ring after Jump to paper A/B.",
+      "probes": [
+        "nl -ba sources/site/assets/compare.js | sed -n '78,82p' -> jump() focuses column; line 99 part.tabIndex=-1",
+        "nl -ba sources/site/assets/compare.css | sed -n '41p' -> .cmp-column:focus { outline: none }",
+        "nl -ba sources/site/assets/site.css | sed -n '22p' -> global :focus-visible outline 2px solid accent",
+        "live compare.css hash 90e16ac1... and compare.js 48da3cc2... match snapshots"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-051",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "reader.js passes the #share live-region span to PaperActions.copy; copy() captures btn.textContent on every click and only the button callers are disabled. A double click within 1.5s captures 'Copied' and schedules restoration of 'Copied', leaving the label stuck. Simulation reproduced the stuck state.",
+      "probes": [
+        "nl -ba sources/site/assets/actions.js | sed -n '16,24p' -> const old=btn.textContent; sets 'Copied'; setTimeout restores old; other callers pass buttons",
+        "nl -ba sources/site/assets/reader.js | sed -n '99p' -> PaperActions.copy(el('share').lastElementChild, location.href)",
+        "nl -ba sources/site/catalogue.html | sed -n '129p' -> <button id=\"share\"><span aria-live=\"polite\"></span></button>",
+        "node simulation click at t=0 and t=500 -> t=1500 '', t=2000 'Copied', t=2500 'Copied'",
+        "live actions.js 00b4bb8b... and reader.js 0b087ed7... match snapshots"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-052",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Static research pages emit h1 followed by h3 sections with no h2. Publication.panel unconditionally emits h3, and the static research page for token-sliding-distances has 1 h1, 8 h3 and 0 h2; the reader dialog has an h2 title, so the defect is specific to standalone pages.",
+      "probes": [
+        "curl -sS live https://sotaresearch.org/research/token-sliding-distances/ | grep -oE '<h[1-6][ >]' | sort | uniq -c -> 1 h1, 8 h3, 0 h2; h1 line 45, h3 starts line 50",
+        "nl -ba sources/site/assets/publication.js | sed -n '99p' -> section emits <h3> unconditionally",
+        "nl -ba sources/site/catalogue.html | sed -n '132p' -> reader <h2 id=\"paperTitle\"></h2>",
+        "live publication.js hash a18f2be7... matches snapshot"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-055",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "The only workflow is Lean build; there is no Markdown link, author-index or citation check. README has 202 internal problem links all resolving and 5 unique external URLs; problems/*/README.md has 306 arXiv/DOI URL occurrences across 187 files.",
+      "probes": [
+        "git ls-tree -r --name-only HEAD .github -> only .github/workflows/lean.yml; grep -inE 'lychee|link|markdown|arxiv|doi' .github/workflows/lean.yml -> no checker (only unrelated 'symlink_to')",
+        "node README link check -> 202 internal problem links, 202 unique, 0 missing; grep -oE 'https?://...' | sort -u | wc -l -> 5",
+        "README line 481 author list -> 169 names",
+        "grep -rhoE 'https?://(arxiv\\.org|doi\\.org)/' problems/*/README.md | wc -l -> 306 across 187 files"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    }
+  ],
+  "overall_notes": "All 19 assigned issues were re-probed against the fresh clone at fa9259a, live site/headers, archived site/GitHub snapshots, and red-team canonical evidence. 15 are confirmed as drafted (three with minor optional wording notes), 3 require field corrections (ISSUE-014 range count, ISSUE-022 severity, ISSUE-046 two-vs-four Compare crossrefs), and ISSUE-045 is factually confirmed but held pending a monitored contact (submit_ready false is correct). No duplicates require merging; overlapping pairs are already cross-referenced: ISSUE-003/ISSUE-023 (license/reuse vs privacy/terms), ISSUE-018/ISSUE-045 (repo SECURITY.md vs site security.txt), ISSUE-024/ISSUE-047 (duplicate origin vs canonical/social metadata), and ISSUE-049/ISSUE-050/ISSUE-052 (link cues, focus ring, heading hierarchy). Canonical facts verified: guide claims 195/45/150/7; no audit artifacts; no license; security headers absent; favicon/security.txt/pages 404; JS privacy panel controls; duplicate .web.app origin; build-catalogue.cjs absent; canonical/social gaps; copy-label race; heading hierarchy; no link/citation CI. Editorial note: several drafts cross-reference internal curator temp IDs (OPS-xx/SITE-xx) rather than ISSUE-xxx; map these before posting (e.g. OPS-01=ISSUE-003, OPS-08=ISSUE-018, OPS-12=ISSUE-023, SITE-02=ISSUE-024, SITE-03=ISSUE-047, SITE-06=ISSUE-045, SITE-07=ISSUE-049, SITE-08=ISSUE-050, SITE-11=ISSUE-052). No intent accusations, PII or secrets found. ISSUE-002 calls og:title a visible headline; ISSUE-003 says 202 PDFs where the tree has 404 (202 notes + 202 guides) and rates major above canonical medium; both are non-blocking if the suggested wording is fixed.",
+  "coverage": {
+    "assigned": 19,
+    "reviewed": 19,
+    "confirmed": 15,
+    "corrected": 3,
+    "refuted": 0,
+    "hold": 1,
+    "merge": 0
+  }
+}

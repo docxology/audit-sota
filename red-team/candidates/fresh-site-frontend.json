@@ -1,0 +1,464 @@
+{
+  "area": "site-frontend",
+  "candidates": [
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-01",
+      "suggested_issue_title": "Fix cross-paper links in the Compare view so they open site pages, not GitHub",
+      "severity": "minor",
+      "category": "site",
+      "labels": ["bug", "site"],
+      "affected": [
+        "https://sotaresearch.org/catalogue.html#result=g1-absolute-stability-interval&compare=kalman-discrete-period-three",
+        "https://sotaresearch.org/catalogue.html#result=g1-stability-and-zames-falb&compare=g1-absolute-stability-interval",
+        "sources/site/assets/compare.js",
+        "sources/site/assets/publication.js"
+      ],
+      "summary": "In the comparison view, relative cross-paper links such as `[a paper](../other-result/)` are rewritten to GitHub tree URLs before Publication.prose can turn them into internal `research/<id>/` links. The four current cross-references therefore open GitHub instead of the corresponding site research page; the same cross-references work correctly in the Result tab and on static research pages.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/compare.js:56-62",
+          "observed": "render() replaces every markdown link target not starting with http(s) using new URL(path, source('problems/<id>/README.md')), then converts trailing-slash blob URLs to GitHub tree URLs."
+        },
+        {
+          "ref": "sources/site/assets/publication.js:23-24",
+          "observed": "Publication.prose has dedicated crossref handling for `../<id>/` producing `<a data-follow=... href=\"research/<id>/index.html\">`; that branch is bypassed because compare.js pre-rewrites the target."
+        },
+        {
+          "ref": "node /tmp/checkcompare.cjs (re-run against snapshot assets)",
+          "observed": "Raw crossref `../kalman-discrete-period-three/` becomes `https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/fa9259a13ae1a2f902e2bbe50e4909ff180f4154/problems/kalman-discrete-period-three/` in compare, while Publication.prose emits `research/kalman-discrete-period-three/index.html`."
+        },
+        {
+          "ref": "runtime check on https://sotaresearch.org/catalogue.html#result=g1-stability-and-zames-falb&compare=g1-absolute-stability-interval",
+          "observed": "Reader dialog and comparison opened with two columns; no JavaScript exceptions were recorded; column A summary links showed only the paper PDF and guide."
+        }
+      ],
+      "reproduction": "Open the first affected URL, switch the Compare view to Full statement (or inspect `#compareView a` in the result/contribution content). The `../<id>/` links point to `github.com/.../tree/<commit>/problems/<id>/` instead of `sotaresearch.org/research/<id>/`.",
+      "expected": "Cross-paper references in the Compare view resolve to the site's research pages (or internal follow links), consistent with the Result tab and static research pages.",
+      "actual": "Cross-paper references are rewritten to external GitHub tree URLs and open a new tab.",
+      "proposed_fix": "In compare.js render(), skip the GitHub rewrite for targets matching `^\\.\\./[\\w-]+/$` and let Publication.prose handle them (or explicitly rewrite them to `research/<id>/index.html`). Do not change local links such as `lean/README.md` or off-site links.",
+      "acceptance_criteria": [
+        "All four cross-references (`g1-absolute-stability-interval` result; `g1-stability-and-zames-falb` contribution) resolve to `https://sotaresearch.org/research/<id>/` in the Compare view.",
+        "Existing local PDF/README links in Compare still resolve to the pinned GitHub commit.",
+        "No conflicting link rewriting in Publication.prose or compare.js."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "Low-frequency edge: only four cross-reference links exist in the current data, but the defect is reproducible and the Compare code is wrong for that target class."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-02",
+      "suggested_issue_title": "Retire or redirect the duplicate sotaresearch-org.web.app origin",
+      "severity": "medium",
+      "category": "site",
+      "labels": ["site", "seo"],
+      "affected": [
+        "https://sotaresearch-org.web.app/",
+        "https://sotaresearch-org.web.app/catalogue.html",
+        "https://sotaresearch-org.web.app/research/token-sliding-distances/",
+        "all pages and assets served from both .org and .web.app"
+      ],
+      "summary": "The Firebase alias `sotaresearch-org.web.app` serves the same 200 OK site without redirecting to `sotaresearch.org`. The root, catalogue, robots.txt and sitemap are byte-identical. Three static pages have no canonical link, so the alias is an indexable duplicate of those pages; analytics is also disabled on the alias by the origin check in visits.js.",
+      "evidence": [
+        {
+          "ref": "curl -sSI https://sotaresearch-org.web.app/",
+          "observed": "HTTP/2 200; content-length 2133; same ETag semantics as the .org landing page."
+        },
+        {
+          "ref": "curl -sS https://sotaresearch.org/catalogue.html | shasum -a 256",
+          "observed": "aefd3dd8cba7103fd4be14d4ca19af96ecd9a34fa6d4c2f425b18a7fa5655b7a"
+        },
+        {
+          "ref": "curl -sS https://sotaresearch-org.web.app/catalogue.html | shasum -a 256",
+          "observed": "aefd3dd8cba7103fd4be14d4ca19af96ecd9a34fa6d4c2f425b18a7fa5655b7a (identical)"
+        },
+        {
+          "ref": "cmp of live files in /tmp/sitelive",
+          "observed": "catalogue.html, index.html, robots.txt and sitemap.xml are byte-identical between the two origins (SAME for all four)."
+        },
+        {
+          "ref": "sources/site/assets/visits.js:4",
+          "observed": "origin is hard-coded to `https://sotaresearch.org`; on the .web.app host `eligible` is false, so the privacy modal reports analytics off."
+        }
+      ],
+      "reproduction": "Compare `curl -sSI https://sotaresearch.org/` with `curl -sSI https://sotaresearch-org.web.app/` and hash `catalogue.html` from both hosts; both are 200 and identical.",
+      "expected": "One canonical public origin: .web.app requests redirect (301/308) to https://sotaresearch.org, or the alias is removed.",
+      "actual": "Both origins return identical 200 responses with no redirect and no canonical tag on about.html, catalogue.html and invitation.html.",
+      "proposed_fix": "Configure a Firebase Hosting redirect/host rule from `sotaresearch-org.web.app` to `sotaresearch.org`, or stop serving the alias. Also add canonical tags to all pages and update README links that use the .web.app URL.",
+      "acceptance_criteria": [
+        "Requests to https://sotaresearch-org.web.app/ redirect to https://sotaresearch.org/ with 301/308.",
+        "Every HTML page served from the canonical origin has a canonical link to its https://sotaresearch.org URL.",
+        "No README or public source uses the .web.app URL as a primary link."
+      ],
+      "confidence": "high",
+      "source_finding_ids": ["CI-10", "CS01-08", "IE-PAR-04"],
+      "submit_ready": true,
+      "notes": "Fresh live check still shows the alias active; prior audit already recorded canonical-origin split and duplicate host. The two origins have different HSTS headers (.web.app includes includeSubDomains and preload; .org does not)."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-03",
+      "suggested_issue_title": "Add canonical and social metadata to catalogue, about, invitation and contact pages",
+      "severity": "minor",
+      "category": "site",
+      "labels": ["site", "documentation"],
+      "affected": [
+        "sources/site/catalogue.html",
+        "sources/site/about.html",
+        "sources/site/invitation.html",
+        "sources/site/contact.html",
+        "all 202 /research/<id>/ pages (missing twitter:description only)"
+      ],
+      "summary": "Canonical and Open Graph/Twitter metadata are inconsistent across the static pages. `index.html`, `contact.html` and research pages have a canonical link, but `about.html`, `catalogue.html` and `invitation.html` do not. Only `index.html` and research pages carry Open Graph/Twitter cards; `catalogue.html`, `about.html`, `invitation.html` and `contact.html` have none. Research pages omit `twitter:description`.",
+      "evidence": [
+        {
+          "ref": "grep -nE 'canonical|og:|twitter:' sources/site/{index,about,catalogue,contact,invitation}.html",
+          "observed": "index.html:9 canonical + lines 10-24 OG/Twitter; contact.html:13 canonical only; about.html, catalogue.html, invitation.html: no canonical and no OG/Twitter tags."
+        },
+        {
+          "ref": "https://sotaresearch.org/research/token-sliding-distances/:7-14",
+          "observed": "Research page has og:type/site_name/url/title/description/image and twitter:card/title/image, but no twitter:description."
+        }
+      ],
+      "reproduction": "Fetch each page head and search for `<link rel=\"canonical\"`, `og:`, and `twitter:`; the three static pages have none of those.",
+      "expected": "Every indexable HTML page has a self-referential canonical URL on https://sotaresearch.org, plus matching og/twitter metadata where social sharing is intended.",
+      "actual": "Catalogue, about and invitation pages have no canonical; all four static pages lack social card tags.",
+      "proposed_fix": "Add a shared head block to the static-page template: canonical (page-specific), og:type/url/title/description/image and twitter:card/title/description/image (the 1200x630 sota-ring.png or page-specific preview). Add twitter:description to research page template.",
+      "acceptance_criteria": [
+        "Every page in sitemap.xml has a correct canonical link to https://sotaresearch.org/... .",
+        "Sharing catalogue/about/invitation/contact URLs produces a controlled title, description and 1200x630 image, or the omission is explicitly documented."
+      ],
+      "confidence": "high",
+      "source_finding_ids": ["CI-10", "CS01-08"],
+      "submit_ready": true,
+      "notes": "Canonical portion overlaps FRESH-SITE-FRONTEND-02 and prior canonical-origin findings; social-card metadata is a separate improvement."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-04",
+      "suggested_issue_title": "Add CSP, frame-ancestors/X-Frame-Options and Permissions-Policy headers",
+      "severity": "medium",
+      "category": "security",
+      "labels": ["security", "site"],
+      "affected": [
+        "https://sotaresearch.org/*",
+        "https://sotaresearch-org.web.app/*"
+      ],
+      "summary": "Live responses carry Referrer-Policy, HSTS and X-Content-Type-Options but no Content-Security-Policy, no X-Frame-Options/frame-ancestors, and no Permissions-Policy. The site loads only first-party JS plus consent-gated googletagmanager and uses innerHTML templates; a framing/XSS defense layer is missing.",
+      "evidence": [
+        {
+          "ref": "curl -sSI https://sotaresearch.org/ | tr -d '\\r' | grep -iE 'HTTP/|content-security|x-frame|permissions-policy|referrer-policy|strict-transport|x-content-type'",
+          "observed": "HTTP/2 200; referrer-policy: strict-origin-when-cross-origin; strict-transport-security: max-age=31556926; x-content-type-options: nosniff; no CSP/X-Frame/Permissions-Policy."
+        },
+        {
+          "ref": "curl -sSI https://sotaresearch-org.web.app/ | tr -d '\\r' | grep -iE 'HTTP/|content-security|x-frame|permissions-policy'",
+          "observed": "Same three security headers plus HSTS includeSubDomains; no CSP/X-Frame/Permissions-Policy."
+        },
+        {
+          "ref": "sources/site/assets/visits.js:64-69",
+          "observed": "Google tag is appended dynamically only after consent (`googletagmanager.com`), so a script-src allow-list can include it conditionally."
+        },
+        {
+          "ref": "sources/site/contact.html:22",
+          "observed": "The form posts to https://docs.google.com/forms/d/e/.../formResponse; form-action must allow that origin."
+        }
+      ],
+      "reproduction": "curl -sSI https://sotaresearch.org/ and inspect response headers; CSP, X-Frame-Options/frame-ancestors and Permissions-Policy are absent.",
+      "expected": "Responses include a restrictive CSP (at least frame-ancestors 'none'), X-Frame-Options DENY or equivalent, and a Permissions-Policy that disables unused features.",
+      "actual": "None of those headers are present.",
+      "proposed_fix": "Add headers in the Firebase Hosting configuration (or a _headers-equivalent): X-Frame-Options: DENY; Content-Security-Policy with default-src 'self', script-src 'self' https://www.googletagmanager.com, style-src 'self' 'unsafe-inline' (inline style attributes and SVG style), img-src 'self' data:, connect-src to the GA endpoints, form-action 'self' https://docs.google.com, frame-ancestors 'none'; Permissions-Policy: camera=(), microphone=(), geolocation=(). Roll CSP out in report-only mode first and verify the consent-gated tag and KaTeX fonts.",
+      "acceptance_criteria": [
+        "CSP, X-Frame-Options (or frame-ancestors) and Permissions-Policy are present on both origins.",
+        "Catalogue reader, comparison, KaTeX fonts, privacy modal and consent-gated Google tag continue to work; no CSP violations in console.",
+        "Contact form POST to docs.google.com still succeeds."
+      ],
+      "confidence": "high",
+      "source_finding_ids": ["CR-08", "SE-06"],
+      "submit_ready": true,
+      "notes": "Prior audit CR-08/SE-06 report the same gap; this is a fresh header re-probe on both origins. Do not use `script-src 'unsafe-inline'` if possible: the only inline script is JSON data and no inline handlers were found."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-05",
+      "suggested_issue_title": "Provide a valid /favicon.ico fallback",
+      "severity": "minor",
+      "category": "site",
+      "labels": ["bug", "site"],
+      "affected": [
+        "https://sotaresearch.org/favicon.ico"
+      ],
+      "summary": "The site declares an SVG icon but `/favicon.ico` returns 404. Browsers, bookmark tools and crawlers that request the conventional root icon get the Firebase 404 page; Safari and older clients do not always use `<link rel=\"icon\" type=\"image/svg+xml\">`.",
+      "evidence": [
+        {
+          "ref": "curl -sS -o /dev/null -w '%{http_code}\\n' https://sotaresearch.org/favicon.ico",
+          "observed": "404"
+        },
+        {
+          "ref": "sources/site/index.html:25",
+          "observed": "Only `<link rel=\"icon\" type=\"image/svg+xml\" href=\"assets/ring.svg\">` is declared."
+        },
+        {
+          "ref": "curl -sS -o /dev/null -w '%{http_code}\\n' https://sotaresearch.org/assets/ring.svg",
+          "observed": "200"
+        }
+      ],
+      "reproduction": "curl -sSI https://sotaresearch.org/favicon.ico -> 404.",
+      "expected": "`/favicon.ico` returns a valid icon (or a redirect to the SVG/PNG icon).",
+      "actual": "HTTP 404 HTML page.",
+      "proposed_fix": "Add a 32x32/48x48 `/favicon.ico` generated from the ring mark (or redirect `/favicon.ico` to `/assets/ring.svg` if acceptable), and optionally add apple-touch-icon metadata.",
+      "acceptance_criteria": [
+        "GET https://sotaresearch.org/favicon.ico returns 200 with image/x-icon or a 30x redirect to an icon image."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "Low impact; the declared SVG favicon works in modern browsers."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-06",
+      "suggested_issue_title": "Publish /.well-known/security.txt",
+      "severity": "minor",
+      "category": "security",
+      "labels": ["security", "documentation"],
+      "affected": [
+        "https://sotaresearch.org/.well-known/security.txt",
+        "https://sotaresearch.org/security.txt"
+      ],
+      "summary": "Both standard security.txt locations return 404 and the site has no published disclosure contact. This duplicates prior audit CR-15/IE-PAR-05; the fresh 2026-12-25 probe still shows 404.",
+      "evidence": [
+        {
+          "ref": "curl -sS -o /dev/null -w '%{http_code}\\n' https://sotaresearch.org/.well-known/security.txt",
+          "observed": "404"
+        },
+        {
+          "ref": "curl -sS -o /dev/null -w '%{http_code}\\n' https://sotaresearch.org/security.txt",
+          "observed": "404"
+        }
+      ],
+      "reproduction": "curl https://sotaresearch.org/.well-known/security.txt returns the Firebase 404 page.",
+      "expected": "A valid security.txt with Contact, Expires and policy fields at /.well-known/security.txt.",
+      "actual": "No file is served.",
+      "proposed_fix": "Add `/.well-known/security.txt` with a monitored Contact (for example, a GitHub private-vulnerability-reporting URL if enabled), an Expires date within one year and a Scope/Policy note. A `mailto` contact requires a working address; no MX is configured on the domain.",
+      "acceptance_criteria": [
+        "GET https://sotaresearch.org/.well-known/security.txt returns 200 text/plain with a working Contact field.",
+        "The Contact channel is actually monitored; Expires is in the future."
+      ],
+      "confidence": "high",
+      "source_finding_ids": ["CR-15", "IE-PAR-05"],
+      "submit_ready": false,
+      "notes": "Submit-ready false because choosing a monitored security contact requires maintainer input; there is currently no MX record or published email."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-07",
+      "suggested_issue_title": "Give inline prose links a non-color visual cue",
+      "severity": "minor",
+      "category": "site",
+      "labels": ["accessibility", "site"],
+      "affected": [
+        "sources/site/about.html",
+        "sources/site/invitation.html",
+        "all /research/<id>/ pages",
+        "sources/site/assets/site.css",
+        "sources/site/assets/papers.css",
+        "https://sotaresearch.org/assets/pages.css"
+      ],
+      "summary": "Inline links in prose are not underlined (`a { text-decoration: none }`) and use the accent color #bad5ff, which is only 1.17-1.18:1 against the surrounding text colors #e0e4ec/#bac4d4. The links are essentially indistinguishable from the body text at rest unless the user hovers; this fails WCAG 1.4.1 (use of color).",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/site.css:19",
+          "observed": "`a { text-decoration: none }` removes the default underline globally."
+        },
+        {
+          "ref": "https://sotaresearch.org/assets/pages.css:4",
+          "observed": "`.notes main a, .notes footer a:last-child, #copyBuild { color: var(--accent) }` (accent is #bad5ff)."
+        },
+        {
+          "ref": "sources/site/assets/papers.css:85",
+          "observed": "`#paperBody :is(a,button,summary) { color: var(--accent) }`."
+        },
+        {
+          "ref": "node contrast check (#bad5ff vs #bac4d4; #bad5ff vs #e0e4ec)",
+          "observed": "Contrast ratios 1.18:1 and 1.17:1 respectively; hover changes to white but no persistent cue."
+        }
+      ],
+      "reproduction": "Open about.html and inspect a paragraph link (for example `catalogue`): the link has the same decoration and nearly the same luminance as surrounding text. On a research page, links such as `formalization notes` and crossrefs have the same issue.",
+      "expected": "Inline content links have a persistent non-color cue (underline or equivalent) distinguishable without hover.",
+      "actual": "Links rely on a 1.17-1.18:1 color difference and are only underlined on hover.",
+      "proposed_fix": "Apply underline/underline-offset to inline content links only, e.g. `.notes .copy-block a`, `#paperBody a:not(.resources a):not(.declaration)`, `.related-item .jump` and crossrefs; keep nav and icon links as designed. Alternatively give inline links a high-contrast underline or border.",
+      "acceptance_criteria": [
+        "Every inline link inside article/notes prose is visually distinguishable from adjacent text without hover.",
+        "Keyboard focus still shows the existing focus ring.",
+        "Designated navigation, card title and icon links are not unintentionally altered."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "Individual link colors still have good contrast against the page background; the defect is specifically link-vs-surrounding-text distinguishability."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-08",
+      "suggested_issue_title": "Restore a visible focus indicator on compare columns",
+      "severity": "minor",
+      "category": "site",
+      "labels": ["accessibility", "site"],
+      "affected": [
+        "https://sotaresearch.org/catalogue.html#result=g1-absolute-stability-interval&compare=kalman-discrete-period-three",
+        "sources/site/assets/compare.css",
+        "sources/site/assets/compare.js"
+      ],
+      "summary": "The Compare view's Jump to paper A/B buttons call `column.focus()`, but CSS explicitly removes the outline on `.cmp-column:focus`. Keyboard users who jump to a column see no focus indicator, violating WCAG 2.4.7.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/compare.js:78-81",
+          "observed": "jump(index) calls `column.focus({preventScroll:true})` on the `.cmp-column` section."
+        },
+        {
+          "ref": "sources/site/assets/compare.css:41",
+          "observed": "`.cmp-column:focus { outline: none }` overrides the global `:focus-visible` rule from site.css:22."
+        }
+      ],
+      "reproduction": "Open a comparison, press Tab to the Jump to paper A button, press Enter. Focus moves to column A but no focus ring is visible.",
+      "expected": "The focused column has a visible focus indicator (or focus moves to a focusable heading/link inside it).",
+      "actual": "Outline is removed.",
+      "proposed_fix": "Remove the `.cmp-column:focus { outline: none }` rule or replace it with a focus-visible outline on the column. If programmatic focus on a noninteractive region is not intended to be visible, focus the column heading (`cmp-paper-0/1`) instead and style it.",
+      "acceptance_criteria": [
+        "Jump to paper A/B leaves a visible focus ring on the resolved column or heading.",
+        "No regression to the comparison layout or scroll behavior."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "Only affects the `#comparison` dialog."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-09",
+      "suggested_issue_title": "Document or align the SOTA PROJECT vs SOTA RESEARCH attribution names",
+      "severity": "minor",
+      "category": "metadata",
+      "labels": ["documentation", "metadata"],
+      "affected": [
+        "sources/site/about.html:69",
+        "sources/site/assets/publication.js:77-79",
+        "/research/<id>/ citation_author and JSON-LD author (`SOTA PROJECT`)",
+        "all 202 citation.bib files"
+      ],
+      "summary": "The public site brand is SOTA RESEARCH, while citations, the About page, research bylines and structured metadata use SOTA PROJECT as the author. If these names denote the same publisher/author, the site should state the relationship; otherwise readers may be unsure who to cite or attribute.",
+      "evidence": [
+        {
+          "ref": "sources/site/about.html:69",
+          "observed": "`Cite the paper by <strong>SOTA PROJECT</strong> under its title...` while the page title and nav use SOTA RESEARCH."
+        },
+        {
+          "ref": "sources/site/assets/publication.js:77-79",
+          "observed": "Citation strings and BibTeX author are `SOTA PROJECT`."
+        },
+        {
+          "ref": "https://sotaresearch.org/research/token-sliding-distances/:8,15,19,46",
+          "observed": "meta description, citation_author, JSON-LD author and byline all say SOTA PROJECT while the page title ends `· SOTA RESEARCH`."
+        }
+      ],
+      "reproduction": "Compare the About page citation instructions with the site header; inspect any research page byline/citation meta.",
+      "expected": "One author-of-record name, or an explicit statement such as 'SOTA PROJECT is the author name used by SOTA RESEARCH' and matching citation guidance.",
+      "actual": "Two names are used without an on-site explanation.",
+      "proposed_fix": "Add one sentence to About/citation guidance defining SOTA PROJECT as the author-of-record imprint of SOTA RESEARCH (if that is intended), or rename metadata/citation output to one name. Update the sitemap/JSON-LD consistently.",
+      "acceptance_criteria": [
+        "About page and all research metadata explain the relationship or use a single name.",
+        "Citation output and metadata remain internally consistent."
+      ],
+      "confidence": "high",
+      "source_finding_ids": ["CT-07"],
+      "submit_ready": false,
+      "notes": "Duplicate of prior finding CT-07; marked not submit-ready because the intended author-of-record convention is a maintainer decision rather than an obvious bug."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-10",
+      "suggested_issue_title": "Keep the reader Copy button label from sticking after rapid clicks",
+      "severity": "minor",
+      "category": "site",
+      "labels": ["bug", "site"],
+      "affected": [
+        "https://sotaresearch.org/catalogue.html (reader #share button)",
+        "sources/site/assets/actions.js",
+        "sources/site/assets/reader.js"
+      ],
+      "summary": "PaperActions.copy captures `old = btn.textContent` on every call. The reader passes the `#share` live-region span as btn; unlike a button, a span is not disabled while the confirmation message is showing. A second click within 1.5s captures the literal text `Copied` and restores it when the timer fires, leaving the label stuck on `Copied` until the next click.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/actions.js:16-24",
+          "observed": "`const old=btn.textContent; ... btn.textContent='Copied'; btn.disabled=true; setTimeout(()=>{btn.textContent=old;btn.disabled=false;},1500);`"
+        },
+        {
+          "ref": "sources/site/assets/reader.js:99",
+          "observed": "`el('share').onclick=()=>PaperActions.copy(el('share').lastElementChild,location.href);` passes the span, not the button."
+        },
+        {
+          "ref": "sources/site/catalogue.html:130-131",
+          "observed": "`<button id=\"share\" ...><svg ...></svg><span aria-live=\"polite\"></span></button>`; only the span is passed to copy()."
+        }
+      ],
+      "reproduction": "In a browser where navigator.clipboard.writeText resolves, open a result in the reader and click the share icon twice within 1.5 seconds. Wait 2 seconds; the button's span text remains 'Copied' instead of returning to empty/original text.",
+      "expected": "After the confirmation timeout, the share control returns to its previous accessible state regardless of how many times it was clicked.",
+      "actual": "Rapid repeated clicks set `old` to 'Copied', so the final timer restores 'Copied'.",
+      "proposed_fix": "Do not capture the label per call; use one module-level timer per button, clear the pending timeout before scheduling a new one, and store the original label (or pass the actual button element from reader.js and handle the span separately).",
+      "acceptance_criteria": [
+        "Rapid double-clicking share leaves the visible/aria label in the original state after 1.5s.",
+        "Copy failures still fall back to prompt().",
+        "Other copy controls (citation, build commands, fetch) retain their current behavior."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "Only the share span is affected because the button callers are `disabled` during the 1.5s window; still reproducible with clipboard permissions."
+    },
+    {
+      "candidate_id": "FRESH-SITE-FRONTEND-11",
+      "suggested_issue_title": "Use a logical heading hierarchy on static research pages",
+      "severity": "minor",
+      "category": "site",
+      "labels": ["accessibility", "site"],
+      "affected": [
+        "all 202 /research/<id>/ pages",
+        "sources/site/assets/publication.js:99"
+      ],
+      "summary": "Static research pages go directly from the page `<h1>` to section `<h3>` headings, with no `<h2>`. Publication.panel emits `<section><h3>...`; in the reader dialog this is correct under the `<h2 id=\"paperTitle\">`, but the standalone research page has no h2. Screen-reader navigation by heading therefore skips from level 1 to level 3.",
+      "evidence": [
+        {
+          "ref": "https://sotaresearch.org/research/token-sliding-distances/:45,50",
+          "observed": "`<h1>Shortest token-sliding routes...</h1>` followed by `<div id=\"result\" class=\"chapter\"><section><h3>Result</h3>`; no h2 on the page."
+        },
+        {
+          "ref": "sources/site/assets/publication.js:99",
+          "observed": "`const section=(title,body,ref='')=>`<section><h3>${esc(title)}${ref}</h3>${body}</section>`;`"
+        },
+        {
+          "ref": "DOM grep on /tmp/sitelive/research.html",
+          "observed": "Heading tags present: one h1, then h3 (eight instances), zero h2."
+        }
+      ],
+      "reproduction": "Fetch any /research/<id>/ page and list heading tags; h1 is followed by h3.",
+      "expected": "Standalone research pages have h1 -> h2 -> h3 hierarchy (or an explicit hidden h2 for the paper sections); the reader dialog keeps its existing h2 title -> h3 sections.",
+      "actual": "Static research pages jump h1 to h3.",
+      "proposed_fix": "Pass a heading-level option to Publication.panel (h2 for static pages, h3 for the reader) or add a visually hidden `<h2>`/section headings at h2 in the static template. Ensure CSS matches both levels.",
+      "acceptance_criteria": [
+        "Static /research/<id>/ pages contain an h2 before their h3 sections without visual regression.",
+        "Reader dialog remains h2 title -> h3 sections."
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "Minor semantic issue; the main reading content is still accessible via sections and links."
+    }
+  ],
+  "coverage": "Fetched and inspected all files in sources/site (index/about/catalogue/contact/invitation, assets, robots.txt, sitemap.xml) plus live assets not present in the snapshot (contact.js/css, pages.js/css, KaTeX JS/CSS and 20 font files, sota-ring.png, research page HTML, citation.bib, preview.jpg). Verified live headers and both origins; probed all 207 sitemap URLs (all 200), all 202 sitemap/research IDs match catalogue records, all 202 live PDFs/GUIDEs/ZIPs/previews/citation.bib return 200, and every KaTeX font URL returns 200. Ran Node invariant checks over results.js/papers.js (202 records, 10 fields, 206 edges, 169 authors/evidence keys, 4 release counts, 0 missing references) and rendered all 1,182 prose fields through Publication.prose with KaTeX throwOnError=true (0 failures). Exercised catalogue search, reader tabs, deep links, compare, privacy prompt and contact page in headless Chrome with no uncaught JavaScript exceptions or third-party requests before consent. Inspected all JavaScript files for escaping, URL scheme allow-list, history/hash handling, dialog semantics, copy/cite/download/issue behavior, consent/DNT/GPC/GA cookieless paths, and CSS for focus/contrast. Checked robots/sitemap consistency (207 URLs, all 200) and favicon/security root endpoints. Existing prior findings were cross-referenced where applicable.",
+  "limitations": [
+    "Live GitHub REST API was rate-limited; GitHub link targets were checked against the fresh local clone and available snapshots rather than authenticated API responses.",
+    "Clipboard behavior and actual Google Forms delivery were not exercised end-to-end (no test message was sent; no live writes).",
+    "The Google Form field IDs were verified against the live viewform metadata; actual storage/email delivery remains unverified.",
+    "Analytics consent behavior was checked on the individual page session only; cross-tab storage events and real GA network collection were not fully observed.",
+    "Static research pages were sampled (token-sliding-distances) and the site generator's global invariants were checked via data; not all 202 rendered heads were individually fetched."
+  ],
+  "next_checks": [
+    "Re-test the Compare cross-reference fix at the two affected record pairings after any compare.js change.",
+    "After adding CSP/headers, run a report-only pass on catalogue reader, comparison, KaTeX fonts, privacy consent/Google tag and contact form.",
+    "Verify the .web.app alias behaves as a redirect in production and that README links point to the canonical domain.",
+    "Optionally consider splitting the 1.7 MB papers.js payload (385 KB brotli) so paper texts load on demand; this was treated as a performance tradeoff, not raised as a separate defect.",
+    "If the author wants the static research page headings changed, update the generator and regenerate the 202 pages together."
+  ]
+}

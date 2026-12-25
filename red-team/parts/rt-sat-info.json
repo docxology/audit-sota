@@ -1,0 +1,1241 @@
+{
+  "part": "rt-sat-info",
+  "scope": "Adversarial re-verification of 63 findings from method:sat-01-structured-mapping (17), method:sat-02-hypotheses-and-critique (18), and method:information-environment (28): inventory/count claims, timelines, GUIDE audit-phrase census, withdrawal mapping, ACH/indicator arithmetic, relation-graph metrics, repository/domain/platform facts, brand-collision search probes, and unsupported inferences.",
+  "sources": [
+    "method:sat-01-structured-mapping",
+    "method:sat-02-hypotheses-and-critique",
+    "method:information-environment"
+  ],
+  "claims_checked": [
+    {
+      "finding_id": "SAT1-01",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Exact inventory supported (202 records, 10 fields, 45+50+89+18; 202 each README/research PDF/guide PDF/Lean dir; 210/210 pins; 1,267 declarations resolve) but C1/C2 autonomy and C9 audit unverified, C6 overstated (12 direct, 197 reused, 1 cancelled), C7 badge contradicted.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "fresh clone /Volumes/GitVault/Local/tmp/sota-live: 202 problems dirs, 202 README.md, 202 GUIDE.pdf, 202 research PDFs, 4232 .lean files; 210 lakefile/* dirs",
+        "210/210 lean-toolchain = leanprover/lean4:v4.33.1; 210/210 lake-manifest mathlib rev 0df444a360eaa60ab8c11dca51a86af692955474",
+        "papers.js: 1267/1267 declaration paths resolve and declaration name found within +/-25 lines",
+        "run-51438228280.log:309 'Building 13 of 210 Lake projects; reusing 197 verified projects'; lean_static_audit ci.coverage: 12 direct_pinned_success, 191 reuse_ancestor_direct + 6 recovery, 1 cancelled",
+        "sources/site/about.html:56 'workflow builds every project'; red-team/live/badge.svg title 'Lean checked - failing'",
+        "data/site_entity_evidence.json claims: C1/C2/C9 unverified, C6 overstated/partially supported, C7 contradicted, C3/C5 verified"
+      ],
+      "probe": "git clone counts; python os.walk + bytes; papers.js declaration path check; gh api actions/runs; curl badge.svg; jq claims",
+      "notes": "Independently re-derived. The 12 direct/197 reused/1 cancelled root split is also in SAT1-04 and matches the HEAD log; '13 built' in SAT2-01 is corrected separately."
+    },
+    {
+      "finding_id": "SAT1-02",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Baseline register: 6 drivers, 8 assumptions, 3 prior judgments; load-bearing uncertain assumptions A2, A3, A4, A8; prior judgments logged to prevent anchoring.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "method-reports/sat-01-structured-mapping.md section 1: drivers D1-D6 (6); assumptions A1-A8 (8); prior judgments P1-P3 (3)",
+        "A2/A3/A4/A7/A8 marked load-bearing; A2, A3, A4, A8 described as uncertain/medium-low; A7 already contradicted by CI evidence"
+      ],
+      "probe": "sed sections 1 of sat-01 md; jq method report",
+      "notes": "Internal methodology register; counts match the report. Analytic framing, not externally testable."
+    },
+    {
+      "finding_id": "SAT1-03",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "AIMS misalignment: target Message bundles supported counts/pins with unsupported audit/autonomy; Storyline omits 119 outside-Lean records, 197 reused roots, 21 Dec omission and missing license/consent.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:35-60: 'goal is fully autonomous', 202 results/10 fields, 45/50/89/18 log, 'workflow builds every project'",
+        "data/records.json: 119 records with non-empty outside_lean_notes; 197 roots reused / 12 direct / 1 cancelled",
+        "README.md:7-14 and about.html:41-47 list only four clean releases (21 Dec absent); repo.json license null; invitation.html:38-49 has no consent/non-endorsement statement",
+        "GUIDE PDFs: 195/202 carry the undefined independent-audit phrase (corrected from 194; see RT-SATINFO-01)"
+      ],
+      "probe": "jq records.json; python regex counts; read about.html; gh api repo",
+      "notes": "AIMS 'Message/Storyline' labels are analytic; all underlying omissions and overclaims were re-derived."
+    },
+    {
+      "finding_id": "SAT1-04",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Publication precedes green verification: b520eda 21:56Z; green build e7d8a14 run 50927171072 23:39Z-00:42Z; withdrawal e18ec6c 03:32Z (5h36m); 23 Dec releases 20:28-21:05Z; HEAD run 51438228280 cancelled 08:28Z 24 Dec; no successful run covers HEAD.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "git log: b520eda 2026-12-21T21:56:17Z; e7d8a14 2026-12-21T23:38:58Z; e18ec6c 2026-12-22T03:32:39Z (5h36m22s); 00d8007 2026-12-23T20:28:43Z; fa9259a 2026-12-23T21:05:24Z",
+        "sources/github/jobs/50927171072.json: all 5 build groups success, started 23:39:26Z, completed 00:42:35Z",
+        "sources/github/jobs/51438228280.json: run created 2026-12-23T21:06:59Z, group 1 cancelled 2026-12-24T08:28:57Z; live gh api: 15 runs = 5 success, 2 failure, 8 cancelled; HEAD run cancelled",
+        "run-50964215943 (e18ec6c) conclusion success but build matrix job skipped, so last completed build is e7d8a14"
+      ],
+      "probe": "git log ISO; jq jobs/run files; gh api actions/runs?per_page=100",
+      "notes": "All timestamps and the 'no successful run covers HEAD' conclusion re-derived. e18ec6c is a no-build success."
+    },
+    {
+      "finding_id": "SAT1-05",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Chronology gaps: 27 Nov release has no repo artifact before 2 Dec; domain 23 Dec cannot corroborate earlier dates; 184/202 PDFs have fixed 2025 CreationDate values; account from 2011; commits unsigned under pseudonym.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Chronology gaps hold, but the PDF metadata claim is wrong as stated: 184/202 research-note PDFs carry fixed CreationDate values, of which 139 are 2025-11-24 08:00 PST and 45 are 2026-11-26 16:00 PST (not 2025); 18 have 2026-12-22/23 dates. 27 Nov release has no artifact before repo creation 2026-12-02; domain registered 2026-12-23T18:46:42Z; account created 2011-04-20; 15/15 commits unsigned (git %G? = N).",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "pdfinfo over 202 pid.pdf: 139 'Mon Nov 24 08:00:00 2025 PST', 45 'Thu Nov 26 16:00:00 2026 PST', 10 Dec 22 2026, 8 Dec 23 2026",
+        "GUIDE PDFs: 145 with 2025-11-24 (139 research + 6 guide)",
+        "git log: repo created 2026-12-02T22:11:43Z, first commit dc2042a 2026-12-02; all 15 commits have %G? = N (unsigned)",
+        "WHOIS network.txt: Creation Date 2026-12-23T18:46:42Z; live gh api user created 2011-04-20T14:52:23Z"
+      ],
+      "probe": "pdfinfo scan all 202 research PDFs (and 202 GUIDE PDFs); git log --format='%G?'; WHOIS; gh api users",
+      "notes": "SE-11 in audits/site-and-entity.md repeats the 2025 typo for the 45 Nov-26 PDFs. Finding still supports the chronology gap: dates are deterministic metadata, not creation evidence."
+    },
+    {
+      "finding_id": "SAT1-06",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Related graph clique-dominated/disconnected: 206 edges, 113 components (42 with edges), 36 complete cliques, 71 isolates; K13 = 78 edges (38%) all from arXiv 2611.10136; K7 = 21 (10%); degree = clique size -1; brokerage degenerate; 23 edges no URL.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "recomputed from sources/site/assets/papers.js + results.js: 206 edges, 206/206 endpoints resolve, 0 self-loops, 0 duplicate pairs",
+        "71 isolates; 113 components; 42 non-singleton; 36 complete cliques (sizes 13x1,7x1,6x1,5x1,4x1,3x8,2x23) plus 6 non-clique components (sizes 7,5,4,4,3,3); giant 13; diameter 1",
+        "K13 edges = 78, all url https://arxiv.org/abs/2611.10136; K7 component = 21 edges, all https://www.erdosproblems.com/288; 23 edges url null (11.2%)",
+        "degree distribution {1:53,2:32,3:13,4:7,5:6,6:7,12:13} matches clique size-1 structure"
+      ],
+      "probe": "python adjacency/component/clique computation from papers.js edges and fields; enumerate edge URLs",
+      "notes": "Exact match. 'Betweenness/brokerage degenerate' follows from disconnected cliques and small trees; no cross-clique edges."
+    },
+    {
+      "finding_id": "SAT1-07",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "202 records are not 202 independent projects: 210 roots, 7 multi-root records, 436 duplicate Lean files, 43 records share an identical Lean file (88 pairs), union graph 109 components/43 multi-record clusters (136 records)/66 singletons, 37 shared arXiv clusters cover 84 records, 169 authors/368 associations (132 credited/70 uncredited), 3 duplicate headline declaration names.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Same structure, but '436 duplicate Lean files' should read: 181 duplicate-hash groups containing 436 files (255 redundant copies beyond the 3,977 unique hashes). All other counts hold: 210 roots, 7 multi-root records, 43 records sharing an identical Lean file (88 pairs), union graph 109 components/43 multi clusters/136 records/66 singletons, 37 shared arXiv clusters covering 84 records, 169 author names/368 associations (132 credited, 70 uncredited), 3 duplicated headline declaration names.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "git clone: 4232 .lean files, 3977 unique sha256; 181 duplicate-hash groups containing 436 files (255 extra copies); 43 records share a file, 88 record pairs",
+        "7 multi-root records: exact-query-all-gaps (3 roots), g1-stability-and-zames-falb, hadwiger-matching-reduction-plane-seven, harmonic-valence-quadratic-pencils, lieb-thirring-sum-three, mub-ten-six-parity-classes, pair-mortality-rational-parameters",
+        "union-find over edges + shared normalized arXiv/DOI/URLs + shared Lean hashes: 109 components, 43 multi (136 records), 66 singletons, size distribution {1:66,2:24,3:10,4:3,5:2,13:1,10:1,7:1,6:1}",
+        "README arXiv clusters: 37 shared clusters covering 84 records; papers.js evidence: 169 names, 368 links, 132 records credited, 70 uncredited; 3 duplicate declaration names resolved"
+      ],
+      "probe": "os.walk sha256 lean files; union-find script; README arXiv regex; papers.js duplicate name check",
+      "notes": "The 436 figure is the metric duplicate_lean_files_all (all members of duplicate groups); calling them duplicate files overstates redundant copies (255)."
+    },
+    {
+      "finding_id": "SAT1-08",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Sort outliers: 8 guide-audit exceptions all 23 Dec; 5 same-path republished IDs; 71 isolates; 70 uncredited (49 cite arXiv); 119 outside-Lean; 12 direct-pin vs 190 reuse-only; ExactGapFamilyTwo never built; 3 duplicate declaration names; 7 multi-root; largest outlier exact-query-all-gaps.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "All listed outliers hold except the guide-audit exception count: 7 exceptions (all 23 Dec, the seven consolidated studies other than g1-stability-and-zames-falb), not 8; lieb-thirring-sum-three contains the audit phrase. 70 uncredited: 49 have an arxiv.org/abs link in README (53 have external_citations arxiv_ids, 55 mention arXiv); 119 outside-Lean; 12 records with >=1 direct-pinned root vs 190 reuse-only; ExactGapFamilyTwo never built; 3 duplicate declaration names; 7 multi-root records.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "robust pdftotext scan: 195/202 guides contain audit phrase; 7 exceptions: borcea, bordered-horn, casas-alvero, harmonic-interval-value-two-count, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge",
+        "data/records.json: 70 uncredited; 49 contain arxiv.org/abs/ in README; 53 external_citations.arxiv_ids; 119 outside_lean_notes",
+        "lean_static_audit ci.coverage: 12 records with direct_pinned=true (12 direct roots), 191+6 reuse roots, 1 cancelled ExactGapFamilyTwo; exact-query-all-gaps README:7 'each checked by the Lean kernel'"
+      ],
+      "probe": "pdftotext fuzzy scan; jq/python records + lean_static_audit; git show b520eda",
+      "notes": "8->7 correction is RT-SATINFO-01. 49 is reproducible under the README arxiv.org/abs definition."
+    },
+    {
+      "finding_id": "SAT1-09",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Weighted remediation ranking (impact .40, evidence .30, urgency .30): A 5.0; B 4.7; C 4.3; G 4.0; D 3.8; E 3.6; F 2.9; H 2.9; top four stable at +/-20% impact; NGT top three match.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "medium",
+      "evidence": [
+        "recomputed scores from report table: A(.4*5+.3*5+.3*5)=5.0, B=4.7, C=4.3, G=4.0, D=3.8, E=3.6, F=H=2.9",
+        "sensitivity at impact .32: A 5.0, B 4.66, C 4.34, G 4.0, E 3.68, D 3.64, F/H 3.02; at .48: A 5.0, B 4.74, C 4.26, G 4.0, D 3.96, E 3.52",
+        "NGT scores A10 B10 C9 D7 E7 G4 F2 H1 sum 50; top three A/B/C match weighted top three"
+      ],
+      "probe": "python arithmetic from method-reports/sat-01 JSON/md",
+      "notes": "Arithmetic and sensitivity reproducible; weights are analyst-chosen priorities, so confidence in ranking rationale is medium. No factual error found."
+    },
+    {
+      "finding_id": "SAT1-10",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Matrix pattern: release x field staged batching; audit coverage 194 phrase / 45 detailed / 8 exceptions; credit 132 vs 70; 120 single-source; C1-C15 verdicts 3 verified, 3 partial, 3 unverified, 1 contradicted, 4 qualified.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Release x field pattern holds. Audit coverage is 195/202 phrase (150 generic + 45 detailed footnote) and 7 exceptions, not 194/8. Credit 132 vs 70 and 120 single-scholarly-link records hold. C1-C15 matrix is 3 verified (C3,C5,C15), 3 partially supported (C4,C6,C13), 1 structurally supported (C8), 3 unverified (C1,C2,C9), 1 contradicted (C7), 4 qualified/labeling (C10-C12,C14) = 15 claims.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "results.js release x field: 27 Nov fields 0-5 only; 4 Dec 13 of 24 number-theory records; 23 Dec fields 0,3,5,6,7,9",
+        "guide scan 195 phrase; 45 detailed (SHA-256 + propext/Quot.sound); 150 generic; 7 no-phrase",
+        "citation_verification summary: records_with_one_scholarly_link=120; 132 credited/70 uncredited",
+        "site_entity_evidence claims 15 items with verdict strings; report pattern lists C8 separately"
+      ],
+      "probe": "jq results.js/claims/citation summary; python field matrix; pdftotext scan",
+      "notes": "The prior summary's 3+3+3+1+4=14 omitted the structurally supported C8; 194/8 corrected by RT-SATINFO-01."
+    },
+    {
+      "finding_id": "SAT1-11",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Quadrant risk cell contains 149 generic-audit records, 53 unhedged self-claims, 33 'settle' summaries, 197 reused roots, 70 uncredited records, and exact-query-all-gaps (never-built root while README says every theorem kernel-checked).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Risk cell contains 150 generic-audit records (not 149: 195 phrase minus 45 detailed), 53 unhedged self-claims, 33 'settle' summaries, 197 reused roots, 70 uncredited records, and exact-query-all-gaps (never-built ExactGapFamilyTwo root while README:7 says each theorem is checked by the Lean kernel).",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "GUIDE scan: 195 contain independent-audit claim, 45 detailed -> 150 generic",
+        "citation_verification summary named_answer_self_unhedged=53; README 'we settle'=33",
+        "lean_static_audit ci.coverage: 197 reused roots, 1 cancelled ExactGapFamilyTwo; exact-query-all-gaps README:7 'Theorems proved here, each checked by the Lean kernel'"
+      ],
+      "probe": "pdftotext scan; jq citation summary; README regex; lean_static_audit",
+      "notes": "Core risk-cell finding stands; only the generic-audit count changes 149->150."
+    },
+    {
+      "finding_id": "SAT1-12",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Cross-impact: claim calibration (row 10/col 11) and CI coverage (row 9) highest leverage; correction visibility sensitive (col 9) with low outgoing (5) under conditional R->E=-2; governance high incoming (9); loops C->R->C, C->E->C, V->C->V; balancing C->R->E->C.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "report table rows sum: V9 C10 R5 E9 F8 G6; columns V7 C11 R9 E5 F6 G9 (total 47 both ways)",
+        "conditional R->E=-2 produces R outgoing 5 and C column 11; report labels cells as structured judgment (medium confidence, not measured)"
+      ],
+      "probe": "read method-reports/sat-01-structured-mapping.md section 14 and sum table",
+      "notes": "Matrix arithmetic and leverage claims match; cell signs are analyst judgments, appropriately marked medium confidence."
+    },
+    {
+      "finding_id": "SAT1-13",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Morphological analysis: 2,160 raw configurations over 6 parameters; ~480 after P4/P6 pruning (not fully enumerated); most likely observed config = reuse-only + self-stated/outside-Lean + generic audit + project pseudonym + no external scrutiny; dangerous config partly occupied by ExactGapFamilyTwo and omitted 21 Dec release.",
+      "verdict": "PLAUSIBLE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "report morphological box: 4x5x3x3x4x3 = 2,160; pruning step not enumerated",
+        "observed attributes: 197 reused roots, 119 outside-Lean notes, 150 generic-audit guides, pseudonymous account/project name, no external coverage found"
+      ],
+      "probe": "read sat-01 md section 15; compare to re-derived counts",
+      "notes": "Arithmetic verified; pruning and 'most likely configuration' are analytic judgments, not independently testable. Confidence medium as in the report."
+    },
+    {
+      "finding_id": "SAT1-14",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Alternative futures on verification completeness x accountability: Verified & settled, Partially verified, Correction & reform, Neglect; current signposts mix HEAD cancellation, 5 restorations, Borcea correction, public-log omission/no license/no external engagement; no probabilities assigned.",
+      "verdict": "PLAUSIBLE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "signposts verified: HEAD run cancelled; 5 same-path restorations; Borcea narrowing; 21 Dec omitted; license null; no external issues/PRs/citations found"
+      ],
+      "probe": "git show/timeline; repo metadata; web search",
+      "notes": "Scenario construction is analytic; signposts are grounded. No probability claims to falsify."
+    },
+    {
+      "finding_id": "SAT1-15",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Starbursting yields 24 questions; top unanswered: what/who is the independent audit, exact scope of 'builds every project' (12 direct/197 reused/1 cancelled), how a reader verifies at HEAD, why 21 Dec omitted, whether Statements match prose, accountability/license.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sat-01 md section 13 table has 24 question rows across Who/What/When/Where/Why/How",
+        "CI scope answer verified 12 direct roots / 197 reused / 1 cancelled; 21 Dec omission and license/consent gaps verified; audit phrase undefined"
+      ],
+      "probe": "read sat-01 md section 13; counts from lean_static_audit and site",
+      "notes": "24-question count and 'answerable' claims re-derived; question priorities are judgment."
+    },
+    {
+      "finding_id": "SAT1-16",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Simulated five-role NGT (10 points each, total 50): A10, B10, C9, D7, E7, G4, F2, H1; top three match weighted ranking; votes rank D/E above G; single-agent reconstruction, not live group.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "sat-01 md NGT section scores sum to 50 and ordering matches claim; top three A/B/C equal weighted ranking",
+        "explicitly labeled simulated single-agent reconstruction"
+      ],
+      "probe": "read sat-01 md NGT section; arithmetic check",
+      "notes": "Internal exercise; arithmetic verified; not presented as real group data."
+    },
+    {
+      "finding_id": "SAT1-17",
+      "source": "method:sat-01-structured-mapping",
+      "original_claim": "Structured brainstorming: 15-item raw inventory; after suspending deception anchor, best-supported composite is good-faith formalization with overbroad template claims and incremental CI, not fabrication; adversarial tail low probability; discarded ideas logged.",
+      "verdict": "PLAUSIBLE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "technical corroboration: 0 sorry/axiom code hits, 1267 resolving links, 4232 Lean files, heavy certificates, self-published withdrawal/lint logs",
+        "intent/composite weighting cannot be independently verified"
+      ],
+      "probe": "Lean scan; git log; method report brainstorming section",
+      "notes": "Benign composite supported by artifact evidence; 'not fabrication' and tail probabilities are analytic judgments. No intent inferred."
+    },
+    {
+      "finding_id": "SAT2-01",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "HEAD commit Lean CI run cancelled; 13/210 roots built, 197 reused; ExactGapFamilyTwo cancelled at 350-min limit; About page 'workflow builds every project' false as stated at pinned commit.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "HEAD commit Lean CI run cancelled; the run selected 13 of 210 Lake roots, of which 12 built successfully and 1 (exact-query-all-gaps/lean/ExactGapFamilyTwo) was cancelled at the 350-minute limit; 197 roots reused. About page 'workflow builds every project' is false as stated at the pinned commit.",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "run-51438228280.log:309 'Building 13 of 210 Lake projects; reusing 197 verified projects'; groups 2-5 success, group 1 cancelled (jobs JSON)",
+        "workflow_file_lean.yml:221 timeout 350 only when ExactGapFamilyTwo in matrix; about.html:56 'builds every project'",
+        "live gh api runs: HEAD run 51438228280 conclusion cancelled"
+      ],
+      "probe": "jq jobs/51438228280.json; sed log; gh api runs",
+      "notes": "13 is selected/attempted; successful build coverage is 12/210 roots. The finding's substance (false universal build claim at HEAD) is fully confirmed."
+    },
+    {
+      "finding_id": "SAT2-02",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "194/202 GUIDE PDFs claim 'complete proof checked by the Lean proof assistant and by an independent audit'; no auditor/tool/scope/report named; 8 exceptions = 7 of 8 consolidated studies + new lieb-thirring-sum-three; g1-stability and 9 other new 23 Dec records contain it.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "195/202 GUIDE PDFs contain 'complete proof checked by the Lean proof assistant and by an independent audit' (lieb-thirring-sum-three contains it; default pdftotext spaces it with stray glyphs, but pdftotext -raw and the rendered page show the sentence). Seven exceptions, all 23 Dec: seven of the eight consolidated studies (all except g1-stability-and-zames-falb). 11 of 18 23 Dec records contain the phrase (g1-stability plus 10 others). No auditor/tool/scope/report is named; the claim is undefined.",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "robust scan (whitespace + up to 25 chars between 'independent' and 'audit'): 195/202 present; 7 absent: borcea, bordered-horn, casas-alvero, harmonic-interval-value-two-count, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge",
+        "pdftotext -raw problems/lieb-thirring-sum-three/GUIDE.pdf:14: 'a complete proof checked by the Lean proof assistant and by an independent audit'; rendered page 1 confirms",
+        "45 detailed SHA-256/axiom-footnote guides; no auditor or report in repo/site; 11 of 18 23 Dec guides contain phrase"
+      ],
+      "probe": "python subprocess pdftotext over 202 GUIDE.pdfs (normal + -raw); pdftoppm page render; regex scan",
+      "notes": "Primary error fixed: 194->195, 8->7 exceptions, 149->150 generic. Also affects SAT1-08/SAT1-10/SAT1-11/SAT2-17 and cross-source SE-02/OS-19/EG-19/RM-15."
+    },
+    {
+      "finding_id": "SAT2-03",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "21 Dec 13-result release withdrawn ~5.6h after commit (b520eda->e18ec6c); no reader-facing erratum; site/README logs omit it; 5 same-path restorations; 7 absorbed into 3 consolidated studies; 1 restructured; 13/13 accounted; 8 consolidated = 5+3.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "b520eda 2026-12-21T21:56:17Z adds 13 dirs; e18ec6c 2026-12-22T03:32:39Z deletes same 13 dirs (5h36m22s)",
+        "same-path restored at fa9259a: borcea, bordered-horn, casas-alvero, harmonic-interval-value-two-count, ppt-squared-four-cptp-bridge",
+        "content mapping: g1 trio -> g1-stability-and-zames-falb; column-two-pencil + lundberg-family -> harmonic-valence-quadratic-pencils; pair-mortality pair -> pair-mortality-rational-parameters; symmetrized-tridisc -> tridisc-tetrablock-least-size-three (added 00d8007)",
+        "fa9259a adds 8 consolidated dirs (5 same-path + 3 consolidated); README/about logs list only 45/50/89/18; no corrections page"
+      ],
+      "probe": "git show --name-status for b520eda/e18ec6c/00d8007/fa9259a; compare README H1/titles of absorbed vs consolidated",
+      "notes": "Mapping is content/topic-level (the withdrawn records are not byte-identical restorations). 'Softened claims' clearly applies to Borcea/bordered-horn/casas-alvero; harmonic-interval and ppt-squared are rewritten with added prior-work credits. Overlaps IE-PAR-03/IE-TEM-03 but adds full mapping."
+    },
+    {
+      "finding_id": "SAT2-04",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Borcea priority claim narrowed in place: 'We settle ... every p>=1' -> 'independent Lean proof for every complex quartic', now cites Schubr stronger bound and Sendov/Shen/Yuan/Li; no erratum; one confirmed priority overclaim corrected.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "git diff b520eda fa9259a problems/borcea-one-variance-degree-four/README.md: removes 'We settle the case of degree four ... for every p>=1'; adds 'We give an independent Lean proof for every complex quartic'",
+        "HEAD README cites Schubr Theorem 1.3 (zenodo 25109672), Sendov/Shen/Yuan and Li; no erratum/changelog page"
+      ],
+      "probe": "git diff b520eda fa9259a -- problems/borcea.../README.md",
+      "notes": "Exact wording change verified; no erratum verified."
+    },
+    {
+      "finding_id": "SAT2-05",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Artifact integrity strong: 202/202 guide+research PDF+Lean dir; 202-set 1:1 (no missing/extra/duplicate); 4,232 Lean files; 210/210 pins Lean 4.33.1 + same Mathlib rev; 0 sorry/axiom/native_decide/implemented_by; 1,267/1,267 declaration links resolve; 230 #print axioms lines across 68 files in one record plus run_cmd audit in another.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "clone: 202 problems with GUIDE.pdf, research PDF, lean dir, README; results.js/papers.js/problem ids are the same 202-set",
+        "4232 .lean files; 210 lake roots; 210 toolchains v4.33.1; 210 manifests same mathlib rev 0df444a3...",
+        "code-token scan after stripping comments: 0 sorry, 0 axiom declarations, 0 native_decide, 0 implemented_by (44 native_decide mentions exist only in comments)",
+        "papers.js: 1267/1267 paths resolve, all names within +/-25 lines; 230 #print axioms lines in 68 files of isoholonomic-exact-minimum; 1 run_cmd file (unitary-evolution-dilations)"
+      ],
+      "probe": "python os.walk counts; comment-stripped token regex; papers.js path/line check; #print axioms grep",
+      "notes": "All verified. Statement.lean exact file count 192 across 157 records (194 Statement*.lean); 45 records lack it."
+    },
+    {
+      "finding_id": "SAT2-06",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Citation spot checks clean: 5/5 arXiv titles/authors match; 169 author keys, 368 links, 735 URL occurrences (277 distinct; 202 distinct arXiv IDs); no evidence of systematic citation/priority misattribution.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "5/5 arXiv title/author spot checks match (verified via arXiv API); 169 author keys, 368 evidence links, 735 URL occurrences across papers.js fields+evidence (277 distinct; 580 arXiv, 80 DOI, 25 GitHub, 14 erdosproblems), but there are 171 distinct arXiv base IDs (193 distinct versioned arXiv URLs) in that set, not 202; the README/citation_verification census reports 197 unique arXiv IDs. No evidence of systematic citation/priority misattribution.",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "arXiv API id_list=1608.02374/1712.05707/2201.00788/2611.01503/2610.36207 returned matching titles/authors",
+        "papers.js fields+evidence URL count 735, distinct 277, domain split 580/80/25/14; distinct base arXiv IDs 171 (versioned 193)",
+        "data/citation_verification.json summary: unique_arxiv_ids 197; papers.js evidence distinct URLs 103",
+        "169 author keys, 368 links in both papers.js evidence and results.js authors"
+      ],
+      "probe": "curl export.arxiv.org API; python URL extraction and count from papers.js; jq citation summary",
+      "notes": "202 distinct arXiv IDs appears to be record-count contamination; conclusion of clean spot checks unchanged. Sample is only 5/735."
+    },
+    {
+      "finding_id": "SAT2-07",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "'Autonomously produces'/'Autonomous mathematical research' framing has no public system description, model disclosure, named human roles or AI-role statement; About frames 'fully autonomous' as a goal, README/meta assert it in present; human-style release engineering/priority corrections visible.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "README.md:16 'Continuable Intelligence autonomously produces mathematical proofs'; index.html:13 og:title 'Autonomous mathematical research'",
+        "about.html:35 'Our goal is fully autonomous mathematical research'; no model/system paper, model version, named role, or AI-role statement found in site/repo",
+        "visible release engineering and corrections: commit messages ('Fix Lean verification...', 'Withdraw...', 'Shorten Lean comments...') and Borcea narrowing"
+      ],
+      "probe": "grep site pages/README for model/AI/human terms; read lines cited; git show",
+      "notes": "Observations verified. Whether the system is substantially human-directed is inference (H2/H2a/H2b in SAT2), appropriately marked medium confidence."
+    },
+    {
+      "finding_id": "SAT2-08",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Publication-log dates editorial, not public release history: repo created 2026-12-02; first release labelled 2026-11-27; domain registered 2026-12-23; 0 git tags/GitHub Releases; 11->23 Dec gap (12 days); 'weekly' is aim not achieved cadence.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "live gh api repo created_at 2026-12-02T22:11:43Z; README.md:9-14 and about.html:41-47 date first cohort 2026-11-27",
+        "WHOIS network.txt Creation Date 2026-12-23T18:46:42Z",
+        "live gh api tags/releases = 0; gap 2026-12-11 to 2026-12-23 = 12 days; about.html:49 'We aim to publish new results weekly'",
+        "withdrawn Dec 21 cohort not shown in the 4-row log"
+      ],
+      "probe": "gh api repo/tags/releases; WHOIS; read about/README",
+      "notes": "Verified. 'Weekly' appears as an aim; first three cohorts are 7 days apart, fourth 12 days."
+    },
+    {
+      "finding_id": "SAT2-09",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Governance/durability thin: no LICENSE, no tags/releases/DOIs, no named authors/affiliation, 0 stars/forks/issues/PRs, contact via Google Form, domain 2 days old; durability/reuse risk, not bad math.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "live gh api repo: license null, stargazers 0, forks 0, open_issues 0; tags/releases/issues/pulls arrays length 0; contributors 1 User",
+        "site publication.js:79 author = {{SOTA PROJECT}}, @misc with Git revision, no DOI/venue; no named human author/affiliation on site/repo",
+        "contact.html:36 posts to docs.google.com/forms/.../formResponse; domain created 2026-12-23T18:46:42Z (2 calendar days before 25 Dec)"
+      ],
+      "probe": "gh api repo/contributors/tags/releases/issues/pulls; read publication.js; WHOIS; curl site",
+      "notes": "Verified. 'No DOIs' applies to the project's own outputs; cited literature has DOIs."
+    },
+    {
+      "finding_id": "SAT2-10",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Verification scope uneven: 45/202 lack Statement.lean; 27 have single linked theorem; 66 hedge 'precise form, stated by us'; 33 'settle'; 26 'answer'; link integrity is not statement faithfulness.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "clone: 157 records have at least one Statement.lean (192 exact Statement.lean, 194 Statement*.lean), 45 lack it",
+        "papers.js: 27 records with 1 declaration, 0 with 0; 66 READMEs contain both 'precise form' and 'stated by us' (76 mention 'precise form' broadly)",
+        "READMEs: 33 contain 'we settle'; 26 contain 'answers' (13 'we answer'; 9 summaries contain answer)"
+      ],
+      "probe": "python os.walk Statement.lean; papers.js declaration count; README regex counts",
+      "notes": "'26 answer' is reproducible as READMEs containing 'answers' (not 'we answer', 13). Definitions should be stated explicitly; qualitative point (link integrity != statement faithfulness) stands."
+    },
+    {
+      "finding_id": "SAT2-11",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Scope transparency strength: 97 records disclose 'outside Lean'; 166 'Formal verification' vs 25 'Formal scope'; many 'cited, not read'; no hidden sorry/axiom; cuts against global overclaim.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Scope transparency is real, but the '97 records' count is not reproducible: 119 records have parser-identified outside_lean_notes (141 sentences), 90 READMEs and 88 papers.js scope fields literally say 'outside Lean'. 166 'Formal verification' vs 25 'Formal scope' labels hold (11 other labels make 202); many 'cited, not read'; no hidden sorry/axiom.",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "data/records.json: 119 records with non-empty outside_lean_notes",
+        "README regex 'outside lean': 90 records; papers.js scope contains 'outside lean': 88",
+        "papers.js scopeLabel counts: Formal verification 166, Formal scope 25, other labels 11",
+        "code-token scan: 0 sorry/axiom"
+      ],
+      "probe": "python regex over records.json and papers.js; Counter of scopeLabel",
+      "notes": "Subcount 97 appears to come from a previous/different extraction; corrected to reproducible definitions. Qualitative strength finding survives."
+    },
+    {
+      "finding_id": "SAT2-12",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Build engineering real/costly: 45.8 GiB RSS, 350-min timeout, 32 GiB swap, 27 'Build completed successfully' lines in 13-project green run; strong evidence against crude fabrication.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "workflow_file_lean.yml:221 timeout 350 when ExactGapFamilyTwo in matrix; :248 dd count=32768 (32 GiB) swap; :311 comment 'BaseH4 reached 45.8 GiB RSS'",
+        "logs/run-50927171072.log: 'scope: 13 project(s) changed'; 27 occurrences of 'Build completed successfully'; all 5 groups success in jobs JSON",
+        "no measured RSS line in logs; 45.8 GiB is a workflow comment, not a build log measurement"
+      ],
+      "probe": "nl workflow lines; grep -c success in run log; jq jobs",
+      "notes": "All counts verified; cite 45.8 GiB as workflow-author-reported, not log-measured."
+    },
+    {
+      "finding_id": "SAT2-13",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Collection broad but uneven: 106+ distinct source papers, 79 singleton sources, clusters (bcmp 10 from one arXiv paper; exact-query 6; fuglede 3; harmonic-interval 7); '202 results' accurate as record count, not 202 independent breakthroughs.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Collection broad but uneven: 195-197 unique arXiv source IDs (plus 32-35 DOIs); 37 shared arXiv clusters cover 84 records; 106 records share at least one external source URL. Distinct clusters verified: 10 records cite arXiv 2611.10136 (13-record family), exact-query 6, fuglede 3, harmonic-interval 7. The '106+ distinct source papers, 79 singleton sources' figures are not reproducible: 106 is records sharing an external source, and 79 does not match arXiv/DOI singleton counts (133 README arXiv singletons, 151 in external_citations; 185 'source keys' appear once). '202 results' is accurate as a record count, not 202 independent breakthroughs.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "data/records.json external_citations: 195 unique arXiv bases, 35 DOI values; README arXiv: 170 bases, 133 singleton clusters; 37 shared clusters/84 records",
+        "cross_result_audit: records_sharing_any_external_source_url=106; unique_arxiv_base_ids=195; citation_verification unique_arxiv_ids=197",
+        "clusters: arXiv 2611.10136 cited by 10 records; exact-query 6; fuglede 3 ids; harmonic-interval 7 ids"
+      ],
+      "probe": "python collections.Counter over records external_citations/README; jq cross_result metrics",
+      "notes": "The 106/79 phrase likely conflates the '106 records share an external source' metric; qualitative point (families, not 202 independent breakthroughs) stands."
+    },
+    {
+      "finding_id": "SAT2-14",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "No external peer review/arXiv/DOI/journal acceptance found for SOTA's own results; one web search found no independent coverage; project two days old so absence weak; H1 strong claims externally unvalidated.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "web searches for 'sotaresearch.org', exact project name, and 'SOTA research' returned no independent coverage of the project; only its GitHub repo appeared for exact-project queries",
+        "HN Algolia 0 hits for 'continuable intelligence' and 'sotaresearch'; Wayback CDX only 2005 robots.txt; repo contains no self-arXiv/DOI submission",
+        "domain created 2026-12-23; site snapshot 2026-12-25"
+      ],
+      "probe": "web_search 3 queries; curl HN Algolia + Wayback CDX; grep repo/site for own arXiv/DOI",
+      "notes": "Absence verified only within a limited search sample; finding already labels it weak evidence. No independent peer review found."
+    },
+    {
+      "finding_id": "SAT2-15",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "H6 deception/fabrication not supported: 0 sorry/axiom, 1,267 resolving links, 45.8 GiB certificates, clean citations, self-published contradictions.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "comment-stripped Lean scan: 0 sorry, 0 axiom, 0 implemented_by; 1267/1267 declaration links resolve",
+        "workflow_file_lean.yml:311 comment 45.8 GiB; 5/5 citation spot checks clean",
+        "self-published contradictions: reuse count in log:309, lint failures in run-51430986641, withdrawal commit e18ec6c, Borcea prior-work citations"
+      ],
+      "probe": "Lean scan; papers.js check; workflow line; git show; arXiv API",
+      "notes": "Evidence supports 'H6 not supported' as a judgment; 45.8 GiB is workflow comment, not measured log. Cannot prove a negative."
+    },
+    {
+      "finding_id": "SAT2-16",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "H4 systematic citation/priority misattribution not supported; one historical priority overclaim (Borcea) corrected toward accuracy; H4 survives only as targeted, corrected case.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "Borcea README diff b520eda->HEAD narrows claim and adds Schubr/Sendov/Shen/Yuan/Li credit",
+        "5/5 arXiv title/author spot checks match; 169 author keys/368 links structurally coherent"
+      ],
+      "probe": "git diff; arXiv API; papers.js",
+      "notes": "Sample is small (5/735 URLs), so systematic absence is not proven; conclusion appropriately low severity/medium confidence."
+    },
+    {
+      "finding_id": "SAT2-17",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "The eight audit-phrase exceptions (seven consolidated studies plus new lieb-thirring-sum-three) may be truthfulness improvement, template change, or oversight; cause undetermined; effect audit claim not uniform.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The seven audit-phrase exceptions are the seven consolidated studies (all except g1-stability-and-zames-falb); lieb-thirring-sum-three does contain the phrase. Cause remains undetermined (truthfulness improvement/template change/oversight); effect: audit phrase is not uniform across the 202 guides (195/202).",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "low",
+      "evidence": [
+        "robust GUIDE scan: 7 exceptions (borcea, bordered-horn, casas-alvero, harmonic-interval-value-two-count, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge)",
+        "lieb-thirring-sum-three GUIDE.pdf -raw p.1 and rendered page show 'complete proof checked by the Lean proof assistant and by an independent audit'"
+      ],
+      "probe": "pdftotext robust scan + -raw + pdftoppm render",
+      "notes": "Pattern corrected: exception set is exactly the seven non-g1 consolidated studies; cause remains unobservable."
+    },
+    {
+      "finding_id": "SAT2-18",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "Audit limits: no Lean rebuild, no statement-faithfulness check, no peer review, no live monitoring, one snapshot, one web search; mathematical correctness/novelty not established.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "method report states no rebuild/statement review/peer review/live monitoring; this red-team pass likewise only statically parsed Lean and resolved links, did not run lake build",
+        "one site snapshot 2026-12-25T01:33Z and limited search"
+      ],
+      "probe": "read report evidence limits; our own probe log",
+      "notes": "Accurate limitation statement; still true of this re-verification."
+    },
+    {
+      "finding_id": "IE-PAR-01",
+      "source": "method:information-environment",
+      "original_claim": "Verification-signal concentration and failure: one badge; HEAD run group 1 hit configured 350-min timeout at 5h50m; badge 'failing'; last substantive green at e7d8a14 (197 results).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "red-team/live/badge.svg title 'Lean checked - failing'; live README badge points to Lean workflow",
+        "jobs/51438228280.json: group 1 started 2026-12-24T02:38:52Z, cancelled 08:28:57Z = 350m05s; groups 2-5 success; workflow line 221 timeout 350",
+        "run 50927171072 (e7d8a14) all 5 groups success and 27 build-success lines; e18ec6c run 50964215943 success with build job skipped; HEAD state has 202 results, e7d8a14 197"
+      ],
+      "probe": "curl badge; jq jobs; grep log; gh api runs",
+      "notes": "All facts verified; e18ec6c is a no-build success, so 'last substantive green' e7d8a14 is correct."
+    },
+    {
+      "finding_id": "IE-PAR-02",
+      "source": "method:information-environment",
+      "original_claim": "Provenance immutability gap: no tags/releases, unprotected main, single admin, no license.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "live gh api: tags=0, releases=0, main protected=false, branch protection endpoint 404, contributors=[continuable-intelligence] only, license=null",
+        "repo owner is the same single User account; no org or second admin visible"
+      ],
+      "probe": "gh api repos/.../tags, releases, branches/main, branches/main/protection, contributors, repo",
+      "notes": "'Single admin' is inferred from sole owner/contributor (no collaborators endpoint stored); all other items directly verified."
+    },
+    {
+      "finding_id": "IE-PAR-03",
+      "source": "method:information-environment",
+      "original_claim": "Correction opacity: 13-result release withdrawn after 5h36m; no correction/changelog page; only git records it.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "git b520eda 2026-12-21T21:56:17Z -> e18ec6c 2026-12-22T03:32:39Z = 5h36m22s; commit message states withdrawal",
+        "site has only 5 static pages (index, about, catalogue, invitation, contact); no corrections/changelog; about.html:41-47 and README.md:9-14 list only 45/50/89/18"
+      ],
+      "probe": "git log; inspect site pages/MANIFEST; grep README/about",
+      "notes": "Verified. Overlaps SAT2-03/IE-TEM-03; this is the platform-affordance framing of the same opacity."
+    },
+    {
+      "finding_id": "IE-PAR-04",
+      "source": "method:information-environment",
+      "original_claim": "Impersonation surface: 2-day-old generic domain, privacy registration, form-only contact, no MX/SPF, DMARC default quarantine with registrar-only reporting, duplicate web.app host, no CSP.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "WHOIS network.txt: Creation Date 2026-12-23T18:46:42Z, GoDaddy, registrant redacted; snapshot 2026-12-25T01:33Z (~31h)",
+        "dig: MX empty; TXT only hosting-site=sotaresearch-org (no SPF); _dmarc TXT = 'v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net'",
+        "contact.html:36 only form action docs.google.com/forms/.../formResponse; curl https://sotaresearch-org.web.app/about.html sha256 == sources/site/about.html; headers lack CSP and X-Frame-Options (HSTS + nosniff present)"
+      ],
+      "probe": "curl live headers/DMARC via dig; WHOIS snapshot; compare web.app page hash; read contact.html",
+      "notes": "All observed live. 'Default quarantine' refers to p=quarantine and registrar (onsecureserver.net) reporting; exact policy confirmed."
+    },
+    {
+      "finding_id": "IE-PAR-05",
+      "source": "method:information-environment",
+      "original_claim": "Privacy/governance gaps: Google Form processing without privacy notice; security.txt 404; community health 28%.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "contact.html:36 posts directly to Google Forms; 5 site pages contain no privacy notice/policy link",
+        "sources/site/MANIFEST.json: .well-known/security.txt 404; live curl 404",
+        "live gh api community/profile: health_percentage=28; no license/CoC/contributing/templates"
+      ],
+      "probe": "curl security.txt; read contact/MANIFEST; gh api community/profile",
+      "notes": "Verified live. Google Form privacy terms are not disclosed on the site."
+    },
+    {
+      "finding_id": "IE-IFN-01",
+      "source": "method:information-environment",
+      "original_claim": "Relation graph sparse/star-shaped: 71/202 isolates (35.1%), 113 components, giant 13 (6.4%), diameter 1, clustering 0.355; 23 edges (11.2%) link-less.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "recomputed from papers.js/results.js: 202 nodes, 206 edges, 71 isolates (35.15%), 113 components (42 with edges), giant 13 (6.44%), diameter 1, 23 edges without url (11.17%)",
+        "average local clustering over all 202 nodes = 0.3548 (isolates count 0); linked-node-only average = 0.5471",
+        "42 non-singleton components include 36 complete cliques; remaining 6 are small non-clique components"
+      ],
+      "probe": "python adjacency/BFS/clustering recomputation",
+      "notes": "Numbers verified; report table label 'Average local clustering (linked)' is mislabeled (0.355 is whole-graph average), and 'star-shaped' is imprecise since components are mostly cliques. Minor RT-SATINFO-12."
+    },
+    {
+      "finding_id": "IE-IFN-02",
+      "source": "method:information-environment",
+      "original_claim": "Extreme concentration: 4 sources = 60.2% of edges; 97.6% same-field; Games field 38.3% of edges from one paper; 12 near-duplicate title pairs.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "4 sources generate 124/206 edges = 60.2%; 201/206 edges = 97.6% are same-field; Games field has 79/206 edges = 38.3%, of which 78/206 = 37.9% come from one paper (arXiv 2611.10136) and 1 from arXiv 2505.22468; near-duplicate title pairs = 11 (not 12) using the check_catalogue tokenizer (len>2, stopwords; threshold Jaccard>=0.6), with max Jaccard 1.0 (bcmp-k7-hs-memory vs bcmp-k4-compressed-gs).",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "papers.js edges: top URLs 2611.10136=78, erdosproblems/288=21, 1608.02374=15, 2610.31261=10; 124/206=60.19%",
+        "field pairs: same=201, cross=5 (isoholonomic, circulant/copositive, divisible/weyl, gaussian-ridge, matrix-completion); 97.57%",
+        "Games field (index 4) edges: 79 total; 78 with url 2611.10136, 1 with 2505.22468",
+        "title Jaccard>=0.6 with len>2+stopword tokenizer: 11 pairs; 12 only with different tokenizer (and then max 0.93); 14 with plain lowercase word tokens"
+      ],
+      "probe": "python Counter/token comparison from papers.js+results.js",
+      "notes": "Concentration point remains strong; both subcounts corrected (12->11; 38.3% from one paper -> 37.9% from one paper, 38.3% field total)."
+    },
+    {
+      "finding_id": "IE-IFN-03",
+      "source": "method:information-environment",
+      "original_claim": "Inbound dependence on arXiv (79.6% of external links) and 103 unique evidence URLs; 3 problems carry no external link.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "README URL scan: 362 occurrences; excluding 24 github.com internal links leaves 338 external; arxiv.org 269/338 = 79.6%",
+        "papers.js evidence: 368 URL occurrences, 103 distinct URLs",
+        "records with no external link: binary-rota-basis-ranks-four-five, hadwiger-matching-reduction-plane-seven, hamiltonian-cayley-p-times-two (3)"
+      ],
+      "probe": "python regex over READMEs; papers.js evidence distinct; records link check",
+      "notes": "Verified under external-links-excluding-GitHub definition (338)."
+    },
+    {
+      "finding_id": "IE-IFN-04",
+      "source": "method:information-environment",
+      "original_claim": "Publication-layer graph not mirrored in source: 2/202 READMEs cross-link siblings; relations exist only in generated JS.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "grep README ../ sibling links: only g1-absolute-stability-interval/README.md:33 and g1-stability-and-zames-falb/README.md:7 (4 links total)",
+        "206 relation edges live in generated papers.js; no relation markup in README/Lean metadata"
+      ],
+      "probe": "grep -rn '\\.\\./[a-z0-9-]+/' problems/*/README.md; papers.js edges",
+      "notes": "Verified exactly 2 READMEs."
+    },
+    {
+      "finding_id": "IE-BAD-01",
+      "source": "method:information-environment",
+      "original_claim": "No bot surface on site: no accounts/comments/UGC; analytics consent-gated; animation only.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "site pages: no account/comment/public UGC; only a private contact form posting to Google Forms",
+        "visits.js: gtag absent until opt-in; consent default analytics_storage denied, ads denied; honours GPC and DNT",
+        "swarm.js: WebGL particle animation N=2400/4000 with prefers-reduced-motion fallback; no automated actor behavior"
+      ],
+      "probe": "grep site pages for form/comment; read visits.js/swarm.js",
+      "notes": "Verified. Contact form is not public UGC."
+    },
+    {
+      "finding_id": "IE-BAD-02",
+      "source": "method:information-environment",
+      "original_claim": "Repository automation benign and disclosed: 0.71 commits/day, 6 active days, no schedule, one identity, templated messages, generated 300-file commit.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Repository automation benign/disclosed: 15 commits over 21 days = 0.71/day; 6 UTC active days (5 calendar days in the author's -08:00 dates); no schedule; one identity (14 commits 741586+continuable-intelligence@, 1 commit 741586+alvovich@, same numeric id); templated messages. The final commit fa9259a touches 317 files (315 added, 2 modified; +75,164/-9), not 300; sources/github/pinned_commit.json's files array is capped at 300 entries.",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "git log: 15 commits 2026-12-02..23; UTC dates Dec 2,5,11,21,22,23 = 6; local -08 dates Dec 2,4,11,21,23 = 5",
+        "git show --shortstat fa9259a: 317 files changed, 75164 insertions, 9 deletions; name-status 315 A + 2 M",
+        "pinned_commit.json files len=300, stats total 75173; workflow_runs live 15, no schedule; commits emails 14+1 same id",
+        "README.md:16 discloses autonomous production; workflow one Lean workflow push/PR/dispatch"
+      ],
+      "probe": "git log/show; jq pinned_commit; gh api runs",
+      "notes": "300-file claim is an API pagination artifact; active-day count is timezone-dependent. Minor RT-SATINFO-09."
+    },
+    {
+      "finding_id": "IE-BAD-03",
+      "source": "method:information-environment",
+      "original_claim": "Burstiness is batch-shaped, not machine-regular: 4 commits/37 min on 23 Dec; 3 in 9 min on 5 Dec; 3-10 day gaps; run creation 3-95 s after push; HEAD job start 5h31m later.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Burstiness holds: 4 commits in 36m41s (~37m) on 23 Dec; 3 in 9m on 5 Dec; 3-10 day gaps. Run creation occurred 3-95 s after commit timestamp for 13 of 14 push runs; the 11 Dec push 13e636e's run was created 190 s (3m10s) after its committer timestamp (1931 s after author date); the one workflow_dispatch run was 708 s after commit. HEAD build jobs started 5h31m53s after run creation.",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "commit timestamps: 23 Dec 20:28:43 -> 21:05:24 = 36m41s; 5 Dec 01:06:13 -> 01:15:13 = 9m",
+        "runs vs committer: 3,4,5,3,4,3,84,14,30,6,95,13,18s; 13e636e = 190s; dispatch dc2042a = 708s",
+        "jobs/51438228280: run created 2026-12-23T21:06:59Z, first jobs started 2026-12-24T02:38:30Z = 5h31m31s"
+      ],
+      "probe": "python datetime diff commits.json x workflow_runs.json; jq jobs",
+      "notes": "Range 3-95s holds for 13/14 push runs; one 190s outlier. Push event times are not exposed, so commit-vs-run delta is the available proxy."
+    },
+    {
+      "finding_id": "IE-BAD-04",
+      "source": "method:information-environment",
+      "original_claim": "Automation is disclosed in README and About; no misrepresentation of organised/automated nature.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "README.md:16 'Continuable Intelligence autonomously produces mathematical proofs'; about.html:35-36 'goal is fully autonomous' / 'We are building Continuable Intelligence'",
+        "repo/commit identity SOTA PROJECT; no claims of a human team or peer review"
+      ],
+      "probe": "read README.md and about.html lines",
+      "notes": "Disclosure is of AI autonomy/project identity; 'no misrepresentation' is a negative judgment supported by absence of contrary claims. The autonomy assertion itself is unverified (SAT2-07)."
+    },
+    {
+      "finding_id": "IE-TEM-01",
+      "source": "method:information-environment",
+      "original_claim": "Cadence: +45/+50/+89/(+13 withdrawn)/+18; velocity 6.4->7.1->12.7->1.5 results/day; field breadth 6->9->10->6; first release predates its public artifact by 5 days.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "results.js release counts 45/50/89/18; Dec 21 cohort 13 withdrawn per git b520eda->e18ec6c",
+        "intervals 7/7/12 days -> 45/7=6.43, 50/7=7.14, 89/7=12.71, 18/12=1.5",
+        "field breadth per cohort from results.js: 6, 9, 10, 6; first stated release 2026-11-27 vs repo created 2026-12-02 (5 days)"
+      ],
+      "probe": "python results.js date/field matrix; git log; gh api repo",
+      "notes": "All arithmetic verified. 23 Dec cohort includes 8 consolidated studies, not 18 new results."
+    },
+    {
+      "finding_id": "IE-TEM-02",
+      "source": "method:information-environment",
+      "original_claim": "Emergence stage = seeding: owned carriers only, no independent instance, 2-day-old domain.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "owned channels only: sotaresearch.org, web.app mirror, one GitHub repo/account; 0 stars/forks; no external coverage in searches; HN 0; Wayback only 2005 robots.txt",
+        "domain created 2026-12-23T18:46:42Z, snapshot 2026-12-25"
+      ],
+      "probe": "web_search; curl HN/Wayback; gh api; WHOIS",
+      "notes": "Facts verified; 'seeding' stage classification is analytic (recency alternative noted in report)."
+    },
+    {
+      "finding_id": "IE-TEM-03",
+      "source": "method:information-environment",
+      "original_claim": "Correction loop exists and is fast, but corrections are not surfaced: 5.6h withdrawal, 17min style fix, 3-push recovery on 11 Dec.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "withdrawal: b520eda 21:56:17Z -> e18ec6c 03:32:39Z = 5h36m22s",
+        "23 Dec style fix: 00d8007 20:28:43Z -> 37cdde5 20:45:25Z = 16m42s (~17m); run 51430986641 failed on 100-char style gates",
+        "11 Dec recovery: 13e636e cancelled -> 44bdfc0 failure -> 7ee92fc success (3 pushes)",
+        "site/README show only 4 clean releases; no corrections page"
+      ],
+      "probe": "git log; gh api runs; grep logs",
+      "notes": "Verified. Overlaps IE-PAR-03 and SAT2-03 (same withdrawal opacity defect from different method lenses); not an exact duplicate because it adds repair-latency evidence."
+    },
+    {
+      "finding_id": "IE-TEM-04",
+      "source": "method:information-environment",
+      "original_claim": "Ten signposts defined for future cycles (corrections page, badge state, external citation, issue activity, independent reproduction, peer review, cadence, domain/DNS, social/impersonation, count composition).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "information-environment.md section 2.6 numbered list has 10 signposts matching the listed categories"
+      ],
+      "probe": "read section 2.6 of information-environment.md",
+      "notes": "Internal monitoring design; count verified."
+    },
+    {
+      "finding_id": "IE-NEM-01",
+      "source": "method:information-environment",
+      "original_claim": "Ecosystem is single-carrier and owned-channel only; no earned carrier, link, star, archive capture or aggregator presence found.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "live gh: 0 stars, 0 forks, 0 watchers, 0 issues/PRs; one owner account",
+        "HN Algolia 0 hits for 'continuable intelligence' and 'sotaresearch'; Wayback CDX only 2 captures of 2005 robots.txt, no current capture",
+        "web searches: generic 'SOTA research' did not surface target; exact project query surfaced only its GitHub repo, not independent coverage"
+      ],
+      "probe": "gh api; curl HN Algolia + Wayback CDX; web_search 3 queries",
+      "notes": "Absence is limited to sampled sources and a 2-day-old domain; 'no earned carrier found' is accurate as a search finding, not proof of nonexistence."
+    },
+    {
+      "finding_id": "IE-NEM-02",
+      "source": "method:information-environment",
+      "original_claim": "Brand/query-space collision: 'SOTA research' resolves to SOTA2 Research and SOTA Lab; target not surfaced.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "web_search 'SOTA research' returns paperswithcode, codesota, SOTA2 (sota2.com), sotapapers etc.; target absent",
+        "targeted search confirms SOTA2 Research at sota2.com/research and SOTA Lab at sota-research.org (and sota.engin.umich.edu); all live HTTP 200",
+        "exact project query surfaces only the GitHub repo; site:sotaresearch.org yielded no page results in the prior sample"
+      ],
+      "probe": "web_search 2 queries; curl -L sota2.com, sota-research.org",
+      "notes": "Collision confirmed; exact result mix varies by query and search backend, so confidence medium."
+    },
+    {
+      "finding_id": "IE-NEM-03",
+      "source": "method:information-environment",
+      "original_claim": "Audience is the 169 cited authors (incl. high-profile names); zero observed responses; public scrutiny venue unused.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "invitation.html: 169 name list entries, counts sum 368; includes T. Tao (3), E. H. Lieb (1), M. Bojańczyk (13)",
+        "issues=0, pulls=0, discussions=false; invitation links to GitHub issues/new and Google Form",
+        "no responses found in searches/HN/Reddit; 'audience' is the intended addressee set, not measured readership"
+      ],
+      "probe": "parse invitation.html; gh api issues/pulls; web searches",
+      "notes": "Counts and absence verified; equating intended audience with actual readership is an inference; report itself rates reading confidence medium."
+    },
+    {
+      "finding_id": "IE-NEM-04",
+      "source": "method:information-environment",
+      "original_claim": "Citation flow is inbound-only: 338 external links in READMEs, no observed inbound citation.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "README external links excluding github.com: 338; 103 unique evidence URLs in papers.js",
+        "no inbound citations found in web searches/HN/Reddit/Wayback; target 2 days old"
+      ],
+      "probe": "python README URL census; web_search; HN/Wayback",
+      "notes": "Wording 'inbound-only' is awkward (links are outbound dependence; no inbound citation observed); factual claim verified within search limits."
+    },
+    {
+      "finding_id": "IE-CIB-01",
+      "source": "method:information-environment",
+      "original_claim": "No evidence of coordinated inauthentic behavior: 1 account, 1 contributor, 0 PRs/issues/forks/stars; 169 names are credits, not accounts.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "live gh: contributors [continuable-intelligence id 741586 User contributions 15]; 0 PRs/issues/forks/stars; issues enabled but empty; discussions false",
+        "commits 1 author name/identity (two noreply emails with same numeric id); invitation names are HTML list entries not GitHub accounts"
+      ],
+      "probe": "gh api repo/contributors/issues/pulls; git log emails; invitation parse",
+      "notes": "Verified facts; 'no evidence of coordinated inauthentic behavior' is a limited absence judgment (no multi-account/post dataset exists)."
+    },
+    {
+      "finding_id": "IE-CIB-02",
+      "source": "method:information-environment",
+      "original_claim": "Accountability asymmetry: corporate-plural voice operated from a 2011 personal account ('Artist 0.4'), no org, privacy domain, no named humans.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "live gh api user: id 741586, type User, created 2011-04-20, name 'Artist 0.4', 2 public repos (RNT-LIGHT 2025, this repo 2026); not an Organization",
+        "site says 'we'/'SOTA RESEARCH'/'research team' with no named person or affiliation; WHOIS registrant redacted/privacy; no controller/legal entity",
+        "repo author/committer 'SOTA PROJECT'; BibTeX author SOTA PROJECT"
+      ],
+      "probe": "gh api users/continuable-intelligence; WHOIS network.txt; read site/repo",
+      "notes": "Metadata verified. 'Accountability asymmetry' is an interpretive frame; no intent is inferred (report rates intent confidence low)."
+    },
+    {
+      "finding_id": "IE-CIB-03",
+      "source": "method:information-environment",
+      "original_claim": "Identity alias trace: one commit uses 741586+alvovich@ (same id, different login); benign rename most likely.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "git log emails: 1x 741586+alvovich@users.noreply.github.com (dc2042a), 14x 741586+continuable-intelligence@users.noreply.github.com; same numeric id 741586 in both",
+        "contributors API shows single login continuable-intelligence with 15 contributions"
+      ],
+      "probe": "git log --format='%ae'; gh api contributors",
+      "notes": "Same numeric id is consistent with a GitHub username rename; no rename history is exposed, so 'benign rename most likely' remains inference."
+    },
+    {
+      "finding_id": "IE-NCA-01",
+      "source": "method:information-environment",
+      "original_claim": "Sponsor master narrative holds its own space with zero external salience; frame advantage unclaimed externally; durability rests on Lean reproducibility, currently constrained by the badge.",
+      "verdict": "PLAUSIBLE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "site/README/About make the autonomy/verification frame; no external coverage found in sampled searches; badge failing; Lean artifacts are reproducible/costly"
+      ],
+      "probe": "web_search; read site; badge; Lean/CI facts",
+      "notes": "Narrative-competition assessment is analytic and depends on limited search coverage; underlying observations verified."
+    },
+    {
+      "finding_id": "IE-NCA-02",
+      "source": "method:information-environment",
+      "original_claim": "Latent counter-narrative vulnerabilities are all artifact-grounded: count composition, no peer review, withdrawal opacity, no named accountability, 34.7% records without indexed cited author.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "70/202 records without credited author = 34.65% (papers.js evidence map; 132 credited)",
+        "withdrawal b520eda->e18ec6c hidden from site/README; no named humans/controller; no peer review found; series/family composition (197 reused roots, 37 shared arXiv clusters/84 records)"
+      ],
+      "probe": "papers.js map; git timeline; repo metadata; web search",
+      "notes": "Each listed vulnerability verified as artifact-grounded; whether it becomes an active counter-narrative is contingent (no observed instance)."
+    },
+    {
+      "finding_id": "IE-NCA-03",
+      "source": "method:information-environment",
+      "original_claim": "Sponsor resilience assets are real: 210 Lake projects/4232 files, fast self-correction, commit-pinned citations, procedural credit to 169 authors.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "clone: 210 Lake roots, 4232 .lean files; self-correction examples: 5.6h withdrawal, 17m style fix, 3-push 11 Dec recovery",
+        "publication.js: note 'Git revision <commit>' and URL pinned to commit; site about verify block pins fa9259a",
+        "169 names/368 associations in invitation and papers.js"
+      ],
+      "probe": "clone counts; git/run timeline; read publication.js/about.html; invitation parse",
+      "notes": "All verified."
+    },
+    {
+      "finding_id": "IE-NCA-04",
+      "source": "method:information-environment",
+      "original_claim": "Brand-collision confusion competes for the brand's search space and attribution.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "web_search 'SOTA research' surfaces sota2.com (SOTA2 Research), other SOTA entities, aggregators; target absent",
+        "sota-research.org (SOTA Lab) and sota.engin.umich.edu both live and branded SOTA Lab; target brand is generic"
+      ],
+      "probe": "web_search 2 queries; curl -L sota2.com, sota-research.org",
+      "notes": "Collision and search-space competition observed; actual reader confusion is inferred, not measured. Overlaps IE-NEM-02."
+    }
+  ],
+  "errors_found": [
+    {
+      "error_id": "RT-SATINFO-01",
+      "finding_ids": ["SAT2-02", "SAT2-17", "SAT1-08", "SAT1-10", "SAT1-11"],
+      "error": "GUIDE audit-phrase census said 194/202 with 8 exceptions including lieb-thirring-sum-three, and 149 generic (plus 194 in several cross-findings).",
+      "correction": "195/202 GUIDE PDFs contain the phrase. lieb-thirring-sum-three/GUIDE.pdf does contain 'a complete proof checked by the Lean proof assistant and by an independent audit' (pdftotext -raw and rendered page p.1; default extraction inserts stray integral/sum glyphs between 'independent' and 'audit'). The 7 exceptions are exactly the seven consolidated studies other than g1-stability-and-zames-falb. Generic count is 150 (195-45); 11 of 18 23 Dec guides contain the phrase.",
+      "impact": "Changes a headline count in high finding SAT2-02 and related counts in SAT1-08, SAT1-10, SAT1-11, SAT2-17; does not change the substance that the audit claim is undefined/non-uniform. Also affects cross-source SE-02, OS-19, EG-19, RM-15 and audits/site-and-entity.md 194/149/8.",
+      "evidence": [
+        "robust pdftotext scan over 202 GUIDE.pdf: 195 present, 7 absent",
+        "pdftotext -raw problems/lieb-thirring-sum-three/GUIDE.pdf:14",
+        "rendered /tmp/lieb_guide-1.png page 1 shows the clean sentence"
+      ],
+      "probe": "python subprocess pdftotext default, -raw; pdftoppm -r 110 -png page 1; regex allowing up to 25 chars between 'independent' and 'audit'"
+    },
+    {
+      "error_id": "RT-SATINFO-02",
+      "finding_ids": ["SAT1-05"],
+      "error": "Claim that 184/202 PDFs have fixed 2025 CreationDate values (and SE-11: 45 have Nov 26 16:xx 2025).",
+      "correction": "184/202 research-note PDFs have fixed CreationDate values, but only 139 are 2025-11-24 08:00 PST; the 45 Nov 26 16:00 values are 2026-11-26 PST. 18 remaining research PDFs are Dec 22-23 2026. (GUIDE PDFs: 145 with 2025-11-24.)",
+      "impact": "Minor factual correction to medium finding; chronology-gap conclusion (metadata not creation evidence) unchanged.",
+      "evidence": [
+        "pdfinfo across 202 pid.pdf: 139 Nov 24 2025, 45 Nov 26 2026, 10 Dec 22 2026, 8 Dec 23 2026"
+      ],
+      "probe": "pdfinfo scan all research PDFs and GUIDE PDFs"
+    },
+    {
+      "error_id": "RT-SATINFO-03",
+      "finding_ids": ["SAT2-06"],
+      "error": "Claimed 202 distinct arXiv IDs among 735 URL occurrences.",
+      "correction": "The 735-URL papers.js fields+evidence set contains 171 distinct arXiv base IDs (193 distinct versioned arXiv URLs); README/citation_verification census reports 197 unique arXiv IDs.",
+      "impact": "Info-level count correction; 5/5 spot checks and 169/368/735/277/580/80/25/14 counts stand.",
+      "evidence": [
+        "python URL extraction from papers.js papers+evidence: 735 occ, 277 distinct, 580 arxiv, 80 doi, 25 github, 14 erdosproblems; 171 arxiv bases, 193 versioned URLs"
+      ],
+      "probe": "python regex over parsed papers.js; compare data/citation_verification.json summary"
+    },
+    {
+      "error_id": "RT-SATINFO-04",
+      "finding_ids": ["SAT2-13"],
+      "error": "Claimed 106+ distinct source papers and 79 singleton sources.",
+      "correction": "106 is the count of records sharing at least one external source URL (cross_result metric). Distinct source counts are 195 unique arXiv base IDs in external_citations (197 in citation_verification census) plus 32-35 DOIs; singleton counts are 151 arXiv bases (external_citations) or 133 (README) or 185 all-source keys, not 79.",
+      "impact": "Low-severity count correction; qualitative 'families not 202 independent breakthroughs' holds; cluster counts (10/6/3/7) verified.",
+      "evidence": [
+        "data/cross_result_audit.json records_sharing_any_external_source_url=106",
+        "records.json external_citations: 195 arxiv bases, 35 DOIs, 151 singleton arxiv bases"
+      ],
+      "probe": "python Counter over data/records.json; jq cross_result_audit"
+    },
+    {
+      "error_id": "RT-SATINFO-05",
+      "finding_ids": ["SAT2-11"],
+      "error": "Claimed 97 records disclose 'outside Lean'.",
+      "correction": "119 records have non-empty outside_lean_notes (141 sentences); 90 READMEs and 88 papers.js scope fields literally contain 'outside Lean'. 97 was not reproducible from current data.",
+      "impact": "Info-level count correction; scope-transparency strength holds and is if anything larger (119 notes / 90 README).",
+      "evidence": [
+        "data/records.json outside_lean_notes nonempty=119; README regex outside lean=90; papers.js scope=88"
+      ],
+      "probe": "python count over records.json and papers.js"
+    },
+    {
+      "error_id": "RT-SATINFO-06",
+      "finding_ids": ["SAT1-07"],
+      "error": "Described 436 as 'duplicate Lean files'.",
+      "correction": "436 files belong to 181 duplicate-hash groups; unique hashes 3977 out of 4232 files, so 255 files are redundant copies beyond first occurrence.",
+      "impact": "Wording/precision correction to medium finding; 43 records sharing identical Lean file (88 pairs) and other graph counts verified.",
+      "evidence": [
+        "sha256 scan: 4232 files, 3977 unique hashes, 181 dup groups, 436 group members, 255 extra copies"
+      ],
+      "probe": "python os.walk sha256"
+    },
+    {
+      "error_id": "RT-SATINFO-07",
+      "finding_ids": ["SAT1-10"],
+      "error": "C1-C15 verdict summary listed 3 verified, 3 partial, 3 unverified, 1 contradicted, 4 qualified (sums to 14).",
+      "correction": "Full partition is 3 verified, 3 partially supported, 1 structurally supported (C8), 3 unverified, 1 contradicted, 4 qualified/labeling = 15.",
+      "impact": "Minor omission in medium matrix finding; conclusions unchanged.",
+      "evidence": [
+        "site_entity_evidence.json claims C1-C15 verdicts; sat-01 md section 7.3 states C8 separately"
+      ],
+      "probe": "jq claims; read pattern line"
+    },
+    {
+      "error_id": "RT-SATINFO-08",
+      "finding_ids": ["IE-IFN-02"],
+      "error": "Claimed 12 near-duplicate title pairs and 'Games field 38.3% of edges from one paper'.",
+      "correction": "Using the repo's check_catalogue tokenizer (len>2 + stopwords, Jaccard>=0.6) there are 11 pairs (max 1.0). Games field has 79/206=38.3% of edges, of which 78/206=37.9% come from one paper (2611.10136) and 1 from 2505.22468.",
+      "impact": "Medium-finding subcount corrections; concentration conclusion remains (4 sources 60.2%, 97.6% same-field).",
+      "evidence": [
+        "python title pair scan: 11 pairs with len>2 stopword tokenizer; max 1.0",
+        "papers.js Games edges: 78 url 2611.10136 + 1 url 2505.22468"
+      ],
+      "probe": "python tokenizer scan and edge URL Counter"
+    },
+    {
+      "error_id": "RT-SATINFO-09",
+      "finding_ids": ["IE-BAD-02"],
+      "error": "Described the final commit as a 'generated 300-file commit'.",
+      "correction": "fa9259a touches 317 files (315 added, 2 modified; +75,164/-9). sources/github/pinned_commit.json files array is capped at 300 entries (GitHub API pagination/truncation), while stats total matches local git.",
+      "impact": "Info-level precision correction; automation facts (0.71/day, 6 UTC active days, no schedule, single identity) verified.",
+      "evidence": [
+        "git show --shortstat fa9259a: 317 files changed; name-status 315 A + 2 M",
+        "jq pinned_commit.json: files len 300, stats 75173"
+      ],
+      "probe": "git show; jq pinned_commit.json"
+    },
+    {
+      "error_id": "RT-SATINFO-10",
+      "finding_ids": ["IE-BAD-03"],
+      "error": "Claimed run creation 3-95 s after push across the history.",
+      "correction": "13 of 14 push runs were created 3-95 s after committer timestamp; 13e636e (11 Dec) was 190 s (3m10s) after committer timestamp (and 2931 s after author date); the one dispatch run was 708 s. HEAD build jobs started 5h31m53s after run creation (verified).",
+      "impact": "Info-level range correction; burstiness/no-cron conclusion holds.",
+      "evidence": [
+        "commit-vs-run deltas computed from sources/github/commits.json and workflow_runs.json",
+        "jobs/51438228280.json start 2026-12-24T02:38:30Z vs run created 2026-12-23T21:06:59Z"
+      ],
+      "probe": "python datetime diff; jq jobs"
+    },
+    {
+      "error_id": "RT-SATINFO-11",
+      "finding_ids": ["SAT2-01"],
+      "error": "Said '13/210 roots built' at HEAD while also saying ExactGapFamilyTwo was cancelled.",
+      "correction": "The HEAD run selected/attempted 13 of 210 roots: 12 built successfully and 1 (ExactGapFamilyTwo) was cancelled; 197 reused. Successful direct build coverage at HEAD is 12/210.",
+      "impact": "Precision correction to high finding; the core false universal-build claim is unchanged and stronger (12 completed, not 13).",
+      "evidence": [
+        "run-51438228280.log:309 'Building 13 of 210'; jobs: group 1 cancelled, groups 2-5 success; 13 projects listed in log:310-317",
+        "lean_static_audit ci.coverage: 12 direct_pinned_success + 1 pinned_attempt_cancelled"
+      ],
+      "probe": "jq jobs; read log lines 309-317; jq lean_static_audit"
+    },
+    {
+      "error_id": "RT-SATINFO-12",
+      "finding_ids": ["IE-IFN-01", "IE-IFN-02"],
+      "error": "Information-environment report/metrics labels 'avg_local_clustering_linked' = 0.355 and 'unique_edge_urls' = 36.",
+      "correction": "0.355 is the average local clustering over all 202 nodes (isolates count as 0); linked-only average is 0.547. There are 35 unique non-empty edge URLs (the 36th distinct value is null for 23 edges).",
+      "impact": "Methodology/table-label only; finding IE-IFN-01's stated 'clustering 0.355' is valid as whole-graph average and linkless count 23/206=11.2% is correct.",
+      "evidence": [
+        "python clustering: all-node avg 0.3548, linked avg 0.5471",
+        "papers.js edges: 183 non-empty URLs, 35 distinct; 23 null"
+      ],
+      "probe": "python clustering and URL set computation"
+    }
+  ],
+  "coverage": {
+    "assigned_findings": 63,
+    "checked": 63,
+    "confirmed": 45,
+    "corrected": 14,
+    "refuted": 0,
+    "plausible": 4,
+    "unverified": 0,
+    "duplicate": 0
+  },
+  "limitations": [
+    "No Lean proof was rebuilt and no statement-faithfulness review was performed; artifact integrity verified statically (file counts, pins, declaration path/name resolution, comment-stripped token scan).",
+    "Single snapshot window: site snapshot 2026-12-25T01:33Z; GitHub snapshots 01:34Z plus live gh api reads during this pass. Deployment history is private.",
+    "Web search used OpenRouter synthesis after Exa/Parallel rate limits; result lists are not exhaustive. SOTA2/SOTA Lab collision verified with HTTP 200 probes, but 'confusion' remains inference.",
+    "WHOIS registrant identity redacted; 'single admin' and identity-rename interpretations are inferences from sole owner/contributor and same numeric id.",
+    "Analytic SAT1/SAT2/NCA findings (weighted ranking, cross-impact, morphology, scenarios, brainstorming, narrative competition) are structured judgments; arithmetic and signposts were checked where present, intent/weighting cannot be independently falsified.",
+    "PDF audit-phrase detection is sensitive to extraction glyphs/ligatures; default pdftotext missed lieb-thirring-sum-three while -raw and rendered page confirmed the sentence. Other phrase variants outside the robust regex were not manually page-inspected.",
+    "No exact duplicates among the 63 assigned IDs; several overlap clusters exist (IE-PAR-03 / IE-TEM-03 / SAT2-03; IE-PAR-01 / SAT1-04 / SAT2-01; IE-PAR-02 / SAT2-09; IE-IFN-01 / SAT1-06; SAT2-02 / SAT1-08/10/11/17)."
+  ],
+  "next_checks": [
+    "Run a clean scope=all build at HEAD and confirm 210/210 roots (especially ExactGapFamilyTwo).",
+    "Page-inspect or OCR all 202 GUIDE PDFs for audit-language variants to validate the 195/7 split independently of pdftotext.",
+    "Have a checker re-run the 70-uncredited/169-author mapping and an independent statement-faithfulness sample for 45+ records.",
+    "Re-probe sotaresearch.org search visibility and SOTA2/SOTA Lab collisions after the domain ages and search indexing catches up.",
+    "Audit remaining cross-source artifacts that quote the 194/8 audit count (SE-02, OS-19, EG-19, RM-15, site-and-entity) with RT-SATINFO-01 applied."
+  ]
+}

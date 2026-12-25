@@ -1,0 +1,747 @@
+{
+  "part": "rt-cogsec",
+  "scope": "Adversarial re-verification of method:cogsec-01-narrative-and-trust (CS01-01..15) and method:cogsec-02-techniques-and-resilience (MS-CS2-01..18, incl. 06b) against the fresh read-only clone at fa9259a, the private site/GitHub snapshots, and live read-only probes (GitHub API via gh, HTTPS, DNS/WHOIS, one web search, pdftotext/pdfinfo over 404 PDFs).",
+  "sources": [
+    "method:cogsec-01-narrative-and-trust",
+    "method:cogsec-02-techniques-and-resilience"
+  ],
+  "claims_checked": [
+    {
+      "finding_id": "CS01-01",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "The 21 Dec 2026 release (13 results, 197 total) was withdrawn by deletion; publication-log row removed, site shows 4 releases, 5/5 tested withdrawn URLs 404; 5 republished same id, 7 absorbed into 3 consolidated studies (12/13), remaining 4x4 Parrott appears superseded.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The 21 Dec release existed at b520eda (README row '21 December 2026 | 13 | 197') and was deleted at e18ec6c (13 bundles removed; README row removed; 184 in collection). The current site shows 4 releases (45/50/89/18) and no 21 Dec row. Live probe of all 13 withdrawn slugs: the 5 reused slugs return HTTP 200 with consolidated content, and the 8 non-reused slugs return HTTP 404. Content maps 13/13: 5 same-path restorations, 7 absorbed into 3 consolidated studies, and 1 restructured (symmetrized-tridisc-parrott-four-by-four -> tridisc-tetrablock-least-size-three at 00d8007). No pre-withdrawal site capture exists, so site-row removal is unproven (README removal is proven).",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "sota-live git show b520eda:README.md row '| 21 December 2026 | 13 | 197 |'; git show e18ec6c:README.md removes it (header 184 in collection)",
+        "sota-live git show --name-status e18ec6c deletes 13 problems/* dirs; git show --name-status fa9259a re-adds 5 exact reused slugs",
+        "sources/site/assets/results.js releases = [45,50,89,18]; about.html:43-46 four release rows; README.md:11-14 four rows",
+        "live curl statuses: 5 reused slugs (borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, ppt-squared-four-cptp-bridge) 200; 8 other withdrawn slugs 404",
+        "mapping: 3 g1-* slugs -> problems/g1-stability-and-zames-falb; column-two-pencil-separated-regime + lundberg-family-column-two-cap -> problems/harmonic-valence-quadratic-pencils; 2 pair-mortality-* -> problems/pair-mortality-rational-parameters; symmetrized-tridisc-parrott-four-by-four -> problems/tridisc-tetrablock-least-size-three (added 00d8007)",
+        "no pre-withdrawal site snapshot in sources/ or red-team/live/"
+      ],
+      "probe": "git show/diff/ls-tree in /Volumes/GitVault/Local/tmp/sota-live; curl HTTP status for all 13 withdrawn slugs at https://sotaresearch.org/research/<slug>/; jq results.js",
+      "notes": "Overlaps MS-CS2-06/06b. '5/5 tested 404' is not reproducible without the tested list and is misleading as stated: 5 of 13 withdrawn slugs are live 200 under reused IDs. Core withdrawal-invisibility and citation-durability defect stands."
+    },
+    {
+      "finding_id": "CS01-02",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "README badge renders 'Lean checked - failing'; run 51438228280 at fa9259a1 is cancelled, group 1 (ExactGapFamilyTwo) terminated after 5h50m while a lean process ran; site says 'builds every project'; 4/5 groups succeeded.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "red-team/live/badge.svg <title>Lean checked - failing</title>; live badge curl same",
+        "sources/github/workflow_runs.json run 51438228280 head fa9259a1 conclusion cancelled",
+        "sources/github/jobs/51438228280.json: groups 2-5 completed success; group 1 completed cancelled 2026-12-24T02:38:52Z -> 08:28:57Z (350m05s)",
+        "sources/github/logs/run-51438228280.log:2702 'Terminate orphan process: pid (3863) (lean)'",
+        "sources/site/about.html:56 'Our GitHub workflow ... builds every project'",
+        "live gh api actions/runs latest run 51438228280 conclusion cancelled"
+      ],
+      "probe": "curl live badge; gh api actions/runs; jq sources/github/jobs/51438228280.json; grep run log",
+      "notes": "4/5 build groups succeeded (Discover job also success); overall run cancelled. Badge failing matches cancelled. See RT-COGSEC-03 for the guide-level independent-audit claim not covered here."
+    },
+    {
+      "finding_id": "CS01-03",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "'Fully autonomous'/'autonomously produces' asserted in present tense; five site pages never say AI/LLM/model/agent (0 occurrences); no method/oversight statement; first public README said humans 'assembled and reviewed' 45 results, sentence later removed.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:7 'through fully autonomous research'; :35 'Our goal is fully autonomous mathematical research'; :36 'We are building Continuable Intelligence'",
+        "sota-live README.md:16 'Continuable Intelligence autonomously produces mathematical proofs'",
+        "grep over sources/site/*.html (5 pages): 0 whole-word AI/AIs/LLM/LLMs/model(s)/agent(s)/artificial intelligence/machine learning/neural",
+        "sota-live git show dc2042a:README.md: 'We assembled and reviewed 45 mathematical results in a single 24-hour research session...'",
+        "sota-live git diff dc2042a 99d5fe0 -- README.md replaces that sentence; git log -S 'assembled and reviewed' -- README.md => 99d5fe0, dc2042a"
+      ],
+      "probe": "grep site HTML; git show/diff/log in fresh clone; read README",
+      "notes": "README uses 'model' 14x and 'models' 3x only in mathematical prose. Site pages checked are the five snapshot HTML pages; papers.js/results.js math prose not part of the claim. Confirmed."
+    },
+    {
+      "finding_id": "CS01-04",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "No legal entity, named humans, funding, licence, CITATION.cff, SECURITY.md or security.txt; owner is GitHub User created 2011-04-20, display name 'Artist 0.4', 2 repos, 3 followers; domain created 2026-12-23, no MX, DNSSEC unsigned; contact is Google Form.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "live gh api users/continuable-intelligence: type User, id 741586, created 2011-04-20T14:52:23Z, name 'Artist 0.4', public_repos 2, followers 3",
+        "live gh api repo: license null, created 2026-12-02T22:11:43Z; has_issues true; has_discussions false",
+        "sources/site/network.txt:88 Creation Date 2026-12-23T18:46:42Z; :19 '## mx' empty; :101 DNSSEC: unsigned; :23 TXT hosting-site=sotaresearch-org",
+        "sources/site/contact.html:36 form action docs.google.com/forms/.../formResponse",
+        "sota-live root has no LICENSE, CITATION.cff, SECURITY.md or .well-known/security.txt; live curl security.txt -> 404; .github contains only workflows/"
+      ],
+      "probe": "gh api users/repo; read network.txt/contact.html; ls -a clone; curl .well-known/security.txt",
+      "notes": "All account facts re-confirmed live via authenticated gh api. Pseudonymity/legal-entity absence is a trust-calibration finding, not evidence of deception. Overlaps MS-CS2-08/13."
+    },
+    {
+      "finding_id": "CS01-05",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "169-name index is partial, lacks non-endorsement disclaimer; credited author Z. Ismaili Alaoui (cited in 2 READMEs) absent; 2 indexed surnames Bournez, Branicky do not appear in any README (likely PDF-only credits).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The index has 169 names, carries 'Names follow the printed credits. The same initials and surname may refer to different people.' and no non-endorsement disclaimer; Z. Ismaili Alaoui is cited in 2 result READMEs and absent from the 169-name index/authors map; Bournez and Branicky are indexed and appear in the pair-mortality-rational-parameters PDFs, but are absent from all 202 result READMEs. They do appear in the root README's 169-name list itself, so 'do not appear in any README' should read 'any result README'.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/invitation.html:44 'Index of names 169'; :49 exact caveat; 169 author= links; results.js authors keys 169; papers.js evidence keys 169",
+        "grep invite/README/results.js for Ismaili: 0; cited at problems/token-sliding-distances/README.md:3 and problems/vicinal-prefix-counting/README.md:3",
+        "sota-live README.md:481 contains 'O. Bournez, M. Branicky'; grep result READMEs for Bournez/Branicky = 0; pdftotext pair-mortality-rational-parameters PDFs/GUIDE.pdf shows both names"
+      ],
+      "probe": "grep over site/clone; node parse results.js and papers.js; pdftotext pair-mortality PDFs",
+      "notes": "Substance confirmed (partial credit index, no non-endorsement statement, one missing credited author, two PDF-only credits); only 'any README' wording needed correction."
+    },
+    {
+      "finding_id": "CS01-06",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "No external corroboration or durable release artifacts: 0 stars/forks/watchers, 0 issues, 0 discussions, no press coverage found, no GitHub releases/tags, no DOI/Zenodo archive; citation only by commit SHA.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "live gh api repo: stargazers_count 0, forks_count 0, subscribers_count 0, open_issues_count 0, has_discussions false; issues 0; pulls 0; releases 0; tags 0",
+        "sources/github/repo.json / red-team/live/repo.json consistent",
+        "sota-live README.md:473-475 cite 'by SOTA PROJECT under its title and include the Git commit you checked'; no DOI/Zenodo archive record in repo",
+        "web_search 'sotaresearch.org OR Continuable Intelligence mathematical results': only GitHub repo + unrelated continual-learning papers"
+      ],
+      "probe": "gh api repo/issues/pulls/releases/tags; web_search; grep README",
+      "notes": "0 discussions is has_discussions=false. 'No press coverage' is one-search absence, not proof; confirmed as stated."
+    },
+    {
+      "finding_id": "CS01-07",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "145/404 PDFs (139 notes = 50 4-Dec + 89 11-Dec, plus 6 guides) share 2025-11-24 08:00:00; 45 first-release notes share 2026-11-26 16:00:00; 10 new + 8 consolidated notes build 22/23 Dec; 220/404 Author SOTA PROJECT (202 notes + 18 guides); no C2PA.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "pdfinfo over all 404 PDFs: 139 notes + 6 guides CreationDate 'Mon Nov 24 08:00:00 2025 PST'",
+        "45 notes CreationDate 'Thu Nov 26 16:00:00 2026 PST'; 10 notes Tue Dec 22 2026; 8 notes Wed Dec 23 2026",
+        "first-add mapping: 45 dc2042a; 50 99d5fe0; 89 13e636e -> 50+89=139; 6 stale guides all in 13e636e group; 10 new 00d8007; 8 consolidated fa9259a",
+        "Author 'SOTA PROJECT' on 202 notes + 18 guides = 220/404; 184 guides have no Author; Creator/Producer consistent (pdfTeX-1.40.26 / xdvipdfmx)",
+        "grep -Rlia 'c2pa|jumbf' problems --include='*.pdf' => 0"
+      ],
+      "probe": "parallel pdfinfo over 404 PDFs; git first-add grouping; binary grep for C2PA",
+      "notes": "Exact counts reproduced. Wrong absolute year on 139 notes plus benign build-template explanation; observations solid, benign explanation remains inference."
+    },
+    {
+      "finding_id": "CS01-08",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "Pinned README links https://sotaresearch-org.web.app/catalogue.html while canonical site is https://sotaresearch.org and results.js origin is https://sotaresearch.org; both origins serve byte-identical catalogue HTML.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sota-live README.md:18 links https://sotaresearch-org.web.app/catalogue.html",
+        "sources/site/index.html:9 <link rel=canonical https://sotaresearch.org/>; results.js origin https://sotaresearch.org",
+        "cmp sources/site/catalogue.html sources/site/hosting.web.app/catalogue.html => identical",
+        "live curl both origins: HTTP 200, md5 c6b020b046d606fccb44aa7cae21be72 for both"
+      ],
+      "probe": "read README/about/index; cmp snapshot files; curl+md5 live origins",
+      "notes": "Confirmed; .web.app origin remains live and serves identical catalogue."
+    },
+    {
+      "finding_id": "CS01-09",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "No errata/changelog page, no security.txt, no disclosure policy; only private channel is Google Form with no stated handling or response commitment; GitHub Issues enabled but 0 issues; Discussions disabled.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "No errata/changelog page, no security.txt, no vulnerability-disclosure policy; Issues enabled with 0 issues and Discussions disabled; private contact is a Google Form (contact.html:36). A JS-injected 'Privacy & cookies' panel (visits.js:86,100-113) states that contact fields go directly to Google Forms and stay out of hosting logs, hosting logs are kept 30 days, and analytics excludes contact fields; it states no response commitment and no retention for form responses. The panel is not linked in static HTML nav/footer; the 'no stated handling' wording is therefore too strong.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "no errata/changelog/withdraw page in site HTML or README (grep; math uses of 'correction' excluded); live curl security.txt -> 404",
+        "sources/site/contact.html:36 form action Google Forms",
+        "sources/site/assets/visits.js:86 settings button text 'Privacy & cookies'; :100-113 privacy policy: hosting logs 30 days, contact goes to Google Forms, excludes contact fields from GA4",
+        "grep static HTML for privacy link = 0; live gh api issues 0, has_discussions false"
+      ],
+      "probe": "read visits.js/contact.html; grep; curl; gh api",
+      "notes": "Corrected the handling claim; corrigibility remains thin (no response SLA, errata page, security.txt or disclosure policy)."
+    },
+    {
+      "finding_id": "CS01-10",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "Positive: 1482 Lean links, 0 broken; 904/904 declaration anchors resolve; 202/202 Lean dirs; 4232 .lean; 0 sorry; 0 axiom; 118 READMEs state formal boundaries; commit-pinned citations and git rev-parse HEAD build guard.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The positive holds, with reconciled definitions: 1,482 links to files under lean/ (1,270 .lean#L declaration links + 212 lean/README.md) all resolve; all 1,270 line-anchored declaration links resolve to a valid line; 904 are titled/quoted declarations (all match +/-4 lines) and 366 untitled. 202/202 Lean dirs, 4,232 .lean files, 210 Lake roots, 0 code sorry/axiom/admit. 119 record READMEs contain outside-Lean/not-formalized boundary notes (129 if 'cited, not read' is added), not 118. Commit pin and rev-parse guard confirmed.",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "regex over sota-live problems/*/README.md: lean links=1482 (1270 .lean#L + 212 lean/README.md); 0 missing targets; 1270/1270 anchors valid; 904 titled match +/-4 lines; 366 untitled",
+        "sota-live: 202 problems each with lean/; 4232 .lean files; 210 lakefile roots; comment-stripped sorry/axiom/admit/native_decide = 0",
+        "data/lean_static_audit.json readme_links.totals: found 1270, titled 904, no_title 366, kind_theorem 1207, theorem 1208, kind_def 61, kind_lemma 1, kind_abbrev 1",
+        "data/records.json: 119 records with non-empty outside_lean_notes; data/statement_faithfulness.json records_with_outside_lean_notes_total 119",
+        "sources/site/about.html:60 git checkout pin; sources/site/assets/publication.js rev-parse HEAD guard; README.md:475 cite commit"
+      ],
+      "probe": "python regex scan over READMEs and .lean files; jq data/lean_static_audit.json and data/records.json",
+      "notes": "Reconciles with lean-verification (1270/1207): 1207 theorem + 1 lemma + 61 def + 1 abbrev = 1270. 904 is the named subset, not the total. 118->119. All substantive positives stand."
+    },
+    {
+      "finding_id": "CS01-11",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "Positive: 'unprecedented', 'breakthrough', 'to our knowledge' = 0 occurrences; READMEs hedge ('a precise form, stated by us'; 'which it does not answer').",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "grep site 5 pages + README.md + 202 result READMEs for unprecedented|breakthrough|to our knowledge => 0",
+        "46 result READMEs contain 'precise form, stated by us'",
+        "sources/site 'state of the art' 0 hits; README.md:73 contains 'which it does not answer' (root README summary, not a result README)"
+      ],
+      "probe": "grep across site and sota-live README trees",
+      "notes": "Confirmed; the 'which it does not answer' quote is in root README.md:73, a minor attribution precision point."
+    },
+    {
+      "finding_id": "CS01-12",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "No evidence of influence operation or disinformation campaign: one account, one domain, no sock puppets, no synchronized amplification, no bot signals, no social accounts, 0 engagement.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "live gh api: contributors 1 (continuable-intelligence, 15 contributions), 0 stars/forks/subscribers, 0 issues/pulls, has_discussions false, main unprotected",
+        "sota-live git log: 14x 741586+continuable-intelligence@users.noreply.github.com, 1x 741586+alvovich@users.noreply.github.com (same numeric ID 741586)",
+        "site/README contain no social account links (index.html:20-24 only twitter:card meta); one domain",
+        "web_search finds no third-party coverage"
+      ],
+      "probe": "gh api; git log; grep site/README; web_search",
+      "notes": "Confirmed as negative finding limited to public surface; no platform telemetry. Early alias alvovich is same account ID, not a second actor. Overlaps MS-CS2-05."
+    },
+    {
+      "finding_id": "CS01-13",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "Virality: 'fully autonomous AI produced 202 results in four weeks' scores High potential / Low observed; dormant, trigger-sensitive; harm epistemic, not physical.",
+      "verdict": "PLAUSIBLE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "low",
+      "confidence_after": "low",
+      "evidence": [
+        "observed spread: 0 stars/forks/subscribers/issues/pulls/discussions (live gh api); no press hits (web_search)",
+        "framing source: about.html:7,35; README.md:16",
+        "method report M08 factor scores are analyst ratings with no audience/traffic telemetry"
+      ],
+      "probe": "gh api; web_search; read M08",
+      "notes": "Low observed spread confirmed; 'high potential' is analytic and unmeasurable with available data. Monitoring item, not a falsifiable defect; downgraded severity. Overlaps MS-CS2-16/17."
+    },
+    {
+      "finding_id": "CS01-14",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "Lean halo / statement-fidelity gap: kernel checking validates formal statements, not fidelity to informal claim/paper/priority; per-result formal-scope mitigations exist but no independent statement-fidelity audit or catalogue-level summary.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The conceptual gap is real and per-result formal-scope sections are present, but the project does make a statement-fidelity audit claim: 194/202 served GUIDE.pdf say 'complete proof checked by the Lean proof assistant and by an independent audit'; 45/202 (exactly the first-release 45) add a footnote claiming extraction/pinned build, axioms propext/Classical.choice/Quot.sound, SHA-256 binding, and comparison of the note with its formal statements; 149 have the sentence without the footnote; 8 omit it. No auditor, audit report, hash list or axiom output is published and the workflow implements no independent audit. Correct finding: the audit is claimed but unverifiable and there is no catalogue-level public summary.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:37 'proof you can check in Lean'; sota-live README.md:460 formalization notes",
+        "problems/dual-mean-value-two-critical/README.md:3,15 records strict->non-strict caveat",
+        "pdftotext 202 GUIDE.pdf: 194 match complete proof+Lean proof assistant+independent audit; 45 contain 'Independent audit:' + SHA-256/propext footnote; 149 mention-only; 8 absent",
+        "45 detailed guides are all first-add group dc2042a; no audit file/report in sota-live; workflow_file_lean.yml has no independent checker; live /problems/token-sliding-distances/GUIDE.pdf HTTP 200 with phrase"
+      ],
+      "probe": "pdftotext all 202 GUIDE.pdf; find/grep clone for audit artifacts; read workflow_file_lean.yml; curl live guide",
+      "notes": "Prior finding missed the guide-level audit claim (see RT-COGSEC-03). Core statement-fidelity concern stands; 'provides no audit' should be 'claims an audit without published artifacts'."
+    },
+    {
+      "finding_id": "CS01-15",
+      "source": "method:cogsec-01-narrative-and-trust",
+      "original_claim": "Publication precedes verification: release commits pushed while CI still running; 21 Dec release public ~2h46m before first green run, withdrawn ~2h50m after (5h36m public); current 202-result release has no green run at its commit (last success 50964215943 on e18ec6c6, 184 results).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Release commits are public before CI starts/completes (not gated). b520eda was committed 2026-12-21T21:56:17Z; its run 50908627515 started 21:56:22Z and was cancelled 23:30:52Z; the first green run was 50927171072 on repair commit e7d8a14 at 2026-12-22T00:42:36Z (2h46m19s after release); withdrawal e18ec6c was 03:32:39Z (2h50m03s after the green run; 5h36m22s public). At fa9259a the run is cancelled; last green run is 50964215943 on e18ec6c (184 results).",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/commits.json: b520eda 2026-12-21T21:56:17Z; e7d8a14 2026-12-21T23:38:58Z; e18ec6c 2026-12-22T03:32:39Z",
+        "sources/github/workflow_runs.json: 50908627515 created 21:56:22Z cancelled 23:30:52Z; 50927171072 created 23:39:01Z success 00:42:36Z; 50964215943 success 03:34:16Z on e18ec6c; 51438228280 cancelled",
+        "sources/github/jobs/50927171072.json all 5 groups success; built 13 selected"
+      ],
+      "probe": "jq workflow_runs.json/commits.json; git log dates; compute deltas",
+      "notes": "Core sequence and numbers confirmed. Correction is wording: 'while CI is still running' -> 'public before CI starts/completes'; the first green run was on repair commit e7d8a14, not on b520eda."
+    },
+    {
+      "finding_id": "MS-CS2-01",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "Site asserts 'Our GitHub workflow builds every project'; workflow builds new/changed projects and reuses hash-verified results (197 of 210), one selected group cancelled. Universal quantifier unsupported.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:56 'Our GitHub workflow builds every project'",
+        "sources/github/logs/run-51438228280.log:309 'Building 13 of 210 Lake projects; reusing 197 verified projects'",
+        "sota-live README.md:460 'builds new and changed Lean projects... reuses a successful check'",
+        "sources/github/jobs/51438228280.json group 1 cancelled, groups 2-5 success",
+        "sources/github/workflow_file_lean.yml reuse/selection logic"
+      ],
+      "probe": "grep log/about/README; jq jobs; read workflow",
+      "notes": "Confirmed; universal quantifier unsupported. Overlaps CS01-02 and MS-CS2-02."
+    },
+    {
+      "finding_id": "MS-CS2-02",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "At fa9259a verification incomplete for one Lake root: run 51438228280 group 1 (problems/exact-query-all-gaps/lean/ExactGapFamilyTwo) cancelled after ~5h50m; run concluded cancelled; 209/210 roots covered (197 reused + 12 built).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/jobs/51438228280.json group 1 cancelled 2026-12-24T02:38:52Z -> 08:28:57Z; groups 2-5 success",
+        "sources/github/workflow_runs.json run 51438228280 conclusion cancelled",
+        "sources/github/logs/run-51438228280.log:309-310 13 of 210 selected, 197 reused, group 1 ExactGapFamilyTwo",
+        "sota-live 210 Lake roots; job groups cover 12 other selected roots"
+      ],
+      "probe": "jq jobs/runs; grep run log; find lakefile roots",
+      "notes": "Confirmed: 197 reused + 12 direct = 209/210; ExactGapFamilyTwo unbuilt."
+    },
+    {
+      "finding_id": "MS-CS2-03",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "Claim-strength mismatch: site 'Our goal is fully autonomous... We are building' (aspiration) vs README 'Continuable Intelligence autonomously produces mathematical proofs' (achievement).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:35 'Our goal is fully autonomous mathematical research'; :36 'We are building Continuable Intelligence'",
+        "sota-live README.md:16 'Continuable Intelligence autonomously produces mathematical proofs'",
+        "sources/site/about.html:7 meta 'through fully autonomous research'; index.html og:title 'Autonomous mathematical research'"
+      ],
+      "probe": "read about.html/index.html/README",
+      "notes": "Body copy aspiration vs README achievement confirmed; site meta/OG titles also use present-tense 'autonomous', which strengthens rather than weakens the mismatch."
+    },
+    {
+      "finding_id": "MS-CS2-04",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "169-name index could be misread as endorsement, but site carries caveat 'Names follow the printed credits. The same initials and surname may refer to different people.'; README names paragraph lacks caveat; residual misreading risk, no endorsement asserted.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/invitation.html:44 169; :49 exact caveat text; 169 #author links; results.js authors 169; papers.js evidence 169 authors/368 entries",
+        "sota-live README.md:479 names paragraph 'These results answer or advance questions posed in the work of the mathematicians listed below...' with no caveat",
+        "grep printed credits in README = 0; no endorse/endorsement text on site/README"
+      ],
+      "probe": "grep/read invitation.html/README; node parse data files",
+      "notes": "Confirmed. Caveat disclaims identity resolution but not endorsement, so CS01-05's non-endorsement gap still stands."
+    },
+    {
+      "finding_id": "MS-CS2-05",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "No astroturfing or amplification: one contributor account, 15 commits, 0 stars/forks/watchers/subscribers, 0 issues, 0 PRs, 0 discussions, one unprotected branch; one web search found no third-party coverage.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "live gh api: contributors 1 (continuable-intelligence, 15); repo stars/forks/subscribers 0, issues 0, pulls 0, has_discussions false; branches [[main, protected=false]]; branch protection 404",
+        "sources/github/commits.json 15 commits, single author account ID 741586",
+        "web_search found only GitHub repo + unrelated papers"
+      ],
+      "probe": "gh api contributors/repo/issues/pulls/branches/protection; web_search",
+      "notes": "Confirmed for public surface; search absence is weak evidence; no platform telemetry. Overlaps CS01-12."
+    },
+    {
+      "finding_id": "MS-CS2-06",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "The 21 Dec 2026 release (13 results, collection 197) was published and withdrawn within ~6h (e18ec6c); neither site log nor README log records it; both show only 45/50/89/18 = 202; correction visible in git history.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/commits.json b520eda 2026-12-21T21:56:17Z, e18ec6c 2026-12-22T03:32:39Z (5h36m22s)",
+        "sota-live git show e18ec6c: 13 problem dirs deleted; README.md log row for 21 Dec removed",
+        "sota-live README.md:11-14 current 45/50/89/18; sources/site/about.html:43-46 same; results.js 4 releases",
+        "git show b520eda:README.md row '| 21 December 2026 | 13 | 197 |'"
+      ],
+      "probe": "jq commits; git show/diff; jq results.js",
+      "notes": "Confirmed; '~6h' is 5h36m. README row removal proven; site pre-withdrawal row not captured (no pre-withdrawal site archive). Overlaps CS01-01."
+    },
+    {
+      "finding_id": "MS-CS2-06b",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "Five withdrawn result slugs were reused verbatim at fa9259a (borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, ppt-squared-four-cptp-bridge), so a citation may resolve to different content; no redirect or changelog note.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sota-live git show --name-status fa9259a adds those exact 5 slugs; git show --name-status e18ec6c deleted them",
+        "live curl https://sotaresearch.org/research/<slug>/ returns 200 for all 5; 8 other withdrawn slugs return 404",
+        "no redirect/changelog note in site HTML, README log or results.js",
+        "13th withdrawn slug symmetrized-tridisc-parrott-four-by-four is not served; restructured content at tridisc-tetrablock-least-size-three (00d8007)"
+      ],
+      "probe": "git show/diff; curl all 13 slugs; grep logs/site",
+      "notes": "Confirmed exact 5 slugs; content changed under same path. 'No redirect/changelog' confirmed."
+    },
+    {
+      "finding_id": "MS-CS2-07",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "No git tags and no GitHub Releases (tags.json=[], releases.json=[]); release identity commit-only. Partially mitigated: site displays exact catalogue revision and instructs readers to cite checked commit.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "live gh api tags=0, releases=0; sources/github/tags.json [], releases.json []",
+        "sources/site/about.html:70 displays Catalogue revision fa9259a...; :69 'include the Git commit you checked'; sota-live README.md:475"
+      ],
+      "probe": "gh api; read site/README",
+      "notes": "Confirmed; mitigation is real but commit-only identity remains."
+    },
+    {
+      "finding_id": "MS-CS2-08",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "Identity/durability thin: no licence (license null), no named human author or institution (commits 'SOTA PROJECT'), contact via web form only, offered public channel empty (0 issues despite 'Open an issue...' and 'Discuss publicly on GitHub').",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "live gh api repo: license null; created 2026-12-02; issues 0; has_discussions false",
+        "sota-live git log all authors 'SOTA PROJECT'; contributors 1 (continuable-intelligence)",
+        "sources/site/contact.html:36 Google Form; invitation.html:39 GitHub issues/new link; README.md:479 'Open an issue...'",
+        "root no LICENSE; account display name 'Artist 0.4' (gh api)"
+      ],
+      "probe": "gh api; git log; grep site/README; ls -a",
+      "notes": "Confirmed; overlaps CS01-04/09."
+    },
+    {
+      "finding_id": "MS-CS2-09",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "No disclosure that results are not peer reviewed and no AI-involvement/authorship statement on site or README; comparable independent Lean-formalization project states both explicitly. Absence, not falsehood.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "grep peer review/peer-reviewed across 5 site pages + README + 202 guide texts = 0",
+        "grep AI/LLM/model/agent across 5 site pages = 0; README has no AI/authorship statement (model only in math prose)",
+        "fetched raw github.com/0thernes/0thernes-research-archive/main/RESULTS.md:10: 'None of these results has been peer reviewed. They are preprints by one independent author, produced with disclosed AI assistance.'"
+      ],
+      "probe": "grep site/README/guides; curl raw comparative RESULTS.md",
+      "notes": "Confirmed absence; comparative quote verified. Note guides claim an independent audit (RT-COGSEC-03), not peer review or AI disclosure."
+    },
+    {
+      "finding_id": "MS-CS2-10",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "No emotional manipulation: 0 urgency/scarcity, 0 fear/threat, 0 hype superlatives across five pages and README; only affective device is evidence-tracking recognition/belonging in invitation (5 warmth tokens).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "grep site 5 pages + README for breakthrough/unprecedented/urgent/act now/limited time/deadline/threat/danger/disaster/crisis/shocking/miracle etc = 0; site 'state of the art' 0",
+        "sources/site/invitation.html:35 'we would love to hear from you... walk through the proof with you'; :36 'glad to work with you'; README.md:479 'gladly support'",
+        "sources/site/catalogue.html:129 only share control is copy-link button"
+      ],
+      "probe": "grep site/README; read invitation",
+      "notes": "Core negative holds; exact six-family lexicon and 5-token count are analyst-specific and not byte-reproduced, but no hype/urgency/fear terms found."
+    },
+    {
+      "finding_id": "MS-CS2-11",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "'Proof you can check in Lean' is accurate but compression-prone: the site never claims per-result kernel verification (no verified field in papers.js), yet README badge 'Lean checked' and phrase invite inference 'checked at latest commit'.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The HTML/JS pages do not expose a per-result verification field and the checkability copy is compression-prone, but the site-served PDF guides do explicitly claim per-result verification: 194/202 GUIDE.pdf state 'complete proof checked by the Lean proof assistant and by an independent audit'; the token-sliding result page links its live GUIDE.pdf (HTTP 200) carrying that sentence; 45 (exactly the first-release 45) add the SHA-256/axiom-footnote detail, 149 mention audit without detail, 8 omit it. 'Never claims per-result kernel verification' is therefore true only for HTML/JS pages, not the site as a whole.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:37; index.html meta; sota-live README.md:3 badge 'Lean checked'",
+        "papers.js has no verified field; results.js has no status field",
+        "live /research/token-sliding-distances/ links /problems/token-sliding-distances/GUIDE.pdf (200); pdftotext: 'complete proof checked by the Lean proof assistant and by an independent audit'",
+        "pdftotext counts over 202 GUIDE.pdf: 194 audit sentence, 45 detailed footnote, 149 mention-only, 8 absent"
+      ],
+      "probe": "node parse papers.js/results.js; pdftotext all guides; curl live result page + guide",
+      "notes": "Substantive correction: guide PDFs make a stronger explicit checked+audit claim than the HTML copy; it is unsupported by any public audit artifact. See RT-COGSEC-03."
+    },
+    {
+      "finding_id": "MS-CS2-12",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "Statement-faithfulness gap undisclosed at site level: Lean certifies formal statement, not fidelity; repo partially mitigates with per-project formalization notes and one README records strict->non-strict restatement; nothing on site explains this.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "README.md:460 formalization notes sentence; problems/dual-mean-value-two-critical/README.md:3,15 strict/non-strict restatement",
+        "sources/site/about.html has no explanation of statement fidelity; grep formalization note = 0",
+        "45/202 GUIDE.pdf carry footnote claiming note was compared with its formal statements (no artifacts); see RT-COGSEC-03"
+      ],
+      "probe": "grep/read README and about.html; pdftotext guides",
+      "notes": "Confirmed for HTML site copy; the served-guide audit footnote is a claimed mitigation, not an explanation, and has no published artifacts. Overlaps CS01-14."
+    },
+    {
+      "finding_id": "MS-CS2-13",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "Provenance-age mismatch: sotaresearch.org created 2026-12-23T18:46Z, ~2 days before snapshot, ~4 weeks after first publication (27 Nov); benign migration explanation supported (TXT hosting-site=sotaresearch-org; README web.app link); informational.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/network.txt:88 Creation Date 2026-12-23T18:46:42Z; :23 TXT hosting-site=sotaresearch-org; :19 no MX",
+        "sota-live README.md:18 links sotaresearch-org.web.app; commits.json first commit 2026-12-02T22:01:36Z; PDFs dated Nov 26; README/site first release row 27 Nov",
+        "snapshot 2026-12-25T01:33Z: 30h47m after domain creation; 26d after 27 Nov"
+      ],
+      "probe": "read network.txt; git log; pdfinfo",
+      "notes": "Confirmed; exact deltas are ~1.3 days and 26 days (~3.7 weeks), not exactly ~2 days/~4 weeks."
+    },
+    {
+      "finding_id": "MS-CS2-14",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "Citation provenance strong but uneven: 187/202 READMEs carry a URL (166 arXiv, 32 DOI, overlap), 3 full bibliographic references without URL, 12 cite non-arXiv/DOI URLs (personal pages); 169 author entries each map to labelled source URL.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "199/202 READMEs carry at least one URL; 187/202 (92.6%) carry an arXiv or DOI URL (166 arXiv, 32 DOI, 11 both); 12 carry only non-arXiv/DOI URLs (erdosproblems.com 7, foucart.github.io 1, pure.au.dk 1, github.com 1, annals.math.princeton.edu 1, fse.studenttheses.ub.rug.nl 1); 3 carry full bibliographic references with no URL. The 169 author entries all map to labelled source URLs (368 author-result entries).",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "python URL extraction over 202 READMEs: any URL 199; arXiv 166; DOI 32; both 11; arXiv/DOI union 187; other-only 12; none 3",
+        "other-only domains: www.erdosproblems.com (7), foucart.github.io (1), pure.au.dk (1), github.com (1), annals.math.princeton.edu (1), fse.studenttheses.ub.rug.nl (1)",
+        "papers.js evidence: 169 authors, 368 entries, 368 urls"
+      ],
+      "probe": "python regex over problems/*/README.md; node parse papers.js",
+      "notes": "Corrected '187/202 carry a URL' wording: 187 is arXiv/DOI; 199 carry any URL. Not all 12 other URLs are personal pages. Metric M1 needs resolver-class definition."
+    },
+    {
+      "finding_id": "MS-CS2-15",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "robots.txt blocks AI training crawlers but explicitly invites AI search crawlers 'to find and cite the research', opening an AI-mediated citation pathway with no machine-readable verification status or correction record.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/robots.txt:1-11 disallow GPTBot/ClaudeBot/Google-Extended/Applebot-Extended/CCBot/meta-externalagent/Amazonbot/Bytespider/cohere-ai/AI2Bot",
+        "sources/site/robots.txt:14-17 allow OAI-SearchBot/Claude-SearchBot/PerplexityBot ('Allow AI search engines to find and cite the research')",
+        "papers.js has no verified field; results.js has no status/correction field"
+      ],
+      "probe": "cat robots.txt; node parse site assets",
+      "notes": "Confirmed exact policy and absence of machine-readable status/correction metadata."
+    },
+    {
+      "finding_id": "MS-CS2-16",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "No cognitive-attack kill chain observable: no reconnaissance, weaponization or third-party delivery evidence; exploitation/installation/persistence unknown not negative (no citation/traffic instrumentation); defensive visibility gaps structural.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "medium",
+      "evidence": [
+        "no issues/pulls/discussions (live gh api 0; has_discussions false); no citation/traffic instrumentation; consent-gated GA4 only in visits.js",
+        "robots.txt allows AI search crawlers; web_search finds no third-party coverage; no per-result verification status",
+        "sources/github/workflow_runs.json 15 runs; no monitoring artifacts"
+      ],
+      "probe": "gh api; read robots/visits; web_search",
+      "notes": "Confirmed as a negative/unknown-stage assessment; not proof of absence. Overlaps CS01-13."
+    },
+    {
+      "finding_id": "MS-CS2-17",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "Audience segmentation ranks journalists/communicators (S3) and AI evaluators/citation managers (S4) highest exposure (high amplification leverage, low verification habit); only segment able to check (S1 cited mathematicians) has no engagement channel in use.",
+      "verdict": "PLAUSIBLE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "low",
+      "evidence": [
+        "method report §10 table ranks S3/S4 Highest, S1 Low with note only segment able to detect mis-formalization",
+        "live gh api issues 0; invitation.html:35-39 offers private contact and GitHub issues link",
+        "no audience/traffic data; visits.js consent-gated GA4 only"
+      ],
+      "probe": "read report; gh api; read invitation/visits",
+      "notes": "Analytic model without audience measurement; ranking cannot be tested with available data. Confirm only that S1 channels are unused (0 issues)."
+    },
+    {
+      "finding_id": "MS-CS2-18",
+      "source": "method:cogsec-02-techniques-and-resilience",
+      "original_claim": "Resilience baseline: M1 92.6%, M2 5 reused slugs, M3 0/1 withdrawals surfaced, M4 209/210 roots, M5 no independent re-check, M6 0 sorry/0 axiom, M7 202/202 declaration links, M8 0 tags/releases, M9/M10/M11 absent.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "M1 187/202 arXiv-or-DOI URLs = 92.6% (199 any URL); M2 5 reused slugs; M3 0/1 withdrawal rows; M4 209/210 roots (197 reused + 12 built; 1 cancelled)",
+        "M6 0 code sorry/axiom in 4,232 .lean files; M7 202/202 READMEs have >=1 .lean#L declaration link; M8 0 tags/releases; M9 papers.js no verified field; M10 no license/named owner; M11 no peer-review/AI statement",
+        "M5 workflow has no nanoda/leanchecker/lean4checker; but 45 GUIDE.pdf claim an independent audit without published artifacts (see RT-COGSEC-03)",
+        "M12 no citing channel in web_search; M13 unmeasured"
+      ],
+      "probe": "python/grep over clone and site; gh api; web_search",
+      "notes": "Summary baselines confirmed. Two report-table corrections: M6's 'native_decide in 1/202 problems' is wrong (0 code tactics; 44 doc-comment mentions in zaremba) and M5 'no independent re-check' must note the 45-guide audit claim (unverifiable). See RT-COGSEC-03/04."
+    }
+  ],
+  "errors_found": [
+    {
+      "error_id": "RT-COGSEC-01",
+      "finding_ids": ["CS01-01"],
+      "error": "Withdrawn-URL and content-preservation accounting is overstated/imprecise: '5/5 tested withdrawn URLs return 404' is not reproducible without the tested list and is misleading given 5 withdrawn slugs are live at 200 under reused IDs; '12/13 accounted for' and 'remaining 4x4 Parrott example appears superseded' miss that the 13th bundle was restructured; the wording implies site-log erasure although only README erasure is proven.",
+      "correction": "13 bundles deleted at e18ec6c; 5 exact slugs are reused and return HTTP 200 with consolidated content; the other 8 slugs return HTTP 404 (all 8 tested). Mapping is 13/13: 5 same-path restorations, 7 absorbed into 3 consolidated studies, 1 restructured (symmetrized-tridisc-parrott-four-by-four -> tridisc-tetrablock-least-size-three at 00d8007). README log row present at b520eda and removed at e18ec6c; current site has 4 releases; no pre-withdrawal site archive exists.",
+      "impact": "Corrects URL status counts, preservation arithmetic and site-history wording; withdrawal-invisibility/citation-durability defect stands at high severity.",
+      "evidence": [
+        "sota-live git show b520eda:README.md / e18ec6c:README.md / git show --name-status e18ec6c / fa9259a",
+        "live curl over all 13 withdrawn slugs: 5x200 (reused), 8x404",
+        "sources/site/assets/results.js releases = 4; commit 00d8007 adds tridisc-tetrablock-least-size-three"
+      ],
+      "probe": "git show/diff/ls-tree; curl HTTP status for all 13 slugs; jq results.js"
+    },
+    {
+      "error_id": "RT-COGSEC-02",
+      "finding_ids": ["CS01-10"],
+      "error": "Link/anchor/boundary counts conflate definitions: '1482 Lean links' includes 212 lean/README.md links; '904/904 declaration anchors' is the titled subset of 1,270 line-anchored declaration links (366 untitled); '118 READMEs state formal boundaries' reproduces as 119 under the project's OUTSIDE_LEAN_RE (129 if 'cited, not read' is added).",
+      "correction": "1,482 links to files under lean/ (1,270 .lean#L + 212 lean/README.md) all resolve; 1,270 anchors resolve, 904 titled declarations match +/-4 lines, 366 untitled; 119 record READMEs carry outside-Lean/not-formalized notes. Peer lean audit counts 1270 links = 1207 theorem + 1 lemma + 61 def + 1 abbrev, reconciling 1270/1207.",
+      "impact": "Reconciles metric definitions across cogsec-01, lean-verification and statement-faithfulness; positive conclusion unchanged.",
+      "evidence": [
+        "fresh-clone scan over 202 READMEs: lean file links=1482 (1270 .lean#L + 212 md), 0 missing, 1270 anchors valid, 904 titled match, 366 untitled",
+        "data/lean_static_audit.json totals: found 1270, titled 904, no_title 366, kind_theorem 1207, theorem 1208, def 61, lemma 1, abbrev 1",
+        "data/records.json 119 records with outside_lean_notes; data/statement_faithfulness.json records_with_outside_lean_notes_total 119"
+      ],
+      "probe": "python regex over problems/*/README.md and .lean; jq data files"
+    },
+    {
+      "error_id": "RT-COGSEC-03",
+      "finding_ids": ["CS01-14", "MS-CS2-11", "MS-CS2-12", "MS-CS2-18"],
+      "error": "Prior cogsec findings missed the guide-level verification claim. 194/202 site-served GUIDE.pdf assert 'complete proof checked by the Lean proof assistant and by an independent audit'; 45/202 (all first-release 45) add a detailed footnote claiming archive extraction, pinned build, axioms propext/Classical.choice/Quot.sound, SHA-256 file binding, and comparison of the note with its formal statements; 149 mention audit without detail; 8 omit it. No auditor, audit report, hash list or axiom output is published and the workflow implements no independent audit. Thus MS-CS2-11's 'site never claims per-result kernel verification' is true only for HTML/JS pages; MS-CS2-12's 'nothing on the site explains this' ignores the footnote; CS01-14's 'provides no independent statement-fidelity audit' should distinguish a claimed audit from published artifacts; MS-CS2-18's M5 baseline refers only to tooling.",
+      "correction": "Record the guide-level audit claim as the strongest verification claim in the corpus and assess its provenance; correct the four findings' wording as above. The audit is claimed but unverifiable from public artifacts, not absent as a claim.",
+      "impact": "Material missed unsupported verification claim in site-served documents; affects issue candidates about verification/audit evidence.",
+      "evidence": [
+        "pdftotext over 202 GUIDE.pdf: 194 complete-proof+Lean-proof-assistant+independent-audit; 45 detailed footnote with SHA-256/propext; 149 mention-only; 8 absent",
+        "45 detailed guides all belong to first-add commit dc2042a",
+        "live /research/token-sliding-distances/ links /problems/token-sliding-distances/GUIDE.pdf (HTTP 200); pdf text contains the sentence",
+        "no audit file/report in sota-live; sources/github/workflow_file_lean.yml contains no independent checker"
+      ],
+      "probe": "pdftotext all GUIDE.pdf; find/grep clone; read workflow; curl live result page and guide"
+    },
+    {
+      "error_id": "RT-COGSEC-04",
+      "finding_ids": ["MS-CS2-18"],
+      "error": "Resilience metric M6 table states 'native_decide in 1/202 problems'. There is no native_decide tactic in code; the 44 occurrences of the string are doc-comment lines in problems/zaremba-bound-five-powers-of-seven stating that none is used.",
+      "correction": "0 code uses of native_decide; 1 problem's comments mention the token 44 times (doc-comment 'Decide sites: none'). 0 sorry/0 axiom also confirmed after comment stripping; raw grep mentions are comments only.",
+      "impact": "Corrects M6 baseline figure; Lean hygiene conclusion is unchanged (still 0 forbidden tokens in code).",
+      "evidence": [
+        "comment/string-stripped scan over 4232 .lean files: sorry 0, axiom 0, admit 0, native_decide 0",
+        "grep -ro native_decide problems: 44 occurrences, all in zaremba-bound-five-powers-of-seven comments",
+        "peer lean-verification audit concurs: 0 code native_decide"
+      ],
+      "probe": "python strip comments/strings over 4232 .lean; grep -ro native_decide"
+    },
+    {
+      "error_id": "RT-COGSEC-05",
+      "finding_ids": ["CS01-09"],
+      "error": "'Google Form with no stated handling' overlooks a JS-injected 'Privacy & cookies' panel that states contact fields go directly to Google Forms and stay out of hosting logs, hosting logs are kept 30 days, and analytics excludes contact fields.",
+      "correction": "A privacy panel exists at visits.js:86,100-113 (button 'Privacy & cookies'); it does not state a response commitment or form-response retention, and is not linked in static HTML nav/footer. Errata/changelog, security.txt and vulnerability-disclosure policy remain absent.",
+      "impact": "Narrows the corrective wording; corrigibility remains thin but is not zero.",
+      "evidence": [
+        "sources/site/assets/visits.js:86 button; :100-113 privacy policy text",
+        "grep privacy link in static HTML = 0; curl .well-known/security.txt -> 404; no errata/changelog page",
+        "live gh api issues 0; has_discussions false"
+      ],
+      "probe": "read visits.js/contact.html; grep HTML; curl security.txt"
+    },
+    {
+      "error_id": "RT-COGSEC-06",
+      "finding_ids": ["MS-CS2-14"],
+      "error": "'187/202 READMEs carry a URL' is internally inconsistent: 187 is the arXiv/DOI count (166 arXiv, 32 DOI, 11 overlap); 12 more carry only non-arXiv/DOI URLs, so 199/202 carry a URL. The 12 non-arXiv/DOI URLs are not all personal pages.",
+      "correction": "199/202 have at least one URL; 187/202 (92.6%) have an arXiv/DOI URL; 12 have only non-arXiv/DOI URLs (erdosproblems.com 7, foucart.github.io 1, pure.au.dk 1, github.com 1, annals.math.princeton.edu 1, fse.studenttheses.ub.rug.nl 1); 3 have no URL but full bibliographic references. M1 should state which resolver class it measures.",
+      "impact": "Metric definition wording; citation-provenance conclusion (strong but uneven) unchanged.",
+      "evidence": [
+        "python URL extraction over 202 READMEs: any 199; arXiv 166; DOI 32; both 11; union 187; other-only 12; none 3",
+        "data/records_summary.md link by kind counts; papers.js 169 authors/368 entries all with url"
+      ],
+      "probe": "python regex over problems/*/README.md; node parse papers.js"
+    },
+    {
+      "error_id": "RT-COGSEC-07",
+      "finding_ids": ["CS01-05"],
+      "error": "'Bournez, Branicky do not appear in any README' is literally false: both appear in the root README's 169-name list, and in the pair-mortality-rational-parameters PDFs. They are absent only from result READMEs.",
+      "correction": "State 'do not appear in any result README; credits are PDF-only' (root README:481 lists them; pair-mortality PDFs carry them). Ismaili Alaoui absent from index while cited in two result READMEs stands, as does the lack of a non-endorsement disclaimer.",
+      "impact": "Minor wording correction; index-partial/non-endorsement finding stands.",
+      "evidence": [
+        "sota-live README.md:481 contains O. Bournez, M. Branicky",
+        "grep result READMEs for Bournez/Branicky = 0; pdftotext pair-mortality PDFs shows both",
+        "invitation.html/results.js no Ismaili; cited in token-sliding-distances/README.md:3 and vicinal-prefix-counting/README.md:3"
+      ],
+      "probe": "grep over clone/site; pdftotext pair-mortality PDFs; node parse results.js"
+    },
+    {
+      "error_id": "RT-COGSEC-08",
+      "finding_ids": ["CS01-01", "CS01-02", "CS01-03", "CS01-04", "CS01-06", "CS01-12", "CS01-14", "CS01-15", "MS-CS2-01", "MS-CS2-02", "MS-CS2-03", "MS-CS2-05", "MS-CS2-06", "MS-CS2-07", "MS-CS2-08", "MS-CS2-11", "MS-CS2-12"],
+      "error": "Cross-report overlap: several cogsec-01 and cogsec-02 findings restate the same underlying defects with slightly different evidence/scopes; they are not independent corroboration and risk double-counting in headline severity/counts.",
+      "correction": "Merge overlapping pairs for issue candidates: CS01-01~MS-CS2-06; CS01-02~MS-CS2-01+MS-CS2-02; CS01-03~MS-CS2-03; CS01-04~MS-CS2-08; CS01-06~MS-CS2-07; CS01-12~MS-CS2-05; CS01-14~MS-CS2-11+MS-CS2-12; CS01-15~MS-CS2-06/02. No exact duplicates found; canonical IDs for merged issue candidates: MS-CS2-06 (withdrawal), MS-CS2-01+02 (CI/build), MS-CS2-14 (citations), CS01-04/MS-CS2-08 (identity), MS-CS2-09 (disclosure).",
+      "impact": "Avoids inflated finding counts and duplicate issue drafts; no factual change to core defects.",
+      "evidence": [
+        "finding titles/details in findings.json for the listed IDs",
+        "shared evidence: about.html:56, log run-51438228280:309, README.md:11-14, repo.json license null, results.js"
+      ],
+      "probe": "compare findings.json entries and evidence lists"
+    }
+  ],
+  "coverage": {
+    "assigned_findings": 34,
+    "checked": 34,
+    "confirmed": 24,
+    "corrected": 8,
+    "refuted": 0,
+    "plausible": 2,
+    "unverified": 0,
+    "duplicate": 0
+  },
+  "limitations": [
+    "No pre-withdrawal capture of sotaresearch.org exists, so whether the site ever displayed the 21 Dec release row cannot be established; README row removal is established in git.",
+    "Audience, virality, intent and segmentation claims (CS01-13, MS-CS2-17, parts of MS-CS2-16) cannot be tested with public data; treated as analytic/PLAUSIBLE.",
+    "No independent Lean rebuild or mathematical correctness check was performed; structural counts and metadata only.",
+    "GitHub REST API is rate-limited for unauthenticated curl; live metadata was re-probed with the authenticated gh api, and logs/jobs came from the authenticated snapshot (15 runs) whose latest run matches live.",
+    "pdftotext counts depend on tolerant regex because math glyphs split words; the 194/45/149/8 totals reproduced with a tolerant regex, while a strict regex undercounts by one.",
+    "One web search only; absence of third-party coverage is weak evidence of absence.",
+    "The 6-family emotional lexicon and exact 5 warmth-token count are analyst-specific and were not byte-reproduced; only the headline zero-hype/urgency/fear check was independently run."
+  ],
+  "next_checks": [
+    "Ask the maintainer for the identity/credentials of the 'independent audit', the audit report, SHA-256 list and axiom output claimed in 45 GUIDE.pdf; verify hashes against the pinned tree.",
+    "Obtain a Wayback/archive capture of sotaresearch.org and the README between 2026-12-21T22:00Z and 2026-12-22T03:32Z to test whether the site ever showed the 21 Dec row.",
+    "Add tombstones/redirects and a public changelog for the 5 reused slugs and 8 removed slugs; verify with URL tests.",
+    "Re-run the Lean workflow with scope=all at fa9259a or build ExactGapFamilyTwo locally with longer timeout to resolve 209/210.",
+    "Check all 12 non-arXiv/DOI README links for link rot and resolver status; define M1 resolver class in the metric.",
+    "Merge overlapping cogsec-01/cogsec-02 issue candidates before drafting GitHub issues.",
+    "If reader-effect claims matter, run a small comprehension elicitation for B1/B2/B3 instead of relying on the segmentation model."
+  ]
+}

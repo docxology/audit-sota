@@ -1,0 +1,990 @@
+{
+  "area": "catalogue-docs",
+  "candidates": [
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-01",
+      "suggested_issue_title": "Publication log omits the withdrawn 21 December release and presents replacements as 18 new results",
+      "severity": "medium",
+      "category": "release-history",
+      "labels": [
+        "documentation",
+        "release-history",
+        "transparency"
+      ],
+      "affected": [
+        "README.md:11-14",
+        "sources/site/about.html:43-46",
+        "sources/site/assets/results.js releases",
+        "borcea-one-variance-degree-four",
+        "bordered-horn-copositive-six-parrilo",
+        "casas-alvero-support-f1",
+        "column-two-pencil-separated-regime",
+        "g1-absolute-stability-exact",
+        "g1-odd-zames-falb-threshold",
+        "g1-window-hierarchy-reaches-margin",
+        "harmonic-interval-value-two-count",
+        "lundberg-family-column-two-cap",
+        "pair-mortality-finitely-many-bases",
+        "pair-mortality-orbit-padic-trap",
+        "ppt-squared-four-cptp-bridge",
+        "symmetrized-tridisc-parrott-four-by-four",
+        "binary-rota-basis-ranks-four-five",
+        "borcea-one-variance-degree-four",
+        "bordered-horn-copositive-six-parrilo",
+        "casas-alvero-support-f1",
+        "depolarizing-threshold-bracket",
+        "exact-query-all-gaps",
+        "g1-stability-and-zames-falb",
+        "hadwiger-matching-reduction-plane-seven",
+        "hamiltonian-cayley-p-times-two",
+        "harmonic-interval-value-two-count",
+        "harmonic-valence-quadratic-pencils",
+        "lieb-thirring-sum-three",
+        "mub-ten-six-parity-classes",
+        "pair-mortality-rational-parameters",
+        "ppt-squared-four-cptp-bridge",
+        "thrackle-pattern-laws-even-eight",
+        "tridisc-tetrablock-least-size-three",
+        "zaremba-bound-five-powers-of-seven"
+      ],
+      "summary": "The README and site publication log show only four releases (45/50/89/18 = 202) and omit the 13-result publication of 21 December 2026 and its withdrawal six hours later. The 23 December \"18 results\" bucket is 9 unrelated new records plus 9 records that restore or consolidate all 13 withdrawn entries (5 same-path restorations, 3 consolidated studies covering 7 withdrawn ids, and the restructured tridisc record covering 1); readers cannot see the retraction or the replacement mapping from the public log.",
+      "evidence": [
+        {
+          "ref": "README.md:11-14",
+          "observed": "rows: 27 November 2026 | 45 | 45; 4 December 2026 | 50 | 95; 11 December 2026 | 89 | 184; 23 December 2026 | 18 | 202. No 21 December row."
+        },
+        {
+          "ref": "git log --format=%h%x20%ad%x20%s --date=iso-strict",
+          "observed": "b520eda 2026-12-21T13:56:17-08:00 \"Publish 21 December 2026: 13 new result(s), 197 in the collection\"; e18ec6c 2026-12-21T19:32:39-08:00 \"Withdraw the publication of 21 December 2026: 13 results, 184 in the collection\"."
+        },
+        {
+          "ref": "git show --name-status --format= b520eda / e18ec6c",
+          "observed": "b520eda adds and e18ec6c deletes exactly the same 13 problem directories: borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, column-two-pencil-separated-regime, g1-absolute-stability-exact, g1-odd-zames-falb-threshold, g1-window-hierarchy-reaches-margin, harmonic-interval-value-two-count, lundberg-family-column-two-cap, pair-mortality-finitely-many-bases, pair-mortality-orbit-padic-trap, ppt-squared-four-cptp-bridge, symmetrized-tridisc-parrott-four-by-four."
+        },
+        {
+          "ref": "git show --name-status --format= 00d8007",
+          "observed": "adds 10 problem directories (9 unrelated new plus tridisc-tetrablock-least-size-three, which restructures withdrawn symmetrized-tridisc-parrott-four-by-four)."
+        },
+        {
+          "ref": "git show --name-status --format= fa9259a",
+          "observed": "adds 8 directories: 5 same-id restorations (borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, ppt-squared-four-cptp-bridge) and 3 new consolidated ids (g1-stability-and-zames-falb, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters)."
+        },
+        {
+          "ref": "data/records.json publication_history",
+          "observed": "of 18 records dated 2026-12-23: 10 first_added in 00d8007; 5 first_added in b520eda on 2026-12-21; 3 first_added in fa9259a."
+        },
+        {
+          "ref": "curl -s -o /dev/null -w %{http_code} https://sotaresearch.org/research/<id>/",
+          "observed": "all 8 withdrawn ids with no current path return 404: column-two-pencil-separated-regime, g1-absolute-stability-exact, g1-odd-zames-falb-threshold, g1-window-hierarchy-reaches-margin, lundberg-family-column-two-cap, pair-mortality-finitely-many-bases, pair-mortality-orbit-padic-trap, symmetrized-tridisc-parrott-four-by-four."
+        },
+        {
+          "ref": "sources/site/assets/results.js releases",
+          "observed": "[{2026-11-27,45},{2026-12-04,50},{2026-12-11,89},{2026-12-23,18}]; no 2026-12-21 entry."
+        }
+      ],
+      "reproduction": "git show --name-status --format= b520eda e18ec6c 00d8007 fa9259a; python3 -c \"import json,collections; r=json.load(open('data/records.json')); print(collections.Counter((x['date'],x['publication_history']['first_added_commit'][:7]) for x in r))\"; curl each withdrawn slug.",
+      "expected": "The public publication log and site release list should disclose the 21 December publication and withdrawal (or include an erratum/changelog), and the 23 December count should distinguish 9 new results from 9 restorations/consolidations covering the 13 withdrawn entries.",
+      "actual": "README lines 11-14 and site about.html/results.js show only the four final rows and no withdrawal or replacement mapping; \"18 results published\" is presented as a normal release and 184+18=202.",
+      "proposed_fix": "Add an errata/21 December row (13 published, withdrawn same day) or a visible changelog note; label 23 December as 9 new + 9 replacements/consolidations with a mapping to the 13 withdrawn ids; optionally serve 410/Gone or a note on the 8 absent URLs.",
+      "acceptance_criteria": [
+        "README publication log, about.html release list and results.js releases include a 21 December 2026 withdrawal note or row",
+        "23 December entry discloses that 9 of 18 records restore/consolidate withdrawn entries and lists the mapping",
+        "withdrawn URLs return a deliberate status/notice (not an unexplained 404)"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "GH-04",
+        "GH-05",
+        "CI-02",
+        "XR-03",
+        "SE-08",
+        "MS-CS2-06",
+        "SAT2-03"
+      ],
+      "submit_ready": true,
+      "notes": "Prior CI-02/XR-03/SE-08 overlap; fresh git re-derivation confirms 13 withdrawn dirs, 5 restorations, 3 consolidated studies (7 withdrawn ids) and 1 restructured tridisc. Arithmetic 45+50+89+18=202 and 184+18=202 is internally correct; the defect is composition and omission of the withdrawal. Intent is not alleged."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-02",
+      "suggested_issue_title": "27 November 2026 release date predates the public repository by five days",
+      "severity": "minor",
+      "category": "release-history",
+      "labels": [
+        "documentation",
+        "metadata"
+      ],
+      "affected": [
+        "README.md:11",
+        "data/records.json: 45 records with date 2026-11-27",
+        "passive-projection-products",
+        "unitary-evolution-dilations",
+        "evolution-dilations",
+        "wigner-dilation-bounds",
+        "isoholonomic-exact-minimum",
+        "frozen-semigroup-products",
+        "atomic-dual-ternary-sextics",
+        "exact-mass-closure",
+        "common-compact-support",
+        "order-convexity-of-exact-masses",
+        "sparse-moment-extensions",
+        "scalar-target-sdp",
+        "volume-sampling-gap",
+        "chebyshev-center-location",
+        "word-hankel-rank-one",
+        "small-noise-recovery",
+        "affine-recovery-gap",
+        "sharp-sdp-regularizer",
+        "fixed-signal-realization",
+        "low-rank-kalman-bucy",
+        "cell-gramian-output-control",
+        "positive-realization-order",
+        "metzler-reachable-reduction",
+        "prescribed-unobservable-kernel",
+        "positive-polynomial-adiabatic-reductions",
+        "oja-subspace-tracking",
+        "big-match-two-horizons",
+        "chromatic-memory-borel-games",
+        "dominated-competitive-spectral-radius",
+        "guarded-forest-certificates",
+        "projected-competitive-spectral-radius",
+        "reachable-predecessors",
+        "three-position-memory",
+        "posterior-compression-regret",
+        "psd-tar-hamilton-cycle",
+        "vertex-cover-reconfiguration-kernel",
+        "binary-tree-minors-in-bipartite-doubles",
+        "vicinal-prefix-counting",
+        "direct-lifts-of-flow-moves",
+        "exact-detours",
+        "power-domination-reconstruction",
+        "coatom-fiber-certificates",
+        "arborescence-exchange-distances",
+        "two-moves-on-bipartite-polytopes",
+        "token-sliding-distances"
+      ],
+      "summary": "The publication log and 45 record dates say 27 November 2026, but every one of those records was first added to the public repository in commit dc2042a dated 2 December 2026, and the repository itself was created on 2 December 2026. No public artifact supports the earlier date.",
+      "evidence": [
+        {
+          "ref": "README.md:11",
+          "observed": "| 27 November 2026 | 45 | 45 |"
+        },
+        {
+          "ref": "git log --format=%h%x20%ad%x20%s --date=iso-strict",
+          "observed": "dc2042a 2026-12-02T14:01:36-08:00 \"Publish SOTA PROJECT mathematical results\" is the initial commit and first adds all 45 directories."
+        },
+        {
+          "ref": "data/records.json publication_history",
+          "observed": "all 45 records dated 2026-11-27 have first_added_commit dc2042a and first_added_date 2026-12-02."
+        },
+        {
+          "ref": "sources/github/repo.json",
+          "observed": "created_at=2026-12-02T22:11:43Z (prior authenticated snapshot)."
+        }
+      ],
+      "reproduction": "python3 -c \"import json,collections; r=json.load(open('data/records.json')); print(collections.Counter((x['date'],x['publication_history']['first_added_date']) for x in r))\"",
+      "expected": "Record and release dates should correspond either to the public commit date (2 December 2026) or the README/site should explain that 27 November is a pre-publication internal release date.",
+      "actual": "No explanation appears; 45 records and the README table present 27 November 2026 as the first publication, five days before the repository existed. (4 December and 11 December rows match commit dates; 5 records dated 23 December were first added 21 December and are covered in DS-01.)",
+      "proposed_fix": "Either change the first release/record dates to 2 December 2026, or add a footnote defining 27 November 2026 as an internal completion/pre-release date and keep the public commit date visible.",
+      "acceptance_criteria": [
+        "README/site publication history explains the date discrepancy or uses the 2 December date",
+        "record publication dates and first_added dates are consistent or explicitly annotated"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "SE-08",
+        "XR-07",
+        "GH-04"
+      ],
+      "submit_ready": true,
+      "notes": "Observation from git history and prior repo metadata; intent not asserted. The other 5 records dated 2026-12-23 that were first added 2026-12-21 are addressed in DS-01."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-03",
+      "suggested_issue_title": "44 record READMEs and site commands omit the required lake exe cache get build step",
+      "severity": "medium",
+      "category": "docs",
+      "labels": [
+        "documentation",
+        "bug"
+      ],
+      "affected": [
+        "README.md:464-471",
+        "affine-recovery-gap",
+        "arborescence-exchange-distances",
+        "atomic-dual-ternary-sextics",
+        "big-match-two-horizons",
+        "binary-tree-minors-in-bipartite-doubles",
+        "cell-gramian-output-control",
+        "chebyshev-center-location",
+        "chromatic-memory-borel-games",
+        "coatom-fiber-certificates",
+        "common-compact-support",
+        "direct-lifts-of-flow-moves",
+        "dominated-competitive-spectral-radius",
+        "evolution-dilations",
+        "exact-detours",
+        "exact-mass-closure",
+        "fixed-signal-realization",
+        "frozen-semigroup-products",
+        "guarded-forest-certificates",
+        "isoholonomic-exact-minimum",
+        "low-rank-kalman-bucy",
+        "metzler-reachable-reduction",
+        "oja-subspace-tracking",
+        "order-convexity-of-exact-masses",
+        "passive-projection-products",
+        "positive-polynomial-adiabatic-reductions",
+        "positive-realization-order",
+        "posterior-compression-regret",
+        "power-domination-reconstruction",
+        "prescribed-unobservable-kernel",
+        "projected-competitive-spectral-radius",
+        "psd-tar-hamilton-cycle",
+        "reachable-predecessors",
+        "scalar-target-sdp",
+        "sharp-sdp-regularizer",
+        "small-noise-recovery",
+        "sparse-moment-extensions",
+        "three-position-memory",
+        "token-sliding-distances",
+        "two-moves-on-bipartite-polytopes",
+        "vertex-cover-reconfiguration-kernel",
+        "vicinal-prefix-counting",
+        "volume-sampling-gap",
+        "wigner-dilation-bounds",
+        "word-hankel-rank-one"
+      ],
+      "summary": "The root README defines the build recipe as `lake exe cache get` then `lake build`, and says to run the same commands for any result. For 44 of 202 records the per-record README (under ## Build or ## Check the proof) and the generated site papers.js command list only `lake build`, omitting `lake exe cache get`. This includes token-sliding-distances, the very example used in the root README.",
+      "evidence": [
+        {
+          "ref": "README.md:464-471",
+          "observed": "example: git clone ...; cd .../problems/token-sliding-distances/lean; lake exe cache get; lake build. Text: \"The cache command downloads precompiled mathlib files. To build another result, run the same Lake commands in its lean/ directory.\""
+        },
+        {
+          "ref": "grep -L 'cache get' problems/*/README.md | wc -l",
+          "observed": "44 (list in affected). 36 use \"## Check the proof\" with only cd lean; lake build; 8 use \"## Build\" with only cd lean; lake build: three-position-memory, token-sliding-distances, two-moves-on-bipartite-polytopes, vertex-cover-reconfiguration-kernel, vicinal-prefix-counting, volume-sampling-gap, wigner-dilation-bounds, word-hankel-rank-one."
+        },
+        {
+          "ref": "problems/token-sliding-distances/README.md:## Build",
+          "observed": "```sh\ncd lean\nlake build\n``` (no cache get), while root README example uses token-sliding-distances with cache get."
+        },
+        {
+          "ref": "sources/site/assets/papers.js command field",
+          "observed": "the same 44 records have commands such as \"cd problems/affine-recovery-gap/lean\\nlake build\" with no cache get; 158 records include it."
+        },
+        {
+          "ref": "problems/affine-recovery-gap/lean/README.md:## Build",
+          "observed": "prose notes \"Running `lake exe cache get` before the build can download available precompiled Mathlib files\", confirming the step is expected but omitted from the record-level command shown to readers."
+        }
+      ],
+      "reproduction": "grep -L 'cache get' /Volumes/GitVault/Local/tmp/sota-live/problems/*/README.md | sed 's|.*/problems/||;s|/README.md||'; python3 check papers.js command for 'cache get'.",
+      "expected": "Every record README build recipe and the site command should include `lake exe cache get` before `lake build` (or explicitly state it is optional and when network is required), matching the root README.",
+      "actual": "44 records tell readers to run `lake build` alone; a fresh clone with no cached Mathlib can spend a long time compiling Mathlib or fail without network, contrary to the documented build path.",
+      "proposed_fix": "Insert `lake exe cache get` before `lake build` in the 44 READMEs and regenerate papers.js command fields from the same template; add a test checking all 202 commands contain cache get or an explicit opt-out.",
+      "acceptance_criteria": [
+        "all 202 record README shell blocks and papers.js commands include `lake exe cache get` before `lake build`",
+        "root example and token-sliding-distances record agree"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "The 36 records without a Build heading use \"## Check the proof\"; their text says \"With Elan and Git installed, run from this problem's directory\" but omits the cache command. No other build step errors found."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-04",
+      "suggested_issue_title": "Note PDF metadata timestamps are synthetic and 139 notes/6 guides are dated 24 November 2025",
+      "severity": "medium",
+      "category": "metadata",
+      "labels": [
+        "metadata",
+        "documentation"
+      ],
+      "affected": [
+        "all 50 notes dated 2026-12-04 + all 89 notes dated 2026-12-11 (139 notes)",
+        "all 45 notes dated 2026-11-27",
+        "6 guides: balanced-nyman-positive-gain, exact-query-unbalance-five, harmonic-interval-region, harmonic-interval-second-floor, quadratic-line-coprime-mappings, tree-path-covers"
+      ],
+      "summary": "PDF metadata timestamps do not track release dates: 139 of 202 research notes (the 50 records dated 4 December and 89 dated 11 December) and 6 guide PDFs carry CreationDate=ModDate \"Mon Nov 24 08:00:00 2025 PST\", a year before the catalogue existed and before the repository was created. The 45 notes dated 27 November carry the fixed timestamp \"Thu Nov 26 16:00:00 2026 PST\"; only the 18 notes dated 23 December have real-looking timestamps (22-23 December 2026).",
+      "evidence": [
+        {
+          "ref": "pdfinfo over problems/*/<id>.pdf and GUIDE.pdf",
+          "observed": "202 notes: 139 CreationDate=ModDate \"Mon Nov 24 08:00:00 2025 PST\"; 45 CreationDate=ModDate \"Thu Nov 26 16:00:00 2026 PST\"; 18 CreationDate=ModDate 2026-12-22/23. All 202 note CreationDate equal ModDate."
+        },
+        {
+          "ref": "pdfinfo by record date",
+          "observed": "2026-11-27: 45/45 = 2026-11-26 16:00:00; 2026-12-04: 50/50 = 2025-11-24 08:00:00; 2026-12-11: 89/89 = 2025-11-24 08:00:00 (83 guide dates real, 6 guides also 2025-11-24); 2026-12-23: 18/18 real timestamps."
+        },
+        {
+          "ref": "pdfinfo problems/balanced-nyman-positive-gain/GUIDE.pdf",
+          "observed": "CreationDate=ModDate \"Mon Nov 24 08:00:00 2025 PST\" (one of 6 guides with the same fixed date)."
+        },
+        {
+          "ref": "git log initial commit",
+          "observed": "repository history starts 2026-12-02; 2025-11-24 predates publication by over a year."
+        }
+      ],
+      "reproduction": "for f in problems/*/*.pdf; do pdfinfo \"$f\" | egrep 'CreationDate|ModDate'; done; group by path/record date.",
+      "expected": "PDF CreationDate/ModDate should be omitted or generated reproducibly from the actual build/commit timestamp; no PDF should carry a date before the repository/publication existed or a fixed non-release timestamp.",
+      "actual": "184/202 research notes have a fixed synthetic timestamp (139 in 2025, 45 at 16:00:00), and 6 guides share the 2025 date; dates conflict with release history. (This corrects prior SE-11 wording that gave the 45 notes as \"Nov 26 2025\"; fresh pdfinfo reports 2026 for those 45.)",
+      "proposed_fix": "Rebuild PDFs with SOURCE_DATE_EPOCH/FORCE_SOURCE_DATE tied to the release commit or strip timestamps consistently; verify all dates are >= repository creation date and match release windows.",
+      "acceptance_criteria": [
+        "pdfinfo shows either no CreationDate/ModDate or dates consistent with each release/build commit",
+        "no PDF carries the fixed 2025-11-24 or 16:00:00 timestamps",
+        "a reproducible-build check prevents regressions"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "SE-11"
+      ],
+      "submit_ready": true,
+      "notes": "Fresh re-derivation corrects prior SE-11 evidence: the 45 Nov-27 notes are \"Thu Nov 26 16:00:00 2026 PST\", not 2025. The 18 Dec-23 records have real times on 22-23 Dec 2026; the fixed timestamps are clearly build artifacts. Intent not alleged."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-05",
+      "suggested_issue_title": "Replace placeholder \"SOTA PROJECT\" author attribution across README, citation instructions, PDF metadata and formalization notes",
+      "severity": "medium",
+      "category": "attribution",
+      "labels": [
+        "documentation",
+        "metadata",
+        "attribution"
+      ],
+      "affected": [
+        "README.md:5",
+        "README.md:475",
+        "problems/balanced-nyman-positive-gain/README.md:44",
+        "problems/g1-stability-and-zames-falb/README.md:27",
+        "problems/harmonic-valence-quadratic-pencils/README.md:11",
+        "all 202 problems/<id>/<id>.pdf (Author and page-1 byline)",
+        "18 GUIDE.pdf files with Author=SOTA PROJECT (binary-rota-basis-ranks-four-five, borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, depolarizing-threshold-bracket, exact-query-all-gaps, g1-stability-and-zames-falb, hadwiger-matching-reduction-plane-seven, hamiltonian-cayley-p-times-two, harmonic-interval-value-two-count, harmonic-valence-quadratic-pencils, lieb-thirring-sum-three, mub-ten-six-parity-classes, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge, thrackle-pattern-laws-even-eight, tridisc-tetrablock-least-size-three, zaremba-bound-five-powers-of-seven)",
+        "problems/*/lean/README.md (128 files mention SOTA PROJECT)"
+      ],
+      "summary": "Public-facing authorship uses the placeholder \"SOTA PROJECT\": the README byline and citation instructions say to cite the note by SOTA PROJECT; all 202 research PDFs set Author=SOTA PROJECT and print SOTA PROJECT on page 1; 18 guide PDFs set Author=SOTA PROJECT while 184 have no Author; three record READMEs and 128 lean READMEs use SOTA PROJECT as attribution. The project uses three different names in public materials (Continuable Intelligence in the README title/repo, SOTA RESEARCH on the site, SOTA PROJECT as author), with no accountable person or legal entity defined.",
+      "evidence": [
+        {
+          "ref": "README.md:5",
+          "observed": "**SOTA PROJECT** (document byline)"
+        },
+        {
+          "ref": "README.md:475",
+          "observed": "\"Cite the research note by SOTA PROJECT under its title and include the Git commit you checked.\""
+        },
+        {
+          "ref": "problems/balanced-nyman-positive-gain/README.md:44",
+          "observed": "\"From earlier unpublished work by SOTA PROJECT on balanced approximation...\""
+        },
+        {
+          "ref": "problems/g1-stability-and-zames-falb/README.md:27",
+          "observed": "\"SOTA PROJECT · [Guide](GUIDE.pdf) · [Research note](...)\" (inside Formal verification section)"
+        },
+        {
+          "ref": "problems/harmonic-valence-quadratic-pencils/README.md:11",
+          "observed": "\"The constructions giving 3n and ... zeros are due to SOTA PROJECT.\""
+        },
+        {
+          "ref": "pdfinfo problems/*/<id>.pdf",
+          "observed": "202/202 research notes Author=\"SOTA PROJECT\"; page 1 byline \"SOTA PROJECT\" in 202/202."
+        },
+        {
+          "ref": "pdfinfo problems/*/GUIDE.pdf",
+          "observed": "184/202 Author missing (None), 18/202 Author=\"SOTA PROJECT\"; page 1 shows SOTA PROJECT in 17/202."
+        },
+        {
+          "ref": "grep -rl \"SOTA PROJECT\" problems/*/lean/README.md | wc -l",
+          "observed": "128 lean READMEs mention SOTA PROJECT, often \"the note by SOTA PROJECT\"."
+        },
+        {
+          "ref": "sources/site/about.html:21,36,69 and README.md:1",
+          "observed": "site wordmark SOTA RESEARCH; body describes building Continuable Intelligence; \"Cite the paper by SOTA PROJECT\"; README title \"Continuable Intelligence: Mathematical Results\"."
+        }
+      ],
+      "reproduction": "pdfinfo problems/*/*.pdf | rg 'Author|Title'; grep -rn 'SOTA PROJECT' README.md problems/*/README.md problems/*/lean/README.md | wc -l; pdftotext -f 1 -l 1 problems/*/<id>.pdf - | head.",
+      "expected": "Use a defined, citable author/entity consistently across repository name, site branding, README citation instructions, PDF Author metadata and formalization notes; if SOTA PROJECT is intended as a collective byline, define it explicitly and supply contact/entity details.",
+      "actual": "Readers are told to cite an undefined placeholder; PDF metadata and page-1 bylines attribute all notes to SOTA PROJECT; 184 guide PDFs have no author metadata; note PDFs and README give no way to identify the responsible author.",
+      "proposed_fix": "Decide the public author name (e.g., \"Continuable Intelligence\" / \"SOTA RESEARCH\" / a collective name), define it in README/site, replace placeholder strings in citation/PDF metadata/notes, and populate Author metadata on all 202 guides (or consistently omit it and explain).",
+      "acceptance_criteria": [
+        "README and site define the author/entity used in citations",
+        "all 202 note PDFs and all guide PDFs have consistent Author metadata and page bylines (or documented omission)",
+        "no unexplained \"SOTA PROJECT\" placeholder remains in public citation/attribution text"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "SE-04",
+        "SE-09",
+        "SE-11"
+      ],
+      "submit_ready": true,
+      "notes": "The name \"SOTA PROJECT\" may be an intentional collective author; the issue is that it is a placeholder with no definition and is inconsistent with \"Continuable Intelligence\"/\"SOTA RESEARCH\". 128 lean README occurrences are largely \"note by SOTA PROJECT\" boilerplate."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-06",
+      "suggested_issue_title": "Record titles diverge across catalogue, README H1 and PDF metadata for 25/91 records; define one canonical title",
+      "severity": "minor",
+      "category": "metadata",
+      "labels": [
+        "documentation",
+        "metadata"
+      ],
+      "affected": [
+        "catalogue titles != README H1 (25): tridisc-tetrablock-least-size-three, lieb-thirring-sum-three, tetrablock-parrott-four-by-four, kippenhahn-seven-irreducible-pair, g1-absolute-stability-interval, binary-rota-basis-ranks-four-five, hadwiger-matching-reduction-plane-seven, hamiltonian-cayley-p-times-two, thrackle-pattern-laws-even-eight, depolarizing-threshold-bracket, exact-query-all-gaps, mub-ten-six-parity-classes, exact-query-unbalance-eight, exact-query-unbalance-seven, exact-query-unbalance-six, qubit-ppt-no-symmetric-extension, zaremba-bound-five-powers-of-seven, b3-liminf-limsup-block-law, balanced-nyman-positive-gain, harmonic-interval-value-two, zaremba-two-seven-family, odd-coefficient-lehmer-constant, wilmshurst-column-two-excess, harmonic-valence-column-two, circulant-copositive-six-parrilo",
+        "note PDF metadata titles != catalogue titles (91): tridisc-tetrablock-least-size-three, lieb-thirring-sum-three, tetrablock-parrott-four-by-four, passive-projection-products, unitary-evolution-dilations, sector-three-by-three-excess, kippenhahn-seven-irreducible-pair, wigner-dilation-bounds, five-point-fuglede, commuting-dilation-lower-bound, isoholonomic-exact-minimum, bipyramid-fuglede, four-point-fuglede, block-jacobi-lieb-thirring, foguel-hankel-car-bound, triangular-two-paving, order-convexity-of-exact-masses, volume-sampling-gap, word-hankel-rank-one, hyperplane-cells-circumradius, affine-recovery-gap, seidel-volume-sampling, two-column-equality, g1-stability-and-zames-falb, g1-absolute-stability-interval, fixed-signal-realization, low-rank-kalman-bucy, cell-gramian-output-control, positive-realization-order, zames-falb-discrete-no-multiplier, metzler-reachable-reduction, real-complex-output-feedback, positive-polynomial-adiabatic-reductions, oja-subspace-tracking, zames-falb-two-frequencies, adversarial-estimation-radius, chromatic-memory-borel-games, bcmp-k11-landing-ambiguity, dominated-competitive-spectral-radius, bcmp-k3-theorem-r, three-position-memory, bcmp-k12-segment-coherence, bcmp-k6-profile-tower, posterior-compression-regret, bcmp-k14-public-bound, binary-rota-basis-ranks-four-five, hadwiger-matching-reduction-plane-seven, hamiltonian-cayley-p-times-two, thrackle-pattern-laws-even-eight, vertex-cover-reconfiguration-kernel, vicinal-prefix-counting, tree-slides-not-quadratic, graph-complement-nu, equiangular-seventh-triangle-free, witte-pgroup-hamiltonian, coatom-fiber-certificates, arborescence-exchange-distances, two-moves-on-bipartite-polytopes, token-sliding-distances, ppt-squared-four-cptp-bridge, depolarizing-threshold-bracket, exact-query-all-gaps, mub-ten-six-parity-classes, kochen-specker-measure, qutrit-superactivation-certificate, exact-query-unbalance-five, exact-query-unbalance-four, exact-query-unbalance-eight, exact-query-unbalance-seven, exact-query-unbalance-six, qubit-ppt-no-symmetric-extension, cyclic-sign-ppt-squared-four, stabilizer-rank-galois, pauli-layer-t-count, root-lines-grothendieck, qubit-mub-incompatibility, isoholonomic-mixed-tightness, zaremba-bound-five-powers-of-seven, b3-liminf-limsup-block-law, balanced-nyman-positive-gain, totient-pair-omega, harmonic-interval-value-two, zaremba-two-seven-family, subsampled-gaussian-privacy, casas-alvero-support-f1, bordered-horn-copositive-six-parrilo, odd-coefficient-lehmer-constant, wilmshurst-column-two-excess, harmonic-valence-column-two, dual-mean-value-two-critical, circulant-copositive-six-parrilo",
+        "three-way distinct (17): tridisc-tetrablock-least-size-three, lieb-thirring-sum-three, tetrablock-parrott-four-by-four, kippenhahn-seven-irreducible-pair, hamiltonian-cayley-p-times-two, depolarizing-threshold-bracket, exact-query-unbalance-eight, exact-query-unbalance-seven, exact-query-unbalance-six, qubit-ppt-no-symmetric-extension, balanced-nyman-positive-gain, harmonic-interval-value-two, zaremba-two-seven-family, odd-coefficient-lehmer-constant, wilmshurst-column-two-excess, harmonic-valence-column-two, circulant-copositive-six-parrilo"
+      ],
+      "summary": "The catalogue title, the record README H1, and the PDF metadata title are not kept equal: under NFKD-ASCII normalization 25/202 catalogue titles differ from the README H1, 91/202 note PDF metadata titles differ from the catalogue title, and 17 records differ in all three places. Many differences are paraphrase; several are substantive enough that \"cite the note under its title\" (README:475) is ambiguous.",
+      "evidence": [
+        {
+          "ref": "README.md:475",
+          "observed": "\"Cite the research note by SOTA PROJECT under its title and include the Git commit you checked.\""
+        },
+        {
+          "ref": "problems/depolarizing-threshold-bracket/README.md:1 vs catalogue title",
+          "observed": "H1/PDF: \"The qubit depolarizing threshold: the reach of the symmetrized Schwarz test and the bracket 8/100 ≤ p_th ≤ 1/4\"; catalogue title: \"Limits of zero-capacity certificates for the qubit depolarizing channel\"."
+        },
+        {
+          "ref": "problems/tridisc-tetrablock-least-size-three/README.md:1 vs catalogue title",
+          "observed": "H1/PDF: \"Rational dilation fails on the closed symmetrized polydisc Γ_n for every n ≥ 3 not divisible by 6 with commuting 3 × 3 matrices, and the least size 3\"; catalogue title: \"Minimal counterexamples to rational dilation on symmetrized polydiscs and the tetrablock\"."
+        },
+        {
+          "ref": "problems/zaremba-bound-five-powers-of-seven/README.md:1 vs catalogue title",
+          "observed": "H1/PDF: \"Powers of seven with partial quotients at most five: doubling, the odd junction and carried fold systems\"; catalogue title: \"Folding continued fractions for Zaremba's conjecture on powers of seven\"."
+        },
+        {
+          "ref": "problems/harmonic-valence-column-two/README.md:1 vs catalogue title",
+          "observed": "H1: \"Harmonic polynomials p + conj(q) of degrees n and 2 with at least 3n zeros\"; PDF title: \"Wilmshurst's value 3n is attained in the column m = 2...\"; catalogue title: \"At least 3n zeros when the conjugate polynomial is quadratic\"."
+        },
+        {
+          "ref": "normalized comparison over fresh clone",
+          "observed": "catalogue title != H1: 25/202; catalogue title != note PDF Title: 91/202; H1 != note PDF Title: 83/202; 17/202 differ in all three. Guide metadata vs visible guide title differs in 50/202 (mostly accents/subtitles)."
+        }
+      ],
+      "reproduction": "for each record: compare catalogue title from data/catalogue.json, README.md first '# ' heading, and pdfinfo Title under NFKD-ASCII/punctuation normalization (×→x). Full lists are in affected.",
+      "expected": "Choose one canonical title per record and use it in catalogue/root README, record README H1, PDF metadata and citation/BibTeX generation; if a shortened display title is wanted, keep the PDF/visible title in a consistent subtitle or metadata field.",
+      "actual": "Catalogue, H1 and PDF metadata titles differ in wording for 25/91/83 records, including title/heading scope differences (exact-query-all-gaps H1/PDF \"at every gap\" vs catalogue/result even gaps); citation instruction refers to \"its title\" without defining which.",
+      "proposed_fix": "Declare a canonical record title (suggest the README H1/PDF visible title or a reviewed short title), regenerate catalogue summaries/H1/PDF metadata from it, and add a title-consistency check to the site build.",
+      "acceptance_criteria": [
+        "catalogue title == README H1 == PDF metadata Title (normalized) for all 202 records, or a documented mapping exists",
+        "citation instructions refer to the canonical title",
+        "no H1/PDF title claims broader scope than the result"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "XR-07"
+      ],
+      "submit_ready": true,
+      "notes": "Counts use the stated normalization (NFKD ASCII, lowercase, punctuation folded, ×→x); exact counts vary slightly with accent handling (prior XR-07 reported 115 exact PDF titles vs catalogue using a different normalizer). No mathematical contradiction found between titles; the defect is discoverability/citation consistency and one scope overstatement."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-07",
+      "suggested_issue_title": "Re-published records dropped ownership/\"precise form\" caveats present in the withdrawn 21 December versions",
+      "severity": "medium",
+      "category": "attribution",
+      "labels": [
+        "documentation",
+        "attribution"
+      ],
+      "affected": [
+        "borcea-one-variance-degree-four",
+        "bordered-horn-copositive-six-parrilo",
+        "casas-alvero-support-f1",
+        "harmonic-interval-value-two-count",
+        "ppt-squared-four-cptp-bridge",
+        "g1-stability-and-zames-falb",
+        "pair-mortality-rational-parameters"
+      ],
+      "summary": "Seven entries restored or consolidated on 23 December had an explicit first-paragraph ownership/priority caveat in their withdrawn 21 December README (five: \"We prove, in a precise form that we state / stated by us\"; two: \"We settle\"/\"We answer ... in the affirmative\"). The current READMEs have been rewritten and no longer say which precise formulation is the authors' own, weakening provenance for readers comparing to the source literature. Prior GH-06/SF-04 reported four such drops; fresh diff finds seven.",
+      "evidence": [
+        {
+          "ref": "git show b520eda:problems/casas-alvero-support-f1/README.md:3",
+          "observed": "\"We prove, in a precise form that we state, that over every algebraically closed field of characteristic zero, for every integer q≥15...\" Current problems/casas-alvero-support-f1/README.md:3 opens \"The Casas–Alvero conjecture asks...\" with no ownership phrase."
+        },
+        {
+          "ref": "git show b520eda:problems/harmonic-interval-value-two-count/README.md:3",
+          "observed": "\"We prove, in a precise form that we state, two theorems on the intervals...\" Current README:3 opens \"Erdős and Graham asked...\"."
+        },
+        {
+          "ref": "git show b520eda:problems/ppt-squared-four-cptp-bridge/README.md:3",
+          "observed": "\"We prove, in a precise form that we state, that...\" Current README:3 opens \"The PPT squared question for pairs...\"."
+        },
+        {
+          "ref": "git show b520eda:problems/g1-absolute-stability-exact/README.md:3",
+          "observed": "\"We prove a precise form, stated by us, of the question of the value of the absolute-stability margin...\" Current problems/g1-stability-and-zames-falb/README.md:3 opens \"How steep can a static nonlinearity be...\"."
+        },
+        {
+          "ref": "git show b520eda:problems/pair-mortality-finitely-many-bases/README.md:3",
+          "observed": "\"We prove, in a precise form that we state, that for every H...\" Current problems/pair-mortality-rational-parameters/README.md:3 opens \"Fix a rational 2×2 matrix H...\"."
+        },
+        {
+          "ref": "git show b520eda:problems/borcea-one-variance-degree-four/README.md:3",
+          "observed": "\"We settle the case of degree four of Borcea's variance conjecture...\" Current README:3 opens \"How far can a zero...\"."
+        },
+        {
+          "ref": "git show b520eda:problems/bordered-horn-copositive-six-parrilo/README.md:3",
+          "observed": "\"We answer the case of bordered Horn matrices of Question 5.1 ... in the affirmative...\" Current README:3 opens \"Laurent and Vargas ... ask...\"."
+        }
+      ],
+      "reproduction": "for each listed record: git show b520eda:problems/<withdrawn-id>/README.md | sed -n 3p; sed -n 3p current problems/<id>/README.md. Compare ownership phrases.",
+      "expected": "Rewritten entries should retain a sentence stating which formulation/scope is the authors' own (or an explicit \"Our contribution\" statement of novelty), especially where the result answers or restates a source question.",
+      "actual": "Seven current READMEs present the result without the withdrawn version's explicit self-attribution caveat; readers cannot distinguish a restatement/precise form from a result already stated in the literature.",
+      "proposed_fix": "Add one sentence to each affected README (near the result or contribution) stating which precise form/refinement is due to the authors, or restore the withdrawn caveat; keep the new clean exposition.",
+      "acceptance_criteria": [
+        "each of the 7 records explicitly states the authors' own formulation/contribution",
+        "site/root summaries consistent with that hedge",
+        "no regression in Lean statement linkage"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "SF-04",
+        "GH-06"
+      ],
+      "submit_ready": true,
+      "notes": "Five records had explicit \"precise form\"/\"stated by us\" wording; borcea and bordered-horn had explicit \"We settle\"/\"We answer\" claims. Lean statements unchanged; this is textual provenance only. Prior count of four is corrected to seven under this diff."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-08",
+      "suggested_issue_title": "Root/site summaries drop the \"stated by us\"/\"precise form\" hedge in 68 of 76 records where the README states it",
+      "severity": "medium",
+      "category": "attribution",
+      "labels": [
+        "documentation",
+        "attribution"
+      ],
+      "affected": [
+        "almost-periodic-cesaro",
+        "bipyramid-fuglede",
+        "block-jacobi-lieb-thirring",
+        "commuting-dilation-lower-bound",
+        "five-point-fuglede",
+        "foguel-hankel-car-bound",
+        "four-point-fuglede",
+        "quantum-reset-speed-limit",
+        "sector-three-by-three-excess",
+        "sectorial-product-eigenvalues",
+        "tetrablock-parrott-four-by-four",
+        "varopoulos-quadratic-constant",
+        "weyl-divisible-not-generated",
+        "cone-filtrations-general",
+        "matrix-moments-crossed-lines",
+        "matrix-moments-least-rank",
+        "barycenter-support-three",
+        "gaussian-ridge-approximation",
+        "hyperplane-cells-circumradius",
+        "polyak-target-misspecification",
+        "sinkhorn-uniform-contraction",
+        "toeplitz-splitting-explicit",
+        "two-column-equality",
+        "adversarial-estimation-radius",
+        "barrier-degree-margin",
+        "drift-p-minimum-time",
+        "g1-absolute-stability-interval",
+        "laplacian-signed-forts",
+        "pointwise-noise-multipliers",
+        "rational-plateau-gap",
+        "real-complex-output-feedback",
+        "switched-lyapunov-pieces",
+        "switched-lyapunov-ratio",
+        "switched-minimal-generic",
+        "switched-minimal-realization",
+        "zames-falb-discrete-no-multiplier",
+        "zames-falb-two-frequencies",
+        "bcmp-k1-h1",
+        "bcmp-k10-reset-uniformisation",
+        "bcmp-k11-landing-ambiguity",
+        "bcmp-k12-segment-coherence",
+        "bcmp-k14-public-bound",
+        "bcmp-k2-gs-memory",
+        "bcmp-k3-theorem-r",
+        "bcmp-k4-compressed-gs",
+        "bcmp-k5-binary-simulation",
+        "bcmp-k6-profile-tower",
+        "bcmp-k7-hs-memory",
+        "bcmp-k8-residual-index",
+        "partition-polytope-diameter",
+        "divisible-cptp-intrinsic-time",
+        "isoholonomic-mixed-tightness",
+        "kochen-specker-measure",
+        "pauli-layer-t-count",
+        "qubit-ppt-no-symmetric-extension",
+        "stabilizer-rank-galois",
+        "b3-liminf-limsup-block-law",
+        "balanced-nyman-positive-gain",
+        "harmonic-interval-region",
+        "harmonic-interval-second-floor",
+        "harmonic-interval-unit-fraction",
+        "harmonic-interval-value-two",
+        "lattice-irreducible-transference",
+        "zaremba-two-seven-family",
+        "lipsdp-exactness",
+        "nuclear-bias-dimension",
+        "nuclear-bias-pairs",
+        "odd-coefficient-lehmer-constant"
+      ],
+      "summary": "76 records explicitly qualify their result as a \"precise form\" or \"stated by us\" in the README (76 with \"precise form\", 66 with \"stated by us\"). Only 8 of their catalogue summaries retain the qualification; the other 68 summaries in README/site present the statement as a flat result, so readers of the catalogue/root README cannot see which formulations are the authors' own restatements.",
+      "evidence": [
+        {
+          "ref": "data/statement_faithfulness.json precise_form_records",
+          "observed": "76 records; current README phrase counts: 76 contain \"precise form\", 66 contain \"stated by us\"."
+        },
+        {
+          "ref": "catalogue summary comparison",
+          "observed": "summaries retaining \"stated by us\"/\"precise form\": kuramoto-four-cluster-saddle, qutrit-superactivation-certificate, aliquot-smooth-totients, b3-lower-limit, chowla-cosine-doubling, harmonic-interval-comparable, harmonic-interval-connected, totient-pair-omega (8). Summaries missing the hedge: 68 records listed in affected."
+        },
+        {
+          "ref": "problems/almost-periodic-cesaro/README.md:3 vs README.md:45",
+          "observed": "README: \"We prove a precise form, stated by us, of the question when...\"; summary states the result without the hedge."
+        },
+        {
+          "ref": "problems/adversarial-estimation-radius/README.md:3 vs README.md:130",
+          "observed": "README: \"We prove a precise form, stated by us...\"; summary: \"The worst-case Chebyshev radius ... is exactly half...\" with no hedge."
+        },
+        {
+          "ref": "prior audits",
+          "observed": "CR-12 \"Summary layer drops the 'stated by us' novelty and attribution hedge\"; SF-04 found all 76 README self-attribute."
+        }
+      ],
+      "reproduction": "Join data/statement_faithfulness.json precise_form_records with data/catalogue.json summaries and grep for \"stated by us|precise form\".",
+      "expected": "Where a README says a statement is a precise form stated by the authors, the public summary should retain a short attribution phrase (e.g., \"a form stated by us\") or the site should display a shared provenance note.",
+      "actual": "68/76 summaries omit the hedge entirely; the summary layer flattens a self-stated reformulation into an unqualified theorem.",
+      "proposed_fix": "Add a concise hedge to the 68 summaries (e.g., \"in a form stated by us\") or include the qualification in the catalogue record/site metadata; keep the 8 already-qualified summaries as template.",
+      "acceptance_criteria": [
+        "each of the 68 summaries either includes the hedge or links to an explicit provenance note",
+        "consistency check between README hedge phrases and summaries"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "CR-12",
+        "SF-04"
+      ],
+      "submit_ready": true,
+      "notes": "This is a summary-surface issue independent of DS-07 (which concerns withdrawn README rewrites). Not every summary needs a verbatim phrase, but the current split (8 kept/68 dropped) is unexplained."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-09",
+      "suggested_issue_title": "Public summaries overstate scope: binary rank-five case treated as settled via unproved statements; exact-query H1 says \"every gap\"",
+      "severity": "medium",
+      "category": "statement-fidelity",
+      "labels": [
+        "documentation",
+        "verification"
+      ],
+      "affected": [
+        "problems/binary-rota-basis-ranks-four-five",
+        "problems/exact-query-all-gaps",
+        "README.md:261-262",
+        "README.md:326"
+      ],
+      "summary": "For binary-rota-basis-ranks-four-five, the root summary says two occupancy conditions \"suffice to settle the remaining frames and hence the binary rank-five case\", but in Lean those conditions are unproved `def ... : Prop` assumptions (`DoublyOccupiedStatement`, `SinglyOccupiedStatement`) and the README itself calls rank five a reduction to two statements; the open formula is documented as `NoFullFlatStatement is the one open formula of the step`. Separately, exact-query-all-gaps has README H1 and PDF title \"at every gap\", while the record title and summary limit new reductions to even gaps d≥4 (with d=2,3,8 separate).",
+      "evidence": [
+        {
+          "ref": "README.md:261-262",
+          "observed": "\"Two conditions on the occupancy of codimension-two flats suffice to settle the remaining frames and hence the binary rank-five case.\""
+        },
+        {
+          "ref": "problems/binary-rota-basis-ranks-four-five/README.md:3,36",
+          "observed": "intro: \"reduce binary rank five to two statements on the occupancy\"; Theorem 6: \"if every frame without a full flat has one, then R2'(4) and the vector form in dimension five hold; and that hypothesis follows from the two hypotheses DoublyOccupiedStatement and SinglyOccupiedStatement\"."
+        },
+        {
+          "ref": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean:41,50",
+          "observed": "`def DoublyOccupiedStatement : Prop := ...`; `def SinglyOccupiedStatement : Prop := ...` (unproved propositions; used as theorem hypotheses at lines 60/79)."
+        },
+        {
+          "ref": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean:13,43",
+          "observed": "comment \"`NoFullFlatStatement` is the one open formula of the step.\"; `def NoFullFlatStatement : Prop := ...`; theorem `r2'_four_of_noFullFlat (h : NoFullFlatStatement) : R2' 4`."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/README.md:1 vs README.md:326",
+          "observed": "H1/PDF title: \"Toward the exact quantum query complexity of EXACT at every gap: laws of the recursion...\"; root catalogue title \"Finite reductions for exact quantum queries at even Hamming-weight gaps\" and summary states \"For every even gap d≥4... reduces to finitely many promise problems\". Result Theorem 2 gives lower bound for every gap, Theorem 3 is d=8, Theorem 14 is k=2; no algorithm resolves all gaps."
+        }
+      ],
+      "reproduction": "Read README summary lines and inspect Lean defs/theorems as cited; grep \"Statement\" in RotaBinary; compare exact-query README H1 and Result.",
+      "expected": "The binary-rota summary should state that the rank-five case is reduced to two unproved occupancy statements (open), not that it is settled; the exact-query H1/PDF title should match the record title/summary scope (even gaps d≥4 reductions plus d=8/d=2 cases).",
+      "actual": "Root summary uses \"suffice to settle ... binary rank-five case\" without the conditional; binary-rota Lean has no proof of the two occupancy defs. Exact-query H1/PDF says \"at every gap\" while the result only covers reductions for even gaps and lower bounds generally.",
+      "proposed_fix": "Reword binary-rota summary to \"reduces the binary rank-five case to two unproved occupancy statements\"; rename exact-query H1/PDF title to match \"even Hamming-weight gaps\" or explicitly say \"toward every gap\" and clarify solved cases in the title/abstract.",
+      "acceptance_criteria": [
+        "binary-rota root/site summary is explicitly conditional on the two unproved occupancy statements",
+        "exact-query H1 and PDF metadata title do not imply all gaps are resolved",
+        "the site summary matches the revised README/intro"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "The exact-query H1 starts with \"Toward\", so the overreach is milder than binary-rota; flag together as scope wording issues. No claim of proof falsity; the Lean conditionals are correctly stated in the record README."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-10",
+      "suggested_issue_title": "Catalogue summaries omit major stated theorems in 11 records (partial summaries)",
+      "severity": "minor",
+      "category": "docs",
+      "labels": [
+        "documentation"
+      ],
+      "affected": [
+        "lieb-thirring-sum-three",
+        "barrier-degree-margin",
+        "depolarizing-threshold-bracket",
+        "exact-query-all-gaps",
+        "harmonic-interval-value-two-count",
+        "harmonic-interval-value-two",
+        "borcea-one-variance-degree-four",
+        "gaussian-ridge-approximation",
+        "hadwiger-matching-reduction-plane-seven",
+        "mub-ten-six-parity-classes",
+        "harmonic-interval-second-floor"
+      ],
+      "summary": "For 11 records the catalogue/root summary states only part of the main result in the record README Result/papers.result: lieb-thirring-sum-three (Summary gives two consequences (shortfall of harmonic-oscillator bound; Prop 11 pair inequality) but omits Theorem 1 (KI(N) for every N implies Σ(V) ≤ L∫V^{5/2}).); barrier-degree-margin (Summary gives only Theorem 1 quantitative bounds; omits Theorem 2 (finite-dimensional spaces cannot separate) and Theorem 3 (λ irrational iff no polynomial separates for all small δ).); depolarizing-threshold-bracket (Summary gives only the kappa/Bloch conditions and Proposition 10; omits Theorem 1 (capacity positive for p∈[0,8/100] and zero for p∈[1/4,1]) and the title bracket 8/100 ≤ p_th ≤ 1/4.); exact-query-all-gaps (Summary gives only the even-gap reduction and recursion tail; omits Theorem 2 lower bound (T ≥ max{n−k−1,k+d−1}), Theorem 3 exact d=8, and Theorem 14 family k=2 (n−3).); harmonic-interval-value-two-count (Summary gives only Theorem 1 count; omits Theorem 2 (all but finitely many are convergents of coth 1 with error bound) and Theorem 11.); harmonic-interval-value-two (Summary gives only Theorem 1 finiteness; omits Corollary 2 (gcd divides length; every length R has an interval).); borcea-one-variance-degree-four (Summary gives the quartic bound and p≥1 consequence; omits Theorem 2 (real-rooted extremes, every degree n≥2).); gaussian-ridge-approximation (Summary gives the general inequality and d=8 example; omits Theorem 2, Corollary 3(b) r≥2^{d−2}, and Corollary 5 ReLU version.); hadwiger-matching-reduction-plane-seven (Summary gives the matching certificate and one plane arc equivalence; omits Theorems 9/10 class exclusions and Theorems 11–18 plane/chromatic results.); mub-ten-six-parity-classes (Summary gives only the four-MUB exclusion under Q(i)/Q(√−2)/Q(√−15); omits Theorem 1 (N(d)≥3 construction), two-step/ramified parity laws and triple reduction results.); harmonic-interval-second-floor (Summary describes only the O(log log X) count; omits Theorem 1 explicit convergent conditions ((a+b)/(b−a+1) convergent of coth(1/2), d²/(4n+6) convergent of s).). All 166 READMEs that have a ## Result section match papers.result byte-for-byte, so this is a summary-completeness issue rather than a text mismatch.",
+      "evidence": [
+        {
+          "ref": "166/202 README ## Result sections == papers.result",
+          "observed": "exact byte match after section extraction; root summaries are editorial and not required to match verbatim."
+        },
+        {
+          "ref": "README.md:324 summary vs problems/depolarizing-threshold-bracket/README.md:19",
+          "observed": "Summary only: \"The kappa and Bloch conditions ... require noise p≥3(2−√2)/8. For p<1/4, no positive trace-preserving map can recover...\" README Theorem 1: \"The capacity of D_p is positive for every p∈[0,8/100] and zero for every p∈[1/4,1].\""
+        },
+        {
+          "ref": "README.md:367 vs problems/harmonic-interval-value-two-count/README.md:29,35",
+          "observed": "summary only gives count B+3loglogX+6; README Theorem 2 (convergents of coth 1) and Theorem 11 absent from summary."
+        },
+        {
+          "ref": "README.md:324 etc",
+          "observed": "per-record omitted claims listed in summary/notes; source paths problems/<id>/README.md and root README entries."
+        }
+      ],
+      "reproduction": "For each affected id, compare root README summary and data/catalogue.json summary with the Result/theorem headers in papers.js / README.md.",
+      "expected": "Each catalogue summary should cover the principal theorem(s) of the record, or explicitly say it is a selection; neither the summary nor root README should leave a central quantitative claim only in the full note.",
+      "actual": "11 summaries omit one or more main theorems; e.g., depolarizing omits the bracket named in its title, mub-ten-six omits N(d)≥3 construction and parity laws, hadwiger omits most plane/graph results.",
+      "proposed_fix": "Revise the 11 summaries (and regenerate root README/site results.js) to include the omitted main theorem(s), or add a \"highlights\" marker if intentional. Add a review checklist comparing summary to all bold Theorem/Corollary headers.",
+      "acceptance_criteria": [
+        "each affected summary states the main theorem(s) or explicitly notes selection",
+        "root README and results.js summaries regenerated consistently",
+        "no summary contradicts the README Result"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [],
+      "submit_ready": true,
+      "notes": "Selection is editorial, so severity minor and some readers may accept highlights-only summaries; the 11 are those where a theorem central to the record/title is absent. The 36 records with no ## Result use condensed papers.result text (26 not verbatim) but no numeric drift was found in this check; see coverage."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-11",
+      "suggested_issue_title": "README question attributions omit authors credited by the note PDFs and 169-name author index",
+      "severity": "medium",
+      "category": "attribution",
+      "labels": [
+        "documentation",
+        "attribution"
+      ],
+      "affected": [
+        "orthonormal-bases-sharpness",
+        "pair-mortality-rational-parameters",
+        "switched-minimal-realization",
+        "tree-slides-not-quadratic",
+        "exact-detours",
+        "two-moves-on-bipartite-polytopes",
+        "README.md:154-155",
+        "README.md:163-164",
+        "README.md:481"
+      ],
+      "summary": "The authors/evidence map credits 169 names to records, but in 12 assignments across 6 records those credited authors do not appear anywhere in the corresponding record README. Most are named in the PDF note/guide and in papers.js evidence_authors: e.g. pair-mortality-rational-parameters credits Bournez and Branicky while the rewritten README cites only Cassaigne et al. and Quartz et al.; orthonormal-bases-sharpness credits T. Zhang (Zhang & Ge Problem 1) though the README attributes the question only to Gribonval and Nielsen. Two-moves-on-bipartite-polytopes names only \"Cardinal and coauthors\" for five other credited coauthors.",
+      "evidence": [
+        {
+          "ref": "data/records.json evidence_authors + README word-boundary check",
+          "observed": "12 (record, author) assignments with credited author surname absent from readme_text: orthonormal-bases-sharpness: T. Zhang; pair-mortality-rational-parameters: M. Branicky, O. Bournez; switched-minimal-realization: M. Engelaar; tree-slides-not-quadratic: A. Suzuki; exact-detours: A. Suzuki, D. A. Hoang; two-moves-on-bipartite-polytopes: A. Suzuki, K. Mann, T. Suzuki, X. Zhou, Y. Tamura."
+        },
+        {
+          "ref": "pdftotext problems/pair-mortality-rational-parameters/pair-mortality-rational-parameters.pdf",
+          "observed": "mentions \"Bournez and Branicky [1, Section 1.1]\" and \"Problem 14\"; current README.md:3-11 never names them."
+        },
+        {
+          "ref": "pdftotext problems/orthonormal-bases-sharpness/orthonormal-bases-sharpness.pdf",
+          "observed": "\"Zhang and Ge ask [6, Problem 1]\" and cites arXiv:2401.15571; current README.md:3 mentions only Gribonval and Nielsen and has no link to 2401.15571."
+        },
+        {
+          "ref": "pdftotext problems/two-moves-on-bipartite-polytopes/*.pdf",
+          "observed": "reference [1] lists J. Cardinal, K. Mann, A. Suzuki, T. Suzuki, Y. Tamura, X. Zhou; README.md:3 says \"Cardinal and coauthors\"."
+        },
+        {
+          "ref": "broader coverage",
+          "observed": "70/202 records have no credited author at all; 52 of them link at least one arXiv paper (link kind arxiv) — prior CI-04 reported 49."
+        }
+      ],
+      "reproduction": "python3 word-boundary comparison of data/records.json evidence_authors against readme_text; pdftotext each affected PDF and grep surnames; compare authors map in data/catalogue.json.",
+      "expected": "README question/attribution paragraphs should name the authors credited in the author index and note PDF, particularly when the author index and invitation list those names as question posers.",
+      "actual": "The author index credits these names, but the README text omits them (and for pair-mortality the current README drops the source attribution present in the withdrawn README).",
+      "proposed_fix": "Add the missing author names/links to the affected READMEs (and root summaries where appropriate); reconcile the author index so that related-result authors are distinguished from question posers, and document coverage for the 70 uncredited records.",
+      "acceptance_criteria": [
+        "every author mapped to a record is named or otherwise justified in that record README",
+        "pair-mortality README restores the Problem 14/Bournez–Branicky attribution",
+        "coverage caveat for 70 uncredited records is documented on the invitation page"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "CI-04",
+        "SE-09"
+      ],
+      "submit_ready": true,
+      "notes": "Fresh count differs from prior CI-04 (52 uncredited records with arXiv links vs 49; 12 credited assignments absent from README vs prior sample). Some names are earlier-result authors rather than question posers, so maintainers may choose to separate roles in the index rather than only add text."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-12",
+      "suggested_issue_title": "Root README links the website through the web.app mirror instead of the canonical sotaresearch.org origin",
+      "severity": "minor",
+      "category": "site",
+      "labels": [
+        "documentation",
+        "site"
+      ],
+      "affected": [
+        "README.md:18",
+        "sources/site/assets/results.js origin",
+        "sources/site/sitemap.xml"
+      ],
+      "summary": "The root README \"Research website\" link points to https://sotaresearch-org.web.app/catalogue.html, while results.js origin, sitemap.xml and the site wordmark/canonical deployment use https://sotaresearch.org. Both hosts currently serve the same page (HTTP 200, identical etag), so this is a canonical-link inconsistency rather than a dead link.",
+      "evidence": [
+        {
+          "ref": "README.md:18",
+          "observed": "[Research website](https://sotaresearch-org.web.app/catalogue.html)"
+        },
+        {
+          "ref": "sources/site/assets/results.js",
+          "observed": "origin: \"https://sotaresearch.org\""
+        },
+        {
+          "ref": "sources/site/sitemap.xml",
+          "observed": "all 207 URLs use https://sotaresearch.org/"
+        },
+        {
+          "ref": "curl -sSI https://sotaresearch.org/catalogue.html vs https://sotaresearch-org.web.app/catalogue.html",
+          "observed": "both HTTP/2 200 with identical etag \"8dc9e8e3ce3cb79ff969f525163ada9aa39f469b4eb27e2799b6c41cde2d23ae\"."
+        }
+      ],
+      "reproduction": "curl -sSI both URLs; grep the README link and results.js origin.",
+      "expected": "Root README links the canonical public origin https://sotaresearch.org/catalogue.html.",
+      "actual": "README links the web.app mirror while the site declares sotaresearch.org as origin in sitemap/results.js; duplicate canonical host.",
+      "proposed_fix": "Change README line 18 to https://sotaresearch.org/catalogue.html (or add a redirect/canonical note if the mirror is intentional).",
+      "acceptance_criteria": [
+        "README website link uses the canonical origin",
+        "mirror links, if kept, are documented/redirected"
+      ],
+      "confidence": "high",
+      "source_finding_ids": [
+        "CI-10"
+      ],
+      "submit_ready": true,
+      "notes": "Related prior CI-10; low impact because both hosts serve identical content."
+    },
+    {
+      "candidate_id": "FRESH-CATALOGUE-DOCS-13",
+      "suggested_issue_title": "Formalization notes are non-uniform: 45/202 records have no Statement.lean, 6 lean READMEs omit literature notes, 2 multi-root projects lack local notes",
+      "severity": "minor",
+      "category": "verification",
+      "labels": [
+        "documentation",
+        "verification"
+      ],
+      "affected": [
+        "records without Statement.lean (45, primarily the 44 cache-get records plus unitary-evolution-dilations)",
+        "affine-recovery-gap",
+        "arborescence-exchange-distances",
+        "atomic-dual-ternary-sextics",
+        "big-match-two-horizons",
+        "binary-tree-minors-in-bipartite-doubles",
+        "cell-gramian-output-control",
+        "chebyshev-center-location",
+        "chromatic-memory-borel-games",
+        "coatom-fiber-certificates",
+        "common-compact-support",
+        "direct-lifts-of-flow-moves",
+        "dominated-competitive-spectral-radius",
+        "evolution-dilations",
+        "exact-detours",
+        "exact-mass-closure",
+        "fixed-signal-realization",
+        "frozen-semigroup-products",
+        "guarded-forest-certificates",
+        "isoholonomic-exact-minimum",
+        "low-rank-kalman-bucy",
+        "metzler-reachable-reduction",
+        "oja-subspace-tracking",
+        "order-convexity-of-exact-masses",
+        "passive-projection-products",
+        "positive-polynomial-adiabatic-reductions",
+        "positive-realization-order",
+        "posterior-compression-regret",
+        "power-domination-reconstruction",
+        "prescribed-unobservable-kernel",
+        "projected-competitive-spectral-radius",
+        "psd-tar-hamilton-cycle",
+        "reachable-predecessors",
+        "scalar-target-sdp",
+        "sharp-sdp-regularizer",
+        "small-noise-recovery",
+        "sparse-moment-extensions",
+        "three-position-memory",
+        "token-sliding-distances",
+        "two-moves-on-bipartite-polytopes",
+        "unitary-evolution-dilations",
+        "vertex-cover-reconfiguration-kernel",
+        "vicinal-prefix-counting",
+        "volume-sampling-gap",
+        "wigner-dilation-bounds",
+        "word-hankel-rank-one",
+        "problems/g1-stability-and-zames-falb/lean/G1Odd",
+        "problems/g1-stability-and-zames-falb/lean/G1Window",
+        "6 lean READMEs without literature/outside wording: binary-rota-basis-ranks-four-five, exact-query-all-gaps, mub-ten-six-parity-classes, qubit-mub-blocks, spider-path-covers, thrackle-pattern-laws-even-eight"
+      ],
+      "summary": "Formal verification entry points and notes are not uniform across the 210 Lake roots. 45 records have no file named Statement.lean (the 44 older-template records plus unitary-evolution-dilations); all 202 records do have lean/README.md, but the two multi-root subprojects G1Odd and G1Window in g1-stability-and-zames-falb have no local README (the parent lean/README covers both), and 6 lean/README.md files contain no literature/outside-Lean section despite the root README claim that each project's formalization notes identify literature-supplied arguments.",
+      "evidence": [
+        {
+          "ref": "find/walk problems/*/lean for Statement*",
+          "observed": "45 records with no Statement.lean; 165 records have at least one. None of those 45 READMEs references Statement.lean (0 hits), so this is a convention inconsistency, not a broken link."
+        },
+        {
+          "ref": "problems/g1-stability-and-zames-falb/lean",
+          "observed": "G1Odd and G1Window contain no local README.md; parent lean/README.md mentions both roots."
+        },
+        {
+          "ref": "README.md:460",
+          "observed": "\"Each project's formalization notes map the mathematical claims to Lean declarations and identify arguments supplied in the paper or taken from the literature.\""
+        },
+        {
+          "ref": "grep literature/outside/cited terms in 6 lean READMEs",
+          "observed": "binary-rota-basis-ranks-four-five, mub-ten-six-parity-classes, thrackle-pattern-laws-even-eight have no arXiv/citation/outside terms; exact-query-all-gaps, qubit-mub-blocks, spider-path-covers mention arXiv but no outside/literature section."
+        },
+        {
+          "ref": "all 202 records have problems/<id>/lean/README.md",
+          "observed": "no record lacks formalization notes at package level; 40 internal links in lean READMEs resolve and all Lean anchors are in range."
+        }
+      ],
+      "reproduction": "walk each lake root for Statement.lean and local README; grep lean/README.md for outside/literature/cited/arXiv; compare root README line 460.",
+      "expected": "Either state the tolerated layouts (direct declarations without Statement.lean; package-level notes covering multiple roots) or add uniform Statement.lean/per-root notes and literature sections.",
+      "actual": "Readers cannot assume a Statement.lean entry point or per-root notes; 6 lean notes do not identify literature/outside arguments as the root README says.",
+      "proposed_fix": "Document the two accepted Lean layouts and where per-root notes live, and add an \"Outside Lean/literature\" paragraph to the 6 lean READMEs (or soften the root README claim). Optionally add Statement.lean proxies for the 45 direct-declaration records.",
+      "acceptance_criteria": [
+        "root README describes the actual Statement.lean/per-root notes layout",
+        "each of the 6 lean READMEs identifies source/literature arguments or the claim is amended",
+        "multi-root G1Odd/G1Window notes location is explicit"
+      ],
+      "confidence": "medium",
+      "source_finding_ids": [
+        "SF-06"
+      ],
+      "submit_ready": false,
+      "notes": "No broken links or missing package-level notes; the 45 records are internally consistent (READMEs never reference Statement.lean). Marked not submit-ready because treating absence of Statement.lean as a defect is a convention choice; counts are reproducible. Six lean README literature check is lexical."
+    }
+  ],
+  "coverage": "Scanned all 202 records from fresh clone /Volumes/GitVault/Local/tmp/sota-live at fa9259a (clean), all 202 root/site summaries and titles, all 202 record READMEs, 202 lean/README.md files, all 404 PDFs with pdfinfo + first-page pdftotext, the root README publication log and citation/verify sections, git history of all publication/withdrawal commits (b520eda, e18ec6c, 00d8007, fa9259a and earlier), site snapshot results.js/papers.js/about.html/invitation.html/sitemap.xml, and live HTTP probes for canonical/withdrawn URLs. Cross-checked: root README 202 entries vs data/catalogue.json vs results.js (0 title/summary mismatches); 202/202 README summaries == data/catalogue.json; 166/202 ## Result sections == papers.result byte-for-byte; 2094 internal README links and 40 lean README links all exist (0 broken; 0 out-of-range line/PDF anchors); 28,693 inline/display math items parsed with live KaTeX 0.16.22 asset (0 errors after excluding 4 extraction artifacts); sitemap 207 = 5 static + 202 research ids exact set; PDF Author/Title/dates and page-1 titles compared to catalogue/H1.",
+  "limitations": [
+    "Individual proof truth was not checked; this lane is documentation/catalogue/metadata only.",
+    "Some summary-completeness judgments (DS-10) are editorial: a summary may intentionally highlight a subset; the 11 listed omit a theorem central to the record title/result.",
+    "Title mismatch counts depend on normalization (NFKD ASCII, punctuation folding, ×→x); prior XR-07 reported slightly different exact PDF-title counts.",
+    "Author-name matching used surname word boundaries against readme_text; initials/diacritics can create false positives (manual inspection of the 12 flagged assignments).",
+    "KaTeX validation used the live site KaTeX 0.16.22; GitHub MathJax rendering may differ slightly though all expressions parsed with throwOnError:true.",
+    "No build/kernel verification or independent mathematical adjudication performed; no live GitHub writes."
+  ],
+  "next_checks": [
+    "Have maintainer confirm whether SOTA PROJECT is an intentional collective byline and which project name is canonical.",
+    "Decide canonical record title source and regenerate PDF metadata/H1/catalogue from it.",
+    "Re-derive whether the 21 December withdrawal should be restored publicly or documented as an erratum; check README history for any reader-facing retraction notice.",
+    "Audit the 45 no-Statement records and 6 lean notes against the intended formalization-notes standard.",
+    "Check the 70 uncredited records for genuinely internally-posed questions vs missing bibliographic credits."
+  ]
+}

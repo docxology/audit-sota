@@ -1,0 +1,875 @@
+{
+  "part": "rt-ci-lean",
+  "scope": "Independent red-team of the 44 assigned findings in github-history-ci (15), lean-verification (14), statement-faithfulness (6) and cross-result (9), re-derived against the fresh read-only clone /Volumes/GitVault/Local/tmp/sota-live (HEAD fa9259a13ae1a2f902e2bbe50e4909ff180f4154), sources/github/* (15 runs, 15 job sets, 7 logs, commit/repo snapshots), sources/site/*, red-team/live/* and live GitHub REST checks (repo, user, workflow runs). No target files were modified.",
+  "sources": [
+    "github-history-ci",
+    "lean-verification",
+    "statement-faithfulness",
+    "cross-result"
+  ],
+  "claims_checked": [
+    {
+      "finding_id": "GH-01",
+      "source": "github-history-ci",
+      "original_claim": "Release log is written before verification; three of four release commits have red or cancelled runs; only dc2042a run 1 succeeded 23 min after commit.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "README.md:11-14 four public rows 45/50/89/18; 00d8007 README row 10/194; fa9259a row 18/202.",
+        "workflow_runs.json: 46982714685 dc2042a workflow_dispatch success 2026-12-02T22:24:52Z (commit author 22:01:36Z); 47459124592 99d5fe0 push cancelled 2026-12-05T01:13:59Z; 48856044837 13e636e push cancelled 2026-12-11T20:04:34Z; 51430986641 00d8007 failure 2026-12-23T20:44:58Z; 51438228280 fa9259a cancelled 2026-12-24T08:28:57Z with group 1 ExactGapFamilyTwo unbuilt.",
+        "Later green runs: 47460104042 at 497661c success (99d5fe0..497661c changes only READMEs); 48877345746 at 7ee92fc success (44bdfc0 changed BThreeBlockLaw/Bounded.lean:13); 50927171072 at e7d8a14 success (Lean tree same as withdrawn b520eda); fa9259a 12/13 selected roots succeeded, 1 never built."
+      ],
+      "probe": "jq -r '.workflow_runs[]|[.id,.head_sha[0:7],.event,.conclusion,.created_at,.updated_at]|@tsv' sources/github/workflow_runs.json; git diff --name-only 99d5fe0 497661c; git diff --name-only 13e636e 7ee92fc; sed -n '11,14p' README.md",
+      "notes": "The three of four count refers to the four public release rows (4 Dec, 11 Dec, 23 Dec red/cancelled at release commit; 27 Nov green 23 min after commit). Counting the withdrawn 21 Dec release as a fifth event makes it four of five. Publication row was always committed before its own run completed."
+    },
+    {
+      "finding_id": "GH-02",
+      "source": "github-history-ci",
+      "original_claim": "ExactGapFamilyTwo has no successful build evidence at any commit while its README claims kernel checking.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "git log --all -- problems/exact-query-all-gaps/lean/ExactGapFamilyTwo returns only 00d8007 and 37cdde5.",
+        "jobs: 158923708889 (00d8007) failure 20:29:12→20:43:00 (13.8 min, exit 143); 158936341183 (7b4591f) cancelled 20:48:19→02:38:26 (350.1 min); 159134136944 (fa9259a) cancelled 02:38:52→08:28:57 (350.1 min).",
+        "run-51438228280.log:2639 Building ExactGapFamilyTwo.BasePackG5; :2667 Built ExactGapFamilyTwo.BasePackG5 (5096s); :2669 Building ExactGapFamilyTwo.BaseH4; no 'Built ExactGapFamilyTwo.BaseH4' in any captured log; BaseH4 wall 04:13:25→08:28:57 (255.5 min unfinished).",
+        "problems/exact-query-all-gaps/README.md:7 'Theorems proved here, each checked by the Lean kernel'."
+      ],
+      "probe": "jq -r '.jobs[]|[.id,.name,.conclusion,.started_at,.completed_at]|@tsv' sources/github/jobs/{51430986641,51434650475,51438228280}.json; grep -rn 'Built ExactGapFamilyTwo.BaseH4' sources/github/logs/ || echo NONE; git log --all -- problems/exact-query-all-gaps/lean/ExactGapFamilyTwo",
+      "notes": "5096s is Lean's reported build duration; elapsed wall time 02:46:18→04:13:25 is 87.1 min. Project did not exist before 00d8007, so the green 21 Dec run could not have built it."
+    },
+    {
+      "finding_id": "GH-03",
+      "source": "github-history-ci",
+      "original_claim": "Certificate swap silently disabled by invalid df flag at 00d8007.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "run-51430986641.log:1790 'df: invalid option -- M'; :1794 'Swap: 3.0Gi 0B 3.0Gi'; :1797 Building ExactGapFamilyTwo.BasePackG5.",
+        "git show 00d8007:.github/workflows/lean.yml:247 free_mib=$(df -PM ... | awk ...), no pipefail; awk exit statused 0 so bash continued; size negative so swap block skipped.",
+        "37cdde5 workflow diff adds set -o pipefail, df -Pk, /1024 conversion and min 32768 MiB fail-closed check.",
+        "run-51438228280.log:2632 Setting up swapspace version 1, size = 48 GiB; :2636 Swap: 50Gi."
+      ],
+      "probe": "grep -n 'invalid option\\|Swap:' sources/github/logs/run-51430986641.log; git show 00d8007:.github/workflows/lean.yml | grep -n -B3 -A12 'df '; git diff 00d8007 37cdde5 -- .github/workflows/lean.yml",
+      "notes": "The job later received a runner shutdown signal (exit 143 at 20:42:58); the finding does not claim the swap bug caused that shutdown, only that the swap setup was silently skipped."
+    },
+    {
+      "finding_id": "GH-04",
+      "source": "github-history-ci",
+      "original_claim": "The 21 December release and its withdrawal are erased from the public release log.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "README.md rows only 27 Nov 45, 4 Dec 50, 11 Dec 89, 23 Dec 18; git show e18ec6c -- README.md deletes '| 21 December 2026 | 13 | 197 |'.",
+        "sources/site/assets/results.js releases array has 4 entries (2026-11-27, 2026-12-04, 2026-12-11, 2026-12-23), none 2026-12-21; 202 records.",
+        "5 restored ids (borcea, bordered-horn, casas, harmonic-interval-value-two-count, ppt-squared) have site date 2026-12-23 though git first-add is b520eda (2026-12-21).",
+        "8 consolidated withdrawn ids absent from site: g1-absolute-stability-exact, g1-odd-zames-falb-threshold, g1-window-hierarchy-reaches-margin, column-two-pencil-separated-regime, lundberg-family-column-two-cap, pair-mortality-finitely-many-bases, pair-mortality-orbit-padic-trap; also old symmetrized-tridisc-parrott-four-by-four absent (9 withdrawn ids absent in total)."
+      ],
+      "probe": "python3 parse results.js and compare dates; git log --diff-filter=A --format=%cI -- problems/<old ids>; git show e18ec6c -- README.md",
+      "notes": "Finding's '8 consolidated withdrawn ids' is accurate; the restructured old tridisc id is a ninth absent withdrawn id. Withdrawal timing: b520eda 2026-12-21T21:56:17Z, run 10 green 2026-12-22T00:42:36Z, withdrawal e18ec6c 2026-12-22T03:32:39Z (5h36m after publish, 2h50m after green build)."
+    },
+    {
+      "finding_id": "GH-05",
+      "source": "github-history-ci",
+      "original_claim": "18 results published counts 9 re-releases of withdrawn entries as new results.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "git diff --diff-filter=A e18ec6c 00d8007: 10 bundles = 9 new (binary-rota-basis-ranks-four-five, depolarizing-threshold-bracket, exact-query-all-gaps, hadwiger-matching-reduction-plane-seven, hamiltonian-cayley-p-times-two, lieb-thirring-sum-three, mub-ten-six-parity-classes, thrackle-pattern-laws-even-eight, zaremba-bound-five-powers-of-seven) + tridisc-tetrablock-least-size-three.",
+        "git diff --diff-filter=A 7b4591f fa9259a: 8 bundles = 5 restorations + 3 consolidations (g1-stability-and-zames-falb, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters).",
+        "13 withdrawn bundles map to 9 returned entries: 5 restored, 7 in 3 consolidations, 1 restructured. Site has 18 records dated 2026-12-23 = 9 new + 9 re-releases."
+      ],
+      "probe": "git diff --name-only --diff-filter=A e18ec6c 00d8007 | awk -F/ '{print $2}' | sort -u; git diff --name-only --diff-filter=A 7b4591f fa9259a | awk -F/ '{print $2}' | sort -u; python3 parse results.js dates",
+      "notes": "Catalogue count 202 is correct; '18 results published' overstates novelty by 9 re-releases covering 13 withdrawn entries."
+    },
+    {
+      "finding_id": "GH-06",
+      "source": "github-history-ci",
+      "original_claim": "Re-published READMEs drop explicit self-scoping caveats (borcea, bordered-horn, casas, ppt-squared).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Re-published documentation drops explicit self-scoping caveats: borcea and bordered-horn lose the ownership sentences from lean/README.md (borcea:35,38; bordered-horn:25 at b520eda), while casas and ppt-squared lose 'We prove, in a precise form that we state' from their top-level READMEs (ppt also loses 'the statement below is ours' from Statement.lean docstring). Lean statement code is unchanged (comment/docstring-only edits in borcea, bordered-horn, ppt; no .lean edits in casas).",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "git grep -n 'restriction to degree four is ours' b520eda -- problems -> problems/borcea-one-variance-degree-four/lean/README.md:35; 'the restriction to real zeros and to an extreme zero is ours' -> same file:38; both removed at fa9259a.",
+        "git grep -n 'restriction to this family is ours' b520eda -- problems -> problems/bordered-horn-copositive-six-parrilo/lean/README.md:25 and Statement.lean:28 comment; lean/README line removed at fa9259a, Statement.lean comment remains.",
+        "git show b520eda:problems/casas-alvero-support-f1/README.md:3 'We prove, in a precise form that we state'; current README:3 'We give an independent Lean proof'; same switch for ppt-squared-four-cptp-bridge; ppt Statement.lean:11 old docstring 'the statement below is ours' replaced.",
+        "Blob diffs: borcea 2 .lean comment-only files; bordered-horn 2 .lean comment-only files; ppt 2 .lean comment-only files; casas 0 .lean changes."
+      ],
+      "probe": "git grep -n '<ownership phrases>' b520eda -- problems; git diff b520eda fa9259a -- problems/<id>/README.md problems/<id>/lean/README.md problems/<id>/lean/*.lean",
+      "notes": "Substance confirmed, but prior evidence mislabeled lean/README.md as README for borcea and bordered-horn. The top-level READMEs for those two never contained the quoted sentences; the drop is in formalization notes. For casas/ppt the caveats were in the top-level README (and ppt docstring)."
+    },
+    {
+      "finding_id": "GH-07",
+      "source": "github-history-ci",
+      "original_claim": "A vacuous count=0 success can become the verification base.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "run-50964215943.log: 'last verified commit on main: e7d8a14'; 'scope: 13 project(s) changed since e7d8a14'; no group lines; jobs 157333786994 plan success, 157333885421 build skipped; run 03:34:03Z→03:34:16Z (13s), conclusion success.",
+        "git diff --stat e7d8a14 e18ec6c: 13 bundles deleted, 0 files changed (deletion-only).",
+        "run-51430986641.log:135 and run-51438228280.log:144 both use 'last verified ancestor on main: e18ec6c6a430dd85026b8e6f919210b4a71fa3b7'.",
+        "workflow at fa9259a: verified = {inputs: project for project, inputs in inventory(base)}; base projects are trusted without checking the base run's build receipt."
+      ],
+      "probe": "sed -n '120,230p' sources/github/logs/run-50964215943.log; jq -r '.jobs[]|[.id,.name,.conclusion]|@tsv' sources/github/jobs/50964215943.json; git diff --stat e7d8a14 e18ec6c; sed -n '145,175p' .github/workflows/lean.yml",
+      "notes": "At e18ec6c the 184 remaining projects were genuinely built at 7ee92fc, so no wrong reuse occurred here; the mechanism would accept a deletion-only commit as the trust root. Run 12 and 15 then treat inventory(e18ec6c) as verified."
+    },
+    {
+      "finding_id": "GH-08",
+      "source": "github-history-ci",
+      "original_claim": "Recovery scans only failed runs, ignoring successful groups in cancelled runs; run 15 rebuilt 7 projects that succeeded at run 14 (inference).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "workflow_file_lean.yml:127 queries workflows/lean.yml/runs?event=push&status=failure only; :161-168 uses PREVIOUS_PUSH and finished_projects.",
+        "jobs/51434650475: Disover plan success; group 1 cancelled 20:48:19→02:38:26 (350.1 min); groups 2–5 success 2026-12-23T20:55–57Z.",
+        "Offline replay of the pinned workflow at 7b4591f (base e18ec6c, history e7d8a14/7ee92fc/dc2042a, run-12 recovered groups 2/4) gives 8 selected / 191 reused and groups: 1 ExactGapFamilyTwo; 2 thrackle; 3 zaremba; 4 HadwigerAndPlane, LiebThirringPair; 5 ExactQueryAllGaps, MubTenMaximum, tridisc.",
+        "run-51438228280.log:309-314 selected 13 including those 7 projects + ExactGapFamilyTwo + 5 changed at fa9259a; groups 2–5 all succeeded."
+      ],
+      "probe": "python3 replay of inventory/verified/group-balancing logic at 7b4591f (see rt-ci-lean.md); jq jobs/51434650475.json; grep 'Building 13\\|group ' sources/github/logs/run-51438228280.log",
+      "notes": "Prior finding marked the 7-project rebuild as inference from selected list and conclusions; exact offline replay of run 14's plan reproduces groups 2–5 as those 7 successes, strengthening it. No run-14 plan log was captured, so job-level success remains the direct receipt."
+    },
+    {
+      "finding_id": "GH-09",
+      "source": "github-history-ci",
+      "original_claim": "Single-account persona; account formerly alvovich; unsigned commits; no external review.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "git log --format='%ae': 14x 741586+continuable-intelligence@users.noreply.github.com, 1x 741586+alvovich@users.noreply.github.com (dc2042a); 15/15 commits %G? = N; no Co-authored-by/Signed-off-by trailers.",
+        "sources/github/contributors.json: one entry login continuable-intelligence id 741586 contributions 15.",
+        "Live GET https://api.github.com/users/continuable-intelligence -> 200 {login continuable-intelligence, id 741586, name Artist 0.4, created 2011-04-20}; GET /users/alvovich -> 404.",
+        "Repo metadata: 0 stars, 0 forks, 0 subscribers, open_issues_count 0, tags/releases/issues/pulls snapshots all []"
+      ],
+      "probe": "git log --format='%ae %G?'; jq . sources/github/contributors.json; curl -s https://api.github.com/users/continuable-intelligence | jq '{login,id,name,created_at}'; curl -s -o /dev/null -w '%{http_code}' https://api.github.com/users/alvovich; jq length sources/github/{tags,releases,issues,pulls}.json",
+      "notes": "'Formerly alvovich' is an inference from the same numeric noreply ID 741586 and current login plus alvovich 404; GitHub does not expose rename history. 'No external review' means none evident on GitHub (0 issues/PRs/contributors/trailers); off-platform review cannot be excluded. Live API became available during this red-team."
+    },
+    {
+      "finding_id": "GH-10",
+      "source": "github-history-ci",
+      "original_claim": "No license file.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "Live GET /repos/continuable-intelligence/continuable-intelligence-mathematical-results -> license null; sources/github/repo.json license null.",
+        "git ls-tree --name-only HEAD -> .github, .gitignore, README.md, problems; no LICENSE, SECURITY, CODEOWNERS, CITATION.cff.",
+        "grep -in 'license' README.md -> no matches."
+      ],
+      "probe": "curl -s https://api.github.com/repos/continuable-intelligence/continuable-intelligence-mathematical-results | jq .license; git ls-tree --name-only HEAD; grep -in license README.md",
+      "notes": "No code or prose reuse terms in the repository; 202 results affected."
+    },
+    {
+      "finding_id": "GH-11",
+      "source": "github-history-ci",
+      "original_claim": "Commit metadata anomalies: committer skew on 13e636e, skip-checks trailer on dc2042a, initial commit predates repo creation and has no push run.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "git log --format='%h %ad %cd' --date=iso-strict: 13e636e author 2026-12-11T10:25:38-08:00, committer 2026-12-11T11:11:19-08:00; all other commits author=committer.",
+        "git show -s --format=%B dc2042a includes trailer 'skip-checks: true'.",
+        "sources/github/repo.json created_at 2026-12-02T22:11:43Z; dc2042a author date 14:01:36-08:00 = 22:01:36Z; workflow_runs has only run 46982714685 (event workflow_dispatch, created 22:13:24Z) for dc2042a; no push run."
+      ],
+      "probe": "git log --format='%h %ad %cd' --date=iso-strict; git show -s --format=%B dc2042a; jq '.created_at' sources/github/repo.json; jq -r '.workflow_runs[]|select(.head_sha[0:7]==\"dc2042a\")|[.id,.event,.created_at]|@tsv' sources/github/workflow_runs.json",
+      "notes": "The skip-checks trailer is a dead directive; the workflow does not implement it. Author/committer skew indicates amend/rebase before push."
+    },
+    {
+      "finding_id": "GH-12",
+      "source": "github-history-ci",
+      "original_claim": "CI security posture is sound, with bounded residual risks.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "workflow_file_lean.yml:14-16 permissions contents: read, actions: read; :33,229 persist-credentials false; actions SHA-pinned (checkout 11bd719..., lean-action 38fbc41...); :259-260 use-mathlib-cache/use-github-cache false; no secrets.* references; no pull_request_target.",
+        "workflow:161-163 PREVIOUS_PUSH validated by re.fullmatch('[a-f0-9]{40}') and merge-base --is-ancestor; :116-124 gh api job logs re-fetched with --allow-escape-sequences if control chars cause failure."
+      ],
+      "probe": "grep -n 'permissions\\|persist-credentials\\|use-mathlib-cache\\|use-github-cache\\|PREVIOUS_PUSH\\|fullmatch\\|is-ancestor\\|allow-escape\\|secrets\\.\\|pull_request_target' .github/workflows/lean.yml",
+      "notes": "Residual risks confirmed: pull_request executes project Lake code with a read token; build script runs lake exe cache get (Mathlib oleans downloaded binary trust boundary); recovery trusts main-branch logs; branch-protection API was 401 unauthenticated this session (prior live snapshot 404)."
+    },
+    {
+      "finding_id": "GH-13",
+      "source": "github-history-ci",
+      "original_claim": "Verification depth is lake build only; no independent kernel re-check; leanchecker/lean4checker/nanoda false; native_decide in 44 .lean files; 0 sorry, 0 axiom declarations; 68 files contain #print axioms.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Verification depth is lake build only; leanchecker, lean4checker and nanoda are all false; 0 code sorry, 0 axiom declarations and 0 code native_decide (the 44 raw native_decide tokens are in 44 comment lines, each stating no native_decide is used); 68 files contain #print axioms (230 occurrences).",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "run-51438228280.log:459-462 lean-action input dump: leanchecker: false, lean4checker: false, nanoda: false, nanoda-allow-sorry: true.",
+        "Comment/string-aware lexer over 4,232 .lean files: code sorry 0, admit 0, axiom declaration 0, native_decide 0, ofReduceBool 0, unsafe 0, opaque declaration 0, extern 0, implemented_by 0, #exit 0, #eval 0, initialize 0, addDecl 0, partial def 0.",
+        "grep -rn native_decide --include='*.lean' problems -> 44 hits in 44 files, all docstring lines such as 'Decide sites: none (no `decide`, no `interval_cases`, no `native_decide`)' or 'no `decide`, no `native_decide`'; no code use.",
+        "grep -rn '#print axioms' -> 230 occurrences in 68 files."
+      ],
+      "probe": "python3 Lean comment/string stripper + token counts over problems/**/*.lean; grep -rn native_decide; grep -rn '#print axioms'; sed -n '448,464p' sources/github/logs/run-51438228280.log",
+      "notes": "Prior evidence 'native_decide in 44 .lean files' is misleading: native_decide raw tokens are comment prose saying it is NOT used. The core finding (lake build only; no independent kernel re-check; no CI axiom/native_decide gate) stands and is stronger, since code contains zero native_decide/sorry/axiom."
+    },
+    {
+      "finding_id": "GH-14",
+      "source": "github-history-ci",
+      "original_claim": "No evidence that the withdrawal concealed a proof failure (negative finding).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Blob comparisons b520eda vs fa9259a: g1 3 withdrawn bundles have 73 unique old .lean blobs, all 73 present in g1-stability-and-zames-falb; casas and harmonic-interval-value-two-count have 0 .lean changes; harmonic-valence old unique blobs 30/32 shared (Objects.lean, Sanity.lean diffs comment-only); pair-mortality 18/19 shared (Padic.lean diff comment-only).",
+        "borcea, bordered-horn, ppt-squared shared-path .lean files differ only in comments/docstrings; tridisc 0/20 old .lean blobs shared, but old Statement's five conjuncts are preserved in new IsFailureWitness and new Statement adds 3 in tetrablockFailureSizes and not IsLeast 4; tridisc built successfully at fa9259a group 5.",
+        "Symmetrized-tridisc old Statement had five conjuncts existentially over triples; new TridiscTetrablockParrott.Statement applies IsFailureWitness to explicit parrottTriple tridiscMatrices plus stronger least-size clause."
+      ],
+      "probe": "python3 git ls-tree blob comparisons across 13 withdrawn bundles and 9 returned entries; git diff b520eda fa9259a -- '*.lean'; sed Statement definitions; grep 'Build completed successfully' run-51438228280.log group 5",
+      "notes": "Negative finding about proof bytes, not mathematical truth; restored bundles' lean/README.md and top-level READMEs were rewritten (GH-06). The restructured tridisc claim preserves and strengthens the old proposition."
+    },
+    {
+      "finding_id": "GH-15",
+      "source": "github-history-ci",
+      "original_claim": "Reproducibility strengths: uniform pinning and an independently reproducible plan.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "All 210 Lake roots: lean-toolchain leanprover/lean4:v4.33.1; Mathlib rev 0df444a360eaa60ab8c11dca51a86af692955474; 1,890 git packages, 0 path deps.",
+        "Offline replay of pinned plan logic (inventory git mode+blob tuples; base e18ec6c; history e7d8a14/7ee92fc/dc2042a; recover run-12 failed groups 2/4) yields 13 selected / 197 reused and exact group membership matching run-51438228280.log:309-314.",
+        "results.js commit = fa9259a13ae1a2f902e2bbe50e4909ff180f4154 = clone HEAD."
+      ],
+      "probe": "python3 plan replay (see rt-ci-lean.md); jq inventory/roots; head -4 sources/site/assets/results.js",
+      "notes": "Reused 197 = 184 base projects (inputs traced to 7ee92fc) + 1 ExactUnbalanceEight duplicate of base exact-query-unbalance-eight + 6 e7d8a14 matches + 6 recovered run-12 projects. Repro plan arithmetic is exact."
+    },
+    {
+      "finding_id": "LV-01",
+      "source": "lean-verification",
+      "original_claim": "Site claim 'builds every project' overstates the pinned run.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:56 'Our GitHub workflow builds every project.'",
+        "run-51438228280.log:309 'Building 13 of 210 Lake projects; reusing 197 verified projects'; groups 2–5 success (12 roots), group 1 ExactGapFamilyTwo cancelled; 1 root has no success.",
+        "Root README.md:455-460 accurately describes incremental builds/reuse; about sentence does not mention reuse or cancellation."
+      ],
+      "probe": "grep -n 'builds every project' sources/site/about.html; grep -n 'Building 13' sources/github/logs/run-51438228280.log; jq jobs/51438228280.json; sed -n '455,460p' README.md",
+      "notes": "Site sentence is false for a single run if read literally; README is careful. It builds every project across runs/reuse, but not every project in run 15."
+    },
+    {
+      "finding_id": "LV-02",
+      "source": "lean-verification",
+      "original_claim": "ExactGapFamilyTwo has no full-project successful build; group 1 cancelled at 350 minutes after BasePackG5 (5096 s); BaseH4 interrupted; no ancestor with same hash.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "jobs/51438228280.json: group 1 job 159134136944 started 2026-12-24T02:38:52Z completed 08:28:57Z (350.1 min) cancelled.",
+        "run-51438228280.log:2639 Building BasePackG5; :2667 Built BasePackG5 (5096s); :2669 Building BaseH4; no Built BaseH4 anywhere; BaseH4 wall 04:13:25→08:28:57 (255.5 min).",
+        "jobs/51434650475 group 1 cancelled 20:48:19→02:38:26 (350.1 min); jobs/51430986641 group 1 failure 13.8 min exit 143.",
+        "data/lean_static_audit.json no_full_success = [problems/exact-query-all-gaps/lean/ExactGapFamilyTwo]; duplicate input hash ca29b87046ca7be9 not matched at any successful ancestor."
+      ],
+      "probe": "jq -r '.jobs[]|[.id,.name,.conclusion,.started_at,.completed_at]|@tsv' sources/github/jobs/51438228280.json; grep -n 'BasePackG5\\|BaseH4' sources/github/logs/run-51438228280.log; jq '.ci.no_full_success' data/lean_static_audit.json",
+      "notes": "Matches GH-02; no capture contains Built BaseH4. 5096s is Lean-reported build time; wall 87.1 min."
+    },
+    {
+      "finding_id": "LV-03",
+      "source": "lean-verification",
+      "original_claim": "Latest pinned run is cancelled; last success built nothing; last success with builds is e7d8a14 run 50927171072.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "workflow_runs: latest 51438228280 fa9259a conclusion cancelled (2026-12-23T21:06:59Z→2026-12-24T08:28:57Z).",
+        "50964215943 e18ec6c success 2026-12-22T03:34:03Z→03:34:16Z (13 s); jobs plan success, build skipped; run log scope 13 changed projects, matrix empty, count=0.",
+        "50927171072 e7d8a14 success 2026-12-21T23:39:01Z→2026-12-22T00:42:36Z; run log group lines show 13 selected projects all built/success."
+      ],
+      "probe": "jq -r '.workflow_runs[]|[.id,.head_sha[0:7],.conclusion,.created_at,.updated_at]|@tsv' sources/github/workflow_runs.json; jq jobs/50964215943.json; grep -n 'Building 13\\|group [1-5]:' sources/github/logs/run-50927171072.log",
+      "notes": "e18ec6c green run is deletion-only and certifies 184 projects only via ancestor reuse; last green with direct builds is 50927171072."
+    },
+    {
+      "finding_id": "LV-04",
+      "source": "lean-verification",
+      "original_claim": "197/210 roots verified only by ancestor reuse at the pin: 12 direct; 6 recovered at 00d8007, 6 direct at e7d8a14, 185 direct at 7ee92fc; reuse transitive.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "run-51438228280.log:309 13 selected / 197 reused of 210; jobs groups 2–5 success (12 roots), group 1 ExactGapFamilyTwo cancelled.",
+        "Coverage dispositions: direct_pinned_success 12; reuse_ancestor_direct 191 (=184 base e18ec6c projects traced to run 7 at 7ee92fc + 1 ExactUnbalanceEight duplicate of exact-query-unbalance-eight + 6 matched at e7d8a14); reuse_recovered_00d8007 6; pinned_attempt_cancelled 1.",
+        "Exact inputs are git mode+blob tuples; offline replay confirms all 197 matches and no input-changed reuse."
+      ],
+      "probe": "python3 inventory/plan replay; jq '.ci.summary, .ci.coverage' data/lean_static_audit.json; grep -n 'Verified at\\|identical to verified\\|Building 13' sources/github/logs/run-51438228280.log",
+      "notes": "Run 7 at 7ee92fc built 184 projects; 185 roots match those inputs because ExactUnbalanceEight is byte-identical to base project exact-query-unbalance-eight. Reuse is transitive through trusted base e18ec6c (see GH-07)."
+    },
+    {
+      "finding_id": "LV-05",
+      "source": "lean-verification",
+      "original_claim": "No proof-escape constructs in code; 0 sorry/admit/axiom declaration/native_decide/unsafe/opaque/extern/implemented_by/#exit/#eval/initialize/addDecl/partial def; decide 6354 kernel-trusted; raw tokens only in comments.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Comment/string-aware lexer over 4,232 .lean files: sorry 0, admit 0, axiom decl 0, native_decide 0, ofReduceBool 0, unsafe 0, opaque decl 0, extern 0, implemented_by 0, #exit 0, #eval 0, initialize 0, addDecl 0, partial def 0.",
+        "decide 6,354 code occurrences in 577 files; 1 benign macro (ConwayThrackle/RankParitySum.lean:228); 1 positive run_cmd axiom self-audit (UnitaryDilation.lean:12, 9 declarations).",
+        "Raw hits are comment prose: 44 native_decide mentions all say no native_decide; admit/axiom raw hits in docstrings."
+      ],
+      "probe": "python3 Lean comment/string stripper over problems/**/*.lean; compare data/lean_static_audit.json static_scan.patterns",
+      "notes": "No proof-escape constructs in code; macro and run_cmd inspected and benign. decide is kernel-trusted (decide +kernel)."
+    },
+    {
+      "finding_id": "LV-06",
+      "source": "lean-verification",
+      "original_claim": "No independent checker and no axiom/native_decide gate in CI; nanoda/leanchecker/lean4checker disabled; #print axioms informational; one run_cmd audits 9 declarations; warningAsError catches sorry warnings but not native_decide/ofReduceBool or axioms.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "run-51438228280.log:459-462 lean-action input dump leanchecker: false, lean4checker: false, nanoda: false, nanoda-allow-sorry: true.",
+        "Build step (workflow:261-340) runs lake exe cache get then lake build only, no grep/gate for sorry, axiom, native_decide or #print axioms assertions.",
+        "#print axioms 230 occurrences in 68 files; run_cmd UnitaryDilation.lean:12 audits 9 named declarations' transitive axioms but is one local file.",
+        "All 210 lakefiles set warningAsError=true; no code sorry (LV-05); warningAsError would turn a sorry warning into an error but does not reject native_decide/ofReduceBool or extra axioms."
+      ],
+      "probe": "sed -n '448,464p' sources/github/logs/run-51438228280.log; sed -n '261,340p' .github/workflows/lean.yml; grep -rn '#print axioms' --include='*.lean' problems | wc -l; sed -n '10,35p' problems/unitary-evolution-dilations/lean/UnitaryDilation.lean",
+      "notes": "No independent kernel re-check or axiom/native_decide CI gate. Code currently has no sorry/axiom/native_decide, so this is assurance depth rather than a known unsound declaration."
+    },
+    {
+      "finding_id": "LV-07",
+      "source": "lean-verification",
+      "original_claim": "Extensive warning suppression and very high heartbeat limits: 282 files disable linter.style.longLine; 444 linter suppressions total; maxHeartbeats reaches 40,000,000 in BaseH4.lean:488.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Warning suppression is present but covers fewer files than stated: 282 occurrences of `set_option linter.style.longLine false` across 74 .lean files; 444 `linter.* false` suppressions across 121 files; maxHeartbeats reaches 40,000,000 in BaseH4.lean:488 (442 maxHeartbeats occurrences in 134 files). Not unsound, but weakens style checks and masks cost.",
+      "severity_before": "medium",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "grep -rl 'linter.style.longLine' problems | wc -l = 74; grep -ro 'linter.style.longLine' problems | wc -l = 282; python3 regex count of `set_option linter.* false` = 444 occurrences across 121 files.",
+        "grep -rln 'set_option linter\\.' --include='*.lean' problems | wc -l = 121.",
+        "maxHeartbeats 442 occurrences/134 files; max 40,000,000 at problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseH4.lean:488."
+      ],
+      "probe": "grep -rl/-ro 'linter.style.longLine' --include='*.lean' problems; grep -rln 'set_option linter\\.' --include='*.lean' problems; python3 regex scan; grep -rn 'maxHeartbeats' | sort -t' ' -k2 -n | tail",
+      "notes": "Prior finding conflated 282 suppression occurrences with 282 files; true file count 74. Total suppressions 444 across 121 files confirmed. Severity lowered medium→low because the dominant suppression is style longLine and no soundness construct is hidden; 40M maxHeartbeats remains the notable cost-masking limit."
+    },
+    {
+      "finding_id": "LV-08",
+      "source": "lean-verification",
+      "original_claim": "Two roots lack a per-root README: G1Odd and G1Window; problem-level lean/README.md exists.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "Walk of 210 Lake roots: root README present 208/210; missing exactly problems/g1-stability-and-zames-falb/lean/G1Odd and .../G1Window.",
+        "problems/g1-stability-and-zames-falb/lean/README.md and problem-level README.md both exist."
+      ],
+      "probe": "python3 walk of dirs containing lakefile.toml/lakefile.lean; ls problems/g1-stability-and-zames-falb/lean/README.md",
+      "notes": "Confirmed; per-root docs absent for two new g1 roots."
+    },
+    {
+      "finding_id": "LV-09",
+      "source": "lean-verification",
+      "original_claim": "README declaration links are clean: 1270 links, 0 broken paths, 0 out-of-range, 0 missing declarations, 0 mismatches; 1208 theorem/lemma, 61 def, 1 abbrev; 202/202 main links theorem; 0 main body sorry.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Independent LINK_RE parser over 202 problem READMEs: 1,270 declaration links; 0 broken paths; 0 out-of-range lines; all target declarations found.",
+        "Declaration classification: 1,207 theorem + 1 lemma = 1,208; 61 def; 1 abbrev; 904 links with titles.",
+        "Main link selection: 202/202 theorem/lemma; 134 problems have explicit title ending .main; 0 body_has_sorry."
+      ],
+      "probe": "python3 regex ](lean/...#L...) + declaration parser over clone READMEs; jq '.readme_links.totals' data/lean_static_audit.json",
+      "notes": "Counts reproduce audit data exactly. Link integrity does not prove proof validity or build coverage."
+    },
+    {
+      "finding_id": "LV-10",
+      "source": "lean-verification",
+      "original_claim": "Statement.lean is a specification; 157 problems define Statement/StatementX (192 files); 45 prove directly; 134 problems have explicit .main README link; 68 use declaration-level links; sample mains exist and are non-sorry.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "157/202 problems contain at least one Statement.lean; 45 have none; total files named exactly Statement.lean = 192.",
+        "Broader Statement*.lean count is 194 (adds StatementComplexity.lean and StatementWeightOne.lean); files defining a Statement-prefixed Prop total 188.",
+        "README main links: 134 problems have explicit .main title; 202/202 main links are theorem/lemma; 0 main bodies have sorry (code scan)."
+      ],
+      "probe": "find problems -name 'Statement*.lean'; python3 README link parser; jq '.inventory.statement_files, .readme_links.totals' data/lean_static_audit.json",
+      "notes": "192 is exact count of files named Statement.lean; finding wording 'Statement/StatementX' is slightly loose because 2 other Statement*.lean files exist. Discoverability point and 0-sorry status stand."
+    },
+    {
+      "finding_id": "LV-11",
+      "source": "lean-verification",
+      "original_claim": "Residual CI trust boundaries: SHA-pinned actions, read-only permissions, persist-credentials false are good; pull_request executes project code with read token; Mathlib olean cache/toolchain are binary trust boundaries; no license/security policy.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "workflow_file_lean.yml:5 pull_request trigger; :14-16 permissions contents:read/actions:read; :33,229 persist-credentials:false; actions SHA-pinned.",
+        "Build step runs lake exe cache get and lake build on checked-out PR code; Elan downloads lean-4.33.1-linux.tar.zst; no cache hash check.",
+        "Repo license null; no LICENSE/SECURITY/CODEOWNERS files."
+      ],
+      "probe": "grep -n 'pull_request\\|permissions\\|persist-credentials' .github/workflows/lean.yml; sed -n '261,340p' .github/workflows/lean.yml; git ls-tree HEAD; curl repo | jq .license",
+      "notes": "Qualitative residual-risk finding; pull_request from forks normally uses base workflow, but project code runs with read token. No secret exposure identified."
+    },
+    {
+      "finding_id": "LV-12",
+      "source": "lean-verification",
+      "original_claim": "Metadata consistency is good but git metadata is unsigned; site commit matches pin; run head SHAs match commits; snapshot has ETag/sha256 metadata; commit unsigned; no tags/releases; no LICENSE/SECURITY/CODEOWNERS.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "results.js commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154 == clone HEAD.",
+        "Sorted workflow_runs head_sha set == all 15 git commit SHAs.",
+        "sources/site/MANIFEST.json entries include Etag and sha256 (e.g. index.html sha256 71ae96...).",
+        "git log --format=%G? all 15 = N; git tag 0; sources/github/tags.json and releases.json both []; no LICENSE/SECURITY/CODEOWNERS in tree."
+      ],
+      "probe": "diff <(jq run shas) <(git rev-list --all); jq MANIFEST; git log %G?; jq tags/releases; git ls-tree HEAD",
+      "notes": "Snapshot metadata good; commits unsigned and no policy files; no tags/releases."
+    },
+    {
+      "finding_id": "LV-13",
+      "source": "lean-verification",
+      "original_claim": "Pin and layout consistent: 210 roots on Lean v4.33.1; one Mathlib revision; 1890 git packages, no path deps; every problem has 2 PDFs, README, lean; 7 multi-root problems (one with 3 roots).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "202 problem dirs, each with README.md, lean/, exactly 2 PDFs (404 PDFs total); 4,232 .lean files.",
+        "210 Lake roots: 7 multi-root (exact-query-all-gaps 3; g1-stability, hadwiger, harmonic-valence, lieb-thirring, mub-ten, pair-mortality 2 each).",
+        "210/210 toolchain leanprover/lean4:v4.33.1; single Mathlib rev 0df444a360eaa60ab8c11dca51a86af692955474; 1,890 manifest packages all git, 0 path deps."
+      ],
+      "probe": "python3 inventory walk over clone manifests and dirs; jq inventory.toolchains/mathlib_revs/multi_root",
+      "notes": "Layout exceptions none; two roots lack per-root README (LV-08)."
+    },
+    {
+      "finding_id": "LV-14",
+      "source": "lean-verification",
+      "original_claim": "Reproducibility is partial; no local kernel re-check; no Lean 4.33.1 build, no independent checker, no replication performed; direct reproduction tier not assessed locally.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "data/lean_static_audit.json ci.local: kernel_recheck_performed false; elan_toolchains only leanprover--lean4---v4.35.0 and v4.36.0 (target v4.33.1 absent).",
+        "~/.elan/toolchains contains only v4.35.0 and v4.36.0; lean/lake/elan binaries exist.",
+        "This red-team likewise ran no Lean build or kernel recheck; all verification read from git objects, CI receipts and snapshots."
+      ],
+      "probe": "jq '.ci.local' data/lean_static_audit.json; ls ~/.elan/toolchains; lean --version",
+      "notes": "Accurate limitation; source/build inputs are pinned, but direct local elaboration/reproduction remains untested. The one project without any full success (ExactGapFamilyTwo) would be the priority check."
+    },
+    {
+      "finding_id": "SF-01",
+      "source": "statement-faithfulness",
+      "original_claim": "Main Statement props are weaker than README prose in 7 sampled records (3 weakened_or_restated: kalman, barycenter, switched-observability; 4 weaker-Statement caveats: tree-cover, odd-coefficient, bordered-horn, harmonic-value-two-count); stronger facts in aux declarations, main : Statement alone does not certify.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "kalman Statement.lean:74-81 existentially quantifies phi,x,y,u vs README:15-21 explicit phi*, orbit x=(2166,-4383,5940), y=(0,0,8103), input u1; explicit facts in Orbit.lean:19,31,46,51,94; Main.lean:41 main : Statement.",
+        "barycenter Statement.lean:44-50 drops d=18 and distinct-point requirements; README:9-15 requires (R^18)^3 distinct; Points.lean:38-45 and 117-135 have explicit witness/injectivity; Main.lean:16 main : Statement.",
+        "switched-observability Statement.lean:106-111 existential over l,S',i; README:9-13 specifies l=2 self-minimal and l=1 self-nonminimal; Main.lean:437,449,594,600 prove specific facts; main : Statement at :600.",
+        "tree-cover Statement.lean:52-54 connected only vs README general Theorem 1; Disconnected.lean:163 main_all linked in README:27. odd-coefficient Statement.lean:47-52 exists c>0.42784 vs README 2649/6180; Certificate.lean:897 main_explicit linked. bordered-horn Statement.lean:71 exists r vs level one; Main.lean:17 main_explicit linked. harmonic-value-two-count Statement.lean:31-40 exists C vs explicit B; Main.lean:428 main_explicit linked.",
+        "Sample verdicts in data/statement_faithfulness.json: 32 aligned, 10 aligned_with_caveat, 3 weakened_or_restated, 0 mismatch, 0 not_assessable."
+      ],
+      "probe": "sed cited Statement/Main/aux lines in clone; python3 README link extraction; jq sample counts data/statement_faithfulness.json",
+      "notes": "All 7 Statement definitions are weaker. In 3 (kalman, barycenter, switched-observability) the linked main theorem has the weak Statement type; in the 4 caveat records the README also links a stronger main_explicit/main_all, mitigating severity. README claims are not contradicted, only under-certified by main : Statement alone."
+    },
+    {
+      "finding_id": "SF-02",
+      "source": "statement-faithfulness",
+      "original_claim": "Unproved Conway-conjecture def Statement is presented in the Theorem 1 proof table under 'Lean proves every numbered statement'; actual Theorem 1 clauses are separately proved.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "problems/thrackle-pattern-laws-even-eight/README.md:59 'Lean proves every numbered statement of the note'; table row Theorem 1 'Conway's conjecture as a proposition' -> Statement.lean:55 (def Statement : Prop).",
+        "O6Restrict.lean:34 def restrict (constructs Thrackle), GenRestrict.condK_comap, GenBicyclic.bicyclic_of_card; Result Theorem 1 at README:35 is the three heredity/structure clauses.",
+        "data/lean_static_audit.json readme_links thrackle first_link: kind def, is_theorem false (ConwayThrackle.Statement); restrict also def/is_theorem false."
+      ],
+      "probe": "sed -n '35,70p' problems/thrackle-pattern-laws-even-eight/README.md; grep -n 'def Statement\\|def restrict' ...; jq '.readme_links.per_problem[]|select(.problem==\"thrackle-pattern-laws-even-eight\")' data/lean_static_audit.json",
+      "notes": "Row says 'as a proposition', which mitigates a literal claim that Conway's conjecture is proved; the header plus Theorem 1 row remains misleading. Actual Theorem 1 clauses are proved by separate declarations."
+    },
+    {
+      "finding_id": "SF-03",
+      "source": "statement-faithfulness",
+      "original_claim": "exact-query-all-gaps claims every theorem kernel-checked while ExactGapFamilyTwo never built; unproved Statement def is Definition 1 target.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "problems/exact-query-all-gaps/README.md:7 'Theorems proved here, each checked by the Lean kernel'; table at :47-65 includes Definition 1 row pointing to Statement.lean:67 (unproved def Statement).",
+        "ExactGapFamilyTwo added at 00d8007; run 51430986641 group1 failure 13.8 min; runs 51434650475 and 51438228280 group1 cancelled at 350.1 min; no Built BaseH4; other two projects ExactQueryAllGaps/ExactUnbalanceEight verified."
+      ],
+      "probe": "sed -n '1,70p' problems/exact-query-all-gaps/README.md; grep -n 'def Statement' .../Statement.lean; jq jobs/logs from GH-02",
+      "notes": "README honestly calls Conjecture 1 open and Statement a target; defect is 'each checked' plus table framing while one project root has no completed success."
+    },
+    {
+      "finding_id": "SF-04",
+      "source": "statement-faithfulness",
+      "original_claim": "All 76 current 'precise form' records explicitly self-attribute (66 stated by us; 10 precise form that we state; 58 have outside-Lean notes); four republished records dropped ownership caveats.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "Scan of 202 READMEs: 76 contain 'precise form' or 'stated by us'; 66 contain 'stated by us'; the other 10 contain 'precise form that we state' (b3-liminf, divisible-cptp, kochen-specker, odd-coefficient, pauli-layer, qubit-ppt, sinkhorn, stabilizer-rank, zames-falb-discrete, zaremba-two-seven).",
+        "records.json outside_lean_notes nonempty: 119/202 total, 58/76 among phrase records.",
+        "GH-06 caveats dropped: borcea/bordered-horn lean/README.md; casas/ppt top-level README (ppt Statement docstring); current four READMEs do not contain phrase/ownership sentences."
+      ],
+      "probe": "python3 README phrase scan; jq records outside_lean_notes; git diff b520eda fa9259a paths",
+      "notes": "All 76 current phrase records self-attribute explicitly. Path nuance in GH-06: two caveat drops were formalization notes, two top-level READMEs."
+    },
+    {
+      "finding_id": "SF-05",
+      "source": "statement-faithfulness",
+      "original_claim": "Outside-Lean dependencies mostly disclosed; 119/202 records have outside-Lean notes; sample 32/45 with 45 notes; residual reliance on cited-not-read, tick cost model, cited lower bounds.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "OUTSIDE_LEAN_RE (outside [of] [the] Lean / not checked|verified|formalized in Lean / not formalized / not in Lean) over 202 READMEs: 119 records with at least one note; sample 45: 32 records with notes, 45 note sentences.",
+        "path-cover README:17,29-31 tick cost model outside Lean; borsuk README:3,28-32 lower bound b(X)>=11 outside Lean; atomic-dual README:24 ideal description argued in note; ternary README:19,37-39 case/count outside Lean; kalman README:36-40 Kharitenko uniform notion outside Lean; thrackle README:121-125 (T)/(K) literature outside Lean."
+      ],
+      "probe": "python3 OUTSIDE_LEAN_RE scan; sed cited README lines; jq records outside_lean_notes",
+      "notes": "Negative finding/no hidden outside-Lean step found in sample; residual dependence on cited-not-read literature and operational models remains explicitly labelled."
+    },
+    {
+      "finding_id": "SF-06",
+      "source": "statement-faithfulness",
+      "original_claim": "Static linkage checks clean in sample; two records use no Statement.lean (atomic-dual-ternary-sextics, big-match-two-horizons); thrackle has a macro syntax declaration; link integrity does not imply proof validity or build coverage.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "readme_links: 1,270 links, 0 broken, 0 out-of-range, 0 no-declaration, 0 title/namespace mismatches; 0 code sorry/admit/axiom.",
+        "Sample 45: 43 have Statement.lean; missing exactly atomic-dual-ternary-sextics and big-match-two-horizons, which rely on direct theorem declarations.",
+        "macro 'cyc' at ConwayThrackle/RankParitySum.lean:228 (1 macro in code); run_cmd at UnitaryDilation.lean:12 outside sample."
+      ],
+      "probe": "jq '.readme_links' data/lean_static_audit.json; python3 sample Statement.lean scan; grep -n macro; python3 lexer",
+      "notes": "Confirmed; link integrity does not establish proof truth or build coverage (SF-03/LV-02)."
+    },
+    {
+      "finding_id": "XR-01",
+      "source": "cross-result",
+      "original_claim": "No literal duplicate records, PDFs, READMEs or Result texts; 202 distinct records; 202 unique README sha256; 404 unique PDF sha256; 0 exact duplicate Result sections; 4,232 Lean files / 3,977 unique hashes.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh clone: 202 problem dirs; 202 unique ids; 202 unique normalized titles; 202 unique normalized summaries; unique README sha256 202/202; 404 PDFs with 404 unique sha256.",
+        "166 README ## Result sections (the 166 present) all unique; papers.result 202 unique; 0 exact duplicate Result sections.",
+        "git ls-tree HEAD problems: 4,232 .lean files, 3,977 unique blob hashes; 181 duplicate hash groups/436 files (177 cross-problem/428 + 4 within/8)."
+      ],
+      "probe": "python3 sha256/id/title/summary census over clone and records.json; git ls-tree -r HEAD problems | awk on .lean",
+      "notes": "All 6 title, 3 summary, 26 README and 73 PDF >0.75 similarity pairs found same-field; see XR-02."
+    },
+    {
+      "finding_id": "XR-02",
+      "source": "cross-result",
+      "original_claim": "Near-duplicate similarity is concentrated in templated series: 6 title pairs >0.75 Jaccard; 3 summary pairs >0.75 (all exact-query 6/7/8); 26 README cosine pairs >0.75; 73 full-PDF pairs >0.75 (16 >0.9; exact-query 0.90-0.98; harmonic-interval 0.955; gaussian/quadratic 0.936); all same field/family; no cross-field near-duplicate.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Title token-set Jaccard >0.75: 6 pairs (top bcmp-k7/bcmp-k4 0.933); summary Jaccard >0.75: 3 pairs (exact-query six/seven/eight, 0.886-0.933 depending normalizer); all same-field series.",
+        "README TF-IDF (smooth idf, raw TF, alpha tokens len>=2): 26 pairs >0.75, 0 cross-field; top exact-query 0.945, harmonic-valence/wilmshurst 0.878 (matches audit 0.94/0.879).",
+        "PDF pdftotext full text refs-stripped alpha2 smooth-idf raw-TF: 73 pairs >0.75, 0 cross-field; top exact-query 0.995, harmonic-interval 0.912, gaussian/quadratic 0.925; first-page >0.75 = 58-62 depending prep."
+      ],
+      "probe": "python3 Jaccard/TF-IDF over records.json READMEs and pdftotext output of 202 research PDFs (cloned PDFs, refs split at References)",
+      "notes": "Core counts and all-same-field conclusion reproduce; PDF cosine values/extraction are tokenizer-sensitive (audit reports 16 >0.9, 42 >0.8, 73 >0.75 and 0.98/0.955/0.936; our pipeline gets 14-15 >0.9, 43 >0.8, 73 >0.75 and 0.995/0.912/0.925). No cross-field pair above 0.75 in any variant."
+    },
+    {
+      "finding_id": "XR-03",
+      "source": "cross-result",
+      "original_claim": "23 December '18 results' release is 9 new + 9 re-releases covering 13 withdrawn entries; 21 December omitted from public log.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "b520eda adds 13 bundles; e18ec6c removes same 13; 00d8007 adds 10 (9 new + tridisc-tetrablock-least-size-three); fa9259a adds 8 (5 restorations + g1-stability, harmonic-valence, pair-mortality consolidations covering 8 withdrawn ids).",
+        "Site 18 records dated 2026-12-23 = 13 first added 23 Dec (10 + 3) + 5 first added 21 Dec then withdrawn/re-added.",
+        "README:11-16 and site releases show only 45/50/89/18; e18ec6c diff deletes 21 Dec row; old/new Lean blobs byte-identical or comment-only for restored/consolidated, tridisc restructured preserving claim."
+      ],
+      "probe": "git diff --diff-filter=A/D across b520eda/e18ec6c/00d8007/fa9259a; parse results.js; blob comparisons per bundle",
+      "notes": "Net catalogue count 202 is correct; novelty and retraction transparency overstated by 9 re-releases covering 13 withdrawn entries."
+    },
+    {
+      "finding_id": "XR-04",
+      "source": "cross-result",
+      "original_claim": "202 records are not 202 independent Lean projects: 181 hash groups/436 files, 43 records share files, 88 pairs, 14 nested/Statement-Main pairs (11 both sides), 5 records embed prior proof projects, repeated declarations.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "git ls-tree HEAD: 4,232 .lean files; 181 duplicate hash groups/436 files = 177 cross-problem/428 + 4 within-problem/8; 43 records share >=1 file; 88 record pairs share files.",
+        "Pairs sharing a Statement/Main-named module on >=1 side: 14; on both sides: 11 (our basename rule reproduces the audit list exactly).",
+        "Five embedded/shared projects: exact-query-all-gaps <-> exact-query-unbalance-eight 25 shared files (contains all 25 of B); qubit-mub-blocks <-> qubit-mub-incompatibility 21; g1-stability <-> g1-absolute 18; harmonic-value-two-count <-> harmonic-value-two 9 (contains all 9 of B); seidel-volume-sampling <-> two-column-equality 7.",
+        "Headline documented declarations 1,267 total, 1,264 unique, 3 repeated names (G1AbsStability.robustlyStable_of_cert9, CayleyPGroupTimesTwo.layer_hamiltonian, ExactUnbalanceEight.main); top support pair shares 53/52/50 files."
+      ],
+      "probe": "python3 git ls-tree hash grouping + Statement/Main basename classification; jq papers declarations; pair shared-file counts",
+      "notes": "Lexical 2,325 repeated theorem names/46 records and 4,432 short names were not fully re-derived (parser-dependent), but all structural counts, 5 embedded pairs, 14/11 overlap pairs and 3 headline duplicates verified. Standalone build technically holds (no path deps) but independence is weakened."
+    },
+    {
+      "finding_id": "XR-05",
+      "source": "cross-result",
+      "original_claim": "202 records collapse to 109 connected research families / 43 multi-record clusters covering 136 records / 66 isolated; paper graph 206 edges, 113 components (42 with edges, 36 cliques, 71 isolates), 5 cross-field edges; 37 shared arXiv clusters cover 84 records (195 unique arXiv base IDs; top 2611.10136=10); 5 shared DOI clusters/13 records; 106 records share external source URL; 169 authors/368 assignments/132 credited/70 uncredited; 4 bcmp authors each 13.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The family collapse is confirmed: 109 union components (43 multi-record clusters covering 136 records, 66 isolated; sizes 13,10,7,6,5,5,4,4,...), paper graph 206 edges/113 components (42 with edges, 36 cliques, 71 isolates, 5 cross-field), 5 shared DOI clusters covering 13 records, 169 authors/368 assignments/132 credited/70 uncredited (4 bcmp authors each 13; top10 87/368). The arXiv/source-sharing counts must use one extractor: README links excluding arXiv /html/ give 184 unique arXiv bases, 37 shared clusters covering 84 records, and 106 records sharing an external source URL; data/records.json external_citations gives 195 unique bases, 40 shared clusters covering 86 records, and 108 records sharing an external source URL.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "Union-find on 202 nodes with 206 papers.json edges + 88 Lean-sharing pairs yields 109 components: 43 multi, 136 records in multi, 66 singleton; sizes [13,10,7,6,5,5,4,4,3,...] matching audit clusters.",
+        "Paper graph: 206 edges, 131 nodes, 71 isolated, 42 edge-components total 113, 36 complete cliques, 5 cross-field edges (isoholonomic-exact/mixed, circulant-copositive/copositive-hierarchy, divisible-cptp/weyl-divisible, gaussian-ridge/ridge-depth, matrix-completion/nuclear-bias).",
+        "external_citations arXiv base IDs: 195 unique, 40 shared clusters, 86 records covered (top 2611.10136=10, 2303.10935=6, 1608.02374=6, 2610.31261=5, 2607.23599=4, 2411.06468=4); 40 vs audit 37 because audit excludes three IDs shared by hamiltonian-cayley-p-times-two/witte-pgroup-hamiltonian? Excluding those 3 IDs yields 37 clusters/84 records exactly.",
+        "README link arXiv excluding /html/: 184 unique IDs, 37 shared clusters, 84 records; all links: 187/38/89; shared external URLs 106 on no-html link basis vs 108 combining external_citations arXiv + DOI + other URLs."
+      ],
+      "probe": "python3 union-find on papers.json edges + Lean pairs; arxiv/doi/url extractor comparisons; jq evidence map",
+      "notes": "Prior finding mixed 195 unique bases (external_citations) with 37/84/106 (no-html README-link basis). Both are internally coherent once the extractor is stated; use 184/37/84/106 (link no-html) or 195/40/86/108 (external_citations). Core '202 is not 202 independent programs' conclusion unchanged."
+    },
+    {
+      "finding_id": "XR-06",
+      "source": "cross-result",
+      "original_claim": "Superseded/companion records remain at equal standing; consolidated record lacks cross-links; tree-path summary says subsequent cubic bounds though cubic record is dated earlier; no supersession metadata.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "harmonic-interval-second-floor README:13 'Theorem 2 replaces that bound'; harmonic-interval-unit-fraction README:15-17 O(sqrt) bound; both records remain (dates 2026-12-11).",
+        "g1-stability-and-zames-falb README:7 links earlier bounds and period-three; 107/50..73/34 -> exact 73/34. tree-slides README:3 18n^3 vs tree-path-covers 6n^4; tree-path summary README:276 says 'links to the subsequent cubic bounds' while records dates tree-slides 2026-12-04, tree-path 2026-12-11 (7 days earlier).",
+        "harmonic-valence-quadratic-pencils README:11 credits 'SOTA PROJECT' without linking harmonic-valence-column-two or wilmshurst-column-two-excess; shares Statement/Main files. exact-query-all-gaps README:17,25 credits/links earlier gap-eight note. tridisc README:14,34 strengthens tetrablock 4x4 to 3x3 least, no supersession marker."
+      ],
+      "probe": "sed cited README lines; grep relative record links; jq records dates; shared blob classes",
+      "notes": "No mathematical contradiction or conflicting constants; monotone refinements. Exact cited line numbers match."
+    },
+    {
+      "finding_id": "XR-07",
+      "source": "cross-result",
+      "original_claim": "Title/heading and release-date provenance inconsistencies: 25/202 titles differ from H1 (177 normalized); exact-query-all-gaps H1 'at every gap' vs even gaps; 87/202 PDF metadata titles differ; 27 H1-vs-PDF Jaccard <0.5; 45 records dated 2026-11-27 first committed 2026-12-02; 5 dated 2026-12-23 first added 2026-12-21; 5 malformed DOIs in 4 records and count drift 33/32/26; field classification 52/202 nearer another centroid max margin 0.049.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "All title, PDF and date/DOI counts are confirmed: 25/202 catalogue titles differ from README H1 (177 exact normalized), including exact-query-all-gaps H1 'at every gap' vs even gaps title/body; 87/202 PDF metadata titles differ from catalogue titles (115 exact under token-multiset normalization); 27/202 H1-vs-PDF Jaccard <0.5; 45 records dated 2026-11-27 first committed 2026-12-02; 5 dated 2026-12-23 first added 2026-12-21; 5 malformed DOI values in 4 records, 33 normalized unique vs 32 citation_verification vs 26 DOI link targets. The ancillary '52/202 nearer another field centroid, max margin 0.049' heuristic was not reproduced with standard TF-IDF nearest-centroid variants (0–21 records closer under normalized variants, 95–98 under unnormalized) and should be dropped or re-derived.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "python3 title vs README H1 normalized: 177 exact, 25 differ; diffs list includes exact-query-all-gaps.",
+        "pdfinfo 202 research PDFs: Title present 202/202; token-multiset normalized record-title equality 115 (differ 87); string-normalized 114 (differ 88); H1-vs-PDF exact 125 (or 124 string), Jaccard <0.5 27, >=0.8 146; pages 2-10 total 807.",
+        "git log --reverse first-add per bundle: 45 records dated 2026-11-27 first added 2026-12-02; 5 dated 2026-12-23 first added 2026-12-21; other 152 match.",
+        "external_citations.dois: 5 malformed values in 4 records (lieb-thirring, thrackle, depolarizing x2, odd-coefficient); split-markdown/.pdf normalized unique 33; citation_verification unique_dois 32; links DOI targets 26; 4 summary numeric tokens absent (9/2048,2/3,1/3,1/3) all LaTeX fraction variants."
+      ],
+      "probe": "python3 title/H1/PDF normalization; pdfinfo 202 notes; git log first-add; DOI regex; TF-IDF nearest-centroid attempts",
+      "notes": "All deterministic claims confirmed; field-centroid heuristic is non-load-bearing and not independently reproduced. Title equality depends on whether token multiset or string order is used (115 vs 114)."
+    },
+    {
+      "finding_id": "XR-08",
+      "source": "cross-result",
+      "original_claim": "Cross-source text/catalogue/invitation/sitemap consistency passes; site results.js == catalogue.json; root README 202 entries; 166 Result sections exact; 176/202 results verbatim; 202 ideas; 169 questions; sitemap 207=5+202; invitation 169/368/132; 4 fraction tokens; 6 record links.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "results.js records and data/catalogue.json records: 202/202 equal on id,title,field,summary,date; 0 mismatches.",
+        "Root README: 202 entries, ids equal record set, 0 title mismatches, 202 summaries verbatim.",
+        "166 README ## Result sections all equal papers.result byte-for-byte; papers.result verbatim substring in README for 176/202 (26 condensations); papers.idea verbatim 202/202; papers.question verbatim 169/202.",
+        "Sitemap 207 URLs = 5 static + 202 research, 202 unique ids; invitation 169 names sum 368, exact match to papers.json evidence map (169 names, 368 assignments, 132 credited records); 6 unique cross-record link pairs / 7 instances all targets exist."
+      ],
+      "probe": "python3 parse results.js/catalogue/README/sitemap/invitation; substring checks; record-link regex",
+      "notes": "Cross-record links: bordered-horn->circulant; exact-query-all-gaps->exact-query-unbalance-eight (2 instances); g1-absolute->kalman, zames-falb-discrete; g1-stability->g1-absolute, kalman. All 6 pairs verified."
+    },
+    {
+      "finding_id": "XR-09",
+      "source": "cross-result",
+      "original_claim": "Lean/CI verification evidence partial at pinned commit: 12 direct roots, 197 hash-reused, 1 root only cancelled (ExactGapFamilyTwo); README badge 'Lean checked'; about says builds every project; latest run cancelled; last green built 0; static scan otherwise clean.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "run-51438228280.log:309-314 Building 13/210, reusing 197; group 1 ExactGapFamilyTwo; groups 2–5 12 projects; jobs 159134136913/928/939/951 success, 159134136944 cancelled 350.1 min.",
+        "run-51438228280.log:2667 Built BasePackG5 (5096s); :2669 Building BaseH4; no Built BaseH4; no_full_success list = [ExactGapFamilyTwo].",
+        "README.md:3 'Lean checked' badge points to workflow; sources/site/about.html:56 'builds every project'; latest workflow_runs 51438228280 cancelled; last success 50964215943 e18ec6c 0 builds; exact-query README formal table claims all three projects checked.",
+        "Static scan: 4,232 .lean files, 0 code sorry/admit/axiom/native_decide; 1,270/1,270 README declaration links resolve; 210/210 toolchain v4.33.1 and Mathlib 0df444a."
+      ],
+      "probe": "jq jobs/51438228280.json; grep -n 'Building 13\\|BasePackG5\\|BaseH4' run-51438228280.log; curl badge? red-team/live/badge.svg title; sed README/about; python3 static scan",
+      "notes": "Badge live title 'Lean checked - failing' (red-team/live/badge.svg). 5096s is Lean build marker, elapsed wall 87.1 min. No proof falsity claimed; evidence-coverage gap only."
+    }
+  ],
+  "errors_found": [
+    {
+      "error_id": "RT-CI-LEAN-01",
+      "finding_ids": [
+        "GH-13"
+      ],
+      "error": "GH-13 evidence says 'native_decide in 44 .lean files', implying compiler-trust native_decide is used in the proof code.",
+      "correction": "All 44 raw native_decide tokens are in 44 comment/docstring lines that explicitly say no native_decide is used; comment/string-stripped code has 0 native_decide and 0 ofReduceBool. The 44 figure is raw comment hits, not code usage.",
+      "impact": "Wording only for the finding conclusion (lake build only, no independent kernel re-check); removes a false implication of compiler-trust evaluation and strengthens the clean static scan.",
+      "evidence": [
+        "grep -rn native_decide --include='*.lean' problems -> 44 hits/44 files, all comment lines ('none (no `decide`, no `interval_cases`, no `native_decide`)' etc.)",
+        "python3 comment/string-aware lexer: native_decide code count 0, ofReduceBool 0"
+      ],
+      "probe": "grep -rn native_decide; python3 Lean comment/string stripper"
+    },
+    {
+      "error_id": "RT-CI-LEAN-02",
+      "finding_ids": [
+        "LV-07"
+      ],
+      "error": "LV-07 says '282 files disable linter.style.longLine'; 282 is the number of suppression occurrences, not files.",
+      "correction": "282 `set_option linter.style.longLine false` occurrences across 74 .lean files; 444 total `linter.* false` suppressions across 121 files; maxHeartbeats 40,000,000 at BaseH4.lean:488 confirmed. Severity medium→low.",
+      "impact": "Reduces scope of warning-suppression claim ~4x in file coverage; conclusion 'not unsound, masks cost' remains; supports downgrading severity.",
+      "evidence": [
+        "grep -rl 'linter.style.longLine' --include='*.lean' problems | wc -l = 74; grep -ro ... | wc -l = 282",
+        "grep -rln 'set_option linter\\.' --include='*.lean' problems | wc -l = 121; python3 set_option linter.* false count = 444"
+      ],
+      "probe": "grep -rl/-ro linter.style.longLine; grep -rln set_option linter; python3 regex scan"
+    },
+    {
+      "error_id": "RT-CI-LEAN-03",
+      "finding_ids": [
+        "GH-06"
+      ],
+      "error": "GH-06 attributes borcea and bordered-horn caveat removal to 'README' without specifying file; the quoted ownership sentences lived in lean/README.md (formalization notes), not the top-level READMEs. For casas/ppt the caveats were in the top-level README (ppt also Statement.lean docstring).",
+      "correction": "Specify: borcea problems/<id>/lean/README.md:35,38; bordered-horn problems/<id>/lean/README.md:25 (Statement.lean:28 comment remains); casas and ppt-squared top-level README line 3; ppt Statement.lean docstring 'the statement below is ours'. Lean statement code unchanged (comment/docstring-only or no edits).",
+      "impact": "Citation/scope precision for issue drafting; substance of caveat removal holds unchanged.",
+      "evidence": [
+        "git grep -n 'restriction to degree four is ours\\|restriction to real zeros' b520eda -- problems -> borcea/lean/README.md:35,38",
+        "git grep -n 'restriction to this family is ours' b520eda -- problems -> bordered-horn/lean/README.md:25 and Statement.lean:28",
+        "git show b520eda:problems/{casas-alvero-support-f1,ppt-squared-four-cptp-bridge}/README.md line 3 'We prove, in a precise form that we state'"
+      ],
+      "probe": "git grep -n phrases b520eda; git diff b520eda fa9259a -- READMEs and lean/README.md"
+    },
+    {
+      "error_id": "RT-CI-LEAN-04",
+      "finding_ids": [
+        "XR-05"
+      ],
+      "error": "XR-05 combines 195 unique arXiv base IDs (from data/records.json external_citations) with 37 shared clusters/84 records/106 sharing records, which are only correct on the README-links-excluding-/html/ basis (184 unique bases); the extractors are mixed.",
+      "correction": "Use one basis explicitly: README links excluding arXiv /html/ = 184 unique arXiv bases, 37 shared clusters covering 84 records, 106 records sharing an external source URL; external_citations = 195 unique bases, 40 shared clusters covering 86 records, 108 records sharing an external source URL. All other XR-05 counts (109/43/136/66, 206/113/42/36/71, 5 cross-field, 5 DOI clusters/13, 169/368/132/70, 4 bcmp x13) confirmed.",
+      "impact": "Low: corrects source-sharing metrics and prevents propagating mixed-extractor numbers; headline 109-family conclusion unchanged.",
+      "evidence": [
+        "external_citations arxiv base per record: 195 unique, 40 shared, 86 records; top 2611.10136=10, 2303.10935=6, 1608.02374=6, 2610.31261=5",
+        "README links kind=arxiv with arxiv.org/abs: 184 unique, 37 shared, 84 records; all links 187/38/89",
+        "Union of external_citations arXiv + DOI links + other shared URLs covers 108 records; no-html links basis covers 106"
+      ],
+      "probe": "python3 extractor comparison over records.json external_citations and links; union-find"
+    },
+    {
+      "error_id": "RT-CI-LEAN-05",
+      "finding_ids": [
+        "XR-07"
+      ],
+      "error": "XR-07's ancillary field-classification claim '52/202 title+summary vectors nearer another field centroid, max margin 0.049' could not be reproduced with standard TF-IDF nearest-centroid variants.",
+      "correction": "Drop or re-derive the 52/202 field-centroid heuristic; all deterministic XR-07 claims (25 title/H1 diff, 87 PDF-title diff, 27 Jaccard<0.5, 45/5 date mismatches, 5 malformed DOIs, 33/32/26 DOI drift, 4 fraction tokens) are confirmed.",
+      "impact": "Low; heuristic is non-load-bearing and no misfiled record was alleged. Do not cite 52/202 without the original method.",
+      "evidence": [
+        "TF-IDF smooth-idf raw-TF alpha tokens + cosine centroid: 1/202 closer; classic idf: 1; no-idf normalized: 15-21; unnormalized centroid: 95-98; max margins 0.006-0.088 (normalized) not 0.049",
+        "Audit did not preserve a script for the 52/202 centroid calculation"
+      ],
+      "probe": "python3 grid over tokenizer/IDF/normalization variants for title+summary nearest-centroid"
+    }
+  ],
+  "coverage": {
+    "assigned_findings": 44,
+    "checked": 44,
+    "confirmed": 39,
+    "corrected": 5,
+    "refuted": 0,
+    "plausible": 0,
+    "unverified": 0,
+    "duplicate": 0
+  },
+  "limitations": [
+    "No Lean 4.33.1 build or independent kernel recheck was run; verification relies on fresh-clone git objects, CI receipts/snapshots and static scans. ExactGapFamilyTwo completion remains unobserved (LV-02/GH-02).",
+    "Only 7 of 15 run logs were captured; run 14's plan log is absent, so its selected/group membership was reconstructed by replaying the workflow plan at 7b4591f and confirmed against four successful group jobs.",
+    "PDF full-text cosine counts and exact values are sensitive to pdftotext stripping, reference removal and tokenization; README near-dup count 26 was reproduced exactly with smooth-IDF raw-TF alpha tokens, and PDF 73 >0.75 with refs stripped.",
+    "XR-07's 52/202 field-centroid heuristic could not be reproduced with standard TF-IDF nearest-centroid variants; it is flagged as unverified/non-load-bearing.",
+    "GitHub REST API was rate-limited at baseline; live repo/user/runs calls succeeded during red-team (repo license null, user id 741586 name Artist 0.4, 15 runs), while branch-protection API returned 401 unauthenticated.",
+    "Pre-withdrawal site state is not archived, so whether the site publicly displayed 197 records on 21 Dec cannot be checked; withdrawal reason is not in the repository.",
+    "No independent reading of cited source papers was done for SF-01/SF-02 statement equivalence; findings are textual/structural."
+  ],
+  "next_checks": [
+    "Build ExactGapFamilyTwo (especially BaseH4) locally or in a dedicated longer-timeout job and publish a receipt; split the heaviest modules.",
+    "Run the pinned workflow with scope=all for one green run, bank successful groups from cancelled runs, and record per-project build provenance for the reuse base.",
+    "Restore the withdrawn 21 Dec release row with a 'withdrawn' marker and report 9 new + 9 re-released/consolidated results instead of 18 new.",
+    "Restore the ownership caveats in lean/README.md for borcea/bordered-horn and in the top-level READMEs for casas/ppt; make the thrackle Theorem 1 table row a proved theorem or label the def clearly outside the proof table; fix exact-query 'each checked' claim or build ExactGapFamilyTwo.",
+    "Add a LICENSE, sign release commits, enable lean4checker/nanoda on a sample, and add a CI axiom/native_decide gate if these become release criteria.",
+    "Align cross-result arXiv/source-sharing counts to one extractor and drop or re-derive the field-centroid heuristic in XR-07."
+  ]
+}

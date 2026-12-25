@@ -1,0 +1,723 @@
+{
+  "part": "rt-critical-counter",
+  "scope": "Adversarial re-verification of method:critical-review (CR-01..CR-18) and method:counterintelligence (CT-01..CT-15) against the fresh clone at fa9259a and live/snapshot evidence.",
+  "sources": ["method:critical-review", "method:counterintelligence"],
+  "claims_checked": [
+    {
+      "finding_id": "CR-01",
+      "source": "method:critical-review",
+      "original_claim": "'Our GitHub workflow builds every project' is false at fa9259a: 13 of 210 Lake roots were built, 197 reused, ExactGapFamilyTwo cancelled at the 350-minute timeout.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The site claim is false at fa9259a, but the build split is 13 selected, 197 reused, 12 built directly (groups 2-5 success), and 1 (ExactGapFamilyTwo) cancelled at the 350-minute timeout. 13 were not built.",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:56 'GitHub workflow builds every project'",
+        "sources/github/logs/run-51438228280.log:309 'Building 13 of 210 Lake projects; reusing 197 verified projects'",
+        "sources/github/logs/run-51438228280.log:310 group 1 = problems/exact-query-all-gaps/lean/ExactGapFamilyTwo",
+        "sources/github/logs/run-51438228280.log:2690 'The operation was canceled.'",
+        "sources/github/jobs/51438228280.json: groups 2-5 conclusion=success, group 1 conclusion=cancelled; started 02:38:52Z, completed 08:28:57Z",
+        "sources/github/workflow_file_lean.yml:221 timeout-minutes 350"
+      ],
+      "probe": "jq over sources/github/jobs/51438228280.json; grep 'Building 13 of 210' and group lines in run log; grep timeout-minutes in workflow.",
+      "notes": "The log line means 13 selected for build, not 13 built. The prior audit's own summary says 12 direct successes, 197 reused, 1 never built. Site claim and pinned-run non-green remain correct."
+    },
+    {
+      "finding_id": "CR-02",
+      "source": "method:critical-review",
+      "original_claim": "A green run can verify nothing: the 21 Dec withdrawal commit e18ec6c has a success run with build skipped and count=0.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/workflow_runs.json run 50964215943 sha=e18ec6c6a conclusion=success",
+        "sources/github/jobs/50964215943.json: Discover proof projects success; 'Build proof projects (group ${{ matrix.group }})' skipped",
+        "sources/github/logs/run-50964215943.log:197 'scope: 13 project(s) changed since e7d8a147...'",
+        "sources/github/logs/run-50964215943.log:191 count output; no build job executed"
+      ],
+      "probe": "jq jobs and workflow_runs snapshots; grep scope/count in run-50964215943.log.",
+      "notes": "Badge is workflow-level; a successful plan with count=0 yields a green badge. Confirmed."
+    },
+    {
+      "finding_id": "CR-03",
+      "source": "method:critical-review",
+      "original_claim": "The 23 Dec publication sequence never had a fully green run; first publish failed on three 100-character lint errors; two repair pushes cancelled; final pinned run cancelled.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/workflow_runs.json: 00d8007 run 51430986641 failure; 37cdde5 run 51434246709 cancelled; 7b4591f run 51434650475 cancelled; fa9259a run 51438228280 cancelled",
+        "sources/github/logs/run-51430986641.log:1378 ConwayThrackle/RankParity.lean:148:100",
+        "sources/github/logs/run-51430986641.log:1388 CurveIndex/Jump.lean:357:100",
+        "sources/github/logs/run-51430986641.log:2822 ZarembaSeven/Glue.lean:176:100"
+      ],
+      "probe": "jq workflow_runs sorted by run_number; grep '100 character limit' in run 12 log.",
+      "notes": "Run 12 also had group 2 and 4 successes, but the run-level conclusion is failure and no 23 Dec release run is green. Confirmed as stated."
+    },
+    {
+      "finding_id": "CR-04",
+      "source": "method:critical-review",
+      "original_claim": "The 21 Dec release of 13 results was withdrawn and erased from README log and site releases; all 13 returned by 23 Dec as 9 entries; no README discloses withdrawal; 5 restored records reset to 2026-12-23; 4 of 5 caveats removed.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The 21 Dec 13-result release was withdrawn: the README row was deleted in e18ec6c, the current site releases array has only four entries with no 2026-12-21, and the 13 returned as 9 entries (5 restorations, 3 consolidations covering 7, 1 restructured). The 'site erasure' is not proven: no pre-withdrawal site capture exists; only the current site is verified. Restored records are dated 2026-12-23; no README discloses withdrawal; caveats were removed in 4 of 5 restorations (borcea caveat was in lean/README.md).",
+      "severity_before": "high",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "git -C /Volumes/GitVault/Local/tmp/sota-live show b520eda:README.md shows '| 21 December 2026 | 13 | 197 |'; e18ec6c deletes it",
+        "git diff --diff-filter=D b520eda e18ec6c -- problems | awk -F/ '{print $2}' | sort -u | wc -l => 13",
+        "git diff --diff-filter=A e18ec6c 00d8007 / 00d8007 fa9259a => 10 added (9 new + tridisc re-release) and 8 re-releases",
+        "sources/site/assets/results.js releases: 2026-11-27, 2026-12-04, 2026-12-11, 2026-12-23 (no 2026-12-21)",
+        "git tree counts: b520eda=197, e18ec6c=184, 00d8007=194, fa9259a=202; 5 same-path restorations carry date 2026-12-23 in results.js",
+        "git show b520eda:problems/... vs HEAD: 'restriction is ours' caveat removed for bordered-horn, casas, ppt (README) and borcea (lean/README); harmonic unchanged"
+      ],
+      "probe": "git ls-tree/diff between b520eda, e18ec6c, 00d8007, fa9259a; jq release array and record dates; grep caveat phrases in both trees.",
+      "notes": "The mapping count is correct (13 -> 5 + 7-in-3 + 1 = 9 entries). Note the prior audit report section 1.3 line says '3 consolidations covering 8 bundles', which conflicts with its own table (7 bundles); the finding's 7 is correct. The word 'erased' for the site is inferential; no archived 21 Dec site exists."
+    },
+    {
+      "finding_id": "CR-12",
+      "source": "method:critical-review",
+      "original_claim": "76 record READMEs open with 'a precise form, stated by us' or equivalent; only 8 catalogue summaries keep 'stated by us'; 68 drop it; re-publication deleted explicit 'the restriction is ours' caveat in 4 of 5 restored READMEs.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "76 record READMEs use a 'stated by us'/'in a precise form that we state' hedge (66 + 10, no overlap); 8 results.js summaries retain 'stated by us' and 68 drop it. Caveats were removed in 4 of 5 restored records (borcea's caveat was in lean/README.md, not README.md). Example losses (tetrablock-parrott-four-by-four) are real.",
+      "severity_before": "high",
+      "severity_after": "high",
+      "confidence_after": "high",
+      "evidence": [
+        "grep -lE 'stated by us|in a precise form that we state' problems/*/README.md | wc -l => 76 (66 exact 'stated by us', 10 'in a precise form that we state', disjoint)",
+        "python over results.js: hedged=76, summaries containing 'stated by us'=8, dropped=68; kept ids include kuramoto-four-cluster-saddle, qutrit-superactivation-certificate, totient-pair-omega, harmonic-interval-comparable, aliquot-smooth-totients, b3-lower-limit, chowla-cosine-doubling, harmonic-interval-connected",
+        "problems/tetrablock-parrott-four-by-four/README.md:3 'theorem of Mandal and Ray' vs results.js summary omits both 'stated by us' and Mandal/Ray",
+        "git show b520eda:problems/borcea-one-variance-degree-four/lean/README.md:35,38 contains 'restriction to degree four is ours' and 'restriction to real zeros ... is ours'; removed at HEAD",
+        "git grep -n 'restriction to the bordered Horn family is ours' b520eda; old casas/ppt README have 'exact statement is ours'; all absent at HEAD"
+      ],
+      "probe": "grep hedged phrases; node extraction of catalogueData; compare per-record README/summary; git show old vs HEAD for the five restorations.",
+      "notes": "Counts and main example confirmed. Minor location correction: borcea's removed caveat lived in problems/.../lean/README.md. The high-severity attribution loss is real for the 68 summaries."
+    },
+    {
+      "finding_id": "CR-06",
+      "source": "method:critical-review",
+      "original_claim": "No license on the published corpus: repo license=null, no LICENSE file, 202 notes/PDFs and 4,232 Lean files published with no reuse terms.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/repo.json license=null",
+        "fresh clone root: .git, .github, .gitignore, README.md, problems only; find for LICENSE/COPYING returns none",
+        "find problems -name '*.lean' | wc -l => 4232; problems dirs=202; paper PDFs=202",
+        "problems/tridisc-tetrablock-least-size-three/README.md:77 'Mathlib (Apache License 2.0)'; problems/borsuk-projectors-eleven/README.md:30 'openai/math ... Apache License 2.0'"
+      ],
+      "probe": "jq repo license; ls -a clone root; find counts; grep license mentions.",
+      "notes": "Confirmed; no corpus-wide license/terms."
+    },
+    {
+      "finding_id": "CR-07",
+      "source": "method:critical-review",
+      "original_claim": "169 named mathematicians on invitation page; only disclaimer is name collisions; no non-endorsement statement; contact form sends name/email/message to Google Forms.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/invitation.html:44 '<span id=\"shown\">169</span>' and 169 names in papers.js",
+        "sources/site/invitation.html:49 only disclaimer: 'The same initials and surname may refer to different people.'",
+        "sources/site/contact.html:36,39,42,45 action docs.google.com/forms/.../formResponse with name, email, message fields",
+        "sources/site/invitation.html:34 'To the mathematicians whose questions inspired this collection'"
+      ],
+      "probe": "grep invitation count/disclaimer; inspect contact form action/fields; count author keys.",
+      "notes": "No non-endorsement statement found. The privacy panel in visits.js does disclose that form data goes to Google Forms (relevant to CT-11)."
+    },
+    {
+      "finding_id": "CR-08",
+      "source": "method:critical-review",
+      "original_claim": "Neither origin sends CSP/X-Frame-Options/Permissions-Policy; site renders generated HTML via innerHTML with escaping and protocol-restricted links; gtag loaded after consent; web.app duplicate same ETag.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "curl -sI https://sotaresearch.org/catalogue.html: 200, etag, no CSP/X-Frame-Options/Permissions-Policy",
+        "curl -sI https://sotaresearch-org.web.app/catalogue.html: identical etag 8dc9e8e3ce3cb79ff969f525163ada9aa39f469b4eb27e2799b6c41cde2d23ae",
+        "sources/site/assets/publication.js:4 esc() and :10-33 protocol allowlist; innerHTML used in reader.js:28, actions.js:13, catalogue.js:129 etc.",
+        "sources/site/assets/visits.js:1-56 consent default denied, gtag script appended only after opt-in, no-referrer"
+      ],
+      "probe": "curl -sI both origins; grep innerHTML across site assets; inspect visits.js consent flow.",
+      "notes": "Confirmed as stated; escaping and protocol restrictions are real mitigations."
+    },
+    {
+      "finding_id": "CR-11",
+      "source": "method:critical-review",
+      "original_claim": "No GitHub releases or tags; repo created 2026-12-02 while first claimed release is 2026-11-27; first commit 2026-12-02T22:01:36Z; citation by commit only.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/releases.json [] and tags.json []",
+        "sources/github/repo.json created_at 2026-12-02T22:11:43Z",
+        "sources/github/commits.json first dc2042a72 dated 2026-12-02T22:01:36Z",
+        "sources/site/assets/results.js releases[0] date 2026-11-27; README.md publication log 27 November 2026",
+        "README.md 'Citing a result' says cite by title and Git commit"
+      ],
+      "probe": "jq releases/tags/repo/commits; inspect results.js releases and README citation instructions.",
+      "notes": "Confirmed. No immutable tagged release artifact exists for the claimed 27 Nov date."
+    },
+    {
+      "finding_id": "CR-13",
+      "source": "method:critical-review",
+      "original_claim": "No peer review, independent replication, or external engagement: 0 stars/forks/issues/PRs, 1 branch, 1 contributor; 'SOTA'/'Autonomous' brand claims with no benchmark.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The GitHub snapshot shows 0 stars, 0 forks, 0 open issues, 0 open pull requests, 1 branch and 1 contributor; no independent replication, external review, benchmark, or baseline is visible. The stronger absolute 'no result has been independently checked' is not verifiable from repository/site artifacts.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/repo.json stargazers_count=0 forks_count=0 open_issues_count=0",
+        "sources/github/pulls.json []; sources/github/issues.json []",
+        "sources/github/branches.json length 1, protected=false; contributors.json length 1",
+        "no benchmark/evaluation page found on site; README/site use 'SOTA' and 'Autonomous' branding"
+      ],
+      "probe": "jq repo/pulls/issues/branches/contributors; grep site for benchmark/evaluation.",
+      "notes": "Counts confirmed for open items. 'Ever' and absolute independent-check claims are not established by the snapshots; restated as no visible independent replication."
+    },
+    {
+      "finding_id": "CR-14",
+      "source": "method:critical-review",
+      "original_claim": "Thirteen records say 'we did not find X in the literature' with a date (24 or 26 Nov 2026) but no databases, queries, or inclusion criteria.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Thirteen records contain 'we did not find' novelty statements, but only 7 carry a search date (24 or 26 Nov 2026); 6 are undated. None of the 13 specifies databases, queries, or inclusion criteria.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "grep -il 'we did not find' problems/*/README.md | wc -l => 13",
+        "dated subset: almost-periodic-cesaro, barycenter-support-three, hyperplane-cells-circumradius, isoholonomic-mixed-tightness, kochen-specker-measure, orthonormal-bases-spark, sinkhorn-uniform-contraction (search dates 24 or 26 Nov 2026)",
+        "undated: adversarial-estimation-radius, balanced-nyman-positive-gain, drift-p-minimum-time, lipsdp-exactness, polyak-target-misspecification, two-column-equality",
+        "no database/query/inclusion protocol text in these READMEs"
+      ],
+      "probe": "grep exact phrase across record READMEs; extract 'search of' dates; inspect matching files.",
+      "notes": "The non-reproducibility point holds for all 13; the date attribution applies to 7."
+    },
+    {
+      "finding_id": "CR-05",
+      "source": "method:critical-review",
+      "original_claim": "'Continuable Intelligence autonomously produces mathematical proofs' (README:16) is present-tense/unqualified and conflicts with site 'Our goal is fully autonomous mathematical research' and repair pushes after releases.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "README.md:16 exact sentence",
+        "sources/site/about.html:35 'Our goal is fully autonomous mathematical research'",
+        "sources/site/index.html:13,21 og/twitter title 'Autonomous mathematical research'",
+        "git log: 11 Dec 13e636e release + 44bdfc0, 7ee92fc; 21 Dec b520eda + 9379fbf, e7d8a14; 23 Dec 00d8007 + 37cdde5, 7b4591f, fa9259a"
+      ],
+      "probe": "sed README/site lines; git log chronological.",
+      "notes": "Autonomy of generation is not observable from artifacts; the finding's inference is appropriately hedged."
+    },
+    {
+      "finding_id": "CR-17",
+      "source": "method:critical-review",
+      "original_claim": "No denominator of attempted or failed investigations; only successes published; 202 is a selected sample of unknown size.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "medium",
+      "evidence": [
+        "clone tree and README publication log contain no abandoned-failure registry or attempt count",
+        "only visible withdrawal is commit e18ec6c (13 results) and it is not described as a mathematical failure",
+        "publication log 45+50+89+18=202"
+      ],
+      "probe": "search README/site for attempts/failures registry; inspect publication log and commit history.",
+      "notes": "Absence-of-record observation; no private data available to estimate the denominator."
+    },
+    {
+      "finding_id": "CR-10",
+      "source": "method:critical-review",
+      "original_claim": "139 of 202 PDFs CreationDate 20251124, 45 20261127, 10 20261222, 8 20261223; all 202 author SOTA PROJECT.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "python PDF metadata scan over problems/*/*.pdf: paper PDFs 202: {20251124:139, 20261127:45, 20261222:10, 20261223:8}; author field UTF-16 'SOTA PROJECT' x202",
+        "GUIDE.pdf files have no CreationDate (202 additional PDFs, total 404)"
+      ],
+      "probe": "python regex over PDF bytes for /CreationDate and /Author.",
+      "notes": "Confirmed exactly; the 404 count includes 202 GUIDE PDFs without metadata."
+    },
+    {
+      "finding_id": "CR-15",
+      "source": "method:critical-review",
+      "original_claim": "No security.txt, disclosure policy, or threat model; security.txt returns 404; no SECURITY.md.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "curl -sI https://sotaresearch.org/.well-known/security.txt => HTTP/2 404",
+        "fresh clone root has no SECURITY* or security.txt; .github only contains workflows/"
+      ],
+      "probe": "curl HEAD security.txt; find/ls clone root and .github.",
+      "notes": "Confirmed."
+    },
+    {
+      "finding_id": "CR-16",
+      "source": "method:critical-review",
+      "original_claim": "Reproduction needs non-default toolchain and trusted cache: local elan has 4.35.0/4.36.0 only; all 210 projects pin v4.33.1 and one Mathlib rev; README uses lake exe cache get.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "elan toolchain list => leanprover/lean4:v4.35.0, v4.36.0 only",
+        "find problems -name lean-toolchain | wc -l => 210; all leanprover/lean4:v4.33.1",
+        "python over 210 lake-manifest.json => all mathlib rev 0df444a360eaa60ab8c11dca51a86af692955474",
+        "README.md:467 'lake exe cache get'; workflow also calls lake exe cache get and disables GitHub/Mathlib caches"
+      ],
+      "probe": "elan list; find/cat toolchains; python manifest scan; grep cache get in README and workflow.",
+      "notes": "Glob nuance: 195 manifests are at problems/*/lean/; 210 total Lake roots including nested. All 210 share the toolchain and Mathlib rev."
+    },
+    {
+      "finding_id": "CR-09",
+      "source": "method:critical-review",
+      "original_claim": "finished_projects parses run logs via regex over 'group N: problems/...' and marks paths verified; unescaped path printing could inject a fake group line; requires push access.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "fresh clone .github/workflows/lean.yml:139 groups = re.findall(r'^\\S+Z group (\\d+): (problems/[^\\r\\n]+)', log, re.M)",
+        "lean.yml:211 prints group paths with ', '.join(entry['projects']) without escaping",
+        "lean.yml:145 loop marks done[Path(path)] for every path"
+      ],
+      "probe": "sed workflow around finished_projects and plan output.",
+      "notes": "Self-attack only requires push access; risk is low. Confirmed."
+    },
+    {
+      "finding_id": "CR-18",
+      "source": "method:critical-review",
+      "original_claim": "Strengths: 0 sorry/axioms/native_decide, 583 decide +kernel, 230 #print axioms; 210/210 toolchain+Mathlib; 70 READMEs 'cited, not read'; 66 'stated by us'; 13 dated novelty claims; 30/30 sampled arXiv resolve; 202/202 complete entries.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Lean hygiene confirmed (0 sorry, 0 axiom declarations, 0 code native_decide—44 occurrences are doc-comment mentions; 583 decide +kernel; 230 #print axioms). 210/210 Lake roots pin v4.33.1 and Mathlib rev. 47 record READMEs contain exact 'cited, not read' (55 have 'not read' plus 'cited'; 79 occurrences), not 70. 66 contain 'stated by us'. 13 contain 'we did not find', only 7 with dates. A 10/10 arXiv sample resolved 200. 202/202 entries have README, paper PDF, GUIDE.pdf and lean/.",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "find problems -name '*.lean' | wc -l => 4232; grep -rw sorry => 0; grep -rE '^\\s*axiom\\b' => 0; comment-stripped native_decide => 0; grep 'decide +kernel' => 583; '#print axioms' => 230",
+        "210 toolchain files all v4.33.1; 210 lake-manifest.json all mathlib rev 0df444a360eaa60ab8c11dca51a86af692955474",
+        "grep -l 'cited, not read' problems/*/README.md | wc -l => 47; grep -o => 79; grep -l 'stated by us' => 66",
+        "grep -il 'we did not find' => 13; dated 24/26 Nov subset => 7",
+        "curl HEAD on 10 unique arXiv IDs from READMEs => 10/10 HTTP 200",
+        "completeness check: 0 missing README/paper PDF/GUIDE.pdf/lean among 202"
+      ],
+      "probe": "grep/find counts; python manifest scan; comment-stripped Lean scan; sample curl arXiv; per-entry file check.",
+      "notes": "The strength claim is broadly true; several secondary counts were wrong. The prior evidence line itself listed 36/36 arXiv checks, not 30/30."
+    },
+    {
+      "finding_id": "CT-01",
+      "source": "method:counterintelligence",
+      "original_claim": "Site states 'Our GitHub workflow builds every project'; workflow builds only changed projects and reuses verified ones; log at pinned commit says Building 13 of 210, reusing 197.",
+      "verdict": "DUPLICATE",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html:56 vs sources/github/logs/run-51438228280.log:309",
+        "fresh clone .github/workflows/lean.yml plan selects changed roots and reuses content-addressed verified roots"
+      ],
+      "probe": "Compare site line with run log and workflow plan logic.",
+      "notes": "Same core claim as CR-01 (canonical). CT-01 adds the mechanism explanation; not counted separately."
+    },
+    {
+      "finding_id": "CT-02",
+      "source": "method:counterintelligence",
+      "original_claim": "No green run at fa9259a; group 1 ExactGapFamilyTwo ran 350m05s matching timeout; same group cancelled at 350m in run 14 and runner shutdown exit 143 in run 12; exact-query-all-gaps among 23 Dec published results.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/jobs/51438228280.json group 1 started 02:38:52Z completed 08:28:57Z conclusion=cancelled",
+        "sources/github/workflow_file_lean.yml:221 timeout-minutes 350",
+        "sources/github/jobs/51434650475.json group 1 started 2026-12-23T20:48:19Z completed 2026-12-24T02:38:26Z cancelled (~350m)",
+        "sources/github/logs/run-51430986641.log:1825-1826 group 1 exit code 143 / runner shutdown signal (20:42:58Z; ~11m into build)",
+        "git diff --diff-filter=A e18ec6c 00d8007 -- problems includes exact-query-all-gaps"
+      ],
+      "probe": "jq job timings; grep timeout; grep group1 log shutdown; git diff added dirs.",
+      "notes": "All specifics reproduce. Run 12's exit 143 occurred well before 350 minutes, not as a timeout."
+    },
+    {
+      "finding_id": "CT-05",
+      "source": "method:counterintelligence",
+      "original_claim": "Priority claim retracted in place without a public record: b520eda 'We settle the case of degree four...' changed at fa9259a to 'We give an independent Lean proof...' citing Schubr's stronger quartic bound; four other republished results show same title-plus-claim rewrite.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The old priority claim was replaced in place and the new README cites Schubr's stronger prior bound. The old wording remains in public git history (b520eda), so 'without a public record' overstates; there is no changelog/erratum entry. Of the four other same-path restorations, three changed both title and claim (bordered-horn, casas, ppt); harmonic-interval kept its title but rewrote its claim.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "git show b520eda:problems/borcea-one-variance-degree-four/README.md line 3 'We settle the case of degree four of Borcea's variance conjecture for every p>=1'",
+        "HEAD problems/borcea-one-variance-degree-four/README.md lines 5-11 'We give an independent Lean proof for every complex quartic' and cites '[Schubr, Theorem 1.3] ... proves a stronger quartic bound'",
+        "git diff b520eda fa9259a -- problems/borcea-one-variance-degree-four/README.md: +21/-8",
+        "title diffs for bordered-horn, casas, ppt; harmonic title identical old/new"
+      ],
+      "probe": "git show/diff old and new borcea README; compare first lines of the five restorations.",
+      "notes": "The scientific correction/citation is a positive practice; the finding's 'retracted' framing should not imply misconduct. Git history is a public record."
+    },
+    {
+      "finding_id": "CT-03",
+      "source": "method:counterintelligence",
+      "original_claim": "Publication log omits 21 Dec release and withdrawal: four rows 45/50/89/18=202; no 2026-12-21 token in results.js; four release entries; transient 197 state only in commit and CI run titles.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "fresh clone README.md:9-14 log has four rows summing to 202; no 21 Dec row",
+        "sources/site/assets/results.js releases array has 4 entries (2026-11-27, 12-04, 12-11, 12-23)",
+        "grep '2026-12-21' in results.js => none; b520eda README had the row and e18ec6c deleted it",
+        "b520eda/e18ec6c commit messages and run 50908627515/50964215943 titles record the 197 state and withdrawal"
+      ],
+      "probe": "sed README log; jq release array; grep dates; git show old README; jq workflow run titles.",
+      "notes": "The transient state is also present in the b520eda tree in public git history, not only titles; this does not alter the omission from current public release surfaces."
+    },
+    {
+      "finding_id": "CT-04",
+      "source": "method:counterintelligence",
+      "original_claim": "No erratum or changelog mechanism; nothing on site/README records withdrawal/correction/supersession; releases data model has date/label/count only.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/assets/results.js releases entries have only date,label,count; records have date,field,id,summary,title",
+        "grep for withdraw/erratum/supersed in site HTML/JS and README finds only mathematical 'correction' wording, no errata entries",
+        "current site/about.html publication log has 4 rows with no withdrawn marker"
+      ],
+      "probe": "jq releases/record keys; grep site and README for erratum/withdraw markers.",
+      "notes": "Confirmed; git history is the only change record."
+    },
+    {
+      "finding_id": "CT-06",
+      "source": "method:counterintelligence",
+      "original_claim": "Catalogue counts non-additive: 202 current vs 215 ever published (13 withdrawn, 8 republished: 5 same-name + 3 merged); '+18' includes 8 republished; net new is 10.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The 23 Dec '+18' includes 9 re-releases (5 same-path restorations, 3 consolidations covering 7 withdrawn bundles, 1 restructured tridisc) and 9 genuinely new results; net new is 9. Distinct record IDs ever published = 210 (202 current + 8 withdrawn-only IDs), not 215; 215 counts the 5 restored IDs twice. 8 withdrawn bundles did not return under their old IDs (7 consolidated + 1 restructured).",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "git diff --diff-filter=A e18ec6c 00d8007 adds 10 (9 new + tridisc-tetrablock-least-size-three); 00d8007 fa9259a adds 8",
+        "git diff --diff-filter=D b520eda e18ec6c removes 13; 5 same-path IDs reappear at fa9259a",
+        "union of IDs across all commits = 210; current fa9259a = 202; withdrawn-only = 8",
+        "publication log current 202; 184 before 21 Dec; counts 45+50+89+18=202"
+      ],
+      "probe": "git ls-tree per commit; python set union of problem dir IDs; git diff added/deleted.",
+      "notes": "Consolidation is traceable and editorial; only the arithmetic was wrong."
+    },
+    {
+      "finding_id": "CT-07",
+      "source": "method:counterintelligence",
+      "original_claim": "Publisher identity split across SOTA RESEARCH (site), SOTA PROJECT (author), continuable-intelligence (GitHub); no LICENSE; no imprint/postal address/published email; one commit uses different noreply alias.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/about.html wordmark SOTA RESEARCH; README '**SOTA PROJECT**' and clone paths; GitHub owner continuable-intelligence",
+        "sources/github/repo.json license=null; clone has no LICENSE",
+        "site grep shows no contact email/postal address/imprint; only registrar abuse addresses in network.txt",
+        "sources/github/commits.json first commit dc2042a author email 741586+alvovich@users.noreply.github.com; other 14 use 741586+continuable-intelligence@..."
+      ],
+      "probe": "inspect site/README/repo metadata; grep email/imprint; jq commit authors.",
+      "notes": "Confirmed. Alias is in public git metadata; no PII beyond public commit identity."
+    },
+    {
+      "finding_id": "CT-08",
+      "source": "method:counterintelligence",
+      "original_claim": "results.js generated by build-catalogue.cjs, but that script is absent from the repo; only README, .gitignore, and .github/workflows exist outside problems/.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/assets/results.js:1 '/* Generated by build-catalogue.cjs from the public Git snapshot. */'",
+        "git ls-files in fresh clone: top-level README.md, .gitignore, .github/workflows/lean.yml, problems/... only",
+        "find clone -maxdepth 2 for build-catalogue.cjs => none"
+      ],
+      "probe": "head results.js; git ls-files top-level; find for generator.",
+      "notes": "Confirmed; generator may exist outside the public repo."
+    },
+    {
+      "finding_id": "CT-10",
+      "source": "method:counterintelligence",
+      "original_claim": "Unprotected main; unsigned pinned commit; 0 PRs and 0 issues ever; single contributor; workflow has contents:read/actions:read, persist-credentials:false, SHA-pinned actions, no secrets, no deploy job.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "main is unprotected (protected=false), the pinned commit is unsigned (verified=false), there is one contributor, and the workflow has read-only permissions, persist-credentials:false, SHA-pinned actions and no deploy job. The snapshots list zero open PRs and zero open issues; 'ever' is not established by the open-state API snapshots.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/branches.json[0].protected=false",
+        "sources/github/pinned_commit.json commit.verification verified=false reason=unsigned",
+        "sources/github/pulls.json [], issues.json [], contributors.json length 1",
+        "sources/github/workflow_file_lean.yml:14-16 permissions contents:read/actions:read; :33,229 persist-credentials:false; :31,227,252 actions pinned by SHA",
+        "jq jobs snapshot shows only plan and build jobs, no deploy"
+      ],
+      "probe": "jq branches/pinned_commit/pulls/issues/contributors; grep workflow permissions/uses; jq job names.",
+      "notes": "Core governance-ci contrast holds; only the 'ever' qualifier is unsupported by open-state snapshots."
+    },
+    {
+      "finding_id": "CT-11",
+      "source": "method:counterintelligence",
+      "original_claim": "Contact channel custody undisclosed: Google Form with three entry fields; no published email/imprint or data-handling statement; contact.js not captured; no-referrer and consent analytics are privacy-positive.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The contact form posts name/email/message to a Google Form; no published email or imprint exists. However, a data-handling statement does exist in the privacy panel generated by visits.js, including disclosure that contact name, email and message go to Google Forms and host logs are kept 30 days. contact.js exists live (HTTP 200) but was not captured in sources/site/assets. No-referrer and opt-in consent analytics with ads denied are confirmed.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/contact.html:16 loads assets/contact.js; live curl https://sotaresearch.org/assets/contact.js => 200",
+        "sources/site/contact.html:36 action docs.google.com/forms/.../formResponse; fields entry.518366880, entry.274937691, entry.1969186291",
+        "sources/site/assets/visits.js:106-112 privacy text: request logs kept 30 days; 'When you send a message, your name, email address and message go directly to Google Forms'",
+        "sources/site/contact.html:14 meta referrer no-referrer; visits.js:1-56 consent default denied, ads denied, GPC/DNT honoured"
+      ],
+      "probe": "inspect contact.html, visits.js privacy block; curl live contact.js; check referrer/consent code.",
+      "notes": "Substantial correction: the data-handling disclosure exists but is buried in a JS-generated privacy panel; the claim 'no data-handling statement' is false."
+    },
+    {
+      "finding_id": "CT-12",
+      "source": "method:counterintelligence",
+      "original_claim": "Outreach invites private disclosure of unpublished work with no terms; private channel beside public one; offer to formalize your own results; 169 names indexed with ambiguity disclaimer.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The invitation page offers a private contact channel beside a public GitHub issues link and offers to 'formalize your own results in Lean'. It does not explicitly invite disclosure of unpublished work, and no confidentiality/credit terms are stated beyond the site privacy panel's Google Forms disclosure. 169 names and the ambiguity disclaimer are confirmed.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "sources/site/invitation.html:35-39 'Write to us privately' and 'Discuss publicly on GitHub'; 'adapt a statement ... formalize your own results in Lean'",
+        "sources/site/invitation.html:44 169 names; :49 name-collision disclaimer",
+        "sources/site/assets/visits.js:112 discloses form data to Google Forms, but no confidentiality/credit terms on invitation page"
+      ],
+      "probe": "inspect invitation page and visits.js privacy text; count names.",
+      "notes": "Risk judgment is analytic; the factual wording overstates what the page invites."
+    },
+    {
+      "finding_id": "CT-09",
+      "source": "method:counterintelligence",
+      "original_claim": "Publication log is retroactive relative to site and repo creation: domain created 2026-12-23T18:46:42Z, repo 2026-12-02T22:11:43Z; 27 Nov entry predates both; first commit of 2 Dec already carried 45 results.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/network.txt:88 Creation Date: 2026-12-23T18:46:42Z",
+        "sources/github/repo.json created_at 2026-12-02T22:11:43Z",
+        "sources/site/assets/results.js releases[0] 2026-11-27; fresh clone README log 27 November 2026",
+        "fresh clone first commit dc2042a (2026-12-02) and ls-tree count 45"
+      ],
+      "probe": "grep whois creation date; jq repo created_at; git show first commit tree count.",
+      "notes": "Confirmed; domain date is registrar WHOIS as captured."
+    },
+    {
+      "finding_id": "CT-13",
+      "source": "method:counterintelligence",
+      "original_claim": "Generated summary drifts from source: site summary renders 'abc\\ne0' where README has 'a,b,c\\ne0'; equivalent over a field; 1 of 202 summaries matched this pattern.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "fresh clone problems/casas-alvero-support-f1/README.md:7 'with a,b,c\\\\ne0' (mathematical '$`a,b,c\\ne0`$')",
+        "results.js summary for casas-alvero-support-f1: 'For $`q\\ge15`$ and $`abc\\ne0`$ ...'",
+        "only this summary matched pattern 'abc' in 202 records"
+      ],
+      "probe": "jq summary vs sed README; grep abc across summaries.",
+      "notes": "Confirmed; mathematically equivalent over a field."
+    },
+    {
+      "finding_id": "CT-14",
+      "source": "method:counterintelligence",
+      "original_claim": "robots.txt disallows 10 AI-training crawlers while allowing citation/search bots; analytics opt-in consent-mode with ads denied.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/robots.txt disallows GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent, Amazonbot, Bytespider, cohere-ai, AI2Bot; allows OAI-SearchBot, Claude-SearchBot, PerplexityBot",
+        "sources/site/assets/visits.js:1-56 opt-in consent with ad_storage denied and GPC/DNT honoured"
+      ],
+      "probe": "cat robots.txt; inspect visits.js consent block.",
+      "notes": "Confirmed as stated."
+    },
+    {
+      "finding_id": "CT-15",
+      "source": "method:counterintelligence",
+      "original_claim": "No evidence of coordinated deception found (bounded null); all four deception scenarios LOW, D-2 misleading presentation MEDIUM; bounded null, not clearance.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "fresh probes found transparency defects (CR-01/CR-04/CT-05) and no evidence of coordinated deception",
+        "method-reports/counterintelligence.md sections 4,5,11 record scenario ratings"
+      ],
+      "probe": "Adversarial review of all CR/CT evidence; no coordinated-deception indicator identified beyond individual presentation defects.",
+      "notes": "Bounded null acknowledged; the transparency defects above are real but do not establish coordinated deception."
+    }
+  ],
+  "errors_found": [
+    {
+      "error_id": "RT-CRIT-01",
+      "finding_ids": ["CR-01"],
+      "error": "CR-01 says '13 of 210 Lake roots were built' while also saying one was cancelled at the timeout. The log reports 13 selected for build.",
+      "correction": "12 of 210 built directly (groups 2-5 succeeded), 197 reused, 1 (ExactGapFamilyTwo) cancelled at 350 minutes.",
+      "impact": "Corrects a headline coverage count; does not change the conclusion that the pinned run is not green.",
+      "evidence": [
+        "sources/github/logs/run-51438228280.log:309",
+        "sources/github/jobs/51438228280.json"
+      ],
+      "probe": "jq job conclusions; parse 'Building 13 of 210 ... reusing 197'."
+    },
+    {
+      "error_id": "RT-CRIT-02",
+      "finding_ids": ["CR-04", "CT-03"],
+      "error": "The claim that the 21 Dec release was 'erased from both public release surfaces' (including the site releases array) is stronger than the evidence: no pre-withdrawal site capture exists.",
+      "correction": "The README row was deleted in git; the current site releases array has four entries with no 2026-12-21. Site erasure is unverified; public git history retains the 21 Dec row and withdrawal commit.",
+      "impact": "Lowers CR-04 from high to medium; CT-03's log-omission wording remains true.",
+      "evidence": [
+        "git show b520eda:README.md; e18ec6c diff",
+        "sources/site/assets/results.js releases",
+        "audits/github-history-and-ci.md limitations: pre-withdrawal site not archived"
+      ],
+      "probe": "git show/diff; jq releases."
+    },
+    {
+      "error_id": "RT-CRIT-03",
+      "finding_ids": ["CT-06"],
+      "error": "CT-06 miscounts republished results and net new: it says 8 republished and net new 10, and 215 ever-published IDs.",
+      "correction": "9 re-releases (5 restorations + 3 consolidations covering 7 + 1 restructured) and 9 new; net new 9. Distinct IDs ever published = 210 (the 5 restored IDs are counted twice in 215).",
+      "impact": "Corrects count arithmetic; consolidation remains traceable and editorial.",
+      "evidence": [
+        "git diff --diff-filter=A e18ec6c 00d8007 (10 adds) and 00d8007 fa9259a (8 adds)",
+        "git ls-tree 13 deleted; 5 same-path reappear; union of IDs=210"
+      ],
+      "probe": "git diff/ls-tree set union."
+    },
+    {
+      "error_id": "RT-CRIT-04",
+      "finding_ids": ["CR-14", "CR-18"],
+      "error": "The '13 records with a dated search of 24 or 26 Nov 2026' and '13 dated novelty claims' overstate the dated subset: only 7 of the 13 'we did not find' statements carry a date.",
+      "correction": "13 records contain 'we did not find'; 7 carry search dates (24 or 26 Nov 2026), 6 are undated; none give a search protocol.",
+      "impact": "Narrows a reproducibility count; the main novelty-protocol finding holds.",
+      "evidence": [
+        "grep -il 'we did not find' problems/*/README.md => 13",
+        "dated subset => 7"
+      ],
+      "probe": "grep/extract 'search of' dates."
+    },
+    {
+      "error_id": "RT-CRIT-05",
+      "finding_ids": ["CR-18"],
+      "error": "CR-18 reports 70 READMEs disclosing 'cited, not read' and 30/30 sampled arXiv checks (evidence line says 36/36).",
+      "correction": "47 record READMEs contain the exact phrase (55 have 'not read' alongside 'cited'; 79 occurrences). A 10/10 re-sample of arXiv IDs returned HTTP 200; the sample totals conflict in the prior evidence.",
+      "impact": "Wording count correction only; strength remains.",
+      "evidence": [
+        "grep -l 'cited, not read' problems/*/README.md => 47",
+        "grep -o => 79",
+        "10/10 arXiv curl 200"
+      ],
+      "probe": "grep counts; curl sample."
+    },
+    {
+      "error_id": "RT-CRIT-06",
+      "finding_ids": ["CT-11"],
+      "error": "CT-11 says there is no data-handling statement, but visits.js generates a privacy panel that discloses Google Forms handling and 30-day request logs.",
+      "correction": "No published email/imprint remains true; a data-handling statement exists in the JS privacy panel, and contact.js exists live (not captured in the snapshot).",
+      "impact": "Moderates the custody finding from undisclosed to buried disclosure.",
+      "evidence": [
+        "sources/site/assets/visits.js:106-112",
+        "curl https://sotaresearch.org/assets/contact.js => 200"
+      ],
+      "probe": "inspect visits.js privacy block; curl contact.js."
+    },
+    {
+      "error_id": "RT-CRIT-07",
+      "finding_ids": ["CT-05"],
+      "error": "CT-05 says the priority claim was retracted 'without a public record' and that four other republished results show the same title-plus-claim rewrite.",
+      "correction": "The prior wording remains in public git history (b520eda), and the new README cites Schubr's stronger prior bound; there is no changelog entry. Of the four other restorations, three changed title and claim; harmonic-interval kept its title.",
+      "impact": "Context/overstatement correction; the substantive claim change is confirmed.",
+      "evidence": [
+        "git show b520eda vs HEAD borcea README",
+        "title comparison for the five restorations"
+      ],
+      "probe": "git show/diff; compare titles."
+    },
+    {
+      "error_id": "RT-CRIT-08",
+      "finding_ids": ["CT-10"],
+      "error": "CT-10 states 0 PRs and 0 issues ever, but the snapshots only establish zero open items.",
+      "correction": "The snapshot shows zero open pull requests and zero open issues; 'ever' is not verifiable from open-state API data.",
+      "impact": "Minor wording correction; governance/CI contrast stands.",
+      "evidence": ["sources/github/pulls.json []", "sources/github/issues.json []"],
+      "probe": "jq pulls/issues snapshots."
+    },
+    {
+      "error_id": "RT-CRIT-09",
+      "finding_ids": ["CT-12"],
+      "error": "CT-12 says outreach invites private disclosure of unpublished work.",
+      "correction": "The page offers private contact and offers to formalize 'your own results', but does not explicitly invite unpublished work; no confidentiality terms appear beyond the privacy panel's form disclosure.",
+      "impact": "Narrows the elicitation characterization; the private-channel observation holds.",
+      "evidence": ["sources/site/invitation.html:35-39", "sources/site/assets/visits.js:112"],
+      "probe": "sed invitation page; inspect privacy text."
+    }
+  ],
+  "coverage": {
+    "assigned_findings": 33,
+    "checked": 33,
+    "confirmed": 21,
+    "corrected": 11,
+    "refuted": 0,
+    "plausible": 0,
+    "unverified": 0,
+    "duplicate": 1
+  },
+  "limitations": [
+    "GitHub REST API was rate-limited during the live check; repo metadata relies on the authenticated snapshot at sources/github and red-team/live.",
+    "No pre-withdrawal site capture exists, so whether the site ever displayed the 21 Dec/197 state cannot be verified.",
+    "The arXiv sample was 10 identifiers, not the full prior 30/36 sample.",
+    "Intent and risk judgments (CT-12, CT-15) are analytic and cannot be proven from artifacts.",
+    "No mathematical correctness or independent Lean rebuild was attempted."
+  ],
+  "next_checks": [
+    "Fetch archived site snapshots around 21-22 Dec if any exist (Wayback, CDN logs) to verify whether the 197-result state was public.",
+    "Re-run the full arXiv resolver sample with the same identifier list used by the prior audit to settle 30 vs 36.",
+    "Use authenticated GitHub API when available to verify closed issues/PRs and branch-protection state."
+  ]
+}

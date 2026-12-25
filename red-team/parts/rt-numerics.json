@@ -1,0 +1,941 @@
+{
+  "part": "rt-numerics",
+  "scope": "Systematic red-team of numeric/count claims across README.md, METHODOLOGY.md, FINDINGS.md, findings.json, audits/*.md, method-reports/*.md, data/*.json, and results/result-audits.* against fresh re-derivations from the read-only clone /Volumes/GitVault/Local/tmp/sota-live (HEAD fa9259a13ae1a2f902e2bbe50e4909ff180f4154), data/catalogue.json, data/records.json, data/papers.json, data/*.json, sources/github/*, sources/site/*, and a full pdfinfo/pdftotext census of all 404 PDFs.",
+  "sources": [
+    "fresh-clone",
+    "catalogue-data",
+    "site-snapshot",
+    "github-snapshot",
+    "catalogue-integrity",
+    "citations-provenance",
+    "lean-verification",
+    "github-history-ci",
+    "cross-result",
+    "site-entity",
+    "statement-faithfulness",
+    "method-reports"
+  ],
+  "verified_claims": 26,
+  "claims_checked_total": 40,
+  "claims_checked": [
+    {
+      "finding_id": "NUM-01",
+      "source": "catalogue-integrity",
+      "original_claim": "202 records, 10 fields, 4 releases (45/50/89/18=202); 202/202 have README, research note PDF, GUIDE PDF and lean dir; 202 unique ids/titles/summaries; 404 unique PDFs (0 duplicate hashes).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "fresh clone /Volumes/GitVault/Local/tmp/sota-live: 202 problem dirs, each has README.md, GUIDE.pdf, <id>.pdf, lean/ (missing=[]).",
+        "data/catalogue.json: 202 records, 10 fields, 4 releases; field counts 28/12/23/27/20/29/21/24/9/9; date counts 45/50/89/18.",
+        "202 unique ids, 202 unique normalized titles, 202 unique normalized summaries; 404 PDFs, 404 unique SHA-256."
+      ],
+      "probe": "python3 structural census over clone + jq data/catalogue.json + sha256sum over problems/*/*.pdf",
+      "notes": "README BLUF and catalogue_integrity.json#metrics agree."
+    },
+    {
+      "finding_id": "NUM-02",
+      "source": "lean-verification",
+      "original_claim": "210 Lake roots, 7 multi-root records, all 210 pin Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "fresh clone: 208 lakefile.toml + 2 lakefile.lean = 210 roots; 210 lake-manifest.json and 210 lean-toolchain files.",
+        "210/210 toolchain contents = leanprover/lean4:v4.33.1; 210/210 mathlib rev = 0df444a360eaa60ab8c11dca51a86af692955474.",
+        "data/lean_static_audit.json#inventory.multi_root has 7 records; 210 roots."
+      ],
+      "probe": "find/sha census over clone; jq data/lean_static_audit.json#inventory",
+      "notes": "Multi-root records: exact-query-all-gaps (3), g1-stability-and-zames-falb, hadwiger-matching-reduction-plane-seven, harmonic-valence-quadratic-pencils, lieb-thirring-sum-three, mub-ten-six-parity-classes, pair-mortality-rational-parameters (2 each)."
+    },
+    {
+      "finding_id": "NUM-03",
+      "source": "catalogue-integrity",
+      "original_claim": "4,232 Lean files; 5,684 blobs; 187.1 MB; 15 commits.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "find problems -name '*.lean' | wc -l = 4232.",
+        "git -C clone ls-tree -r HEAD | wc -l = 5684; data/source_manifest.json total_bytes=187109693; total commits=15 (git log --oneline)."
+      ],
+      "probe": "find + git ls-tree + git log in fresh clone",
+      "notes": ""
+    },
+    {
+      "finding_id": "NUM-04",
+      "source": "catalogue-integrity",
+      "original_claim": "2,457 markdown links (arxiv 269, doi 37, declaration 1270, pdf 407, url 470, crossref 4); README lines 10,127.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Rebuilt LINK_RE from scripts/build_dataset.py over 202 READMEs: 2457 links; kinds {arxiv:269, doi:37, url:470, crossref:4, declaration:1270, pdf:407}.",
+        "data/records_summary.md reports the same.",
+        "Line count caveat: sum of newline characters = 10,127; sum of physical lines (splitlines) = 10,329 (each of 202 files ends with a newline)."
+      ],
+      "probe": "python3 parser replicating scripts/build_dataset.py LINK_RE over fresh clone",
+      "notes": "The 10,127 value counts newline characters, not physical lines; if 'lines' means splitlines, the count is 10,329."
+    },
+    {
+      "finding_id": "NUM-05",
+      "source": "catalogue-integrity",
+      "original_claim": "1,270 README declaration links vs 1,267 declarations listed in papers.js.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh clone LINK_RE: 1270 declaration links; audit_lean LINK_RE (lean/...#L) = 1270.",
+        "Set of (record, lean path, line) tuples: 1270 link instances, 1267 distinct targets because 3 identical path#line links are repeated (extra=3).",
+        "data/papers.json declarations: 1267 entries; set comparison with README declaration targets: 0 in papers.js not in README, 0 in README not in papers.js."
+      ],
+      "probe": "python3 set comparison between fresh-clone README links and data/papers.json#declarations",
+      "notes": "Both numbers are correct for their own definitions. SAT2-15's phrase '1,267 resolving links' should say '1,267 distinct declarations (1,270 link instances)'."
+    },
+    {
+      "finding_id": "NUM-06",
+      "source": "lean-verification",
+      "original_claim": "1,270 README declaration links resolve to existing theorem/lemma lines with 0 broken paths, 0 out-of-range lines, 0 name/namespace mismatches.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "1,270 declaration-link instances resolve to existing Lean declaration lines with 0 broken paths, 0 out-of-range lines and 0 name/namespace mismatches; they comprise 1,207 theorem links, 1 lemma link, 61 def links and 1 abbrev link (1,208 theorem/lemma; 62 def/abbrev).",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "data/lean_static_audit.json#readme_links.totals: found=1270, kind_theorem=1207, kind_def=61, kind_abbrev=1, kind_lemma=1, mismatches=[].",
+        "Fresh clone count confirms 1270 links and 1267 distinct targets."
+      ],
+      "probe": "jq data/lean_static_audit.json#readme_links + fresh LINK_RE count",
+      "notes": "Count 1,270 is correct; wording 'theorem/lemma lines' omits 62 def/abbrev declaration links."
+    },
+    {
+      "finding_id": "NUM-07",
+      "source": "method:research-methods",
+      "original_claim": "1,482 README-to-Lean links point to existing files (1,270 with line anchors; 904 explicitly named).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh clone: 1,270 links to .lean targets + 212 links to lean/README.md = 1,482.",
+        "data/lean_static_audit.json#readme_links.totals: titled=904, no_title=366 (sums 1270)."
+      ],
+      "probe": "fresh LINK_RE classification count",
+      "notes": "The 1,482 figure includes 212 lean/README.md links plus 1,270 declaration links; do not conflate with 1,270."
+    },
+    {
+      "finding_id": "NUM-08",
+      "source": "lean-verification",
+      "original_claim": "0 sorry/admit/axiom declarations/native_decide/unsafe in code; 44 native_decide and 20 admit raw hits in prose comments; one run_cmd, one macro; 230 #print axioms lines; 6,354 kernel-trusted decide uses.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "data/lean_static_audit.json#static_scan.patterns: sorry raw/code 0/0, admit 20/0, axiom_any 6/0, axiom_decl 0/0, unsafe 8/0, native_decide 44/0, opaque_decl 0/0, implemented_by 0/0, run_cmd 1/1, macro 1/1, decide raw=6844 code=6354, print_axioms_count=230.",
+        "Independent fresh-clone regex: raw native_decide=44, admit=20, axiom=6, unsafe=8, #print axioms=230, decide=6844, decide +kernel=583."
+      ],
+      "probe": "jq data/lean_static_audit.json#static_scan + python regex census over 4,232 .lean files",
+      "notes": "6,354 is the code-stripped count of decide occurrences (6,844 raw); only 583 are explicitly 'decide +kernel'. 'kernel-trusted decide uses' should not be read as 6,354 explicit +kernel uses."
+    },
+    {
+      "finding_id": "NUM-09",
+      "source": "catalogue-integrity",
+      "original_claim": "FINDINGS register has 250 findings (29 high, 102 medium, 52 low, 67 info; no critical) from 16 sources.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "findings.json: 250 findings, 250 unique IDs; severities {high:29, medium:102, low:52, info:67}; 16 distinct sources; meta.counts matches.",
+        "FINDINGS.md sections HIGH(29)/MEDIUM(102)/LOW(52)/INFO(67) each have exactly N finding rows; source-count table has 16 entries summing 250."
+      ],
+      "probe": "python3 aggregation of findings.json + FINDINGS.md table parse",
+      "notes": ""
+    },
+    {
+      "finding_id": "NUM-10",
+      "source": "catalogue-integrity",
+      "original_claim": "README: consolidated register has 250 findings from 15 sources.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "250 findings from 16 sources (14 findings catalogue-integrity ... plus 9 method-report sources; 16 distinct sources; FINDINGS.md source table has 16 rows).",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "README.md:54 says 'from 15 sources'.",
+        "findings.json meta counts by_source has 16 keys; FINDINGS.md 'Source counts' table has 16 rows summing 250."
+      ],
+      "probe": "jq findings.json source histogram; parse FINDINGS.md source table",
+      "notes": "Documentation count typo only; no finding or severity changed."
+    },
+    {
+      "finding_id": "NUM-11",
+      "source": "catalogue-integrity",
+      "original_claim": "Per-result audit: 202 records, 20 chunks; 28 supported, 158 supported-with-caveats, 16 minor-issues; 0 material/high/critical; severity 52 info/142 low/8 medium; summary 191 match/11 partial; 764 claims 403/254/104/2/1; 787 findings 489/289/9.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Independent aggregation of results/result-audits.json (202 records): audit_verdict {supported_with_caveats:158, supported:28, minor_issues:16}; severity {low:142, info:52, medium:8}; confidence {medium:116, high:86}; summary_accuracy {match:191, partial:11}.",
+        "claims 764 {well-supported:403, hedged-adequately:254, not-assessable:104, overclaim:2, unsupported:1}; findings 787 {info:489, low:289, medium:9}.",
+        "20 chunk JSON + 20 chunk MD files cover 202 unique ids; meta.stats matches aggregation."
+      ],
+      "probe": "python3 aggregate results/result-audits.json and results/chunks/*.json",
+      "notes": "result-audits.md renders the same figures."
+    },
+    {
+      "finding_id": "NUM-12",
+      "source": "citations-provenance",
+      "original_claim": "352/360 arXiv/DOI mentions resolved (97.8%); 6 failures are 4 Zenodo DOIs hitting DataCite HTTP 429; 2 not attempted arxiv.org/html links.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "data/citation_verification.json#summary: scholarly_resolution {ok:352, failed:6, not_attempted:2}; arxiv+doi link total = 311+49 = 360.",
+        "Failed links: binary-rota-basis-ranks-four-five repeats the same Zenodo DOI 3x; plus borcea-one-variance-degree-four, exact-query-all-gaps, inexact-gradient-worst-case -> 4 distinct Zenodo DOIs, all cache errors 'HTTP 429'.",
+        "Not attempted: 2 arxiv.org/html links (binary-tree-minors-in-bipartite-doubles, guarded-forest-certificates)."
+      ],
+      "probe": "jq per-link resolution over data/citation_verification.json; jq cache errors in data/citation_cache.json",
+      "notes": "352/360=97.78%."
+    },
+    {
+      "finding_id": "NUM-13",
+      "source": "citations-provenance",
+      "original_claim": "41/42 other external URLs 2xx and 1 redirect.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh extraction of README non-arXiv/non-DOI external URLs (excluding project GitHub/site): 42 unique URLs.",
+        "data/citation_verification.json#summary.status_unique_urls: 2xx=41, 3xx=1, 4xx=0, 5xx=0, network_error=0.",
+        "Raw other-kind link instances: 53 (200x51, 206x1, 302x1)."
+      ],
+      "probe": "python3 fresh external-URL extraction + data/citation_cache.json status recount",
+      "notes": "Counts publisher/repository/problem_site/other together; 1 of the 42 redirects."
+    },
+    {
+      "finding_id": "NUM-14",
+      "source": "citations-provenance",
+      "original_claim": "363 scholarly source link mentions (deduplicated per record) vs 365 raw; 271 canonical unique scholarly sources vs 275 and 290.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "363 is the sum over records of unique canonical scholarly URLs (kinds arxiv/doi/publisher/repository/problem_site/other; replicates exactly). Raw per-record unique URLs without canonicalization sum to 368 (365 if the 3 'other'-kind links are excluded). Unique scholarly sources = 271 canonical (197 arXiv base IDs + 32 DOIs + 42 other URLs); 290 = unique raw URLs before canonicalization. 275 is not reproducible from any available extraction (197+32+42=271; 216 raw arXiv+32 DOI+42 other=290).",
+      "severity_before": "medium",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "Replicated scripts/check_citations.py extract_links/canonical_url over fresh clone: per-record unique canonical sum=363; per-record raw sum=368; raw excluding kind 'other'=365; unique canonical=271; unique raw=290.",
+        "Breakdown: unique arXiv bases 197, unique DOIs 32, unique other URLs 42 (sum 271); raw arXiv URLs 216 + 32 + 42 = 290.",
+        "data/citation_verification.json#summary reports scholarly_links_total=363, unique_scholarly_urls=271, unique_arxiv_ids=197, unique_dois=32."
+      ],
+      "probe": "python3 re-run of scripts/check_citations.py extraction over fresh clone; variant counting",
+      "notes": "365 is a definitional variant (raw per-record, excluding kind 'other' [3 links]: foucart.github.io, gilkalai.wordpress.com, stephantrenn.net); 368 includes them. 275 was not found in any artifact and no testable canonicalization yields it; treat 271 canonical / 290 raw."
+    },
+    {
+      "finding_id": "NUM-15",
+      "source": "citations-provenance",
+      "original_claim": "120/202 records cite exactly one scholarly source (59.4%); median 1, range 1-8; profiles 139 arXiv-only, 19 DOI-only, 10 arXiv+DOI, 12 other-only, 22 mixed; 20 hosts.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "data/citation_verification.json#summary: records_with_one_scholarly_link=120, median=1, min=1, max=8, unique_hosts=20; source_profiles sum 139+19+10+12+22=202.",
+        "Fresh citation extraction reproduces per-record distribution {1:120,2:45,3:15,4:10,5:7,6:3,7:1,8:1}."
+      ],
+      "probe": "jq data/citation_verification.json#summary + fresh per-record counts",
+      "notes": ""
+    },
+    {
+      "finding_id": "NUM-16",
+      "source": "method:research-methods",
+      "original_claim": "122/202 records have one external link; 3 have none; 362 total links (338 non-GitHub + 24 GitHub).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "120/202 records have exactly one external link; 3 have none; 199 have at least one; 362 total external links (269 arXiv + 37 DOI + 56 URL instances, of which 24 are GitHub).",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh clone README markdown external links: 362 total; per-record counts {0:3,1:120,2:47,3:13,4:6,5:4,6:4,7:2,8:1,9:1,10:1}; exactly-one=120, none=3.",
+        "data/citation_verification.json#summary records_with_one_scholarly_link=120; n_scholarly distribution {1:120,...}.",
+        "data/records_summary.md and method-reports/research-methods.md:122 contradict both."
+      ],
+      "probe": "python3 fresh external-link count per README; jq citation summary",
+      "notes": "method-reports/research-methods.md:122,194,492 and FINDINGS.md:101 RM-02 carry 122; correction 120."
+    },
+    {
+      "finding_id": "NUM-17",
+      "source": "method:research-methods",
+      "original_claim": "149/202 records cite exactly one arXiv source (24 two, 8 three, 2 four, 2 six, 1 five, 1 thirteen).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Not reproducible. Actual distribution depends on extractor: citation_verification unique arXiv base IDs per record = {0:32, 1:134, 2:31, 3:5}; records.json external_citations = {0:37, 1:102, 2:40, 3:12, 4:7, 5:4}; README markdown arXiv links = {0:38, 1:106, 2:37, 3:11, 4:6, 5:4}. The best exhaustive count is 134/202 records with exactly one unique arXiv base (32 cite none).",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh clone + check_citations extraction: counting unique arXiv bases per record gives 134 records with exactly one; 32 with zero; 31 with two; 5 with three (sum 202).",
+        "data/records.json#external_citations.arxiv_ids gives {0:37,1:102,2:40,3:12,4:7,5:4}; markdown links give {0:38,1:106,2:37,3:11,4:6,5:4}.",
+        "No extractor yields the claimed 149/24/8/2/2/1/1 distribution (sum 187 plus implied 15 zero)."
+      ],
+      "probe": "python3 arXiv-base histogram by three extractors over fresh clone / data",
+      "notes": "FINDINGS.md:101 RM-02 also carries 149/202."
+    },
+    {
+      "finding_id": "NUM-18",
+      "source": "method:research-methods",
+      "original_claim": "198 unique arXiv IDs (187 linked + 11 named-only); 26 unique DOIs; 13 Zenodo; 44 other; OS-13: 170 distinct arXiv IDs and 55/170 (32%) are 2026; catalogue-integrity: 170 distinct arXiv ids across 157 records; critical-review: 36 of 170 (21%).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "Fresh clone contains 197 unique arXiv base IDs across 170 records: 187 are arXiv-URL-linked and 10 never appear as links (13 are text mentions somewhere with 3 also linked elsewhere). 57 of the 187 linked IDs and 61 of the 197 total IDs are 2026 (26xx prefix). 170 is the count of records touching arXiv, not distinct IDs; 198, 170 distinct, 157 records, and 55/170 do not reproduce.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh regex over 202 READMEs: all unique arXiv bases=197; linked unique=187; global never-linked=10; per-record text-only set union=13 (overlap 3); records with any arXiv=170.",
+        "2026 counts: 57/187 linked IDs (30.5%, matching research-methods age table n=187); 61/197 all unique IDs; 55/170 not reproducible.",
+        "Sources carrying 170/198: method-reports/osint-integrity.md:37,130; FINDINGS.md:99 OS-13; audits/catalogue-integrity.md:215; method-reports/critical-review.md:33,295; method-reports/research-methods.md:14."
+      ],
+      "probe": "python3 fresh arXiv ID regex over all README text and markdown links",
+      "notes": "The 2006-vs-2026 linked/unique counts are consistent with data/citation_verification.json#summary unique_arxiv_ids=197. The 170 figure is exactly the number of records with any arXiv citation, suggesting a records/IDs confusion in OS-13/catalogue-integrity/critical-review."
+    },
+    {
+      "finding_id": "NUM-19",
+      "source": "catalogue-integrity",
+      "original_claim": "132/202 records credited; 169 author names / 368 assignments; 70 uncredited; top 10 names hold 87/368; 4 bcmp authors each 13 (52); invitation shows 169 names.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "data/papers.json#evidence: 169 author keys, 368 record entries, 132 unique records credited; 202-132=70 uncredited.",
+        "Top-10 author assignment sum=87; four authors (S. Manthe, P. Parys, M. Bojańczyk, A. Casares) each have 13.",
+        "sources/site/invitation.html: 169 #author= links."
+      ],
+      "probe": "jq/python aggregation of data/papers.json#evidence + invitation.html regex",
+      "notes": ""
+    },
+    {
+      "finding_id": "NUM-20",
+      "source": "catalogue-integrity",
+      "original_claim": "70 uncredited records, 49 of which cite arXiv (CI-04; README BLUF #7; SAT1-08).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "55 of the 70 uncredited records cite arXiv: 52 via an arXiv URL in README (49 using arxiv.org/abs plus 3 using arxiv.org/html: cell-gramian-output-control, guarded-forest-certificates, binary-tree-minors-in-bipartite-doubles), plus 3 that cite arXiv only as text IDs (sectorial-product-eigenvalues, binary-rota-basis-ranks-four-five, hadwiger-matching-reduction-plane-seven). 49 is reproduced only by filtering for /abs/ links and misses 3 html-link and 3 text-only records.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "Uncredited set = records not keys in data/papers.json#evidence (70 records).",
+        "Fresh README links kind=arxiv: 52 records (49 /abs/ + 3 /html/); plain arXiv: tokens in 3 further records; citation_verification records with arxiv link: 55 uncredited.",
+        "docs: README.md:28, FINDINGS.md:50 CI-04, audits/catalogue-integrity.md:16,90, data/catalogue_integrity.json CI-04, method-reports/sat-01-structured-mapping.md:618."
+      ],
+      "probe": "python3 set difference uncredited vs arXiv link/text regex + citation_verification records",
+      "notes": "132 credited / 70 uncredited remain correct; only the arXiv-citing subset is undercounted."
+    },
+    {
+      "finding_id": "NUM-21",
+      "source": "method:research-methods",
+      "original_claim": "14 sources are cited by >=3 records; largest source arXiv 2611.10136 cited by 13 records; 26 DOI URLs / 5 DOI clusters / 13 records; 4 other URL clusters / 13 records; 103 unique evidence URLs; 338 external non-GitHub links; 3 records no external link.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "citation_verification: 14 arXiv base clusters with >=3 records; max 13 = arXiv:2611.10136; 5 shared DOI clusters cover 13 records; unique canonical sources 271 (197 arXiv +32 DOI +42 other); 103 unique URLs in papers.json#evidence.",
+        "README links: 26 distinct DOI URLs; 4 shared non-arXiv/DOI URL clusters covering 13 records; 362 external links =338 non-GitHub +24 GitHub; 3 records with 0 external markdown links.",
+        "Note README-link extraction alone counts 10 for 2611.10136; full citation_verification counts 13, matching research-methods."
+      ],
+      "probe": "python3 cluster counts over data/citation_verification.json, data/records.json links, data/papers.json#evidence",
+      "notes": "Cross-result's 'top 2611.10136 (10)' is the README-link-only count; research-methods' 13 is the citation_verification count including text mentions/html links."
+    },
+    {
+      "finding_id": "NUM-22",
+      "source": "site-entity",
+      "original_claim": "194/202 guide PDFs contain 'independent audit' and 'complete proof checked by the Lean proof assistant'; 45 detailed; 149 mention without detail; 8 lack the phrase (5 restored + 2 consolidated + lieb-thirring-sum-three).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "194/202 guides contain 'independent audit' and the components 'complete proof' + 'Lean proof assistant'; 45/202 carry the detailed SHA-256+propext+Quot.sound footnote; 149/202 mention without detail; 8/202 lack the phrase, exactly the 8 listed. However, only 193/202 contain the contiguous normalized phrase 'complete proof checked by the Lean proof assistant': golomb-ruler-distribution/GUIDE.pdf interleaves the math glyph gamma between 'by' and 'the Lean proof assistant' in pdftotext output ('checked by γ the lean proof assistant'). Under strict contiguous matching it is 193 / 45 / 148 / 9 (golomb joins the exceptions).",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "pdftotext -q + normalized-whitespace scan of all 202 GUIDE.pdf files: 'independent audit' in 194; both components in 194; exact contiguous phrase in 193; detailed (SHA-256 + propext + Quot.sound) in 45; exceptions of the component test are the 8 documented IDs.",
+        "Raw text from problems/golomb-ruler-distribution/GUIDE.pdf: 'with a complete proof checked by γ the lean proof assistant and by an independent audit'.",
+        "45 detailed guides are a subset of the 194 (all 45 pass both tests)."
+      ],
+      "probe": "for each GUIDE.pdf: pdftotext -q | collapse whitespace lowercase | substring tests; pdfinfo census",
+      "notes": "The 8-exception list and 45 detailed count are correct. The 194 figure is valid for independent-audit/component matching, not literal contiguous phrase matching."
+    },
+    {
+      "finding_id": "NUM-23",
+      "source": "site-entity",
+      "original_claim": "184/202 note PDFs have synthetic CreationDate values: 139 share 2025-11-24 placeholder (+6 guides = 145 PDFs), 45 share 2026-11-27 epoch, only 18 newest vary; 184/202 guides lack Author; 220 PDFs carry SOTA PROJECT.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "pdfinfo census of 404 PDFs: note CreationDate exactly 'Mon Nov 24 08:00:00 2025 PST' x139, 'Thu Nov 26 16:00:00 2026 PST' x45, 18 varied (10 on 2026-12-22, 8 on 2026-12-23).",
+        "Guides: 6 share the 2025-11-24 placeholder (139+6=145 PDFs); 45 guides have varied 2026-11-27 timestamps (not the exact 16:00 epoch); other guides varied.",
+        "Guide Author: 184 none, 18 'SOTA PROJECT'; note Author: 202 'SOTA PROJECT' => 220 PDFs carry SOTA PROJECT."
+      ],
+      "probe": "pdfinfo over all 404 PDFs in fresh clone; Python categorization",
+      "notes": "The README/OS-03 wording attributes the 45-epoch count to notes; 45 guides also carry release-day timestamps but with distinct times, so not the same placeholder."
+    },
+    {
+      "finding_id": "NUM-24",
+      "source": "cross-result",
+      "original_claim": "87/202 PDF metadata titles differ from catalogue titles (115 equal); 54/202 note title similarity <0.9 to README H1; 25/202 catalogue title vs README H1 differ (177 equal); 27/202 H1-vs-PDF Jaccard <0.5; 146/202 >=0.8.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh 404-PDF pdfinfo census + normalization (NFKD accent-fold, dash/quote normalization, lowercase, collapse whitespace): note Title vs catalogue title differs 87 / equal 115; strict lowercase-whitespace only differs 93 / equal 109; accent+alnum differs 86 / equal 116.",
+        "SequenceMatcher(normalized title, README H1) <0.9: 54/202 (invariant across tested normalizations).",
+        "Catalogue title vs README H1 exact normalized: 177 equal / 25 differ. H1 vs PDF Jaccard <0.5: 27; >=0.8: 146."
+      ],
+      "probe": "python3 pdfinfo census + difflib SequenceMatcher/Jaccard normalization variants over 202 notes and README H1s",
+      "notes": "87/115 is reproducible under the audit's accent/dash folded normalization; report the normalization when quoting it. 54 and 25 are unambiguous; 27/146 match token Jaccard."
+    },
+    {
+      "finding_id": "NUM-25",
+      "source": "catalogue-integrity",
+      "original_claim": "catalogue-integrity: 79/202 note titles differ from catalogue titles; 127/404 PDF titles differ from README H1.",
+      "verdict": "REFUTED",
+      "corrected_claim": "Note PDF title vs catalogue title differs for 87/202 under accent-fold normalization (93/202 strict lowercase-whitespace; 86/202 accent+alnum), not 79. PDF title vs README H1 differs for 279/404 under accent-fold normalization (287/404 strict); all 202 guides have guide-specific titles differing from README H1; not 127.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "audits/catalogue-integrity.md:215 and :223 report 79/202 and 127/404; cross-result-consistency.md:232 reports 87/115 and cross-result JSON metrics record_title_vs_pdf_title_differ=87.",
+        "Fresh pdfinfo census: under accent-fold normalization notes 87 differ; all 404 PDFs vs README H1 279 differ (notes 77, guides 202); under strict lowercase-whitespace notes 93, all 404 287.",
+        "No normalization tested yields 79 or 127."
+      ],
+      "probe": "python3 pdfinfo census + title normalization variants",
+      "notes": "catalogue-integrity line 215 also says 170 distinct arXiv ids across 157 records and 33 distinct DOIs; those conflict with fresh counts (see RT-NUMERICS-08)."
+    },
+    {
+      "finding_id": "NUM-26",
+      "source": "cross-result",
+      "original_claim": "14 nested/related Lean project pairs listed in data/cross_result_audit.json (five embed a prior Main/Statement-bearing project).",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "data/cross_result_audit.json#nested_lean_projects length = 14.",
+        "Top embedded pairs: exact-query-all-gaps/exact-query-unbalance-eight (25 files), qubit-mub-blocks/qubit-mub-incompatibility (21), g1-absolute-stability-interval/g1-stability-and-zames-falb (18), harmonic-interval-value-two/harmonic-interval-value-two-count (9), seidel-volume-sampling/two-column-equality (7)."
+      ],
+      "probe": "jq '.nested_lean_projects|length' data/cross_result_audit.json + fresh git ls-tree duplicate check",
+      "notes": ""
+    },
+    {
+      "finding_id": "NUM-27",
+      "source": "cross-result",
+      "original_claim": "181 duplicate Lean hash groups covering 436 files (177 cross-problem groups/428 files + 4 within-problem groups/8 files); 43 records share >=1 file; 88 pairs; 3,977 unique hashes; 3 repeated declaration names.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "git -C fresh clone ls-tree -r HEAD over 4,232 .lean blobs: 3,977 unique hashes; 181 groups/436 files; 177 cross-problem/428 files; 4 within-problem/8 files.",
+        "43 records involved in cross-problem groups; 88 record pairs share >=1 file.",
+        "data/papers.json declarations: 1,267 declarations, 1,264 unique names; exactly 3 duplicate names: G1AbsStability.robustlyStable_of_cert9, CayleyPGroupTimesTwo.layer_hamiltonian, ExactUnbalanceEight.main."
+      ],
+      "probe": "python3 duplicate grouping over git ls-tree blob hashes + jq papers.json declarations",
+      "notes": "README's 177/428 and CI-09's 181/436 are both correct for their stated scopes."
+    },
+    {
+      "finding_id": "NUM-28",
+      "source": "cross-result",
+      "original_claim": "109 union components (43 multi-record clusters, 136 records, 66 isolates); paper graph 206 edges, 113 total components (42 with edges, 36 complete cliques, 71 isolates), 5 cross-field edges; 23 null-URL edges, 35 edge URLs.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh union-find over papers edges + README markdown shared arXiv/DOI/other URLs + shared Lean blob hashes: 109 components, 43 multi clusters, 136 records in multi, 66 isolates; size distribution 66/24/10/3/2/1/1/1/1 - replicates.",
+        "Fresh paper graph over 206 valid edges: 113 components, 71 isolates, 42 with edges, 36 cliques, 5 cross-field; 23 edges url=null; 35 distinct edge URLs.",
+        "Caveat: union with data/records.json external_citations source sets instead of README links yields 125 components; the audit's 109 figure corresponds to README-link source sets."
+      ],
+      "probe": "python3 union-find/clique calculation over data/papers.json, data/records.json, git ls-tree",
+      "notes": "109/43/136/66 is reproducible under the link-based definition; document source-set definition to avoid 125-component variant."
+    },
+    {
+      "finding_id": "NUM-29",
+      "source": "lean-verification",
+      "original_claim": "At pin: 12 direct build successes, 197 ancestor-reused, 1 never built (ExactGapFamilyTwo); run selected 13 of 210, reusing 197; 209/210 roots have evidence.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/logs/run-51438228280.log:309 'Building 13 of 210 Lake projects; reusing 197 verified projects'; line 310 group 1 ExactGapFamilyTwo.",
+        "sources/github/jobs/51438228280.json: group 1 cancelled, groups 2,3,4,5 success.",
+        "data/lean_static_audit.json#ci.summary: direct_pinned=12, reused=197, pinned_attempt_cancelled=1; coverage 210 rows; no_success_evidence includes only ExactGapFamilyTwo."
+      ],
+      "probe": "jq sources/github jobs/workflow_runs + grep log + jq lean_static_audit.ci",
+      "notes": "12 direct +197 reused +1 never =210; 209/210 roots have success evidence."
+    },
+    {
+      "finding_id": "NUM-30",
+      "source": "method:sat-02-hypotheses-and-critique",
+      "original_claim": "SAT2-01 / CR-01 / CT-01 / FM-2 / critical-review: '13/210 Lake roots were built, 197 reused'.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The HEAD run selected 13 of 210 roots and reused 197; 12 were built directly (groups 2-5 succeeded), 1 (ExactGapFamilyTwo) was cancelled and never built, and 197 were ancestor-reused. Phrases saying '13/210 built' should say '13 selected; 12 built; 1 cancelled/never built; 197 reused'.",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "FINDINGS.md:36 SAT2-01; method-reports/sat-02-hypotheses-and-critique.md:112,324,663,690,809; method-reports/critical-review.md:131,167,428; method-reports/counterintelligence.md:20,212; audits/lean-verification.md etc.",
+        "Run log 309-310 says Building 13, reusing 197; group 1 cancelled; jobs 2-5 success; data/lean_static_audit.json direct_pinned=12, pinned_attempt_cancelled=1.",
+        "README.md:20/25 correctly reports 12 direct successes and 1 never built."
+      ],
+      "probe": "grep '13/210' across reports; compare against run log/job JSON and lean_static_audit.ci",
+      "notes": "Recurring wording/off-by-one in method reports; the underlying 13 selected/12 built/1 cancelled facts are consistent everywhere."
+    },
+    {
+      "finding_id": "NUM-31",
+      "source": "github-history-ci",
+      "original_claim": "15 workflow runs (5 success, 2 failure, 8 cancelled), 15 job sets, 7 logs; last success e18ec6c built 0, last success with build e7d8a14 built 27; 23 Dec run had 3 100-char lint errors; 21 Dec withdrawal 5h36m after b520eda.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/github/workflow_runs.json: 15 runs; conclusions Counter(cancelled=8, success=5, failure=2); 15 job files; 7 run-*.log files; logs MANIFEST 7/7 hashes verified.",
+        "sources/github/jobs/50964215943.json: Discover success, Build skipped -> build_success 0. data/lean_static_audit.json last_success_with_build id 50927171072 build_success=27.",
+        "run-51430986641.log lines 1378,1388,2822: three ':100: This line exceeds the 100 character limit' errors (ConwayThrackle/RankParity.lean, CurveIndex/Jump.lean, ZarembaSeven/Glue.lean).",
+        "git log: b520eda 2026-12-21T21:56:17Z; e18ec6c 2026-12-22T03:32:39Z -> 5h36m22s."
+      ],
+      "probe": "jq workflow_runs/jobs, sha256 compare logs MANIFEST, grep lint errors, git show dates",
+      "notes": ""
+    },
+    {
+      "finding_id": "NUM-32",
+      "source": "github-history-ci",
+      "original_claim": "13 withdrawn results: b520eda 197 -> e18ec6c 184 (13 removed); 5 restored 23 Dec; 7 absorbed into 3 consolidated studies; 1 restructured; 23 Dec 18 = 9 genuinely new + 9 re-releases; 5 restored reset date to 23 Dec; 45 records dated 27 Nov first added 2 Dec; 5 records dated 23 Dec first added 21 Dec.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "git ls-tree problems at b520eda=197, e18ec6c=184, 00d8007=194, fa9259a=202; e18ec6c removes exactly 13 dirs.",
+        "00d8007 adds 10 dirs (9 new + tridisc-tetrablock-least-size-three replacement); fa9259a adds 8 dirs (5 restored same slugs + 3 consolidations: g1-stability-and-zames-falb, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters).",
+        "Withdrawn mapping: 5 restored + 7 absorbed into 3 consolidations (3 g1 + 2 harmonic-valence + 2 pair-mortality) + 1 replaced/restructured (symmetrized-tridisc-parrott-four-by-four -> tridisc-tetrablock-least-size-three) =13.",
+        "data/records.json publication_history: 45 dated 2026-11-27 first_added 2026-12-02; 5 dated 2026-12-23 first_added 2026-12-21; 5 restored have date 2026-12-23."
+      ],
+      "probe": "git ls-tree per commit + publication_history aggregation",
+      "notes": "The 3-consolidation grouping is inferred from commit diffs/READMEs; counts match."
+    },
+    {
+      "finding_id": "NUM-33",
+      "source": "site-entity",
+      "original_claim": "Site manifest: 27/27 saved files re-hash clean; 20 assets; 7/7 log hashes verified.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "sources/site/MANIFEST.json has 30 entries: 27 saved_as with sha256 (0 missing, 0 hash mismatches), 2 404 probes (favicon.ico, .well-known/security.txt) and 1 web.app mirror probe with no saved_as; sources/site has 11 top-level + 20 asset files.",
+        "sources/github/logs/MANIFEST.json has 7 logs; sha256 recomputed 7/7 match."
+      ],
+      "probe": "python3 sha256 verification over MANIFEST entries and logs",
+      "notes": "27/27 refers to saved files; manifest probes total 30."
+    },
+    {
+      "finding_id": "NUM-34",
+      "source": "method-reports",
+      "original_claim": "CogSecSkills 100/100 methods across 7 groups (SAT 34, cognitive_security 24, critical_review 12, osint_integrity 10, counterintelligence 8, information_environment 7, research_methods 5); validate_dataset 54 checks pass.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "data/method_coverage.json: total_methods=100, covered=100, missing=0; METHOD_MATRIX.md group headings 34/24/12/10/8/7/5 sum 100.",
+        "checks/validate_dataset.py default run: 45 checks passed, 0 failures; deep branch adds 9 checks (lines 298,299,300,309,311,344,346,348,350) =>54; the deep run itself was not executed here."
+      ],
+      "probe": "jq data/method_coverage.json; python3 checks/validate_dataset.py (default); source inspection of deep checks",
+      "notes": "54 is consistent with 45 default +9 deep; default alone reports 45."
+    },
+    {
+      "finding_id": "NUM-35",
+      "source": "method-reports",
+      "original_claim": "METHODOLOGY: audit executed as 37 parallel read-only task agents: six collection-level audits, nine method reports, twenty per-result chunks, two cross-cutting audits (cross-result; statement-faithfulness).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The repository contains 7 technical audit reports (5 collection-level: site/entity, github-history-ci, lean-verification, citations-provenance, catalogue-integrity; +2 cross-cutting: cross-result-consistency, statement-faithfulness), 9 method reports, and 20 per-result chunks = 36 report artifacts (5+9+20+2). 'Six collection-level audits' is unsupported; 6+9+20+2=37 only if a sixth collection-level report or the orchestrator is counted.",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "medium",
+      "evidence": [
+        "ls audits/*.md -> 7 files: catalogue-integrity, citations-and-provenance, cross-result-consistency, github-history-and-ci, lean-verification, site-and-entity, statement-faithfulness.",
+        "METHODOLOGY.md:144 says six collection-level audits; README.md lists 7 technical audits including the two cross-cutting.",
+        "method-reports/*.md -> 9; results/chunks/chunk-*.json -> 20."
+      ],
+      "probe": "ls counts + read METHODOLOGY §6",
+      "notes": "Process bookkeeping only; no evidence claim depends on it. Medium confidence because an unlisted internal agent/report could account for the 37th."
+    },
+    {
+      "finding_id": "NUM-36",
+      "source": "catalogue-integrity",
+      "original_claim": "papers.js: contribution present on 18/202, openSources empty on 61, scopeLabel has 12 values (166 Formal verification, 25 Formal scope, 11 singletons); 166 ## Result sections; 176/202 result verbatim; 169/202 question verbatim; 45/202 records lack Statement.lean (157 have, 165/210 roots, 192 files).",
+      "verdict": "CORRECTED",
+      "corrected_claim": "18 contribution / 61 empty openSources / 166 ## Result / 176 result verbatim / 169 question verbatim / 45 records without Statement.lean (157 have; 165 roots; 192 files) all confirmed. scopeLabel has 12 distinct values, but the remaining 10 labels beyond 'Formal verification' (166) and 'Formal scope' (25) contain 11 records across 9 singleton labels + 1 label with 2 records (not 11 singletons).",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "Startup/records: 157 problem dirs contain >=1 Statement.lean (45 without), 165/210 Lake roots, 192 Statement.lean files.",
+        "data/papers.json: contribution=18, openSources empty=61; scopeLabel Counter: Formal verification 166, Formal scope 25, Formal scope and literature 2, nine labels x1 (9 singleton labels; 11 other records).",
+        "data/records.json: 166 with '## Result'; 176/202 papers.result appears verbatim in README; 169/202 question appears verbatim."
+      ],
+      "probe": "python3 counts over data/papers.json, data/records.json, fresh clone Statement.lean files",
+      "notes": "Only the word 'singletons' is wrong (9 singleton value labels, 11 records in 10 labels)."
+    },
+    {
+      "finding_id": "NUM-37",
+      "source": "cross-result",
+      "original_claim": "Cross-record links: 6 unique record-to-record links (7 link instances), 0 broken; 5 malformed DOI values in 4 records.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh README scan: 4 relative ../<slug>/ links (g1-absolute->kalman, g1-absolute->zames-falb-discrete, g1-stability->g1-absolute, g1-stability->kalman) + 2 GitHub links exact-query-all-gaps->exact-query-unbalance-eight + 1 GitHub link bordered-horn->circulant-copositive = 6 unique pairs / 7 instances, all targets valid.",
+        "data/records.json#external_citations.dois: 5 malformed values in 4 records (lieb-thirring-sum-three, thrackle-pattern-laws-even-eight, depolarizing-threshold-bracket x2, odd-coefficient-lehmer-constant)."
+      ],
+      "probe": "python3 markdown-link target scan + malformed DOI regex over data/records.json",
+      "notes": "My initial ../-only filter found 4; adding the 3 GitHub-tree cross-links yields the reported 6 pairs/7 instances."
+    },
+    {
+      "finding_id": "NUM-38",
+      "source": "cross-result",
+      "original_claim": "195 unique arXiv base IDs; 37 shared arXiv clusters covering 84 records; 106 records share at least one external source URL; top 2611.10136=10.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The 37 shared clusters /84 records /106 sharing-record counts and top=10 are reproducible only from README markdown links after excluding the 3 arxiv.org/html links (184 distinct base IDs, 160 records with abs/pdf links). With all README arXiv links (incl. /html/) the counts are 38 shared clusters /87 records /109 sharing records and 187 bases. From data/records.json#external_citations: 195 bases /40 shared /86 records. From citation_verification: 197 bases /41 shared /89 records /113 records sharing a canonical scholarly URL. The document mixes 195 (external_citations base count) with 37/84/106 (no-html link counts).",
+      "severity_before": "low",
+      "severity_after": "low",
+      "confidence_after": "high",
+      "evidence": [
+        "Fresh python calculations: README links all -> 187 bases, 38 shared, 87 records, shared-source records 109; excluding /html/ -> 184 bases, 37 shared, 84 records, 106 shared; records external_citations -> 195 bases, 40 shared, 86 records; citation_verification -> 197 bases, 41 shared, 89 records, 113 shared canonical URL records.",
+        "Top source 2611.10136: 10 records on README links, 13 on citation_verification; 199 records have >=1 external markdown link, 3 none."
+      ],
+      "probe": "python3 shared-source cluster counts under multiple extractors",
+      "notes": "37/84/106 are not wrong under the no-html-links definition; the inconsistency is citing them alongside 195 unique bases from a different extraction. Union component totals 109/43/136/66 are stable under README links."
+    },
+    {
+      "finding_id": "NUM-39",
+      "source": "statement-faithfulness",
+      "original_claim": "45-record stratified sample: 32 aligned, 10 aligned with caveat, 3 main Statement propositions strictly weaker, 0 contradictions; two records list an unproved def Statement : Prop (Conway conjecture) among theorem table rows; 25 phrase records, 32 outside-Lean, 38 union.",
+      "verdict": "CORRECTED",
+      "corrected_claim": "The sample and verdict buckets are exact: 45 records, 10 fields, per-field 4/4/4/5/5/5/5/5/3/5, 25 phrase records, 32 outside-Lean, 38 union, 32 aligned /10 aligned_with_caveat /3 weakened_or_restated /0 mismatch. However SF-01 enumerates 7 records whose main Statement proposition is strictly weaker than the README (the 3 weakened_or_restated + 4 weaker-Statement caveats: tree-cover-degeneracy, odd-coefficient-lehmer-constant, bordered-horn-copositive-six-parrilo, harmonic-interval-value-two-count), so the unqualified '3' understates SF-01. Only one record (thrackle-pattern-laws-even-eight) has a theorem-table row pointing to an unproved def Statement : Prop (Conway), not two (SF-06's two records use no Statement.lean).",
+      "severity_before": "medium",
+      "severity_after": "medium",
+      "confidence_after": "high",
+      "evidence": [
+        "data/statement_faithfulness.json#sample/verdict_counts: aligned 32, aligned_with_caveat 10, weakened_or_restated 3, mismatch 0; per-field counts 4,4,4,5,5,5,5,5,3,5; phrase=25, outside=32, union=38.",
+        "SF-01 evidence lists 7 records (kalman, barycenter, switched-observability, tree-cover, odd-coefficient, bordered-horn, harmonic-interval-value-two-count); description says '3 weakened_or_restated plus 4 disclosed weaker-Statement caveats'.",
+        "thrackle README:67 is the sole theorem-table row linking unproved def Statement (Conway); SF-02 documents only it; SF-06 documents two records with no Statement.lean (atomic-dual-ternary-sextics, big-match-two-horizons)."
+      ],
+      "probe": "python3 aggregation data/statement_faithfulness.json + grep fresh READMEs for theorem rows/def Statement",
+      "notes": "README.md:30 has both the 3/7 understatement and the 'two records' error; audits/statement-faithfulness.md:7 also says 3 in the BLUF while SF-01 says 7."
+    },
+    {
+      "finding_id": "NUM-40",
+      "source": "site-entity",
+      "original_claim": "Site/papers/catalogue/sitemap/invitation reconciliation: 202 site records, 202 papers entries, sitemap 207 = 202+5, 169 invitation names, 0 title/summary/date/field mismatches; 169 names 368 assignments.",
+      "verdict": "CONFIRMED",
+      "corrected_claim": "",
+      "severity_before": "info",
+      "severity_after": "info",
+      "confidence_after": "high",
+      "evidence": [
+        "data/catalogue.json 202 records; data/papers.json 202 paper keys; data/citation_verification.json#site_check ids_site_only=[] ids_readme_only=[] papers_missing=[] papers_extra=[] commit_matches=true link_discrepancies=[].",
+        "sources/site/sitemap.xml has 207 <loc> URLs: 202 /research/ + 5 static; sources/site/invitation.html has 169 #author= links; papers evidence 169 names/368 entries."
+      ],
+      "probe": "jq site_check + regex sitemap/invitation count + records.json comparison",
+      "notes": ""
+    }
+  ],
+  "numeric_conflicts": [
+    {
+      "id": "RT-NUMERICS-01",
+      "claim": "Consolidated register has 250 findings from 15 sources.",
+      "claimed": "15 sources",
+      "where": ["README.md:54"],
+      "ground_truth": "16 sources: findings.json meta counts by_source has 16 keys; FINDINGS.md source table has 16 rows summing 250.",
+      "correction": "Change '15 sources' to '16 sources' (250 findings: 29 high, 102 medium, 52 low, 67 info; 0 critical).",
+      "verdict": "CORRECTED",
+      "impact": "Low: documentation count only; finding/severity totals unaffected.",
+      "evidence": ["findings.json meta.counts; FINDINGS.md:268-285 source table rows 16; jq source histogram"],
+      "probe": "jq '[.findings[].source]|group_by(.)|length' findings.json; parse FINDINGS.md source table"
+    },
+    {
+      "id": "RT-NUMERICS-02",
+      "claim": "70 uncredited records, 49 of which cite arXiv (CI-04; README BLUF #7; SAT1-08).",
+      "claimed": "49 uncredited arXiv-citing records",
+      "where": ["README.md:28", "FINDINGS.md:50", "FINDINGS.md:113", "audits/catalogue-integrity.md:16", "audits/catalogue-integrity.md:90", "method-reports/sat-01-structured-mapping.md:618"],
+      "ground_truth": "70 uncredited records total; 55 cite arXiv: 52 via arXiv URLs (49 /abs/ + 3 /html/: cell-gramian-output-control, guarded-forest-certificates, binary-tree-minors-in-bipartite-doubles) plus 3 text-only (sectorial-product-eigenvalues, binary-rota-basis-ranks-four-five, hadwiger-matching-reduction-plane-seven). 53 via data/records.json external_citations; 49 is only the /abs/ filter.",
+      "correction": "Replace 49 with 55 (or state '52 with arXiv URLs, 3 additional text mentions'). Keep 132 credited / 70 uncredited.",
+      "verdict": "CORRECTED",
+      "impact": "Medium: understates the unattributed-arXiv subset by 6 (or 3 if URL-only); supports the same qualitative finding.",
+      "evidence": ["fresh README links + plain arXiv regex over uncredited set", "data/citation_verification.json records with kind arxiv among uncredited = 55"],
+      "probe": "python3: credited = union(papers.evidence entries); check arxiv link/text for 70 uncredited"
+    },
+    {
+      "id": "RT-NUMERICS-03",
+      "claim": "SAT2-01 and several method reports say '13/210 Lake roots were built, 197 reused'.",
+      "claimed": "13 built, 197 reused",
+      "where": ["FINDINGS.md:36", "method-reports/sat-02-hypotheses-and-critique.md:112,324,663,690,809", "method-reports/critical-review.md:131,167,428", "method-reports/counterintelligence.md:20,212", "method-reports/sat-01-structured-mapping.md:16"],
+      "ground_truth": "Run 51438228280 selected 13 of 210 roots and reused 197; 12 were built directly (groups 2-5 success) and 1 (ExactGapFamilyTwo, group 1) was cancelled and never built. 12+197+1=210. README BLUF already says 12 direct +197 reused +1 never.",
+      "correction": "Replace '13/210 built' with '13 selected; 12 built directly; 1 cancelled/never built; 197 reused' everywhere.",
+      "verdict": "CORRECTED",
+      "impact": "Medium: overstates direct builds by 1 and is internally inconsistent with the same findings' cancelled-group statements.",
+      "evidence": ["sources/github/logs/run-51438228280.log:309-310", "sources/github/jobs/51438228280.json (group 1 cancelled, groups 2-5 success)", "data/lean_static_audit.json#ci.summary direct_pinned=12, pinned_attempt_cancelled=1"],
+      "probe": "grep '13/210' across reports; compare to job conclusions and lean_static_audit.ci"
+    },
+    {
+      "id": "RT-NUMERICS-04",
+      "claim": "194/202 guide PDFs contain both 'independent audit' and 'complete proof checked by the Lean proof assistant' (149 mention without detail; 8 lack phrase).",
+      "claimed": "194 contain contiguous phrase",
+      "where": ["README.md:23", "FINDINGS.md:42", "audits/site-and-entity.md:183,391", "audits/catalogue-integrity.md", "method-reports/research-methods.md:30"],
+      "ground_truth": "194/202 contain 'independent audit' and the phrase components ('complete proof' + 'Lean proof assistant'); 45 detailed; 149 generic; 8 exceptions as listed. Contiguous literal phrase 'complete proof checked by the lean proof assistant' occurs in 193/202: golomb-ruler-distribution/GUIDE.pdf has formula glyph γ between 'by' and 'the Lean proof assistant' in pdftotext output. Strict contiguous counts: 193 / 45 / 148 / 9 (add golomb to exceptions).",
+      "correction": "Either keep 194 with criterion 'contains independent audit (and complete proof + Lean proof assistant components)' or report 193 for the exact contiguous phrase; list golomb-ruler-distribution as the 9th strict exception in that case.",
+      "verdict": "CORRECTED",
+      "impact": "Low: one-document criterion nuance; 45 detailed and the other 8 exceptions are exact.",
+      "evidence": ["pdftotext -q all 202 GUIDE.pdf: exact substring counts", "problems/golomb-ruler-distribution/GUIDE.pdf text: 'checked by γ the lean proof assistant'"],
+      "probe": "pdftotext -q GUIDE.pdf - | collapse whitespace lower | substring tests over 202 files"
+    },
+    {
+      "id": "RT-NUMERICS-05",
+      "claim": "README statement-faithfulness BLUF: '3 main : Statement propositions strictly weaker' and 'Two records list an unproved def Statement : Prop (Conway conjecture) among theorem table rows'.",
+      "claimed": "3 weaker; two unproved-def rows",
+      "where": ["README.md:30", "audits/statement-faithfulness.md:7", "data/statement_faithfulness.json SF-01/SF-02"],
+      "ground_truth": "Sample verdicts: 32 aligned, 10 aligned_with_caveat, 3 weakened_or_restated, 0 mismatch. SF-01 enumerates 7 sampled records with main/Statement proposition strictly weaker than README (3 weakened_or_restated + 4 disclosed weaker-form caveats: tree-cover-degeneracy, odd-coefficient-lehmer-constant, bordered-horn-copositive-six-parrilo, harmonic-interval-value-two-count). Only one record (thrackle-pattern-laws-even-eight) has a theorem-table row linking an unproved def Statement (Conway); SF-06 separately identifies two records with no Statement.lean (atomic-dual-ternary-sextics, big-match-two-horizons).",
+      "correction": "Write '3 verdict-level weakened_or_restated plus 4 weaker-Statement caveats = 7 records flagged by SF-01' and change 'Two records' to 'One record (thrackle-pattern-laws-even-eight)' (or explicitly refer to the two no-Statement.lean records if intended).",
+      "verdict": "CORRECTED",
+      "impact": "Medium: understates SF-01's statement-fidelity risk count and overstates the Conway/theorem-row count.",
+      "evidence": ["data/statement_faithfulness.json#sample.verdict_counts", "data/statement_faithfulness.json#findings SF-01/SF-02/SF-06", "fresh clone thrackle README:67; exact-query/lieb-thirring rows are Definition rows"],
+      "probe": "jq statement_faithfulness.json + grep theorem-table rows to def Statement in fresh clone"
+    },
+    {
+      "id": "RT-NUMERICS-06",
+      "claim": "catalogue-integrity: 79/202 note titles differ from catalogue titles; 127/404 PDF titles differ from README H1.",
+      "claimed": "79/202 and 127/404",
+      "where": ["audits/catalogue-integrity.md:215", "audits/catalogue-integrity.md:223"],
+      "ground_truth": "Using the same normalization as cross-result (NFKD accent-fold + dash/quote normalization + lowercase + whitespace collapse): note PDF Title vs catalogue title differs 87/202 (115 equal); all 404 PDF titles vs README H1 differs 279/404 (notes 77 + all 202 guides). Strict lowercase-whitespace: 93/202 and 287/404. No tested normalization yields 79 or 127.",
+      "correction": "Replace 79/202 with 87/202 (or 93/202 strict lowercase-whitespace) and 127/404 with 279/404 (or 287/404 strict), noting all 202 guides carry guide-specific titles.",
+      "verdict": "REFUTED",
+      "impact": "Low: metadata description; no headline/count conclusion affected.",
+      "evidence": ["pdfinfo census of 202 notes + 202 guides", "cross-result metrics record_title_vs_pdf_title_differ=87, equal=115", "pdfinfo Title samples/labels"],
+      "probe": "python3 pdfinfo + normalization variants"
+    },
+    {
+      "id": "RT-NUMERICS-07",
+      "claim": "RM-02: 122/202 records have exactly one external link; 3 have none.",
+      "claimed": "122/202 one external link",
+      "where": ["method-reports/research-methods.md:122,194,492", "FINDINGS.md:101"],
+      "ground_truth": "120/202 records have exactly one external scholarly link; 3 have none; 199 have at least one; 362 total external links (269 arXiv +37 DOI +56 URL, including 24 GitHub). Distributions from both fresh README extraction and data/citation_verification.json: exactly-one=120.",
+      "correction": "Change 122 to 120.",
+      "verdict": "CORRECTED",
+      "impact": "Medium: headline citation-depth statistic off by 2; qualitative single-source conclusion unchanged.",
+      "evidence": ["fresh external-link per-record histogram {0:3,1:120,...}", "data/citation_verification.json#summary records_with_one_scholarly_link=120"],
+      "probe": "python3 external-link count per README; jq citation summary"
+    },
+    {
+      "id": "RT-NUMERICS-08",
+      "claim": "RM-02: 149/202 records cite exactly one arXiv source (distribution 149/24/8/2/1/2/1).",
+      "claimed": "149/202 one arXiv source",
+      "where": ["method-reports/research-methods.md:168,194,492", "FINDINGS.md:101"],
+      "ground_truth": "Not reproducible. Fresh citation_verification: {0:32, 1:134, 2:31, 3:5}. records.json external_citations: {0:37, 1:102, 2:40, 3:12, 4:7, 5:4}. Markdown arXiv links: {0:38, 1:106, 2:37, 3:11, 4:6, 5:4}. Best exhaustive count: 134/202 with exactly one unique arXiv base (32 none).",
+      "correction": "Replace 149/202 and the 24/8/2/1/2/1 distribution with the extractor-appropriate distribution (134 one /32 zero /31 two /5 three using citation_verification).",
+      "verdict": "CORRECTED",
+      "impact": "Medium: overstates single-arXiv-source records by 15 and presents an unsupported distribution.",
+      "evidence": ["fresh three-extractor histograms", "data/citation_verification.json links"],
+      "probe": "python3 arXiv-base histogram per record across three extractors"
+    },
+    {
+      "id": "RT-NUMERICS-09",
+      "claim": "arXiv/DOI unique counts vary: research-methods 198 arXiv IDs (187 linked+11 named-only), 26 DOIs, 13 Zenodo; OS-13 170 distinct arXiv IDs / 55 (32%) 2026; catalogue-integrity 170 distinct ids across 157 records; critical-review 36 of 170 (21%).",
+      "claimed": "170/198 arXiv unique IDs; 55/170 2026",
+      "where": ["method-reports/research-methods.md:14,111,285,452,491", "method-reports/osint-integrity.md:37,130", "FINDINGS.md:99", "audits/catalogue-integrity.md:215", "method-reports/critical-review.md:33,295"],
+      "ground_truth": "Fresh clone: 197 unique arXiv base IDs; 187 are URL-linked; 10 are never linked (13 appear as text-only mentions somewhere with 3 also linked elsewhere); 170 records touch arXiv. 2026 (26xx prefix): 57/187 linked IDs (30.5%) and 61/197 all IDs; 55/170 is not reproducible. Unique DOI figures also vary by extractor: 26 DOI URLs in links, 32 in citation_verification, 35 values (incl. malformed) in records.json external_citations, 33 normalized there.",
+      "correction": "Use 197 unique arXiv base IDs (187 linked + 10 never-linked; 61/197 = 31.0% 2026, or 57/187 linked =30.5%) and 170 records touching arXiv; fix the critical-review sample denominator from 170 to 197 (36/197=18.3%, or state it was 36 of the 187 linked IDs =19.3%). Replace '170 distinct arXiv ids across 157 records' with 197 IDs across 170 records; state the DOI extractor explicitly (26 link URLs /32 resolved DOIs /35 raw values incl. 5 malformed in 4 records).",
+      "verdict": "CORRECTED",
+      "impact": "Medium: multiple citations/age/coverage denominators wrong; 2026 share remains ~31%.",
+      "evidence": ["fresh regex over 202 READMEs (all/linked/text-only)", "data/citation_verification.json unique_arxiv_ids=197, unique_dois=32", "data/records.json malformed DOI list"],
+      "probe": "python3 arXiv/DOI extraction over fresh clone and data"
+    },
+    {
+      "id": "RT-NUMERICS-10",
+      "claim": "Citations provenance: 363 scholarly links vs 365; 271 unique scholarly sources vs 275 vs 290.",
+      "claimed": "363/365 links; 271/275/290 sources",
+      "where": ["audits/citations-and-provenance.md:39-43,227,236", "README.md:23", "data/citation_verification.json#summary"],
+      "ground_truth": "363 = per-record unique canonical scholarly links (confirmed exact). Raw per-record sum =368; excluding the 3 'other' kind links gives 365. Unique canonical scholarly sources =271 (197 arXiv bases +32 DOIs +42 other URLs). Unique raw URLs =290. 275 is not supported by any extraction (pc: 197+32+42=271; raw 216+32+42=290; arxiv base+version gives 284).",
+      "correction": "Keep 363 and 271; document that 365/368 are raw non-canonical variants and that 275 has no derivation and should not be used. State canonical unique sources =271.",
+      "verdict": "CORRECTED",
+      "impact": "Low: definitions clarification; 271/363 are correct.",
+      "evidence": ["replicated check_citations extraction: 363/368/365/271/290", "breakdown 197 arXiv bases +32 DOIs +42 other =271"],
+      "probe": "python3 check_citations extraction variant census"
+    },
+    {
+      "id": "RT-NUMERICS-11",
+      "claim": "Cross-result: 195 unique arXiv base IDs; 37 shared arXiv clusters covering 84 records; 106 records share at least one external source URL; top 2611.10136=10.",
+      "claimed": "195/37/84/106",
+      "where": ["audits/cross-result-consistency.md:20,66,113-116,298", "FINDINGS.md:162,164", "method-reports/sat-01-structured-mapping.md:332,617"],
+      "ground_truth": "37/84/106 and top=10 reproduce from README markdown links with arxiv.org/html links excluded: 184 distinct arXiv bases, 37 shared clusters, 84 records, 106 records sharing any source URL. With all README arXiv links (incl. /html/): 187 bases, 38 shared, 87 records, 109 sharing records. data/records.json external_citations: 195 bases, 40 shared, 86 records (5 shared DOI/13, 4 other-URL clusters/13). citation_verification: 197 bases, 41 shared, 89 records, 113 sharing canonical URL.",
+      "correction": "Pick one source set and report consistent figures: either no-html README links (184 bases/37 clusters/84 records/106 sharing) or all README links (187/38/87/109); if citing 195 bases, use external_citations shared counts (40/86). Do not mix 195 with 37/84/106.",
+      "verdict": "CORRECTED",
+      "impact": "Low: union component totals 109/43/136/66 remain reproducible under README-link sets; family/concentration conclusions unchanged.",
+      "evidence": ["fresh shared-cluster calculation under four extractors", "top 2611.10136 counts: links=10, no-html=10, external_citations=10, cv=13"],
+      "probe": "python3 shared-URL/arXiv cluster counts per extractor"
+    },
+    {
+      "id": "RT-NUMERICS-12",
+      "claim": "papers.js scopeLabel has 12 values (166 Formal verification, 25 Formal scope, 11 singletons).",
+      "claimed": "11 singletons",
+      "where": ["audits/catalogue-integrity.md:140"],
+      "ground_truth": "12 distinct scopeLabel values: Formal verification 166, Formal scope 25, Formal scope and literature 2, and nine singleton labels (9 labels x1) = 11 remaining records across 10 labels.",
+      "correction": "Say '9 singleton labels plus one 2-record label (11 records across 10 additional labels)'.",
+      "verdict": "CORRECTED",
+      "impact": "Low: wording/count of minor label categories.",
+      "evidence": ["jq/python Counter on data/papers.json#papers.*.scopeLabel"],
+      "probe": "python3 Counter scopeLabel"
+    },
+    {
+      "id": "RT-NUMERICS-13",
+      "claim": "METHODOLOGY: audit executed as 37 parallel task agents: six collection-level audits, nine method reports, twenty per-result chunks, two cross-cutting audits.",
+      "claimed": "six collection-level audits / 37 agents",
+      "where": ["METHODOLOGY.md:144-148"],
+      "ground_truth": "audits/ contains 7 reports: 5 collection-level (site-and-entity, github-history-and-ci, lean-verification, citations-and-provenance, catalogue-integrity) + 2 cross-cutting (cross-result-consistency, statement-faithfulness); 9 method reports; 20 per-result chunks. 5+9+20+2=36 report artifacts. 6+9+20+2=37 only if an additional collection report/agent or orchestrator is counted.",
+      "correction": "Change 'six collection-level audits' to 'five collection-level audits' (or identify the sixth); describe 36 report artifacts plus orchestrator if that is the intent.",
+      "verdict": "CORRECTED",
+      "impact": "Low: process bookkeeping only.",
+      "evidence": ["ls audits/*.md =7 files; METHODOLOGY.md:144; README technical audit list (7 reports)"],
+      "probe": "ls audits method-reports results/chunks | wc"
+    },
+    {
+      "id": "RT-NUMERICS-14",
+      "claim": "README: 1,270 README declaration links resolve to existing theorem/lemma lines; 6,354 kernel-trusted decide uses.",
+      "claimed": "theorem/lemma lines; 6,354 kernel-trusted decide uses",
+      "where": ["README.md:16"],
+      "ground_truth": "1,270 declaration links = 1,207 theorem +1 lemma +61 def +1 abbrev; 1,267 unique targets (3 duplicate link instances). Code token scan: 6,354 decide occurrences (6,844 raw); explicit 'decide +kernel' occurrences =583 (CR-18).",
+      "correction": "Say 'exist to Lean declaration lines (1,207 theorem, 1 lemma, 61 def, 1 abbrev)' and '6,354 code-stripped decide uses (583 explicit decide +kernel)'.",
+      "verdict": "CORRECTED",
+      "impact": "Low: wording precision; numbers themselves confirmed.",
+      "evidence": ["data/lean_static_audit.json#readme_links.totals", "data/lean_static_audit.json#static_scan.patterns.decide", "fresh regex decide +kernel=583"],
+      "probe": "jq lean_static_audit + regex over 4,232 Lean files"
+    },
+    {
+      "id": "RT-NUMERICS-15",
+      "claim": "README line count 10,127 (records_summary) vs fresh physical lines 10,329.",
+      "claimed": "10,127 README lines",
+      "where": ["data/records_summary.md:53", "scripts/build_dataset.py extraction"],
+      "ground_truth": "Sum of newline characters across 202 READMEs =10,127; sum of splitlines/physical lines =10,329 (each file ends with a newline, adding one line per file).",
+      "correction": "State '10,127 newline-terminated lines' or use splitlines=10,329.",
+      "verdict": "CORRECTED",
+      "impact": "Low: definitional off-by-202-per-file; no substantive effect.",
+      "evidence": ["fresh clone: sum(count('\\n'))=10127; sum(len(splitlines()))=10329"],
+      "probe": "python3 newline vs splitlines count over 202 READMEs"
+    },
+    {
+      "id": "RT-NUMERICS-16",
+      "claim": "SAT1-08: '12 direct-pin records vs 190 reuse-only'; SAT2-01/CR etc '13/210 built' (also overlapping RT-NUMERICS-03).",
+      "claimed": "190 reuse-only records; 13 built",
+      "where": ["FINDINGS.md:113", "method-reports/sat-01-structured-mapping.md:618", "FINDINGS.md:36", "method-reports/critical-review.md:428"],
+      "ground_truth": "12 records have a direct-pinned root; the other 190 have no direct root: 189 are reuse-only, and exact-query-all-gaps has 2 reused roots plus 1 never-built root (ExactGapFamilyTwo). Direct builds =12, not 13.",
+      "correction": "Say '12 direct-pin records vs 189 pure-reuse records + exact-query-all-gaps (2 reused, 1 never-built)'; use 12 built, 1 cancelled, 197 reused.",
+      "verdict": "CORRECTED",
+      "impact": "Low/medium: minor record-disposition wording; builds count already covered in RT-NUMERICS-03.",
+      "evidence": ["data/lean_static_audit.json#ci.coverage grouped by problem", "run 51438228280 log lines 309-310"],
+      "probe": "python3 group coverage dispositions by problem"
+    }
+  ],
+  "errors_found": [
+    {
+      "error_id": "RT-NUMERICS-01",
+      "finding_ids": ["README:54", "CI-04", "SAT1-08", "SAT2-01", "RM-02", "OS-13"],
+      "error": "README says 15 finding sources; CI-04/README/SAT1-08 say 49 uncredited records cite arXiv; SAT2-01 and multiple method reports say 13/210 built; research-methods says 122 one-link and 149 one-arXiv source; OS-13 says 170 distinct arXiv IDs and 55/170 2026.",
+      "correction": "16 sources; 55 uncredited arXiv-citing (52 via URL, 49 abs-only; plus 3 text-only); 12 built +1 never +197 reused; 120 one external link; 134 records with one unique arXiv base; 197 unique arXiv bases (170 records touch arXiv; 57/187 or 61/197 are 2026).",
+      "impact": "Changes headline/summary counts in README, FINDINGS.md, and method reports; qualitative conclusions (partial credit, incremental CI, single-source citation) remain.",
+      "evidence": ["findings.json meta", "fresh clone/PDF/JSON re-derivations", "run-51438228280.log:309-310", "data/citation_verification.json#summary", "data/lean_static_audit.json#ci.summary"],
+      "probe": "scripts in /tmp/rt-numerics (analyze1-3, pdfstats, cross); jq/go fresh clone"
+    },
+    {
+      "error_id": "RT-NUMERICS-02",
+      "finding_ids": ["SE-02", "OS-19", "OS-03", "XR-07", "CR-10"],
+      "error": "Guide phrase count 194 is only valid for component/independent-audit matching; contiguous phrase is 193 (golomb gamma interleaving); catalogue-integrity PDF title diffs 79/202 and 127/404 are unsupported (correct 87/202 under accent-fold, 93 strict; 279/404 accent-fold, 287 strict).",
+      "correction": "Clarify guide criterion (193 contiguous/194 components; strict 9 exceptions incl. golomb); replace 79→87 (93 strict), 127→279 (287 strict), and note all 202 guide PDFs differ from README H1 by title construction.",
+      "impact": "Wording/criterion corrections; 45 detailed footnote, 8 exceptions and 184/202 synthetic-date counts remain confirmed.",
+      "evidence": ["pdftotext/pdfinfo census all 404 PDFs", "title normalization variants", "golomb GUIDE.pdf text"],
+      "probe": "pdftotext/pdfinfo scripts over fresh clone"
+    },
+    {
+      "error_id": "RT-NUMERICS-03",
+      "finding_ids": ["SF-01", "SF-02", "XR-05", "XR-07"],
+      "error": "Statement-faithfulness README says 3 main Statement propositions strictly weaker and two records listing unproved def Statement (Conway) among theorem-table rows; cross-result cites 195 bases alongside 37/84/106 (no-html link basis); scopeLabel '11 singletons'; METHODOLOGY 'six collection-level audits'.",
+      "correction": "Clarify 3 verdict-level weakened +4 weaker-Statement caveats =7 (SF-01); one Conway theorem-row record (thrackle), two no-Statement.lean records (SF-06); align source-sharing counts to one extractor (no-html 184/37/84/106 or all links 187/38/87/109; 195 external_citations basis); 9 singleton labels/11 records; 5 collection-level audits +2 cross-cutting.",
+      "impact": "Low/medium: fixes counts and definitions that would otherwise be propagated into issue candidates.",
+      "evidence": ["data/statement_faithfulness.json", "fresh README theorem-row scan", "python shared-cluster calculations", "audits/*.md file count"],
+      "probe": "jq/python re-derivations described in rt-numerics.json"
+    }
+  ],
+  "coverage": {
+    "assigned_findings": 0,
+    "numeric_claim_groups_assigned": 14,
+    "checked": 40,
+    "confirmed": 26,
+    "corrected": 13,
+    "refuted": 1,
+    "plausible": 0,
+    "unverified": 0,
+    "duplicate": 0
+  },
+  "limitations": [
+    "No deep validate_dataset.py --deep run: default run passed 45 checks; deep branch contains 9 additional check calls (54 total), but the deep gate itself was not executed (read-only report rule).",
+    "PDF metadata/phrase counting uses pdftotext/pdfinfo output from the fresh clone; spacing/glyph interleaving (e.g., golomb gamma) makes exact contiguous phrase tests criterion-sensitive.",
+    "Title-difference counts depend on normalization; 87/115 uses NFKD accent-fold + dash/quote normalization + lowercase + whitespace collapse, while strict lowercase-whitespace gives 93/109.",
+    "arXiv/DOI unique counts vary by extractor (README markdown links vs data/records.json external_citations vs check_citations resolution set); the report states each extractor explicitly.",
+    "Union-graph components depend on source set: 109 components reproduces with README-link source sets; using data/records.json external_citations text+URL sets yields 125 components.",
+    "The 3-consolidation mapping of 7 withdrawn entries is inferred from commit directory diffs and READMEs; individual semantic mappings are not independently proved.",
+    "No external network re-resolution (beyond cached snapshots) and no Lean rebuild; citation/CI/Lean counts are re-derived from local snapshots and source artifacts as of 2026-12-25 UTC."
+  ],
+  "next_checks": [
+    "Fix README/FINDINGS/method-report counts listed in numeric_conflicts before drafting GitHub issues; keep 16 sources, 55 uncredited-arXiv (or 52 URL), 12 built/1 cancelled, 120 one-external-link, 197 arXiv IDs.",
+    "Reconcile PDF title/guide phrase normalization wording in catalogue-integrity and site-entity reports (87 vs 79, 279/287 vs 127, 194 vs 193).",
+    "Align cross-result source-sharing counts to one source set and document the no-html vs all-link vs external_citations definitions.",
+    "Correct statement-faithfulness BLUF: 3 verdict-level weakened +4 weaker-Statement caveats =7; one Conway theorem-row record vs two no-Statement.lean records.",
+    "If CI or citation findings are cited externally, quote fixed counts (12 direct/197 reused/1 never; 352/360 resolved; 271 canonical unique sources)."
+  ]
+}

@@ -1,0 +1,1348 @@
+{
+  "curator": "verify",
+  "assigned_candidate_ids": [
+    "FRESH-LEAN-CI-01",
+    "FRESH-LEAN-CI-02",
+    "FRESH-LEAN-CI-03",
+    "FRESH-LEAN-CI-04",
+    "FRESH-LEAN-CI-05",
+    "FRESH-LEAN-CI-06",
+    "FRESH-LEAN-CI-07",
+    "FRESH-LEAN-CI-08",
+    "FRESH-LEAN-CI-09",
+    "FRESH-LEAN-CI-10",
+    "FRESH-LEAN-CI-11",
+    "FRESH-LEAN-CI-12",
+    "FRESH-LEAN-CI-13",
+    "FRESH-LEAN-CI-14",
+    "FRESH-LEAN-CI-15",
+    "FRESH-LEAN-CI-18",
+    "FRESH-MATH-01",
+    "FRESH-MATH-02",
+    "FRESH-MATH-03",
+    "FRESH-MATH-04",
+    "FRESH-MATH-05",
+    "FRESH-CATALOGUE-DOCS-03",
+    "FRESH-OPS-GOV-04",
+    "FRESH-OPS-GOV-05"
+  ],
+  "issues": [
+    {
+      "temp_id": "V-01",
+      "title": "ExactGapFamilyTwo cannot finish in the hosted Lean job, leaving one of 210 roots unbuilt and its README kernel-checked wording unqualified",
+      "severity": "major",
+      "priority": "P1",
+      "category": "verification",
+      "labels": [
+        "lean",
+        "ci",
+        "verification",
+        "timeout"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo",
+        "problems/exact-query-all-gaps/README.md:7,49-53",
+        "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean:56-59",
+        "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean:65-69",
+        ".github/workflows/lean.yml:221,283-335",
+        "commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154",
+        "GitHub Actions run 51438228280 (job 159134136944)",
+        "GitHub Actions run 51434650475 (commit 7b4591f)"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-01",
+        "FRESH-OPS-GOV-04",
+        "FRESH-MATH-01"
+      ],
+      "source_finding_ids": [
+        "GH-02",
+        "LV-02",
+        "GH-01",
+        "SE-01",
+        "SF-03"
+      ],
+      "summary": "At the published HEAD fa9259a the pinned Lean workflow selected 13 of 210 Lake projects, reused 197 content-addressed ancestor projects, directly built 12 (groups 2-5 succeeded), and cancelled group 1 (ExactGapFamilyTwo) at the 350-minute timeout. BasePackG5 finished in 5096 s, BaseH4 started at 2026-12-24T04:13:25Z, and the job was cancelled at 08:28:57Z before the remaining 10 certificate modules and the default ExactGapFamilyTwo target ran. Run 14 at 7b4591f timed out the same way; no run shows a completed BaseH4 or full ExactGapFamilyTwo build. The problem README nevertheless says its theorems are each checked by the Lean kernel and that Lean proves every numbered statement, and `scope=all` recovery would still hit the same 350-minute job.",
+      "impact": "Readers, citers and verifiers relying on the catalogue-wide Lean-checked claim cannot know that one of the 210 Lake roots has never completed a CI build at the published commit. It is also the direct reason the main-branch workflow badge is failing and why the 202-result tree has no fully green run.",
+      "evidence": [
+        {
+          "ref": ".github/workflows/lean.yml:221",
+          "observed": "timeout-minutes: 350 when matrix.projects contains problems/exact-query-all-gaps/lean/ExactGapFamilyTwo, otherwise 300."
+        },
+        {
+          "ref": "sources/github/logs/run-51438228280.log:309-310",
+          "observed": "Building 13 of 210 Lake projects; reusing 197 verified projects; group 1: problems/exact-query-all-gaps/lean/ExactGapFamilyTwo."
+        },
+        {
+          "ref": "sources/github/logs/run-51438228280.log:2639,2667-2669,2690",
+          "observed": "Building ExactGapFamilyTwo.BasePackG5; 04:13:25Z Built ExactGapFamilyTwo.BasePackG5 (5096s); 04:13:25Z Building ExactGapFamilyTwo.BaseH4; 08:28:53Z ##[error]The operation was canceled."
+        },
+        {
+          "ref": "sources/github/jobs/51438228280.json",
+          "observed": "Build proof projects (group 1) concluded cancelled, started 2026-12-24T02:38:52Z, completed 2026-12-24T08:28:57Z; groups 2-5 concluded success, i.e. 12 projects built directly."
+        },
+        {
+          "ref": "sources/github/jobs/51434650475.json",
+          "observed": "Run 14 at 7b4591f: group 1 cancelled 2026-12-23T20:48:19Z -> 2026-12-24T02:38:26Z; groups 2-5 success."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/README.md:7,49-53",
+          "observed": "Line 7: 'Theorems proved here, each checked by the Lean kernel'; line 49: 'Lean proves every numbered statement of the note'; line 53 table row labels Definition 1 as 'Conjecture 1 ... as one Lean proposition' linked to ExactQueryAllGaps.Statement."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean:65-69",
+          "observed": "Definition 1's target is `def Statement : Prop := forall n k l, ... IsLeast ...`; a proposition definition, not a proved theorem."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean:56-59",
+          "observed": "The family k=2, l=n-2 target is also `def Statement : Prop := forall n, 6 <= n -> IsLeast ...`; Theorem 14 is conditional and no theorem proves this Statement unconditionally."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/lakefile.toml:1-2",
+          "observed": "defaultTargets = [\"ExactGapFamilyTwo\"]; the heavy-module prefix that completed is not a completed default target."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq -r '.jobs[] | [.name,.conclusion,.started_at,.completed_at] | @tsv' sources/github/jobs/51438228280.json && grep -n 'Building 13 of 210\\|BasePackG5\\|Building ExactGapFamilyTwo.BaseH4\\|operation was canceled' sources/github/logs/run-51438228280.log && cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '7p;49,53p' problems/exact-query-all-gaps/README.md && sed -n '56,59p' problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean",
+      "expected": "A successful workflow run at HEAD (or a content-addressed identical successor) completes the whole ExactGapFamilyTwo root, including BaseH4 and the default target, and records it as directly built. The README's kernel-checking claim is backed by a recorded CI receipt, and its 'every numbered statement' wording distinguishes conjectural `def Statement` propositions from proved theorems.",
+      "actual": "Group 1 is cancelled at 350 minutes after BasePackG5 and an unfinished BaseH4; the other 10 heavy modules and the default ExactGapFamilyTwo target never run. No run shows a completed BaseH4 or full-project build (12 direct built, 197 reused, 1 unbuilt). The README states unqualified kernel-checking and every-numbered-statement claims while Definition 1 and the family target are unproved `def Statement` propositions.",
+      "proposed_fix": "Split the 12 large certificate modules (or at least BaseH4) into separate matrix jobs with uploaded build artifacts, or use a dedicated runner with an explicitly justified timeout. Cache project build artifacts keyed by input hash so BasePackG5 is not rebuilt on each attempt, and make `scope=all` recovery able to finish the heavy root. Until a receipt exists, mark ExactGapFamilyTwo as not CI-verified and amend README lines 7 and 49 to label Definition 1 and the family `def Statement` as conjectures/definitions rather than proved numbered statements.",
+      "acceptance_criteria": [
+        "A workflow run at HEAD (or a successor with byte-identical inputs) concludes success with ExactGapFamilyTwo built in full, including BaseH4 and the default target, within the declared job limit.",
+        "The run log contains the project's completed build output and the plan/coverage report no longer selects it as unverified (all 210 roots covered).",
+        "The root README's kernel-checking statement maps to a recorded CI receipt, and Definition 1 plus the family `def Statement` are labeled as definitions/conjectures rather than proved theorems."
+      ],
+      "notes": "Merges FRESH-LEAN-CI-01, FRESH-OPS-GOV-04 and FRESH-MATH-01: all three root-cause on the ExactGapFamilyTwo timeout and the resulting unsupported verification claim. Canonical CI split corrected: 13 selected, 12 built directly, 197 reused, 1 never built (not 13 built). Prior GH-03 `df -PM` is historical and fixed at 37cdde5; run 12 log line 1790 confirms the old error. Run 15 also queued 5.5 h behind run 14 because of the single concurrency group (see V-13). Statement wording overlaps V-16/V-17/V-18 but is kept here because it is tied to this project's missing build. No claim that the existing compiled modules are mathematically wrong."
+    },
+    {
+      "temp_id": "V-02",
+      "title": "Published HEAD has no green Lean run, the live badge says failing, and the About page says the workflow builds every project",
+      "severity": "major",
+      "priority": "P1",
+      "category": "verification",
+      "labels": [
+        "lean",
+        "ci",
+        "verification",
+        "documentation"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "README.md:3,460",
+        ".github/workflows/lean.yml",
+        "sources/site/about.html:56 (https://sotaresearch.org/about.html)",
+        "red-team/live/badge.svg",
+        "commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154",
+        "GitHub Actions run 51438228280",
+        "GitHub Actions run 50964215943 (e18ec6c)",
+        "GitHub Actions run 50927171072 (e7d8a14)"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-02",
+        "FRESH-OPS-GOV-05"
+      ],
+      "source_finding_ids": [
+        "CI-03",
+        "LV-03",
+        "GH-01",
+        "GH-07",
+        "LV-01",
+        "SE-16",
+        "SE-01"
+      ],
+      "summary": "The repository badge points at the latest Lean workflow run on main and the live badge title is 'Lean checked - failing'. At pinned HEAD fa9259a the only run is 51438228280, which was cancelled after 13 projects were selected, 12 built directly, 197 reused and ExactGapFamilyTwo timed out. The latest conclusion-success run (50964215943 at e18ec6c) was plan-only and built zero projects, and the last substantive green build was 50927171072 at e7d8a14 (197 results). No green run attests the current 202-result tree, while the About page says 'Our GitHub workflow builds every project' even though the workflow is changed-only and reuses verified inputs.",
+      "impact": "The public site and README overstate current verification state: readers may treat the 202-result catalogue at the published commit as passing CI, and a failing badge next to a catalogue that claims Lean verification undermines trust. The About copy misdescribes the incremental workflow.",
+      "evidence": [
+        {
+          "ref": "red-team/live/badge.svg:2",
+          "observed": "<title>Lean checked - failing</title>."
+        },
+        {
+          "ref": "README.md:3",
+          "observed": "Badge image and link target the lean.yml workflow on branch main; README.md:460 itself says the workflow builds new and changed projects and reuses a successful check when inputs match."
+        },
+        {
+          "ref": "sources/site/about.html:56",
+          "observed": "About page says: 'Our GitHub workflow builds every project.'"
+        },
+        {
+          "ref": "sources/github/workflow_runs.json",
+          "observed": "Latest run 51438228280 at fa9259a concluded cancelled; latest conclusion-success run 50964215943 at e18ec6c (2026-12-22T03:34:03Z -> 03:34:16Z) was plan-only; last substantive build success 50927171072 at e7d8a14."
+        },
+        {
+          "ref": "sources/github/jobs/51438228280.json; sources/github/jobs/50964215943.json",
+          "observed": "Pinned run groups 2-5 success, group 1 cancelled (12 built, 1 cancelled); e18ec6c run's only build job 'Build proof projects (group ${{ matrix.group }})' was skipped."
+        },
+        {
+          "ref": "sources/github/logs/run-50964215943.log:126,197",
+          "observed": "last verified commit on main: e7d8a147...; scope: 13 project(s) changed since e7d8a147...; count=0, no build matrix."
+        },
+        {
+          "ref": "sources/github/logs/run-50927171072.log",
+          "observed": "The last substantive green run built changed projects at e7d8a14 (197-result tree), before the 18 newest 23 December records existed."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && grep title red-team/live/badge.svg && jq -r '.workflow_runs[] | [.id,.head_sha[0:7],.conclusion,.created_at] | @tsv' sources/github/workflow_runs.json | head -6 && jq -r '.jobs[] | [.name,.conclusion] | @tsv' sources/github/jobs/50964215943.json && curl -sS https://sotaresearch.org/about.html | grep -n 'builds every project'",
+      "expected": "The badge and latest successful run at the published commit or tag certify the published 202-result tree. Site and README wording describes the actual incremental workflow (new/changed projects built, verified identical inputs reused) and does not imply a passing check when the latest run is cancelled.",
+      "actual": "Live badge title is 'Lean checked - failing'; HEAD run is cancelled; the latest conclusion-success run built zero projects; the last substantive green build is e7d8a14 at 197 results; the About page says the workflow builds every project.",
+      "proposed_fix": "Fix the ExactGapFamilyTwo timeout (V-01) and obtain a successful run at HEAD or publish a tag with its own green run. Until then remove or qualify the badge and link to current run status without implying pass; do not treat zero-build plan-only runs as coverage of the published tree. Change About copy to 'builds new and changed projects and reuses verified identical inputs', matching README.md:460.",
+      "acceptance_criteria": [
+        "The badge resolves to passing for the published commit/tag, and the latest successful run at that commit builds or replay-verifies every selected project and logs coverage.",
+        "README and About page do not imply a passing Lean check while the latest run is cancelled.",
+        "About page wording matches the incremental workflow and qualifies reuse, consistent with README.md:460."
+      ],
+      "notes": "Merges FRESH-LEAN-CI-02 and FRESH-OPS-GOV-05 on the public-status / public-wording root cause. Correction from red-team RT-SITE-OSINT-04: the e18ec6c conclusion-success run verified nothing (plan-only, 0 projects built); the last substantive green build was e7d8a14 at 197 results, and neither attests the 18 newest records. Also corrects any 13-built reading: 13 selected, 12 built directly. Overlaps V-01 and V-03."
+    },
+    {
+      "temp_id": "V-03",
+      "title": "Release-log updates are not gated on green Lean verification and main has no required status check",
+      "severity": "major",
+      "priority": "P2",
+      "category": "release-history",
+      "labels": [
+        "release-history",
+        "governance",
+        "ci",
+        "verification"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "README.md:7-14",
+        ".github/workflows/lean.yml:3-6",
+        "sources/github/branches.json",
+        "commit 99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee (4 December 2026, run 47459124592 cancelled)",
+        "commit 13e636e (11 December 2026, run 48856044837 cancelled; later 44bdfc0 failure, 7ee92fc success)",
+        "commit b520eda (21 December 2026 release later withdrawn; run 50908627515 cancelled)",
+        "commit 00d8007 (23 December 2026, run 51430986641 failure)",
+        "commit fa9259a (23 December 2026, run 51438228280 cancelled)",
+        "commit dc2042a (initial commit with skip-checks: true; only workflow_dispatch run 46982714685)"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-03"
+      ],
+      "source_finding_ids": [
+        "GH-01",
+        "GH-11"
+      ],
+      "summary": "Every publication-log update landed directly on an unprotected main branch with no required status check or release/publish gate. Three of the four current public release rows (4 December, 11 December, 23 December) correspond to commits whose workflow runs were cancelled or failed, and the initial 2 December commit carries a 'skip-checks: true' trailer with no push run, only a workflow_dispatch run minutes after repository creation. The workflow has only plan and build jobs and no step that refuses to update the publication log without a green run on the same tree.",
+      "impact": "Readers and citers cannot rely on the publication log to point to a verified tree, and the repository can publish or withdraw release-history rows before CI concludes. The unprotected main branch also allows any accidental or unreviewed change to the public log without a failing check blocking merge.",
+      "evidence": [
+        {
+          "ref": "sources/github/branches.json",
+          "observed": "main: protected=false; no required status checks recorded."
+        },
+        {
+          "ref": "README.md:11-14",
+          "observed": "Publication log rows: 27 November 2026 | 45; 4 December 2026 | 50; 11 December 2026 | 89; 23 December 2026 | 18 (202 total)."
+        },
+        {
+          "ref": ".github/workflows/lean.yml:3-6",
+          "observed": "Triggers are push, pull_request and workflow_dispatch; jobs are only plan and build, with no release/publish gating job."
+        },
+        {
+          "ref": "sources/github/workflow_runs.json",
+          "observed": "99d5fe0 run 47459124592 cancelled; 13e636e run 48856044837 cancelled (44bdfc0 later failure, 7ee92fc success); 00d8007 run 51430986641 failure; fa9259a run 51438228280 cancelled; b520eda run 50908627515 cancelled; dc2042a has only workflow_dispatch run 46982714685."
+        },
+        {
+          "ref": "git -C /Volumes/GitVault/Local/tmp/sota-live show -s --format=%B dc2042a",
+          "observed": "Commit body ends with 'skip-checks: true'; no push run exists for dc2042a. Its only run is workflow_dispatch 46982714685 about 12 minutes after the commit."
+        },
+        {
+          "ref": "README.md:11 and repository history",
+          "observed": "The 27 November 2026 row predates repository creation on 2 December 2026 and has no pre-repository public artifact."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq '.[] | select(.name==\"main\")' sources/github/branches.json && jq -r '.workflow_runs[] | [.id,.head_sha[0:7],.event,.conclusion] | @tsv' sources/github/workflow_runs.json && cd /Volumes/GitVault/Local/tmp/sota-live && git show -s --format=%B dc2042a && sed -n '9,14p' README.md",
+      "expected": "A publication-log change is blocked unless the release commit has a green Lean run; main is protected with a required combined status check; release commits do not use skip-checks/skip-ci directives.",
+      "actual": "Direct pushes to unprotected main update the public log without a gate; three of four current release rows landed on commits whose runs were cancelled/failed; the initial release commit skipped push workflows; no publish job asserts a green run for the release tree.",
+      "proposed_fix": "Enable branch protection on main requiring the Lean workflow or a combined verification status check (coordinate with the separate ops-site branch-protection issue). Use a release PR or tag workflow that requires a green run before changing the publication log, remove skip-checks directives from release commits, and note the provenance of the 27 November row.",
+      "acceptance_criteria": [
+        "main reports protected=true with a required Lean/combined verification status check.",
+        "New release log rows point to a same-tree successful workflow run (or a tag with its own required check).",
+        "No release commit uses a skip-checks or skip-ci directive, and the 27 November row's provenance is disclosed or corrected."
+      ],
+      "notes": "Corrects GH-11 interpretation: 'skip-checks: true' is GitHub's commit-message workflow-skip directive, not a workflow implemented by this repository; the absent push run for dc2042a is consistent with it. Three of the four current rows are cancellation/failure cases; the 27 November row is a separate chronology issue (predates repository creation 2026-12-02). Overlaps V-01/V-02 and the ops-site issue for branch protection/signed commits."
+    },
+    {
+      "temp_id": "V-04",
+      "title": "Verification reuse trusts whole base trees and omits the workflow/checker version from the reuse key",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "workflow",
+      "labels": [
+        "ci",
+        "verification",
+        "workflow"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        ".github/workflows/lean.yml:81-111,149-160",
+        "GitHub Actions run 50964215943 (e18ec6c plan-only success)",
+        "GitHub Actions run 51438228280 (fa9259a plan reusing 197)"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-04"
+      ],
+      "source_finding_ids": [
+        "GH-07",
+        "LV-04",
+        "GH-15"
+      ],
+      "summary": "The plan treats every project present in the last successful ancestor as verified without checking which run built it, and the reuse key hashes only files under problems/ (not the workflow or checking protocol). The pinned plan used e18ec6c as its base, whose successful run was a zero-build old-workflow run, and reused 197 projects. If the workflow later adds an axiom gate, independent checker or stricter linter, all reused projects would skip the new gate because their problem inputs are unchanged.",
+      "impact": "The reuse mechanism can silently carry verification across changes to the checking protocol, and a plan-only deletion run can become the blanket base for the next catalogue. Future verification strengthening would not apply to the 197 reused projects unless maintainers remember to force scope=all.",
+      "evidence": [
+        {
+          "ref": ".github/workflows/lean.yml:81-111",
+          "observed": "inventory(ref) reads only `git ls-tree -rz ref -- problems` and hashes project files under problems/ (excluding README.md); the workflow/checker protocol is not part of the key."
+        },
+        {
+          "ref": ".github/workflows/lean.yml:149-160",
+          "observed": "verified = {inputs: project for project, inputs in inventory(base)} marks every project in the base tree verified wholesale; additional history recovery is layered on top."
+        },
+        {
+          "ref": "sources/github/jobs/50964215943.json",
+          "observed": "Run at e18ec6c (50964215943) succeeded with its only build job skipped (plan-only, zero projects built)."
+        },
+        {
+          "ref": "sources/github/logs/run-50964215943.log:126,197",
+          "observed": "last verified commit on main: e7d8a147...; scope: 13 project(s) changed since e7d8a147...; count=0."
+        },
+        {
+          "ref": "sources/github/logs/run-51438228280.log:144,309",
+          "observed": "last verified ancestor on main: e18ec6c6a...; Building 13 of 210 Lake projects; reusing 197 verified projects."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '81,111p;149,160p' .github/workflows/lean.yml && cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq -r '.jobs[] | [.name,.conclusion] | @tsv' sources/github/jobs/50964215943.json && sed -n '144p;309p' sources/github/logs/run-51438228280.log",
+      "expected": "Reuse records the run/job that actually built each project's exact inputs and invalidates reuse when the checking protocol changes; a zero-build deletion run is not accepted as a blanket verification base.",
+      "actual": "Base tree contents are trusted wholesale; the workflow/checker version is absent from the key, so future strengthening of checks cannot invalidate already-reused projects, and e18ec6c's plan-only success became the base for the pinned run.",
+      "proposed_fix": "Add a verification-protocol version (or a hash of the workflow file and checking script/toolchain) to the project key and base acceptance, require a non-vacuous base run or per-project provenance, and require scope=all after any change to the checking protocol.",
+      "acceptance_criteria": [
+        "Each reused project cites a run/job that built its exact inputs.",
+        "Changing the workflow or checker version causes affected projects to be selected unless explicitly force-scoped.",
+        "A zero-build success is not accepted as the sole verification base."
+      ],
+      "notes": "Current evidence does not demonstrate a false reuse of project proofs — this is a safeguard gap exposed by the zero-build e18ec6c base. Overlaps V-06: adding an axiom/independent-checker gate would leave the 197 reused projects untouched under the current key."
+    },
+    {
+      "temp_id": "V-05",
+      "title": "Group recovery ignores cancelled and timed-out runs, discarding successful groups",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "workflow",
+      "labels": [
+        "ci",
+        "workflow"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        ".github/workflows/lean.yml:127-147",
+        "GitHub Actions run 51434650475 (7b4591f: group 1 cancelled, groups 2-5 success, run conclusion cancelled)",
+        "data/github_history_analysis.json:1560-1600,1900-1912",
+        "sources/github/logs/run-51438228280.log:309"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-05"
+      ],
+      "source_finding_ids": [
+        "GH-08"
+      ],
+      "summary": "finished_projects queries only `workflows/lean.yml/runs?event=push&status=failure` and requires run conclusion 'failure'. A job timeout is reported as run conclusion 'cancelled', so cancelled runs are never queried. Run 14 at 7b4591f had group 1 cancelled and groups 2-5 successful, yet its successful groups were not recovered; run 15 rebuilt projects that had succeeded in run 14 (inferred from selected lists and group conclusions). The API queries are also unpaginated.",
+      "impact": "Successful partial work is thrown away after any job timeout, causing redundant multi-hour rebuilds and leaving no reusable provenance for the groups that did succeed. This amplifies the ExactGapFamilyTwo timeout and slows recovery.",
+      "evidence": [
+        {
+          "ref": ".github/workflows/lean.yml:127-147",
+          "observed": "runs = api('workflows/lean.yml/runs?event=push&status=failure'); loop requires run['conclusion'] == 'failure'; no cancelled query."
+        },
+        {
+          "ref": "sources/github/jobs/51434650475.json",
+          "observed": "Run 14 at 7b4591f: group 1 cancelled; groups 2-5 success; overall run conclusion cancelled."
+        },
+        {
+          "ref": "data/github_history_analysis.json:1560-1600,1900-1912",
+          "observed": "Run 14 selected 8 projects / reused 191; history analysis infers run 15 rebuilt 7 projects that had succeeded at run 14 from selected lists and group conclusions."
+        },
+        {
+          "ref": "sources/github/logs/run-51438228280.log:309",
+          "observed": "Run 15 plan selected 13 projects and reused 197; no recovery line cites 7b4591f."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq -r '.jobs[] | [.name,.conclusion] | @tsv' sources/github/jobs/51434650475.json && grep -n 'status=failure\\|conclusion.*failure' /Volumes/GitVault/Local/tmp/sota-live/.github/workflows/lean.yml",
+      "expected": "Recovery considers both failed and cancelled runs, banks successful groups/jobs from both, records run/job provenance, and paginates the API results as needed.",
+      "actual": "Only failed runs are inspected; timed-out/cancelled runs are invisible to recovery, so successful groups are rebuilt and their evidence is lost.",
+      "proposed_fix": "Query both status=failure and status=cancelled (or list completed runs and filter per run/job), keep the existing head_sha/attempt/plan-log validation, bank successful groups from cancelled runs, and add pagination for run and job lists.",
+      "acceptance_criteria": [
+        "A cancelled run with successful groups contributes those projects to the next plan's reuse map.",
+        "Timed-out runs' successful groups are logged with run/job provenance.",
+        "Recovery remains fail-closed when logs or API data are missing."
+      ],
+      "notes": "Prior GH-08 covers this; fresh evidence confirms run 14 groups 2-5 succeeded while the run conclusion was cancelled. Pagination is a secondary efficiency limitation. Overlaps V-01 (timeouts make cancelled-run recovery frequent) and V-04 (provenance would naturally record the build job)."
+    },
+    {
+      "temp_id": "V-06",
+      "title": "CI has no axiom, sorry, or native_decide gate and no independent kernel re-check",
+      "severity": "major",
+      "priority": "P2",
+      "category": "verification",
+      "labels": [
+        "lean",
+        "ci",
+        "verification"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        ".github/workflows/lean.yml:252-260,329-335",
+        "problems/unitary-evolution-dilations/lean/UnitaryDilation.lean:12",
+        "problems/**/*.lean (#print axioms 230 occurrences in 68 files)"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-06"
+      ],
+      "source_finding_ids": [
+        "LV-06",
+        "GH-13"
+      ],
+      "summary": "The workflow only runs `lake build`; lean-action explicitly disables leanchecker, lean4checker and nanoda, and there is no comment-aware grep or declaration-level assertion for sorry, admit, axiom, native_decide, ofReduceBool, unsafe, extern or implemented_by. `#print axioms` occurs 230 times in 68 files but only prints output; one `run_cmd` in UnitaryDilation checks nine declarations. A future contribution could add an axiom or compiler-trusting proof and still pass.",
+      "impact": "The public verification guarantee rests only on Lean elaboration without a fail-closed policy for proof escapes or allowed-axiom review. A malicious or mistaken PR could weaken the trust base while CI stays green, and readers have no repository-wide gate receipt.",
+      "evidence": [
+        {
+          "ref": ".github/workflows/lean.yml:252-260,329-335",
+          "observed": "lean-action has build/test/lint false and use-mathlib-cache/use-github-cache false; the build step runs lake build with no axiom, sorry, native_decide or independent-checker gate."
+        },
+        {
+          "ref": "sources/github/logs/run-51438228280.log:459-462",
+          "observed": "leanchecker: false; lean4checker: false; nanoda: false; nanoda-allow-sorry: true (inert)."
+        },
+        {
+          "ref": "static scan of problems/**/*.lean (comment/string-stripped)",
+          "observed": "sorry 0, admit 0, axiom declaration 0, code native_decide 0, code ofReduceBool 0, unsafe 0, opaque declaration 0, extern 0, implemented_by 0, #exit 0, #eval 0; 44 raw native_decide tokens are comment/docstring lines stating none is used; #print axioms 230 occurrences in 68 files."
+        },
+        {
+          "ref": "problems/unitary-evolution-dilations/lean/UnitaryDilation.lean:12",
+          "observed": "The single run_cmd CollectAxioms check covers nine fixed declarations, not a repository-wide gate."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseH4.lean:486-490",
+          "observed": "The heavy certificate uses `decide +kernel` on a fixed object; compiler-trust constructs would not be caught by the current workflow gate."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && grep -nE 'leanchecker|lean4checker|nanoda' sources/github/logs/run-51438228280.log | head && cd /Volumes/GitVault/Local/tmp/sota-live && grep -rl '#print axioms' problems --include='*.lean' | wc -l && grep -rn 'run_cmd' problems --include='*.lean' && sed -n '252,260p;329,335p' .github/workflows/lean.yml",
+      "expected": "Every build run fails on any forbidden proof-escape construct and asserts allowed axioms for main/Statement declarations; an independent checker runs on at least direct builds or a sample.",
+      "actual": "No fail-closed gate exists; warningAsError does not catch axiom declarations or native_decide, and #print axioms output is informational. Current code scan is clean (0 sorry/axiom/code native_decide), so this is a missing preventive gate rather than an observed unsound proof.",
+      "proposed_fix": "Add a comment/string-aware CI gate for the forbidden token/declaration set (sorry, admit, axiom, native_decide, ofReduceBool, unsafe, extern, implemented_by) with a fixture proving it fails closed. Add a Lean checker/script asserting that every project's main/Statement declarations depend only on propext, Classical.choice and Quot.sound. Optionally enable lean4checker/nanoda for direct builds and record the gate/checker receipt in the run log.",
+      "acceptance_criteria": [
+        "CI fails on a fixture containing sorry, axiom, native_decide or ofReduceBool.",
+        "CI prints and asserts allowed axioms for every project's main/Statement declarations and exits nonzero on unexpected axioms.",
+        "A successful run records the independent-checker or axiom-gate receipt."
+      ],
+      "notes": "Correction from red-team RT-CI-LEAN-01 / GH-13: the 44 raw native_decide tokens are comment lines, not code usage; code has 0 native_decide and 0 ofReduceBool. Missing preventive gate only — no observed unsound proof. V-04 means 197 reused projects would not run the new gate unless the protocol version forces re-selection."
+    },
+    {
+      "temp_id": "V-07",
+      "title": "Widespread linter suppression and very high heartbeat limits weaken CI checks and hide build cost",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "verification",
+      "labels": [
+        "lean",
+        "ci",
+        "verification",
+        "maintainability"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/borcea-one-variance-degree-four/lean/BorceaDegreeFour/CertL.lean:31 (and repeats)",
+        "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseH4.lean:487-488",
+        "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BasePackG5.lean",
+        "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParity.lean",
+        "282 `linter.style.longLine false` occurrences across 74 Lean files",
+        "444 `linter.* false` occurrences across 121 Lean files",
+        "442 `set_option maxHeartbeats` occurrences across 134 Lean files"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-07"
+      ],
+      "source_finding_ids": [
+        "LV-07"
+      ],
+      "summary": "There are 282 occurrences of `set_option linter.style.longLine false` across 74 Lean files (not 282 files), and 444 linter-false occurrences across 121 files in total. maxHeartbeats is set in 442 places across 134 files, reaching 40,000,000 in BaseH4.lean:488; 10 files use at least 20,000,000. These settings do not make proofs unsound, but they disable blanket style checks and conceal the cost/timeout risk of the largest certificates; two lakefile.lean projects also omit weak linter options used by the 208 TOML lakefiles.",
+      "impact": "Maintainers and verifiers cannot see which style checks are enforced or which modules are exceptionally expensive. The 40M heartbeat certificate is the same module that cannot finish in the hosted job, and blanket long-line suppression hides the warning pattern that previously failed CI.",
+      "evidence": [
+        {
+          "ref": "grep -rn 'linter\\.style\\.longLine false' problems --include='*.lean' | wc -l; grep -rl ... | wc -l",
+          "observed": "282 occurrences across 74 Lean files."
+        },
+        {
+          "ref": "grep -rnE 'linter\\.[A-Za-z0-9_.]+ false' problems --include='*.lean' | wc -l; grep -rlE ... | wc -l",
+          "observed": "444 occurrences across 121 files; top counts include style.longLine 282, unusedDecidableInType 46, unusedFintypeInType 38, style.openClassical 31, unusedSectionVars 19."
+        },
+        {
+          "ref": "grep -rn 'set_option maxHeartbeats' problems --include='*.lean' | wc -l; grep -rl ... | wc -l",
+          "observed": "442 occurrences across 134 files; 10 files at >= 20,000,000."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseH4.lean:487-488",
+          "observed": "set_option maxRecDepth 100000 in; set_option maxHeartbeats 40000000 in."
+        },
+        {
+          "ref": "problems/borcea-one-variance-degree-four/lean/BorceaDegreeFour/CertL.lean:31",
+          "observed": "set_option linter.style.longLine false in (repeated 14 times in this file)."
+        },
+        {
+          "ref": "problems/**/lakefile.toml vs problems/**/lakefile.lean",
+          "observed": "208 TOML lakefiles set weak.linter.mathlibStandardSet=true and weak.linter.style.header=false; the 2 lakefile.lean projects (unitary-evolution-dilations, isoholonomic-exact-minimum) omit them."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && for p in 'linter\\.style\\.longLine false' 'linter\\.[A-Za-z0-9_.]+ false' 'set_option maxHeartbeats'; do grep -rnE \"$p\" problems --include='*.lean' | wc -l; done && grep -rlE 'linter\\.style\\.longLine false' problems --include='*.lean' | wc -l && grep -rl 'weak.linter' problems --include='*.toml' | wc -l",
+      "expected": "Linter suppressions and cost-increasing options are minimized, documented per module, and not used to blanket-disable checks; high heartbeat limits are tied to explicit heavy-module CI budgets.",
+      "actual": "Blanket longLine suppression is spread over 74 files; 444 linter suppressions over 121 files; heartbeat limits up to 40M in the module that cannot finish within the job budget; 2 lakefile.lean projects omit the linter options used elsewhere.",
+      "proposed_fix": "Replace repeated per-file longLine suppressions with targeted fixes or a declared repository-wide policy; reduce heartbeat limits where possible and document certificate modules requiring large limits; track high-cost modules in the workflow's heavy-project policy (V-10); align the 2 lakefile.lean projects with the TOML linter options.",
+      "acceptance_criteria": [
+        "Suppression counts are reduced or centrally documented; no undocumented blanket longLine disabling remains in new/changed files.",
+        "Any maxHeartbeats >= 1,000,000 is tied to a named heavy module and a CI timeout budget.",
+        "Fresh CI still passes after cleanup."
+      ],
+      "notes": "Correction from prior LV-07 and RT-CI-LEAN-02: counts are 282 occurrences in 74 files and 444 occurrences in 121 files, not 282/444 files; severity downgraded medium -> low (schema minor). Not an unsoundness issue. Ties to V-01 (BaseH4 timeout) and V-10 (heavy-project policy)."
+    },
+    {
+      "temp_id": "V-08",
+      "title": "Twenty-five lakefiles declare Mathlib by mutable tag v4.33.1 instead of its pinned commit",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "metadata",
+      "labels": [
+        "lean",
+        "metadata",
+        "pinning",
+        "workflow"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/big-match-two-horizons/lean/lakefile.toml:14",
+        "problems/cell-gramian-output-control/lean/lakefile.toml:15",
+        "problems/chromatic-memory-borel-games/lean/lakefile.toml:14",
+        "problems/common-compact-support/lean/lakefile.toml:14",
+        "problems/direct-lifts-of-flow-moves/lean/lakefile.toml:14",
+        "problems/dominated-competitive-spectral-radius/lean/lakefile.toml:15",
+        "problems/evolution-dilations/lean/lakefile.toml:14",
+        "problems/fixed-signal-realization/lean/lakefile.toml:14",
+        "problems/frozen-semigroup-products/lean/lakefile.toml:14",
+        "problems/guarded-forest-certificates/lean/lakefile.toml:14",
+        "problems/isoholonomic-exact-minimum/lean/lakefile.lean:12",
+        "problems/low-rank-kalman-bucy/lean/lakefile.toml:15",
+        "problems/metzler-reachable-reduction/lean/lakefile.toml:14",
+        "problems/oja-subspace-tracking/lean/lakefile.toml:15",
+        "problems/passive-projection-products/lean/lakefile.toml:14",
+        "problems/positive-realization-order/lean/lakefile.toml:14",
+        "problems/posterior-compression-regret/lean/lakefile.toml:14",
+        "problems/power-domination-reconstruction/lean/lakefile.toml:14",
+        "problems/prescribed-unobservable-kernel/lean/lakefile.toml:14",
+        "problems/projected-competitive-spectral-radius/lean/lakefile.toml:15",
+        "problems/psd-tar-hamilton-cycle/lean/lakefile.toml:14",
+        "problems/reachable-predecessors/lean/lakefile.toml:14",
+        "problems/three-position-memory/lean/lakefile.toml:14",
+        "problems/volume-sampling-gap/lean/lakefile.toml:14",
+        "problems/word-hankel-rank-one/lean/lakefile.toml:14"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-09"
+      ],
+      "source_finding_ids": [
+        "LV-13",
+        "GH-15"
+      ],
+      "summary": "24 lakefile.toml files and one lakefile.lean declare the Mathlib requirement with the mutable tag `rev = \"v4.33.1\"`; the other 185 lakefiles and all 210 lake-manifest.json files pin commit 0df444a360eaa60ab8c11dca51a86af692955474. The tag currently resolves to that commit, so existing builds are pinned via the manifest, but a lake update or regenerated manifest can drift if the tag moves, and the repository does not uniformly pin the revision it claims.",
+      "impact": "A mutable tag in a require declaration undermines reproducible builds if manifests are regenerated or `lake update` is run, and masks inconsistency with the stated pinned-revision policy. Readers and verifiers relying on the exact commit get mixed signals between lakefile and manifest.",
+      "evidence": [
+        {
+          "ref": "problems/big-match-two-horizons/lean/lakefile.toml:14",
+          "observed": "rev = \"v4.33.1\"."
+        },
+        {
+          "ref": "problems/isoholonomic-exact-minimum/lean/lakefile.lean:12",
+          "observed": "require \"leanprover-community\" / \"mathlib\" @ git \"v4.33.1\"."
+        },
+        {
+          "ref": "problems/big-match-two-horizons/lean/lake-manifest.json",
+          "observed": "mathlib rev = 0df444a360eaa60ab8c11dca51a86af692955474; inputRev = v4.33.1."
+        },
+        {
+          "ref": "fresh-clone scan of 210 lakefiles and 210 lake-manifest.json",
+          "observed": "25 lakefiles contain v4.33.1 (24 TOML + isoholonomic lakefile.lean); 185 lakefiles contain 0df444a...; all 210 manifests contain 0df444a...."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && grep -rn 'v4\\.33\\.1' problems --include='lakefile.*' | grep -v lean-toolchain | wc -l && grep -rn 'v4\\.33\\.1' problems --include='lakefile.*' | grep -v lean-toolchain && grep -rl '0df444a' problems --include='lakefile.*' | wc -l && ls problems/*/lean/lake-manifest.json problems/*/lean/*/lake-manifest.json 2>/dev/null | wc -l",
+      "expected": "Every lakefile names the same immutable Mathlib commit as its manifest, matching the repository's pinned-revision statement.",
+      "actual": "25 lakefiles use the mutable tag v4.33.1; the commit appears only separately in the manifest, so lakefile and manifest pinning differ.",
+      "proposed_fix": "Replace `rev = \"v4.33.1\"` with `rev = \"0df444a360eaa60ab8c11dca51a86af692955474\"` in the 24 TOML lakefiles and replace the `@ git \"v4.33.1\"` tag in isoholonomic-exact-minimum/lean/lakefile.lean so all 210 lakefiles pin the commit directly.",
+      "acceptance_criteria": [
+        "No lakefile requires Mathlib by tag; all 210 require declarations reference the same commit as lake-manifest.json.",
+        "lake build remains green with the existing manifests."
+      ],
+      "notes": "Prior LV-13's uniform-pinning claim holds at the manifest/toolchain level but not at the lakefile require level. Current CI uses the manifest rev, so there is no observed current build mismatch."
+    },
+    {
+      "temp_id": "V-09",
+      "title": "Ten lean_lib targets in nine lakefiles refer to non-existent root modules",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "workflow",
+      "labels": [
+        "lean",
+        "build",
+        "workflow"
+      ],
+      "confidence": "medium",
+      "submit_ready": true,
+      "affected": [
+        "problems/bipyramid-fuglede/lean/lakefile.toml:21 (FivePointFuglede)",
+        "problems/g1-stability-and-zames-falb/lean/G1Odd/lakefile.toml:21 (G1AbsStability)",
+        "problems/g1-stability-and-zames-falb/lean/G1Window/lakefile.toml:24 (G1AbsStability)",
+        "problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/lakefile.toml:21 (PairMortalityThree)",
+        "problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/lakefile.toml:24 (PairMortalityOrbit)",
+        "problems/pair-mortality-rational-parameters/lean/PairMortalityOrbit/lakefile.toml:21 (PairMortalityThree)",
+        "problems/qubit-mub-blocks/lean/lakefile.toml:21 (QubitMub)",
+        "problems/subsampled-gaussian-privacy/lean/lakefile.toml:21 (Ehrhard)",
+        "problems/thrackle-pattern-laws-even-eight/lean/lakefile.toml:21 (CurveIndex)",
+        "problems/two-column-equality/lean/lakefile.toml:21 (SeidelVolumeSampling)"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-10"
+      ],
+      "source_finding_ids": [],
+      "summary": "Lake's default lean_lib roots are [name] and default globs are one per root, so each of these ten lean_lib declarations expects a top-level <Name>.lean file that does not exist. Default `lake build` succeeds because defaultTargets is a different library that imports the submodules, but `lake build <Name>` or targeting the library fails with 'no such file or directory'. The declarations are dead targets and will break anyone who targets them.",
+      "impact": "Developers or tools building a named library target hit confusing failures, and the lakefile declarations do not reflect the real module layout. CI is unaffected today because defaultTargets excludes these libraries, so the defect can persist unnoticed.",
+      "evidence": [
+        {
+          "ref": "problems/g1-stability-and-zames-falb/lean/G1Window/lakefile.toml:20-24",
+          "observed": "[[lean_lib]] name = \"G1AbsStability\" but G1Window/G1AbsStability.lean does not exist (the directory G1Window/G1AbsStability/ exists)."
+        },
+        {
+          "ref": "problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/lakefile.toml:20-24",
+          "observed": "lean_lib PairMortalityThree and PairMortalityOrbit declared; neither root .lean file exists, though subdirectories do; PairMortalityOrbit/lakefile.toml also repeats PairMortalityThree at line 21."
+        },
+        {
+          "ref": "fresh-clone check of all ten expected root files",
+          "observed": "All ten root .lean files are absent: FivePointFuglede, G1AbsStability (x2), PairMortalityThree (x2), PairMortalityOrbit, QubitMub, Ehrhard, CurveIndex, SeidelVolumeSampling. All explicit roots/globs arrays that exist are valid."
+        },
+        {
+          "ref": "local Lake 4.35 minimal reproduction",
+          "observed": "Lake package with defaultTargets=[\"Main\"] and lean_lib Sub (no Sub.lean, only Sub/X.lean imported by Main): `lake build` succeeded; `lake build Sub` failed with 'no such file or directory ... Sub.lean'."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && for p in problems/bipyramid-fuglede/lean/FivePointFuglede.lean problems/g1-stability-and-zames-falb/lean/G1Odd/G1AbsStability.lean problems/g1-stability-and-zames-falb/lean/G1Window/G1AbsStability.lean problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/PairMortalityThree.lean problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/PairMortalityOrbit.lean problems/pair-mortality-rational-parameters/lean/PairMortalityOrbit/PairMortalityThree.lean problems/qubit-mub-blocks/lean/QubitMub.lean problems/subsampled-gaussian-privacy/lean/Ehrhard.lean problems/thrackle-pattern-laws-even-eight/lean/CurveIndex.lean problems/two-column-equality/lean/SeidelVolumeSampling.lean; do test -e \"$p\" || echo MISSING \"$p\"; done",
+      "expected": "Every declared lean_lib target points at an existing module or declares explicit roots/globs; direct target builds succeed or the target is removed.",
+      "actual": "Ten lean_lib declarations have no root module; default target builds hide the breakage.",
+      "proposed_fix": "Either give each library explicit `globs = [\"Name.+\"]` / `roots` listing its modules, or remove the unnecessary lean_lib declarations and rely on the default library plus transitive imports.",
+      "acceptance_criteria": [
+        "For every lean_lib in every lakefile, either its root module exists or its globs/roots resolve to existing modules.",
+        "Targeting each declared library succeeds under the pinned Lean 4.33.1 toolchain."
+      ],
+      "notes": "Behavior was reproduced with local Lake 4.35.0 (Lean 4.33.1 was not installed locally), so confidence is medium for the exact 4.33.1 target-mode message; the missing root files are a verified static fact. G1Window's G1AbsExact root does exist. Default lake build and the CI workflow are unaffected today because defaultTargets excludes these declarations."
+    },
+    {
+      "temp_id": "V-10",
+      "title": "Workflow keeps stale G1 path conditions and hardcoded heavy-project keys",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "workflow",
+      "labels": [
+        "ci",
+        "workflow",
+        "maintainability"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        ".github/workflows/lean.yml:221,232-242,277-291",
+        "commit e18ec6c6a430dd85026b8e6f919210b4a71fa3b7 (deleted g1-absolute-stability-exact and g1-window-hierarchy-reaches-margin)",
+        "problems/g1-stability-and-zames-falb/lean/G1Window (current consolidated key)"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-11"
+      ],
+      "source_finding_ids": [],
+      "summary": "The workflow hardcodes project paths in three separate places. The swap step still checks problems/g1-absolute-stability-exact/lean and problems/g1-window-hierarchy-reaches-margin/lean, which were removed at e18ec6c and never restored; largest_modules still has keys for the same two paths, which can never match the current key (G1Window). The timeout expression also matches only one exact path for ExactGapFamilyTwo. These dead entries obscure coverage and silently stop applying monitor/swap/timeout policy if a root is renamed or another heavy project is added.",
+      "impact": "Swap and timeout protections are brittle and partly dead, creating risk that a current heavy module loses its memory/timeout policy after consolidation or rename. Maintainers must edit multiple scattered lists to add a heavy project, increasing the chance of omission.",
+      "evidence": [
+        {
+          "ref": ".github/workflows/lean.yml:232-242",
+          "observed": "Swap condition includes problems/g1-absolute-stability-exact/lean and problems/g1-window-hierarchy-reaches-margin/lean."
+        },
+        {
+          "ref": ".github/workflows/lean.yml:277-291",
+          "observed": "largest_modules still has keys g1-absolute-stability-exact and g1-window-hierarchy-reaches-margin; current consolidated project key is G1Window (line 281)."
+        },
+        {
+          "ref": ".github/workflows/lean.yml:221",
+          "observed": "350-minute timeout is selected by exact string match problems/exact-query-all-gaps/lean/ExactGapFamilyTwo."
+        },
+        {
+          "ref": "git -C /Volumes/GitVault/Local/tmp/sota-live show --name-status e18ec6c | grep g1-",
+          "observed": "g1-absolute-stability-exact and g1-window-hierarchy-reaches-margin files were deleted at e18ec6c; current clone `test -e` is false for both stale directories."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && test -e problems/g1-absolute-stability-exact/lean || echo absent && test -e problems/g1-window-hierarchy-reaches-margin/lean || echo absent && grep -n 'g1-absolute\\|g1-window-hierarchy\\|ExactGapFamilyTwo' .github/workflows/lean.yml",
+      "expected": "Heavy-project configuration is keyed by current paths in one place, validated against the plan inventory, and applies timeout/swap/serialization to the intended current roots.",
+      "actual": "Two dead paths and keys remain after consolidation; timeout and swap conditions require exact hardcoded strings and are not validated by the plan.",
+      "proposed_fix": "Prune the deleted paths and keys; define one heavy-project policy map keyed by current paths (G1Window, ExactGapFamilyTwo, etc.) and have the plan validate every configured path, failing fast if missing.",
+      "acceptance_criteria": [
+        "No stale/deleted project path remains in the workflow.",
+        "The plan fails if a heavy-policy path is absent, and timeout/swap/serialization apply to current heavy roots.",
+        "Adding a heavy project requires one map update, not scattered conditions."
+      ],
+      "notes": "The duplicate-looking ExactUnbalanceEight entries (exact-query-unbalance-eight and ExactUnbalanceEight) are both needed because key is parent-name for single-root projects and directory-name for multi-root projects; they are not stale. Overlaps V-01 and V-07."
+    },
+    {
+      "temp_id": "V-11",
+      "title": "Manual Mathlib cache download is an unverified binary trust boundary",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "security",
+      "labels": [
+        "security",
+        "supply-chain",
+        "lean",
+        "ci"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        ".github/workflows/lean.yml:252-260,296-298",
+        "problems/**/lean/lake-manifest.json",
+        "Mathlib4@0df444a360eaa60ab8c11dca51a86af692955474 Cache/Requests.lean:445-463"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-12"
+      ],
+      "source_finding_ids": [
+        "LV-11",
+        "GH-12",
+        "LV-06"
+      ],
+      "summary": "Although lean-action is configured with use-mathlib-cache: false and use-github-cache: false, the build step manually runs `lake exe cache get` and downloads 8,690 precompiled Mathlib archives from https://lakecache.blob.core.windows.net/mathlib4-master. At pinned Mathlib 0df444a, Cache/Requests.lean downloadFile fetches by a 64-bit source-derived hash filename with curl and renames the .part file on HTTP success without a cryptographic content-hash check; Lean then imports the unpacked .olean files without an independent checker. `cache clean!` removes only the local .ltar cache, not unpacked oleans.",
+      "impact": "The workflow trusts downloaded binary Mathlib artifacts at import time without a pinned digest check or independent kernel re-check, contradicting the disabled lean-action cache flags. A compromised cache origin, CDN or transfer path could inject unverified oleans into green builds.",
+      "evidence": [
+        {
+          "ref": ".github/workflows/lean.yml:252-260,296-298",
+          "observed": "lean-action use-mathlib-cache: false and use-github-cache: false; build step calls lake(first, 'exe', 'cache', 'get') then cache clean!."
+        },
+        {
+          "ref": "sources/github/logs/run-51438228280.log:637-638",
+          "observed": "Using cache from origin: (some leanprover-community/mathlib4); Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master."
+        },
+        {
+          "ref": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Requests.lean#L445-L463",
+          "observed": "downloadFile builds fileName := hash.asLTar (UInt64 source-derived hash), downloads with curl --fail --silent -o part file, and renames partPath to path on exitCode 0; no digest verification of downloaded bytes against a pinned manifest."
+        },
+        {
+          "ref": "sources/github/logs/run-51438228280.log:459-462",
+          "observed": "leanchecker: false; lean4checker: false; nanoda: false; no independent kernel re-check of imported oleans."
+        }
+      ],
+      "reproduction": "curl -sS -L https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Requests.lean | sed -n '445,465p' && cd /Volumes/GitVault/Username/docxology/Private/audit-sota && grep -n 'Attempting to download 8690\\|cache get\\|use-mathlib-cache' sources/github/logs/run-51438228280.log /Volumes/GitVault/Local/tmp/sota-live/.github/workflows/lean.yml",
+      "expected": "Downloaded cache artifacts are verified against a pinned cryptographic hash manifest before unpacking, or an independent checker re-checks imported declarations; the cache and toolchain trust boundary is documented.",
+      "actual": "Manual cache download reintroduces the cache the lean-action flags claim to disable; downloaded binaries are trusted at import time without a pinned digest check, and no independent checker runs.",
+      "proposed_fix": "Verify cache artifacts against a repository-pinned hash manifest before unpacking (or build Mathlib from source for high-assurance jobs); run lean4checker/nanoda on imported declarations; remove the misleading disabled-cache framing or document the manual cache trust boundary explicitly.",
+      "acceptance_criteria": [
+        "Cache downloads fail closed on a tampered or mismatched hash.",
+        "CI logs the pinned cache hash/commit and verifier provenance.",
+        "The workflow documentation states the cache and toolchain trust assumptions."
+      ],
+      "notes": "Prior LV-11 notes Mathlib cache as a residual boundary; this issue records the concrete unverified download path and the contradiction between disabled lean-action cache flags and the manual cache get. Hardening issue, not an observed compromise. Overlaps V-06 (independent checker)."
+    },
+    {
+      "temp_id": "V-12",
+      "title": "pull_request runs untrusted Lean/lake code and PR workflow edits on hosted runners",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "security",
+      "labels": [
+        "security",
+        "ci",
+        "pull-request"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        ".github/workflows/lean.yml:3-6,14-16,39-40,221-225,252-335"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-13"
+      ],
+      "source_finding_ids": [
+        "LV-11",
+        "GH-12"
+      ],
+      "summary": "The workflow triggers on pull_request and the build job executes each selected project's lakefile and Lean code (and the plan job invokes gh/checkout) on GitHub-hosted runners. There are no secrets and permissions are read-only, so token exposure is limited, but an untrusted PR can consume up to five parallel 300/350-minute jobs, and a same-repository PR can edit the workflow file itself; the repository has no path/actor/environment restriction beyond GitHub's first-time fork approval.",
+      "impact": "External or same-repository contributors can trigger expensive multi-hour hosted builds and execute arbitrary Lean/lake code in the workflow environment, with read-only token access to public repository data. This is a compute-abuse and workflow-trust hardening gap rather than an observed compromise.",
+      "evidence": [
+        {
+          "ref": ".github/workflows/lean.yml:3-6",
+          "observed": "on: push, pull_request, workflow_dispatch with no branches, paths or author restriction."
+        },
+        {
+          "ref": ".github/workflows/lean.yml:14-16",
+          "observed": "permissions: contents: read; actions: read."
+        },
+        {
+          "ref": ".github/workflows/lean.yml:39-40,252-335",
+          "observed": "GH_TOKEN is exposed to the plan shell; the build job runs lake build after lean-action on the PR checkout."
+        },
+        {
+          "ref": ".github/workflows/lean.yml:221-225",
+          "observed": "fail-fast false, max-parallel 5, 300/350-minute timeout per job, so a PR can consume roughly 25-29 runner-hours per run."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '3,6p;14,16p;39,40p;221,225p;252,260p' .github/workflows/lean.yml",
+      "expected": "PR code execution is restricted to approved actors/paths or isolated with minimal token exposure and bounded compute; pull_request workflow edits cannot bypass review.",
+      "actual": "Any PR can trigger full multi-hour hosted builds; same-repo PRs can modify the workflow; token is read-only but present in the plan job.",
+      "proposed_fix": "Require approval or trusted-actor/path filtering for pull_request builds; avoid exposing GH_TOKEN where not needed (or use a separate read-only plan path); consider a separate workflow for fork PRs and document the token/compute policy. Keep push/workflow_dispatch verification unaffected.",
+      "acceptance_criteria": [
+        "Untrusted PRs cannot start unbounded build jobs without approval or a documented policy.",
+        "The workflow documents the token/compute trust boundary and limits.",
+        "Push verification of main remains gated."
+      ],
+      "notes": "Single-account public repository with no configured secrets, so impact is primarily compute abuse and read-only public data access. GitHub's default approval policy for first-time fork contributors is not a repository-level control. Hardening issue, not an observed compromise."
+    },
+    {
+      "temp_id": "V-13",
+      "title": "Single concurrency group serializes every main push behind the multi-hour heavy job",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "workflow",
+      "labels": [
+        "ci",
+        "workflow",
+        "latency"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        ".github/workflows/lean.yml:18-21",
+        "GitHub Actions run 51438228280 (fa9259a)",
+        "GitHub Actions run 51434650475 (7b4591f)"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-14"
+      ],
+      "source_finding_ids": [],
+      "summary": "The workflow has one concurrency group keyed by workflow and ref with cancel-in-progress: false. Run 51438228280 for fa9259a was created at 2026-12-23T21:06:59Z, but its plan job did not start until 2026-12-24T02:38:30Z because run 14's group 1 was still timing out; the run then took another 350 minutes. A push to main cannot even run the fast plan/fast groups while a heavy proof is active, and the published tree waited over 11 hours for its cancelled result.",
+      "impact": "Fast feedback, planning and badge status are blocked behind multi-hour heavy certificates. A new main push can wait hours before even its plan runs, and quick successive pushes can displace pending runs in the same group, delaying or losing verification results.",
+      "evidence": [
+        {
+          "ref": ".github/workflows/lean.yml:18-21",
+          "observed": "concurrency group: lean-lake-${{ github.workflow }}-${{ github.ref }}; cancel-in-progress: false."
+        },
+        {
+          "ref": "sources/github/workflow_runs.json",
+          "observed": "Run 51438228280 for fa9259a created 2026-12-23T21:06:59Z, updated 2026-12-24T08:28:57Z."
+        },
+        {
+          "ref": "sources/github/jobs/51438228280.json",
+          "observed": "Discover proof projects started 2026-12-24T02:38:30Z; group 1 ended 08:28:57Z."
+        },
+        {
+          "ref": "sources/github/jobs/51434650475.json",
+          "observed": "Run 14 group 1 completed 2026-12-24T02:38:26Z, immediately before run 15's plan started (4 seconds later); run 14 group 1 had started 2026-12-23T20:48:19Z."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq -r '.workflow_runs[] | select(.id==51438228280) | [.created_at,.updated_at] | @tsv' sources/github/workflow_runs.json && jq -r '.jobs[] | [.name,.started_at,.completed_at] | @tsv' sources/github/jobs/51438228280.json && jq -r '.jobs[] | select(.name==\"Build proof projects (group 1)\") | [.started_at,.completed_at] | @tsv' sources/github/jobs/51434650475.json",
+      "expected": "A new push starts planning and fast verification promptly; heavy certificate jobs do not block unrelated verification/badge updates.",
+      "actual": "Every main run queues behind an active heavy job (observed 5h31m delay from creation to plan start); close-together pushes can be left pending/cancelled in favour of a later run.",
+      "proposed_fix": "Separate the heavy ExactGapFamilyTwo/heavy-certificate workflow or concurrency group from the fast path; use cancel-in-progress: true for superseded commits if safe, or a matrix job per module with independent queues; document the concurrency policy.",
+      "acceptance_criteria": [
+        "A push to main starts its plan job immediately even if a heavy certificate job is running.",
+        "Fast groups and badge status are not blocked by the heavy job.",
+        "Superseded runs are handled intentionally and logged."
+      ],
+      "notes": "Observed queue delay is 5h31m from creation to plan start, then a 350-minute timeout. The prior audit noted the queue in prose but did not file it as a separate workflow defect. Overlaps V-01 and V-02."
+    },
+    {
+      "temp_id": "V-14",
+      "title": "G1Odd and G1Window lake roots lack per-root README.md files",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "docs",
+      "labels": [
+        "documentation",
+        "lean"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/g1-stability-and-zames-falb/lean/G1Odd/README.md",
+        "problems/g1-stability-and-zames-falb/lean/G1Window/README.md",
+        "problems/g1-stability-and-zames-falb/lean/README.md"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-15"
+      ],
+      "source_finding_ids": [
+        "LV-08"
+      ],
+      "summary": "208 of 210 Lake roots have a root-level README.md; only G1Odd and G1Window do not. The shared problems/g1-stability-and-zames-falb/lean/README.md contains the proof map and build commands, and the problem README also documents both projects, so the information exists at the bundle level, but GitHub browsing or tooling that expects a README per Lake root finds none for these two roots. All 13 other multi-root subprojects have per-root READMEs.",
+      "impact": "Readers browsing either Lake root directly see no README or build instructions, and tooling expecting a per-root README flags these two as inconsistent with the other 208 roots.",
+      "evidence": [
+        {
+          "ref": "fresh-clone loop over 210 Lake roots",
+          "observed": "Only problems/g1-stability-and-zames-falb/lean/G1Odd and .../lean/G1Window are missing README.md (208/210 present)."
+        },
+        {
+          "ref": "problems/g1-stability-and-zames-falb/lean/README.md:1-30",
+          "observed": "Shared formalization notes, proof map and build commands covering both projects."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && for d in $(find problems -name lean-toolchain -printf '%h\\n' | sort); do [ -f \"$d/README.md\" ] || echo \"$d\"; done",
+      "expected": "Each Lake root has a README.md (or a documented pointer to the shared bundle notes), matching the other 208 roots and the repository's per-project formalization-notes practice.",
+      "actual": "G1Odd and G1Window roots have no README.md; only the parent lean/README.md exists.",
+      "proposed_fix": "Add short README.md files in G1Odd and G1Window linking to the shared lean/README.md and stating the build commands, or explicitly document the exception in the problem/lean README.",
+      "acceptance_criteria": [
+        "Both root directories contain README.md files or a documented exception.",
+        "Root and problem README instructions remain consistent."
+      ],
+      "notes": "Prior LV-08 recorded this low-severity omission; fresh check confirms exactly 2/210 missing and the shared notes are present."
+    },
+    {
+      "temp_id": "V-15",
+      "title": "Fifty-seven problem/Lean READMEs and 44 site commands omit the required `lake exe cache get` build step",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "docs",
+      "labels": [
+        "documentation",
+        "build-instructions",
+        "lean"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "README.md:464-471",
+        "sources/site/assets/papers.js (44 command fields without cache get; 158 include it)",
+        "problems/affine-recovery-gap/README.md",
+        "problems/arborescence-exchange-distances/README.md",
+        "problems/atomic-dual-ternary-sextics/README.md",
+        "problems/bcmp-k10-reset-uniformisation/lean/README.md",
+        "problems/bcmp-k11-landing-ambiguity/lean/README.md",
+        "problems/bcmp-k12-segment-coherence/lean/README.md",
+        "problems/bcmp-k3-theorem-r/lean/README.md",
+        "problems/bcmp-k8-residual-index/lean/README.md",
+        "problems/big-match-two-horizons/README.md",
+        "problems/binary-tree-minors-in-bipartite-doubles/README.md",
+        "problems/cell-gramian-output-control/README.md",
+        "problems/chebyshev-center-location/README.md",
+        "problems/chebyshev-center-regularization/lean/README.md",
+        "problems/chromatic-memory-borel-games/README.md",
+        "problems/coatom-fiber-certificates/README.md",
+        "problems/common-compact-support/README.md",
+        "problems/direct-lifts-of-flow-moves/README.md",
+        "problems/divisible-cptp-intrinsic-time/lean/README.md",
+        "problems/dominated-competitive-spectral-radius/README.md",
+        "problems/equiangular-seventh-triangle-free/lean/README.md",
+        "problems/evolution-dilations/README.md",
+        "problems/exact-detours/README.md",
+        "problems/exact-mass-closure/README.md",
+        "problems/fixed-signal-realization/README.md",
+        "problems/frozen-semigroup-products/README.md",
+        "problems/guarded-forest-certificates/README.md",
+        "problems/harmonic-valence-quadratic-pencils/lean/ColumnTwoPencil/README.md",
+        "problems/harmonic-valence-quadratic-pencils/lean/LundbergFamilyCap/README.md",
+        "problems/isoholonomic-exact-minimum/README.md",
+        "problems/low-rank-kalman-bucy/README.md",
+        "problems/metzler-reachable-reduction/README.md",
+        "problems/oja-subspace-tracking/README.md",
+        "problems/order-convexity-of-exact-masses/README.md",
+        "problems/passive-projection-products/README.md",
+        "problems/pointwise-noise-multipliers/lean/README.md",
+        "problems/positive-polynomial-adiabatic-reductions/README.md",
+        "problems/positive-realization-order/README.md",
+        "problems/posterior-compression-regret/README.md",
+        "problems/power-domination-reconstruction/README.md",
+        "problems/prescribed-unobservable-kernel/README.md",
+        "problems/projected-competitive-spectral-radius/README.md",
+        "problems/psd-tar-hamilton-cycle/README.md",
+        "problems/reachable-predecessors/README.md",
+        "problems/scalar-target-sdp/README.md",
+        "problems/sharp-sdp-regularizer/README.md",
+        "problems/small-noise-recovery/README.md",
+        "problems/sparse-moment-extensions/README.md",
+        "problems/switched-observability-conjecture/lean/README.md",
+        "problems/three-position-memory/README.md",
+        "problems/token-sliding-distances/README.md",
+        "problems/two-moves-on-bipartite-polytopes/README.md",
+        "problems/vertex-cover-reconfiguration-kernel/README.md",
+        "problems/vicinal-prefix-counting/README.md",
+        "problems/volume-sampling-gap/README.md",
+        "problems/wigner-dilation-bounds/README.md",
+        "problems/word-hankel-rank-one/README.md",
+        "problems/zames-falb-two-frequencies/lean/README.md"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-08",
+        "FRESH-CATALOGUE-DOCS-03"
+      ],
+      "source_finding_ids": [],
+      "summary": "The root README defines the build recipe as `lake exe cache get` then `lake build` and says to run the same commands for any result. Across 44 of 202 root record READMEs (18 under '## Check the proof', 8 under '## Build', 18 under other headings/tail prose) and 13 additional nested lean/subproject READMEs, the build block runs only `lake build`. The generated site papers.js has 44 commands without cache get (158 include it). This includes token-sliding-distances, the very example used in the root README.",
+      "impact": "A reader following a record README from a fresh clone runs lake build without precompiled Mathlib, forcing a long source build of Mathlib that can exhaust laptop time/memory or fail offline, contrary to the documented root build path and inconsistent across the catalogue.",
+      "evidence": [
+        {
+          "ref": "README.md:464-471",
+          "observed": "Root example: git clone ...; cd .../problems/token-sliding-distances/lean; lake exe cache get; lake build. Text: 'The cache command downloads precompiled mathlib files. To build another result, run the same Lake commands in its lean/ directory.'"
+        },
+        {
+          "ref": "fresh-clone scan of problems/**/README.md",
+          "observed": "417 READMEs contain lake build; 57 contain lake build and never cache get: 44 root record READMEs plus 13 nested lean/subproject READMEs (listed in affected)."
+        },
+        {
+          "ref": "fresh-clone heading breakdown of the 44 root record READMEs",
+          "observed": "18 use '## Check the proof', 8 use '## Build' (three-position-memory, token-sliding-distances, two-moves-on-bipartite-polytopes, vertex-cover-reconfiguration-kernel, vicinal-prefix-counting, volume-sampling-gap, wigner-dilation-bounds, word-hankel-rank-one), and 18 place the build block under other headings or closing prose."
+        },
+        {
+          "ref": "problems/token-sliding-distances/README.md:29-34",
+          "observed": "Build block is only `cd lean` / `lake build`; no cache get, while the root README example uses token-sliding-distances with cache get."
+        },
+        {
+          "ref": "sources/site/assets/papers.js",
+          "observed": "202 command fields: 44 have 'lake build' without 'cache get'; 158 include 'cache get'."
+        },
+        {
+          "ref": "problems/affine-recovery-gap/lean/README.md",
+          "observed": "Prose notes 'Running `lake exe cache get` before the build can download available precompiled Mathlib files', confirming the step is expected but omitted from the record-level command shown to readers."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && grep -L 'cache get' problems/*/README.md | wc -l && python3 -c \"from pathlib import Path; print(sum(1 for p in Path('problems').rglob('README.md') if 'lake build' in p.read_text() and 'cache get' not in p.read_text()))\" && cd /Volumes/GitVault/Username/docxology/Private/audit-sota && python3 -c \"import re; t=open('sources/site/assets/papers.js').read(); c=re.findall(r'command\\\"?\\s*:\\s*\\\"([^\\\"]*)\\\"', t); print(len(c), sum(1 for x in c if 'lake build' in x and 'cache get' not in x))\"",
+      "expected": "Every record README build recipe and the site command includes `lake exe cache get` before `lake build` (or explicitly states it is optional and when network is required), matching the root README.",
+      "actual": "57 README files (44 root records plus 13 nested Lean/subproject READMEs) and 44 papers.js command fields instruct readers to run `lake build` alone; token-sliding-distances contradicts the root example.",
+      "proposed_fix": "Insert `lake exe cache get` before `lake build` in the 57 READMEs and regenerate the 44 papers.js command fields from the same template; add a test checking all 202 record commands contain `cache get` or an explicit opt-out.",
+      "acceptance_criteria": [
+        "All 202 record README shell blocks and papers.js commands include `lake exe cache get` before `lake build` (or an explicit documented opt-out).",
+        "The root example and token-sliding-distances record agree.",
+        "A scan of problems/**/README.md and papers.js reports zero missing cache-get steps."
+      ],
+      "notes": "Merges FRESH-LEAN-CI-08 and FRESH-CATALOGUE-DOCS-03 on the same missing-cache-step root cause. Correction to CD-03 evidence: it said 36 use '## Check the proof'; fresh scan finds 18 '## Check the proof', 8 '## Build', 18 other headings/prose. Both candidate affected lists are preserved in full: 44 root records (CD-03) plus 13 nested READMEs (LC-08) = 57 files. Site papers.js count verified 44/158."
+    },
+    {
+      "temp_id": "V-16",
+      "title": "Thrackle table lists Conway's conjecture as a proved Theorem 1 via an unproved `def Statement`",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "statement-fidelity",
+        "documentation",
+        "lean"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "thrackle-pattern-laws-even-eight",
+        "problems/thrackle-pattern-laws-even-eight/README.md:36,61-70",
+        "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean:52-56",
+        "problems/thrackle-pattern-laws-even-eight/thrackle-pattern-laws-even-eight.pdf (Theorem 1)"
+      ],
+      "source_candidate_ids": [
+        "FRESH-LEAN-CI-18",
+        "FRESH-MATH-02"
+      ],
+      "source_finding_ids": [
+        "LV-10",
+        "SF-02"
+      ],
+      "summary": "The README says 'Lean proves every numbered statement of the note', but its main declaration table labels Conway's conjecture as 'Theorem 1' and links it to `ConwayThrackle.Statement`, which is only a `def Statement : Prop`. The note's actual Theorem 1 is the three-part restriction/pullback/bicyclic result at README:36 and PDF Theorem 1, and no theorem proves `ConwayThrackle.Statement`. The actual Theorem 1(a)-(c) rows follow at lines 68-70, so the numbering and proved-status labeling are inconsistent.",
+      "impact": "Readers and citers may believe Conway's thrackle conjecture has been proved in Lean (or that the project claims to prove it), when the project proves structural/laws results toward the conjecture. The theorem-to-declaration mapping is misleading for verification.",
+      "evidence": [
+        {
+          "ref": "problems/thrackle-pattern-laws-even-eight/README.md:61-70",
+          "observed": "Line 61: 'Lean proves every numbered statement of the note'; line 67 table row: 'Theorem 1 | Conway's conjecture as a proposition: every thrackle has |E|<=|V| | Statement.lean:55 Statement'; lines 68-70 map Theorem 1(a)-(c) to restrict, condK_comap, bicyclic_of_card."
+        },
+        {
+          "ref": "problems/thrackle-pattern-laws-even-eight/README.md:36",
+          "observed": "The note's Result Theorem 1 is: a thrackle restricts to subgraphs; (K) pulls back along embeddings; |E|>|V| gives two disjoint cycles, a figure-eight or a theta graph."
+        },
+        {
+          "ref": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean:52-56",
+          "observed": "def Statement : Prop := forall (V : Type) [Finite V] (G : SimpleGraph V), Thrackle G -> Nat.card G.edgeSet <= Nat.card V; a proposition definition with no proof."
+        },
+        {
+          "ref": "grep -rn '\\bStatement\\b' problems/thrackle-pattern-laws-even-eight/lean --include='*.lean'",
+          "observed": "Only ConwayThrackle/Statement.lean:55 defines Statement; other occurrences are imports and Sanity.lean examples. No theorem has type Statement or proves the Conway inequality."
+        },
+        {
+          "ref": "problems/thrackle-pattern-laws-even-eight/thrackle-pattern-laws-even-eight.pdf (pdftotext -layout)",
+          "observed": "The note's 'Theorem 1. (a) A thrackle of G restricts to a thrackle of every subgraph G' <= G...' is the restriction/pullback/bicyclic theorem, not Conway's conjecture."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '36p;59,71p' problems/thrackle-pattern-laws-even-eight/README.md && sed -n '52,57p' problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean && grep -rn '\\bStatement\\b' problems/thrackle-pattern-laws-even-eight/lean --include='*.lean' && pdftotext -layout problems/thrackle-pattern-laws-even-eight/thrackle-pattern-laws-even-eight.pdf - | grep -n -A2 '^Theorem 1'",
+      "expected": "The theorem table does not present Conway's conjecture as a proved numbered theorem or as 'Theorem 1'. If the proposition is listed for context, label it as an unproved conjecture/definition outside the proved-theorem table; list the actual Theorem 1 clauses and their Lean proof terms.",
+      "actual": "Row 67 is labeled Theorem 1 and lists the unproved `def Statement`; the actual Theorem 1 rows follow at 68-70, making numbering and proved-status labeling inconsistent under a claim that every numbered statement is proved.",
+      "proposed_fix": "Remove row 67 from the proved-theorem table or relabel it 'Conway's conjecture (definition, not proved here)' and place it in an unproved/context section. Update the sentence at README:61 and lean/README.md formalization notes to match the rewritten table; retain the Theorem 1(a)-(c) rows.",
+      "acceptance_criteria": [
+        "No table row calls Conway's conjecture 'Theorem 1' or implies the `def Statement` is proved.",
+        "The table's Theorem 1 rows match the note's Theorem 1 (restriction, pullback, bicyclic clauses).",
+        "README:61 and lean/README.md wording no longer claim every numbered statement is proved when the Conway Statement is unproved."
+      ],
+      "notes": "Merges FRESH-LEAN-CI-18 and FRESH-MATH-02. Red-team clarification: only one record (thrackle) has a theorem-table row pointing to an unproved def Statement : Prop; the two no-Statement.lean records are a different SF-06 item. Row 68's `def restrict` is a proof term for restriction existence and is not itself problematic. No claim that Conway's conjecture is false."
+    },
+    {
+      "temp_id": "V-17",
+      "title": "Main `Statement` lacks the fixed level in two copositive-six README theorems",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "statement-fidelity",
+        "lean",
+        "documentation"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "circulant-copositive-six-parrilo",
+        "bordered-horn-copositive-six-parrilo",
+        "problems/circulant-copositive-six-parrilo/README.md:16,61,65",
+        "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Statement.lean:44-46",
+        "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Main.lean:243-249",
+        "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Extras.lean:56-64",
+        "problems/bordered-horn-copositive-six-parrilo/README.md:33,81-82",
+        "problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Statement.lean:69-72",
+        "problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Main.lean:16-18,32-33"
+      ],
+      "source_candidate_ids": [
+        "FRESH-MATH-03"
+      ],
+      "source_finding_ids": [
+        "SF-01"
+      ],
+      "summary": "Both READMEs display a theorem at an exact cone level (K_6^(2) for circulant, K_6^(1) for bordered Horn), but the linked main `Statement` only asserts existence of some level r. Separate declarations prove the exact level (`Extras.circulant_mem_parrilo_two`; `main_explicit`), and the `main` proofs even supply the concrete level, but the main theorem types do not.",
+      "impact": "Readers and verifiers following the advertised theorem to its main Lean declaration see a strictly weaker existential statement than the displayed fixed-level theorem. The stronger facts exist in auxiliary declarations and proof bodies, so formal-statement fidelity depends on reading beyond the main map.",
+      "evidence": [
+        {
+          "ref": "problems/circulant-copositive-six-parrilo/README.md:16,61,65",
+          "observed": "Theorem states M in K_6^(2); line 61 formally says Lean proves the some-r form; line 65 links Extras.circulant_mem_parrilo_two as 'The level is 2 for every such matrix'."
+        },
+        {
+          "ref": "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Statement.lean:44-46",
+          "observed": "def Statement : Prop := forall M, ... -> exists r : Nat, M in parrilo 6 r."
+        },
+        {
+          "ref": "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Main.lean:243-249",
+          "observed": "theorem main : Statement returns ⟨2, circ6_mem_parrilo_two ...⟩ in the proof; the statement type drops the 2."
+        },
+        {
+          "ref": "problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Extras.lean:56-64",
+          "observed": "theorem circulant_mem_parrilo_two ... : M in parrilo 6 2 is the separate stronger theorem linked at README:65."
+        },
+        {
+          "ref": "problems/bordered-horn-copositive-six-parrilo/README.md:33,81-82",
+          "observed": "Theorem states M_b in K_6^(1); formal-verification table links both main_explicit ('Level one suffices') and main ('Existence of a level')."
+        },
+        {
+          "ref": "problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Statement.lean:69-72",
+          "observed": "def Statement : Prop := forall b, borderedHorn b in copositive 6 -> exists r : Nat, borderedHorn b in parrilo 6 r."
+        },
+        {
+          "ref": "problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Main.lean:16-18,32-33",
+          "observed": "main_explicit proves borderedHorn b in parrilo 6 1, while theorem main : Statement := fun b h => ⟨1, main_explicit b h⟩ has only the existential type."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '16p;61p;65p' problems/circulant-copositive-six-parrilo/README.md && sed -n '44,46p' problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Statement.lean && sed -n '69,72p' problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Statement.lean && sed -n '16,18p;32,33p' problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Main.lean",
+      "expected": "A single main `Statement` states the fixed-level theorem displayed in the README: M in parrilo 6 2 for every circulant copositive unit-diagonal matrix, and borderedHorn b in parrilo 6 1 for every copositive bordered Horn matrix. The main theorem name has exactly the advertised conclusion.",
+      "actual": "The main `Statement` types are existential over r : Nat; the concrete levels are only in auxiliary declarations (circulant_mem_parrilo_two, main_explicit) and inside the proofs of main.",
+      "proposed_fix": "Change the two `Statement` definitions and corresponding `main` declarations to the fixed-level conclusions M in parrilo 6 2 and borderedHorn b in parrilo 6 1; keep any some-r corollary under a separate name if needed, and update the formal-verification wording to match.",
+      "acceptance_criteria": [
+        "CirculantCopositiveSix.Statement and main have type M in parrilo 6 2 for the advertised hypotheses.",
+        "BorderedHornSix.Statement and main have type borderedHorn b in parrilo 6 1 for copositive borders.",
+        "README theorem tables and formal-verification prose agree with the strengthened types."
+      ],
+      "notes": "Prior SF-01 enumerated 7 records with weaker main/Statement propositions (3 weakened verdicts + 4 disclosed weaker-form caveats), including bordered-horn; circulant is a fresh record analyzed here. Both READMEs disclose the some-r form and link stronger declarations, so this is a formal-statement packaging/fidelity issue, not a claim that the mathematical theorems or proofs are wrong."
+    },
+    {
+      "temp_id": "V-18",
+      "title": "Six main `Statement` declarations omit explicit witnesses, uniqueness, or crossing-equality clauses stated in their README theorems",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "statement-fidelity",
+        "lean",
+        "documentation"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "kalman-discrete-period-three",
+        "barycenter-support-three",
+        "switched-observability-conjecture",
+        "almost-periodic-cesaro",
+        "zames-falb-two-frequencies",
+        "subsampled-gaussian-privacy",
+        "problems/kalman-discrete-period-three/README.md:15-21",
+        "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Statement.lean:74-81",
+        "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Main.lean:41-46",
+        "problems/barycenter-support-three/README.md:11",
+        "problems/barycenter-support-three/lean/BarycenterSupport/Statement.lean:44-48",
+        "problems/switched-observability-conjecture/README.md:9-11",
+        "problems/switched-observability-conjecture/lean/SwitchedObservability/Statement.lean:106-110",
+        "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean:437,449,594,600-604",
+        "problems/almost-periodic-cesaro/README.md:13",
+        "problems/almost-periodic-cesaro/lean/AlmostPeriodicCesaro/Statement.lean:67-74",
+        "problems/almost-periodic-cesaro/lean/AlmostPeriodicCesaro/Sanity.lean:139-144",
+        "problems/zames-falb-two-frequencies/README.md:15",
+        "problems/zames-falb-two-frequencies/lean/ZamesFalbFrequencies/Statement.lean:59-61",
+        "problems/zames-falb-two-frequencies/lean/ZamesFalbFrequencies/Main.lean:132,258-263",
+        "problems/subsampled-gaussian-privacy/README.md:18",
+        "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Statement.lean:53-57",
+        "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Main.lean:13-28"
+      ],
+      "source_candidate_ids": [
+        "FRESH-MATH-04"
+      ],
+      "source_finding_ids": [
+        "SF-01"
+      ],
+      "summary": "In these six records the README Result theorem states specific constants/witnesses, distinctness, uniqueness, or equality at the crossing point, while the main `Statement` (the type of the linked `main`/`main_crossing` theorem) is only existential/inequality form. Stronger auxiliary declarations exist in each Lean project (some linked in footers, some only in source), so the main formal statements do not match the displayed theorem as written.",
+      "impact": "Readers and verifiers who follow the main theorem link get a weaker formal claim than the README advertises; the stronger witnesses and clauses are scattered across auxiliary declarations. This is a repeated statement-packaging/fidelity defect across six records, not a claim that the omitted facts are unproved.",
+      "evidence": [
+        {
+          "ref": "problems/kalman-discrete-period-three/README.md:15-21 vs lean/KalmanPeriodThree/Statement.lean:74-81 and Main.lean:41-46",
+          "observed": "README gives explicit phi*(x)=(73/34)min(max(x-2166,0),3774), orbit x=(2166,-4383,5940), y=(0,0,8103), u1=(-2970,1674,0,...). Statement existentially quantifies phi, x, y, u1; main instantiates phiStar, orbitX, orbitY, inputStar from Orbit.lean, where explicit value lemmas live."
+        },
+        {
+          "ref": "problems/barycenter-support-three/README.md:11 vs lean/BarycenterSupport/Statement.lean:44-48 and Lower.lean:113-115, Points.lean:117-130",
+          "observed": "README says there are x,y,z in (R^18)^3, each with distinct points, with no 6-point barycenter. Statement has exists (d : Nat) (x y z : Fin 3 -> E d), ... with no d=18 and no injectivity condition; lower supplies d=18 and Points.lean proves the three injectivity lemmas separately."
+        },
+        {
+          "ref": "problems/switched-observability-conjecture/README.md:9-11 vs lean/SwitchedObservability/Statement.lean:106-110 and Main.lean:437,449,594,600-604",
+          "observed": "README states two systems with exactly l=2 and l=1 and specific dimensions. Statement says exists p q l t S S' and exists i < l / forall i <= l without requiring l=2 or l=1; main supplies witnesses with l=2 and l=1 and dimension facts."
+        },
+        {
+          "ref": "problems/almost-periodic-cesaro/README.md:13 vs lean/AlmostPeriodicCesaro/Statement.lean:67-74 and Sanity.lean:139-144",
+          "observed": "README Theorem 1 says 'there is a unique z in X' with Mz=z and x-z in closure ran(M-1). Statement states only exists z : X, ...; uniqueness is proved separately as fixed_unique in Sanity.lean:140-144, not in Statement."
+        },
+        {
+          "ref": "problems/zames-falb-two-frequencies/README.md:15 vs lean/ZamesFalbFrequencies/Statement.lean:59-61 and Main.lean:132,258-263",
+          "observed": "README Theorem 1 names the explicit plant G(z)=8+2z^-1+12z^-2+4z^-3+7z^-4+3z^-5, frequencies pi/3, 2pi/3, weights 1,1/3. Statement is only exists d a, not HasSuitable IsMultiplier ...; main instantiates plantA and explicit weighted/frequency facts in Main.lean."
+        },
+        {
+          "ref": "problems/subsampled-gaussian-privacy/README.md:18 vs lean/SubsampledGaussian/Statement.lean:53-57 and Main.lean:13-28",
+          "observed": "README states eps*>0, delta_D(eps*)=delta_P(eps*), strict inequalities on both sides, exactly one equality point on [0,infinity), and T=1 coincidence. StatementCrossing asserts only exists eps0 eps1, 0<=eps0 and 0<=eps1 and eps0=eps1 and Separates sigma T eps0 eps1; Separates has only strict inequalities, so equality at the crossing, positivity of eps*, uniqueness and T=1 are omitted. exists_crossing (Main.lean:21-23) and existsUnique_crossing (26-28) carry them separately."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && for r in kalman-discrete-period-three barycenter-support-three switched-observability-conjecture almost-periodic-cesaro zames-falb-two-frequencies subsampled-gaussian-privacy; do echo \"=== $r\"; grep -n 'Theorem\\|**Theorem' problems/$r/README.md | head -5; done && sed -n '53,57p' problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Statement.lean && sed -n '74,81p' problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Statement.lean",
+      "expected": "The main theorem/Statement advertised for each record includes the explicit data, distinctness/uniqueness and equality clauses displayed in the README theorem (or the README identifies the main declaration as a weaker existential core and explicitly links the theorem that states the full displayed result).",
+      "actual": "The linked main declarations have weaker existential/inequality types; full claims are distributed across auxiliary declarations that are sometimes linked and sometimes not (e.g. AlmostPeriodicCesaro.fixed_unique is not named in the root README theorem; ZamesFalbFrequencies' explicit plant/frequency facts are separate from main's type).",
+      "proposed_fix": "Add or rename a full-statement theorem for each record whose type includes the explicit witnesses, distinctness, uniqueness and crossing-equality clauses; make `main` match it or prominently link both the existential core and the strengthened witness theorem. At minimum, amend the README theorem tables to state that the linked `main` is existential and name the stronger declarations.",
+      "acceptance_criteria": [
+        "Each record's advertised main theorem/Statement has a Lean type containing its displayed explicit witnesses/uniqueness/equality clauses, or the README explicitly labels the main type as weaker and links the stronger declaration.",
+        "No record's formal-verification table maps a README theorem to a main declaration that omits a clause of that theorem without a nearby stronger link.",
+        "All changed Lean declarations build under the pinned project toolchains."
+      ],
+      "notes": "Prior SF-01 covered kalman, barycenter and switched-observability (within its 7 weaker-Statement records: 3 weakened + 4 disclosed weaker-form caveats); almost-periodic-cesaro, zames-falb-two-frequencies and subsampled-gaussian-privacy are fresh extensions analyzed here. No theorem-falsity claim: every omitted condition here is proved somewhere in the corresponding Lean project in the cases inspected. This is one repeated statement-packaging defect; each affected record is independently actionable, so maintainers may split the fix."
+    },
+    {
+      "temp_id": "V-19",
+      "title": "Root README proof links point to supporting or partial declarations instead of the headline theorems in three projects",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "docs",
+      "labels": [
+        "documentation",
+        "lean",
+        "statement-fidelity"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "fixed-signal-realization",
+        "direct-lifts-of-flow-moves",
+        "exact-mass-closure",
+        "problems/fixed-signal-realization/README.md:3-11,21,27",
+        "problems/fixed-signal-realization/lean/SwitchedRealization.lean:6-11",
+        "problems/fixed-signal-realization/lean/SwitchedRealization/Minimum.lean:264-276",
+        "problems/direct-lifts-of-flow-moves/README.md:3-7,18,24",
+        "problems/direct-lifts-of-flow-moves/lean/ModularFlowLifting/Cycles.lean:332",
+        "problems/direct-lifts-of-flow-moves/lean/ModularFlowLifting/Direct.lean:194-197",
+        "problems/exact-mass-closure/README.md:3-9,21,27",
+        "problems/exact-mass-closure/lean/ExactAtomicMasses/IntervalMeasured.lean:133-147",
+        "problems/exact-mass-closure/lean/ExactAtomicMasses/Closure.lean:39-40,78-79"
+      ],
+      "source_candidate_ids": [
+        "FRESH-MATH-05"
+      ],
+      "source_finding_ids": [],
+      "summary": "In three problem READMEs, the only Lean link in the Files/verification line targets a supporting declaration rather than the theorem that proves the main displayed claim, although the proof task says Lean verifies the headline result. The full declarations exist and are listed in lean/README.md, so this is an under-linkage/documentation defect rather than a missing proof.",
+      "impact": "Readers landing from a headline claim cannot directly open the Lean declaration that states it, and may conclude the displayed theorem is only weakly formalized. The stronger declarations exist but are harder to discover.",
+      "evidence": [
+        {
+          "ref": "problems/fixed-signal-realization/README.md:3-11,21,27 and lean/SwitchedRealization.lean:6-11",
+          "observed": "README headline gives exact dimensions (1,2,1) when cos tau != 0 and (1,1,1) when cos tau = 0 and says Lean verifies explicit realizations and rank lower bounds. The sole linked Lean theorem is smaller_than_algorithm at SwitchedRealization.lean:8, whose conclusion is only Realizes (reduced s) s and 1+2+1 < algorithm dimension total; the exact threshold theorems minimum_nonzero/minimum_zero are at Minimum.lean:264-276."
+        },
+        {
+          "ref": "problems/direct-lifts-of-flow-moves/README.md:3-7,18,24 and lean/ModularFlowLifting/Cycles.lean:332",
+          "observed": "README headline gives two binary feasibility tests for a one-step integer lift. The sole linked theorem, Cycles.lean:332 obstruction_and_bypass, proves the k>=6 obstruction/witness; the actual criterion directLift_iff : DirectLift <-> UpperTest or LowerTest is in Direct.lean:194-197 and is not linked from the README."
+        },
+        {
+          "ref": "problems/exact-mass-closure/README.md:3-9,21,27 and lean/ExactAtomicMasses/IntervalMeasured.lean:133-147, Closure.lean:39-40,78-79",
+          "observed": "README headline gives exact attainable-mass condition, full closure slice and missing segment. The sole linked theorem measuredInterval_iff (IntervalMeasured.lean:133) states the exact-mass condition only; the closure and missing-boundary theorems measuredInterval_closure/measuredInterval_missing (and closure_exactMass/missing_masses) are in the same project but not linked from the problem README."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && for r in fixed-signal-realization direct-lifts-of-flow-moves exact-mass-closure; do echo \"=== $r\"; grep -n 'lean/.*\\.lean#L' problems/$r/README.md; done && grep -n 'minimum_nonzero\\|minimum_zero' problems/fixed-signal-realization/lean/SwitchedRealization/Minimum.lean && grep -n 'theorem directLift_iff' problems/direct-lifts-of-flow-moves/lean/ModularFlowLifting/Direct.lean && grep -n 'theorem measuredInterval_closure\\|theorem measuredInterval_missing' problems/exact-mass-closure/lean/ExactAtomicMasses/IntervalMeasured.lean",
+      "expected": "The root problem README's Lean links target the declarations that state the headline theorem (or list both the headline theorem and any auxiliary comparison theorem), so readers landing from the claim can open its actual formal statement.",
+      "actual": "The Files and verification lines link only smaller_than_algorithm, obstruction_and_bypass, and measuredInterval_iff respectively; the headline exact-dimension, direct-lift-criterion and closure/missing-boundary theorems are not directly linked from the problem README.",
+      "proposed_fix": "Add direct links in each problem README to SwitchedRealization.Minimum.minimum_nonzero and minimum_zero, ModularFlowLifting.Direct.directLift_iff, and ExactAtomicMasses.IntervalMeasured.measuredInterval_closure/measuredInterval_missing (or the equivalent Closure declarations). Keep the existing links as secondary.",
+      "acceptance_criteria": [
+        "Each of the three root READMEs links directly to the Lean declaration proving its main displayed theorem.",
+        "Link line numbers and declaration names match the fresh clone/current Lean sources.",
+        "No claim in the README is left supported only by an auxiliary theorem in the sole proof link."
+      ],
+      "notes": "Overlaps a prior cross-result audit lead for fixed-signal-realization's CI-selected main theorem; included here because the same under-linkage pattern occurs in the other two projects. lean/README.md files do list stronger declarations, so no missing proof is alleged."
+    }
+  ],
+  "merged": [
+    {
+      "candidate_ids": [
+        "FRESH-LEAN-CI-01",
+        "FRESH-OPS-GOV-04",
+        "FRESH-MATH-01"
+      ],
+      "into": "V-01",
+      "reason": "Same root cause: ExactGapFamilyTwo cannot complete in the 350-minute hosted job; the unverified root, failing verification status and README kernel-checked/every-numbered-statement wording all follow from that missing build."
+    },
+    {
+      "candidate_ids": [
+        "FRESH-LEAN-CI-02",
+        "FRESH-OPS-GOV-05"
+      ],
+      "into": "V-02",
+      "reason": "Same root cause: public verification-state claims do not match the actual incremental workflow and red pinned run (failing badge, plan-only latest success, About page 'builds every project')."
+    },
+    {
+      "candidate_ids": [
+        "FRESH-LEAN-CI-08",
+        "FRESH-CATALOGUE-DOCS-03"
+      ],
+      "into": "V-15",
+      "reason": "Same root cause: record and nested Lean READMEs plus generated site commands omit the documented `lake exe cache get` step before `lake build`."
+    },
+    {
+      "candidate_ids": [
+        "FRESH-LEAN-CI-18",
+        "FRESH-MATH-02"
+      ],
+      "into": "V-16",
+      "reason": "Same root cause: the thrackle README theorem table lists Conway's unproved `def Statement` as a proved 'Theorem 1' under an every-numbered-statement claim."
+    }
+  ],
+  "dropped": [],
+  "validation": {
+    "assigned": 24,
+    "covered_by_issues_or_dropped": 24,
+    "missing": []
+  }
+}

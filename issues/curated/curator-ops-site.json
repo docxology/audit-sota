@@ -1,0 +1,933 @@
+{
+  "curator": "ops-site",
+  "assigned_candidate_ids": [
+    "FRESH-OPS-GOV-01",
+    "FRESH-OPS-GOV-06",
+    "FRESH-OPS-GOV-07",
+    "FRESH-OPS-GOV-08",
+    "FRESH-OPS-GOV-10",
+    "FRESH-OPS-GOV-12",
+    "FRESH-OPS-GOV-13",
+    "FRESH-OPS-GOV-15",
+    "FRESH-SITE-FRONTEND-01",
+    "FRESH-SITE-FRONTEND-02",
+    "FRESH-SITE-FRONTEND-03",
+    "FRESH-SITE-FRONTEND-04",
+    "FRESH-SITE-FRONTEND-05",
+    "FRESH-SITE-FRONTEND-06",
+    "FRESH-SITE-FRONTEND-07",
+    "FRESH-SITE-FRONTEND-08",
+    "FRESH-SITE-FRONTEND-10",
+    "FRESH-SITE-FRONTEND-11"
+  ],
+  "issues": [
+    {
+      "temp_id": "OPS-01",
+      "title": "Add a LICENSE and state reuse terms for the Lean code, papers, and catalogue data",
+      "severity": "major",
+      "priority": "P1",
+      "category": "governance",
+      "labels": ["documentation", "legal", "governance"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "repository root at fa9259a (no LICENSE/COPYING/NOTICE)",
+        "README.md (no license statement)",
+        "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results (license=null)",
+        "https://sotaresearch.org/ (no terms/license page; /terms, /terms.html, /license, /LICENSE return 404)",
+        "202 research records, 202 PDFs, 4,232 Lean files, and catalogue data"
+      ],
+      "source_candidate_ids": ["FRESH-OPS-GOV-01"],
+      "source_finding_ids": ["GH-10", "SE-07", "CR-06", "CI-07", "OS-06"],
+      "summary": "The repository publishes 202 research notes, guides, Lean projects and README prose without a license file or any stated reuse terms; GitHub reports license=null. A reader cannot tell what uses are permitted for the Lean code, PDFs, or catalogue data. The live site has no terms or license page either.",
+      "impact": "Every reader, citer, redistributor and downstream tool user faces uncertain reuse rights across 4,232 Lean files, 202 PDFs and the catalogue data; GitHub cannot display a license. For a research collection inviting reuse and citation, omission of any license is a legal/trust gap.",
+      "evidence": [
+        {
+          "ref": "git -C /Volumes/GitVault/Local/tmp/sota-live ls-tree -r --name-only HEAD | grep -v '^problems/'",
+          "observed": "Only .github/workflows/lean.yml, .gitignore, README.md; no LICENSE, COPYING or NOTICE file."
+        },
+        {
+          "ref": "sources/github/repo.json",
+          "observed": "\"license\": null; created_at 2026-12-02T22:11:43Z; snapshots from 2026-12-25."
+        },
+        {
+          "ref": "README.md (target repo at fa9259a)",
+          "observed": "grep -in 'license' README.md returns no matches; root README has no license/copyright section."
+        },
+        {
+          "ref": "live probe: https://sotaresearch.org/terms, /terms.html, /license, /LICENSE",
+          "observed": "All return HTTP 404."
+        },
+        {
+          "ref": "sources/site/*.html footers (live match)",
+          "observed": "No terms or license link on index/about/catalogue/contact/invitation; site footers contain only wordmark/back-to-top controls."
+        },
+        {
+          "ref": "red-team CR-06 confirmation",
+          "observed": "202 problems directories, 202 paper PDFs, 4,232 .lean files; no corpus-wide license or terms."
+        }
+      ],
+      "reproduction": "In a clone of the target repository at fa9259a, run `git ls-tree -r --name-only HEAD | grep -v '^problems/'` and `grep -rin license README.md`; check GitHub's license field (license=null); request `curl -sI https://sotaresearch.org/terms` (also /terms.html, /license, /LICENSE).",
+      "expected": "A root LICENSE (or dual-licensing statement) covers Lean source, prose, PDFs and catalogue data, is linked from README and the site footer, and states exclusions for third-party quoted material; site terms describe reuse of the catalogue and papers.",
+      "actual": "No license file, GitHub license=null, no terms or license page; reuse rights are unstated.",
+      "proposed_fix": "Choose and add a LICENSE at the repository root (e.g. Apache-2.0 or MIT for Lean code and CC BY 4.0 for prose/PDFs, or a single permissive license for all), add a License section to README stating scope and third-party exclusions, and link the license from the site footer. Coordinate any site terms page with OPS-12 (privacy/controller terms).",
+      "acceptance_criteria": [
+        "A LICENSE file exists at the repository root and GitHub's license detector recognizes it.",
+        "README states the license, what it covers, and how third-party quoted material is treated.",
+        "Every static site page links to a license or terms page describing reuse of the catalogue and papers."
+      ],
+      "notes": "Repo+site issue. License choice is the maintainer's; the defect is the absence of any stated terms. Overlaps OPS-12 on the site terms page: OPS-01 covers licensing/reuse, OPS-12 covers privacy/controller terms. Candidate source finding OS-06 is a duplicate of SE-07. SE-07 notes robots.txt is a named-crawler opt-out, not a license; wording stays qualified."
+    },
+    {
+      "temp_id": "OPS-06",
+      "title": "Publish the independent-audit evidence or qualify the audit claim in the guides",
+      "severity": "major",
+      "priority": "P0",
+      "category": "verification",
+      "labels": ["verification", "documentation", "transparency"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/*/GUIDE.pdf (195 of 202 contain 'independent audit'; 45 detailed SHA-256+propext footnote; 150 generic-only; 7 absent)",
+        "problems/affine-recovery-gap/GUIDE.pdf (detailed footnote example)",
+        "problems/tetrablock-parrott-four-by-four/GUIDE.pdf and problems/lieb-thirring-sum-three/GUIDE.pdf (generic-only examples)",
+        "7 absent guides: borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge",
+        ".github/workflows/lean.yml and repository root (no published auditor, audit report, manifest, or axiom/SHA-256 output)"
+      ],
+      "source_candidate_ids": ["FRESH-OPS-GOV-06"],
+      "source_finding_ids": ["SE-02"],
+      "summary": "195 of 202 guide PDFs state that a proof was checked 'by the Lean proof assistant and by an independent audit', but no auditor, audit report, per-file SHA-256 manifest, or axiom-check output is published and the CI workflow implements no such audit. Forty-five guides carry a detailed footnote with SHA-256 and axiom restrictions; 150 mention an independent audit without that detail; 7 omit the phrase. The claim is unverifiable as published and inconsistent across guides.",
+      "impact": "Readers, citers and reviewers treat the 'independent audit' statement as external validation of the formalization and extraction. Without a named process or published artifacts, the phrase cannot be checked and overstates the evidence available in the repository; the detail inconsistency makes some guides look more thoroughly audited than others.",
+      "evidence": [
+        {
+          "ref": "red-team/live/guide_claims_canonical.json",
+          "observed": "total 202; independent_audit_claim 195; detailed_footnote 45; generic_only 150; absent 7 with absent_ids [borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge]."
+        },
+        {
+          "ref": "problems/affine-recovery-gap/GUIDE.pdf p.1 (pdftotext -raw)",
+          "observed": "Contains 'complete proof checked by the Lean proof assistant and by an independent audit' plus a footnote beginning 'Independent audit: for each package, the delivered Lean project was extracted from the archive and built with its pin...' with SHA-256/axiom details."
+        },
+        {
+          "ref": "problems/tetrablock-parrott-four-by-four/GUIDE.pdf and problems/lieb-thirring-sum-three/GUIDE.pdf p.1 (pdftotext -raw)",
+          "observed": "Both contain 'a complete proof checked by the Lean proof assistant and by an independent audit'; neither has SHA-256 detail (canonical scan classifies both generic-only)."
+        },
+        {
+          "ref": "git -C /Volumes/GitVault/Local/tmp/sota-live ls-tree -r --name-only HEAD outside problems/",
+          "observed": "Only .github/workflows/lean.yml, .gitignore, README.md; no audit report, auditor, manifest or axiom output."
+        },
+        {
+          "ref": ".github/workflows/lean.yml",
+          "observed": "Workflow runs Lean build groups; no independent-audit, per-file SHA-256 manifest or axiom-output step (grep for audit/SHA-256/axiom finds only unrelated comments such as 'independent of the checkout path')."
+        }
+      ],
+      "reproduction": "Run `pdftotext -raw` over all 202 `problems/*/GUIDE.pdf` and count the phrase 'independent audit' and SHA-256/axiom detail (use raw/rendered reading so spacing glyphs do not hide matches). Inspect a generic guide (tetrablock-parrott-four-by-four) and a detailed guide (affine-recovery-gap); search the repository tree and `.github/workflows/lean.yml` for an audit manifest, auditor or axiom output.",
+      "expected": "Either publish the audit procedure and manifest (per-project commit, SHA-256, build/axiom output, auditor or process description) and link it from the guides, or qualify the wording so it does not imply an external independent audit (e.g. 'checked by the Lean kernel' or 'internally verified').",
+      "actual": "195/202 guides assert an independent audit without public artifacts; 45 have a detailed SHA-256/axiom footnote, 150 are generic-only, 7 lack the phrase; CI implements no independent audit.",
+      "proposed_fix": "Decide what 'independent audit' denotes. If an audit exists, publish the procedure, auditor/process, per-project commit + SHA-256 manifest and axiom-check output, and link it from every guide footnote. If not, replace the phrase consistently (e.g. Lean-kernel verification) across all 202 guides or qualify it explicitly as internal automated checking; use one template and reconcile the 7 currently silent guides.",
+      "acceptance_criteria": [
+        "Every guide that mentions an independent audit links to a public audit manifest or process description, or the wording is changed to remove the external-audit implication.",
+        "Verification wording is consistent across all 202 guides, including the 7 currently silent guides.",
+        "The workflow or a published script documents any hashes/axiom checks performed, or the guides make no such claim."
+      ],
+      "notes": "Repo issue, reproducible from the target clone and served guides. Canonical counts 195/45/150/7 supersede stale candidate figures 194/149/8; the candidate also incorrectly listed lieb-thirring-sum-three among the absent guides (it contains the sentence under pdftotext -raw/rendered reading). Strict default pdftotext spacing can miss the phrase in golomb-ruler-distribution; use -raw/robust matching. Do not allege fabrication; the alternative is an unpublished internal audit. SE-02 is duplicated by OS-19."
+    },
+    {
+      "temp_id": "OPS-07",
+      "title": "Disclose the method, model, and human-oversight boundary behind the autonomy claim",
+      "severity": "major",
+      "priority": "P1",
+      "category": "docs",
+      "labels": ["documentation", "transparency", "governance"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "README.md:16",
+        "sources/site/about.html:35-36",
+        "sources/site/index.html:13",
+        "README.md history dc2042a -> 99d5fe0 (initial 'assembled and reviewed' wording replaced)",
+        "all site pages (sitemap: 5 static pages + 202 research pages; no methodology page)"
+      ],
+      "source_candidate_ids": ["FRESH-OPS-GOV-07"],
+      "source_finding_ids": ["SE-03", "MS-CS2-08", "RM-09", "SAT1-03"],
+      "summary": "The README states that 'Continuable Intelligence autonomously produces mathematical proofs' and the site headlines 'Autonomous mathematical research' and 'Our goal is fully autonomous mathematical research', but no public artifact describes the system/model, human-review stage, autonomy boundary, failure modes, or evaluation. The first README said results were 'assembled and reviewed' in a 24-hour session; that sentence was replaced on 4 December without a replacement methodology disclosure.",
+      "impact": "The headline autonomy claim is the project's main trust proposition for readers, citers and reporters. Without a method or oversight disclosure, readers cannot tell what was automated versus human-reviewed, what failure rate to expect, or how corrections are handled; the missing methodology makes the claim unverifiable from public artifacts.",
+      "evidence": [
+        {
+          "ref": "README.md:16 (fa9259a)",
+          "observed": "Exact sentence: 'Continuable Intelligence autonomously produces mathematical proofs.'"
+        },
+        {
+          "ref": "sources/site/about.html:35-36",
+          "observed": "'Our goal is fully autonomous mathematical research.' and 'We are building Continuable Intelligence to pose its own questions, formulate conjectures and pursue new lines of inquiry...'"
+        },
+        {
+          "ref": "sources/site/index.html:13",
+          "observed": "og:title content is 'Autonomous mathematical research'."
+        },
+        {
+          "ref": "git show dc2042a:README.md; git diff dc2042a 99d5fe0 -- README.md",
+          "observed": "dc2042a: 'We assembled and reviewed 45 mathematical results in a single 24-hour research session with Continuable Intelligence...'; 99d5fe0 (2026-12-04) replaces that paragraph with the publication log and 'Every result in this collection was obtained autonomously by Continuable Intelligence...'."
+        },
+        {
+          "ref": "git ls-tree at fa9259a and sources/site/sitemap.xml",
+          "observed": "Outside problems/ only README.md, .gitignore, .github/workflows/lean.yml; sitemap has 5 static pages + 202 research pages; no methodology/model/oversight/failure/evaluation page."
+        }
+      ],
+      "reproduction": "Read README.md:16 and https://sotaresearch.org/about.html lines 35-36; run `git diff dc2042a 99d5fe0 -- README.md` in a clone; search the repository and all sitemap pages for method/model/oversight/limitations/evaluation text.",
+      "expected": "A concise public methodology statement identifies the system/model and version where appropriate, human roles and review stage, what 'autonomous' means in practice, known failure modes, and correction policy; README and About use consistent qualified claims.",
+      "actual": "Unqualified autonomy/autonomous-proof claims with no method or oversight disclosure; initial 'assembled and reviewed' wording is neither restored nor explained.",
+      "proposed_fix": "Publish a Methodology/About section or linked page covering the pipeline, models/tools, human review and validation steps (including the initial review stage), the autonomy boundary, failure rate/limitations, and correction process. Align README.md:16, about.html:35-36 and index metadata with it, and either restore the initial 'reviewed' statement or explain the change and current review process.",
+      "acceptance_criteria": [
+        "A public methodology page or section identifies the system/model, human oversight, and the autonomy boundary.",
+        "README and About use consistent, qualified wording.",
+        "The initial 'assembled and reviewed' statement is restored or its removal and current equivalent are explained."
+      ],
+      "notes": "Repo+site issue. Framed strictly as a missing-disclosure/transparency defect, not an intent claim or assertion about the internal pipeline. Candidate listed medium; red-team SE-03/OS-18 canonical severity is high because autonomy is the project's headline trust claim, so rated major here. Duplicate OS-18. Broader identity/governance findings MS-CS2-08/RM-09/SAT1-03 also touch this disclosure gap."
+    },
+    {
+      "temp_id": "OPS-08",
+      "title": "Add SECURITY.md, issue templates, and contributing guidance",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "security",
+      "labels": ["security", "governance", "documentation"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        ".github/ (only workflows/lean.yml; no SECURITY.md, ISSUE_TEMPLATE, CONTRIBUTING.md or CODE_OF_CONDUCT.md)",
+        "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues (issues enabled, 0 issues, no templates)",
+        "README.md:479",
+        "https://sotaresearch.org/invitation.html:39"
+      ],
+      "source_candidate_ids": ["FRESH-OPS-GOV-08"],
+      "source_finding_ids": ["CR-15", "IE-PAR-05"],
+      "summary": "Issues are enabled and both README and the site invite readers to open issues, but the repository has no issue templates, SECURITY.md, CONTRIBUTING.md or CODE_OF_CONDUCT, so reports have no stated triage path or private security channel. The only .github content is workflows/lean.yml.",
+      "impact": "Readers who find an error, correction or security issue are directed to an empty issues/new form with no template or policy; sensitive reports have no stated private channel. Maintainers lack standardized correction information and community-health files.",
+      "evidence": [
+        {
+          "ref": "git ls-tree -r --name-only HEAD .github",
+          "observed": "Only .github/workflows/lean.yml; no ISSUE_TEMPLATE, SECURITY.md, CONTRIBUTING.md or CODE_OF_CONDUCT.md."
+        },
+        {
+          "ref": "sources/github/repo.json and issues.json",
+          "observed": "\"has_issues\": true, \"has_discussions\": false, \"open_issues_count\": 0; issues.json = []."
+        },
+        {
+          "ref": "README.md:479 and sources/site/invitation.html:39",
+          "observed": "README: 'Open an issue in this repository to reach us.' Invitation: 'Discuss publicly on GitHub' links to https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/new."
+        },
+        {
+          "ref": "live probe https://sotaresearch.org/.well-known/security.txt",
+          "observed": "HTTP 404; no site disclosure file (tracked separately in SITE-06)."
+        }
+      ],
+      "reproduction": "In a clone at fa9259a run `git ls-tree -r --name-only HEAD .github` and list root tracked files; open the issues/new link from README.md:479 or invitation.html:39 and confirm no template/policy; check for SECURITY.md, CONTRIBUTING.md and CODE_OF_CONDUCT.md.",
+      "expected": "SECURITY.md with a private reporting path and scope, issue templates for corrections/bugs, and CONTRIBUTING guidance (optionally Code of Conduct); issue invitations lead to an actionable template.",
+      "actual": "No security policy, contribution guide, code of conduct or issue templates.",
+      "proposed_fix": "Add `.github/SECURITY.md` naming a private reporting channel (GitHub Security Advisory or an explicit public-only policy) and scope; add `.github/ISSUE_TEMPLATE/correction.md` plus issue template config; add `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md` describing correction and triage expectations. Coordinate the site security.txt with SITE-06.",
+      "acceptance_criteria": [
+        "SECURITY.md exists and names a private reporting channel or an explicit public-only policy.",
+        "At least one issue template supports correction reports and is used by issues/new.",
+        "CONTRIBUTING.md documents how to report errors and contribute; correction expectations are stated."
+      ],
+      "notes": "Repo issue. A private channel may be GitHub Security Advisories or a form; do not require an email address if none exists. Related but distinct from SITE-06 (site /.well-known/security.txt; choosing a monitored contact requires maintainer input and is not submit-ready). Confirmed by CR-15/IE-PAR-05; community profile health was 28% in red-team IE-PAR-05."
+    },
+    {
+      "temp_id": "OPS-10",
+      "title": "Publish the site catalogue generator and data schema so the site can be rebuilt from the repository",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "workflow",
+      "labels": ["reproducibility", "site", "documentation"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "sources/site/assets/results.js:1-5 (live https://sotaresearch.org/assets/results.js)",
+        "sources/site/assets/papers.js:1 (live https://sotaresearch.org/assets/papers.js)",
+        "target repository at fa9259a (no build-catalogue.cjs, package.json, site source, or schema docs)"
+      ],
+      "source_candidate_ids": ["FRESH-OPS-GOV-10"],
+      "source_finding_ids": ["OS-05", "CI-11"],
+      "summary": "The generated site assets state they are produced by build-catalogue.cjs from the public Git snapshot, but that script, its input schema and the site source are not in the public repository and no build instructions are published. The site presents results pinned to commit fa9259a, yet its catalogue data cannot be regenerated publicly; papers.js also has a heterogeneous, undocumented schema (the contribution field is present on only 18/202 records).",
+      "impact": "Readers and verifiers cannot reproduce how the 202-record catalogue, summaries, author index and reading links were derived from the pinned commit; site data defects or edits cannot be audited or regenerated, and schema consumers face inconsistent fields.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/results.js:1-5; live https://sotaresearch.org/assets/results.js",
+          "observed": "Line 1: 'Generated by build-catalogue.cjs from the public Git snapshot.'; lines 3-5 give repo, commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154, origin https://sotaresearch.org."
+        },
+        {
+          "ref": "sources/site/assets/papers.js:1; live https://sotaresearch.org/assets/papers.js",
+          "observed": "Line 1: 'Published texts and reading links. Generated by build-catalogue.cjs.'"
+        },
+        {
+          "ref": "git -C /Volumes/GitVault/Local/tmp/sota-live ls-tree -r --name-only HEAD",
+          "observed": "No .cjs/.js/package.json/site source outside problems/; root has only README.md, .gitignore, .github/workflows/lean.yml."
+        },
+        {
+          "ref": "sources/site/assets/papers.js",
+          "observed": "grep -o '\"contribution\"' counts 18 occurrences across 202 records; schema heterogeneity and no published schema (red-team CI-11 confirmed 18/202)."
+        },
+        {
+          "ref": "live asset hashes vs audit snapshot",
+          "observed": "Live results.js (141,328 bytes) and papers.js (1,715,738 bytes) hashes equal the snapshot assets; results.js commit is fa9259a."
+        }
+      ],
+      "reproduction": "Fetch https://sotaresearch.org/assets/results.js and /assets/papers.js and read line 1; search the target repository tree for build-catalogue.cjs, package.json or site sources (`git ls-tree -r --name-only HEAD | grep -v '^problems/'`); check README for build/schema instructions.",
+      "expected": "The generator (and dependencies/lockfile), its input schema, and a command to rebuild site assets from a pinned commit are published; or generated outputs are in the repository with a documented build.",
+      "actual": "Only generated JS is public; generator/site source and schema/build recipe are absent; output schema is undocumented and heterogeneous.",
+      "proposed_fix": "Publish build-catalogue.cjs (plus package.json/lockfile if Node dependencies are used), document its inputs and JSON schema, and add a one-command rebuild/validation test that regenerates results.js/papers.js from the pinned commit. If the site source must remain private, disclose that explicitly rather than claiming public-snapshot generation.",
+      "acceptance_criteria": [
+        "The site generator and any dependency lockfile are in a public repository.",
+        "README/docs describe how to regenerate site data from the catalogue commit.",
+        "A validation check confirms generated assets match a fresh run for the pinned commit, or the site source is explicitly disclosed as private."
+      ],
+      "notes": "Site/workflow issue; the generator/site may live in a separate unpublished repo. Confirmed by OS-05/CI-11; summaries are editorial paraphrases in sampled checks (red-team OS-05), so the generator is needed to audit them. Cross-ref OPS-15 (automated link/citation integrity check) and SITE-01/SITE-11 (site code defects)."
+    },
+    {
+      "temp_id": "OPS-12",
+      "title": "Publish a standalone privacy policy and terms page with controller, retention, and contact details",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "site",
+      "labels": ["site", "legal", "privacy"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "sources/site/assets/visits.js:92-115 (only privacy notice is a JS-injected modal)",
+        "sources/site/contact.html:36-45 (Google Forms POST of name/email/message)",
+        "sources/site/network.txt:19-21 (MX empty)",
+        "https://sotaresearch.org/privacy, /privacy.html, /terms, /terms.html (all 404)",
+        "all five static site pages (no privacy/terms footer link)"
+      ],
+      "source_candidate_ids": ["FRESH-OPS-GOV-12"],
+      "source_finding_ids": ["SE-05", "SE-06", "IE-PAR-05"],
+      "summary": "Privacy disclosures exist only inside a JavaScript 'Privacy & cookies' modal; there is no standalone /privacy or /terms page and no footer link. The modal states 30-day hosting-log retention and Google Forms handling, but does not identify a data controller/legal entity, jurisdiction/legal basis, or contact-submission retention; contact depends on a Google Form while the domain has no MX records.",
+      "impact": "Readers submitting name, email and message through the Google Form, and anyone subject to EU/UK-style transparency expectations, cannot find a stable policy, controller identity, retention period or deletion/rights process. The missing terms page also leaves reuse and service terms unstated on the site.",
+      "evidence": [
+        {
+          "ref": "live probe: https://sotaresearch.org/privacy, /privacy.html, /terms, /terms.html",
+          "observed": "All return HTTP 404."
+        },
+        {
+          "ref": "sources/site/assets/visits.js:86,92-115 (live identical)",
+          "observed": "Injects a 'Privacy & cookies' button and dialog; discloses hosting-log fields/30-day retention, optional GA4, and Google Forms contact handling, but names no controller/legal entity, legal basis/jurisdiction, or contact-submission retention; the panel is not linked from static HTML."
+        },
+        {
+          "ref": "sources/site/contact.html:36-45",
+          "observed": "Form posts name, email and required message (max 6000) to https://docs.google.com/forms/d/e/1FAIpQLSeqZ7y20N4ciXonP4_Jd_Gxbahe4kY_T1Jj84h7N8My6YxCIg/formResponse."
+        },
+        {
+          "ref": "sources/site/network.txt:19-21",
+          "observed": "MX section is empty; TXT contains only hosting-site=sotaresearch-org; no email channel."
+        },
+        {
+          "ref": "grep -nE 'privacy|terms|license' sources/site/*.html",
+          "observed": "No matches in any static page; footers contain only wordmark/back/catalogue controls."
+        }
+      ],
+      "reproduction": "Request `curl -sI https://sotaresearch.org/privacy` (also /privacy.html, /terms, /terms.html); open the site footer/Privacy & cookies dialog and inspect the text; inspect the contact form action at contact.html:36; run `dig MX sotaresearch.org`.",
+      "expected": "Stable /privacy and /terms URLs linked from every page footer, naming the data controller/operator, contact channel, retention periods (including contact submissions), legal basis/jurisdiction and third-party processors (Google Forms, GA4, Firebase); note if no email/MX exists.",
+      "actual": "Only an in-page modal; no controller, no contact-submission retention, no terms page, no footer link and no MX-based email contact.",
+      "proposed_fix": "Create standalone `/privacy.html` and `/terms.html`, link them in every footer and from the modal, identify the operator/controller (which may be a pseudonymous project or individual), state contact-submission retention/deletion, legal basis/jurisdiction and rights process, disclose Google Forms/Firebase/GA4 processing, and add a monitored mailbox/MX or explicitly state that the form is the sole channel. Coordinate reuse licensing with OPS-01.",
+      "acceptance_criteria": [
+        "Privacy and terms pages are reachable from every static page footer and from the privacy modal.",
+        "Controller identity, contact mechanism, and contact-form retention/deletion are stated.",
+        "The privacy page matches actual analytics/contact behavior and lists third-party processors."
+      ],
+      "notes": "Site issue. Controller identity may be pseudonymous; a named responsible party/process is still needed for compliance-grade transparency. Red-team SE-05 confirmed medium: consent engineering (opt-in, GPC/DNT, no ads) is strong, but legal transparency remains incomplete; EU/UK framing should remain conditional. Overlaps OPS-01 (site terms/licensing), SITE-06 (security contact) and IE-PAR-04/05 (domain/MX/privacy)."
+    },
+    {
+      "temp_id": "OPS-13",
+      "title": "Enable branch protection and signed commits for main",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "governance",
+      "labels": ["governance", "security"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "main branch at fa9259a (protected=false)",
+        "15 commits dc2042a..fa9259a (all unsigned)",
+        "sources/github/branches.json, commits.json, contributors.json",
+        "sources/github/pulls.json (0 pull requests); tags.json/releases.json (0)"
+      ],
+      "source_candidate_ids": ["FRESH-OPS-GOV-13"],
+      "source_finding_ids": ["IE-PAR-02", "SE-11", "GH-09"],
+      "summary": "main is unprotected (branches.json protected=false) and all 15 commits from dc2042a to fa9259a are unsigned direct pushes from a single contributor account; no pull requests, tags or releases are used. History can be force-pushed or rewritten and provenance rests on one unsigned identity.",
+      "impact": "A force-push, deletion or account compromise could rewrite the public record; citers who rely on commit pins have no protected/signed history or release tags as an integrity anchor. The single unsigned identity also weakens the provenance chain.",
+      "evidence": [
+        {
+          "ref": "sources/github/branches.json",
+          "observed": "Single branch main at fa9259a13ae1a2f902e2bbe50e4909ff180f4154 with \"protected\": false."
+        },
+        {
+          "ref": "sources/github/commits.json",
+          "observed": "15 commits; all have commit.verification.verified=false and reason=unsigned; author/committer name 'SOTA PROJECT'."
+        },
+        {
+          "ref": "git log --format='%h %G?' in /Volumes/GitVault/Local/tmp/sota-live",
+          "observed": "All 15 commits report 'N' (unsigned)."
+        },
+        {
+          "ref": "sources/github/contributors.json",
+          "observed": "One contributor: continuable-intelligence (id 741586), 15 contributions."
+        },
+        {
+          "ref": "sources/github/pulls.json, tags.json, releases.json",
+          "observed": "All empty arrays: 0 pull requests, 0 tags, 0 releases."
+        }
+      ],
+      "reproduction": "In a clone at fa9259a run `git log --format='%h %G?'`; inspect GitHub branch protection/ruleset for main (snapshot protected=false) and commit verification flags; check contributors, tags and releases.",
+      "expected": "A branch protection rule or ruleset on main prevents force-push/deletion and requires signed commits; a documented release/tag policy; for a solo maintainer a ruleset plus signing key is sufficient.",
+      "actual": "main unprotected, all commits unsigned, direct pushes from one contributor, no tags or releases.",
+      "proposed_fix": "Enable a GitHub ruleset on main (block force-push/deletion, require linear history and signed commits), configure commit signing for the maintainer, and document the release/tag process in GOVERNANCE/CONTRIBUTING. Merely requiring a second reviewer is not realistic for a solo project.",
+      "acceptance_criteria": [
+        "main is protected with force-push/deletion disabled and signed commits required.",
+        "New commits show Verified on GitHub.",
+        "The governance/release/tag process is documented."
+      ],
+      "notes": "Repo issue. Snapshot shows protected=false; an unauthenticated branch-protection API call returned 401, so rely on the stored snapshot. 'Single admin' is inferred from sole owner/contributor. Confirmed by IE-PAR-02/SE-11/GH-09; SE-11 corrected a PDF metadata year (45 notes are 2026, not 2025) unrelated to this issue but do not reuse the stale year."
+    },
+    {
+      "temp_id": "OPS-15",
+      "title": "Add an automated link and citation integrity check",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "workflow",
+      "labels": ["ci", "documentation", "verification"],
+      "confidence": "medium",
+      "submit_ready": true,
+      "affected": [
+        ".github/workflows/lean.yml (only workflow)",
+        "README.md (202 internal problem links; 5 unique external URLs; 169-name author list)",
+        "problems/*/README.md (306 arXiv/DOI link occurrences across 187 record READMEs)"
+      ],
+      "source_candidate_ids": ["FRESH-OPS-GOV-15"],
+      "source_finding_ids": [],
+      "summary": "The only CI workflow builds Lean; there is no automated check for broken internal links, author-index consistency, or dead/changed arXiv/DOI citations. Catalogue growth can silently break navigation or citations even though current README links resolve.",
+      "impact": "Future catalogue updates can break internal navigation or leave stale/incorrect arXiv and DOI citations without a failing check; maintainers and readers must rely on manual review.",
+      "evidence": [
+        {
+          "ref": "git ls-tree -r --name-only HEAD .github",
+          "observed": "Only .github/workflows/lean.yml; no link or citation checker."
+        },
+        {
+          "ref": "README.md at fa9259a",
+          "observed": "202 `](problems/...)` internal problem links (202 unique targets) all resolve in the clone; 5 unique external URLs; 169-name author list."
+        },
+        {
+          "ref": "problems/*/README.md",
+          "observed": "306 arXiv/DOI URL occurrences across 187 record READMEs; no workflow validates them."
+        },
+        {
+          "ref": ".github/workflows/lean.yml",
+          "observed": "Workflow selects and builds Lean projects only; no Markdown link, author-index or citation-resolution step."
+        }
+      ],
+      "reproduction": "List `.github` workflows and search for link/URL/arXiv/DOI checks; run a Markdown link checker over README.md and problems/*/README.md. At capture all 202 README catalogue links resolve; external citations were not rechecked by CI.",
+      "expected": "A scheduled/PR workflow checks internal links and resolves arXiv/DOI identifiers (with a known-unresolvable allowlist) and fails on new broken targets.",
+      "actual": "No link or citation check; integrity depends on manual review.",
+      "proposed_fix": "Add a lightweight workflow (e.g. lychee for Markdown links, covering README.md and problems/*/README.md) plus a script resolving arXiv IDs/DOIs through public APIs with caching/rate limiting and an allowlist for known failures; run on push, PR and weekly schedule.",
+      "acceptance_criteria": [
+        "A CI job or scheduled workflow checks links/citations and fails on new broken targets.",
+        "Current links pass or have an explicit allowlist."
+      ],
+      "notes": "Repo issue (minor drift prevention). Candidate cited '172 author entries'; the actual README author list has 169 names (canonical 169 names/368 assignments/132 records). Current README internal links all resolve (202/202). Source_finding_ids empty in candidate; relates to prior audit RM-01 citation-resolution check and broader CI issues."
+    },
+    {
+      "temp_id": "SITE-01",
+      "title": "Fix cross-paper links in the Compare view so they open site pages, not GitHub",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "site",
+      "labels": ["bug", "site"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "https://sotaresearch.org/catalogue.html#result=g1-absolute-stability-interval&compare=kalman-discrete-period-three",
+        "https://sotaresearch.org/catalogue.html#result=g1-stability-and-zames-falb&compare=g1-absolute-stability-interval",
+        "sources/site/assets/compare.js:55-62 (live hash 48da3cc2abfd30f8c8c64ca9a06c308e2ca20ff05e3938020df33c0f08102b92)",
+        "sources/site/assets/publication.js:22-24",
+        "sources/site/assets/papers.js (4 relative crossrefs across g1-stability-and-zames-falb and g1-absolute-stability-interval)"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-01"],
+      "source_finding_ids": [],
+      "summary": "In the Compare view, relative cross-paper links such as `[a paper](../other-result/)` are pre-rewritten to GitHub tree URLs before Publication.prose can convert them into internal `research/<id>/` links. Four current cross-references therefore open GitHub instead of the corresponding site research pages; the same links work in the Result tab and on static research pages.",
+      "impact": "Readers comparing papers who click a cross-reference leave the site for a GitHub directory instead of the site's research page, breaking the reading path; the defect affects all current and future `../<id>/` crossrefs in Compare.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/compare.js:55-62 (live identical, hash 48da3cc2...)",
+          "observed": "render() replaces every markdown link target not starting with http(s) using new URL(path, source('problems/' + id + '/README.md')), converts trailing-slash blob URLs to GitHub tree URLs, then calls prose()."
+        },
+        {
+          "ref": "sources/site/assets/publication.js:22-24",
+          "observed": "prose() has dedicated crossref handling for `^\\.\\.\\/([\\w-]+)\\/$` producing `<a class=\"crossref\" data-follow=\"<id>\" href=\"research/<id>/index.html\">`; bypassed when compare.js pre-rewrites the target."
+        },
+        {
+          "ref": "sources/site/assets/papers.js (grep '](../')",
+          "observed": "Four relative crossrefs: g1-stability-and-zames-falb -> g1-absolute-stability-interval and kalman-discrete-period-three; g1-absolute-stability-interval -> kalman-discrete-period-three and zames-falb-discrete-no-multiplier."
+        },
+        {
+          "ref": "live asset hashes",
+          "observed": "Live compare.js hash equals snapshot; live publication.js hash a18f2be7142b7cea44c2f90a7f9067484fc6efec36af64b3a001f71479fbc927 equals snapshot."
+        }
+      ],
+      "reproduction": "Open the first affected URL, switch Compare view to Full statement (or inspect crossrefs in the comparison columns); the `../<id>/` links point to github.com/.../tree/fa9259a.../problems/<id>/ rather than sotaresearch.org/research/<id>/. Compare with the same link in the Result tab or static research page.",
+      "expected": "Cross-paper references in Compare resolve to site research pages (or internal follow links), consistent with the Result tab and static research pages.",
+      "actual": "Cross-paper references are rewritten to external GitHub tree URLs and open a new tab.",
+      "proposed_fix": "In compare.js render(), skip the GitHub rewrite for targets matching `^\\.\\./[\\w-]+/$` and let Publication.prose handle them (or explicitly rewrite them to `research/<id>/index.html`). Preserve local links such as `lean/README.md` pointing to the pinned GitHub commit.",
+      "acceptance_criteria": [
+        "All four cross-references resolve to https://sotaresearch.org/research/<id>/ in the Compare view.",
+        "Existing local PDF/README links in Compare still resolve to the pinned GitHub commit.",
+        "No conflicting link rewriting between compare.js and publication.js."
+      ],
+      "notes": "Low-frequency edge (4 current crossrefs) but a reproducible code defect. compare.js/publication.js live match the audit snapshot. Candidate evidence line 55-62/23-24 confirmed."
+    },
+    {
+      "temp_id": "SITE-02",
+      "title": "Retire or redirect the duplicate sotaresearch-org.web.app origin",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "site",
+      "labels": ["site", "seo"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "https://sotaresearch-org.web.app/ (200, byte-identical to canonical origin)",
+        "https://sotaresearch-org.web.app/catalogue.html",
+        "https://sotaresearch.org/ and https://sotaresearch.org/catalogue.html",
+        "README.md:18 (links https://sotaresearch-org.web.app/catalogue.html)",
+        "all pages and assets served from both origins",
+        "sources/site/assets/visits.js:6,14 (analytics origin hard-coded to https://sotaresearch.org)"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-02"],
+      "source_finding_ids": ["CI-10", "CS01-08", "IE-PAR-04"],
+      "summary": "The Firebase alias sotaresearch-org.web.app serves the same 200 OK site as sotaresearch.org with no redirect. Root, catalogue, robots.txt and sitemap are byte-identical; README.md:18 links the .web.app catalogue, and visits.js hard-codes https://sotaresearch.org as the only analytics origin so the alias measures nothing. The alias is an indexable duplicate origin; pages missing canonical tags are tracked in SITE-03.",
+      "impact": "Search engines and citers can index or share either origin, splitting links and canonical identity; README directs visitors to the Firebase alias rather than the branded domain; the two origins carry different HSTS policies, and analytics behavior differs.",
+      "evidence": [
+        {
+          "ref": "curl -sSI https://sotaresearch-org.web.app/ and https://sotaresearch.org/",
+          "observed": "Both HTTP/2 200, content-length 2133, same etag \"0ff46a11a5935d9d649cd75604f4a29e58114d8792f1801e701b5cc0165e54e8\"; no redirect or Location header."
+        },
+        {
+          "ref": "sha256 comparison of four live paths on both origins",
+          "observed": "/ 71ae961e...; /catalogue.html aefd3dd8cba7103fd4be14d4ca19af96ecd9a34fa6d4c2f425b18a7fa5655b7a; /robots.txt 9e788d8c...; /sitemap.xml 0864f9ec... — all SAME on both hosts."
+        },
+        {
+          "ref": "README.md:18 (fa9259a)",
+          "observed": "Links https://sotaresearch-org.web.app/catalogue.html as 'Research website'; results.js origin is https://sotaresearch.org."
+        },
+        {
+          "ref": "sources/site/assets/visits.js:6,14,32 (live identical)",
+          "observed": "`const origin = 'https://sotaresearch.org'`; `const eligible = location.origin === origin && title`; `measure()` returns when !eligible, so the Google tag is not loaded on .web.app."
+        },
+        {
+          "ref": "curl -sSI headers on both origins",
+          "observed": ".org Strict-Transport-Security: max-age=31556926; .web.app: max-age=31556926; includeSubDomains; preload — different HSTS policies."
+        }
+      ],
+      "reproduction": "Compare `curl -sSI https://sotaresearch.org/` with `curl -sSI https://sotaresearch-org.web.app/`; hash /catalogue.html, /robots.txt and /sitemap.xml from both hosts; check README.md:18 and `visits.js` origin logic.",
+      "expected": "One canonical public origin: .web.app requests redirect (301/308) to https://sotaresearch.org, or the alias is removed; README links use the canonical origin.",
+      "actual": "Both origins return identical 200 responses with no redirect; README links .web.app; analytics is inert on the alias.",
+      "proposed_fix": "Configure a Firebase Hosting redirect/host rule from sotaresearch-org.web.app to sotaresearch.org, or stop serving the alias; update README.md:18 to https://sotaresearch.org/catalogue.html. Canonical tags on all pages are addressed in SITE-03.",
+      "acceptance_criteria": [
+        "Requests to https://sotaresearch-org.web.app/ redirect to https://sotaresearch.org/ with 301/308, or the alias is removed.",
+        "README and public source no longer use the .web.app URL as a primary link.",
+        "Analytics and HSTS behavior are consistent on the canonical origin."
+      ],
+      "notes": "Fresh live probe confirms alias active and byte-identical for four paths. Canonical-tag portion overlaps SITE-03; this issue's root fix is redirect/remove alias plus README link. CI-10/CS01-08 confirmed; IE-PAR-04 notes duplicate host. Candidate said privacy modal reports analytics off on alias; exact code fact is that eligible is false and measure() returns before loading the tag."
+    },
+    {
+      "temp_id": "SITE-03",
+      "title": "Add canonical and social metadata to catalogue, about, invitation and contact pages",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "site",
+      "labels": ["site", "seo", "metadata"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "sources/site/catalogue.html (no canonical, og:, twitter:)",
+        "sources/site/about.html (no canonical, og:, twitter:)",
+        "sources/site/invitation.html (no canonical, og:, twitter:)",
+        "sources/site/contact.html (canonical only; no og:/twitter:)",
+        "all 202 /research/<id>/ pages (twitter:description missing)",
+        "https://sotaresearch.org/research/token-sliding-distances/ (example)"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-03"],
+      "source_finding_ids": ["CI-10", "CS01-08"],
+      "summary": "Canonical and Open Graph/Twitter metadata are inconsistent across static pages. about.html, catalogue.html and invitation.html have no canonical link and no social card tags; contact.html has a canonical link only; index.html and research pages have canonical + OG/Twitter, but research pages omit twitter:description.",
+      "impact": "Missing canonical links leave static pages open to duplicate-origin indexing (especially with the live .web.app alias), and shared catalogue/about/invitation/contact URLs lack controlled titles, descriptions and preview images; research-page shares omit a description.",
+      "evidence": [
+        {
+          "ref": "sources/site/index.html:9-24",
+          "observed": "index.html has canonical and og:type/site_name/url/title/description/image(+type/width/height/alt) plus twitter:card/title/description/image(+alt)."
+        },
+        {
+          "ref": "sources/site/about.html, catalogue.html, invitation.html",
+          "observed": "No rel=canonical, og: or twitter: tags (grep matches none)."
+        },
+        {
+          "ref": "sources/site/contact.html:13",
+          "observed": "Has `<link rel=\"canonical\" href=\"https://sotaresearch.org/contact.html\">` only; no og:/twitter: tags."
+        },
+        {
+          "ref": "live https://sotaresearch.org/research/token-sliding-distances/ lines 7-14",
+          "observed": "Has canonical + og:type/site_name/url/title/description/image(+width/height/alt) + twitter:card/title/image, but no twitter:description."
+        },
+        {
+          "ref": "sources/site/sitemap.xml",
+          "observed": "207 locs: 5 static pages + 202 research pages; 3 of the 5 static pages lack canonical tags."
+        }
+      ],
+      "reproduction": "Fetch https://sotaresearch.org/about.html, /catalogue.html, /invitation.html, /contact.html, /index.html and a research page; grep the head for `<link rel=\"canonical\"`, `og:`, and `twitter:`.",
+      "expected": "Every indexable HTML page has a self-referential canonical URL on https://sotaresearch.org plus matching og/twitter metadata where social sharing is intended; the research template includes twitter:description.",
+      "actual": "Catalogue/about/invitation lack canonical and social tags; contact lacks social tags; research pages lack twitter:description.",
+      "proposed_fix": "Add a shared head block to the static-page template: page-specific canonical, og:type/url/title/description/image, twitter:card/title/description/image (e.g. 1200x630 sota-ring.png or page preview). Add twitter:description to the research page template. Avoid divergent canonical implementations with the SITE-02 redirect.",
+      "acceptance_criteria": [
+        "Every page in sitemap.xml has a correct canonical link to https://sotaresearch.org/... .",
+        "Sharing catalogue/about/invitation/contact URLs produces a controlled title, description and 1200x630 image, or the omission is explicitly documented.",
+        "Research pages include twitter:description."
+      ],
+      "notes": "Canonical portion overlaps SITE-02 (duplicate .web.app origin); social metadata is a separate template defect. CI-10/CS01-08 confirmed. Live static pages and research page match snapshot metadata."
+    },
+    {
+      "temp_id": "SITE-04",
+      "title": "Add CSP, frame-ancestors/X-Frame-Options and Permissions-Policy headers",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "security",
+      "labels": ["security", "site"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "https://sotaresearch.org/*",
+        "https://sotaresearch-org.web.app/*",
+        "sources/site/MANIFEST.json headers (only Referrer-Policy, HSTS, X-Content-Type-Options)",
+        "sources/site/assets/visits.js:60-64 (consent-gated googletagmanager)",
+        "sources/site/contact.html:36 (form-action docs.google.com)"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-04"],
+      "source_finding_ids": ["CR-08", "SE-06"],
+      "summary": "Live responses on both origins carry Referrer-Policy, HSTS and X-Content-Type-Options but no Content-Security-Policy, no X-Frame-Options/frame-ancestors and no Permissions-Policy. The site renders generated HTML via innerHTML (with escaping), loads first-party JS plus consent-gated googletagmanager, and posts a contact form to Google Forms; a framing/XSS defense layer is missing.",
+      "impact": "Visitors, especially those submitting the contact form, lack clickjacking and script-injection defense-in-depth; any future injection flaw or third-party compromise has fewer browser-enforced limits. The gap affects the PII contact surface on both public origins.",
+      "evidence": [
+        {
+          "ref": "curl -sSI https://sotaresearch.org/ | tr -d '\\r' | grep -iE 'HTTP/|content-security|x-frame|permissions-policy|referrer-policy|strict-transport|x-content-type'",
+          "observed": "HTTP/2 200; referrer-policy: strict-origin-when-cross-origin; strict-transport-security: max-age=31556926; x-content-type-options: nosniff; no CSP, X-Frame-Options or Permissions-Policy."
+        },
+        {
+          "ref": "curl -sSI https://sotaresearch-org.web.app/",
+          "observed": "Same three security headers plus strict-transport-security: max-age=31556926; includeSubDomains; preload; no CSP, X-Frame-Options or Permissions-Policy."
+        },
+        {
+          "ref": "sources/site/assets/visits.js:60-64",
+          "observed": "Google tag script (https://www.googletagmanager.com/gtag/js?id=...) is appended dynamically only after opt-in; consent default is denied (lines 35-41)."
+        },
+        {
+          "ref": "sources/site/contact.html:36",
+          "observed": "Form posts to https://docs.google.com/forms/d/e/.../formResponse; form-action must allow docs.google.com."
+        },
+        {
+          "ref": "sources/site/MANIFEST.json index.html headers",
+          "observed": "Captured headers show the same three security headers on the custom domain; no CSP/XFO/Permissions-Policy."
+        }
+      ],
+      "reproduction": "Run `curl -sSI https://sotaresearch.org/` and `curl -sSI https://sotaresearch-org.web.app/`; inspect response headers for Content-Security-Policy, X-Frame-Options/frame-ancestors and Permissions-Policy.",
+      "expected": "Responses include a restrictive CSP (at least frame-ancestors 'none'), X-Frame-Options DENY or equivalent, and a Permissions-Policy disabling unused features (camera, microphone, geolocation).",
+      "actual": "None of those headers is present on either origin.",
+      "proposed_fix": "Add headers in Firebase Hosting configuration (or a _headers-equivalent): X-Frame-Options: DENY and/or CSP frame-ancestors 'none'; CSP with default-src 'self', script-src 'self' https://www.googletagmanager.com (loaded only after consent), style-src 'self' 'unsafe-inline' only if required by inline style/SVG, img-src 'self' data:, connect-src to GA endpoints, form-action 'self' https://docs.google.com, frame-ancestors 'none'; Permissions-Policy: camera=(), microphone=(), geolocation=(). Roll CSP out in report-only mode first and verify the consent tag, KaTeX fonts, reader, privacy modal and contact POST. Avoid script-src 'unsafe-inline' if possible (only inline script is JSON data; no inline handlers found).",
+      "acceptance_criteria": [
+        "CSP, X-Frame-Options (or frame-ancestors) and Permissions-Policy are present on both origins.",
+        "Catalogue reader, comparison, KaTeX fonts, privacy modal and consent-gated Google tag work with no CSP violations.",
+        "Contact form POST to docs.google.com still succeeds."
+      ],
+      "notes": "Red-team CR-08/SE-06 confirmed; escaping and protocol allowlist are real mitigations and no full XSS-sink audit was repeated. Static hosting and no auth/pre-consent reduce exploitability; medium is defensible for the PII contact surface. Related but distinct from SITE-06 (security.txt) and OPS-08 (repo SECURITY.md)."
+    },
+    {
+      "temp_id": "SITE-05",
+      "title": "Provide a valid /favicon.ico fallback",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "site",
+      "labels": ["bug", "site"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "https://sotaresearch.org/favicon.ico (404)",
+        "https://sotaresearch.org/assets/ring.svg (200 image/svg+xml)",
+        "sources/site/index.html:25 and about/catalogue/contact/invitation.html:9 (only SVG icon declared)"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-05"],
+      "source_finding_ids": [],
+      "summary": "The site declares an SVG icon but `/favicon.ico` returns HTTP 404 with an HTML error page. Browsers, bookmark tools and crawlers that request the conventional root icon get the Firebase 404; Safari and older clients do not always use `<link rel=\"icon\" type=\"image/svg+xml\">`.",
+      "impact": "Low: users may see a missing/default favicon in bookmarks or older browsers; crawlers and tooling requesting /favicon.ico receive an HTML 404 rather than an icon.",
+      "evidence": [
+        {
+          "ref": "curl -sSI https://sotaresearch.org/favicon.ico",
+          "observed": "HTTP/2 404; content-type: text/html; charset=utf-8."
+        },
+        {
+          "ref": "curl -sS -o /dev/null -w '%{http_code} %{content_type}\\n' https://sotaresearch.org/assets/ring.svg",
+          "observed": "200 image/svg+xml."
+        },
+        {
+          "ref": "sources/site/index.html:25 and other static pages line 9",
+          "observed": "Only `<link rel=\"icon\" type=\"image/svg+xml\" href=\"assets/ring.svg\">`; no .ico, PNG fallback or apple-touch-icon."
+        },
+        {
+          "ref": "sources/site/MANIFEST.json",
+          "observed": "favicon.ico fetch recorded status 404 (fetched 2026-12-25T01:33:32Z)."
+        }
+      ],
+      "reproduction": "Run `curl -sSI https://sotaresearch.org/favicon.ico`; returns HTTP 404 HTML. `/assets/ring.svg` returns 200 image/svg+xml.",
+      "expected": "`/favicon.ico` returns a valid icon (or a 30x redirect to the SVG/PNG icon).",
+      "actual": "HTTP 404 HTML page.",
+      "proposed_fix": "Add a 32x32/48x48 `/favicon.ico` generated from the ring mark (or redirect `/favicon.ico` to `/assets/ring.svg` if acceptable to the maintainer); optionally add apple-touch-icon metadata.",
+      "acceptance_criteria": [
+        "GET https://sotaresearch.org/favicon.ico returns 200 with image/x-icon, or a 30x redirect to an icon image."
+      ],
+      "notes": "Low impact; the declared SVG favicon works in modern browsers. Live probe confirmed 404 and ring.svg 200."
+    },
+    {
+      "temp_id": "SITE-06",
+      "title": "Publish /.well-known/security.txt",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "security",
+      "labels": ["security", "documentation"],
+      "confidence": "high",
+      "submit_ready": false,
+      "affected": [
+        "https://sotaresearch.org/.well-known/security.txt (404)",
+        "https://sotaresearch.org/security.txt (404)",
+        "sources/site/MANIFEST.json (security.txt 404 entry)",
+        "sources/site/network.txt:19-21 (no MX)"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-06"],
+      "source_finding_ids": ["CR-15", "IE-PAR-05"],
+      "summary": "Both standard security.txt locations return 404 and the site publishes no vulnerability-disclosure contact or policy. This duplicates prior audit CR-15/IE-PAR-05; the live probe still shows 404. Choosing a monitored contact requires maintainer input because the domain has no MX record or published email.",
+      "impact": "Security researchers or visitors who find a vulnerability have no standardized contact or policy; reports may go to the public issue tracker or nowhere. The absence also weakens the site's transparency for a service that collects contact-form data.",
+      "evidence": [
+        {
+          "ref": "curl -sSI https://sotaresearch.org/.well-known/security.txt",
+          "observed": "HTTP/2 404."
+        },
+        {
+          "ref": "curl -sSI https://sotaresearch.org/security.txt",
+          "observed": "HTTP/2 404."
+        },
+        {
+          "ref": "sources/site/MANIFEST.json (security.txt entry)",
+          "observed": "Fetch of https://sotaresearch.org/.well-known/security.txt recorded status 404, error 'HTTP Error 404: Not Found' (fetched 2026-12-25T01:33:33Z)."
+        },
+        {
+          "ref": "sources/site/network.txt:19-21",
+          "observed": "MX section is empty; no email address on site; TXT only hosting-site=sotaresearch-org."
+        }
+      ],
+      "reproduction": "Run `curl -sSI https://sotaresearch.org/.well-known/security.txt` and `/security.txt`; both return the Firebase 404 page.",
+      "expected": "A valid security.txt with Contact, Expires and Policy fields at /.well-known/security.txt.",
+      "actual": "No file is served at either standard location.",
+      "proposed_fix": "Add `/.well-known/security.txt` with a monitored Contact (for example a GitHub private-vulnerability-reporting URL if enabled), an Expires date within one year, and Scope/Policy fields. A mailto contact requires a working address; no MX is configured.",
+      "acceptance_criteria": [
+        "GET https://sotaresearch.org/.well-known/security.txt returns 200 text/plain with a working Contact field.",
+        "The Contact channel is actually monitored and Expires is in the future."
+      ],
+      "notes": "submit_ready false because choosing a monitored security contact requires maintainer input; there is currently no MX record or published email. Related but distinct from OPS-08 (repo SECURITY.md/issue templates). CR-15/IE-PAR-05 confirmed."
+    },
+    {
+      "temp_id": "SITE-07",
+      "title": "Give inline prose links a non-color visual cue",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "site",
+      "labels": ["accessibility", "site"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "sources/site/assets/site.css:19",
+        "https://sotaresearch.org/assets/pages.css:4",
+        "sources/site/assets/papers.css:85",
+        "sources/site/about.html; sources/site/invitation.html; all 202 /research/<id>/ pages"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-07"],
+      "source_finding_ids": [],
+      "summary": "Inline prose links are not underlined (`a { text-decoration: none }`) and use accent #bad5ff against surrounding text #bac4d4/#e0e4ec — contrast ratios 1.18:1 and 1.17:1. Links are effectively indistinguishable from body text at rest unless hovered, failing WCAG 1.4.1 (use of color).",
+      "impact": "Color-vision-deficient and low-vision readers, and any reader scanning prose without hovering, cannot reliably identify inline links on about/invitation pages and research pages; keyboard users also lack a persistent visual cue.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/site.css:19 (live identical)",
+          "observed": "`a { text-decoration: none }` removes the default underline globally; site.css:7 sets --accent: #bad5ff."
+        },
+        {
+          "ref": "https://sotaresearch.org/assets/pages.css:4,8",
+          "observed": "Line 4: `.notes main a, .notes footer a:last-child, #copyBuild { color: var(--accent) }` with no text-decoration; line 8 body copy color `#bac4d4`."
+        },
+        {
+          "ref": "sources/site/assets/papers.css:85-86 (live identical)",
+          "observed": "`#paperBody :is(a,button,summary) { color: var(--accent) }`; hover turns white at line 86; only hover rules add underline (papers.css:23,97; visits.css:43)."
+        },
+        {
+          "ref": "WCAG contrast calculation",
+          "observed": "#bad5ff vs #bac4d4 = 1.177:1; #bad5ff vs #e0e4ec = 1.173:1; link vs page background #030305 = 13.786:1, so the defect is link-vs-surrounding-text distinguishability, not link-on-background contrast."
+        }
+      ],
+      "reproduction": "Open https://sotaresearch.org/about.html and inspect the inline `catalogue` link; on a research page inspect `formalization notes`/crossrefs. At rest, links have no underline and only a 1.17-1.18:1 luminance difference from surrounding text; hover changes to white/underline.",
+      "expected": "Inline content links have a persistent non-color cue (underline or equivalent) distinguishable without hover.",
+      "actual": "Links rely on a 1.17-1.18:1 color difference and are only underlined on hover.",
+      "proposed_fix": "Apply underline/underline-offset to inline content links only, e.g. `.notes .copy-block a`, `#paperBody a:not(.resources a):not(.declaration)`, `.related-item .jump`, crossrefs; keep navigation/card/icon links as designed. Alternatively give inline links a high-contrast underline or border.",
+      "acceptance_criteria": [
+        "Every inline link inside article/notes prose is visually distinguishable from adjacent text without hover.",
+        "Keyboard focus still shows the existing focus ring (site.css:22).",
+        "Designated navigation, card title and icon links are not unintentionally altered."
+      ],
+      "notes": "Individual link colors still have good contrast against the page background; the defect is specifically link-vs-surrounding-text distinguishability. Live assets match snapshot. Candidate cited pages.css live path, confirmed at line 4. Related accessibility issues SITE-08 (focus indicator) and SITE-11 (heading hierarchy) are separate APG/WCAG defects."
+    },
+    {
+      "temp_id": "SITE-08",
+      "title": "Restore a visible focus indicator on compare columns",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "site",
+      "labels": ["accessibility", "site"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "https://sotaresearch.org/catalogue.html#result=g1-absolute-stability-interval&compare=kalman-discrete-period-three",
+        "sources/site/assets/compare.css:41",
+        "sources/site/assets/compare.js:78-82",
+        "sources/site/assets/site.css:22 (global :focus-visible)"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-08"],
+      "source_finding_ids": [],
+      "summary": "The Compare view's Jump to paper A/B buttons call `column.focus()`, but CSS explicitly removes the outline on `.cmp-column:focus`. Keyboard users who jump to a column see no focus indicator, violating WCAG 2.4.7.",
+      "impact": "Keyboard and low-vision users using the Compare view cannot see where focus moved after activating Jump to paper A/B, making the comparison control disorienting and failing visible-focus expectations.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/compare.js:78-82 (live identical)",
+          "observed": "jump(index) scrolls then calls `column.focus({preventScroll:true})` on the `.cmp-column` section."
+        },
+        {
+          "ref": "sources/site/assets/compare.css:41 (live identical)",
+          "observed": "`.cmp-column:focus { outline: none }` overrides the global `:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }` at site.css:22."
+        },
+        {
+          "ref": "live asset hashes",
+          "observed": "compare.js live hash 48da3cc2... and compare.css live hash 90e16ac182e9640c781908855eb261aff8422b7b49ae6be96d024a2db6fbad95 equal snapshots."
+        }
+      ],
+      "reproduction": "Open the affected catalogue comparison URL; press Tab to the 'Jump to paper A' button and Enter. Focus moves to column A but no focus ring is visible; computed outline is none.",
+      "expected": "The focused column has a visible focus indicator, or focus moves to a focusable heading/link inside it.",
+      "actual": "Outline is removed by `.cmp-column:focus { outline: none }`.",
+      "proposed_fix": "Remove `.cmp-column:focus { outline: none }` or replace it with a visible :focus-visible outline on the column. If programmatic focus on a noninteractive region should not show a ring, focus the column heading (cmp-paper-0/1) instead and style it.",
+      "acceptance_criteria": [
+        "Jump to paper A/B leaves a visible focus ring on the resolved column or heading.",
+        "No regression to the comparison layout or scroll behavior."
+      ],
+      "notes": "Minor; affects the comparison dialog only. Live compare.css/js match the snapshot. Related accessibility issue SITE-07 (link cues) and SITE-11 (heading hierarchy)."
+    },
+    {
+      "temp_id": "SITE-10",
+      "title": "Keep the reader Copy button label from sticking after rapid clicks",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "site",
+      "labels": ["bug", "site"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "https://sotaresearch.org/catalogue.html (reader #share button)",
+        "sources/site/assets/actions.js:16-24",
+        "sources/site/assets/reader.js:99",
+        "sources/site/catalogue.html:129 (button #share with span aria-live)"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-10"],
+      "source_finding_ids": [],
+      "summary": "PaperActions.copy captures `old = btn.textContent` on every call, and the reader passes the `#share` live-region span as btn. Unlike a button, the span is not disabled while 'Copied' is showing; a second click within 1.5s captures the literal 'Copied' and restores it when the timer fires, leaving the label stuck on 'Copied' until the next click.",
+      "impact": "Rapid clicks on a paper's share icon leave the accessible live region reading 'Copied' indefinitely, so screen-reader and sighted users receive a stale confirmation and cannot tell whether a later copy succeeded.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/actions.js:16-24 (live identical)",
+          "observed": "copy(btn,text): `const old=btn.textContent; ... btn.textContent='Copied'; btn.disabled=true; setTimeout(()=>{btn.textContent=old;btn.disabled=false;},1500);`"
+        },
+        {
+          "ref": "sources/site/assets/reader.js:99 (live identical)",
+          "observed": "`el('share').onclick=()=>PaperActions.copy(el('share').lastElementChild,location.href);` passes the span, not the button."
+        },
+        {
+          "ref": "sources/site/catalogue.html:129",
+          "observed": "`<button id=\"share\" aria-label=\"Copy link to paper\" ...><svg ...></svg><span aria-live=\"polite\"></span></button>`; only the span is passed to copy()."
+        },
+        {
+          "ref": "live asset hashes",
+          "observed": "actions.js live hash 00b4bb8b... and reader.js live hash 0b087ed7... equal snapshots."
+        }
+      ],
+      "reproduction": "In a browser where navigator.clipboard.writeText resolves, open a result in the reader and click the share icon twice within 1.5 seconds; wait 2 seconds. The button's span remains 'Copied' instead of returning to its original empty text.",
+      "expected": "After the confirmation timeout, the share control returns to its previous accessible state regardless of how many times it was clicked.",
+      "actual": "Rapid repeated clicks set old to 'Copied', so the final timer restores 'Copied'.",
+      "proposed_fix": "Do not capture the label per call; use one module-level timer per control, clear any pending timeout before scheduling a new one, and store the original label (or pass the actual button element from reader.js and handle the span separately).",
+      "acceptance_criteria": [
+        "Rapid double-clicking share leaves the visible/aria label in the original state after 1.5s.",
+        "Copy failures still fall back to prompt().",
+        "Other copy controls (citation, build commands, fetch) retain their current behavior."
+      ],
+      "notes": "Only the share span is affected because button callers are disabled during the 1.5s window; still reproducible with clipboard permissions. Candidate cited catalogue.html:130-131; actual markup is line 129. Live assets match snapshot."
+    },
+    {
+      "temp_id": "SITE-11",
+      "title": "Use a logical heading hierarchy on static research pages",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "site",
+      "labels": ["accessibility", "site"],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "all 202 /research/<id>/ pages",
+        "https://sotaresearch.org/research/token-sliding-distances/ (1 h1, 8 h3, 0 h2)",
+        "sources/site/assets/publication.js:99",
+        "sources/site/catalogue.html:132 (reader dialog has h2#paperTitle -> h3 sections)"
+      ],
+      "source_candidate_ids": ["FRESH-SITE-FRONTEND-11"],
+      "source_finding_ids": [],
+      "summary": "Static research pages jump from the page `<h1>` directly to section `<h3>` headings with no `<h2>`. Publication.panel emits `<section><h3>...`; this is correct under the reader dialog's `<h2 id=\"paperTitle\">`, but standalone research pages have no h2, so screen-reader navigation skips from level 1 to level 3.",
+      "impact": "Screen-reader users navigating by heading hear an h1 followed by h3 sections with no level-2 landmark; document outline/semantics are inconsistent between the reader dialog and standalone research pages.",
+      "evidence": [
+        {
+          "ref": "live https://sotaresearch.org/research/token-sliding-distances/",
+          "observed": "Heading tags present: 1 `<h1>` (line 45), 8 `<h3>` (starting line 50), 0 `<h2>`."
+        },
+        {
+          "ref": "sources/site/assets/publication.js:99 (live identical)",
+          "observed": "`const section=(title,body,ref='')=>`<section><h3>${esc(title)}${ref}</h3>${body}</section>`;` emits h3 unconditionally."
+        },
+        {
+          "ref": "sources/site/catalogue.html:132",
+          "observed": "Reader dialog contains `<h2 id=\"paperTitle\"></h2>`; in that context h3 section headings are logical."
+        },
+        {
+          "ref": "live asset hash",
+          "observed": "Live publication.js hash a18f2be... equals snapshot."
+        }
+      ],
+      "reproduction": "Fetch any `/research/<id>/` page and list heading tags: h1 is followed by h3 with zero h2. Compare with the reader dialog, which has an h2 title before h3 sections.",
+      "expected": "Standalone research pages have h1 -> h2 -> h3 hierarchy (or an explicit hidden h2 for paper sections); the reader dialog keeps its h2 title -> h3 sections.",
+      "actual": "Static research pages jump from h1 to h3.",
+      "proposed_fix": "Pass a heading-level option to Publication.panel (h2 for static pages, h3 for reader) or add a visually hidden `<h2>`/section headings at h2 in the static template. Ensure CSS matches both levels.",
+      "acceptance_criteria": [
+        "Static /research/<id>/ pages contain an h2 before their h3 sections without visual regression.",
+        "Reader dialog remains h2 title -> h3 sections."
+      ],
+      "notes": "Minor semantic issue; main reading content remains accessible via sections and links. Live research page and publication.js match snapshot. Related accessibility issues SITE-07 and SITE-08."
+    }
+  ],
+  "merged": [],
+  "dropped": [],
+  "validation": {
+    "assigned": 18,
+    "covered_by_issues_or_dropped": 18,
+    "missing": []
+  }
+}

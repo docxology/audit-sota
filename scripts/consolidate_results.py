@@ -289,6 +289,14 @@ def main() -> int:
         "CogSecSkills methods. Static audit only: no local Lean kernel rebuild "
         "was performed per record.",
         "",
+        "> **Red-team errata (2026-12-25):** the 20 chunks and this consolidated "
+        "file retain the original per-result citation-resolution and CI-coverage "
+        "narratives, plus a few schema/severity/CP-reference values discovered by "
+        "the adversarial re-verification. Those stale per-result claims and the "
+        "corrected statuses are documented in [`../ERRATA.md`](../ERRATA.md); "
+        "machine-readable corrections are in `red-team/CORRECTIONS.json`. This "
+        "file is regenerated from the chunks without rewriting all 202 records.",
+        "",
         "## Distribution",
         "",
         "| dimension | counts |",
@@ -317,8 +325,8 @@ def main() -> int:
     material = [
         r
         for r in ordered
-        if norm(r.get("audit_verdict")) in {"material_issues", "minor_issues"}
-        or norm(r.get("severity")) in {"high", "critical"}
+        if norm(r.get("audit_verdict")) in {"material-issues", "minor-issues"}
+        or norm(r.get("severity")) in {"medium", "high", "critical"}
     ]
     for r in material:
         lines.append(

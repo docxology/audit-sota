@@ -1,0 +1,435 @@
+{
+  "reviewer": "verify",
+  "assigned_issue_ids": [
+    "ISSUE-005", "ISSUE-006", "ISSUE-007", "ISSUE-008", "ISSUE-013",
+    "ISSUE-020", "ISSUE-021", "ISSUE-026", "ISSUE-027", "ISSUE-028",
+    "ISSUE-030", "ISSUE-031", "ISSUE-040", "ISSUE-041", "ISSUE-044",
+    "ISSUE-053", "ISSUE-054", "ISSUE-056", "ISSUE-057", "ISSUE-058"
+  ],
+  "reviews": [
+    {
+      "issue_id": "ISSUE-005",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Re-probed the pinned run, run 14, workflow timeout/swap logic, README wording and Statement definitions. All cited facts hold: 13 selected, 12 direct-built (groups 2-5 success), 197 reused, group 1 cancelled at the 350-minute limit after BasePackG5 (5096 s) and no completed BaseH4; README:7/49 overclaim relative to the unproved def Statement for Definition 1 and the k=2 family.",
+      "probes": [
+        "fresh clone /Volumes/GitVault/Local/tmp/sota-live HEAD = fa9259a13ae1a2f902e2bbe50e4909ff180f4154",
+        ".github/workflows/lean.yml:221 -> timeout-minutes: contains(matrix.projects,'problems/exact-query-all-gaps/lean/ExactGapFamilyTwo') && 350 || 300",
+        "jq '.jobs[]|[.name,.conclusion]|@tsv' sources/github/jobs/51438228280.json -> plan success; group 1 cancelled 02:38:52Z->08:28:57Z; groups 2,3,4,5 success",
+        "sources/github/logs/run-51438228280.log:309-310 -> 'Building 13 of 210 Lake projects; reusing 197 verified projects'; 'group 1: problems/exact-query-all-gaps/lean/ExactGapFamilyTwo'",
+        "same log 2639,2667-2669,2690 -> Built BasePackG5 (5096s); Building BaseH4 at 04:13:25Z; 'operation was canceled' at 08:28:53Z; grep over logs shows no 'Built ExactGapFamilyTwo.BaseH4' anywhere",
+        "jq jobs/51434650475.json -> 7b4591f group 1 cancelled 2026-12-23T20:48:19Z->2026-12-24T02:38:26Z (350 min), groups 2-5 success",
+        "problems/exact-query-all-gaps/README.md:7 'Theorems proved here, each checked by the Lean kernel'; :49 'Lean proves every numbered statement'; :53 Definition 1 'as one Lean proposition'",
+        "grep -n 'def Statement' -> ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean:67; ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean:58; lakefile.toml defaultTargets = ['ExactGapFamilyTwo']"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Badge title, HEAD run conclusion, prior green runs, and About/README wording all match. Latest HEAD run fa9259a (51438228280) is cancelled; the e18ec6c success run is plan-only with its build job skipped; the last substantive successes are e7d8a14 (50927171072, all five groups green) at the 197-result tree; About page line 56 says the workflow builds every project.",
+      "probes": [
+        "red-team/live/badge.svg:2 -> <title>Lean checked - failing</title>",
+        "sources/github/workflow_runs.json -> 51438228280 fa9259a push cancelled; 50964215943 e18ec6c success; 50927171072 e7d8a14 success; only one run for fa9259a",
+        "jq jobs/50964215943.json -> 'Discover proof projects' success, 'Build proof projects (group ${{ matrix.group }})' skipped; run-50964215943.log:126 base e7d8a14, :197 'scope: 13 project(s) changed', count=0",
+        "jq jobs/50927171072.json -> all five build groups success 2026-12-21T23:39Z-2026-12-22T00:42Z",
+        "README.md:3 badge links lean.yml?branch=main; README.md:460 describes new/changed builds and reuse; about.html:56 'Our GitHub workflow builds every project'"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Unprotected main, no required checks, no publish gating job, skip-checks trailer on the initial commit, and current release rows on non-green commits all verified. 2 Dec commit dc2042a is 22:01:36Z and its only run is workflow_dispatch 46982714685 at 22:13:24Z; publication-log lines 11-14 match.",
+      "probes": [
+        "sources/github/branches.json -> name 'main', protected false",
+        "sed -n '11,14p' README.md -> 27 November 2026|45; 4 December|50; 11 December|89; 23 December|18 (202)",
+        ".github/workflows/lean.yml:3-6 push/pull_request/workflow_dispatch; jobs are only plan and build (grep '^  [a-z].*:' shows plan/build)",
+        "workflow_runs.json -> 99d5fe0 47459124592 cancelled; 13e636e 48856044837 cancelled (44bdfc0 48864922048 failure; 7ee92fc 48877345746 success); b520eda 50908627515 cancelled; 00d8007 51430986641 failure; fa9259a 51438228280 cancelled",
+        "git show -s --format='%B' dc2042a -> 'skip-checks: true'; commit 2026-12-02T14:01:36-08:00; only run 46982714685 workflow_dispatch 2026-12-02T22:13:24Z"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Workflow has no sorry/axiom/native_decide/independent-checker gate; lean-action checker flags are false; the static scan is clean (0 code sorry/admit/axiom/native_decide/ofReduceBool/unsafe; 44 raw native_decide tokens in comments; 230 #print axioms in 68 files); the only run_cmd covers nine fixed declarations. Framing as a preventive gate rather than observed unsoundness is accurate.",
+      "probes": [
+        ".github/workflows/lean.yml:252-260 -> lean-action build/test/lint 'false', use-mathlib-cache/use-github-cache 'false'; :329-335 lake build only",
+        "sources/github/logs/run-51438228280.log:459-462 -> leanchecker: false; lean4checker: false; nanoda: false; nanoda-allow-sorry: true",
+        "comment/string-stripped scan of problems/**/*.lean -> sorry 0, admit 0, axiom 0, native_decide 0, ofReduceBool 0, unsafe 0; raw text native_decide occurrences 44",
+        "grep -rn '#print axioms' problems --include='*.lean' -> 230 occurrences in 68 files",
+        "problems/unitary-evolution-dilations/lean/UnitaryDilation.lean:12-45 -> single run_cmd over 9 declarations",
+        "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseH4.lean:488-490 -> decide +kernel on fixed H4Fast object"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-013",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Exact counts reproduced: 44 of 202 root READMEs omit `cache get` (18 '## Check the proof', 8 '## Build', 18 other); 57 READMEs overall (44 root + 13 nested); papers.js has 202 commands, 44 without cache get and 158 with; token-sliding-distances README shows only `lake build`; root README instructs cache get then lake build. Affected list covers all 57 files.",
+      "probes": [
+        "python scan problems/*/README.md with 'lake build' and no 'cache get' -> 44; rglob README.md -> 57; nested list has 13 files",
+        "heading breakdown of the 44 -> check 18, build 8, other 18",
+        "python regex on sources/site/assets/papers.js command fields -> 202 total, 44 missing cache get, 158 including cache get",
+        "sed -n '25,40p' problems/token-sliding-distances/README.md -> build block only 'cd lean' / 'lake build'",
+        "sed -n '464,478p' README.md -> example runs 'lake exe cache get' before 'lake build' and says 'To build another result, run the same Lake commands'",
+        "compared issues.json affected paths with the 57-file scan -> 0 missing, all paths exist"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-020",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Workflow disables lean-action caches then manually runs `lake exe cache get`; run log confirms 8,690 file downloads from the Mathlib master blob cache; pinned Mathlib 0df444a Cache/Requests.lean:445-464 downloads by source-derived UInt64 filename with curl and renames without a post-download digest check; no independent checker runs.",
+      "probes": [
+        ".github/workflows/lean.yml:259-260 use-mathlib-cache/use-github-cache false; :296-298 lake exe cache get; lake exe cache clean!",
+        "sources/github/logs/run-51438228280.log:637-638 -> 'Using cache from origin: ... mathlib4'; 'Attempting to download 8690 file(s) ... https://lakecache.blob.core.windows.net/mathlib4-master'",
+        "curl raws.githubusercontent...0df444a.../Cache/Requests.lean nl 445-464 -> downloadFile: let fileName := hash.asLTar; curl --fail --silent -o .part; if exitCode=0 rename partPath path; no digest check",
+        "logs run-51438228280.log:459-462 leanchecker/lean4checker/nanoda false"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-021",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Workflow triggers on pull_request without actor/path limitation, permissions are read-only, GH_TOKEN is exposed to the plan shell, and each build can use up to five parallel 300/350-minute hosted jobs; a same-repo PR can modify the workflow. The draft correctly limits the claim to compute abuse / trust hardening with no secrets.",
+      "probes": [
+        ".github/workflows/lean.yml:3-6 on push/pull_request/workflow_dispatch (no branches/paths); :14-16 permissions contents:read, actions:read",
+        ".github/workflows/lean.yml:39-40 (and :72) GH_TOKEN: ${{ github.token }} in plan shell",
+        ".github/workflows/lean.yml:221 timeout 300/350; :223-225 fail-fast false, max-parallel 5",
+        ".github/workflows/lean.yml:252-335 PR checkout passed to lake build; no secrets referenced (grep 'secrets.' = none)"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-026",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Thrackle README:61 claims every numbered statement is proved, yet row 67 labels Conway's conjecture 'Theorem 1' and points to a def Statement : Prop at Statement.lean:55; actual Theorem 1 is the restriction/pullback/bicyclic result at README:36 and PDF Theorem 1, with its (a)-(c) rows at README:68-70. No other theorem proves Statement.",
+      "probes": [
+        "problems/thrackle-pattern-laws-even-eight/README.md:61 'Lean proves every numbered statement'; :67 row Theorem 1 = Conway's conjecture -> Statement.lean:55 Statement; :68-70 rows Theorem 1(a)-(c)",
+        "README.md:36 -> Theorem 1 restriction/pullback/bicyclic text",
+        "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean:55 def Statement : Prop := forall V [Finite V] (G : SimpleGraph V), Thrackle G -> Nat.card G.edgeSet <= Nat.card V",
+        "grep -rn '\\bStatement\\b' .../lean -> only imports, comments and Statement.lean:55 definition; no theorem proves it",
+        "pdftotext -layout ...pdf -> line 54 'Theorem 1. (a) A thrackle of G restricts ...'"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-027",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Both READMEs display fixed-level theorems (K_6^(2) circulant, K_6^(1) bordered Horn); the linked Statement definitions are existential over r; main proofs return the concrete levels; stronger fixed-level declarations exist (Extras.circulant_mem_parrilo_two, Main.main_explicit). All cited line numbers match.",
+      "probes": [
+        "problems/circulant-copositive-six-parrilo/README.md:16 theorem K_6^(2); :61 some-r wording; :65 links main (some r) and Extras.circulant_mem_parrilo_two (level 2)",
+        "CirculantCopositiveSix/Statement.lean:44-46 def Statement := ... exists r, M in parrilo 6 r; Main.lean:245-249 theorem main : Statement proof returns <2, ...>; Extras.lean:58 circulant_mem_parrilo_two",
+        "problems/bordered-horn-copositive-six-parrilo/README.md:33 theorem K_6^(1); :81-82 table lists main_explicit and main",
+        "BorderedHornSix/Statement.lean:71 def Statement := ... exists r; Main.lean:17 main_explicit proves parrilo 6 1; :33 main := fun b h => <1, main_explicit b h>"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-028",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "All six records show weaker main Statement types than the README theorems, while stronger witness/uniqueness facts exist in auxiliary declarations. Every cited file:line probe matched (kalman, barycenter, switched, almost-periodic, zames-falb, subsampled-gaussian).",
+      "probes": [
+        "kalman README:15-21 gives explicit phi*, orbit, input; Statement.lean:74-81 existentially quantifies phi/x/y/u1; Main.lean:41-46 instantiates phiStar/orbitX/inputStar from Orbit.lean",
+        "barycenter README:11 says x,y,z in (R^18)^3 with distinct points; Statement.lean:44-48 existential d with no injectivity; Lower.lean:113-115 supplies d=18; Points.lean:118,123,128 injectivity lemmas",
+        "switched README:9-11 requires l=2 and l=1; Statement.lean:106-110 existentially quantifies p q l t; Main.lean:437 sysA_minimal, :449 sysA_tail_not_observable, :594 sysB_not_minimal, :600-604 main supplies l=2/l=1",
+        "almost-periodic README:13 'unique z'; Statement.lean:67-74 only exists z; Sanity.lean:140 fixed_unique proves uniqueness separately",
+        "zames-falb README:15 names G(z) and pi/3,2pi/3, weights 1,1/3; Statement.lean:59-61 is only exists d a; Main.lean:24 plantA, :132 twoFreq_A, :258-263 main",
+        "subsampled README:18 states eps*>0, equality at unique crossing, T=1 coincidence; Statement.lean:50-57 Separates/StatementCrossing omit equality/positivity/uniqueness; Main.lean:13 main_crossing, :21 exists_crossing, :26 existsUnique_crossing"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-030",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Inventory hashes only files under problems/; verified map is built wholesale from the base tree; e18ec6c's success run was plan-only (build job skipped) and fa9259a's plan names e18ec6c as base and reuses 197 projects. The protocol-version omission is real and explained conservatively.",
+      "probes": [
+        ".github/workflows/lean.yml:81-111 inventory(ref) uses `git ls-tree -rz ref -- problems` and hashes per-root files; workflow/checker version absent",
+        ".github/workflows/lean.yml:149-160 verified = {inputs: project for project, inputs in inventory(base)} plus history recovery",
+        "sources/github/jobs/50964215943.json -> only build job skipped; run-50964215943.log:197 count=0 (plan-only success)",
+        "sources/github/logs/run-51438228280.log:144 'last verified ancestor on main: e18ec6c...'; :309 'reusing 197 verified projects'"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-031",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Single concurrency group with cancel-in-progress false verified; run 51438228280 created 21:06:59Z but plan started 02:38:30Z (5h31m) immediately after run 14's group 1 ended 02:38:26Z, and the run ended cancelled 08:28:57Z (>11h wall time).",
+      "probes": [
+        ".github/workflows/lean.yml:18-21 concurrency group lean-lake-${{ github.workflow }}-${{ github.ref }}, cancel-in-progress false",
+        "sources/github/workflow_runs.json -> 51438228280 created 2026-12-23T21:06:59Z, updated 2026-12-24T08:28:57Z",
+        "sources/github/jobs/51438228280.json -> plan started 2026-12-24T02:38:30Z (5h31m after creation)",
+        "sources/github/jobs/51434650475.json -> group 1 completed 2026-12-24T02:38:26Z, 4 s before plan start"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-040",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "210 Lake roots; exactly G1Odd and G1Window lack README.md; the shared lean/README.md exists; all 13 other roots in multi-root bundles have per-root READMEs; the reproduction works in this environment (find 0.8.0 supports -printf).",
+      "probes": [
+        "python: roots from problems/**/lean-toolchain = 210; missing README = problems/g1-stability-and-zames-falb/lean/G1Odd, .../G1Window",
+        "multi-root bundles = 7; the 13 non-G1 roots all have README.md",
+        "find problems -name lean-toolchain -printf '%h\\n' -> lists all roots (GNU-style find 0.8.0 present)"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-041",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "All three root READMEs link only a supporting/partial declaration, while the headline declarations exist and match the cited lines: smaller_than_algorithm at SwitchedRealization.lean:8 vs minimum_nonzero/minimum_zero at Minimum.lean:264/273; obstruction_and_bypass at Cycles.lean:332 vs directLift_iff at Direct.lean:194; measuredInterval_iff at IntervalMeasured.lean:133 vs measuredInterval_closure:139/measuredInterval_missing:145 and Closure.lean:39/78.",
+      "probes": [
+        "grep -n 'lean/.*\\.lean#L' for fixed-signal-realization -> only SwitchedRealization.lean#L8; direct-lifts -> only Cycles.lean#L332; exact-mass-closure -> only IntervalMeasured.lean#L133",
+        "problems/fixed-signal-realization/README.md:3-11 headline (1,2,1)/(1,1,1); SwitchedRealization.lean:8 smaller_than_algorithm; Minimum.lean:264 minimum_nonzero, :273 minimum_zero",
+        "problems/direct-lifts-of-flow-moves/README.md:3-7 headline; Cycles.lean:332 obstruction_and_bypass; Direct.lean:194 theorem directLift_iff",
+        "problems/exact-mass-closure/README.md:3-9 headline; IntervalMeasured.lean:133 measuredInterval_iff, :139 measuredInterval_closure, :145 measuredInterval_missing; Closure.lean:39 closure_exactMass, :78 missing_masses"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-044",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "25 lakefiles use v4.33.1 (24 lakefile.toml + isoholonomic-exact-minimum lakefile.lean:12), 185 lakefiles use 0df444a, and all 210 lake-manifest.json files contain 0df444a. Every affected line number in the list matches the fresh clone.",
+      "probes": [
+        "grep -rl 'v4.33.1' problems --include='lakefile.*' -> 25 files; --include='lakefile.lean' -> problems/isoholonomic-exact-minimum/lean/lakefile.lean:12",
+        "grep -rl '0df444a360eaa60ab8c11dca51a86af692955474' problems --include='lakefile.*' -> 185",
+        "ls problems/*/lean/lake-manifest.json problems/*/lean/*/lake-manifest.json | wc -l -> 210; grep -rl 0df444a --include=lake-manifest.json -> 210",
+        "per-file grep -n v4.33.1 matches affected list (line 14/15 TOML, line 12 lean)"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-053",
+      "verdict": "CORRECTED",
+      "confidence": "high",
+      "summary": "Core observations hold: 45 of 202 records have no Statement.lean (44 cache-get records + unitary-evolution-dilations), all 202 have lean/README.md, and G1Odd/G1Window lack local READMEs. However the draft's '165 have at least one' is wrong (202-45 = 157 records; 192 Statement.lean files), its reproduction command `find problems -path '*/lean/Statement.lean'` returns 0 because Statement.lean sits deeper, and the '6 lean READMEs' list is not reproducible by the stated grep. Case-insensitive absence of literature/outside is 13 files; absence of literature/outside/cited/arXiv is 5: binary-rota-basis-ranks-four-five, harmonic-valence-quadratic-pencils, mub-ten-six-parity-classes, pair-mortality-rational-parameters, thrackle-pattern-laws-even-eight. Three of the named six (exact-query-all-gaps, qubit-mub-blocks, spider-path-covers) cite arXiv. The G1 README item duplicates ISSUE-040.",
+      "probes": [
+        "find problems -name 'Statement.lean' | wc -l -> 192; python records scan -> 45 of 202 lack Statement.lean (the 44 root READMEs missing cache get + unitary-evolution-dilations)",
+        "find problems -path '*/lean/Statement.lean' | wc -l -> 0 (reproduction in draft is broken)",
+        "grep -Li 'literature\\|outside' problems/*/lean/README.md (case-insensitive) -> 13 files; grep -Li 'literature\\|outside\\|cited\\|arxiv' -> 5 files",
+        "grep -ni arxiv on exact-query-all-gaps, qubit-mub-blocks, spider-path-covers lean READMEs -> citations present (lines 19/43, 21, 4)",
+        "202 problems/*/lean/README.md exist (0 missing); G1Odd/G1Window still lack local README (ISSUE-040 overlap)"
+      ],
+      "problems": [
+        {
+          "severity": "major",
+          "problem": "Wrong count: '45 records with no Statement.lean; 165 have at least one' sums to 210, but there are 202 records; the correct number with at least one is 157 records (192 Statement.lean files).",
+          "fix": "Change 165 to 157 records / 192 files in Summary, Evidence and affected."
+        },
+        {
+          "severity": "major",
+          "problem": "The reproduction `find problems -path '*/lean/Statement.lean' | wc -l` returns 0, so it cannot support the count.",
+          "fix": "Use `find problems -name 'Statement.lean' | wc -l` (192) and a record-level check for the 45 missing."
+        },
+        {
+          "severity": "major",
+          "problem": "The '6 lean READMEs lacking literature/outside wording' list is not reproducible by the stated grep. Literal grep -L returns 16 files; case-insensitive literature/outside returns 13; adding cited/arxiv returns 5. The named six include three files that cite arXiv and omit multiple files that lack both terms.",
+          "fix": "State the exact grep and its result: 13 lean READMEs lack both literature and outside (list them); 5 also lack cited/arXiv. Or drop the lexical count in favor of naming the missing-section criterion."
+        },
+        {
+          "severity": "minor",
+          "problem": "The G1Odd/G1Window missing-README component duplicates ISSUE-040.",
+          "fix": "Cross-reference ISSUE-040 in affected/notes and keep this issue focused on Statement.lean and literature notes (or fold it if maintainers prefer)."
+        }
+      ],
+      "required_fixes": [
+        "Correct 165 records -> 157 records (192 Statement.lean files).",
+        "Fix the reproduction find command to match nested Statement.lean files.",
+        "Replace the unverifiable 6-file literature list with reproducible grep output (13 lack literature/outside; 5 lack literature/outside/cited/arXiv), or state the exact criterion that selects the 6.",
+        "Cross-reference ISSUE-040 for the G1 README omission; keep submit_ready false."
+      ],
+      "corrected_fields": {
+        "title": "Document or uniformize Statement.lean, per-root notes and literature sections across Lean projects",
+        "severity": "minor",
+        "priority": "P3",
+        "submit_ready": false,
+        "labels": ["documentation", "verification"],
+        "affected": [
+          "45 records with no Statement.lean (44 records whose root README omits cache get plus unitary-evolution-dilations); full ids in data/statement_faithfulness.json and candidate affected",
+          "problems/g1-stability-and-zames-falb/lean/G1Odd (no local README.md; see ISSUE-040)",
+          "problems/g1-stability-and-zames-falb/lean/G1Window (no local README.md; see ISSUE-040)",
+          "13 lean READMEs with no literature/outside wording: qubit-mub-blocks, lieb-thirring-sum-three, pair-mortality-rational-parameters, harmonic-valence-quadratic-pencils, mub-ten-six-parity-classes, thrackle-pattern-laws-even-eight, root-lines-grothendieck, tree-slides-not-quadratic, sector-two-by-two-constant, spider-path-covers, binary-rota-basis-ranks-four-five, exact-query-all-gaps, sector-three-by-three-excess",
+          "5 lean READMEs also lacking any cited/arXiv mention: binary-rota-basis-ranks-four-five, harmonic-valence-quadratic-pencils, mub-ten-six-parity-classes, pair-mortality-rational-parameters, thrackle-pattern-laws-even-eight"
+        ],
+        "summary": "Formalization entry points and notes are non-uniform across the 210 Lake roots. 45 of the 202 records have no file named Statement.lean (the 44 records whose root README omits cache get plus unitary-evolution-dilations); the other 157 records contain 192 Statement.lean files. All 202 records do have lean/README.md, but the multi-root projects G1Odd and G1Window in g1-stability-and-zames-falb have no local README (also tracked in ISSUE-040), and 13 lean/README.md files contain no literature or outside-Lean discussion (5 also lack any cited/arXiv mention), despite the root README claim that each project's notes identify literature-supplied arguments.",
+        "impact": "Readers and verifiers cannot assume a Statement.lean entry point or per-root notes, and the root README overstates uniformity of literature notes. There are no broken links; this is a convention and documentation consistency issue.",
+        "evidence": [
+          "Record walk over problems/** for Statement.lean -> 45 of 202 records have none (44 cache-get records + unitary-evolution-dilations); 157 records contain 192 Statement.lean files; none of the 45 READMEs references Statement.lean (0 hits).",
+          "problems/g1-stability-and-zames-falb/lean -> G1Odd and G1Window contain no local README.md; parent lean/README.md mentions both roots (also ISSUE-040).",
+          "README.md:460 -> 'Each project's formalization notes map the mathematical claims to Lean declarations and identify arguments supplied in the paper or taken from the literature.'",
+          "grep -Li 'literature\\|outside' problems/*/lean/README.md (case-insensitive) -> 13 lean READMEs; adding cited/arxiv leaves 5: binary-rota-basis-ranks-four-five, harmonic-valence-quadratic-pencils, mub-ten-six-parity-classes, pair-mortality-rational-parameters, thrackle-pattern-laws-even-eight. Note the candidate's 6-name list is not reproducible by one grep: exact-query-all-gaps, qubit-mub-blocks and spider-path-covers cite arXiv.",
+          "all 202 problems/<id>/lean/README.md exist; 40 internal links resolve and all Lean anchors are in range."
+        ],
+        "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && find problems -name 'Statement.lean' | wc -l && python3 -c \"from pathlib import Path; ps=[p for p in Path('problems').iterdir() if p.is_dir()]; print(len(ps), sum(1 for p in ps if not list(p.rglob('Statement.lean'))))\" && grep -Li 'literature\\|outside' problems/*/lean/README.md && grep -Li 'literature\\|outside\\|cited\\|arxiv' problems/*/lean/README.md",
+        "expected": "The root README describes the tolerated Lean layouts (direct declarations without Statement.lean; package-level notes covering multiple roots), or the projects are made uniform; each lean README identifies source/literature arguments as claimed.",
+        "actual": "Readers cannot assume a Statement.lean entry point or per-root notes; 13 lean notes do not name literature/outside arguments as the root README states (5 do not mention cited/arXiv either).",
+        "proposed_fix": "Document the accepted Lean layouts and where per-root notes live (including G1Odd/G1Window, referencing ISSUE-040), add an 'Outside Lean/literature' paragraph to the 13 lean READMEs (or at least the 5 with no citations), or soften the root README claim. Optionally add Statement.lean proxies for the 45 direct-declaration records.",
+        "acceptance_criteria": [
+          "Root README describes the actual Statement.lean and per-root notes layout.",
+          "Each of the 13 (or documented subset) lean READMEs identifies source/literature arguments or the README claim is amended.",
+          "The multi-root G1Odd/G1Window notes location is explicit (coordinated with ISSUE-040)."
+        ],
+        "notes": "No broken links or missing package-level notes. submit_ready=false because treating absence of Statement.lean as a defect is a convention choice; counts are reproducible except the corrected literature list. Overlaps ISSUE-040 (G1 READMEs) and ISSUE-026 (thrackle Statement) at the record level. The 45-record list is enumerated in FRESH-CATALOGUE-DOCS-13 and data/statement_faithfulness.json."
+      },
+      "merge_into": null,
+      "final_recommendation": "revise"
+    },
+    {
+      "issue_id": "ISSUE-054",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "All counts reproduced exactly: 282 longLine suppressions in 74 files, 444 linter-false occurrences in 121 files, 442 maxHeartbeats in 134 files, 10 files at >=20,000,000 (BaseH4 40,000,000); top linter labels match (longLine 282, unusedDecidableInType 46, unusedFintypeInType 38, openClassical 31, unusedSectionVars 19); 208 TOML lakefiles set weak.linter options and the 2 lakefile.lean projects do not.",
+      "probes": [
+        "grep -rn 'linter\\.style\\.longLine false' problems --include='*.lean' -> 282; files 74",
+        "grep -rnE 'linter\\.[A-Za-z0-9_.]+ false' -> 444; files 121; uniq top labels match draft",
+        "grep -rn 'set_option maxHeartbeats' -> 442; files 134; >=20M -> 10 files",
+        "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseH4.lean:487-488 -> maxRecDepth 100000 / maxHeartbeats 40000000",
+        "problems/borcea-one-variance-degree-four/lean/BorceaDegreeFour/CertL.lean:31 -> set_option linter.style.longLine false in",
+        "grep -rl weak.linter.mathlibStandardSet --include=lakefile.toml -> 208; unitary-evolution-dilations and isoholonomic-exact-minimum lakefile.lean -> 0 weak.linter"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-056",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "finished_projects queries only status=failure and requires conclusion == failure, so cancelled runs are invisible; run 14 (7b4591f) was cancelled with groups 2-5 success while run 15's plan (13 selected / 197 reused) shows no recovery of those groups; history analysis also notes 7 projects rebuilt. The draft labels the rebuild count as inference, appropriately.",
+      "probes": [
+        ".github/workflows/lean.yml:127-147 -> runs=api('workflows/lean.yml/runs?event=push&status=failure'); requires run['conclusion']=='failure'; unpaginated; no cancelled query",
+        "sources/github/jobs/51434650475.json -> group 1 cancelled; groups 2-5 success; run conclusion cancelled",
+        "data/github_history_analysis.json run 14 -> selected 8, reused 191; GH-08 entry notes run 51438228280 rebuilt 7 projects that succeeded at run 14 (inference)",
+        "sources/github/logs/run-51438228280.log:309 -> selected 13, reused 197, no recovery citation of 7b4591f"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-057",
+      "verdict": "CONFIRMED",
+      "confidence": "medium",
+      "summary": "Static facts fully reproduced: 10 de-facto lean_lib targets with no explicit roots/globs in 9 lakefiles point to missing top-level Name.lean files; all listed line numbers match; defaultTargets is always a different existing library, so default builds hide the issue. Behavioral Lake target-mode message comes from the candidate's local Lake 4.35 reproduction, not re-run here.",
+      "probes": [
+        "tomllib walk of all problems/**/lakefile.toml lean_lib entries with no roots/globs and missing <Name>.lean -> 10 targets across 9 files (bipyramid, G1Odd, G1Window, PairMortalityFinite x2, PairMortalityOrbit, qubit-mub, subsampled, thrackle, two-column)",
+        "grep -n name= in each lakefile matches the affected line numbers (21/24)",
+        "defaultTargets in all 9 lakefiles is a different existing library (BipyramidFuglede, G1OddZamesFalb, G1Window, PairMortalityFinite, PairMortalityOrbit, QubitMubBlocks, SubsampledGaussian, ConwayThrackle, TwoColumnEquality)",
+        "G1Window/G1AbsExact.lean exists (the issue notes it); only G1AbsStability root is missing"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    },
+    {
+      "issue_id": "ISSUE-058",
+      "verdict": "CONFIRMED",
+      "confidence": "high",
+      "summary": "Workflow still contains the two deleted G1 paths in the swap condition and largest_modules keys, the exact-string timeout condition, and e18ec6c deleted those two project directories; both paths are absent in the current clone and G1Window is the current consolidated root.",
+      "probes": [
+        ".github/workflows/lean.yml:241-242 swap contains problems/g1-absolute-stability-exact/lean and problems/g1-window-hierarchy-reaches-margin/lean",
+        ".github/workflows/lean.yml:289-290 largest_modules has keys g1-absolute-stability-exact and g1-window-hierarchy-reaches-margin; :281 current key G1Window",
+        ".github/workflows/lean.yml:221 exact-string ExactGapFamilyTwo timeout selection",
+        "test -e problems/g1-absolute-stability-exact/lean -> absent; test -e problems/g1-window-hierarchy-reaches-margin/lean -> absent",
+        "git show --name-status e18ec6c | grep '^D.*g1-' -> deletes both old bundles; current problems/g1-stability-and-zames-falb/lean has G1Odd and G1Window"
+      ],
+      "problems": [],
+      "required_fixes": [],
+      "corrected_fields": {},
+      "merge_into": null,
+      "final_recommendation": "approve"
+    }
+  ],
+  "overall_notes": "Re-probed all 20 assigned issues against the fresh clone at fa9259a13ae1a2f902e2bbe50e4909ff180f4154 and the frozen sources/github snapshots, live badge and site capture. 19 are CONFIRMED as drafted; ISSUE-053 needs factual/reproduction corrections (Statement.lean record count 165 -> 157, broken find -path command, non-reproducible 6-file literature list, and an overlap with ISSUE-040). No duplicates requiring merge were found among the assigned issues; overlapping issues (005/006/008/020/030/031/056; 026/053; 027/028; 040/053; 044/054) are already cross-noted or should be cross-noted in the ISSUE-053 revision. No intent accusations, PII or secrets found. No omitted material related defect identified beyond the corrected facts.",
+  "coverage": {
+    "assigned": 20,
+    "reviewed": 20,
+    "confirmed": 19,
+    "corrected": 1,
+    "refuted": 0,
+    "hold": 0,
+    "merge": 0
+  }
+}
