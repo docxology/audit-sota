@@ -1,0 +1,565 @@
+{
+  "id": "bcmp-k5-binary-simulation",
+  "title": "Finitely branching prioritized games on the binary tree with the same states, priorities and memory",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "Every prioritized game on a tree with finitely many directions has a game on the binary tree with the same states and the same priorities, winning sets pulled back along a continuous decoding of branches, and the same winning memory sets for each player. Each move becomes a block of binary moves whose inner edges carry the least priority and keep the state; applied to the game $`G_s`$ of Bojańczyk, Casares, Manthe and Parys, this gives their Proposition 41 on the binary tree: a three-priority Borel game with $`2s+1`$ states, $`W_1`$ full and $`W_2`$ empty that Eve wins with $`s+1`$ memory states and not with $`s`$.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/bcmp-k5-binary-simulation/",
+  "paths": {
+    "readme": "problems/bcmp-k5-binary-simulation/README.md",
+    "research_pdf": "problems/bcmp-k5-binary-simulation/bcmp-k5-binary-simulation.pdf",
+    "guide_pdf": "problems/bcmp-k5-binary-simulation/GUIDE.pdf",
+    "lean_dir": "problems/bcmp-k5-binary-simulation/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/bcmp-k5-binary-simulation/README.md",
+      "exists": true,
+      "bytes": 7059,
+      "sha256": "a0716caa11c8c6efd1bd849c60971e96016da9e3fe1f27f34e7fc0a959711c40",
+      "git_blob_sha": "17e8f4c5976d934ae90b5026b1b5ae7460c8dbb4"
+    },
+    "research_pdf": {
+      "path": "problems/bcmp-k5-binary-simulation/bcmp-k5-binary-simulation.pdf",
+      "exists": true,
+      "bytes": 373087,
+      "sha256": "7ea47e7739139fd27b1b39bcc361b4d3feb5d06cb4cd91bd23061e2ac92e3180",
+      "git_blob_sha": "51d61066a7c547f74202c52a93a05748cdc2e78f"
+    },
+    "guide_pdf": {
+      "path": "problems/bcmp-k5-binary-simulation/GUIDE.pdf",
+      "exists": true,
+      "bytes": 100549,
+      "sha256": "c4040288d6fea70f0226dd87b60d1c88a035f1af8201ce2b7d71e536ccfedf2b",
+      "git_blob_sha": "d5e4055eb5fe0a926c37c08c797f5abffbad2bb7"
+    },
+    "lean_dir": {
+      "path": "problems/bcmp-k5-binary-simulation/lean",
+      "exists": true,
+      "entries": 24
+    }
+  },
+  "readme_text": "# Finitely branching prioritized games on the binary tree with the same states, priorities and memory\n\nWe prove, in a precise form stated by us, that every prioritized game on a tree with finitely many directions has a game on the binary tree with the same states and priorities, winning sets pulled back along a continuous decoding of branches, and the same winning memories for both players, and with it Proposition 41 of Bojańczyk, Casares, Manthe and Parys on the binary tree: for every $`s`$ there is a prioritized Borel game on the binary tree with three priorities, $`2s+1`$ states, $`W_1`$ full and $`W_2`$ empty that Eve wins with $`s+1`$ memory states and with no memory of at most $`s`$ states. The authors state without proof that finitely branching games \"can be simulated by prioritized Borel games over the binary tree, in a way that adds neither priorities nor states\"; we prove it, in this form, for the memory of either player. They state Proposition 41 with their game $`G_s`$ on a tree of branching $`2s`$; their ancillary Lean files transfer the memory bounds to a binary encoding whose number of states grows. [Source paper: Section 5.3 and Proposition 41](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nA prioritized game with $`k`$ priorities on a tree with a finite set $`D`$ of directions is played on positions $`(u,q)`$ of a node $`u\\in D^*`$ and a state $`q\\in Q`$; every edge moves to a child and carries a priority in $`\\{1,\\dots,k\\}`$, and Eve wins a play when its branch lies in $`W_i`$ for the largest priority $`i`$ occurring infinitely often. A strategy with memory $`M`$ updates $`M`$ on every edge of both players and chooses an edge from the memory and the position.\n\n**Theorem (binary simulation).** For every finite set $`D`$, every set $`Q`$, finite or not, every $`k`$ and every prioritized game $`G`$ on $`D^*\\times Q`$ with $`k`$ priorities, there are a prioritized game $`G'`$ on $`\\{0,1\\}^*\\times Q`$ with $`k`$ priorities and a continuous map $`\\mathrm{dec}\\colon\\{0,1\\}^\\omega\\to D^\\omega`$ such that $`W'_i=\\mathrm{dec}^{-1}(W_i)`$ for every $`i`$ and, for both players $`P`$ and every set $`M`$, $`P`$ wins $`G`$ with memory $`M`$ if and only if $`P`$ wins $`G'`$ with memory $`M`$.\n\n**Theorem (Proposition 41 on the binary tree).** For every $`s\\in\\mathbb N`$ there are a finite set $`Q`$ with $`2s+1`$ elements and a prioritized Borel game on $`\\{0,1\\}^*\\times Q`$ with three priorities, $`W_1=\\{0,1\\}^\\omega`$ and $`W_2=\\emptyset`$, which Eve wins with memory $`\\{0,\\dots,s\\}`$ and, for every finite $`M`$ with $`|M|\\le s`$, does not win with memory $`M`$.\n\nSo the binary game keeps the set of states and the number of priorities, and, because $`\\mathrm{dec}`$ is continuous, it keeps Borel sets, the full set and the empty set. As a consequence, every $`c`$ such that, for every $`n`$, in every game of the class (binary tree, three priorities, at most $`n`$ states, Borel sets, $`W_1`$ full, $`W_2`$ empty) that Eve wins she wins with at most $`c(n)`$ memory states, satisfies $`c(2s+1)\\ge s+1`$; for $`s=1`$, $`c(3)\\ge2`$.\n\n## The construction\n\n- **Block codes.** Fix an injective code $`c\\colon D\\to\\{0,1\\}^b`$ with $`b=\\max(1,\\lceil\\log_2|D|\\rceil)`$. A node $`u=d_1\\cdots d_n`$ becomes the binary word $`c(d_1)\\cdots c(d_n)`$; a branch is decoded block by block, an unused block decoding to a fixed direction, so $`\\mathrm{dec}`$ is continuous and inverts the encoding.\n- **The binary game.** At a binary node made of the code of $`u`$ followed by a partial block $`P`$, the state $`q`$ moves by one bit $`x`$ when $`Px`$ begins the code of a direction $`d`$ available at $`(u,q)`$ in $`G`$. Inside a block the edge has priority $`1`$ and keeps the state; the last bit of the block carries the priority and the target state of the edge of $`G`$. Owners are those of $`(u,q)`$. A block of $`b`$ binary edges has $`b-1`$ intermediate levels, as in the source's sentence.\n- **Blocks are edges.** Any $`b`$ consecutive binary edges from the start of a block are the block of exactly one edge of $`G`$, so binary plays are encodings of plays of $`G`$. The branch decodes to the branch of $`G`$, and the largest priority seen infinitely often is the same, since the inserted edges have the least priority $`1`$; so each player wins a play exactly when they win its encoding.\n- **Memory both ways.** A strategy of $`G`$ with memory $`M`$ lifts to the binary game by updating only at the last edge of a block and spelling out the chosen direction bit by bit; a binary strategy with memory $`M`$ drops to $`G`$ by composing its updates along a block and following it through the block. Both keep the same $`M`$.\n- **Proposition 41.** Applied to the game $`G_s`$ of the source, on the tree of branching $`2s`$ with $`2s+1`$ states, in which Eve needs exactly $`s+1`$ memory states (a companion result of this collection), the simulation gives the binary game; for $`s=0`$ a one-state game does it.\n\nFor example, with four directions and the code, chosen here for illustration, $`c_1\\mapsto00`$, $`c_2\\mapsto01`$, $`c_3\\mapsto10`$, $`c_4\\mapsto11`$, Adam's request of level $`2`$ in $`G_2`$, priority $`1`$ and direction $`c_3`$ into $`p_2`$, becomes the bit $`1`$ with priority $`1`$ in state $`\\hat q`$ and then the bit $`0`$ with priority $`1`$ into $`p_2`$.\n\n## Formal verification\n\nLean proves both theorems as stated, for every finite $`D`$, every type of states and every $`k`$, together with every lemma of the construction: the code and the continuity of the decoding, the block lemma, the correspondence of plays, branches and winners, the transfer of strategies with memory in both directions, the preservation of Borel sets, the bound $`c(2s+1)\\ge s+1`$ and its case $`c(3)\\ge2`$. The theorem on $`G_s`$ is the main theorem of a companion result whose Lean modules are copied into the project and proved there. Cited from the source and outside Lean: the wording of Definition 18, Conjecture 19, the sentence of its Section 5.3 on the simulation, Proposition 41 with the game $`G_s`$ and Lemma 42, and two sentences of its ancillary comparison of paper and formalization. Read from the source: \"simulated\" by its use, the transfer of memory bounds, and \"adds neither priorities nor states\" as the same set of states and the same number of priorities.\n\n[Binary simulation and Proposition 41 on the binary tree](lean/BCMPK5/Main.lean#L46 \"BCMPK5.main\") · [The binary simulation](lean/BCMPK5/Main.lean#L25 \"BCMPK5.binarySimulation\") · [Same winning memories in G and its binary game](lean/BCMPK5/Memory.lean#L378 \"BCMPK5.winsWithMemory_bin_iff\") · [Proposition 41 on the binary tree](lean/BCMPK5/Main.lean#L34 \"BCMPK5.prop41Binary\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k5-binary-simulation.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK5`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7052,
+  "readme_lines": 41,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Finitely branching prioritized games on the binary tree with the same states, priorities and memory",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "The construction",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 25
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 33
+    }
+  ],
+  "sections": {
+    "Finitely branching prioritized games on the binary tree with the same states, priorities and memory": {
+      "level": 1,
+      "line": 1,
+      "chars": 6948,
+      "text": "We prove, in a precise form stated by us, that every prioritized game on a tree with finitely many directions has a game on the binary tree with the same states and priorities, winning sets pulled back along a continuous decoding of branches, and the same winning memories for both players, and with it Proposition 41 of Bojańczyk, Casares, Manthe and Parys on the binary tree: for every $`s`$ there is a prioritized Borel game on the binary tree with three priorities, $`2s+1`$ states, $`W_1`$ full and $`W_2`$ empty that Eve wins with $`s+1`$ memory states and with no memory of at most $`s`$ states. The authors state without proof that finitely branching games \"can be simulated by prioritized Borel games over the binary tree, in a way that adds neither priorities nor states\"; we prove it, in this form, for the memory of either player. They state Proposition 41 with their game $`G_s`$ on a tree of branching $`2s`$; their ancillary Lean files transfer the memory bounds to a binary encoding whose number of states grows. [Source paper: Section 5.3 and Proposition 41](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nA prioritized game with $`k`$ priorities on a tree with a finite set $`D`$ of directions is played on positions $`(u,q)`$ of a node $`u\\in D^*`$ and a state $`q\\in Q`$; every edge moves to a child and carries a priority in $`\\{1,\\dots,k\\}`$, and Eve wins a play when its branch lies in $`W_i`$ for the largest priority $`i`$ occurring infinitely often. A strategy with memory $`M`$ updates $`M`$ on every edge of both players and chooses an edge from the memory and the position.\n\n**Theorem (binary simulation).** For every finite set $`D`$, every set $`Q`$, finite or not, every $`k`$ and every prioritized game $`G`$ on $`D^*\\times Q`$ with $`k`$ priorities, there are a prioritized game $`G'`$ on $`\\{0,1\\}^*\\times Q`$ with $`k`$ priorities and a continuous map $`\\mathrm{dec}\\colon\\{0,1\\}^\\omega\\to D^\\omega`$ such that $`W'_i=\\mathrm{dec}^{-1}(W_i)`$ for every $`i`$ and, for both players $`P`$ and every set $`M`$, $`P`$ wins $`G`$ with memory $`M`$ if and only if $`P`$ wins $`G'`$ with memory $`M`$.\n\n**Theorem (Proposition 41 on the binary tree).** For every $`s\\in\\mathbb N`$ there are a finite set $`Q`$ with $`2s+1`$ elements and a prioritized Borel game on $`\\{0,1\\}^*\\times Q`$ with three priorities, $`W_1=\\{0,1\\}^\\omega`$ and $`W_2=\\emptyset`$, which Eve wins with memory $`\\{0,\\dots,s\\}`$ and, for every finite $`M`$ with $`|M|\\le s`$, does not win with memory $`M`$.\n\nSo the binary game keeps the set of states and the number of priorities, and, because $`\\mathrm{dec}`$ is continuous, it keeps Borel sets, the full set and the empty set. As a consequence, every $`c`$ such that, for every $`n`$, in every game of the class (binary tree, three priorities, at most $`n`$ states, Borel sets, $`W_1`$ full, $`W_2`$ empty) that Eve wins she wins with at most $`c(n)`$ memory states, satisfies $`c(2s+1)\\ge s+1`$; for $`s=1`$, $`c(3)\\ge2`$.\n\n## The construction\n\n- **Block codes.** Fix an injective code $`c\\colon D\\to\\{0,1\\}^b`$ with $`b=\\max(1,\\lceil\\log_2|D|\\rceil)`$. A node $`u=d_1\\cdots d_n`$ becomes the binary word $`c(d_1)\\cdots c(d_n)`$; a branch is decoded block by block, an unused block decoding to a fixed direction, so $`\\mathrm{dec}`$ is continuous and inverts the encoding.\n- **The binary game.** At a binary node made of the code of $`u`$ followed by a partial block $`P`$, the state $`q`$ moves by one bit $`x`$ when $`Px`$ begins the code of a direction $`d`$ available at $`(u,q)`$ in $`G`$. Inside a block the edge has priority $`1`$ and keeps the state; the last bit of the block carries the priority and the target state of the edge of $`G`$. Owners are those of $`(u,q)`$. A block of $`b`$ binary edges has $`b-1`$ intermediate levels, as in the source's sentence.\n- **Blocks are edges.** Any $`b`$ consecutive binary edges from the start of a block are the block of exactly one edge of $`G`$, so binary plays are encodings of plays of $`G`$. The branch decodes to the branch of $`G`$, and the largest priority seen infinitely often is the same, since the inserted edges have the least priority $`1`$; so each player wins a play exactly when they win its encoding.\n- **Memory both ways.** A strategy of $`G`$ with memory $`M`$ lifts to the binary game by updating only at the last edge of a block and spelling out the chosen direction bit by bit; a binary strategy with memory $`M`$ drops to $`G`$ by composing its updates along a block and following it through the block. Both keep the same $`M`$.\n- **Proposition 41.** Applied to the game $`G_s`$ of the source, on the tree of branching $`2s`$ with $`2s+1`$ states, in which Eve needs exactly $`s+1`$ memory states (a companion result of this collection), the simulation gives the binary game; for $`s=0`$ a one-state game does it.\n\nFor example, with four directions and the code, chosen here for illustration, $`c_1\\mapsto00`$, $`c_2\\mapsto01`$, $`c_3\\mapsto10`$, $`c_4\\mapsto11`$, Adam's request of level $`2`$ in $`G_2`$, priority $`1`$ and direction $`c_3`$ into $`p_2`$, becomes the bit $`1`$ with priority $`1`$ in state $`\\hat q`$ and then the bit $`0`$ with priority $`1`$ into $`p_2`$.\n\n## Formal verification\n\nLean proves both theorems as stated, for every finite $`D`$, every type of states and every $`k`$, together with every lemma of the construction: the code and the continuity of the decoding, the block lemma, the correspondence of plays, branches and winners, the transfer of strategies with memory in both directions, the preservation of Borel sets, the bound $`c(2s+1)\\ge s+1`$ and its case $`c(3)\\ge2`$. The theorem on $`G_s`$ is the main theorem of a companion result whose Lean modules are copied into the project and proved there. Cited from the source and outside Lean: the wording of Definition 18, Conjecture 19, the sentence of its Section 5.3 on the simulation, Proposition 41 with the game $`G_s`$ and Lemma 42, and two sentences of its ancillary comparison of paper and formalization. Read from the source: \"simulated\" by its use, the transfer of memory bounds, and \"adds neither priorities nor states\" as the same set of states and the same number of priorities.\n\n[Binary simulation and Proposition 41 on the binary tree](lean/BCMPK5/Main.lean#L46 \"BCMPK5.main\") · [The binary simulation](lean/BCMPK5/Main.lean#L25 \"BCMPK5.binarySimulation\") · [Same winning memories in G and its binary game](lean/BCMPK5/Memory.lean#L378 \"BCMPK5.winsWithMemory_bin_iff\") · [Proposition 41 on the binary tree](lean/BCMPK5/Main.lean#L34 \"BCMPK5.prop41Binary\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k5-binary-simulation.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK5`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1853,
+      "text": "A prioritized game with $`k`$ priorities on a tree with a finite set $`D`$ of directions is played on positions $`(u,q)`$ of a node $`u\\in D^*`$ and a state $`q\\in Q`$; every edge moves to a child and carries a priority in $`\\{1,\\dots,k\\}`$, and Eve wins a play when its branch lies in $`W_i`$ for the largest priority $`i`$ occurring infinitely often. A strategy with memory $`M`$ updates $`M`$ on every edge of both players and chooses an edge from the memory and the position.\n\n**Theorem (binary simulation).** For every finite set $`D`$, every set $`Q`$, finite or not, every $`k`$ and every prioritized game $`G`$ on $`D^*\\times Q`$ with $`k`$ priorities, there are a prioritized game $`G'`$ on $`\\{0,1\\}^*\\times Q`$ with $`k`$ priorities and a continuous map $`\\mathrm{dec}\\colon\\{0,1\\}^\\omega\\to D^\\omega`$ such that $`W'_i=\\mathrm{dec}^{-1}(W_i)`$ for every $`i`$ and, for both players $`P`$ and every set $`M`$, $`P`$ wins $`G`$ with memory $`M`$ if and only if $`P`$ wins $`G'`$ with memory $`M`$.\n\n**Theorem (Proposition 41 on the binary tree).** For every $`s\\in\\mathbb N`$ there are a finite set $`Q`$ with $`2s+1`$ elements and a prioritized Borel game on $`\\{0,1\\}^*\\times Q`$ with three priorities, $`W_1=\\{0,1\\}^\\omega`$ and $`W_2=\\emptyset`$, which Eve wins with memory $`\\{0,\\dots,s\\}`$ and, for every finite $`M`$ with $`|M|\\le s`$, does not win with memory $`M`$.\n\nSo the binary game keeps the set of states and the number of priorities, and, because $`\\mathrm{dec}`$ is continuous, it keeps Borel sets, the full set and the empty set. As a consequence, every $`c`$ such that, for every $`n`$, in every game of the class (binary tree, three priorities, at most $`n`$ states, Borel sets, $`W_1`$ full, $`W_2`$ empty) that Eve wins she wins with at most $`c(n)`$ memory states, satisfies $`c(2s+1)\\ge s+1`$; for $`s=1`$, $`c(3)\\ge2`$."
+    },
+    "The construction": {
+      "level": 2,
+      "line": 15,
+      "chars": 2208,
+      "text": "- **Block codes.** Fix an injective code $`c\\colon D\\to\\{0,1\\}^b`$ with $`b=\\max(1,\\lceil\\log_2|D|\\rceil)`$. A node $`u=d_1\\cdots d_n`$ becomes the binary word $`c(d_1)\\cdots c(d_n)`$; a branch is decoded block by block, an unused block decoding to a fixed direction, so $`\\mathrm{dec}`$ is continuous and inverts the encoding.\n- **The binary game.** At a binary node made of the code of $`u`$ followed by a partial block $`P`$, the state $`q`$ moves by one bit $`x`$ when $`Px`$ begins the code of a direction $`d`$ available at $`(u,q)`$ in $`G`$. Inside a block the edge has priority $`1`$ and keeps the state; the last bit of the block carries the priority and the target state of the edge of $`G`$. Owners are those of $`(u,q)`$. A block of $`b`$ binary edges has $`b-1`$ intermediate levels, as in the source's sentence.\n- **Blocks are edges.** Any $`b`$ consecutive binary edges from the start of a block are the block of exactly one edge of $`G`$, so binary plays are encodings of plays of $`G`$. The branch decodes to the branch of $`G`$, and the largest priority seen infinitely often is the same, since the inserted edges have the least priority $`1`$; so each player wins a play exactly when they win its encoding.\n- **Memory both ways.** A strategy of $`G`$ with memory $`M`$ lifts to the binary game by updating only at the last edge of a block and spelling out the chosen direction bit by bit; a binary strategy with memory $`M`$ drops to $`G`$ by composing its updates along a block and following it through the block. Both keep the same $`M`$.\n- **Proposition 41.** Applied to the game $`G_s`$ of the source, on the tree of branching $`2s`$ with $`2s+1`$ states, in which Eve needs exactly $`s+1`$ memory states (a companion result of this collection), the simulation gives the binary game; for $`s=0`$ a one-state game does it.\n\nFor example, with four directions and the code, chosen here for illustration, $`c_1\\mapsto00`$, $`c_2\\mapsto01`$, $`c_3\\mapsto10`$, $`c_4\\mapsto11`$, Adam's request of level $`2`$ in $`G_2`$, priority $`1`$ and direction $`c_3`$ into $`p_2`$, becomes the bit $`1`$ with priority $`1`$ in state $`\\hat q`$ and then the bit $`0`$ with priority $`1`$ into $`p_2`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 25,
+      "chars": 1487,
+      "text": "Lean proves both theorems as stated, for every finite $`D`$, every type of states and every $`k`$, together with every lemma of the construction: the code and the continuity of the decoding, the block lemma, the correspondence of plays, branches and winners, the transfer of strategies with memory in both directions, the preservation of Borel sets, the bound $`c(2s+1)\\ge s+1`$ and its case $`c(3)\\ge2`$. The theorem on $`G_s`$ is the main theorem of a companion result whose Lean modules are copied into the project and proved there. Cited from the source and outside Lean: the wording of Definition 18, Conjecture 19, the sentence of its Section 5.3 on the simulation, Proposition 41 with the game $`G_s`$ and Lemma 42, and two sentences of its ancillary comparison of paper and formalization. Read from the source: \"simulated\" by its use, the transfer of memory bounds, and \"adds neither priorities nor states\" as the same set of states and the same number of priorities.\n\n[Binary simulation and Proposition 41 on the binary tree](lean/BCMPK5/Main.lean#L46 \"BCMPK5.main\") · [The binary simulation](lean/BCMPK5/Main.lean#L25 \"BCMPK5.binarySimulation\") · [Same winning memories in G and its binary game](lean/BCMPK5/Memory.lean#L378 \"BCMPK5.winsWithMemory_bin_iff\") · [Proposition 41 on the binary tree](lean/BCMPK5/Main.lean#L34 \"BCMPK5.prop41Binary\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k5-binary-simulation.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 33,
+      "chars": 215,
+      "text": "The default Lake target is `BCMPK5`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper: Section 5.3 and Proposition 41",
+      "target": "https://arxiv.org/abs/2611.10136v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Binary simulation and Proposition 41 on the binary tree",
+      "target": "lean/BCMPK5/Main.lean#L46",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "The binary simulation",
+      "target": "lean/BCMPK5/Main.lean#L25",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Same winning memories in G and its binary game",
+      "target": "lean/BCMPK5/Memory.lean#L378",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Proposition 41 on the binary tree",
+      "target": "lean/BCMPK5/Main.lean#L34",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Research note",
+      "target": "bcmp-k5-binary-simulation.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 31
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 31
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Binary simulation and Proposition 41 on the binary tree",
+      "path": "lean/BCMPK5/Main.lean",
+      "repo_path": "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Main.lean",
+      "line": 46,
+      "symbol": "BCMPK5.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The binary simulation",
+      "path": "lean/BCMPK5/Main.lean",
+      "repo_path": "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Main.lean",
+      "line": 25,
+      "symbol": "BCMPK5.binarySimulation",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Same winning memories in G and its binary game",
+      "path": "lean/BCMPK5/Memory.lean",
+      "repo_path": "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Memory.lean",
+      "line": 378,
+      "symbol": "BCMPK5.winsWithMemory_bin_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Proposition 41 on the binary tree",
+      "path": "lean/BCMPK5/Main.lean",
+      "repo_path": "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Main.lean",
+      "line": 34,
+      "symbol": "BCMPK5.prop41Binary",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2611.10136v1",
+        "base": "2611.10136",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2611.10136v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Proposition 41",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    },
+    {
+      "text": "Section 5.3",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form stated by us, that every prioritized game on a tree with finitely many directions has a game on the binary tree with the same states and priorities, winning sets pulled back along a continuous decoding of branches, and the same winning memories for both players, and with it Proposition 41 of Bojańczyk, Casares, Manthe and Parys on the binary tree: for every $`s`$ there is a prioritized Borel game on the binary tree with three priorities, $`2s+1`$ states, $`W_1`$ full and $`W_2`$ empty that Eve wins with $`s+1`$ memory states and with no memory of at most $`s`$ states.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "The authors state without proof that finitely branching games \"can be simulated by prioritized Borel games over the binary tree, in a way that adds neither priorities nor states\"; we prove it, in this form, for the memory of either player.",
+      "line": 3,
+      "triggers": [
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "Cited from the source and outside Lean: the wording of Definition 18, Conjecture 19, the sentence of its Section 5.3 on the simulation, Proposition 41 with the game $`G_s`$ and Lemma 42, and two sentences of its ancillary comparison of paper and formalization.",
+      "line": 27,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from the source and outside Lean: the wording of Definition 18, Conjecture 19, the sentence of its Section 5.3 on the simulation, Proposition 41 with the game $`G_s`$ and Lemma 42, and two sentences of its ancillary comparison of paper and formalization.",
+      "line": 27
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/bcmp-k5-binary-simulation/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/bcmp-k5-binary-simulation/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/bcmp-k5-binary-simulation/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/bcmp-k5-binary-simulation/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BCMPK5",
+        "default_targets": [
+          "BCMPK5"
+        ],
+        "lean_libs": [
+          "BCMPK5"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BCMPK5"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 20,
+    "lean_lines": 3490,
+    "lean_bytes": 156377,
+    "statement_files": 16,
+    "statement_file_paths": [
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Arena.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/BinPlays.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Bound.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Code.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/K2/Basic.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/K2/Borel.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/K2/Edges.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/K2/Loop.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/K2/Lower.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/K2/Main.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/K2/Plays.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/K2/Sanity.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/K2/Upper.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Main.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Memory.lean",
+      "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6897,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2611.10136v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BCMPK5.main",
+        "description": "Binary simulation and Proposition 41 on the binary tree",
+        "path": "lean/BCMPK5/Main.lean#L46",
+        "repo_path": "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Main.lean",
+        "line": 46,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK5.binarySimulation",
+        "description": "The binary simulation",
+        "path": "lean/BCMPK5/Main.lean#L25",
+        "repo_path": "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Main.lean",
+        "line": 25,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK5.winsWithMemory_bin_iff",
+        "description": "Same winning memories in G and its binary game",
+        "path": "lean/BCMPK5/Memory.lean#L378",
+        "repo_path": "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Memory.lean",
+        "line": 378,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK5.prop41Binary",
+        "description": "Proposition 41 on the binary tree",
+        "path": "lean/BCMPK5/Main.lean#L34",
+        "repo_path": "problems/bcmp-k5-binary-simulation/lean/BCMPK5/Main.lean",
+        "line": 34,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/bcmp-k5-binary-simulation/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Can a computable function of $`n`$ bound Eve’s winning memory across all games in $`B_{\\mathrm{alt}}(n)`$ she wins?"
+    ],
+    "open_sources": [
+      "problems/bcmp-k5-binary-simulation/bcmp-k5-binary-simulation.pdf#page=4"
+    ],
+    "question_source": "problems/bcmp-k5-binary-simulation/README.md",
+    "idea_source": "problems/bcmp-k5-binary-simulation/README.md#the-construction",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Casares",
+        "label": "Proposition 41 · §5.3",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "M. Bojańczyk",
+        "label": "Proposition 41 · §5.3",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "P. Parys",
+        "label": "Proposition 41 · §5.3",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "S. Manthe",
+        "label": "Proposition 41 · §5.3",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "bcmp-k5-binary-simulation",
+        "b": "bcmp-k7-hs-memory",
+        "other": "bcmp-k7-hs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k4-compressed-gs",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k4-compressed-gs",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k1-h1",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k5-binary-simulation",
+        "b": "chromatic-memory-borel-games",
+        "other": "chromatic-memory-borel-games",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k2-gs-memory",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k2-gs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k11-landing-ambiguity",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k3-theorem-r",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k3-theorem-r",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k10-reset-uniformisation",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k10-reset-uniformisation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k12-segment-coherence",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k12-segment-coherence",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k5-binary-simulation",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k6-profile-tower",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k14-public-bound",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k5-binary-simulation",
+        "b": "bcmp-k8-residual-index",
+        "other": "bcmp-k8-residual-index",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

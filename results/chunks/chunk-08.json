@@ -1,0 +1,1352 @@
+{
+  "chunk": "chunk-08",
+  "audited_at": "2026-12-24",
+  "methods_applied": [
+    "critical_review.claim_evidence_audit",
+    "critical_review.citation_integrity_review",
+    "critical_review.reproducibility_assessment",
+    "critical_review.logical_coherence_review",
+    "osint_integrity.claim_provenance_verification",
+    "research_methods.evidence_grading",
+    "research_methods.analytic_confidence_assessment"
+  ],
+  "records": [
+    {
+      "id": "g1-stability-and-zames-falb",
+      "title": "Exact stability margins and Zames–Falb multipliers for G₁",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-23",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Exact 73/34 and 37/17 margins map to 29 resolvable Lean declarations with no forbidden tokens; external comparison, outside-Lean disclosure and direct build at HEAD remain unconfirmed.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches the README Result (problems/g1-stability-and-zames-falb/README.md:13-17) and the site paper text is the README Result verbatim (catalogue audit CI-08). The arithmetic 37/17 − 73/34 = 1/34 is consistent with 'raises it by 1/34' (README.md:3). Summary correctly restricts the window suprema to N ≥ 5 and keeps the odd-class qualification."
+      },
+      "claims": [
+        {
+          "claim": "Robust stability holds exactly for κ < 73/34 and, for odd nonlinearities, exactly for κ < 37/17.",
+          "evidence_offered": "Lean declarations G1AbsExact.main (G1AbsExact/Main.lean#L29) and G1OddZamesFalb.main (G1OddZamesFalb/Main.lean#L27), plus 29-entry declaration table and two Lake projects.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:13-17. All 29 linked declarations exist at the stated lines (static audit); no sorry/admit/axiom/native_decide/opaque tokens in 84 Lean files; kernel build not re-run here."
+        },
+        {
+          "claim": "The window test κ_N has supremum 73/34 at every length N ≥ 5, and shorter windows are left undecided.",
+          "evidence_offered": "Lean G1Window.main (G1Window/Main.lean#L43), kappaWin_le_all, windowTest_mono, windowTest_five, not_windowTest_boundary.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:17, 29. Links resolve and line numbers are in range; scope qualification ('shorter windows undecided') is explicit, avoiding an overclaim."
+        },
+        {
+          "claim": "Lean proves all 29 numbered statements, with exact rational matrix checks in the Lean kernel.",
+          "evidence_offered": "29 declaration links across G1Window and G1Odd; 68 statement files; 23,561 Lean lines; mathlib pinned at 0df444a; 106 kernel decide uses.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:29. Static linkage is complete (29/29 exist, line in range, namespace/title match), but no kernel rebuild at fa9259a; the HEAD workflow run was cancelled."
+        },
+        {
+          "claim": "Kharitenko, Example 2 reports numerical 2.1466 at window lengths five and six and instability from 2.1471 onward.",
+          "evidence_offered": "Citation to arXiv:2607.23599v1 (README.md:3).",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "External source not resolved or compared in the snapshot (citation resolution 'not attempted'); the numbers are arithmetically consistent with 73/34 ≈ 2.14706 lying between 2.1466 and 2.1471 [inference from arithmetic only]."
+        },
+        {
+          "claim": "We formulate and answer the [maximal stability interval] question for G₁ with the conventions of Kharitenko–Scherer.",
+          "evidence_offered": "Exact Lean theorems plus named source questions (Seiler–Carrasco; Kharitenko–Scherer).",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "README.md:3, 7-9. Question and conventions are attributed; 'formulate' partly reuses the cited program, and no independent literature priority search is offered."
+        }
+      ],
+      "lean": {
+        "declaration_links": 29,
+        "links_checked": 29,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": false,
+        "static_flags": [],
+        "notes": "Two Lake roots (G1Odd, G1Window), each on leanprover/lean4:v4.33.1 with mathlib rev 0df444a360eaa60ab8c11dca51a86af692955474. All 29 links exist and are in line range; dataset symbols are absent for this record's links but the papers declarations give names. 84 Lean files / 23,561 lines / 68 statement files; forbidden token counts all zero; 106 decide uses (kernel arithmetic), 81 autoImplicit options. CI: fa9259a run cancelled; G1Odd/G1Window are byte-identical to withdrawn projects verified in successful run 10 at e7d8a14 (ci.parsed.identical), so evidence is ancestor-reused, not direct. No explicit outside-Lean paragraph in README despite four external references."
+      },
+      "citations": {
+        "count_external": 4,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "duplicate arXiv link: arXiv:2607.23599v1 cited at README.md:3 and :17",
+          "external literature reading and conventions are not marked outside Lean"
+        ],
+        "notes": "Four arXiv references: 2009.02468v1 (Seiler–Carrasco), 2210.14992v1 (Kharitenko–Scherer), 2607.23599v1 (Kharitenko, cited twice), 2008.11975v2 (Zhang–Carrasco–Heath). No 'cited, not read' disclosure. Resolution was not attempted in the current citation snapshot; the repository cites author names and section/theorem numbers consistently with the link text."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 2,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused: G1Odd/G1Window identical to withdrawn projects built successfully in run 10 at e7d8a14; direct fa9259a run cancelled (run 15)",
+        "notes": "README Build instructs two independent projects with `lake exe cache get && lake build`; mathlib pinned to 0df444a; 84 Lean files, 68 statement files, no forbidden tokens. Repository-wide license absent (catalogue finding CI-07)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We formulate and answer this question for the discrete-time plant G₁ ... with the positive feedback convention and uniform gain of Kharitenko and Scherer (README.md:3)",
+          "We prove that extending a window preserves feasibility (README.md:8)",
+          "The exact threshold is 73/34. Requiring odd symmetry raises it by 1/34 (README.md:3)"
+        ],
+        "assessment": "well-supported",
+        "notes": "Question, plant conventions and competing numerical report are named with citations; the exact thresholds are proved in Lean rather than asserted. Priority relative to the cited arXiv papers is not independently searched; 'formulate' is slightly generous since the program comes from Seiler–Carrasco and Kharitenko–Scherer."
+      },
+      "findings": [
+        {
+          "finding": "All 29 declaration links resolve with line in range, 68 statement files are present, and the Lean trees contain zero sorry/admit/axiom/native_decide/opaque/unsafe tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/g1-stability-and-zames-falb/README.md:29",
+          "method_ids": ["critical_review.claim_evidence_audit", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "The external numerical comparison to Kharitenko Example 2 (2.1466/2.1471) and the source conventions are unverified: citation resolution was not attempted and source text was not compared.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/g1-stability-and-zames-falb/README.md:3",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "No explicit outside-Lean paragraph appears even though four external papers and their reading/conventions sit outside Lean; sibling records disclose this explicitly.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/g1-stability-and-zames-falb/README.md:29",
+          "method_ids": ["critical_review.logical_coherence_review", "critical_review.claim_evidence_audit"]
+        },
+        {
+          "finding": "No direct build exists at HEAD: the fa9259a workflow was cancelled, and verification relies on identical ancestor Lean directories built at e7d8a14; the 106 decide calls make kernel arithmetic central.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json (ci.runs run 10 identical; run 15 cancelled)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "29 principal declarations are directly linked, all resolving to in-range lines across two pinned Lake projects.",
+        "Exact rational certificates use kernel arithmetic (106 decide uses), with zero forbidden tokens and 68 statement files.",
+        "Honest scope control: shorter windows left undecided and the strict test failure at the boundary stated explicitly.",
+        "Clear internal cross-references to the earlier-bounds record and the period-three obstruction."
+      ],
+      "gaps": [
+        "Kernel build/axiom check not performed here; HEAD CI run is cancelled.",
+        "External literature claims (Example 2 values, conventions) not independently verified.",
+        "No explicit outside-Lean disclosure."
+      ],
+      "next_check": "Build G1Window and G1Odd at fa9259a and inspect `#print axioms` for G1AbsExact.main, G1Window.main and G1OddZamesFalb.main; separately resolve arXiv:2607.23599v1 to confirm the quoted Example 2 numbers."
+    },
+    {
+      "id": "gaussian-line-coprime-mappings",
+      "title": "Coprime mappings between long intervals on Gaussian lines",
+      "field": "Number theory and additive combinatorics",
+      "date": "2026-12-04",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Summary matches Theorem 1 and Proposition 2; four Lean links resolve with no forbidden tokens; the Zenodo source and unlinked prior-method attributions remain unverified.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorem 1 and Proposition 2 (problems/gaussian-line-coprime-mappings/README.md:5-17), including primitivity and Δ≠0 restrictions and the 'on all other lines no bound' consequence. The site result text equals the README Result verbatim."
+      },
+      "claims": [
+        {
+          "claim": "On every primitive Gaussian line with Δ ≠ 0 there is a bound B such that any n > B consecutive points map bijectively onto the next n with every pair coprime (Theorem 1); on all other lines no such bound exists (Proposition 2).",
+          "evidence_offered": "Lean GaussianLine.main (lean/GaussianLine/Main.lean#L307) and GaussianLine.bound_iff (lean/GaussianLine/Extras.lean#L104), plus descent and window lemmas.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:9-17. Both declaration links exist and are in range; 15 Lean files / 13 statement files; no sorry/admit/axiom/native_decide. Kernel build not re-run here (HEAD CI cancelled)."
+        },
+        {
+          "claim": "The source proves the conjecture for lines with 1+i | δ or with 3, 7 and one of 11, 19 not dividing Δ (Theorem 5) and for lines without p ≡ 3 mod 4, p ≥ 100, dividing a point (Theorem 9).",
+          "evidence_offered": "Citation to Zenodo DOI 10.5281/zenodo.8349070, README.md:3 and :17.",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "The DOI was not resolved and source text was not compared in the snapshot; the statement about the source's Theorems 5 and 9 cannot be checked from supplied data."
+        },
+        {
+          "claim": "The conjecture and Theorems 5 and 9 of the source, its Conjecture 1 on explicit B_L, and Pomerance–Selfridge results are cited; the reading of where the source states the conjecture lies outside Lean.",
+          "evidence_offered": "Explicit outside-Lean disclosure (README.md:30).",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "The record clearly separates Lean-checked theorem statements from literature reading; this is a disclosure strength."
+        },
+        {
+          "claim": "Lean proves Theorem 1 with Mathlib's coprimality in Z[i], and the whole proof including the Hall-type matching criterion and the L-series/von Mangoldt scale choice.",
+          "evidence_offered": "Four linked declarations and the source tree (Main, Extras, Descent, Base); README.md:30-32.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "The linked names and the four source files exist; statically consistent. The strong claim that every lemma (sieve/moment/window) is proved is only partially linked (4 principal declarations) and not kernel-rechecked here."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Single Lake root (GaussianLine) on leanprover/lean4:v4.33.1, mathlib 0df444a360eaa60ab8c11dca51a86af692955474. All 4 links resolve (Main.lean#L307, Extras.lean#L104, Descent.lean#L17, Base.lean#L212). The static readme-link scan reports namespace_match=false for GaussianLine.Good.descent, but the source declares `theorem Good.descent` inside `namespace GaussianLine` (Descent.lean:17), so the full name matches the link title — a scanner artifact. 15 files / 2,351 lines / 13 statement files; forbidden tokens 0; 4 decide uses."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["doi"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Pomerance, Selfridge, Bohman and Peng are named in the proof sketch without links or bibliographic details (README.md:23)"
+        ],
+        "notes": "One external scholarly link, Zenodo DOI 10.5281/zenodo.8349070 attributed to Carlos, Iwanojko, Keller and Robertson (§4), cited at README.md:3. Resolution was not attempted in the snapshot and the source theorems/conjecture text were not compared. Method attributions in README.md:23 are name-only."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct success evidence: successful run 7 at 7ee92fc (2026-12-11) built this project; record unchanged since 99d5fe0; HEAD fa9259a run cancelled",
+        "notes": "Build: cd lean; lake exe cache get; lake build. Default target GaussianLine; mathlib commit pinned; 15 Lean files; README formalization notes present."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove the conjecture of Carlos, Iwanojko, Keller and Robertson exactly as they posed it for the Gaussian lines of their Section 4 (README.md:3)",
+          "The conjecture and the Theorems 5 and 9 of the source ... are cited; our reading ... lies outside Lean (README.md:30)"
+        ],
+        "assessment": "well-supported",
+        "notes": "Conjecture attributed to named authors with DOI and section pointer; theorem proved in Lean and qualifiers (primitive, Δ≠0, real/imaginary excluded) stated. Source text itself not compared here and no literature priority search beyond the cited source."
+      },
+      "findings": [
+        {
+          "finding": "Theorem 1 and Proposition 2 are linked to existing, in-range Lean declarations; static scan finds 15 files, 13 statement files, zero forbidden tokens and zero broken links.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/gaussian-line-coprime-mappings/README.md:32",
+          "method_ids": ["critical_review.claim_evidence_audit", "research_methods.evidence_grading", "critical_review.reproducibility_assessment"]
+        },
+        {
+          "finding": "The Zenodo source paper and its claimed Theorems 5 and 9 / Conjecture 1 are unverified because the DOI was not resolved or read in this audit.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/gaussian-line-coprime-mappings/README.md:3",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "Proof-sketch attributions to Pomerance, Selfridge, Bohman and Peng have no reference or link, unlike the one linked source.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/gaussian-line-coprime-mappings/README.md:23",
+          "method_ids": ["critical_review.citation_integrity_review", "critical_review.logical_coherence_review"]
+        },
+        {
+          "finding": "The static namespace_match=false on GaussianLine.Good.descent is a scanner artifact: the declaration is inside namespace GaussianLine at Descent.lean:17 and matches the link title.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/gaussian-line-coprime-mappings/lean/GaussianLine/Descent.lean:17",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Clear attribution of the conjecture to Carlos–Iwanojko–Keller–Robertson with DOI and section pointer.",
+        "Explicit outside-Lean disclosure for source reading and theorem-context claims.",
+        "Complete static linkage of principal theorem declarations with no forbidden tokens and direct CI build success at 7ee92fc.",
+        "Restrictions in Theorem 1/Proposition 2 carefully matched by the catalogue summary."
+      ],
+      "gaps": [
+        "Zenodo source text not resolved/compared.",
+        "Prior-method names lack references.",
+        "Kernel build not re-run at HEAD."
+      ],
+      "next_check": "Resolve DOI 10.5281/zenodo.8349070 and compare its §4, Theorem 5, Theorem 9 and Conjecture 1 statements against README.md:17 and :30; rebuild GaussianLine at fa9259a."
+    },
+    {
+      "id": "gaussian-ridge-approximation",
+      "title": "Sums of ridge functions and radial functions under the Gaussian measure",
+      "field": "Optimal recovery, approximation and numerical linear algebra",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Theorems 1, 2, 4 and corollaries match four resolvable Lean links with no forbidden tokens; the negative prior-work claim and unlinked secondary references are unverified.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorems 1-4 and Corollaries 3/5 (problems/gaussian-ridge-approximation/README.md:5-33), including the no-norm-bound-on-profiles feature and the d ≥ 8, 2^(d−3) ridge, 9/2048 constant. Arithmetic 3/4 · 3/512 = 9/2048 is consistent (README.md:41-43). Site result equals README Result."
+      },
+      "claims": [
+        {
+          "claim": "For every radial F in L²(γ_d), any sum of r square-integrable ridge functions has squared error at least (1 − rK_{2m}) D_{2m}(F), with no bound on profile norms (Theorem 1), plus the chaos series (Theorem 2) and width lower bounds (Corollary 3).",
+          "evidence_offered": "Lean GaussianRidge.main (lean/GaussianRidge/Ridge.lean#L48), chaos_main (#L39), width_main (#L81).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:13-25. Links exist and are in range; 20 Lean files / 18 statement files; no forbidden tokens; kernel build not re-run here."
+        },
+        {
+          "claim": "For the explicit radial sine sin(4π√d |x|²) with d ≥ 8 and 8r ≤ 2^d, squared error is at least 9/2048 (Theorem 4); same for ReLU sums (Corollary 5).",
+          "evidence_offered": "Lean GaussianRidge.sine_main (lean/GaussianRidge/Sine.lean#L178) and proof sketch (README.md:41-43).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:27-31, 41-43. The proof sketch computes K_8=1/128, rK_8=1/4 and 3/4 · 3/512 = 9/2048, consistent with the summary."
+        },
+        {
+          "claim": "We read no source that asks for bounds without M, and their paper contains no open question.",
+          "evidence_offered": "Citation to arXiv:2610.28800v1 and authorial reading statement (README.md:3).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "The statement is scoped to what the authors read, but the source paper was not inspected here; cannot confirm absence of open question/prior work."
+        },
+        {
+          "claim": "Compared with Theorem 1.1 of the source, Corollary 3(a) gives the larger bound exactly when M ≥ ½A√K_{2m}.",
+          "evidence_offered": "Citation to Bortolotto–Ganacim–Oliveira arXiv:2610.28800v1 and comparison claims stated as proved in Lean (README.md:33,47).",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "Requires source Theorem 1.1 text; not compared in this audit. README.md:47 explicitly lists quoted source theorems as outside Lean."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Single Lake root (GaussianRidge) on leanprover/lean4:v4.33.1, mathlib 0df444a. All 4 links resolve (Ridge.lean#L48, #L39, #L81; Sine.lean#L178). 20 files / 2,766 lines / 18 statement files; forbidden tokens 0; no decide uses. README explicitly separates Lean-proved comparison facts from quoted literature (README.md:47)."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Vybíral Corollary 2, Konovalov–Leviatan–Maiorov Theorem 4 and Donoho–Johnstone plane case are named without links or identifiers (README.md:47)",
+          "unverified negative prior-work statement ('We read no source ...') (README.md:3)"
+        ],
+        "notes": "Single external scholarly link: arXiv:2610.28800v1 (Bortolotto, Ganacim and Oliveira), README.md:3. Resolution was not attempted in the snapshot; source theorems are quoted but not compared. Secondary works are text-only."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct success evidence: successful run 7 at 7ee92fc (2026-12-11) built this project; record unchanged since 13e636e; HEAD fa9259a run cancelled",
+        "notes": "Build: cd lean; lake exe cache get; lake build; default target GaussianRidge; mathlib pinned; 20 Lean files; pinned toolchain v4.33.1."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of lower bounds ... with no bound on the norms of the profiles (README.md:3)",
+          "We read no source that asks for bounds without M, and their paper contains no open question (README.md:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Modest framing ('stated by us') avoids claiming a source asked this exact form; the absence claim is scoped to authors' reading but unverified; source named with arXiv link."
+      },
+      "findings": [
+        {
+          "finding": "Four principal declarations (Theorems 1, 2, 4 and Corollary 3) resolve at exact lines; 18 statement files, zero forbidden tokens and no decide calls.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/gaussian-ridge-approximation/README.md:49",
+          "method_ids": ["critical_review.claim_evidence_audit", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "The negative prior-work claim ('We read no source that asks for bounds without M, and their paper contains no open question') is not independently verified; the source paper was not compared.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/gaussian-ridge-approximation/README.md:3",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "critical_review.logical_coherence_review"]
+        },
+        {
+          "finding": "Secondary references (Vybíral, Konovalov–Leviatan–Maiorov, Donoho–Johnstone) lack identifiers/links, though the outside-Lean boundary is clearly disclosed.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/gaussian-ridge-approximation/README.md:47",
+          "method_ids": ["critical_review.citation_integrity_review", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "The project built successfully in run 7 (7ee92fc) and the record is unchanged since 13e636e; however HEAD fa9259a run is cancelled and no kernel recheck was performed here.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json (run 7 build_projects; run 15 cancelled)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Sharply stated comparison with the source and honest 'stated by us' novelty wording.",
+        "Explicit outside-Lean list and separation of Lean-proved comparison facts.",
+        "Quantitative constants (K_8=1/128, 9/2048) are derived transparently and match the theorem link.",
+        "No forbidden tokens and direct prior build success."
+      ],
+      "gaps": [
+        "Source paper and secondary references unverified.",
+        "Negative literature claim rests on authors' reading only.",
+        "Kernel build not re-run at HEAD."
+      ],
+      "next_check": "Inspect arXiv:2610.28800v1 (Theorems 1.1, 1.3 and any open-question section) and compare against README.md:3 and :33; rebuild GaussianRidge at fa9259a."
+    },
+    {
+      "id": "golomb-ruler-distribution",
+      "title": "Gaps and distribution of dense Golomb rulers",
+      "field": "Number theory and additive combinatorics",
+      "date": "2026-12-04",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Theorems 1-2 match four resolvable Lean links with no forbidden tokens and explicit disclosures; source conjecture text and citation version remain unverified.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorems 1 and 2 (problems/golomb-ruler-distribution/README.md:5-23), preserving the per-fixed-triple qualifier and constants √8→2 and the order k^(7/4) bound. Site result equals README Result."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: a γ-Golomb ruler of k marks and diameter at most (k² − b k^{3/2})/γ has largest gap at most (2√(β(α+υ)) − b) k^{3/2}/γ + O(1).",
+          "evidence_offered": "Lean GolombRuler.main_gap (lean/GolombRuler/Main.lean#L398) and two-interval table lemma (Finite.lean#L67).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:13-17, 37. Link resolves in range; 8 Lean files / 6 statement files; no forbidden tokens."
+        },
+        {
+          "claim": "Theorem 2: uniform distribution with error k^{7/4} √(δ(1−δ)) √(2√(αβ) − b)/γ + Ck^{3/2} (root 0 if b > 2√αβ).",
+          "evidence_offered": "Lean GolombRuler.main_distribution (Main.lean#L361) and basic inequality (Kernel.lean#L245).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:19-23, 37. Declaration exists and line is in range; kernel build not re-run here."
+        },
+        {
+          "claim": "Proves Conjecture 4.1 of Carter, O'Bryant and Tao exactly as posed (Theorems 2.4, 2.5) for each fixed strong WT-triple, with constants √8 replaced by 2.",
+          "evidence_offered": "Citation to arXiv:2610.36207v1 and the Lean theorems; disclosure at README.md:35 about source reading and uniformity next question.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Fixed-triple qualifier and dependence of C on the triple are stated (README.md:3, 23); source conjecture/theorem text not independently compared."
+        },
+        {
+          "claim": "Cited, not read: Cilleruelo's Corollary 6 and the uniform distribution result of Erdős and Freud, as reported by Carter, O'Bryant and Tao; outside Lean: source constants, best triple 1.88607, Cilleruelo/Riblet bounds.",
+          "evidence_offered": "Explicit disclosures README.md:35; citations.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Secondary citations are explicitly marked 'cited, not read' and the outside-Lean boundary is stated; specific reported numbers (1.88607) not independently verified."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Single Lake root (GolombRuler) on leanprover/lean4:v4.33.1, mathlib 0df444a. All 4 links resolve: Main.lean#L398, Main.lean#L361, Kernel.lean#L245, Finite.lean#L67. 8 files / 1,960 lines / 6 statement files; forbidden tokens 0; no decide uses."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 1,
+        "attribution_flags": [
+          "cited-not-read disclosure for Cilleruelo's Corollary 6 and the Erdős–Freud uniform distribution result (README.md:35)",
+          "cited arXiv version v1; latest version not checked in snapshot"
+        ],
+        "notes": "One external scholarly link: arXiv:2610.36207v1 (Carter–O'Bryant–Tao). Resolution was not attempted in the current snapshot; cited-not-read secondary results are explicitly disclosed and attributed through the source."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct success evidence: successful run 7 at 7ee92fc (2026-12-11) built this project; record unchanged since 99d5fe0; HEAD fa9259a run cancelled",
+        "notes": "Build: cd lean; lake exe cache get; lake build; default target GolombRuler; mathlib commit pinned; 8 Lean files."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove Conjecture 4.1 of Carter, O'Bryant and Tao ... exactly as they posed it ... for each fixed strong WT-triple, with the constants √8 of those theorems replaced by 2 (README.md:3)",
+          "The constants C below depend on the triple; uniformity in the triple is the next question (README.md:3)"
+        ],
+        "assessment": "well-supported",
+        "notes": "Conjecture named with arXiv link and exact theorem numbering; improvement over the source's constants stated with difference (√8 vs 2 = factor √2); scope limitation (fixed triple) and open uniformity stated. Source text not compared here."
+      },
+      "findings": [
+        {
+          "finding": "All four principal declaration links resolve at exact lines; Lean tree has 6 statement files and zero forbidden tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/golomb-ruler-distribution/README.md:37",
+          "method_ids": ["critical_review.claim_evidence_audit", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "The claim of proving Conjecture 4.1 'exactly as posed' and the replaced constants cannot be verified without the source text; citation resolution was not attempted and the cited arXiv v1 may have later versions.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/golomb-ruler-distribution/README.md:3",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "Secondary citations are explicitly marked 'cited, not read' and outside Lean, a positive transparency pattern; quantifier C depends on the triple is stated rather than concealed.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/golomb-ruler-distribution/README.md:35",
+          "method_ids": ["critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Project built successfully in run 7 (7ee92fc) and is unchanged since 99d5fe0, but HEAD fa9259a run cancelled and no kernel recheck performed.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json (run 7 build_projects; run 15 cancelled)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Precise theorem statements with explicit fixed-triple dependency and improvement over source constants.",
+        "Explicit outside-Lean and cited-not-read disclosures.",
+        "Lean theorem links resolve to in-range declarations with clean static token scan.",
+        "Proof sketch names the single Cauchy–Schwarz/one-table mechanism, aiding auditability."
+      ],
+      "gaps": [
+        "Source paper text and version not independently checked.",
+        "Kernel build not re-run at HEAD."
+      ],
+      "next_check": "Fetch arXiv:2610.36207 (latest version) and verify Conjecture 4.1 / Theorems 2.4–2.5 formulations and √8 constants against README.md:3, 13-23; rebuild GolombRuler at fa9259a."
+    },
+    {
+      "id": "graph-complement-nu",
+      "title": "Degeneracy and the graph complement conjecture for the parameter ν",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-11",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Theorems and links resolve, but 'We settle' case (A) sits uneasily beside the disclosed one-line derivation already in Holden's manuscript, and two claimed Lean theorems are unlinked.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorem 1(A)-(C), Theorem 2 and Corollary 3 (problems/graph-complement-nu/README.md:5-13), including the attribution of (C) to Holden/Hall/Mitchell as a known bound. Site result equals README Result."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: if l(G) + l(G^c) ≥ n − 2 then ν(G) + ν(G^c) ≥ n − 2; and ν(G) + ν(G^c) ≥ n − 1 − min(l, l^c); 3(ν(G)+ν(G^c)) ≥ 2(n−1).",
+          "evidence_offered": "Lean GraphComplementNu.main_class (Main.lean#L55), main_two (#L61), main_weak (#L70).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:9; README.md:17 shows each part follows from Theorems 4 and 5 by short algebra. Links resolve in range; 13 Lean files / 10 statement files; no forbidden tokens."
+        },
+        {
+          "claim": "Theorem 2: bipartite G with part P, degrees ≤ D in Q gives ν(G^c) ≥ n − D − 1, hence GCC when D ≤ l(G)+1 or degrees constant on each part; Corollary 3 covers degrees in {d,d+1} and regular graphs.",
+          "evidence_offered": "Lean GraphComplementNu.biregular_class (Bipartite.lean#L104).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:11-13, 15-23. Link resolves in range; the 6-cycle example in README.md:23 illustrates Theorem 2 consistently."
+        },
+        {
+          "claim": "We settle the case of graphs with l(G) + l(G^c) ≥ n − 2 of the graph complement conjecture for ν.",
+          "evidence_offered": "Lean main_class plus citations to Hall's Corollary 3.22 and Holden's manuscript (README.md:17,27).",
+          "evidence_type": "lean",
+          "verdict": "overclaim",
+          "severity": "low",
+          "note": "README.md:17 states (A) follows in one line from Hall's Corollary 3.22 via Theorem 4 (ν≥l), and that the same derivation is in Holden's manuscript enclosure SP10_partial_results.zip; README.md:27 credits Holden's manuscript with minimum-semidefinite-rank forms of (A) and Corollary 3(a). Calling this 'we settle' overstates priority, though the Lean formalization and bipartite case add value."
+        },
+        {
+          "claim": "Lean proves Theorem 4 (ν ≥ l) and Mitchell's Theorem 5, the Strong Arnold criterion, determinant estimates and extension to all vertices.",
+          "evidence_offered": "Lean source (Main.lean:17 degeneracy_le_nu; Main.lean:31 Mitchell bound; Complement.lean etc.); README.md:27.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Source grep confirms degeneracy_le_nu (Main.lean:17) and the Mitchell bound statement at Main.lean:31, plus Strong Arnold criterion Complement.lean. However the README declaration-link row contains only 4 declarations and omits Theorem 4/5 links."
+        },
+        {
+          "claim": "Cited, not read: Colin de Verdière minor monotonicity (as recalled by Hall) and ν ≥ κ (Lovász–Saks–Schrijver; van der Holst).",
+          "evidence_offered": "Explicit cited-not-read statements README.md:17,27.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Transparent secondary attribution; external works not read here."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Single Lake root (GraphComplementNu) on leanprover/lean4:v4.33.1, mathlib 0df444a. Four README links resolve (Main.lean#L55, #L70, #L61; Bipartite.lean#L104). The README's formal-verification paragraph claims Theorem 4 (ν≥l) and Mitchell's Theorem 5, which exist in Main.lean:17 and Main.lean:31 but are not linked from the README. 13 files / 1,986 lines / 10 statement files; forbidden tokens 0; no decide uses."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 2,
+        "attribution_flags": [
+          "priority framing 'We settle' (A) vs disclosed prior derivation in Hall's Corollary 3.22 and Holden's manuscript (README.md:17,27)",
+          "two cited-not-read disclosures (README.md:17,27)"
+        ],
+        "notes": "Two arXiv links: 2505.24577v1 (Barioli–Fallat–Gupta–Li conjectures) and 2601.01211v1 (Hall), plus text-only references to Holden's manuscript, Mitchell's theorem and other classes. Resolution was not attempted in the snapshot; attribution transparency is above average."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct success evidence: successful run 7 at 7ee92fc (2026-12-11) built this project; record unchanged since 13e636e; HEAD fa9259a run cancelled",
+        "notes": "Build: cd lean; lake exe cache get; lake build; default target GraphComplementNu; mathlib pinned; 13 Lean files."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle the case of graphs with l(G)+l(G^c) ≥ n−2 ... of the graph complement conjecture for the positive semidefinite Colin de Verdière parameter ν as stated by Barioli, Fallat, Gupta and Li (README.md:3)",
+          "Theorem 4 follows from Hall's Corollary 3.22 ... the same derivation is in SP10_partial_results.zip enclosed in Holden's manuscript (README.md:17)",
+          "Holden's manuscript of 14 September 2026 ... the minimum-semidefinite-rank forms of (A) and Corollary 3(a) (README.md:27)"
+        ],
+        "assessment": "overclaim",
+        "notes": "The headline 'we settle' for case (A) conflicts with the record's own statement that (A) follows in one line from Hall's Corollary 3.22 and that a prior manuscript already contains minimum-rank forms of (A). The work still adds a Lean formalization and the bipartite/regular case (Theorem 2/Corollary 3)."
+      },
+      "findings": [
+        {
+          "finding": "Priority framing: 'We settle' case (A) is in tension with the disclosed one-line derivation from Hall's Corollary 3.22 and the prior minimum-semidefinite-rank forms of (A) in Holden's manuscript.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/graph-complement-nu/README.md:3",
+          "method_ids": ["critical_review.claim_evidence_audit", "osint_integrity.claim_provenance_verification", "critical_review.logical_coherence_review"]
+        },
+        {
+          "finding": "README claims Lean proves Theorem 4 (ν ≥ l) and Mitchell's Theorem 5, but the declaration-link row lists only four main declarations; degeneracy_le_nu (Main.lean:17) and the Mitchell bound (Main.lean:31) exist in source but are unlinked.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/graph-complement-nu/README.md:27",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.reproducibility_assessment"]
+        },
+        {
+          "finding": "All four linked declarations resolve at exact lines; no forbidden tokens; 10 statement files; direct prior build success in run 7 at 7ee92fc.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/graph-complement-nu/README.md:29",
+          "method_ids": ["research_methods.evidence_grading", "critical_review.reproducibility_assessment"]
+        },
+        {
+          "finding": "Attribution hygiene is strong: cited-not-read items and Holden/Hall/Mitchell priors are named explicitly, mitigating the priority framing issue.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/graph-complement-nu/README.md:27",
+          "method_ids": ["critical_review.citation_integrity_review", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Transparent derivation chains and explicit credited prior results (Hall, Mitchell, Holden).",
+        "Bipartite/regular classes (Theorem 2, Corollary 3) genuinely extend the conjecture case and are formalized.",
+        "Clean static Lean tree with no forbidden tokens and prior CI build success.",
+        "Honest cited-not-read disclosures."
+      ],
+      "gaps": [
+        "Novelty language 'settle' overstates case (A) relative to its disclosed derivation/prior manuscript.",
+        "README link coverage omits Theorem 4/5 declarations.",
+        "External sources and prior manuscript not independently verified; kernel build not re-run at HEAD."
+      ],
+      "next_check": "Check Holden's 14 September 2026 manuscript/enclosures for an existing proof of case (A), and add links to degeneracy_le_nu and the Mitchell-bound theorem in README; rebuild GraphComplementNu at fa9259a."
+    },
+    {
+      "id": "guarded-forest-certificates",
+      "title": "Guarded forest certificates for limit-sure reachability",
+      "field": "Games, decisions and memory",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Claims match README and the Lean Policy/Certificates theorems, but only one declaration link and several unnamed citations limit traceability.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "README lacks a standard '## Result' heading; the catalogue summary matches the opening paragraphs (problems/guarded-forest-certificates/README.md:3-11) and the site papers.result (assembled from those paragraphs, verbatim). The bound and certificate-transfer statements in the summary match README.md:9 and :17."
+      },
+      "claims": [
+        {
+          "claim": "The ratio of bad-forest weight to forest weight tends to zero exactly when some good forest G satisfies (n_B − n_G)·r ≥ 1 for every bad forest B.",
+          "evidence_offered": "Lean GuardedReachability.tendsto_failureRatio_iff (lean/GuardedReachability/Policy.lean#L139), linked from README.md:27.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:3-7. The single linked declaration exists and the line is in range; 13 files / 12 statement files; no forbidden tokens."
+        },
+        {
+          "claim": "A cost gap of at least Δ above a valid forest G bounds the ratio by (Σ_B α_B/α_G) ε^Δ for 0 < ε ≤ 1.",
+          "evidence_offered": "Lean failureRatio_le_of_gap (Policy.lean#L70; not linked in README) and failureRatio_le_of_certificate (#L92), failureRatio_le_of_branch (#L107).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:9 and formal scope README.md:21. The Lean source contains finite-parameter bound theorems, but the README links only Policy.lean#L139."
+        },
+        {
+          "claim": "Lean verifies the quotient criterion, finite-parameter bound and certificate transfer on the effective graph; a guarded Farkas certificate transfers rejection of a branch.",
+          "evidence_offered": "Policy.lean theorems plus Certificates.lean guarded_refutation (#L34), transfer_row (#L59), covered_refutation (#L90).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:11,17,21. Source grep confirms theorem declarations; all are unlinked except Policy.lean#L139, so discoverability is weak even though the formalization exists."
+        },
+        {
+          "claim": "The note invokes the harmonic tree formula for the probability interpretation and the published rank-witness theorem when ranging over action supports.",
+          "evidence_offered": "Name-only references in README.md:21; no bibliographic entries.",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "Named results lack authors/links; the probability interpretation and action-support quantification are argued in the note, not Lean (disclosed README.md:21)."
+        },
+        {
+          "claim": "This fixed-support result develops the forest formulation in the small-memory reachability setting of Asadi, Chatterjee, Saona and Shafiee (UAI 2025), using labelled forests as in Brice et al.",
+          "evidence_offered": "Closing links to pmlr v286/asadi25b and arXiv HTML 2610.13569v1 (README.md:23).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Attribution is explicit and framed as developing prior work, not priority; pmlr URL failed resolution in snapshot and arXiv HTML link was not attempted."
+        }
+      ],
+      "lean": {
+        "declaration_links": 1,
+        "links_checked": 1,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Single Lake root (GuardedReachability) on leanprover/lean4:v4.33.1. The one README link resolves to Policy.lean#L139 (symbol field null in dataset, static scan finds full name GuardedReachability.tendsto_failureRatio_iff). Unlinked main declarations: Policy.lean#L70 failureRatio_le_of_gap, #L92 failureRatio_le_of_certificate, #L107 failureRatio_le_of_branch; Certificates.lean#L34 guarded_refutation, #L59 transfer_row, #L90 covered_refutation. 13 files / 1,401 lines / 12 statement files; forbidden tokens 0; 19 decide uses (GuardExample). lakefile uses mathlib rev tag v4.33.1 but lake-manifest pins 0df444a360eaa60ab8c11dca51a86af692955474. Formal scope explicitly delimits note-only arguments."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv", "url"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "'published rank-witness theorem' and 'harmonic tree formula' named without references (README.md:21)",
+          "citation metadata misses arXiv ID: external_citations.arxiv_ids is empty despite arXiv HTML link 2610.13569v1"
+        ],
+        "notes": "Two external links: PMLR v286/asadi25b.html and arxiv.org/html/2610.13569v1, both at README.md:23; pmlr resolution failed and arXiv link not attempted in snapshot. Author names Asadi et al. and Brice et al. are in text but not parsed as cited_author_mentions. No priority claims."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct success evidence: run 1 at dc2042a (2026-12-02, success) built this project and run 7 at 7ee92fc rebuilt it; HEAD fa9259a run cancelled",
+        "notes": "Build: cd lean; lake build (README) or lake exe cache get && lake build; mathlib manifest pinned to 0df444a; 13 Lean files, 12 statement files; README notes correspondence with the note."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "No priority or novelty language; the README frames the work as developing the Asadi et al. formulation using Brice et al. forests, with a clear note-versus-Lean scope split. This is appropriately modest."
+      },
+      "findings": [
+        {
+          "finding": "The central quotient criterion is formalized and linked (Policy.lean#L139); static tree has 12 statement files, zero forbidden tokens, and direct build success at dc2042a and 7ee92fc.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/guarded-forest-certificates/README.md:27",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.reproducibility_assessment"]
+        },
+        {
+          "finding": "Only one declaration link covers a README claiming three Lean-verified results; failureRatio_le_of_gap/#L92/#L107 and Certificates.lean guarded_refutation/transfer_row/covered_refutation exist but are unlinked.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/guarded-forest-certificates/README.md:21",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.reproducibility_assessment", "critical_review.logical_coherence_review"]
+        },
+        {
+          "finding": "'Published rank-witness theorem' and 'harmonic tree formula' are cited by description only with no references; Asadi et al. and Brice et al. links sit in a closing line rather than inline citations.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/guarded-forest-certificates/README.md:21",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "The README deviates from the catalogue template by omitting a '## Result' section; the summary still matches the intro paragraphs and papers.result.",
+          "severity": "info",
+          "confidence": "medium",
+          "evidence_ref": "problems/guarded-forest-certificates/README.md:3",
+          "method_ids": ["critical_review.logical_coherence_review", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Clear Formal scope section separating Lean-verified claims from note-only probability interpretation and coupling arguments.",
+        "No novelty overclaim; prior formulation explicitly credited.",
+        "Lean source contains the claimed finite-parameter bound and certificate-transfer theorems, all with clean token scan.",
+        "Direct successful builds at two commits."
+      ],
+      "gaps": [
+        "Only 1 of 7 relevant Lean declarations linked in README.",
+        "Named external results lack bibliographic details; one citation URL unresolved.",
+        "Nonstandard README structure (no Result heading); kernel build not re-run at HEAD."
+      ],
+      "next_check": "Rebuild GuardedReachability at fa9259a and confirm failureRatio_le_of_gap/guarded_refutation correspond to README claims; obtain the missing references for the rank-witness theorem and harmonic tree formula."
+    },
+    {
+      "id": "hadwiger-matching-reduction-plane-seven",
+      "title": "Connected matchings in Hadwiger's conjecture and six-colourings of the plane",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-23",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Extensive Lean formalization (127 links, 136 files) and candid outside-Lean disclosures, offset by catalogue/README title divergence and incomplete build coverage for HadwigerAndPlane.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Proposition 5 (README.md:44-45) and Theorem 14 (README.md:73-74) and the rest of the Result list; 'covering all but two' compresses 'at most two' but is followed by the exact inequality in the README. Site result equals README Result. The catalogue title differs from the README H1 (separate finding)."
+      },
+      "claims": [
+        {
+          "claim": "If α(G) ≤ 2 and a matching covers all but at most two vertices with each edge having at most seven common non-neighbours, then m ≤ 8 cm(G) + 2.",
+          "evidence_offered": "Lean card_le_eight_mul_cm_add_two_of_matching (lean/HadwigerAndPlane/HadwigerAndPlane/TouchingMatchingLaw.lean#L117).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:44-45, 131. Link resolves in range; 136 files / 132 statement files; no forbidden tokens."
+        },
+        {
+          "claim": "The arc case of palette transport holds iff the plane has no measurable weak six-colouring, and its arc data are satisfiable.",
+          "evidence_offered": "Lean d7ArcColouring_iff and palette_transport_arc_data_satisfiable (HadwigerNelsonSeven/ArcColouringLevel.lean#L128, PaletteArcWitness.lean#L131).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:73-74, 140. Links resolve in range; the plane project also contains the seven-colouring and statement equivalence theorems."
+        },
+        {
+          "claim": "Every theorem is checked by Lean 4 with mathlib; Theorem 7(c) gives ¬ Hadwiger for some t ≥ 7 at all scales, and the package gives an independent Lean-kernel proof of earlier OpenAI/de Bruijn–Erdős/Isbell results.",
+          "evidence_offered": "127 declaration links and 136 Lean files; README.md:8-15, 120-147; explicit 'Argued outside Lean' at README.md:149-152 admitting the final Theorem 7(b)+6+3 composition is chained on paper.",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "All listed links resolve, but the composite ¬HadwigerFromSeven from the three checked theorems is not itself assembled in Lean (disclosed README.md:149-152). This is a narrow tension with 'Every theorem is checked by Lean 4', mitigated by explicit disclosure."
+        },
+        {
+          "claim": "The package proves new theorems ... and gives an independent proof of results claimed earlier by OpenAI preprints (Hadwiger and plane).",
+          "evidence_offered": "Credits README.md:154-156 (OpenAI preprints read; High-level statements reproved; their Lean code not used); Lean declarations.",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Prior claims are credited rather than claimed as new; independence of proof and statement equivalence to OpenAI results are not verifiable offline."
+        },
+        {
+          "claim": "Designated OpenAI/Isbell/RST prior results and 'cited, not read' Fox, Chen–Deng and de Bruijn–Erdős.",
+          "evidence_offered": "Text citations README.md:4-7, 16-17, 154-160; two linked arXiv IDs (1804.02385, 2409.05920).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Cited-not-read explicitly marked; OpenAI preprints given only github.com/openai/math and commit 231fff3d8; Isbell has no bibliographic detail; RST has publisher/journal but no link."
+        }
+      ],
+      "lean": {
+        "declaration_links": 127,
+        "links_checked": 127,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Two Lake roots (HadwigerAndPlane, HadwigerNelsonSeven) on leanprover/lean4:v4.33.1, mathlib 0df444a. All 127 links resolve; 29 are non-theorem definitions (e.g., HasCliqueMinor, IsTouchingMatching), expected from the table. 136 files / 26,996 lines / 132 statement files; forbidden tokens 0; 27 decide uses; 134 autoImplicit options. CI: HadwigerNelsonSeven verified in successful run 12 group 4 at 00d8007 (recorded in run 15 verified_at); HadwigerAndPlane built in run 15 group 5 job success at fa9259a, but run 12 group 5 failed on an unrelated Zaremba line-length error and run 15 was cancelled overall (group 1 KeyboardInterrupt). No completed successful run covers the full two-project record at HEAD. README.md:149-152 explicitly argues the final Hadwiger refutation composition outside Lean."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 1,
+        "attribution_flags": [
+          "catalogue/site title 'Connected matchings in Hadwiger's conjecture and six-colourings of the plane' differs from README H1 'Hadwiger's conjecture through graphs of independence number two, and the chromatic number of the plane'",
+          "OpenAI preprints credited only via github.com/openai/math and commit 231fff3d8 (README.md:154-155)",
+          "Isbell upper bound and Robertson–Seymour–Thomas 1993 named without links; Isbell lacks bibliographic detail"
+        ],
+        "notes": "Two arXiv IDs linked: 1804.02385 (de Grey) and 2409.05920 (Chen–Deng); two text journal refs (Fox; de Bruijn–Erdős). OpenAI preprints, Isbell and RST are text-only. Cited-not-read (Fox, Chen–Deng, de Bruijn–Erdős) disclosed at README.md:158-160. Resolution was not attempted in the snapshot."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 2,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "partial direct: HadwigerNelsonSeven verified at 00d8007 via run 12 group 4 success; HadwigerAndPlane job built in cancelled fa9259a run 15 group 5, while run 12 group 5 failed on unrelated line-length error; no complete success at HEAD",
+        "notes": "Build commands for both projects in README.md:164-173; mathlib pinned; 136 Lean files; 132 statement files; both projects present at 00d8007 and fa9259a."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "This package proves new theorems on the authors' question, on the way to its answer ... (README.md:8)",
+          "The package also gives an independent proof, checked by the Lean kernel, of results claimed earlier ... (README.md:11)",
+          "Argued outside Lean. ... Theorem 7(b) at one admissible N, Theorem 6 and Theorem 3 compose to a refutation of Hadwiger's conjecture (three checked theorems, chained on paper) (README.md:149-151)"
+        ],
+        "assessment": "hedged",
+        "notes": "Prior claims (OpenAI preprints, de Bruijn–Erdős, Isbell, Chen–Deng) are credited explicitly; 'new theorems' is stated without priority comparison details; the decisive composition for Hadwiger is disclosed as paper-level."
+      },
+      "findings": [
+        {
+          "finding": "127/127 declaration links resolve across 136 Lean files; 132 statement files; zero forbidden tokens; 29 non-theorem links are definitions rather than missing theorems.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/hadwiger-matching-reduction-plane-seven/README.md:127",
+          "method_ids": ["critical_review.claim_evidence_audit", "research_methods.evidence_grading", "critical_review.reproducibility_assessment"]
+        },
+        {
+          "finding": "Catalogue/site title differs from README H1 ('Connected matchings in Hadwiger's conjecture and six-colourings of the plane' vs 'Hadwiger's conjecture through graphs of independence number two, and the chromatic number of the plane').",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/records/hadwiger-matching-reduction-plane-seven.json (title) vs problems/hadwiger-matching-reduction-plane-seven/README.md:1",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "critical_review.logical_coherence_review"]
+        },
+        {
+          "finding": "External attribution is broad but incomplete: OpenAI preprints, Isbell and RST have no links/bibliographic details, while cited-not-read items are disclosed; the title change also affects citation/traceability.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/hadwiger-matching-reduction-plane-seven/README.md:154",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "The final refutation ¬HadwigerFromSeven from Theorem 7(b), 6 and 3 is chained on paper rather than assembled as one Lean theorem, and HadwigerAndPlane lacks a completed successful run at HEAD.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/hadwiger-matching-reduction-plane-seven/README.md:149",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Very extensive formalization (136 files, 132 statement files) with all 127 declaration links resolving.",
+        "Explicit outside-Lean disclosure of the paper-level composition and of the reading of the OpenAI statement.",
+        "Credits prior results and explicitly says OpenAI Lean code was not used.",
+        "Cited-not-read and scope caveats (Proposition 4 weaker than Chen–Deng) disclosed."
+      ],
+      "gaps": [
+        "Catalogue/README title divergence.",
+        "Composite Hadwiger refutation not a single Lean theorem; full two-project build not confirmed at HEAD.",
+        "Several credited prior works lack links/bibliographic detail."
+      ],
+      "next_check": "Re-run or recover a successful build of both HadwigerAndPlane and HadwigerNelsonSeven at fa9259a, and check whether the three-theorem composition yields a compiled ¬HadwigerFromSeven; also resolve the catalogue-title divergence and add OpenAI/Isbell/RST identifiers."
+    },
+    {
+      "id": "hamiltonian-cayley-p-times-two",
+      "title": "Hamiltonian cycles on products of odd p-groups with the group of order two",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-23",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Summary matches Theorem 5; 53 Lean links resolve with no forbidden tokens and build success at 00d8007, but catalogue/README titles differ and the axiom claim is unverified.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorem 5 (problems/hamiltonian-cayley-p-times-two/README.md:39-42) and the 'beyond cyclic is C_p × C_p' comment at README.md:8-9; site result equals README Result. Catalogue title is a shortened form of the long README H1 (separate finding)."
+      },
+      "claims": [
+        {
+          "claim": "If P is an odd-prime p-group with |P'| ≤ p² and exponent p, every connected Cayley graph on P × Z₂ with at least three vertices has a Hamiltonian cycle (Theorem 5).",
+          "evidence_offered": "Lean allCayleyHamiltonian_of_small_commutator (lean/CayleyPGroupTimesTwo/SmallCommutator.lean#L32), hasHamiltonianCycle_of_card_commutator, commutator_snake.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:39-42 and :108; links resolve in range; 124 files / 122 statement files; no forbidden tokens; project built successfully in run 12 group 4 at 00d8007."
+        },
+        {
+          "claim": "The full assertion is equivalent to its restriction to irredundant generating sets without a central lift (Theorems 4 and 7); in the remainder P' is cyclic or |P'| ≥ p³.",
+          "evidence_offered": "Lean statement_iff_residual, statement_iff_noLiftRemainderMin, pow_three_le_card_commutator (Residual.lean#L99, IrredundantLabels.lean#L83, CommutatorLocus.lean#L19).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:43,46,110-111. Links resolve; the reduction structure is described coherently with the proof sketch README.md:88-100."
+        },
+        {
+          "claim": "Answers a case of the authors' question (Morris's 2015 open problem) and everything is checked in Lean 4 with mathlib.",
+          "evidence_offered": "Quoted open problem from Morris's UCLA 2015 talk (README.md:3-8); 53 declaration links; README.md:13, 102-125.",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "The exact identification of the quoted problem with the Lean Statement is explicitly listed as argued outside Lean (README.md:127-129). 'Everything checked' is supported for the 20 numbered statements but kernel build/axioms were not rechecked here."
+        },
+        {
+          "claim": "All declarations depend only on the axioms propext, Classical.choice and Quot.sound.",
+          "evidence_offered": "Statement in README.md:127; no printed axiom report attached.",
+          "evidence_type": "inference",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "Axiom footprint cannot be verified from static token scan (no sorry/axiom tokens present); requires `#print axioms` on the compiled project."
+        },
+        {
+          "claim": "Witte's theorem (Witte 1986) is cited through Maghsoudi, Marušič and Miraftab (arXiv:2611.13415); the paper credits Morris's talk and Ghaderpour–Morris etc.",
+          "evidence_offered": "Text refs and arXiv links README.md:129-136.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Secondary citation is explicitly disclosed ('cited through'); the talk slides and Gorenstein book lack identifiers/links."
+        }
+      ],
+      "lean": {
+        "declaration_links": 53,
+        "links_checked": 53,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Single Lake root (CayleyPGroupTimesTwo) on leanprover/lean4:v4.33.1, mathlib 0df444a. All 53 links resolve in range across FactorGroup, Witte, Reduction, Central, Residual, SmallCommutator, RemainderLift, IrredundantLabels, SameFibre, VoltagePotential, ExchangeBaseRef, CrossFibre, DoubleSwap, TranslateCycle, WreathC3, ExchangeJoint, Schreier files. 124 files / 28,508 lines / 122 statement files; forbidden tokens 0; 9 decide uses; 121 autoImplicit options. CI: run 12 group 4 at 00d8007 succeeded and is recorded in run 15 verified_at; record unchanged at fa9259a whose overall run is cancelled."
+      },
+      "citations": {
+        "count_external": 4,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Witte (1986) cited through arXiv:2611.13415 — secondary citation disclosed (README.md:135-136)",
+          "duplicate arXiv links: 1111.6216 and 1009.5795 each appear multiple times (encoded duplicate_link flags)",
+          "Morris talk slides (UCLA 2015) and Gorenstein's book lack URLs/identifiers"
+        ],
+        "notes": "Four arXiv IDs: 1111.6216, 1009.5795, 2611.13415, 2607.14440; two text journal refs (J. Combin. Theory Ser. B 40 (1986), cited twice). Resolution was not attempted in the snapshot. Credits list read sources and state no third-party code is copied or adapted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct success evidence: run 12 at 00d8007 group 4 success built this project (recorded in run 15 verified_at); unchanged at fa9259a; HEAD run cancelled",
+        "notes": "Build: cd lean; lake exe cache get; lake build; default target CayleyPGroupTimesTwo; mathlib pinned; 124 Lean files; 122 statement files."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "Open Problem. Find ham cycle when r = 2 (and |P₂| = Z₂) ... So the question is ... (README.md:5-6)",
+          "This package answers a case of the authors' question ... (README.md:8)",
+          "Everything is checked in Lean 4 with mathlib (README.md:13)"
+        ],
+        "assessment": "well-supported",
+        "notes": "The open problem is quoted from a named talk; the result is framed as 'a case' with the known cyclic case and prior citations credited; no priority overclaim. Concept mapping to the Lean Statement is disclosed as outside Lean."
+      },
+      "findings": [
+        {
+          "finding": "53/53 declaration links resolve; 122 statement files; zero forbidden tokens; project built successfully in run 12 group 4 at 00d8007.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/hamiltonian-cayley-p-times-two/README.md:102",
+          "method_ids": ["critical_review.claim_evidence_audit", "research_methods.evidence_grading", "critical_review.reproducibility_assessment"]
+        },
+        {
+          "finding": "Catalogue/site title 'Hamiltonian cycles on products of odd p-groups with the group of order two' differs from the long README H1.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/records/hamiltonian-cayley-p-times-two.json (title) vs problems/hamiltonian-cayley-p-times-two/README.md:1",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "critical_review.logical_coherence_review"]
+        },
+        {
+          "finding": "The axiom-footprint claim ('only propext, Classical.choice, Quot.sound') and 'Everything is checked' cannot be verified without building; the README does disclose the outside-Lean identification of the quoted question.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/hamiltonian-cayley-p-times-two/README.md:127",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Citations: Witte is transparently cited through a recent arXiv paper, but the Morris talk and Gorenstein book lack identifiers and arXiv links repeat (benign duplicate_link flags).",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/hamiltonian-cayley-p-times-two/README.md:129",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        }
+      ],
+      "strengths": [
+        "Exact quoted open problem with source named; framing as 'a case' is measured.",
+        "Very complete Lean linkage (53 links, 20 numbered statements, 122 statement files, clean token scan) and recorded build success at 00d8007.",
+        "Explicit disclosure of outside-Lean arguments and indirect Witte citation.",
+        "Credits prior sources and states no third-party code is copied or adapted."
+      ],
+      "gaps": [
+        "Catalogue/README title divergence.",
+        "Axiom claim not independently checked; kernel build not rerun at HEAD.",
+        "Some citations lack links/identifiers; duplicate links benign."
+      ],
+      "next_check": "Build CayleyPGroupTimesTwo at fa9259a and run `#print axioms` on allCayleyHamiltonian_of_small_commutator; reconcile the catalogue title with the README H1 and add identifiers for Morris's talk and Gorenstein."
+    },
+    {
+      "id": "harmonic-cubic-chebyshev-four",
+      "title": "The smallest Chebyshev ratios of harmonic cubic forms in dimensions three and four",
+      "field": "Moment problems and real algebraic geometry",
+      "date": "2026-12-04",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Exact ratios and minimizers map to four resolvable Lean links with precise Tkachev attribution; companion-result duplication and unverified source text are the main caveats.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorem 1 (problems/harmonic-cubic-chebyshev-four/README.md:5-18) and the site result (verbatim). The statement about the normal form and eight-point circle compresses README.md:25-29 faithfully; both exact ratios 35/9 and 32/9 and minimizer orbits are correct per README."
+      },
+      "claims": [
+        {
+          "claim": "κ_3 = 35/9 attained exactly on the orthogonal orbit of x₁x₂x₃; κ_4 = 32/9 attained exactly on the orthogonal orbit of the Lawson cubic Re(z²o).",
+          "evidence_offered": "Lean HarmonicCubicFour.main (Main.lean#L78), four (Main.lean#L39), three (Three.lean#L293), cell_h (CellH.lean#L14).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:14-18, 35-37. Links resolve in range; 33 files / 30 statement files; no forbidden tokens; 14 decide uses; kernel build not rerun here."
+        },
+        {
+          "claim": "We prove Conjecture 6.8 of V. Tkachev exactly as he posed it (also his Problem 11.2), quoting the κ_3/κ_4 and minimizer clause.",
+          "evidence_offered": "Quoted conjecture and link to arXiv:2610.13532v1 (README.md:3); Lean theorem.",
+          "evidence_type": "citation",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Exact wording is quoted and attribution is precise; source text not compared here. The same conjecture is used in the companion record."
+        },
+        {
+          "claim": "Every lemma is proved in Lean, including the eight cells whose rows/products are data and multipliers found by linarith; kernel checks identities.",
+          "evidence_offered": "Lean project with 30 statement files and 4 linked declarations; README.md:35.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static evidence supports the formalization; kernel build not re-run here (HEAD CI cancelled). Partial declaration-link coverage (4 of many lemmas)."
+        },
+        {
+          "claim": "The first part is also the subject of a separate result of this collection on the three-variable case alone; its proof is included here because the second part uses it; dimension-three Lean code is copied from that result.",
+          "evidence_offered": "Disclosure README.md:20,35 and companion record harmonic-cubic-chebyshev-ratio.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Duplication/overlap is transparently disclosed. Chronology tension: this record was added 2026-12-04 and already references a separate companion only added 2026-12-11 (git log)."
+        },
+        {
+          "claim": "Outside Lean are literature remarks: Tkachev κ_5 = 3, Theorem E, Proposition 6.5 (Agrachev–Kozhasov–Uschmajew, cited not read), Chen–Qi–Virga/Gaeta–Virga normal form, and the idempotent-circle reading.",
+          "evidence_offered": "Outside-Lean and cited-not-read disclosure README.md:35.",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "Explicitly outside Lean and secondary works marked cited-not-read; not independently verified."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Single Lake root (HarmonicCubicFour) on leanprover/lean4:v4.33.1, mathlib 0df444a. All 4 links resolve (Main.lean#L78, #L39; Three.lean#L293; CellH.lean#L14). 33 files / 4,905 lines / 30 statement files; forbidden tokens 0; 14 decide uses; 32 autoImplicit options. README.md:35 discloses reused dimension-three Lean code copied from the companion project and lists outside-Lean literature remarks."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 1,
+        "attribution_flags": [
+          "three-variable result duplicated with harmonic-cubic-chebyshev-ratio; copied Lean code disclosed (README.md:20,35)",
+          "secondary literature (Agrachev–Kozhasov–Uschmajew, Chen–Qi–Virga, Gaeta–Virga) named without links; one cited-not-read disclosure"
+        ],
+        "notes": "One arXiv link: 2610.13532v1 (Tkachev), quoted at README.md:3. Resolution was not attempted in the snapshot; secondary references are text-only and explicitly outside Lean."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct success evidence: successful run 7 at 7ee92fc (2026-12-11) built this project; record unchanged since 99d5fe0; HEAD fa9259a run cancelled",
+        "notes": "Build: cd lean; lake exe cache get; lake build; default target HarmonicCubicFour; mathlib pinned; 33 Lean files; 30 statement files."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove Conjecture 6.8 of V. Tkachev exactly as he posed it ... [quoted statement] ... Problem 11.2 (README.md:3)",
+          "The first part is also the subject of a separate result of this collection ... (README.md:20)"
+        ],
+        "assessment": "well-supported",
+        "notes": "Conjecture quote, theorem numbers and source link are explicit; priority claim matches the cited source statement, with companion overlap disclosed. Source text not compared in this audit."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve at exact lines across both dimensions; 30 statement files, zero forbidden tokens; record built successfully in run 7 at 7ee92fc.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/harmonic-cubic-chebyshev-four/README.md:37",
+          "method_ids": ["critical_review.claim_evidence_audit", "research_methods.evidence_grading", "critical_review.reproducibility_assessment"]
+        },
+        {
+          "finding": "The three-variable theorem is duplicated with harmonic-cubic-chebyshev-ratio and Lean code is copied; overlap is disclosed, but the 2026-12-04 record forward-references a companion only added on 2026-12-11.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/harmonic-cubic-chebyshev-four/README.md:20",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "critical_review.logical_coherence_review"]
+        },
+        {
+          "finding": "Tkachev's Conjecture 6.8 text and the secondary literature remarks are unverified (source not compared; secondary refs cited-not-read without links).",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/harmonic-cubic-chebyshev-four/README.md:3",
+          "method_ids": ["critical_review.citation_integrity_review", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Priority framing is anchored to an exact quoted conjecture and exhaustive minimizer characterization, with outside-Lean scope explicitly stated.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/harmonic-cubic-chebyshev-four/README.md:3",
+          "method_ids": ["critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Exact conjecture quote with source link and theorem/problem numbers; both dimensions characterized including equality cases.",
+        "Transparent disclosure of reused Lean code and companion overlap.",
+        "Clean static Lean tree and prior CI build success.",
+        "Explicit outside-Lean list and cited-not-read labels."
+      ],
+      "gaps": [
+        "Duplicate result across two catalogue records with copied Lean code.",
+        "Chronological forward-reference to a later-published companion.",
+        "Source text and secondary references not verified; kernel build not re-run at HEAD."
+      ],
+      "next_check": "Compare the quoted Tkachev Conjecture 6.8 with arXiv:2610.13532v1, and decide whether the dimensions-3-and-4 and three-variable records should be merged or cross-linked as a companion pair; rebuild HarmonicCubicFour at fa9259a."
+    },
+    {
+      "id": "harmonic-cubic-chebyshev-ratio",
+      "title": "The smallest Chebyshev ratio of a harmonic cubic form in three variables",
+      "field": "Moment problems and real algebraic geometry",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Matches the n=3 half of Conjecture 6.8 with three resolvable Lean links and no forbidden tokens; companion duplication and unverified source text are the caveats.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result (problems/harmonic-cubic-chebyshev-ratio/README.md:5-17) and the site result verbatim; the companion-note framing is accurate. The n=4 half is explicitly cross-referenced to the other record."
+      },
+      "claims": [
+        {
+          "claim": "The least ratio R(p) on nonzero harmonic cubic forms on R³ is 35/9, attained iff p(x) = c q(Ax) with c ≠ 0, orthogonal A and q = x₁x₂x₃.",
+          "evidence_offered": "Lean HarmonicCubic.main (Main.lean#L293) and extremal/meridian lemmas (Extremal.lean#L89, #L20).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:9-11, 17, 35. Links resolve in range; 9 files / 7 statement files; no forbidden tokens; 6 decide uses."
+        },
+        {
+          "claim": "Settles the three-variable case of Conjecture 6.8 of Tkachev, quoting the conjecture and noting this is its first half n=3.",
+          "evidence_offered": "Quoted conjecture and arXiv:2610.13532v1 link (README.md:3), plus companion cross-reference.",
+          "evidence_type": "citation",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Exact conjecture text quoted; scope limited to n=3; source not compared in this audit."
+        },
+        {
+          "claim": "Every lemma is proved in Lean: isometry invariance, normal form, Gaussian means, meridian inequality, choice of meridians and product identity.",
+          "evidence_offered": "Lean project (3 linked declarations; 7 statement files); README.md:33.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static evidence consistent; kernel build not re-run here. Declaration links cover the main theorem and two key lemmas only."
+        },
+        {
+          "claim": "The n=4 half is proved, together with this one, in the separate result on dimensions three and four; the two records overlap.",
+          "evidence_offered": "Cross-reference README.md:3 to harmonic-cubic-chebyshev-four; identical three-variable theorem there.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Overlap is explicitly stated; it creates duplicate catalogue records for the same n=3 theorem rather than an unacknowledged salami publication."
+        },
+        {
+          "claim": "Outside Lean are literature remarks: Tkachev κ_3 ≥ 5/2 (Proposition 6.5; Agrachev–Kozhasov–Uschmajew cited not read), Theorem E, and Chen–Qi–Virga/Gaeta–Virga normal form (cited not read).",
+          "evidence_offered": "Disclosure README.md:33.",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "Explicitly outside Lean and marked cited-not-read; not independently verified."
+        }
+      ],
+      "lean": {
+        "declaration_links": 3,
+        "links_checked": 3,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Single Lake root (HarmonicCubic) on leanprover/lean4:v4.33.1, mathlib 0df444a. All 3 links resolve (Main.lean#L293, Extremal.lean#L89, #L20). 9 files / 1,282 lines / 7 statement files; forbidden tokens 0; 6 decide uses; 8 autoImplicit options. README.md:33 discloses outside-Lean literature and cited-not-read items; README.md:3 cross-references the companion n=4 record."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 1,
+        "attribution_flags": [
+          "three-variable theorem duplicated in harmonic-cubic-chebyshev-four; disclosed cross-reference",
+          "secondary references (Agrachev–Kozhasov–Uschmajew, Chen–Qi–Virga, Gaeta–Virga) lack links; cited-not-read disclosed"
+        ],
+        "notes": "One arXiv link: 2610.13532v1 (Tkachev). Resolution was not attempted in the snapshot; source conjecture text not compared."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct success evidence: successful run 7 at 7ee92fc (2026-12-11) built this project; record unchanged since 13e636e; HEAD fa9259a run cancelled",
+        "notes": "Build: cd lean; lake exe cache get; lake build; default target HarmonicCubic; mathlib pinned; 9 Lean files; 7 statement files."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle the case of three variables of Conjecture 6.8 of V. Tkachev ... (README.md:3)",
+          "this result is its first half, n=3. The half n=4 is proved, together with this one, in the separate result of this collection ... (README.md:3)"
+        ],
+        "assessment": "well-supported",
+        "notes": "Exact quote and source link; scope limited to n=3; companion overlap and n=4 cross-reference disclosed. Source text and priority not independently checked."
+      },
+      "findings": [
+        {
+          "finding": "Three declaration links resolve at exact lines; seven statement files; zero forbidden tokens; project built successfully in run 7 at 7ee92fc.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/harmonic-cubic-chebyshev-ratio/README.md:35",
+          "method_ids": ["critical_review.claim_evidence_audit", "research_methods.evidence_grading", "critical_review.reproducibility_assessment"]
+        },
+        {
+          "finding": "The n=3 theorem duplicates harmonic-cubic-chebyshev-four; overlap and copied Lean code are disclosed in the companion README, so the issue is redundancy rather than concealment.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/harmonic-cubic-chebyshev-ratio/README.md:3",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "critical_review.logical_coherence_review"]
+        },
+        {
+          "finding": "Tkachev's conjecture text and secondary cited-not-read literature are unverified; secondary works lack links.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/harmonic-cubic-chebyshev-ratio/README.md:33",
+          "method_ids": ["critical_review.citation_integrity_review", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Priority claim is carefully scoped to the quoted n=3 conjecture and explicitly marks the n=4 half as separate work.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/harmonic-cubic-chebyshev-ratio/README.md:3",
+          "method_ids": ["critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Exact quoted conjecture, source link, and precise n=3 scope.",
+        "Explicit companion framing and cross-reference to the n=4 record.",
+        "Clean static Lean tree with prior CI build success and no forbidden tokens.",
+        "Outside-Lean and cited-not-read disclosures."
+      ],
+      "gaps": [
+        "Duplicate n=3 result with companion record and copied Lean code.",
+        "Source text and secondary references unverified.",
+        "Kernel build not re-run at HEAD; only 3 declarations linked."
+      ],
+      "next_check": "Compare the quoted Conjecture 6.8 with arXiv:2610.13532v1 and resolve whether the two harmonic-cubic records should be merged or marked as companion versions; rebuild HarmonicCubic at fa9259a."
+    }
+  ]
+}

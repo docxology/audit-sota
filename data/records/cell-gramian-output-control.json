@@ -1,0 +1,374 @@
+{
+  "id": "cell-gramian-output-control",
+  "title": "Finite-amplitude output reachability on a fixed quantum-control grid",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "A positive-definite cell Gramian certifies exact reachability of an explicit nonlinear output ball with bounded controls on a fixed quantum-control grid. A three-qubit construction shows that the two highest-ranked channels leave one observable invariant at every amplitude.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/cell-gramian-output-control/",
+  "paths": {
+    "readme": "problems/cell-gramian-output-control/README.md",
+    "research_pdf": "problems/cell-gramian-output-control/cell-gramian-output-control.pdf",
+    "guide_pdf": "problems/cell-gramian-output-control/GUIDE.pdf",
+    "lean_dir": "problems/cell-gramian-output-control/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/cell-gramian-output-control/README.md",
+      "exists": true,
+      "bytes": 3478,
+      "sha256": "57f2074fd487bd8d0173e38f9c3df17fc54ff6bc204fe0ecc3954640f4313e43",
+      "git_blob_sha": "6013e99d63c6223db8da1fb338b380646be1efd0"
+    },
+    "research_pdf": {
+      "path": "problems/cell-gramian-output-control/cell-gramian-output-control.pdf",
+      "exists": true,
+      "bytes": 208394,
+      "sha256": "af78e7e1fb495013513c7965fa9147f1bbb71da7f20ac213e9cf7e64832c4487",
+      "git_blob_sha": "5ee1b7c50a13fdbe6718e62fd2927b9c5c543976"
+    },
+    "guide_pdf": {
+      "path": "problems/cell-gramian-output-control/GUIDE.pdf",
+      "exists": true,
+      "bytes": 117796,
+      "sha256": "ffb2af8255dd71121f94756056f5c72194f0dee857bfb2ad074a7834fdd7b354",
+      "git_blob_sha": "09a68aa20d2b5b50116dd60413245d4a8879bc20"
+    },
+    "lean_dir": {
+      "path": "problems/cell-gramian-output-control/lean",
+      "exists": true,
+      "entries": 45
+    }
+  },
+  "readme_text": "# Finite-amplitude output reachability on a fixed quantum-control grid\n\nYaegashi, Sato and Ohki study input allocation using a linearized response and Gramian-based channel weights in *Controllability-Based Input Allocation in Quantum Systems* (arXiv:2610.38415). This note asks how large a change in the measured outputs of the nonlinear Schrödinger evolution can be reached exactly when the channels, time grid and amplitude bounds are fixed. [Source paper](https://arxiv.org/html/2610.38415v1).\n\nLet $`G_{\\mathrm{cell}}\\succeq wI`$ with $`w\\gt 0`$ for the selected channels. The note computes an amplitude cap $`b_*`$ from the right inverse of the cell response and a quadratic remainder constant $`C`$ from the Hamiltonians, observables and time horizon. For every $`0\\le r\\le b_*`$ satisfying $`r-Cr^2/w\\ge0`$, every output displacement of Euclidean norm at most $`r-Cr^2/w`$ is achieved by an admissible cellwise-constant control perturbation.\n\nA three-qubit example exhibits two top-ranked channels whose joint action leaves one measured observable fixed, illustrating the distinction between a continuous allocation weight and reachability after channel selection.\n\n## Proof outline\n\n1. Work with a finite-dimensional system, Hermitian drift and control Hamiltonians, a unit initial state, and Hermitian terminal observables. Compare the perturbed and nominal propagators by variation of constants. After subtracting the endpoint derivative $`Jv`$, the change of expectations has a remainder bounded by $`C\\lVert v\\rVert_{L^2}^2`$.\n2. In cell coordinates scaled by the square root of the cell length, let $`K`$ denote the derivative matrix. Its Gramian is $`KK^{\\mathsf T}=G_{\\mathrm{cell}}`$. The minimum-energy right inverse $`R=K^{\\mathsf T}G_{\\mathrm{cell}}^{-1}`$ satisfies $`\\lVert Rz\\rVert^2\\le\\lVert z\\rVert^2/w`$. Bounding its individual physical cell amplitudes gives $`b_*`$. If $`F`$ denotes the nonlinear output displacement, the map $`z\\mapsto y-(F(Rz)-z)`$ sends the closed ball of radius $`r`$ into itself whenever $`\\lVert y\\rVert\\le r-Cr^2/w`$. A fixed point gives $`F(Rz)=y`$.\n3. Averaging loses exactly the within-cell variance of the response kernels. For a channel kernel of Lipschitz constant $`L_j`$ on a cell of width $`h_I`$, its contribution to the operator-norm bound is at most $`L_j^2 h_I^3/12`$. A scalar affine kernel attains this coefficient. This gives a way to turn a continuous-time Gramian lower bound into a certified grid bound.\n\n## Formal scope\n\nLean proves the ball inclusion for the actual Schrödinger dynamics, the variance bounds, and the explicit three-qubit example. For $`C\\gt 0`$ the best radius delivered by this estimate uses $`r=\\min\\{b_*,w/(2C)\\}`$. The source’s allocation criterion and its numerical experiments motivate the question. Applying the result to a particular experimental grid requires numerical bounds on its own cell averages and Gramian.\n\n[Reachable output ball for fixed-cell controls in Lean](lean/QuantumOutputControl/FixedCellReachability.lean#L119) · [Exact within-cell variance identity](lean/QuantumOutputControl/MeshGramian.lean#L146)\n\n[Guide](GUIDE.pdf) · [Research note](cell-gramian-output-control.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3468,
+  "readme_lines": 30,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Finite-amplitude output reachability on a fixed quantum-control grid",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Proof outline",
+      "line": 9
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 23
+    }
+  ],
+  "sections": {
+    "Finite-amplitude output reachability on a fixed quantum-control grid": {
+      "level": 1,
+      "line": 1,
+      "chars": 3395,
+      "text": "Yaegashi, Sato and Ohki study input allocation using a linearized response and Gramian-based channel weights in *Controllability-Based Input Allocation in Quantum Systems* (arXiv:2610.38415). This note asks how large a change in the measured outputs of the nonlinear Schrödinger evolution can be reached exactly when the channels, time grid and amplitude bounds are fixed. [Source paper](https://arxiv.org/html/2610.38415v1).\n\nLet $`G_{\\mathrm{cell}}\\succeq wI`$ with $`w\\gt 0`$ for the selected channels. The note computes an amplitude cap $`b_*`$ from the right inverse of the cell response and a quadratic remainder constant $`C`$ from the Hamiltonians, observables and time horizon. For every $`0\\le r\\le b_*`$ satisfying $`r-Cr^2/w\\ge0`$, every output displacement of Euclidean norm at most $`r-Cr^2/w`$ is achieved by an admissible cellwise-constant control perturbation.\n\nA three-qubit example exhibits two top-ranked channels whose joint action leaves one measured observable fixed, illustrating the distinction between a continuous allocation weight and reachability after channel selection.\n\n## Proof outline\n\n1. Work with a finite-dimensional system, Hermitian drift and control Hamiltonians, a unit initial state, and Hermitian terminal observables. Compare the perturbed and nominal propagators by variation of constants. After subtracting the endpoint derivative $`Jv`$, the change of expectations has a remainder bounded by $`C\\lVert v\\rVert_{L^2}^2`$.\n2. In cell coordinates scaled by the square root of the cell length, let $`K`$ denote the derivative matrix. Its Gramian is $`KK^{\\mathsf T}=G_{\\mathrm{cell}}`$. The minimum-energy right inverse $`R=K^{\\mathsf T}G_{\\mathrm{cell}}^{-1}`$ satisfies $`\\lVert Rz\\rVert^2\\le\\lVert z\\rVert^2/w`$. Bounding its individual physical cell amplitudes gives $`b_*`$. If $`F`$ denotes the nonlinear output displacement, the map $`z\\mapsto y-(F(Rz)-z)`$ sends the closed ball of radius $`r`$ into itself whenever $`\\lVert y\\rVert\\le r-Cr^2/w`$. A fixed point gives $`F(Rz)=y`$.\n3. Averaging loses exactly the within-cell variance of the response kernels. For a channel kernel of Lipschitz constant $`L_j`$ on a cell of width $`h_I`$, its contribution to the operator-norm bound is at most $`L_j^2 h_I^3/12`$. A scalar affine kernel attains this coefficient. This gives a way to turn a continuous-time Gramian lower bound into a certified grid bound.\n\n## Formal scope\n\nLean proves the ball inclusion for the actual Schrödinger dynamics, the variance bounds, and the explicit three-qubit example. For $`C\\gt 0`$ the best radius delivered by this estimate uses $`r=\\min\\{b_*,w/(2C)\\}`$. The source’s allocation criterion and its numerical experiments motivate the question. Applying the result to a particular experimental grid requires numerical bounds on its own cell averages and Gramian.\n\n[Reachable output ball for fixed-cell controls in Lean](lean/QuantumOutputControl/FixedCellReachability.lean#L119) · [Exact within-cell variance identity](lean/QuantumOutputControl/MeshGramian.lean#L146)\n\n[Guide](GUIDE.pdf) · [Research note](cell-gramian-output-control.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Proof outline": {
+      "level": 2,
+      "line": 9,
+      "chars": 1283,
+      "text": "1. Work with a finite-dimensional system, Hermitian drift and control Hamiltonians, a unit initial state, and Hermitian terminal observables. Compare the perturbed and nominal propagators by variation of constants. After subtracting the endpoint derivative $`Jv`$, the change of expectations has a remainder bounded by $`C\\lVert v\\rVert_{L^2}^2`$.\n2. In cell coordinates scaled by the square root of the cell length, let $`K`$ denote the derivative matrix. Its Gramian is $`KK^{\\mathsf T}=G_{\\mathrm{cell}}`$. The minimum-energy right inverse $`R=K^{\\mathsf T}G_{\\mathrm{cell}}^{-1}`$ satisfies $`\\lVert Rz\\rVert^2\\le\\lVert z\\rVert^2/w`$. Bounding its individual physical cell amplitudes gives $`b_*`$. If $`F`$ denotes the nonlinear output displacement, the map $`z\\mapsto y-(F(Rz)-z)`$ sends the closed ball of radius $`r`$ into itself whenever $`\\lVert y\\rVert\\le r-Cr^2/w`$. A fixed point gives $`F(Rz)=y`$.\n3. Averaging loses exactly the within-cell variance of the response kernels. For a channel kernel of Lipschitz constant $`L_j`$ on a cell of width $`h_I`$, its contribution to the operator-norm bound is at most $`L_j^2 h_I^3/12`$. A scalar affine kernel attains this coefficient. This gives a way to turn a continuous-time Gramian lower bound into a certified grid bound."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 15,
+      "chars": 760,
+      "text": "Lean proves the ball inclusion for the actual Schrödinger dynamics, the variance bounds, and the explicit three-qubit example. For $`C\\gt 0`$ the best radius delivered by this estimate uses $`r=\\min\\{b_*,w/(2C)\\}`$. The source’s allocation criterion and its numerical experiments motivate the question. Applying the result to a particular experimental grid requires numerical bounds on its own cell averages and Gramian.\n\n[Reachable output ball for fixed-cell controls in Lean](lean/QuantumOutputControl/FixedCellReachability.lean#L119) · [Exact within-cell variance identity](lean/QuantumOutputControl/MeshGramian.lean#L146)\n\n[Guide](GUIDE.pdf) · [Research note](cell-gramian-output-control.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 23,
+      "chars": 191,
+      "text": "With Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://arxiv.org/html/2610.38415v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Reachable output ball for fixed-cell controls in Lean",
+      "target": "lean/QuantumOutputControl/FixedCellReachability.lean#L119",
+      "kind": "declaration",
+      "line": 19
+    },
+    {
+      "text": "Exact within-cell variance identity",
+      "target": "lean/QuantumOutputControl/MeshGramian.lean#L146",
+      "kind": "declaration",
+      "line": 19
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 21
+    },
+    {
+      "text": "Research note",
+      "target": "cell-gramian-output-control.pdf",
+      "kind": "pdf",
+      "line": 21
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 21
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 21
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Reachable output ball for fixed-cell controls in Lean",
+      "path": "lean/QuantumOutputControl/FixedCellReachability.lean",
+      "repo_path": "problems/cell-gramian-output-control/lean/QuantumOutputControl/FixedCellReachability.lean",
+      "line": 119,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Exact within-cell variance identity",
+      "path": "lean/QuantumOutputControl/MeshGramian.lean",
+      "repo_path": "problems/cell-gramian-output-control/lean/QuantumOutputControl/MeshGramian.lean",
+      "line": 146,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2610.38415",
+        "base": "2610.38415",
+        "version": null,
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/html/2610.38415v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/cell-gramian-output-control/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/cell-gramian-output-control/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/cell-gramian-output-control/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/cell-gramian-output-control/lean/lakefile.toml",
+        "format": "toml",
+        "package": "QuantumOutputControl",
+        "default_targets": [
+          "QuantumOutputControl"
+        ],
+        "lean_libs": [
+          "QuantumOutputControl"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "QuantumOutputControl"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 41,
+    "lean_lines": 6298,
+    "lean_bytes": 304684,
+    "statement_files": 40,
+    "statement_file_paths": [
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/CellControls.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/CellKernels.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Cells.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/ContinuousControl.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/ContinuousLift.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/ContinuousRemainder.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/EndpointContinuity.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/EndpointDerivative.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Expectations.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/FixedCellReachability.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/FixedPoint.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/FourCell.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/FundamentalSolution.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/GramianCertificates.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/GramianSpan.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/KernelSynthesis.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/MeshGramian.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/NominalHamiltonian.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/ObservableInvariant.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/PauliCase.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/PauliColumns.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/PauliFactorization.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/PauliGramians.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/PauliNominal.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/PauliPairs.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/PauliResponse.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/PhysicalEndpoint.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Pseudoinverse.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Quantum.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Radius.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Reachability.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/RelativeEvolution.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/SchrodingerBounds.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/SchrodingerFlow.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Topology/Cube.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Topology/Tucker.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Topology/TuckerGraph.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/UnrestrictedReachability.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Variance.lean",
+      "problems/cell-gramian-output-control/lean/QuantumOutputControl/Witness.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3746,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/html/2610.38415v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "QuantumOutputControl.fixed_cell_output_reachability",
+        "description": "Reachable output ball for fixed-cell controls",
+        "path": "lean/QuantumOutputControl/FixedCellReachability.lean#L119",
+        "repo_path": "problems/cell-gramian-output-control/lean/QuantumOutputControl/FixedCellReachability.lean",
+        "line": 119,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "QuantumOutputControl.cell_gramian_variance_identity",
+        "description": "The exact difference of Gramians is the sum of the centered cell covariance matrices.",
+        "path": "lean/QuantumOutputControl/MeshGramian.lean#L146",
+        "repo_path": "problems/cell-gramian-output-control/lean/QuantumOutputControl/MeshGramian.lean",
+        "line": 146,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/cell-gramian-output-control/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/cell-gramian-output-control/README.md",
+    "idea_source": "problems/cell-gramian-output-control/README.md#proof-outline",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

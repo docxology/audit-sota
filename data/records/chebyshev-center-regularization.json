@@ -1,0 +1,515 @@
+{
+  "id": "chebyshev-center-regularization",
+  "title": "When the Chebyshev center of two quadratic constraints is a limit of regularizers",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "Regularization recovers the Chebyshev center of every nonempty feasible set, for all observation maps with orthonormal rows and no common kernel with the model map $`P`$, exactly when $`P^*P`$ is a multiple of an orthogonal projection; the same holds for a fixed observation map and all orthogonal projections. A slab-shaped feasible set built on two distinct eigenvalues puts the center off a closed condition that every regularizer satisfies, and in a planar example the center $`(1,2/3)`$ lies off the diagonal segment of regularizers.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/chebyshev-center-regularization/",
+  "paths": {
+    "readme": "problems/chebyshev-center-regularization/README.md",
+    "research_pdf": "problems/chebyshev-center-regularization/chebyshev-center-regularization.pdf",
+    "guide_pdf": "problems/chebyshev-center-regularization/GUIDE.pdf",
+    "lean_dir": "problems/chebyshev-center-regularization/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/chebyshev-center-regularization/README.md",
+      "exists": true,
+      "bytes": 6591,
+      "sha256": "6add3a464296a71e79e9ceadf1d40b216a28a26218f30d0399ca96d8a8278d1d",
+      "git_blob_sha": "a89ffbd7b5da438d8372b404b7397c3a59c803fc"
+    },
+    "research_pdf": {
+      "path": "problems/chebyshev-center-regularization/chebyshev-center-regularization.pdf",
+      "exists": true,
+      "bytes": 377034,
+      "sha256": "4151880ada1bb68387aa5bfa2252f24eae93f3eee50e173ac3959ac1dece9216",
+      "git_blob_sha": "0ef559eecbd8386557ae7bc8bea99fdc6aa9ab1d"
+    },
+    "guide_pdf": {
+      "path": "problems/chebyshev-center-regularization/GUIDE.pdf",
+      "exists": true,
+      "bytes": 103921,
+      "sha256": "515bca9bb6ffe74d29922d2575a20c751069e8f2f0efdfbd55f07902976c4b67",
+      "git_blob_sha": "538a83457688026a900994e92a98d2025466d3ab"
+    },
+    "lean_dir": {
+      "path": "problems/chebyshev-center-regularization/lean",
+      "exists": true,
+      "entries": 13
+    }
+  },
+  "readme_text": "# When the Chebyshev center of two quadratic constraints is a limit of regularizers\n\nWe answer the two questions that the TruReTuring dossier on the Foucart–Liao regularization question lists as remaining, exactly as they were posed. For every observation map with orthonormal rows and no common kernel with the model map $`P`$, the Chebyshev center is a limit of regularizers for all data exactly when $`P`$ satisfies $`P^*P=\\alpha\\Pi`$ for an orthogonal projection $`\\Pi`$. For an orthogonal projection $`P`$ and observation rows that are orthonormal up to scaling, the center always lies in the closure of the regularization path, though not always on the open path. Foucart and Liao ask \"Is the Chebyshev center always obtained via regularization?\" [Source paper, §5](https://arxiv.org/abs/2310.09677), and the dossier answers this negatively and poses the two remaining questions [Source dossier, item 5](https://github.com/the-omega-institute/trureturing/blob/86c20df725bffafd5a0138df2e3a343d52c6105c/Problems/foucart-liao-2024-chebyshev-center-regularization.md).\n\n## Result\n\nLet $`H`$ be a finite-dimensional real Hilbert space, $`P`$ a linear map on $`H`$ and $`\\Lambda:H\\to\\mathbb R^m`$ linear. For data $`y`$ and tolerances $`\\varepsilon,\\eta\\gt0`$ the feasible set is\n\n```math\nK=\\{f\\in H:\\ \\|Pf\\|\\le\\varepsilon,\\ \\|y-\\Lambda f\\|\\le\\eta\\},\n```\n\nand its Chebyshev center is the center of the smallest ball containing $`K`$. A regularizer is a minimizer of $`(1-\\tau)\\|Pf\\|^2+\\tau\\|y-\\Lambda f\\|^2`$ for some $`0\\lt\\tau\\lt1`$. Regularization recovers the center for $`(P,\\Lambda)`$ if, for all $`y`$ and all $`\\varepsilon,\\eta\\gt0`$ with $`K\\ne\\emptyset`$, the center exists and lies in the closure of the regularizers. A map $`T`$ is a scaled projection if $`T^*T=\\alpha\\Pi`$ with a real $`\\alpha`$ and an orthogonal projection $`\\Pi`$.\n\n**Theorem 1.** Regularization recovers the center for $`(P,\\Lambda)`$ for every $`m`$ and every $`\\Lambda`$ with $`\\Lambda\\Lambda^*=\\mathrm{Id}_m`$ and $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$ if and only if $`P`$ is a scaled projection. If $`P`$ is not a scaled projection, a counterexample exists with $`\\eta=1`$.\n\n**Theorem 2.** For a fixed linear $`\\Lambda:H\\to\\mathbb R^m`$, regularization recovers the center for every orthogonal projection $`P`$ with $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$ if and only if $`\\Lambda`$ is a scaled projection.\n\nFor a surjective $`\\Lambda`$, being a scaled projection is the same as $`\\Lambda\\Lambda^*=\\beta\\,\\mathrm{Id}`$. So Theorem 1 answers the first remaining question: with orthonormal rows the center is always a regularizer limit exactly for scaled projections $`P`$, and a $`P`$ that is not a projector but a multiple of one still works. Theorem 2 answers the second with \"yes\" for the closure of the path. On the line, $`P=\\Lambda=\\mathrm{Id}`$, $`y=1`$, $`\\varepsilon=1`$, $`\\eta=2`$ give $`K=[-1,1]`$ with center $`0`$, which minimizes the functional for no $`0\\lt\\tau\\lt1`$, so the open path alone does not suffice. In the negative direction the tolerances can be made equal by rescaling $`P`$.\n\n## How the proof works\n\n- **Exchange and scaling.** Writing $`f=w-g`$ with $`\\Lambda w=y`$ swaps the roles of $`P`$ and $`\\Lambda`$ and replaces $`\\tau`$ by $`1-\\tau`$. Multiplying $`\\Lambda`$, $`y`$ and $`\\eta`$ by $`t\\gt0`$ changes neither $`K`$ nor the regularizers.\n- **Centers.** A nonempty set has at most one Chebyshev center (parallelogram identity), a bounded one has one, and $`K`$ is bounded exactly when $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$. If two points of $`K`$ are the ends of a diameter of a ball containing $`K`$, its center is the Chebyshev center.\n- **Positive half.** For $`P^*P=\\alpha\\Pi_V`$ and $`\\Lambda^*\\Lambda=\\beta\\Pi_U`$, split $`z=\\beta^{-1}\\Lambda^*y`$ as $`g+k+k'`$ with $`g\\in V\\cap U`$, $`k\\perp V`$, $`k'\\perp U`$. In coordinates $`f=k+sg+h`$ both constraints depend on $`s`$ and $`h`$ separately, $`K`$ is symmetric under reflection in the line $`k+\\mathbb Rg`$, and the center is $`k+sg`$ with $`0\\le s\\le1`$. Every $`k+tg`$, $`0\\lt t\\lt1`$, is a regularizer, so the center lies in the closure.\n- **Negative half.** If $`T^*T`$ has two eigenvalues $`0\\lt\\lambda\\lt\\mu`$, an explicit slab-shaped feasible set built in the plane of the two eigenvectors has its center $`m`$ at the midpoint of a diameter with $`\\langle Tm,Tv\\rangle\\ne0`$, where $`v`$ spans $`\\ker\\Lambda`$. Every regularizer $`c`$ is stationary along $`v`$, so $`\\langle Pc,Pv\\rangle=0`$, a closed condition that the center violates.\n\nIn $`\\mathbb R^2`$ take $`P=\\tfrac3{10}\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}`$, $`\\Lambda=(1\\ \\ 0)`$, $`y=1`$ and $`\\varepsilon=\\eta=1`$. The feasible set is $`s^2+(t-s)^2\\le100/9`$, $`0\\le s\\le2`$. Its Chebyshev center is $`(1,\\tfrac23)`$, with radius $`\\sqrt{17}`$ and diameter ends $`(2,\\tfrac{14}3)`$ and $`(0,-\\tfrac{10}3)`$. The regularizers are the points $`(\\tau,\\tau)`$, $`0\\lt\\tau\\lt1`$, so the center is not in their closure.\n\n## Formal verification\n\nLean proves both theorems as equivalences, and every proposition and lemma of the argument. It also checks the line example, the plane example and the exchange applied to the example of the dossier, whose center becomes $`(7/5,1/5)`$. Outside Lean are the quotations of the questions and a remark on the literature: by Theorems 7 and 8 of Foucart and Liao (arXiv:2111.02601), with the exchange and the scaling, the positive half of Theorem 2 gives no new answer to the second question, only a different proof. The first \"no\" also follows from the dossier's own example by the exchange. The two necessity halves were not found in a search of 24 November 2026.\n\n[Fixed model map: recovery exactly for scaled projections](lean/ChebyshevRegularization/Main.lean#L228 \"ChebyshevRegularization.main\") · [Fixed observation map: recovery exactly for scaled projections](lean/ChebyshevRegularization/Main.lean#L255 \"ChebyshevRegularization.observation_main\") · [Scaled projections recover the center](lean/ChebyshevRegularization/Positive.lean#L242 \"ChebyshevRegularization.recovers_of_scaled\") · [Plane example: center off the regularization path](lean/ChebyshevRegularization/Sanity.lean#L301 \"ChebyshevRegularization.plane_not_mem\")\n\n[Guide](GUIDE.pdf) · [Research note](chebyshev-center-regularization.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ChebyshevRegularization`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6582,
+  "readme_lines": 46,
+  "headings": [
+    {
+      "level": 1,
+      "text": "When the Chebyshev center of two quadratic constraints is a limit of regularizers",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 21
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 30
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 38
+    }
+  ],
+  "sections": {
+    "When the Chebyshev center of two quadratic constraints is a limit of regularizers": {
+      "level": 1,
+      "line": 1,
+      "chars": 6496,
+      "text": "We answer the two questions that the TruReTuring dossier on the Foucart–Liao regularization question lists as remaining, exactly as they were posed. For every observation map with orthonormal rows and no common kernel with the model map $`P`$, the Chebyshev center is a limit of regularizers for all data exactly when $`P`$ satisfies $`P^*P=\\alpha\\Pi`$ for an orthogonal projection $`\\Pi`$. For an orthogonal projection $`P`$ and observation rows that are orthonormal up to scaling, the center always lies in the closure of the regularization path, though not always on the open path. Foucart and Liao ask \"Is the Chebyshev center always obtained via regularization?\" [Source paper, §5](https://arxiv.org/abs/2310.09677), and the dossier answers this negatively and poses the two remaining questions [Source dossier, item 5](https://github.com/the-omega-institute/trureturing/blob/86c20df725bffafd5a0138df2e3a343d52c6105c/Problems/foucart-liao-2024-chebyshev-center-regularization.md).\n\n## Result\n\nLet $`H`$ be a finite-dimensional real Hilbert space, $`P`$ a linear map on $`H`$ and $`\\Lambda:H\\to\\mathbb R^m`$ linear. For data $`y`$ and tolerances $`\\varepsilon,\\eta\\gt0`$ the feasible set is\n\n```math\nK=\\{f\\in H:\\ \\|Pf\\|\\le\\varepsilon,\\ \\|y-\\Lambda f\\|\\le\\eta\\},\n```\n\nand its Chebyshev center is the center of the smallest ball containing $`K`$. A regularizer is a minimizer of $`(1-\\tau)\\|Pf\\|^2+\\tau\\|y-\\Lambda f\\|^2`$ for some $`0\\lt\\tau\\lt1`$. Regularization recovers the center for $`(P,\\Lambda)`$ if, for all $`y`$ and all $`\\varepsilon,\\eta\\gt0`$ with $`K\\ne\\emptyset`$, the center exists and lies in the closure of the regularizers. A map $`T`$ is a scaled projection if $`T^*T=\\alpha\\Pi`$ with a real $`\\alpha`$ and an orthogonal projection $`\\Pi`$.\n\n**Theorem 1.** Regularization recovers the center for $`(P,\\Lambda)`$ for every $`m`$ and every $`\\Lambda`$ with $`\\Lambda\\Lambda^*=\\mathrm{Id}_m`$ and $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$ if and only if $`P`$ is a scaled projection. If $`P`$ is not a scaled projection, a counterexample exists with $`\\eta=1`$.\n\n**Theorem 2.** For a fixed linear $`\\Lambda:H\\to\\mathbb R^m`$, regularization recovers the center for every orthogonal projection $`P`$ with $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$ if and only if $`\\Lambda`$ is a scaled projection.\n\nFor a surjective $`\\Lambda`$, being a scaled projection is the same as $`\\Lambda\\Lambda^*=\\beta\\,\\mathrm{Id}`$. So Theorem 1 answers the first remaining question: with orthonormal rows the center is always a regularizer limit exactly for scaled projections $`P`$, and a $`P`$ that is not a projector but a multiple of one still works. Theorem 2 answers the second with \"yes\" for the closure of the path. On the line, $`P=\\Lambda=\\mathrm{Id}`$, $`y=1`$, $`\\varepsilon=1`$, $`\\eta=2`$ give $`K=[-1,1]`$ with center $`0`$, which minimizes the functional for no $`0\\lt\\tau\\lt1`$, so the open path alone does not suffice. In the negative direction the tolerances can be made equal by rescaling $`P`$.\n\n## How the proof works\n\n- **Exchange and scaling.** Writing $`f=w-g`$ with $`\\Lambda w=y`$ swaps the roles of $`P`$ and $`\\Lambda`$ and replaces $`\\tau`$ by $`1-\\tau`$. Multiplying $`\\Lambda`$, $`y`$ and $`\\eta`$ by $`t\\gt0`$ changes neither $`K`$ nor the regularizers.\n- **Centers.** A nonempty set has at most one Chebyshev center (parallelogram identity), a bounded one has one, and $`K`$ is bounded exactly when $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$. If two points of $`K`$ are the ends of a diameter of a ball containing $`K`$, its center is the Chebyshev center.\n- **Positive half.** For $`P^*P=\\alpha\\Pi_V`$ and $`\\Lambda^*\\Lambda=\\beta\\Pi_U`$, split $`z=\\beta^{-1}\\Lambda^*y`$ as $`g+k+k'`$ with $`g\\in V\\cap U`$, $`k\\perp V`$, $`k'\\perp U`$. In coordinates $`f=k+sg+h`$ both constraints depend on $`s`$ and $`h`$ separately, $`K`$ is symmetric under reflection in the line $`k+\\mathbb Rg`$, and the center is $`k+sg`$ with $`0\\le s\\le1`$. Every $`k+tg`$, $`0\\lt t\\lt1`$, is a regularizer, so the center lies in the closure.\n- **Negative half.** If $`T^*T`$ has two eigenvalues $`0\\lt\\lambda\\lt\\mu`$, an explicit slab-shaped feasible set built in the plane of the two eigenvectors has its center $`m`$ at the midpoint of a diameter with $`\\langle Tm,Tv\\rangle\\ne0`$, where $`v`$ spans $`\\ker\\Lambda`$. Every regularizer $`c`$ is stationary along $`v`$, so $`\\langle Pc,Pv\\rangle=0`$, a closed condition that the center violates.\n\nIn $`\\mathbb R^2`$ take $`P=\\tfrac3{10}\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}`$, $`\\Lambda=(1\\ \\ 0)`$, $`y=1`$ and $`\\varepsilon=\\eta=1`$. The feasible set is $`s^2+(t-s)^2\\le100/9`$, $`0\\le s\\le2`$. Its Chebyshev center is $`(1,\\tfrac23)`$, with radius $`\\sqrt{17}`$ and diameter ends $`(2,\\tfrac{14}3)`$ and $`(0,-\\tfrac{10}3)`$. The regularizers are the points $`(\\tau,\\tau)`$, $`0\\lt\\tau\\lt1`$, so the center is not in their closure.\n\n## Formal verification\n\nLean proves both theorems as equivalences, and every proposition and lemma of the argument. It also checks the line example, the plane example and the exchange applied to the example of the dossier, whose center becomes $`(7/5,1/5)`$. Outside Lean are the quotations of the questions and a remark on the literature: by Theorems 7 and 8 of Foucart and Liao (arXiv:2111.02601), with the exchange and the scaling, the positive half of Theorem 2 gives no new answer to the second question, only a different proof. The first \"no\" also follows from the dossier's own example by the exchange. The two necessity halves were not found in a search of 24 November 2026.\n\n[Fixed model map: recovery exactly for scaled projections](lean/ChebyshevRegularization/Main.lean#L228 \"ChebyshevRegularization.main\") · [Fixed observation map: recovery exactly for scaled projections](lean/ChebyshevRegularization/Main.lean#L255 \"ChebyshevRegularization.observation_main\") · [Scaled projections recover the center](lean/ChebyshevRegularization/Positive.lean#L242 \"ChebyshevRegularization.recovers_of_scaled\") · [Plane example: center off the regularization path](lean/ChebyshevRegularization/Sanity.lean#L301 \"ChebyshevRegularization.plane_not_mem\")\n\n[Guide](GUIDE.pdf) · [Research note](chebyshev-center-regularization.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ChebyshevRegularization`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1993,
+      "text": "Let $`H`$ be a finite-dimensional real Hilbert space, $`P`$ a linear map on $`H`$ and $`\\Lambda:H\\to\\mathbb R^m`$ linear. For data $`y`$ and tolerances $`\\varepsilon,\\eta\\gt0`$ the feasible set is\n\n```math\nK=\\{f\\in H:\\ \\|Pf\\|\\le\\varepsilon,\\ \\|y-\\Lambda f\\|\\le\\eta\\},\n```\n\nand its Chebyshev center is the center of the smallest ball containing $`K`$. A regularizer is a minimizer of $`(1-\\tau)\\|Pf\\|^2+\\tau\\|y-\\Lambda f\\|^2`$ for some $`0\\lt\\tau\\lt1`$. Regularization recovers the center for $`(P,\\Lambda)`$ if, for all $`y`$ and all $`\\varepsilon,\\eta\\gt0`$ with $`K\\ne\\emptyset`$, the center exists and lies in the closure of the regularizers. A map $`T`$ is a scaled projection if $`T^*T=\\alpha\\Pi`$ with a real $`\\alpha`$ and an orthogonal projection $`\\Pi`$.\n\n**Theorem 1.** Regularization recovers the center for $`(P,\\Lambda)`$ for every $`m`$ and every $`\\Lambda`$ with $`\\Lambda\\Lambda^*=\\mathrm{Id}_m`$ and $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$ if and only if $`P`$ is a scaled projection. If $`P`$ is not a scaled projection, a counterexample exists with $`\\eta=1`$.\n\n**Theorem 2.** For a fixed linear $`\\Lambda:H\\to\\mathbb R^m`$, regularization recovers the center for every orthogonal projection $`P`$ with $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$ if and only if $`\\Lambda`$ is a scaled projection.\n\nFor a surjective $`\\Lambda`$, being a scaled projection is the same as $`\\Lambda\\Lambda^*=\\beta\\,\\mathrm{Id}`$. So Theorem 1 answers the first remaining question: with orthonormal rows the center is always a regularizer limit exactly for scaled projections $`P`$, and a $`P`$ that is not a projector but a multiple of one still works. Theorem 2 answers the second with \"yes\" for the closure of the path. On the line, $`P=\\Lambda=\\mathrm{Id}`$, $`y=1`$, $`\\varepsilon=1`$, $`\\eta=2`$ give $`K=[-1,1]`$ with center $`0`$, which minimizes the functional for no $`0\\lt\\tau\\lt1`$, so the open path alone does not suffice. In the negative direction the tolerances can be made equal by rescaling $`P`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 21,
+      "chars": 1844,
+      "text": "- **Exchange and scaling.** Writing $`f=w-g`$ with $`\\Lambda w=y`$ swaps the roles of $`P`$ and $`\\Lambda`$ and replaces $`\\tau`$ by $`1-\\tau`$. Multiplying $`\\Lambda`$, $`y`$ and $`\\eta`$ by $`t\\gt0`$ changes neither $`K`$ nor the regularizers.\n- **Centers.** A nonempty set has at most one Chebyshev center (parallelogram identity), a bounded one has one, and $`K`$ is bounded exactly when $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$. If two points of $`K`$ are the ends of a diameter of a ball containing $`K`$, its center is the Chebyshev center.\n- **Positive half.** For $`P^*P=\\alpha\\Pi_V`$ and $`\\Lambda^*\\Lambda=\\beta\\Pi_U`$, split $`z=\\beta^{-1}\\Lambda^*y`$ as $`g+k+k'`$ with $`g\\in V\\cap U`$, $`k\\perp V`$, $`k'\\perp U`$. In coordinates $`f=k+sg+h`$ both constraints depend on $`s`$ and $`h`$ separately, $`K`$ is symmetric under reflection in the line $`k+\\mathbb Rg`$, and the center is $`k+sg`$ with $`0\\le s\\le1`$. Every $`k+tg`$, $`0\\lt t\\lt1`$, is a regularizer, so the center lies in the closure.\n- **Negative half.** If $`T^*T`$ has two eigenvalues $`0\\lt\\lambda\\lt\\mu`$, an explicit slab-shaped feasible set built in the plane of the two eigenvectors has its center $`m`$ at the midpoint of a diameter with $`\\langle Tm,Tv\\rangle\\ne0`$, where $`v`$ spans $`\\ker\\Lambda`$. Every regularizer $`c`$ is stationary along $`v`$, so $`\\langle Pc,Pv\\rangle=0`$, a closed condition that the center violates.\n\nIn $`\\mathbb R^2`$ take $`P=\\tfrac3{10}\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}`$, $`\\Lambda=(1\\ \\ 0)`$, $`y=1`$ and $`\\varepsilon=\\eta=1`$. The feasible set is $`s^2+(t-s)^2\\le100/9`$, $`0\\le s\\le2`$. Its Chebyshev center is $`(1,\\tfrac23)`$, with radius $`\\sqrt{17}`$ and diameter ends $`(2,\\tfrac{14}3)`$ and $`(0,-\\tfrac{10}3)`$. The regularizers are the points $`(\\tau,\\tau)`$, $`0\\lt\\tau\\lt1`$, so the center is not in their closure."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 30,
+      "chars": 1365,
+      "text": "Lean proves both theorems as equivalences, and every proposition and lemma of the argument. It also checks the line example, the plane example and the exchange applied to the example of the dossier, whose center becomes $`(7/5,1/5)`$. Outside Lean are the quotations of the questions and a remark on the literature: by Theorems 7 and 8 of Foucart and Liao (arXiv:2111.02601), with the exchange and the scaling, the positive half of Theorem 2 gives no new answer to the second question, only a different proof. The first \"no\" also follows from the dossier's own example by the exchange. The two necessity halves were not found in a search of 24 November 2026.\n\n[Fixed model map: recovery exactly for scaled projections](lean/ChebyshevRegularization/Main.lean#L228 \"ChebyshevRegularization.main\") · [Fixed observation map: recovery exactly for scaled projections](lean/ChebyshevRegularization/Main.lean#L255 \"ChebyshevRegularization.observation_main\") · [Scaled projections recover the center](lean/ChebyshevRegularization/Positive.lean#L242 \"ChebyshevRegularization.recovers_of_scaled\") · [Plane example: center off the regularization path](lean/ChebyshevRegularization/Sanity.lean#L301 \"ChebyshevRegularization.plane_not_mem\")\n\n[Guide](GUIDE.pdf) · [Research note](chebyshev-center-regularization.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 38,
+      "chars": 232,
+      "text": "The default Lake target is `ChebyshevRegularization`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §5",
+      "target": "https://arxiv.org/abs/2310.09677",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Source dossier, item 5",
+      "target": "https://github.com/the-omega-institute/trureturing/blob/86c20df725bffafd5a0138df2e3a343d52c6105c/Problems/foucart-liao-2024-chebyshev-center-regularization.md",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Fixed model map: recovery exactly for scaled projections",
+      "target": "lean/ChebyshevRegularization/Main.lean#L228",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Fixed observation map: recovery exactly for scaled projections",
+      "target": "lean/ChebyshevRegularization/Main.lean#L255",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Scaled projections recover the center",
+      "target": "lean/ChebyshevRegularization/Positive.lean#L242",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Plane example: center off the regularization path",
+      "target": "lean/ChebyshevRegularization/Sanity.lean#L301",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 36
+    },
+    {
+      "text": "Research note",
+      "target": "chebyshev-center-regularization.pdf",
+      "kind": "pdf",
+      "line": 36
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 36
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 36
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Fixed model map: recovery exactly for scaled projections",
+      "path": "lean/ChebyshevRegularization/Main.lean",
+      "repo_path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Main.lean",
+      "line": 228,
+      "symbol": "ChebyshevRegularization.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Fixed observation map: recovery exactly for scaled projections",
+      "path": "lean/ChebyshevRegularization/Main.lean",
+      "repo_path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Main.lean",
+      "line": 255,
+      "symbol": "ChebyshevRegularization.observation_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Scaled projections recover the center",
+      "path": "lean/ChebyshevRegularization/Positive.lean",
+      "repo_path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Positive.lean",
+      "line": 242,
+      "symbol": "ChebyshevRegularization.recovers_of_scaled",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Plane example: center off the regularization path",
+      "path": "lean/ChebyshevRegularization/Sanity.lean",
+      "repo_path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Sanity.lean",
+      "line": 301,
+      "symbol": "ChebyshevRegularization.plane_not_mem",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2310.09677",
+        "base": "2310.09677",
+        "version": null,
+        "line": 3
+      },
+      {
+        "value": "2111.02601",
+        "base": "2111.02601",
+        "version": null,
+        "line": 32
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2310.09677",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://github.com/the-omega-institute/trureturing/blob/86c20df725bffafd5a0138df2e3a343d52c6105c/Problems/foucart-liao-2024-chebyshev-center-regularization.md",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Foucart and Liao",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2310.09677"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We answer the two questions that the TruReTuring dossier on the Foucart–Liao regularization question lists as remaining, exactly as they were posed.",
+      "line": 3,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Foucart and Liao ask \"Is the Chebyshev center always obtained via regularization?\" [Source paper, §5](https://arxiv.org/abs/2310.09677), and the dossier answers this negatively and poses the two remaining questions [Source dossier, item 5](https://github.com/the-omega-institute/trureturing/blob/86c20df725bffafd5a0138df2e3a343d52c6105c/Problems/foucart-liao-2024-chebyshev-center-regularization.md).",
+      "line": 3,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "If $`P`$ is not a scaled projection, a counterexample exists with $`\\eta=1`$.",
+      "line": 15,
+      "triggers": [
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "So Theorem 1 answers the first remaining question: with orthonormal rows the center is always a regularizer limit exactly for scaled projections $`P`$, and a $`P`$ that is not a projector but a multiple of one still works.",
+      "line": 19,
+      "triggers": [
+        "answer(s)",
+        "first"
+      ]
+    },
+    {
+      "sentence": "Theorem 2 answers the second with \"yes\" for the closure of the path.",
+      "line": 19,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Outside Lean are the quotations of the questions and a remark on the literature: by Theorems 7 and 8 of Foucart and Liao (arXiv:2111.02601), with the exchange and the scaling, the positive half of Theorem 2 gives no new answer to the second question, only a different proof.",
+      "line": 32,
+      "triggers": [
+        "answer(s)",
+        "new",
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "The first \"no\" also follows from the dossier's own example by the exchange.",
+      "line": 32,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean are the quotations of the questions and a remark on the literature: by Theorems 7 and 8 of Foucart and Liao (arXiv:2111.02601), with the exchange and the scaling, the positive half of Theorem 2 gives no new answer to the second question, only a different proof.",
+      "line": 32
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/chebyshev-center-regularization/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/chebyshev-center-regularization/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/chebyshev-center-regularization/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/chebyshev-center-regularization/lean/lakefile.toml",
+        "format": "toml",
+        "package": "ChebyshevRegularization",
+        "default_targets": [
+          "ChebyshevRegularization"
+        ],
+        "lean_libs": [
+          "ChebyshevRegularization"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ChebyshevRegularization"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 9,
+    "lean_lines": 1868,
+    "lean_bytes": 94175,
+    "statement_files": 7,
+    "statement_file_paths": [
+      "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Center.lean",
+      "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Exchange.lean",
+      "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/ExchangeExample.lean",
+      "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Main.lean",
+      "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Negative.lean",
+      "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Positive.lean",
+      "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6419,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/2310.09677",
+      "https://github.com/the-omega-institute/trureturing/blob/86c20df725bffafd5a0138df2e3a343d52c6105c/Problems/foucart-liao-2024-chebyshev-center-regularization.md"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "ChebyshevRegularization.main",
+        "description": "Fixed model map: recovery exactly for scaled projections",
+        "path": "lean/ChebyshevRegularization/Main.lean#L228",
+        "repo_path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Main.lean",
+        "line": 228,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ChebyshevRegularization.observation_main",
+        "description": "Fixed observation map: recovery exactly for scaled projections",
+        "path": "lean/ChebyshevRegularization/Main.lean#L255",
+        "repo_path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Main.lean",
+        "line": 255,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ChebyshevRegularization.recovers_of_scaled",
+        "description": "Scaled projections recover the center",
+        "path": "lean/ChebyshevRegularization/Positive.lean#L242",
+        "repo_path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Positive.lean",
+        "line": 242,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ChebyshevRegularization.plane_not_mem",
+        "description": "Plane example: center off the regularization path",
+        "path": "lean/ChebyshevRegularization/Sanity.lean#L301",
+        "repo_path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Sanity.lean",
+        "line": 301,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/chebyshev-center-regularization/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For which pairs $`(P,\\Lambda)`$ is every Chebyshev center a limit of regularizers?"
+    ],
+    "open_sources": [
+      "problems/chebyshev-center-regularization/chebyshev-center-regularization.pdf#page=3"
+    ],
+    "question_source": "problems/chebyshev-center-regularization/README.md",
+    "idea_source": "problems/chebyshev-center-regularization/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "C. Liao",
+        "label": "Regularization question · §5",
+        "url": "https://arxiv.org/abs/2310.09677"
+      },
+      {
+        "author": "S. Foucart",
+        "label": "Regularization question · §5",
+        "url": "https://arxiv.org/abs/2310.09677"
+      }
+    ],
+    "edges": [
+      {
+        "a": "chebyshev-center-location",
+        "b": "chebyshev-center-regularization",
+        "other": "chebyshev-center-location",
+        "reason": "Foucart and Liao’s questions about Chebyshev centers in optimal recovery",
+        "url": null
+      },
+      {
+        "a": "chebyshev-center-regularization",
+        "b": "scalar-target-sdp",
+        "other": "scalar-target-sdp",
+        "reason": "Foucart and Liao’s questions about Chebyshev centers in optimal recovery",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

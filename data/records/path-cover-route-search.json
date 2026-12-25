@@ -1,0 +1,494 @@
+{
+  "id": "path-cover-route-search",
+  "title": "A counted program for token sliding routes between k-path vertex covers of trees",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "In a declared cost model, one program written as a Lean function that counts its own ticks decides for every $`k\\ge2`$ and every tree with $`n`$ vertices whether one $`k`$-path vertex cover is reachable from another by token slides within $`14100(n+1)^9`$ ticks, and then returns a route of at most $`18n^3`$ slides. A thawing closure finds the rigid tokens, the components that remain give the reachability criterion, and every thawing step emits the slides that keep the components in canonical states.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/path-cover-route-search/",
+  "paths": {
+    "readme": "problems/path-cover-route-search/README.md",
+    "research_pdf": "problems/path-cover-route-search/path-cover-route-search.pdf",
+    "guide_pdf": "problems/path-cover-route-search/GUIDE.pdf",
+    "lean_dir": "problems/path-cover-route-search/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/path-cover-route-search/README.md",
+      "exists": true,
+      "bytes": 6765,
+      "sha256": "f3e64168c9cff83e0e3153c3a3f3aa62e7a2b0a7c2e7fa1411dfb179a429bb19",
+      "git_blob_sha": "59ef698a850e82d010962fa65bee98ee2dd8ae82"
+    },
+    "research_pdf": {
+      "path": "problems/path-cover-route-search/path-cover-route-search.pdf",
+      "exists": true,
+      "bytes": 481697,
+      "sha256": "36025420ab47dd281a07c672b440360605c1df9dca3afe4bb661ef107cec86e7",
+      "git_blob_sha": "848f5d4b8577a1a829cd323acee7856c5a8e68e1"
+    },
+    "guide_pdf": {
+      "path": "problems/path-cover-route-search/GUIDE.pdf",
+      "exists": true,
+      "bytes": 98773,
+      "sha256": "7069ee5fc851652e80e1d85d3576dd88bb3e7649f094d49e7dd6cc2b055c2cb9",
+      "git_blob_sha": "d547811c10e4bd3a0c24568fbb64412c173f57c3"
+    },
+    "lean_dir": {
+      "path": "problems/path-cover-route-search/lean",
+      "exists": true,
+      "entries": 36
+    }
+  },
+  "readme_text": "# A counted program for token sliding routes between k-path vertex covers of trees\n\nWe settle the case of D. A. Hoang's first question in which running time is measured in a declared cost model: one program, written as a Lean function that counts its own operations, decides for every $`k\\ge2`$, every tree with $`n`$ vertices and any two vertex sets whether the second $`k`$-path vertex cover is reachable from the first by token slides, using at most $`14100(n+1)^9`$ ticks, and then returns a route of at most $`18n^3`$ slides. Hoang writes in Section 6 of his paper: \"It remains open whether TS-sequences of polynomial length between reachable $`k`$-PVCs of trees can be found in polynomial time for every fixed $`k\\geq 3`$.\" Lean checks the count of ticks; what one tick covers is a declared model stated in full, not a machine model. The problem comes from a list of open problems drawn from the research literature. [Source paper, §6](https://arxiv.org/abs/2610.31261v1)\n\n## Result\n\nLet $`k\\ge2`$. A $`k`$-path vertex cover ($`k`$-PVC) of a graph is a set of vertices that meets every path on $`k`$ vertices; its vertices carry tokens. A slide replaces a $`k`$-PVC $`S`$ by a $`k`$-PVC $`S-u+v`$ along an edge $`uv`$ with $`u\\in S`$, $`v\\notin S`$; a route (a TS-sequence) is a list of slides $`(u_1,v_1),\\dots,(u_m,v_m)`$ through $`k`$-PVCs, and $`Y`$ is reachable from $`X`$ if a route leads from $`X`$ to $`Y`$.\n\nThe program receives $`n`$, the adjacency table $`\\mathrm{adj}`$ of a tree $`G`$ on $`\\{0,\\dots,n-1\\}`$, the number $`k`$ and two lists $`X,Y`$ of vertices without repetitions, and returns a value together with its number of ticks.\n\n**Theorem 1.** For every $`n`$, every tree $`G`$ on $`\\{0,\\dots,n-1\\}`$ with table $`\\mathrm{adj}`$, every $`k\\ge2`$ and all lists $`X,Y`$ without repetitions:\n\n1. the program uses at most $`14100\\,(n+1)^9`$ ticks;\n2. it returns an answer if and only if $`Y`$ is reachable from $`X`$;\n3. every answer is a list of slides that is a route from $`X`$ to $`Y`$ of length at most $`18n^3`$.\n\nThe polynomial does not depend on $`k`$, which enters only as the number $`B=k-2`$ on the right of comparisons. If a list is not a $`k`$-PVC, there is no answer. One tick covers a primitive operation built from at most eight constructors, field reads, additions, truncated subtractions, maxima, Boolean connectives and one table look-up, or one comparison of two numbers or labels, with numbers of unit cost as in a word RAM. Lean does not impose this model: its content is the text of the program and of every program it calls, which is part of the formal statement.\n\n## How the program works\n\n- **Components and the thawing test.** For a set $`F`$ of occupied vertices, the covers of the tree are exactly the sets that cover every component of the tree without $`F`$. A token at $`r\\in F`$ passes the test if the component $`D`$ of $`r`$ in the tree without $`F\\setminus\\{r\\}`$, rooted at $`r`$, has a child and the vector of surpluses of tokens over the needs of these children is free, with needs, values $`\\tau`$ and free vectors as in the companion work on the number of slides.\n- **The thawing closure finds the rigid tokens.** Starting from $`F=S`$, the closure removes tokens that pass the test until it is stuck. On every component of the tree without the current $`F`$ the set is nonrigid, and at a stuck $`F`$ no slide can move a token of $`F`$. So a stuck $`F`$ is exactly the set of vertices occupied in every cover reachable from $`S`$.\n- **Reachability.** $`Y`$ is reachable from $`X`$ exactly when the two closures stop at the same set $`F`$ and $`X`$ and $`Y`$ have the same number of tokens on every component of the tree without $`F`$. This is a criterion of the form of Hoang's characterization, proved again here in a form that a program can test.\n- **Slides at every thawing step.** The program keeps every component in its canonical state. A thawing step makes the merged component canonical with at most $`9|D|^2`$ slides (a change of root, a normalization, a change of root back), so a whole closure emits at most $`9n^3`$ slides, and the answer is the slides for $`X`$ followed by the reversed slides for $`Y`$.\n- **Counting.** Every counted program is proved to compute the uncounted function it mirrors, and its ticks are bounded by induction over its definition: for example $`200N^5`$ for testing one token, $`6500N^8`$ for one thawing step and $`14000N^9`$ for the search, with $`N=n+1`$.\n\nFor $`k=3`$ on the star with centre $`v`$ and leaves $`a,b,c`$, the set $`\\{v\\}`$ is stuck at once: the three leaves have need $`0`$ and $`\\tau=1`$, and since $`1+1\\gt k-2`$ no vector with at most one positive entry is admissible, so $`v`$ is rigid. From $`\\{a,b\\}`$ the token at $`a`$ passes the test (its child, the path $`v\\,c`$, has need $`0`$ and $`\\tau=2`$), then the token at $`b`$ passes (its child, the rest of the tree, has need $`1`$ and $`\\tau=0`$), so the closure ends with no rigid token, and $`\\{a,b\\}`$ and $`\\{b,c\\}`$ are reachable from each other.\n\n## Formal verification\n\nLean proves Theorem 1 as one proposition about the program, with the bound on ticks, the equivalence of an answer with reachability and the length bound $`18n^3`$ for every answer, together with the criterion for rigid tokens and reachability, the lemmas on components, soundness and completeness of the closure, the slides of one thawing step and of the loop, the agreement of the counted programs with the uncounted ones and every bound on ticks. A two-vertex instance with $`k=2`$ has a nonempty answer. Outside Lean lie the reading of the cost model, that the elementary steps of the program are at most a constant times its ticks plus one walk over the list of vertices, which becomes a theorem only for a language with a step semantics; Hoang's Theorems 1.1 and 1.2 and what his running times count; and what the note takes from his paper, namely that the criterion is that of his Section 3.3 and the scheme of the closure that of his procedure for rigid tokens in Section 4.4, with a different test and an output of slides here.\n\n[The program: ticks, decision and routes](lean/RouteSearch/Main.lean#L12 \"RouteSearch.main\") · [Rigid tokens and reachability](lean/RouteSearch/Closure.lean#L340 \"RouteSearch.RT.reach_iff\") · [The thawing loop computes the rigid tokens](lean/RouteSearch/FindGraph.lean#L122 \"RouteSearch.rigid_correct\")\n\n[Guide](GUIDE.pdf) · [Research note](path-cover-route-search.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `RouteSearch`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6759,
+  "readme_lines": 45,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A counted program for token sliding routes between k-path vertex covers of trees",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the program works",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 29
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 37
+    }
+  ],
+  "sections": {
+    "A counted program for token sliding routes between k-path vertex covers of trees": {
+      "level": 1,
+      "line": 1,
+      "chars": 6674,
+      "text": "We settle the case of D. A. Hoang's first question in which running time is measured in a declared cost model: one program, written as a Lean function that counts its own operations, decides for every $`k\\ge2`$, every tree with $`n`$ vertices and any two vertex sets whether the second $`k`$-path vertex cover is reachable from the first by token slides, using at most $`14100(n+1)^9`$ ticks, and then returns a route of at most $`18n^3`$ slides. Hoang writes in Section 6 of his paper: \"It remains open whether TS-sequences of polynomial length between reachable $`k`$-PVCs of trees can be found in polynomial time for every fixed $`k\\geq 3`$.\" Lean checks the count of ticks; what one tick covers is a declared model stated in full, not a machine model. The problem comes from a list of open problems drawn from the research literature. [Source paper, §6](https://arxiv.org/abs/2610.31261v1)\n\n## Result\n\nLet $`k\\ge2`$. A $`k`$-path vertex cover ($`k`$-PVC) of a graph is a set of vertices that meets every path on $`k`$ vertices; its vertices carry tokens. A slide replaces a $`k`$-PVC $`S`$ by a $`k`$-PVC $`S-u+v`$ along an edge $`uv`$ with $`u\\in S`$, $`v\\notin S`$; a route (a TS-sequence) is a list of slides $`(u_1,v_1),\\dots,(u_m,v_m)`$ through $`k`$-PVCs, and $`Y`$ is reachable from $`X`$ if a route leads from $`X`$ to $`Y`$.\n\nThe program receives $`n`$, the adjacency table $`\\mathrm{adj}`$ of a tree $`G`$ on $`\\{0,\\dots,n-1\\}`$, the number $`k`$ and two lists $`X,Y`$ of vertices without repetitions, and returns a value together with its number of ticks.\n\n**Theorem 1.** For every $`n`$, every tree $`G`$ on $`\\{0,\\dots,n-1\\}`$ with table $`\\mathrm{adj}`$, every $`k\\ge2`$ and all lists $`X,Y`$ without repetitions:\n\n1. the program uses at most $`14100\\,(n+1)^9`$ ticks;\n2. it returns an answer if and only if $`Y`$ is reachable from $`X`$;\n3. every answer is a list of slides that is a route from $`X`$ to $`Y`$ of length at most $`18n^3`$.\n\nThe polynomial does not depend on $`k`$, which enters only as the number $`B=k-2`$ on the right of comparisons. If a list is not a $`k`$-PVC, there is no answer. One tick covers a primitive operation built from at most eight constructors, field reads, additions, truncated subtractions, maxima, Boolean connectives and one table look-up, or one comparison of two numbers or labels, with numbers of unit cost as in a word RAM. Lean does not impose this model: its content is the text of the program and of every program it calls, which is part of the formal statement.\n\n## How the program works\n\n- **Components and the thawing test.** For a set $`F`$ of occupied vertices, the covers of the tree are exactly the sets that cover every component of the tree without $`F`$. A token at $`r\\in F`$ passes the test if the component $`D`$ of $`r`$ in the tree without $`F\\setminus\\{r\\}`$, rooted at $`r`$, has a child and the vector of surpluses of tokens over the needs of these children is free, with needs, values $`\\tau`$ and free vectors as in the companion work on the number of slides.\n- **The thawing closure finds the rigid tokens.** Starting from $`F=S`$, the closure removes tokens that pass the test until it is stuck. On every component of the tree without the current $`F`$ the set is nonrigid, and at a stuck $`F`$ no slide can move a token of $`F`$. So a stuck $`F`$ is exactly the set of vertices occupied in every cover reachable from $`S`$.\n- **Reachability.** $`Y`$ is reachable from $`X`$ exactly when the two closures stop at the same set $`F`$ and $`X`$ and $`Y`$ have the same number of tokens on every component of the tree without $`F`$. This is a criterion of the form of Hoang's characterization, proved again here in a form that a program can test.\n- **Slides at every thawing step.** The program keeps every component in its canonical state. A thawing step makes the merged component canonical with at most $`9|D|^2`$ slides (a change of root, a normalization, a change of root back), so a whole closure emits at most $`9n^3`$ slides, and the answer is the slides for $`X`$ followed by the reversed slides for $`Y`$.\n- **Counting.** Every counted program is proved to compute the uncounted function it mirrors, and its ticks are bounded by induction over its definition: for example $`200N^5`$ for testing one token, $`6500N^8`$ for one thawing step and $`14000N^9`$ for the search, with $`N=n+1`$.\n\nFor $`k=3`$ on the star with centre $`v`$ and leaves $`a,b,c`$, the set $`\\{v\\}`$ is stuck at once: the three leaves have need $`0`$ and $`\\tau=1`$, and since $`1+1\\gt k-2`$ no vector with at most one positive entry is admissible, so $`v`$ is rigid. From $`\\{a,b\\}`$ the token at $`a`$ passes the test (its child, the path $`v\\,c`$, has need $`0`$ and $`\\tau=2`$), then the token at $`b`$ passes (its child, the rest of the tree, has need $`1`$ and $`\\tau=0`$), so the closure ends with no rigid token, and $`\\{a,b\\}`$ and $`\\{b,c\\}`$ are reachable from each other.\n\n## Formal verification\n\nLean proves Theorem 1 as one proposition about the program, with the bound on ticks, the equivalence of an answer with reachability and the length bound $`18n^3`$ for every answer, together with the criterion for rigid tokens and reachability, the lemmas on components, soundness and completeness of the closure, the slides of one thawing step and of the loop, the agreement of the counted programs with the uncounted ones and every bound on ticks. A two-vertex instance with $`k=2`$ has a nonempty answer. Outside Lean lie the reading of the cost model, that the elementary steps of the program are at most a constant times its ticks plus one walk over the list of vertices, which becomes a theorem only for a language with a step semantics; Hoang's Theorems 1.1 and 1.2 and what his running times count; and what the note takes from his paper, namely that the criterion is that of his Section 3.3 and the scheme of the closure that of his procedure for rigid tokens in Section 4.4, with a different test and an output of slides here.\n\n[The program: ticks, decision and routes](lean/RouteSearch/Main.lean#L12 \"RouteSearch.main\") · [Rigid tokens and reachability](lean/RouteSearch/Closure.lean#L340 \"RouteSearch.RT.reach_iff\") · [The thawing loop computes the rigid tokens](lean/RouteSearch/FindGraph.lean#L122 \"RouteSearch.rigid_correct\")\n\n[Guide](GUIDE.pdf) · [Research note](path-cover-route-search.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `RouteSearch`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1620,
+      "text": "Let $`k\\ge2`$. A $`k`$-path vertex cover ($`k`$-PVC) of a graph is a set of vertices that meets every path on $`k`$ vertices; its vertices carry tokens. A slide replaces a $`k`$-PVC $`S`$ by a $`k`$-PVC $`S-u+v`$ along an edge $`uv`$ with $`u\\in S`$, $`v\\notin S`$; a route (a TS-sequence) is a list of slides $`(u_1,v_1),\\dots,(u_m,v_m)`$ through $`k`$-PVCs, and $`Y`$ is reachable from $`X`$ if a route leads from $`X`$ to $`Y`$.\n\nThe program receives $`n`$, the adjacency table $`\\mathrm{adj}`$ of a tree $`G`$ on $`\\{0,\\dots,n-1\\}`$, the number $`k`$ and two lists $`X,Y`$ of vertices without repetitions, and returns a value together with its number of ticks.\n\n**Theorem 1.** For every $`n`$, every tree $`G`$ on $`\\{0,\\dots,n-1\\}`$ with table $`\\mathrm{adj}`$, every $`k\\ge2`$ and all lists $`X,Y`$ without repetitions:\n\n1. the program uses at most $`14100\\,(n+1)^9`$ ticks;\n2. it returns an answer if and only if $`Y`$ is reachable from $`X`$;\n3. every answer is a list of slides that is a route from $`X`$ to $`Y`$ of length at most $`18n^3`$.\n\nThe polynomial does not depend on $`k`$, which enters only as the number $`B=k-2`$ on the right of comparisons. If a list is not a $`k`$-PVC, there is no answer. One tick covers a primitive operation built from at most eight constructors, field reads, additions, truncated subtractions, maxima, Boolean connectives and one table look-up, or one comparison of two numbers or labels, with numbers of unit cost as in a word RAM. Lean does not impose this model: its content is the text of the program and of every program it calls, which is part of the formal statement."
+    },
+    "How the program works": {
+      "level": 2,
+      "line": 19,
+      "chars": 2392,
+      "text": "- **Components and the thawing test.** For a set $`F`$ of occupied vertices, the covers of the tree are exactly the sets that cover every component of the tree without $`F`$. A token at $`r\\in F`$ passes the test if the component $`D`$ of $`r`$ in the tree without $`F\\setminus\\{r\\}`$, rooted at $`r`$, has a child and the vector of surpluses of tokens over the needs of these children is free, with needs, values $`\\tau`$ and free vectors as in the companion work on the number of slides.\n- **The thawing closure finds the rigid tokens.** Starting from $`F=S`$, the closure removes tokens that pass the test until it is stuck. On every component of the tree without the current $`F`$ the set is nonrigid, and at a stuck $`F`$ no slide can move a token of $`F`$. So a stuck $`F`$ is exactly the set of vertices occupied in every cover reachable from $`S`$.\n- **Reachability.** $`Y`$ is reachable from $`X`$ exactly when the two closures stop at the same set $`F`$ and $`X`$ and $`Y`$ have the same number of tokens on every component of the tree without $`F`$. This is a criterion of the form of Hoang's characterization, proved again here in a form that a program can test.\n- **Slides at every thawing step.** The program keeps every component in its canonical state. A thawing step makes the merged component canonical with at most $`9|D|^2`$ slides (a change of root, a normalization, a change of root back), so a whole closure emits at most $`9n^3`$ slides, and the answer is the slides for $`X`$ followed by the reversed slides for $`Y`$.\n- **Counting.** Every counted program is proved to compute the uncounted function it mirrors, and its ticks are bounded by induction over its definition: for example $`200N^5`$ for testing one token, $`6500N^8`$ for one thawing step and $`14000N^9`$ for the search, with $`N=n+1`$.\n\nFor $`k=3`$ on the star with centre $`v`$ and leaves $`a,b,c`$, the set $`\\{v\\}`$ is stuck at once: the three leaves have need $`0`$ and $`\\tau=1`$, and since $`1+1\\gt k-2`$ no vector with at most one positive entry is admissible, so $`v`$ is rigid. From $`\\{a,b\\}`$ the token at $`a`$ passes the test (its child, the path $`v\\,c`$, has need $`0`$ and $`\\tau=2`$), then the token at $`b`$ passes (its child, the rest of the tree, has need $`1`$ and $`\\tau=0`$), so the closure ends with no rigid token, and $`\\{a,b\\}`$ and $`\\{b,c\\}`$ are reachable from each other."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 29,
+      "chars": 1470,
+      "text": "Lean proves Theorem 1 as one proposition about the program, with the bound on ticks, the equivalence of an answer with reachability and the length bound $`18n^3`$ for every answer, together with the criterion for rigid tokens and reachability, the lemmas on components, soundness and completeness of the closure, the slides of one thawing step and of the loop, the agreement of the counted programs with the uncounted ones and every bound on ticks. A two-vertex instance with $`k=2`$ has a nonempty answer. Outside Lean lie the reading of the cost model, that the elementary steps of the program are at most a constant times its ticks plus one walk over the list of vertices, which becomes a theorem only for a language with a step semantics; Hoang's Theorems 1.1 and 1.2 and what his running times count; and what the note takes from his paper, namely that the criterion is that of his Section 3.3 and the scheme of the closure that of his procedure for rigid tokens in Section 4.4, with a different test and an output of slides here.\n\n[The program: ticks, decision and routes](lean/RouteSearch/Main.lean#L12 \"RouteSearch.main\") · [Rigid tokens and reachability](lean/RouteSearch/Closure.lean#L340 \"RouteSearch.RT.reach_iff\") · [The thawing loop computes the rigid tokens](lean/RouteSearch/FindGraph.lean#L122 \"RouteSearch.rigid_correct\")\n\n[Guide](GUIDE.pdf) · [Research note](path-cover-route-search.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 37,
+      "chars": 220,
+      "text": "The default Lake target is `RouteSearch`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §6",
+      "target": "https://arxiv.org/abs/2610.31261v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "The program: ticks, decision and routes",
+      "target": "lean/RouteSearch/Main.lean#L12",
+      "kind": "declaration",
+      "line": 33
+    },
+    {
+      "text": "Rigid tokens and reachability",
+      "target": "lean/RouteSearch/Closure.lean#L340",
+      "kind": "declaration",
+      "line": 33
+    },
+    {
+      "text": "The thawing loop computes the rigid tokens",
+      "target": "lean/RouteSearch/FindGraph.lean#L122",
+      "kind": "declaration",
+      "line": 33
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 35
+    },
+    {
+      "text": "Research note",
+      "target": "path-cover-route-search.pdf",
+      "kind": "pdf",
+      "line": 35
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 35
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 35
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "The program: ticks, decision and routes",
+      "path": "lean/RouteSearch/Main.lean",
+      "repo_path": "problems/path-cover-route-search/lean/RouteSearch/Main.lean",
+      "line": 12,
+      "symbol": "RouteSearch.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Rigid tokens and reachability",
+      "path": "lean/RouteSearch/Closure.lean",
+      "repo_path": "problems/path-cover-route-search/lean/RouteSearch/Closure.lean",
+      "line": 340,
+      "symbol": "RouteSearch.RT.reach_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The thawing loop computes the rigid tokens",
+      "path": "lean/RouteSearch/FindGraph.lean",
+      "repo_path": "problems/path-cover-route-search/lean/RouteSearch/FindGraph.lean",
+      "line": 122,
+      "symbol": "RouteSearch.rigid_correct",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2610.31261v1",
+        "base": "2610.31261",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2610.31261v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case of D. A. Hoang's first question in which running time is measured in a declared cost model: one program, written as a Lean function that counts its own operations, decides for every $`k\\ge2`$, every tree with $`n`$ vertices and any two vertex sets whether the second $`k`$-path vertex cover is reachable from the first by token slides, using at most $`14100(n+1)^9`$ ticks, and then returns a route of at most $`18n^3`$ slides.",
+      "line": 3,
+      "triggers": [
+        "first",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "1. the program uses at most $`14100\\,(n+1)^9`$ ticks;\n2. it returns an answer if and only if $`Y`$ is reachable from $`X`$;\n3. every answer is a list of slides that is a route from $`X`$ to $`Y`$ of length at most $`18n^3`$.",
+      "line": 13,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "If a list is not a $`k`$-PVC, there is no answer.",
+      "line": 17,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "A thawing step makes the merged component canonical with at most $`9|D|^2`$ slides (a change of root, a normalization, a change of root back), so a whole closure emits at most $`9n^3`$ slides, and the answer is the slides for $`X`$ followed by the reversed slides for $`Y`$.\n- **Counting.** Every counted program is proved to compute the uncounted function it mirrors, and its ticks are bounded by induction over its definition: for example $`200N^5`$ for testing one token, $`6500N^8`$ for one thawing step and $`14000N^9`$ for the search, with $`N=n+1`$.",
+      "line": 24,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Lean proves Theorem 1 as one proposition about the program, with the bound on ticks, the equivalence of an answer with reachability and the length bound $`18n^3`$ for every answer, together with the criterion for rigid tokens and reachability, the lemmas on components, soundness and completeness of the closure, the slides of one thawing step and of the loop, the agreement of the counted programs with the uncounted ones and every bound on ticks.",
+      "line": 31,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "A two-vertex instance with $`k=2`$ has a nonempty answer.",
+      "line": 31,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Outside Lean lie the reading of the cost model, that the elementary steps of the program are at most a constant times its ticks plus one walk over the list of vertices, which becomes a theorem only for a language with a step semantics; Hoang's Theorems 1.1 and 1.2 and what his running times count; and what the note takes from his paper, namely that the criterion is that of his Section 3.3 and the scheme of the closure that of his procedure for rigid tokens in Section 4.4, with a different test and an output of slides here.",
+      "line": 31,
+      "triggers": [
+        "outside Lean"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean lie the reading of the cost model, that the elementary steps of the program are at most a constant times its ticks plus one walk over the list of vertices, which becomes a theorem only for a language with a step semantics; Hoang's Theorems 1.1 and 1.2 and what his running times count; and what the note takes from his paper, namely that the criterion is that of his Section 3.3 and the scheme of the closure that of his procedure for rigid tokens in Section 4.4, with a different test and an output of slides here.",
+      "line": 31
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/path-cover-route-search/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/path-cover-route-search/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/path-cover-route-search/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/path-cover-route-search/lean/lakefile.toml",
+        "format": "toml",
+        "package": "RouteSearch",
+        "default_targets": [
+          "RouteSearch"
+        ],
+        "lean_libs": [
+          "RouteSearch"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "RouteSearch"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 32,
+    "lean_lines": 10693,
+    "lean_bytes": 451249,
+    "statement_files": 29,
+    "statement_file_paths": [
+      "problems/path-cover-route-search/lean/RouteSearch/Basic.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/BuildTree.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Closure.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Comps.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/CompsStep.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Cuts.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/FillC.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Find.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/FindGraph.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/InvariantC.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Legal.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Locate.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Main.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/MainC.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Moves.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Need.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/PackedC.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Reroot.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/RerootC.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/RootedC.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Rows.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Sanity.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Search.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Slides.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Static.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Tick.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/TickPow.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Up.lean",
+      "problems/path-cover-route-search/lean/RouteSearch/Walks.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6576,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2610.31261v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "RouteSearch.main",
+        "description": "The program: ticks, decision and routes",
+        "path": "lean/RouteSearch/Main.lean#L12",
+        "repo_path": "problems/path-cover-route-search/lean/RouteSearch/Main.lean",
+        "line": 12,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RouteSearch.RT.reach_iff",
+        "description": "Rigid tokens and reachability",
+        "path": "lean/RouteSearch/Closure.lean#L340",
+        "repo_path": "problems/path-cover-route-search/lean/RouteSearch/Closure.lean",
+        "line": 340,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RouteSearch.rigid_correct",
+        "description": "The thawing loop computes the rigid tokens",
+        "path": "lean/RouteSearch/FindGraph.lean#L122",
+        "repo_path": "problems/path-cover-route-search/lean/RouteSearch/FindGraph.lean",
+        "line": 122,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/path-cover-route-search/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Can reachability on trees be decided in linear time for every fixed $`k\\ge3`$?"
+    ],
+    "open_sources": [
+      "problems/path-cover-route-search/path-cover-route-search.pdf#page=5"
+    ],
+    "question_source": "problems/path-cover-route-search/README.md",
+    "idea_source": "problems/path-cover-route-search/README.md#how-the-program-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "D. A. Hoang",
+        "label": "Routes on trees · §6",
+        "url": "https://arxiv.org/abs/2610.31261v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "path-cover-route-search",
+        "b": "tree-path-covers",
+        "other": "tree-path-covers",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "path-cover-route-search",
+        "b": "spider-path-covers",
+        "other": "spider-path-covers",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "path-cover-route-search",
+        "b": "tree-slides-not-quadratic",
+        "other": "tree-slides-not-quadratic",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "exact-detours",
+        "b": "path-cover-route-search",
+        "other": "exact-detours",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,505 @@
+{
+  "id": "partition-polytope-distances",
+  "title": "Distances between partitions whose difference graph has no opposite arcs",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "Two partitions of the same shape whose clustering difference graph has no two opposite arcs are at distance at most $`\\lceil4\\Delta/3\\rceil\\le\\lceil4\\kappa_1/3\\rceil`$ in the graph of the partition polytope, $`\\Delta`$ the largest out-degree of the difference graph, and all pairs are at distance at most $`\\lceil4\\kappa_1/3\\rceil+\\lceil3h/2\\rceil`$, $`h`$ the largest number of $`2`$-cycles at a cluster in a largest pairing of opposite arcs. Hall's theorem peels the difference graph into layers, and three layers with distinct representatives are reached in four cyclic exchanges by merging their cycles through links.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/partition-polytope-distances/",
+  "paths": {
+    "readme": "problems/partition-polytope-distances/README.md",
+    "research_pdf": "problems/partition-polytope-distances/partition-polytope-distances.pdf",
+    "guide_pdf": "problems/partition-polytope-distances/GUIDE.pdf",
+    "lean_dir": "problems/partition-polytope-distances/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/partition-polytope-distances/README.md",
+      "exists": true,
+      "bytes": 8542,
+      "sha256": "3eaf2201646abfc87f75c97d2142ecc72fc7108dce94076f00c80119a7717300",
+      "git_blob_sha": "c238fd1dabe81ffa70cd6a8f695c213315dfaf65"
+    },
+    "research_pdf": {
+      "path": "problems/partition-polytope-distances/partition-polytope-distances.pdf",
+      "exists": true,
+      "bytes": 404962,
+      "sha256": "3d6889ee3fb7865c1f58dfe7942c3997875f618884ac298c0c810bcaebff72df",
+      "git_blob_sha": "b1484da611186cd6c5fa71c53aac8b3123f03e2e"
+    },
+    "guide_pdf": {
+      "path": "problems/partition-polytope-distances/GUIDE.pdf",
+      "exists": true,
+      "bytes": 102397,
+      "sha256": "96a11e4e36faacf8eb5c175c697ae9e45efca2b6208886a70481e61876caef05",
+      "git_blob_sha": "311ac9e1602fbb0c959fa023eeb0e27742f0c9a8"
+    },
+    "lean_dir": {
+      "path": "problems/partition-polytope-distances/lean",
+      "exists": true,
+      "entries": 17
+    }
+  },
+  "readme_text": "# Distances between partitions whose difference graph has no opposite arcs\n\nWe settle the case of pairs of vertices whose clustering difference graph has no two opposite arcs, with the constant $`c=0`$, of the conjecture of Borgwardt, Dvořák, Frederickson, Nix and Yoo on partition polytopes: two such vertices are at distance at most $`\\lceil4\\Delta/3\\rceil\\le\\lceil4\\kappa_1/3\\rceil`$, where $`\\Delta`$ is the largest out-degree of the difference graph and $`\\kappa_1`$ the largest cluster size. Their Conjecture 1.3 reads: \"There exists a constant $`c`$ such that for any positive integers $`n`$ and $`\\kappa_1\\ge\\cdots\\ge\\kappa_n`$, the partition polytope $`\\mathrm{PP}(\\kappa_1,\\ldots,\\kappa_n)`$ has diameter at most $`\\lceil4\\kappa_1/3\\rceil+c`$.\" [Source paper, §1, Conjecture 1.3](https://arxiv.org/abs/2507.12748v2). The class of pairs is our choice and is not singled out in the source; the bounds concern distances of pairs, not the diameter of a polytope, and the conjecture itself is the next question. For all pairs we obtain $`\\lceil4R/3\\rceil+\\lceil3h/2\\rceil`$, where $`h`$ counts the $`2`$-cycles at a cluster in a largest pairing of opposite arcs.\n\n## Result\n\nAn $`(m,n)`$-partition is a map $`p:[m]\\to[n]`$ from items to clusters; its shape is the vector of cluster sizes $`(|p^{-1}(1)|,\\ldots,|p^{-1}(n)|)`$, and $`\\kappa_1`$ is its largest entry. The partition polytope $`\\mathrm{PP}(\\kappa)`$ is the set of real $`n\\times m`$ matrices $`y\\ge0`$ with row sums $`\\kappa_i`$ and column sums $`1`$; its vertices are the incidence matrices $`M_p`$ of the partitions of shape $`\\kappa`$. The distance of two partitions of the same shape is the distance of $`M_p`$ and $`M_{p'}`$ in the graph of the polytope. The clustering difference graph $`\\mathrm{CDG}(p,p')`$ has the clusters as vertices and an arc $`p(j)\\to p'(j)`$ for every item $`j`$ with $`p(j)\\ne p'(j)`$; loops are not counted. Two arcs $`a\\to b`$ and $`b\\to a`$ with $`a\\ne b`$ are opposite. Let $`d(v)`$ be the out-degree of the cluster $`v`$ and $`\\Delta=\\max_vd(v)\\le\\kappa_1`$.\n\n**Theorem 1.** Let $`p,p'`$ be partitions of the same shape. If $`\\mathrm{CDG}(p,p')`$ has no two opposite arcs, then the distance of $`p`$ and $`p'`$ is at most $`\\lceil4\\Delta/3\\rceil`$, in particular at most $`\\lceil4\\kappa_1/3\\rceil`$.\n\nThere is no condition on the number of clusters or on their sizes. For arbitrary pairs let $`N(a,b)`$ be the number of arcs $`a\\to b`$ and\n\n```math\nh(v)=\\sum_{b\\ne v}\\min\\bigl(N(v,b),N(b,v)\\bigr),\\qquad h=\\max_v h(v),\\qquad R=\\max_v\\bigl(d(v)-h(v)\\bigr)\\le\\kappa_1 .\n```\n\nA pairing is a set of pairwise disjoint pairs of opposite arcs; every largest pairing has exactly $`h(v)`$ pairs at every $`v`$, and $`h=0`$ exactly for the pairs of Theorem 1.\n\n**Theorem 2.** For all $`p,p'`$ of the same shape the distance is at most $`\\lceil4R/3\\rceil+\\lceil3h/2\\rceil`$, in particular at most $`\\lceil4\\kappa_1/3\\rceil+\\lceil3h/2\\rceil`$.\n\nA permutation $`\\pi`$ of the items is $`p`$-balanced if $`p`$ is injective on the items it moves. Layers for $`p`$ are $`p`$-balanced permutations with pairwise disjoint supports; they have distinct representatives if one can choose an item in every nontrivial cycle of every layer so that the chosen items lie in pairwise distinct clusters.\n\n**Theorem 3.** If the layers $`\\pi_1,\\pi_2,\\pi_3`$ for $`p`$ have distinct representatives, then the distance of $`p`$ and $`p\\pi_3\\pi_2\\pi_1`$ is at most $`4`$. Cycles of length two are allowed.\n\nThe bounds are statements on pairs: every partition with two nonempty clusters has a partner of the same shape whose difference graph has two opposite arcs, so Theorem 1 says nothing about the diameter.\n\n## How the proof works\n\n- **Edges are cyclic exchanges.** The partitions of shape $`\\kappa`$ are the vertices of $`\\mathrm{PP}(\\kappa)`$, and $`[M_p,M_q]`$ is an edge exactly when $`q=p\\tau`$ for a $`p`$-balanced permutation $`\\tau`$ that is one nontrivial cycle (Klee and Witzgall, cited, not read, as reported in the source; proved here in full). A product of $`t`$ balanced cycles is therefore reached in $`t`$ steps.\n- **Peeling a layer.** Out-degrees equal in-degrees in $`\\mathrm{CDG}(p,p')`$. After padding with loops, Hall's theorem gives a bijection of the clusters along arcs, and hence a $`p`$-balanced $`\\pi`$ that sends one item of every cluster of largest out-degree to its target cluster, and the largest out-degree of the remaining pair drops by one. Without opposite arcs the cycles of $`\\pi`$ have length at least three, and the property survives. Repeating this gives layers with disjoint supports.\n- **One layer in two steps, linked layers in fewer than two each.** Choose one representative in every cycle of a layer $`\\pi`$ and a cycle $`\\tau`$ through the representatives; then $`\\sigma=\\tau^{-1}\\pi`$ is one cycle on the support of $`\\pi`$ and $`\\pi=\\tau\\sigma`$. When an item of a cycle of one layer sits in the cluster of a representative of another layer just before that cycle's own representative (a link), a transposition inside one cluster merges the two cycles through representatives into one: two linked layers take $`3`$ steps, three layers with two links take $`4`$.\n- **Representatives and links.** Three layers whose cycles have length at least three have distinct representatives, by Hall's theorem. Either some choice of representatives has two links into two further layers, giving $`4`$ steps; or two layers do not meet and are merged into one balanced layer; or a short argument shows that only three cycles $`C,D,F`$, one in each layer, meet across layers, and the product splits as $`FDA`$ with $`A`$ balanced, giving $`2+1+1`$ steps.\n- **Counting.** For largest out-degree $`k=3q,3q+1,3q+2`$, rounds of three layers in four steps and a last round of one or two layers in two or three steps give $`4q,4q+2,4q+3=\\lceil4k/3\\rceil`$ steps.\n- **All pairs.** Choosing $`\\min(N(a,b),N(b,a))`$ arcs in each direction and moving the other items first gives an intermediate $`q`$: $`\\mathrm{CDG}(p,q)`$ has no opposite arcs and out-degrees $`d(v)-h(v)`$, and $`\\mathrm{CDG}(q,p')`$ has out-degrees $`h(v)`$. Theorem 1 and the bound $`\\lceil3\\Delta/2\\rceil`$ for all pairs (two layers in three steps, the argument of Theorem 1.1 of the source in out-degrees) give Theorem 2.\n\nOn six items and six clusters of size one, let $`\\mathrm{CDG}(p,p')`$ be two disjoint $`3`$-cycles. Then $`\\Delta=\\kappa_1=1`$, Theorem 1 gives distance at most $`\\lceil4/3\\rceil=2`$, and one exchange does not suffice, because the difference graph of one exchange is a single cycle; the distance is exactly $`2`$. The bound $`\\lceil4\\kappa_1/3\\rceil`$ is attained for $`\\kappa_1=1`$; its sharpness for $`\\kappa_1\\ge2`$ is a further question.\n\n## Formal verification\n\nLean proves Theorems 1, 2 and 3 for all numbers of items and clusters, the description of the polytope, its vertices and its edges, every lemma and the corollary of the note, the scope statement and the example on six items, the facts on pairings of opposite arcs, and the arithmetic of the comparisons with the known bounds. The known bounds themselves are cited: Theorem 1.1 and Lemmas 3.3 and 3.4 of the source, the sum of the two largest out-degrees of Borgwardt and Viss, and the statements of two unreviewed texts on the conjecture; the bound $`\\kappa_1+\\kappa_2`$ of Borgwardt is cited, not read (after its abstract and the source), and the diameter of Birkhoff polytopes (Balinski and Russakoff) and the edge description of Klee and Witzgall are cited, not read, as reported in the source. By our reading of the source, several steps follow its lemmas; that $`c=0`$ is impossible in the conjecture is argued in the note from Lemma 3.4 of the source.\n\n[Distance at most ⌈4κ₁/3⌉ without opposite arcs](lean/PartitionPolytope/Main.lean#L116 \"PartitionPolytope.main\") · [The same with the largest out-degree](lean/PartitionPolytope/Main.lean#L108 \"PartitionPolytope.main_outDegree\") · [All pairs](lean/PartitionPolytope/Extras.lean#L209 \"PartitionPolytope.main_rest\") · [Three layers in four exchanges](lean/PartitionPolytope/Layers.lean#L247 \"PartitionPolytope.reach_of_representatives\")\n\n[Guide](GUIDE.pdf) · [Research note](partition-polytope-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `PartitionPolytope`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 8526,
+  "readme_lines": 54,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Distances between partitions whose difference graph has no opposite arcs",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 27
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 38
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 46
+    }
+  ],
+  "sections": {
+    "Distances between partitions whose difference graph has no opposite arcs": {
+      "level": 1,
+      "line": 1,
+      "chars": 8449,
+      "text": "We settle the case of pairs of vertices whose clustering difference graph has no two opposite arcs, with the constant $`c=0`$, of the conjecture of Borgwardt, Dvořák, Frederickson, Nix and Yoo on partition polytopes: two such vertices are at distance at most $`\\lceil4\\Delta/3\\rceil\\le\\lceil4\\kappa_1/3\\rceil`$, where $`\\Delta`$ is the largest out-degree of the difference graph and $`\\kappa_1`$ the largest cluster size. Their Conjecture 1.3 reads: \"There exists a constant $`c`$ such that for any positive integers $`n`$ and $`\\kappa_1\\ge\\cdots\\ge\\kappa_n`$, the partition polytope $`\\mathrm{PP}(\\kappa_1,\\ldots,\\kappa_n)`$ has diameter at most $`\\lceil4\\kappa_1/3\\rceil+c`$.\" [Source paper, §1, Conjecture 1.3](https://arxiv.org/abs/2507.12748v2). The class of pairs is our choice and is not singled out in the source; the bounds concern distances of pairs, not the diameter of a polytope, and the conjecture itself is the next question. For all pairs we obtain $`\\lceil4R/3\\rceil+\\lceil3h/2\\rceil`$, where $`h`$ counts the $`2`$-cycles at a cluster in a largest pairing of opposite arcs.\n\n## Result\n\nAn $`(m,n)`$-partition is a map $`p:[m]\\to[n]`$ from items to clusters; its shape is the vector of cluster sizes $`(|p^{-1}(1)|,\\ldots,|p^{-1}(n)|)`$, and $`\\kappa_1`$ is its largest entry. The partition polytope $`\\mathrm{PP}(\\kappa)`$ is the set of real $`n\\times m`$ matrices $`y\\ge0`$ with row sums $`\\kappa_i`$ and column sums $`1`$; its vertices are the incidence matrices $`M_p`$ of the partitions of shape $`\\kappa`$. The distance of two partitions of the same shape is the distance of $`M_p`$ and $`M_{p'}`$ in the graph of the polytope. The clustering difference graph $`\\mathrm{CDG}(p,p')`$ has the clusters as vertices and an arc $`p(j)\\to p'(j)`$ for every item $`j`$ with $`p(j)\\ne p'(j)`$; loops are not counted. Two arcs $`a\\to b`$ and $`b\\to a`$ with $`a\\ne b`$ are opposite. Let $`d(v)`$ be the out-degree of the cluster $`v`$ and $`\\Delta=\\max_vd(v)\\le\\kappa_1`$.\n\n**Theorem 1.** Let $`p,p'`$ be partitions of the same shape. If $`\\mathrm{CDG}(p,p')`$ has no two opposite arcs, then the distance of $`p`$ and $`p'`$ is at most $`\\lceil4\\Delta/3\\rceil`$, in particular at most $`\\lceil4\\kappa_1/3\\rceil`$.\n\nThere is no condition on the number of clusters or on their sizes. For arbitrary pairs let $`N(a,b)`$ be the number of arcs $`a\\to b`$ and\n\n```math\nh(v)=\\sum_{b\\ne v}\\min\\bigl(N(v,b),N(b,v)\\bigr),\\qquad h=\\max_v h(v),\\qquad R=\\max_v\\bigl(d(v)-h(v)\\bigr)\\le\\kappa_1 .\n```\n\nA pairing is a set of pairwise disjoint pairs of opposite arcs; every largest pairing has exactly $`h(v)`$ pairs at every $`v`$, and $`h=0`$ exactly for the pairs of Theorem 1.\n\n**Theorem 2.** For all $`p,p'`$ of the same shape the distance is at most $`\\lceil4R/3\\rceil+\\lceil3h/2\\rceil`$, in particular at most $`\\lceil4\\kappa_1/3\\rceil+\\lceil3h/2\\rceil`$.\n\nA permutation $`\\pi`$ of the items is $`p`$-balanced if $`p`$ is injective on the items it moves. Layers for $`p`$ are $`p`$-balanced permutations with pairwise disjoint supports; they have distinct representatives if one can choose an item in every nontrivial cycle of every layer so that the chosen items lie in pairwise distinct clusters.\n\n**Theorem 3.** If the layers $`\\pi_1,\\pi_2,\\pi_3`$ for $`p`$ have distinct representatives, then the distance of $`p`$ and $`p\\pi_3\\pi_2\\pi_1`$ is at most $`4`$. Cycles of length two are allowed.\n\nThe bounds are statements on pairs: every partition with two nonempty clusters has a partner of the same shape whose difference graph has two opposite arcs, so Theorem 1 says nothing about the diameter.\n\n## How the proof works\n\n- **Edges are cyclic exchanges.** The partitions of shape $`\\kappa`$ are the vertices of $`\\mathrm{PP}(\\kappa)`$, and $`[M_p,M_q]`$ is an edge exactly when $`q=p\\tau`$ for a $`p`$-balanced permutation $`\\tau`$ that is one nontrivial cycle (Klee and Witzgall, cited, not read, as reported in the source; proved here in full). A product of $`t`$ balanced cycles is therefore reached in $`t`$ steps.\n- **Peeling a layer.** Out-degrees equal in-degrees in $`\\mathrm{CDG}(p,p')`$. After padding with loops, Hall's theorem gives a bijection of the clusters along arcs, and hence a $`p`$-balanced $`\\pi`$ that sends one item of every cluster of largest out-degree to its target cluster, and the largest out-degree of the remaining pair drops by one. Without opposite arcs the cycles of $`\\pi`$ have length at least three, and the property survives. Repeating this gives layers with disjoint supports.\n- **One layer in two steps, linked layers in fewer than two each.** Choose one representative in every cycle of a layer $`\\pi`$ and a cycle $`\\tau`$ through the representatives; then $`\\sigma=\\tau^{-1}\\pi`$ is one cycle on the support of $`\\pi`$ and $`\\pi=\\tau\\sigma`$. When an item of a cycle of one layer sits in the cluster of a representative of another layer just before that cycle's own representative (a link), a transposition inside one cluster merges the two cycles through representatives into one: two linked layers take $`3`$ steps, three layers with two links take $`4`$.\n- **Representatives and links.** Three layers whose cycles have length at least three have distinct representatives, by Hall's theorem. Either some choice of representatives has two links into two further layers, giving $`4`$ steps; or two layers do not meet and are merged into one balanced layer; or a short argument shows that only three cycles $`C,D,F`$, one in each layer, meet across layers, and the product splits as $`FDA`$ with $`A`$ balanced, giving $`2+1+1`$ steps.\n- **Counting.** For largest out-degree $`k=3q,3q+1,3q+2`$, rounds of three layers in four steps and a last round of one or two layers in two or three steps give $`4q,4q+2,4q+3=\\lceil4k/3\\rceil`$ steps.\n- **All pairs.** Choosing $`\\min(N(a,b),N(b,a))`$ arcs in each direction and moving the other items first gives an intermediate $`q`$: $`\\mathrm{CDG}(p,q)`$ has no opposite arcs and out-degrees $`d(v)-h(v)`$, and $`\\mathrm{CDG}(q,p')`$ has out-degrees $`h(v)`$. Theorem 1 and the bound $`\\lceil3\\Delta/2\\rceil`$ for all pairs (two layers in three steps, the argument of Theorem 1.1 of the source in out-degrees) give Theorem 2.\n\nOn six items and six clusters of size one, let $`\\mathrm{CDG}(p,p')`$ be two disjoint $`3`$-cycles. Then $`\\Delta=\\kappa_1=1`$, Theorem 1 gives distance at most $`\\lceil4/3\\rceil=2`$, and one exchange does not suffice, because the difference graph of one exchange is a single cycle; the distance is exactly $`2`$. The bound $`\\lceil4\\kappa_1/3\\rceil`$ is attained for $`\\kappa_1=1`$; its sharpness for $`\\kappa_1\\ge2`$ is a further question.\n\n## Formal verification\n\nLean proves Theorems 1, 2 and 3 for all numbers of items and clusters, the description of the polytope, its vertices and its edges, every lemma and the corollary of the note, the scope statement and the example on six items, the facts on pairings of opposite arcs, and the arithmetic of the comparisons with the known bounds. The known bounds themselves are cited: Theorem 1.1 and Lemmas 3.3 and 3.4 of the source, the sum of the two largest out-degrees of Borgwardt and Viss, and the statements of two unreviewed texts on the conjecture; the bound $`\\kappa_1+\\kappa_2`$ of Borgwardt is cited, not read (after its abstract and the source), and the diameter of Birkhoff polytopes (Balinski and Russakoff) and the edge description of Klee and Witzgall are cited, not read, as reported in the source. By our reading of the source, several steps follow its lemmas; that $`c=0`$ is impossible in the conjecture is argued in the note from Lemma 3.4 of the source.\n\n[Distance at most ⌈4κ₁/3⌉ without opposite arcs](lean/PartitionPolytope/Main.lean#L116 \"PartitionPolytope.main\") · [The same with the largest out-degree](lean/PartitionPolytope/Main.lean#L108 \"PartitionPolytope.main_outDegree\") · [All pairs](lean/PartitionPolytope/Extras.lean#L209 \"PartitionPolytope.main_rest\") · [Three layers in four exchanges](lean/PartitionPolytope/Layers.lean#L247 \"PartitionPolytope.reach_of_representatives\")\n\n[Guide](GUIDE.pdf) · [Research note](partition-polytope-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `PartitionPolytope`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2499,
+      "text": "An $`(m,n)`$-partition is a map $`p:[m]\\to[n]`$ from items to clusters; its shape is the vector of cluster sizes $`(|p^{-1}(1)|,\\ldots,|p^{-1}(n)|)`$, and $`\\kappa_1`$ is its largest entry. The partition polytope $`\\mathrm{PP}(\\kappa)`$ is the set of real $`n\\times m`$ matrices $`y\\ge0`$ with row sums $`\\kappa_i`$ and column sums $`1`$; its vertices are the incidence matrices $`M_p`$ of the partitions of shape $`\\kappa`$. The distance of two partitions of the same shape is the distance of $`M_p`$ and $`M_{p'}`$ in the graph of the polytope. The clustering difference graph $`\\mathrm{CDG}(p,p')`$ has the clusters as vertices and an arc $`p(j)\\to p'(j)`$ for every item $`j`$ with $`p(j)\\ne p'(j)`$; loops are not counted. Two arcs $`a\\to b`$ and $`b\\to a`$ with $`a\\ne b`$ are opposite. Let $`d(v)`$ be the out-degree of the cluster $`v`$ and $`\\Delta=\\max_vd(v)\\le\\kappa_1`$.\n\n**Theorem 1.** Let $`p,p'`$ be partitions of the same shape. If $`\\mathrm{CDG}(p,p')`$ has no two opposite arcs, then the distance of $`p`$ and $`p'`$ is at most $`\\lceil4\\Delta/3\\rceil`$, in particular at most $`\\lceil4\\kappa_1/3\\rceil`$.\n\nThere is no condition on the number of clusters or on their sizes. For arbitrary pairs let $`N(a,b)`$ be the number of arcs $`a\\to b`$ and\n\n```math\nh(v)=\\sum_{b\\ne v}\\min\\bigl(N(v,b),N(b,v)\\bigr),\\qquad h=\\max_v h(v),\\qquad R=\\max_v\\bigl(d(v)-h(v)\\bigr)\\le\\kappa_1 .\n```\n\nA pairing is a set of pairwise disjoint pairs of opposite arcs; every largest pairing has exactly $`h(v)`$ pairs at every $`v`$, and $`h=0`$ exactly for the pairs of Theorem 1.\n\n**Theorem 2.** For all $`p,p'`$ of the same shape the distance is at most $`\\lceil4R/3\\rceil+\\lceil3h/2\\rceil`$, in particular at most $`\\lceil4\\kappa_1/3\\rceil+\\lceil3h/2\\rceil`$.\n\nA permutation $`\\pi`$ of the items is $`p`$-balanced if $`p`$ is injective on the items it moves. Layers for $`p`$ are $`p`$-balanced permutations with pairwise disjoint supports; they have distinct representatives if one can choose an item in every nontrivial cycle of every layer so that the chosen items lie in pairwise distinct clusters.\n\n**Theorem 3.** If the layers $`\\pi_1,\\pi_2,\\pi_3`$ for $`p`$ have distinct representatives, then the distance of $`p`$ and $`p\\pi_3\\pi_2\\pi_1`$ is at most $`4`$. Cycles of length two are allowed.\n\nThe bounds are statements on pairs: every partition with two nonempty clusters has a partner of the same shape whose difference graph has two opposite arcs, so Theorem 1 says nothing about the diameter."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 27,
+      "chars": 3028,
+      "text": "- **Edges are cyclic exchanges.** The partitions of shape $`\\kappa`$ are the vertices of $`\\mathrm{PP}(\\kappa)`$, and $`[M_p,M_q]`$ is an edge exactly when $`q=p\\tau`$ for a $`p`$-balanced permutation $`\\tau`$ that is one nontrivial cycle (Klee and Witzgall, cited, not read, as reported in the source; proved here in full). A product of $`t`$ balanced cycles is therefore reached in $`t`$ steps.\n- **Peeling a layer.** Out-degrees equal in-degrees in $`\\mathrm{CDG}(p,p')`$. After padding with loops, Hall's theorem gives a bijection of the clusters along arcs, and hence a $`p`$-balanced $`\\pi`$ that sends one item of every cluster of largest out-degree to its target cluster, and the largest out-degree of the remaining pair drops by one. Without opposite arcs the cycles of $`\\pi`$ have length at least three, and the property survives. Repeating this gives layers with disjoint supports.\n- **One layer in two steps, linked layers in fewer than two each.** Choose one representative in every cycle of a layer $`\\pi`$ and a cycle $`\\tau`$ through the representatives; then $`\\sigma=\\tau^{-1}\\pi`$ is one cycle on the support of $`\\pi`$ and $`\\pi=\\tau\\sigma`$. When an item of a cycle of one layer sits in the cluster of a representative of another layer just before that cycle's own representative (a link), a transposition inside one cluster merges the two cycles through representatives into one: two linked layers take $`3`$ steps, three layers with two links take $`4`$.\n- **Representatives and links.** Three layers whose cycles have length at least three have distinct representatives, by Hall's theorem. Either some choice of representatives has two links into two further layers, giving $`4`$ steps; or two layers do not meet and are merged into one balanced layer; or a short argument shows that only three cycles $`C,D,F`$, one in each layer, meet across layers, and the product splits as $`FDA`$ with $`A`$ balanced, giving $`2+1+1`$ steps.\n- **Counting.** For largest out-degree $`k=3q,3q+1,3q+2`$, rounds of three layers in four steps and a last round of one or two layers in two or three steps give $`4q,4q+2,4q+3=\\lceil4k/3\\rceil`$ steps.\n- **All pairs.** Choosing $`\\min(N(a,b),N(b,a))`$ arcs in each direction and moving the other items first gives an intermediate $`q`$: $`\\mathrm{CDG}(p,q)`$ has no opposite arcs and out-degrees $`d(v)-h(v)`$, and $`\\mathrm{CDG}(q,p')`$ has out-degrees $`h(v)`$. Theorem 1 and the bound $`\\lceil3\\Delta/2\\rceil`$ for all pairs (two layers in three steps, the argument of Theorem 1.1 of the source in out-degrees) give Theorem 2.\n\nOn six items and six clusters of size one, let $`\\mathrm{CDG}(p,p')`$ be two disjoint $`3`$-cycles. Then $`\\Delta=\\kappa_1=1`$, Theorem 1 gives distance at most $`\\lceil4/3\\rceil=2`$, and one exchange does not suffice, because the difference graph of one exchange is a single cycle; the distance is exactly $`2`$. The bound $`\\lceil4\\kappa_1/3\\rceil`$ is attained for $`\\kappa_1=1`$; its sharpness for $`\\kappa_1\\ge2`$ is a further question."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 38,
+      "chars": 1528,
+      "text": "Lean proves Theorems 1, 2 and 3 for all numbers of items and clusters, the description of the polytope, its vertices and its edges, every lemma and the corollary of the note, the scope statement and the example on six items, the facts on pairings of opposite arcs, and the arithmetic of the comparisons with the known bounds. The known bounds themselves are cited: Theorem 1.1 and Lemmas 3.3 and 3.4 of the source, the sum of the two largest out-degrees of Borgwardt and Viss, and the statements of two unreviewed texts on the conjecture; the bound $`\\kappa_1+\\kappa_2`$ of Borgwardt is cited, not read (after its abstract and the source), and the diameter of Birkhoff polytopes (Balinski and Russakoff) and the edge description of Klee and Witzgall are cited, not read, as reported in the source. By our reading of the source, several steps follow its lemmas; that $`c=0`$ is impossible in the conjecture is argued in the note from Lemma 3.4 of the source.\n\n[Distance at most ⌈4κ₁/3⌉ without opposite arcs](lean/PartitionPolytope/Main.lean#L116 \"PartitionPolytope.main\") · [The same with the largest out-degree](lean/PartitionPolytope/Main.lean#L108 \"PartitionPolytope.main_outDegree\") · [All pairs](lean/PartitionPolytope/Extras.lean#L209 \"PartitionPolytope.main_rest\") · [Three layers in four exchanges](lean/PartitionPolytope/Layers.lean#L247 \"PartitionPolytope.reach_of_representatives\")\n\n[Guide](GUIDE.pdf) · [Research note](partition-polytope-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 46,
+      "chars": 226,
+      "text": "The default Lake target is `PartitionPolytope`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §1, Conjecture 1.3",
+      "target": "https://arxiv.org/abs/2507.12748v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Distance at most ⌈4κ₁/3⌉ without opposite arcs",
+      "target": "lean/PartitionPolytope/Main.lean#L116",
+      "kind": "declaration",
+      "line": 42
+    },
+    {
+      "text": "The same with the largest out-degree",
+      "target": "lean/PartitionPolytope/Main.lean#L108",
+      "kind": "declaration",
+      "line": 42
+    },
+    {
+      "text": "All pairs",
+      "target": "lean/PartitionPolytope/Extras.lean#L209",
+      "kind": "declaration",
+      "line": 42
+    },
+    {
+      "text": "Three layers in four exchanges",
+      "target": "lean/PartitionPolytope/Layers.lean#L247",
+      "kind": "declaration",
+      "line": 42
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 44
+    },
+    {
+      "text": "Research note",
+      "target": "partition-polytope-distances.pdf",
+      "kind": "pdf",
+      "line": 44
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 44
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 44
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Distance at most ⌈4κ₁/3⌉ without opposite arcs",
+      "path": "lean/PartitionPolytope/Main.lean",
+      "repo_path": "problems/partition-polytope-distances/lean/PartitionPolytope/Main.lean",
+      "line": 116,
+      "symbol": "PartitionPolytope.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The same with the largest out-degree",
+      "path": "lean/PartitionPolytope/Main.lean",
+      "repo_path": "problems/partition-polytope-distances/lean/PartitionPolytope/Main.lean",
+      "line": 108,
+      "symbol": "PartitionPolytope.main_outDegree",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "All pairs",
+      "path": "lean/PartitionPolytope/Extras.lean",
+      "repo_path": "problems/partition-polytope-distances/lean/PartitionPolytope/Extras.lean",
+      "line": 209,
+      "symbol": "PartitionPolytope.main_rest",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Three layers in four exchanges",
+      "path": "lean/PartitionPolytope/Layers.lean",
+      "repo_path": "problems/partition-polytope-distances/lean/PartitionPolytope/Layers.lean",
+      "line": 247,
+      "symbol": "PartitionPolytope.reach_of_representatives",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2507.12748v2",
+        "base": "2507.12748",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2507.12748v2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Conjecture 1.3",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2507.12748v2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case of pairs of vertices whose clustering difference graph has no two opposite arcs, with the constant $`c=0`$, of the conjecture of Borgwardt, Dvořák, Frederickson, Nix and Yoo on partition polytopes: two such vertices are at distance at most $`\\lceil4\\Delta/3\\rceil\\le\\lceil4\\kappa_1/3\\rceil`$, where $`\\Delta`$ is the largest out-degree of the difference graph and $`\\kappa_1`$ the largest cluster size.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "Their Conjecture 1.3 reads: \"There exists a constant $`c`$ such that for any positive integers $`n`$ and $`\\kappa_1\\ge\\cdots\\ge\\kappa_n`$, the partition polytope $`\\mathrm{PP}(\\kappa_1,\\ldots,\\kappa_n)`$ has diameter at most $`\\lceil4\\kappa_1/3\\rceil+c`$.\" [Source paper, §1, Conjecture 1.3](https://arxiv.org/abs/2507.12748v2).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The class of pairs is our choice and is not singled out in the source; the bounds concern distances of pairs, not the diameter of a polytope, and the conjecture itself is the next question.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "- **Edges are cyclic exchanges.** The partitions of shape $`\\kappa`$ are the vertices of $`\\mathrm{PP}(\\kappa)`$, and $`[M_p,M_q]`$ is an edge exactly when $`q=p\\tau`$ for a $`p`$-balanced permutation $`\\tau`$ that is one nontrivial cycle (Klee and Witzgall, cited, not read, as reported in the source; proved here in full).",
+      "line": 29,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Either some choice of representatives has two links into two further layers, giving $`4`$ steps; or two layers do not meet and are merged into one balanced layer; or a short argument shows that only three cycles $`C,D,F`$, one in each layer, meet across layers, and the product splits as $`FDA`$ with $`A`$ balanced, giving $`2+1+1`$ steps.\n- **Counting.** For largest out-degree $`k=3q,3q+1,3q+2`$, rounds of three layers in four steps and a last round of one or two layers in two or three steps give $`4q,4q+2,4q+3=\\lceil4k/3\\rceil`$ steps.\n- **All pairs.** Choosing $`\\min(N(a,b),N(b,a))`$ arcs in each direction and moving the other items first gives an intermediate $`q`$: $`\\mathrm{CDG}(p,q)`$ has no opposite arcs and out-degrees $`d(v)-h(v)`$, and $`\\mathrm{CDG}(q,p')`$ has out-degrees $`h(v)`$.",
+      "line": 32,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The known bounds themselves are cited: Theorem 1.1 and Lemmas 3.3 and 3.4 of the source, the sum of the two largest out-degrees of Borgwardt and Viss, and the statements of two unreviewed texts on the conjecture; the bound $`\\kappa_1+\\kappa_2`$ of Borgwardt is cited, not read (after its abstract and the source), and the diameter of Birkhoff polytopes (Balinski and Russakoff) and the edge description of Klee and Witzgall are cited, not read, as reported in the source.",
+      "line": 40,
+      "triggers": [
+        "conjecture",
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "By our reading of the source, several steps follow its lemmas; that $`c=0`$ is impossible in the conjecture is argued in the note from Lemma 3.4 of the source.",
+      "line": 40,
+      "triggers": [
+        "conjecture"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/partition-polytope-distances/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/partition-polytope-distances/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/partition-polytope-distances/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/partition-polytope-distances/lean/lakefile.toml",
+        "format": "toml",
+        "package": "PartitionPolytope",
+        "default_targets": [
+          "PartitionPolytope"
+        ],
+        "lean_libs": [
+          "PartitionPolytope"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "PartitionPolytope"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 13,
+    "lean_lines": 2550,
+    "lean_bytes": 118258,
+    "statement_files": 11,
+    "statement_file_paths": [
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Cycles.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Extras.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Further.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Layers.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Main.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Merge.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Peel.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Polytope.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Reach.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Representatives.lean",
+      "problems/partition-polytope-distances/lean/PartitionPolytope/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 8432,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2507.12748v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "PartitionPolytope.main",
+        "description": "Distance at most ⌈4κ₁/3⌉ without opposite arcs",
+        "path": "lean/PartitionPolytope/Main.lean#L116",
+        "repo_path": "problems/partition-polytope-distances/lean/PartitionPolytope/Main.lean",
+        "line": 116,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PartitionPolytope.main_outDegree",
+        "description": "The same with the largest out-degree",
+        "path": "lean/PartitionPolytope/Main.lean#L108",
+        "repo_path": "problems/partition-polytope-distances/lean/PartitionPolytope/Main.lean",
+        "line": 108,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PartitionPolytope.main_rest",
+        "description": "All pairs",
+        "path": "lean/PartitionPolytope/Extras.lean#L209",
+        "repo_path": "problems/partition-polytope-distances/lean/PartitionPolytope/Extras.lean",
+        "line": 209,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PartitionPolytope.reach_of_representatives",
+        "description": "Three layers in four exchanges",
+        "path": "lean/PartitionPolytope/Layers.lean#L247",
+        "repo_path": "problems/partition-polytope-distances/lean/PartitionPolytope/Layers.lean",
+        "line": 247,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/partition-polytope-distances/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does the coefficient $`4/3`$ with an absolute additive constant also suffice for all pairs whose clustering difference graphs contain opposite arcs?"
+    ],
+    "open_sources": [
+      "problems/partition-polytope-distances/partition-polytope-distances.pdf#page=5"
+    ],
+    "question_source": "problems/partition-polytope-distances/README.md",
+    "idea_source": "problems/partition-polytope-distances/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Nix",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      },
+      {
+        "author": "B. Frederickson",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      },
+      {
+        "author": "S. Borgwardt",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      },
+      {
+        "author": "Y. Yoo",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      },
+      {
+        "author": "Z. Dvořák",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "partition-polytope-diameter",
+        "b": "partition-polytope-distances",
+        "other": "partition-polytope-diameter",
+        "reason": "The diameter conjecture for partition polytopes",
+        "url": "https://arxiv.org/abs/2507.12748"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

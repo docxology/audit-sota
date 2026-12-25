@@ -1,0 +1,365 @@
+{
+  "id": "volume-sampling-gap",
+  "title": "Best two-column Nyström approximation for a double spectrum",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "For real symmetric positive-definite $`4\\times4`$ matrices with spectrum $`(a,a,b,b)`$ and $`0\\lt a\\lt b`$, an explicit orientation attains the worst best-pair Nyström error, which is strictly below the volume-sampling mean. At spectrum $`(1/3,1/3,1,1)`$ the respective errors are $`2(3+\\sqrt3)/9`$ and $`12/11`$.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/volume-sampling-gap/",
+  "paths": {
+    "readme": "problems/volume-sampling-gap/README.md",
+    "research_pdf": "problems/volume-sampling-gap/volume-sampling-gap.pdf",
+    "guide_pdf": "problems/volume-sampling-gap/GUIDE.pdf",
+    "lean_dir": "problems/volume-sampling-gap/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/volume-sampling-gap/README.md",
+      "exists": true,
+      "bytes": 3687,
+      "sha256": "5d14f1ae2f01e3f7477d20b86f1b9dacfc603c16a5f4607f003a85d0c674372a",
+      "git_blob_sha": "22392e82535ddb8a2a3d5f710a19792d4adfeaec"
+    },
+    "research_pdf": {
+      "path": "problems/volume-sampling-gap/volume-sampling-gap.pdf",
+      "exists": true,
+      "bytes": 233969,
+      "sha256": "a4c67cb8662efd3b06779c7081c555253a8a28a8fe45d9b0247cc15f6853a9d0",
+      "git_blob_sha": "f610de56a438adddc6bebce9601ee28a3859e9bb"
+    },
+    "guide_pdf": {
+      "path": "problems/volume-sampling-gap/GUIDE.pdf",
+      "exists": true,
+      "bytes": 106614,
+      "sha256": "c218ce45dd5f0ef233fb68e5eddfc5f9c7d1763f4a2501516671a430b37f487d",
+      "git_blob_sha": "d93fdb2e36ed5680a73d86a21687b526833936a5"
+    },
+    "lean_dir": {
+      "path": "problems/volume-sampling-gap/lean",
+      "exists": true,
+      "entries": 10
+    }
+  },
+  "readme_text": "# Best two-column Nyström approximation for a double spectrum\n\nAmsel and coauthors ask how the largest best-column Nyström error at a prescribed spectrum compares with the expected error under volume sampling. Here both values are computed for four eigenvalues with two equal pairs and two selected columns. [Simons workshop report, §4.2](https://arxiv.org/abs/2602.05394v3)\n\n## Result\n\nLet a real symmetric positive definite matrix have eigenvalues $`(a,a,b,b)`$ with $`0\\lt a\\lt b`$. For each matrix in this orthogonal orbit, take the least Nyström trace error over its six pairs of columns. Let $`x_2`$ be the largest such minimum over the orbit, and $`y_2`$ the mean trace error when a pair is sampled with probability proportional to its principal determinant.\n\nWriting $`q=b/a-1`$, the exact comparison is\n\n```math\ns_*=\\frac{q+1}{4}\\left(3-\\sqrt{\\frac{5q+2}{q+2}}\\right),\n\\qquad x_2=\\frac{b}{s_*}\\lt y_2=\\frac{6b(q+2)}{q^2+6q+6}.\n```\n\nAn explicit orthogonal matrix attains the maximum. For eigenvalues $`(1/3,1/3,1,1)`$ the two values are $`2(3+\\sqrt3)/9`$ and $`12/11`$.\n\n## Computing the worst orthogonal orientation\n\n- **Express all six errors with one plane.** Scale to $`b=1`$. The inverse matrix has the form $`K^{-1}=I+qP`$, with $`P`$ the projection onto a two-dimensional plane in $`\\mathbb R^4`$. If $`I`$ is the sampled pair and $`J`$ its complement, the Nyström error is the trace of the inverse of the $`J`$-principal block of $`K^{-1}`$. Choose orthonormal vectors spanning the plane and write their two-row minors as $`p_{ij}`$. Let $`u`$ and $`v`$ be the squared minors of $`J`$ and $`I`$. The reciprocal error is\n  $`[1+q+q(q+1)u-qv]/[2+q+qu-qv]`$.\n- **Optimize under the plane constraints.** The squared minors sum to one. The Plücker identity implies that the largest absolute product of complementary minors equals the sum of the other two. If all six reciprocal errors were smaller than $`s_*`$, the resulting strict linear inequalities in $`u,v`$, summed using that product identity, would contradict their normalization. Thus some pair always has error at most $`1/s_*`$.\n- **Attain the bound and compare it with sampling.** The note gives a real orthogonal matrix whose complementary squared-minor pairs have the form $`(M,M),(M,M),(H,0)`$ with $`4M+H=1`$. Its best pair attains the universal bound. Jacobi's complementary-minor formula then expresses the determinant weights through the same inverse blocks. Summing over the six pairs yields the displayed mean, and direct comparison proves strictness for every $`q\\gt 0`$.\n\nThe general determinant-weighted identity $`y_k=(k+1)e_{k+1}(\\lambda)/e_k(\\lambda)`$ is classical. The note derives it by counting principal minors. The formal proof uses the four-dimensional block calculation for the stated spectrum. Spectra with other multiplicities or other numbers of selected columns are outside this exact minimax formula.\n\n## Formal verification\n\nLean verifies the principal-block identities, the strict bound, its attaining matrix, the determinant-weighted mean and the scaling argument. The arbitrary-dimensional volume-sampling identity is supplied in the research note.\n\n[Exact errors for the general double spectrum](lean/VolumeSamplingGap/Scaling.lean#L124) · [Orthogonal matrix attaining the optimum](lean/VolumeSamplingGap/Extremum.lean#L103)\n\n[Guide](GUIDE.pdf) · [Research note](volume-sampling-gap.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `VolumeSamplingGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3677,
+  "readme_lines": 42,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Best two-column Nyström approximation for a double spectrum",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Computing the worst orthogonal orientation",
+      "line": 18
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 27
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 35
+    }
+  ],
+  "sections": {
+    "Best two-column Nyström approximation for a double spectrum": {
+      "level": 1,
+      "line": 1,
+      "chars": 3613,
+      "text": "Amsel and coauthors ask how the largest best-column Nyström error at a prescribed spectrum compares with the expected error under volume sampling. Here both values are computed for four eigenvalues with two equal pairs and two selected columns. [Simons workshop report, §4.2](https://arxiv.org/abs/2602.05394v3)\n\n## Result\n\nLet a real symmetric positive definite matrix have eigenvalues $`(a,a,b,b)`$ with $`0\\lt a\\lt b`$. For each matrix in this orthogonal orbit, take the least Nyström trace error over its six pairs of columns. Let $`x_2`$ be the largest such minimum over the orbit, and $`y_2`$ the mean trace error when a pair is sampled with probability proportional to its principal determinant.\n\nWriting $`q=b/a-1`$, the exact comparison is\n\n```math\ns_*=\\frac{q+1}{4}\\left(3-\\sqrt{\\frac{5q+2}{q+2}}\\right),\n\\qquad x_2=\\frac{b}{s_*}\\lt y_2=\\frac{6b(q+2)}{q^2+6q+6}.\n```\n\nAn explicit orthogonal matrix attains the maximum. For eigenvalues $`(1/3,1/3,1,1)`$ the two values are $`2(3+\\sqrt3)/9`$ and $`12/11`$.\n\n## Computing the worst orthogonal orientation\n\n- **Express all six errors with one plane.** Scale to $`b=1`$. The inverse matrix has the form $`K^{-1}=I+qP`$, with $`P`$ the projection onto a two-dimensional plane in $`\\mathbb R^4`$. If $`I`$ is the sampled pair and $`J`$ its complement, the Nyström error is the trace of the inverse of the $`J`$-principal block of $`K^{-1}`$. Choose orthonormal vectors spanning the plane and write their two-row minors as $`p_{ij}`$. Let $`u`$ and $`v`$ be the squared minors of $`J`$ and $`I`$. The reciprocal error is\n  $`[1+q+q(q+1)u-qv]/[2+q+qu-qv]`$.\n- **Optimize under the plane constraints.** The squared minors sum to one. The Plücker identity implies that the largest absolute product of complementary minors equals the sum of the other two. If all six reciprocal errors were smaller than $`s_*`$, the resulting strict linear inequalities in $`u,v`$, summed using that product identity, would contradict their normalization. Thus some pair always has error at most $`1/s_*`$.\n- **Attain the bound and compare it with sampling.** The note gives a real orthogonal matrix whose complementary squared-minor pairs have the form $`(M,M),(M,M),(H,0)`$ with $`4M+H=1`$. Its best pair attains the universal bound. Jacobi's complementary-minor formula then expresses the determinant weights through the same inverse blocks. Summing over the six pairs yields the displayed mean, and direct comparison proves strictness for every $`q\\gt 0`$.\n\nThe general determinant-weighted identity $`y_k=(k+1)e_{k+1}(\\lambda)/e_k(\\lambda)`$ is classical. The note derives it by counting principal minors. The formal proof uses the four-dimensional block calculation for the stated spectrum. Spectra with other multiplicities or other numbers of selected columns are outside this exact minimax formula.\n\n## Formal verification\n\nLean verifies the principal-block identities, the strict bound, its attaining matrix, the determinant-weighted mean and the scaling argument. The arbitrary-dimensional volume-sampling identity is supplied in the research note.\n\n[Exact errors for the general double spectrum](lean/VolumeSamplingGap/Scaling.lean#L124) · [Orthogonal matrix attaining the optimum](lean/VolumeSamplingGap/Extremum.lean#L103)\n\n[Guide](GUIDE.pdf) · [Research note](volume-sampling-gap.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `VolumeSamplingGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 690,
+      "text": "Let a real symmetric positive definite matrix have eigenvalues $`(a,a,b,b)`$ with $`0\\lt a\\lt b`$. For each matrix in this orthogonal orbit, take the least Nyström trace error over its six pairs of columns. Let $`x_2`$ be the largest such minimum over the orbit, and $`y_2`$ the mean trace error when a pair is sampled with probability proportional to its principal determinant.\n\nWriting $`q=b/a-1`$, the exact comparison is\n\n```math\ns_*=\\frac{q+1}{4}\\left(3-\\sqrt{\\frac{5q+2}{q+2}}\\right),\n\\qquad x_2=\\frac{b}{s_*}\\lt y_2=\\frac{6b(q+2)}{q^2+6q+6}.\n```\n\nAn explicit orthogonal matrix attains the maximum. For eigenvalues $`(1/3,1/3,1,1)`$ the two values are $`2(3+\\sqrt3)/9`$ and $`12/11`$."
+    },
+    "Computing the worst orthogonal orientation": {
+      "level": 2,
+      "line": 18,
+      "chars": 1775,
+      "text": "- **Express all six errors with one plane.** Scale to $`b=1`$. The inverse matrix has the form $`K^{-1}=I+qP`$, with $`P`$ the projection onto a two-dimensional plane in $`\\mathbb R^4`$. If $`I`$ is the sampled pair and $`J`$ its complement, the Nyström error is the trace of the inverse of the $`J`$-principal block of $`K^{-1}`$. Choose orthonormal vectors spanning the plane and write their two-row minors as $`p_{ij}`$. Let $`u`$ and $`v`$ be the squared minors of $`J`$ and $`I`$. The reciprocal error is\n  $`[1+q+q(q+1)u-qv]/[2+q+qu-qv]`$.\n- **Optimize under the plane constraints.** The squared minors sum to one. The Plücker identity implies that the largest absolute product of complementary minors equals the sum of the other two. If all six reciprocal errors were smaller than $`s_*`$, the resulting strict linear inequalities in $`u,v`$, summed using that product identity, would contradict their normalization. Thus some pair always has error at most $`1/s_*`$.\n- **Attain the bound and compare it with sampling.** The note gives a real orthogonal matrix whose complementary squared-minor pairs have the form $`(M,M),(M,M),(H,0)`$ with $`4M+H=1`$. Its best pair attains the universal bound. Jacobi's complementary-minor formula then expresses the determinant weights through the same inverse blocks. Summing over the six pairs yields the displayed mean, and direct comparison proves strictness for every $`q\\gt 0`$.\n\nThe general determinant-weighted identity $`y_k=(k+1)e_{k+1}(\\lambda)/e_k(\\lambda)`$ is classical. The note derives it by counting principal minors. The formal proof uses the four-dimensional block calculation for the stated spectrum. Spectra with other multiplicities or other numbers of selected columns are outside this exact minimax formula."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 27,
+      "chars": 530,
+      "text": "Lean verifies the principal-block identities, the strict bound, its attaining matrix, the determinant-weighted mean and the scaling argument. The arbitrary-dimensional volume-sampling identity is supplied in the research note.\n\n[Exact errors for the general double spectrum](lean/VolumeSamplingGap/Scaling.lean#L124) · [Orthogonal matrix attaining the optimum](lean/VolumeSamplingGap/Extremum.lean#L103)\n\n[Guide](GUIDE.pdf) · [Research note](volume-sampling-gap.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 35,
+      "chars": 207,
+      "text": "The default Lake target is `VolumeSamplingGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Simons workshop report, §4.2",
+      "target": "https://arxiv.org/abs/2602.05394v3",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Exact errors for the general double spectrum",
+      "target": "lean/VolumeSamplingGap/Scaling.lean#L124",
+      "kind": "declaration",
+      "line": 31
+    },
+    {
+      "text": "Orthogonal matrix attaining the optimum",
+      "target": "lean/VolumeSamplingGap/Extremum.lean#L103",
+      "kind": "declaration",
+      "line": 31
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 33
+    },
+    {
+      "text": "Research note",
+      "target": "volume-sampling-gap.pdf",
+      "kind": "pdf",
+      "line": 33
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 33
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 33
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exact errors for the general double spectrum",
+      "path": "lean/VolumeSamplingGap/Scaling.lean",
+      "repo_path": "problems/volume-sampling-gap/lean/VolumeSamplingGap/Scaling.lean",
+      "line": 124,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Orthogonal matrix attaining the optimum",
+      "path": "lean/VolumeSamplingGap/Extremum.lean",
+      "repo_path": "problems/volume-sampling-gap/lean/VolumeSamplingGap/Extremum.lean",
+      "line": 103,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2602.05394v3",
+        "base": "2602.05394",
+        "version": "v3",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2602.05394v3",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/volume-sampling-gap/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/volume-sampling-gap/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/volume-sampling-gap/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/volume-sampling-gap/lean/lakefile.toml",
+        "format": "toml",
+        "package": "VolumeSamplingGap",
+        "default_targets": [
+          "VolumeSamplingGap"
+        ],
+        "lean_libs": [
+          "VolumeSamplingGap"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "VolumeSamplingGap"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 6,
+    "lean_lines": 1043,
+    "lean_bytes": 46733,
+    "statement_files": 5,
+    "statement_file_paths": [
+      "problems/volume-sampling-gap/lean/VolumeSamplingGap/Extremum.lean",
+      "problems/volume-sampling-gap/lean/VolumeSamplingGap/Geometry.lean",
+      "problems/volume-sampling-gap/lean/VolumeSamplingGap/Mean.lean",
+      "problems/volume-sampling-gap/lean/VolumeSamplingGap/Optimization.lean",
+      "problems/volume-sampling-gap/lean/VolumeSamplingGap/Scaling.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3446,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2602.05394v3"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "VolumeSamplingGap.general_spectrum",
+        "description": "Exact errors for the general double spectrum",
+        "path": "lean/VolumeSamplingGap/Scaling.lean#L124",
+        "repo_path": "problems/volume-sampling-gap/lean/VolumeSamplingGap/Scaling.lean",
+        "line": 124,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "VolumeSamplingGap.attainingMatrix_bestPairError",
+        "description": "Orthogonal matrix attaining the optimum",
+        "path": "lean/VolumeSamplingGap/Extremum.lean#L103",
+        "repo_path": "problems/volume-sampling-gap/lean/VolumeSamplingGap/Extremum.lean",
+        "line": 103,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/volume-sampling-gap/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/volume-sampling-gap/README.md",
+    "idea_source": "problems/volume-sampling-gap/README.md#computing-the-worst-orthogonal-orientation",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "seidel-volume-sampling",
+        "b": "volume-sampling-gap",
+        "other": "seidel-volume-sampling",
+        "reason": "Volume sampling at a prescribed spectrum in the Simons workshop report",
+        "url": "https://arxiv.org/abs/2602.05394"
+      },
+      {
+        "a": "two-column-equality",
+        "b": "volume-sampling-gap",
+        "other": "two-column-equality",
+        "reason": "Volume sampling at a prescribed spectrum in the Simons workshop report",
+        "url": "https://arxiv.org/abs/2602.05394"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

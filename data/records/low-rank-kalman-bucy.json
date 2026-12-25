@@ -1,0 +1,378 @@
+{
+  "id": "low-rank-kalman-bucy",
+  "title": "Exact subspace tracking and estimation error in a low-rank Kalman–Bucy filter",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "In a three-dimensional periodic plant, a rank-one Oja filter tracks the dominant line exactly, and the norm of its actual error covariance is at least $`e^{2t}`$ while its lifted covariance stays bounded. A finite-horizon certificate bounds the covariance excess when the gain’s transition decays and a Riccati residual test holds.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/low-rank-kalman-bucy/",
+  "paths": {
+    "readme": "problems/low-rank-kalman-bucy/README.md",
+    "research_pdf": "problems/low-rank-kalman-bucy/low-rank-kalman-bucy.pdf",
+    "guide_pdf": "problems/low-rank-kalman-bucy/GUIDE.pdf",
+    "lean_dir": "problems/low-rank-kalman-bucy/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/low-rank-kalman-bucy/README.md",
+      "exists": true,
+      "bytes": 3532,
+      "sha256": "36db50cf89054b8464792a798b66834cefe224e0f0e20f15b31d9802be8acda1",
+      "git_blob_sha": "d0a9dabeb2f134dd00c47495ae1380c3940ce449"
+    },
+    "research_pdf": {
+      "path": "problems/low-rank-kalman-bucy/low-rank-kalman-bucy.pdf",
+      "exists": true,
+      "bytes": 270227,
+      "sha256": "069ec0e0c098567543db8a225a9f8c3e0a80d69cbe6045def21cdc4356bf0be5",
+      "git_blob_sha": "e98d9593ea77bbd6a63bf65315c050329982432a"
+    },
+    "guide_pdf": {
+      "path": "problems/low-rank-kalman-bucy/GUIDE.pdf",
+      "exists": true,
+      "bytes": 115767,
+      "sha256": "4f7fa08a5e58a520b09da0a5fb587169dea3e2444b5c609be66aa69799d6852e",
+      "git_blob_sha": "c412f24439172a5083e880c02a267ced0f010e38"
+    },
+    "lean_dir": {
+      "path": "problems/low-rank-kalman-bucy/lean",
+      "exists": true,
+      "entries": 68
+    }
+  },
+  "readme_text": "# Exact subspace tracking and estimation error in a low-rank Kalman–Bucy filter\n\nK. Ohki proposed an Oja-flow low-rank filter for linear time-varying systems and left its estimation accuracy for further analysis (arXiv:2607.29034v1, §5). This note asks whether exact tracking of the dominant direction controls the actual covariance of the estimation error. [Source paper](https://arxiv.org/abs/2607.29034v1)\n\nAn explicit three-dimensional periodic plant is uniformly completely observable and controllable. For the specified initial data, the rank-one filter tracks its dominant direction exactly for every Oja parameter $`\\varepsilon\\gt 0`$. Its lifted covariance and the optimal covariance both stay bounded, while the actual error covariance satisfies $`\\lVert V(t)\\rVert\\ge e^{2t}`$ for every $`t\\ge0`$.\n\nThe note also gives a finite-horizon certificate for a chosen gain. Given an exponential decay estimate for the implemented drift, the Riccati residual of the lifted covariance and its initial discrepancy yield an explicit bound on the actual covariance excess. The certificate requires the smallness test of Proposition 2 and equal initial actual and optimal covariances.\n\n## How the example separates the two covariances\n\nFor the plant $`dx=A(t)x\\,dt+G\\,dw`$, $`dy=Cx\\,dt+dv`$, take independent standard Wiener noises and an independent standard Gaussian initial state. Both estimates start at zero. The drift rotates a two-dimensional block while fixing $`e_1`$, which is a common right and left eigenvector of the drift. Both Oja vector fields vanish there. The rank-one Riccati equation reduces to $`p'=2p+1-p^2`$, $`p(0)=1`$, so $`1\\le p(t)\\le1+\\sqrt 2`$. This accounts for the bounded covariance reported by the rank-one filter.\n\nThe rotating complement contains a vector $`u(t)`$ orthogonal to the implemented gain, with constant squared norm five. Its directional variance $`\\nu=u^{\\mathsf T}Vu`$ satisfies $`\\nu'\\ge 2\\nu`$ and $`\\nu(0)=5`$. Thus the actual state error grows exponentially despite exact tracking. Derivatives of the output and input give nonsingular observation and control tests. Periodicity converts positivity of the resulting finite-window Gramians to uniform bounds.\n\nFor the certificate, propagate the Riccati discrepancy under the implemented drift. Its residual supplies a forcing term, and its quadratic term yields a scalar barrier with a smaller root. Given $`\\|\\Phi_F(t,s)\\|\\le Me^{-\\alpha(t-s)}`$ on $`[0,T]`$, put $`\\mu=M^2(1-e^{-2\\alpha T})/(2\\alpha)`$, $`h=M^2\\|X(0)-P(0)\\|+\\mu\\|\\mathcal R\\|_\\infty`$ and $`b=\\mu\\|C^{\\mathsf T}C\\|_\\infty`$. Here $`X`$ is the lifted covariance, $`P`$ is optimal, and $`\\mathcal R`$ is the full Riccati residual of $`X`$. If $`4bh\\lt 1`$ and $`V(0)=P(0)`$, the bound is $`\\|V-P\\|_\\infty\\le\\mu\\|C\\|_\\infty^2[2h/(1+\\sqrt{1-4bh})]^2`$.\n\n## Formal scope\n\nLean checks the stochastic directional divergence, bounded optimal covariance, uniform Gramians and residual certificate. The transition estimate must be established for the implemented gain on the specified horizon. The counterexample answers the tracking implication for this filter. The positive certificate gives a test for individual implementations.\n\n[Exponential lower bound on the actual covariance in Lean](lean/LowRankFiltering/StochasticWitness.lean#L95)\n\n[Guide](GUIDE.pdf) · [Research note](low-rank-kalman-bucy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3526,
+  "readme_lines": 30,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Exact subspace tracking and estimation error in a low-rank Kalman–Bucy filter",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "How the example separates the two covariances",
+      "line": 9
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 17
+    }
+  ],
+  "sections": {
+    "Exact subspace tracking and estimation error in a low-rank Kalman–Bucy filter": {
+      "level": 1,
+      "line": 1,
+      "chars": 3444,
+      "text": "K. Ohki proposed an Oja-flow low-rank filter for linear time-varying systems and left its estimation accuracy for further analysis (arXiv:2607.29034v1, §5). This note asks whether exact tracking of the dominant direction controls the actual covariance of the estimation error. [Source paper](https://arxiv.org/abs/2607.29034v1)\n\nAn explicit three-dimensional periodic plant is uniformly completely observable and controllable. For the specified initial data, the rank-one filter tracks its dominant direction exactly for every Oja parameter $`\\varepsilon\\gt 0`$. Its lifted covariance and the optimal covariance both stay bounded, while the actual error covariance satisfies $`\\lVert V(t)\\rVert\\ge e^{2t}`$ for every $`t\\ge0`$.\n\nThe note also gives a finite-horizon certificate for a chosen gain. Given an exponential decay estimate for the implemented drift, the Riccati residual of the lifted covariance and its initial discrepancy yield an explicit bound on the actual covariance excess. The certificate requires the smallness test of Proposition 2 and equal initial actual and optimal covariances.\n\n## How the example separates the two covariances\n\nFor the plant $`dx=A(t)x\\,dt+G\\,dw`$, $`dy=Cx\\,dt+dv`$, take independent standard Wiener noises and an independent standard Gaussian initial state. Both estimates start at zero. The drift rotates a two-dimensional block while fixing $`e_1`$, which is a common right and left eigenvector of the drift. Both Oja vector fields vanish there. The rank-one Riccati equation reduces to $`p'=2p+1-p^2`$, $`p(0)=1`$, so $`1\\le p(t)\\le1+\\sqrt 2`$. This accounts for the bounded covariance reported by the rank-one filter.\n\nThe rotating complement contains a vector $`u(t)`$ orthogonal to the implemented gain, with constant squared norm five. Its directional variance $`\\nu=u^{\\mathsf T}Vu`$ satisfies $`\\nu'\\ge 2\\nu`$ and $`\\nu(0)=5`$. Thus the actual state error grows exponentially despite exact tracking. Derivatives of the output and input give nonsingular observation and control tests. Periodicity converts positivity of the resulting finite-window Gramians to uniform bounds.\n\nFor the certificate, propagate the Riccati discrepancy under the implemented drift. Its residual supplies a forcing term, and its quadratic term yields a scalar barrier with a smaller root. Given $`\\|\\Phi_F(t,s)\\|\\le Me^{-\\alpha(t-s)}`$ on $`[0,T]`$, put $`\\mu=M^2(1-e^{-2\\alpha T})/(2\\alpha)`$, $`h=M^2\\|X(0)-P(0)\\|+\\mu\\|\\mathcal R\\|_\\infty`$ and $`b=\\mu\\|C^{\\mathsf T}C\\|_\\infty`$. Here $`X`$ is the lifted covariance, $`P`$ is optimal, and $`\\mathcal R`$ is the full Riccati residual of $`X`$. If $`4bh\\lt 1`$ and $`V(0)=P(0)`$, the bound is $`\\|V-P\\|_\\infty\\le\\mu\\|C\\|_\\infty^2[2h/(1+\\sqrt{1-4bh})]^2`$.\n\n## Formal scope\n\nLean checks the stochastic directional divergence, bounded optimal covariance, uniform Gramians and residual certificate. The transition estimate must be established for the implemented gain on the specified horizon. The counterexample answers the tracking implication for this filter. The positive certificate gives a test for individual implementations.\n\n[Exponential lower bound on the actual covariance in Lean](lean/LowRankFiltering/StochasticWitness.lean#L95)\n\n[Guide](GUIDE.pdf) · [Research note](low-rank-kalman-bucy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "How the example separates the two covariances": {
+      "level": 2,
+      "line": 9,
+      "chars": 1582,
+      "text": "For the plant $`dx=A(t)x\\,dt+G\\,dw`$, $`dy=Cx\\,dt+dv`$, take independent standard Wiener noises and an independent standard Gaussian initial state. Both estimates start at zero. The drift rotates a two-dimensional block while fixing $`e_1`$, which is a common right and left eigenvector of the drift. Both Oja vector fields vanish there. The rank-one Riccati equation reduces to $`p'=2p+1-p^2`$, $`p(0)=1`$, so $`1\\le p(t)\\le1+\\sqrt 2`$. This accounts for the bounded covariance reported by the rank-one filter.\n\nThe rotating complement contains a vector $`u(t)`$ orthogonal to the implemented gain, with constant squared norm five. Its directional variance $`\\nu=u^{\\mathsf T}Vu`$ satisfies $`\\nu'\\ge 2\\nu`$ and $`\\nu(0)=5`$. Thus the actual state error grows exponentially despite exact tracking. Derivatives of the output and input give nonsingular observation and control tests. Periodicity converts positivity of the resulting finite-window Gramians to uniform bounds.\n\nFor the certificate, propagate the Riccati discrepancy under the implemented drift. Its residual supplies a forcing term, and its quadratic term yields a scalar barrier with a smaller root. Given $`\\|\\Phi_F(t,s)\\|\\le Me^{-\\alpha(t-s)}`$ on $`[0,T]`$, put $`\\mu=M^2(1-e^{-2\\alpha T})/(2\\alpha)`$, $`h=M^2\\|X(0)-P(0)\\|+\\mu\\|\\mathcal R\\|_\\infty`$ and $`b=\\mu\\|C^{\\mathsf T}C\\|_\\infty`$. Here $`X`$ is the lifted covariance, $`P`$ is optimal, and $`\\mathcal R`$ is the full Riccati residual of $`X`$. If $`4bh\\lt 1`$ and $`V(0)=P(0)`$, the bound is $`\\|V-P\\|_\\infty\\le\\mu\\|C\\|_\\infty^2[2h/(1+\\sqrt{1-4bh})]^2`$."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 17,
+      "chars": 690,
+      "text": "Lean checks the stochastic directional divergence, bounded optimal covariance, uniform Gramians and residual certificate. The transition estimate must be established for the implemented gain on the specified horizon. The counterexample answers the tracking implication for this filter. The positive certificate gives a test for individual implementations.\n\n[Exponential lower bound on the actual covariance in Lean](lean/LowRankFiltering/StochasticWitness.lean#L95)\n\n[Guide](GUIDE.pdf) · [Research note](low-rank-kalman-bucy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://arxiv.org/abs/2607.29034v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Exponential lower bound on the actual covariance in Lean",
+      "target": "lean/LowRankFiltering/StochasticWitness.lean#L95",
+      "kind": "declaration",
+      "line": 21
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 23
+    },
+    {
+      "text": "Research note",
+      "target": "low-rank-kalman-bucy.pdf",
+      "kind": "pdf",
+      "line": 23
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 23
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 23
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exponential lower bound on the actual covariance in Lean",
+      "path": "lean/LowRankFiltering/StochasticWitness.lean",
+      "repo_path": "problems/low-rank-kalman-bucy/lean/LowRankFiltering/StochasticWitness.lean",
+      "line": 95,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2607.29034v1",
+        "base": "2607.29034",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2607.29034v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "The counterexample answers the tracking implication for this filter.",
+      "line": 19,
+      "triggers": [
+        "answer(s)",
+        "counterexample"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/low-rank-kalman-bucy/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/low-rank-kalman-bucy/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/low-rank-kalman-bucy/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/low-rank-kalman-bucy/lean/lakefile.toml",
+        "format": "toml",
+        "package": "OjaTrackingAndFiltering",
+        "default_targets": [
+          "LowRankFiltering"
+        ],
+        "lean_libs": [
+          "LowRankFiltering"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "LowRankFiltering"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 64,
+    "lean_lines": 7951,
+    "lean_bytes": 386970,
+    "statement_files": 63,
+    "statement_file_paths": [
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ActualOptimalTrajectory.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/CommonNoise.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ContinuousFrame.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/Covariance.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/CovarianceEvolution.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/DeterministicOffsets.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/Dynamics.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/Eigenframes.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ExactGeneralCertificate.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/FundamentalSolution.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GaussianClosure.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GaussianInitial.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GaussianInputFamilies.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GaussianProjection.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GaussianSourceSpan.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GeneralGaussianState.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GramCoordinates.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GramEmbedding.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GramIsometry.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GramianBounds.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/GramianJets.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/HamiltonianFrame.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/HamiltonianRiccati.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/HorizonCompatibility.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/HorizonFrame.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ImplementedCovariance.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/IndependentGaussianProcess.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/KalmanBucyCovariance.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/LiftedDefect.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/LinearGaussianSpan.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/LiteralGramians.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/LiteralStochasticModel.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/MixedCovariance.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/NoiseProjection.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ObservationCausality.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ObservationCrossCovariance.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/OjaUniqueness.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/OperatorBounds.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/OptimalCovariance.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ParametricKernels.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/PlantObservations.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/PositiveMatrixTrace.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/PositiveOperatorIntegral.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ProjectedDynamics.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/Residual.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ResidualExcess.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ResidualForcing.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/ResidualFromCovariances.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/StochasticCovariance.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/StochasticWitness.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/TimeKernelWindows.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/TrailingBounds.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/TrailingEstimator.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/TrailingKernels.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/Transport.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/WeightedObservation.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/WienerCovariance.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/WienerEmbedding.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/WienerIntegral.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/Witness.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/WitnessDerivative.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/WitnessGrowth.lean",
+      "problems/low-rank-kalman-bucy/lean/LowRankFiltering/WitnessTransition.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3916,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2607.29034v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "LowRankFiltering.stochastic_witness_actual_divergence",
+        "description": "Exponential lower bound on the actual covariance",
+        "path": "lean/LowRankFiltering/StochasticWitness.lean#L95",
+        "repo_path": "problems/low-rank-kalman-bucy/lean/LowRankFiltering/StochasticWitness.lean",
+        "line": 95,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/low-rank-kalman-bucy/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/low-rank-kalman-bucy/README.md",
+    "idea_source": "problems/low-rank-kalman-bucy/README.md#how-the-example-separates-the-two-covariances",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "low-rank-kalman-bucy",
+        "b": "oja-subspace-tracking",
+        "other": "oja-subspace-tracking",
+        "reason": "Tracking a dominant subspace with Oja’s flow in Ohki’s model",
+        "url": "https://arxiv.org/abs/2607.29034"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

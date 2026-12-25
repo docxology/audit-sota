@@ -1,0 +1,1410 @@
+{
+  "chunk": "chunk-20",
+  "audited_at": "2026-12-24",
+  "methods_applied": [
+    "critical_review.claim_evidence_audit",
+    "critical_review.citation_integrity_review",
+    "critical_review.reproducibility_assessment",
+    "critical_review.logical_coherence_review",
+    "osint_integrity.claim_provenance_verification",
+    "research_methods.evidence_grading",
+    "research_methods.analytic_confidence_assessment"
+  ],
+  "records": [
+    {
+      "id": "wilmshurst-column-two-excess",
+      "title": "At least 3n + 2 zeros in Wilmshurst’s quadratic column",
+      "field": "Polynomials, potential theory and Mahler measure",
+      "date": "2026-12-11",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Summary matches README Theorem 1; all four Lean links resolve; proof is formalized; novelty and secondary sources are disclosed and hedged.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary restates README Result Theorem 1 (README:15), including finiteness and at least 3n+2 distinct zeros, and the 'pairing lines with equal signs' mechanism matches README:30-32. No mismatch found."
+      },
+      "claims": [
+        {
+          "claim": "For every n >= 3 with n = 2 (mod 4) there are complex p, q of degrees n and 2 with Z(p,q) finite and at least 3n+2 points, so N(n,2) >= 3n+2 and Wilmshurst's bound 3n fails at these pairs.",
+          "evidence_offered": "Lean theorem WilmshurstColumnTwo.main (Main.lean:69) plus explicit witnesses and proof sketch (README:23-34) and research PDF.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration line matches theorem main; support declarations pair_sign, good_pairs, valence_lower all resolve. Static scan clean; CI ancestor-reused; kernel not re-run in this audit."
+        },
+        {
+          "claim": "Pairing lines j and j+n/2 with equal signs c_{j+h} = c_j makes the majority strict and yields at least 3n+2 zeros.",
+          "evidence_offered": "Lean pair_sign (Main.lean:22), good_pairs (Main.lean:40), valence_lower (Lines.lean:291); proof sketch README:30-32.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All three linked declarations verified at exact lines; argument is explicit in README and matches the Lean statement."
+        },
+        {
+          "claim": "Counterexamples to Wilmshurst's conjecture were already known for other pairs (m=n-3, m=n-2, computer-assisted pairs) and Lundberg proves N(n,m) >= ceil(n sqrt m).",
+          "evidence_offered": "Citations to arXiv:2201.00788v2 (Lundberg) and arXiv:1308.6474v1 (Lee-Lerario-Lundberg) at README:3,19; other works named in README:19,40.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Contextual literature claim; README:40 explicitly labels quoted cases and bounds as cited, some not read. Link resolution not attempted in dataset."
+        },
+        {
+          "claim": "A zero count above 3n in the column m=2 was not found by the recorded search of 10 December 2026.",
+          "evidence_offered": "Authors' recorded search statement (README:19); no protocol or sources listed.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Correctly limited to 'recorded search' and a date; not a universal priority claim. Search method is not documented in README."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 4 README declaration links resolve at exact lines with matching names: Main.lean:69 theorem main, Main.lean:22 theorem pair_sign, Main.lean:40 theorem good_pairs, Lines.lean:291 theorem valence_lower. Statement.lean:45 defines Statement. No sorry, admit, axiom declaration, native_decide or unsafe in code (static audit per_project only autoImplicit/set_option); no #print axioms in project. CI: ancestor-reused (run 7 at 7ee92fc built all 184 projects, 5/5 groups success, inputs unchanged to pin); HEAD run fa9259a cancelled only in ExactGapFamilyTwo group. Kernel not re-run in this audit."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 2,
+        "attribution_flags": [
+          "Wilmshurst's original paper not read; conjecture quoted via Lundberg and Lee-Lerario-Lundberg (README:3)",
+          "Figure 3 counts of Khavinson-Lee-Saez read from pictures, no proof found (README:40)"
+        ],
+        "notes": "Two linked arXiv sources (2201.00788v2, 1308.6474v1); additional works (Hauenstein et al., Lee-Saez, Khavinson-Swiatek, Geyer, Lundberg-Rosen-Zhang, Gao-Liu) are named in prose without links. Dataset citation verification did not attempt resolution (global limitation)."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README build instructions at README:48-54 (cd lean; lake exe cache get; lake build); lakefile pins mathlib commit 0df444a; 6 Lean files, 860 lines. Literature statements outside Lean are listed at README:40."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle the case of the pairs (n,2) with n ≡ 2 (mod 4) of Wilmshurst's conjecture ... in the negative (README:3)",
+          "A zero count above 3n in the column m=2 was not found by the recorded search of 10 December 2026 (README:19)"
+        ],
+        "assessment": "hedged",
+        "notes": "Refutation scope is explicit (n≡2 mod 4, m=2) and claim is formalized; novelty is hedged to a dated recorded search whose protocol is not described. Open question N(n,2)=3n+2 stated in papers text."
+      },
+      "findings": [
+        {
+          "finding": "Theorem 1 (3n+2 zeros for n≡2 mod 4) is formalized at Main.lean:69 with supporting declarations pair_sign/good_pairs/valence_lower; all four README links resolve to matching names and statement file is present.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/wilmshurst-column-two-excess/lean/WilmshurstColumnTwo/Main.lean:69; README:42",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Novelty rests on a dated recorded search and conjecture statements quoted through secondary arXiv sources; primary papers are explicitly not read and the search protocol is not documented, but no stronger priority claim is made.",
+          "severity": "info",
+          "confidence": "medium",
+          "evidence_ref": "README:3,19,40",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "critical_review.citation_integrity_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Static Lean audit finds no sorry/admit/axiom declaration/native_decide in project code; kernel build was not re-run and no #print axioms commands exist in the project.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json; problems/wilmshurst-column-two-excess/lean/WilmshurstColumnTwo/Statement.lean:45",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Exact theorem with explicit polynomial witnesses and a complete proof sketch whose steps map to named Lean declarations.",
+        "Finiteness condition and scope (n≡2 mod 4, m=2) stated explicitly; falsity of Wilmshurst's bound clearly tied to the formal statement.",
+        "Unusually candid disclosure of secondary reading, picture-read counts and literature outside Lean."
+      ],
+      "gaps": [
+        "Lean kernel build and axiom list not independently re-run in this audit; no #print axioms in project.",
+        "Search protocol underlying the 10 December 2026 novelty statement is not documented.",
+        "Original Wilmshurst paper and several cited works were not read by authors (disclosed)."
+      ],
+      "next_check": "Build problems/wilmshurst-column-two-excess/lean with pinned Lean 4.33.1 and check #print axioms WilmshurstColumnTwo.main; document the search protocol behind README:19."
+    },
+    {
+      "id": "witsenhausen-cheap-control-rate",
+      "title": "A lower bound on the second-order gap of Witsenhausen's problem at cheap control",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-04",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Summary matches two-part theorem with verified Lean links; minor provenance gap: Wu-Verdú attribution lacks a bibliographic link.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result (README:15): gap lower bound k^{theta3(sigma)+eps} for sigma>1/2, exponent at most min(2,theta3), crossover at (1+sqrt2)/2, three-level quantizer at scale sqrt(ln(1/k)), and one-sided position relative to Zhu's question (README:3,17,29)."
+      },
+      "claims": [
+        {
+          "claim": "For sigma>1/2 and eps>0, G*(k) >= k^{theta3(sigma)+eps} for small k, with theta3(sigma)=32 sigma^2/(4 sigma^2-1)^2; hence limsup ln G*/ln k <= min(2, theta3).",
+          "evidence_offered": "Lean WitsenhausenRate.main (Main.lean:92), exponent_min (Exponent.lean:50), gap_three (Three.lean:101); proof sketch README:21-31; research PDF.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration lines verified; static scan clean; CI ancestor-reused; kernel not re-run here."
+        },
+        {
+          "claim": "For every sigma>0 and k>0, J*(k)<infinity and G*(k) >= sigma^2 k^2/(1+k^2), attained with affine controller.",
+          "evidence_offered": "Lean main theorem and README:15,21 derivation.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Affine computation explicit; README:35 states part (i) is attributed to Wu and Verdú as the authors' reading and is not formalized as a literature import."
+        },
+        {
+          "claim": "theta3(sigma) < 2 exactly when sigma > (1+sqrt2)/2.",
+          "evidence_offered": "Lean WitsenhausenRate.theta3_lt_two_iff (Exponent.lean:59).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration line verified."
+        },
+        {
+          "claim": "The result settles a one-sided case of Zhu's question (upper side of the exponent) and leaves the matching lower side and optimal controllers undetermined.",
+          "evidence_offered": "Citation to arXiv:2609.18992 (Zhu), conclusion; statement at README:3,35.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scope explicitly one-sided; no optimality claim. Question attribution is the authors' reading (README:35)."
+        },
+        {
+          "claim": "Part (i) is the bound of Wu and Verdú.",
+          "evidence_offered": "Authors' attribution acknowledged at README:17,35; no bibliographic link or reference.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Provenance gap: a named prior result is attributed without identifier; README candidly says the attribution is theirs."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 4 README declaration links resolve at exact lines: Main.lean:92 theorem main, Exponent.lean:50 theorem exponent_min, Exponent.lean:59 theorem theta3_lt_two_iff, Three.lean:101 theorem gap_three. Statement.lean:52 defines Statement. No sorry/admit/axiom declaration/native_decide in code (static per_project only autoImplicit/set_option); no #print axioms. CI ancestor-reused (run 7 at 7ee92fc built all 184, inputs unchanged). Kernel not re-run here."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Part (i) attributed to Wu and Verdú with no bibliographic link; README:35 says attribution is the authors' reading",
+          "Zhu's leading-order result and bound cited, not formalized (README:35)"
+        ],
+        "notes": "One linked source arXiv:2609.18992 (Zhu) at README:3; Wu-Verdú named without identifier. Dataset resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions README:43-49 (cache get + build); lakefile pins mathlib commit 0df444a; 13 Lean files, 987 lines. Model formalized with J as lower Lebesgue integral and J* infimum over measurable controls (README:35)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle a one-sided case of Zhu's question on the second-order cheap-control rate ... the upper side of the exponent (README:3)",
+          "The optimal controllers of Witsenhausen's problem and the matching lower side of the exponent are not determined here (README:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Priority claim is explicitly one-sided and source (Zhu, conclusion) is named and linked; no claim of full resolution."
+      },
+      "findings": [
+        {
+          "finding": "Two-part theorem, exponent bound and crossover are formalized with all four README declaration links resolving at matching lines; static scan has no trust flags.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Main.lean:92; README:37",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Part (i) is attributed to Wu and Verdú without any bibliographic link; README:35 flags the attribution as the authors' own reading, leaving a minor provenance gap.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "README:17,35",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Priority phrasing 'settle a one-sided case' is qualified: the theorem bounds the exponent from above only, and the matching lower side is explicitly left open; no overclaim of optimal rate.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "README:3,15,17",
+          "method_ids": [
+            "research_methods.analytic_confidence_assessment",
+            "critical_review.logical_coherence_review"
+          ]
+        },
+        {
+          "finding": "CI has ancestor-reused build success (run 7, 184 projects) and no independent kernel re-run; no #print axioms in project.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/github_history_analysis.json; problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Statement.lean:52",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Clear split between proven lower bound, known affine upper bound, and open matching side, with exact constants.",
+        "All four declaration links resolve to the named theorems; statement file present; no static trust flags.",
+        "Explicit disclosure of which literature claims are cited rather than formalized and whose attribution is the authors' reading."
+      ],
+      "gaps": [
+        "Wu-Verdú attribution lacks a bibliographic identifier; Zhu's cited result is not independently verified.",
+        "Lean kernel build and axiom checks not independently re-run in this audit.",
+        "Search/novelty scope for the three-level construction is not documented beyond the paper."
+      ],
+      "next_check": "Verify Wu-Verdú reference and Zhu's open-problem wording in arXiv:2609.18992; build the lean directory and check #print axioms WitsenhausenRate.main."
+    },
+    {
+      "id": "witte-pgroup-hamiltonian",
+      "title": "Lean formalization: every connected undirected Cayley graph on a finite p-group with at least three elements has a Hamiltonian cycle",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Formalization and credits are solid with four verified Lean links; but the 'no prior Lean formalization' priority search is limited and unverified.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorem (README:9-13): connected undirected Cayley graph on finite p-group with |P|>=3 has a Hamiltonian cycle, and proof uses cyclic layers and an extremal homomorphism onto Z/pZ (README:30-34)."
+      },
+      "claims": [
+        {
+          "claim": "For every prime p and finite p-group P with |P|>=3, every connected Cayley graph on P has a Hamiltonian cycle.",
+          "evidence_offered": "Lean WittePGroupHamiltonian.main (Main.lean:29), layer_hamiltonian (CayleyPGroupTimesTwo/Witte.lean:466), exists_layer_hom (Witte.lean:202), exists_hom_ker_eq (BurnsideBasis/Frattini.lean:58); proof sketch README:27-34.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All four declaration links verified at exact lines; known theorem of Witte (1986) being independently formalized, not a new theorem."
+        },
+        {
+          "claim": "The proof is an independent Lean proof of Witte's 1986 theorem; Witte's paper was not read and the statement is taken from Ghaderpour-Morris Proposition 3.1 and Maghsoudi-Marusic-Miraftab Corollary 2.6.",
+          "evidence_offered": "Citations with links: DOI 10.1016/0095-8956(86)90068-7, arXiv:1111.6216v1, arXiv:2611.13415v1; README:3,38.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Credit to Witte explicit; secondary quote of theorem acknowledged; exact quoted sentences given."
+        },
+        {
+          "claim": "A search of 11 December 2026 in Mathlib, GitHub search, formal-conjectures and Semantic Scholar titles found no Lean formalization of Witte's theorem by others; OpenAlex was not read.",
+          "evidence_offered": "Authors' search statement README:38; sources searched named, OpenAlex limitation disclosed.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Negative priority claim rests on a limited, non-exhaustive search (Semantic Scholar titles only; OpenAlex unread) and cannot be independently verified from the README."
+        },
+        {
+          "claim": "The bound |P|>=3 is needed: Cay(Z2;Z2) and the trivial-group graph have no Hamiltonian cycle, while Cay(Z3;empty) is disconnected.",
+          "evidence_offered": "Lean checks (README:38) and explicit examples README:15; statement includes |P|>=3.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Boundary cases and hypotheses explicitly documented and reported as proved in Lean."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 4 README links resolve at exact lines (Main.lean:29, Witte.lean:466, Witte.lean:202, Frattini.lean:58). Statement.lean defs exist in both WittePGroupHamiltonian:73 and CayleyPGroupTimesTwo:71. Static scan shows only kernel decide (6) plus autoImplicit/set_option; no sorry/admit/axiom declaration/native_decide; no #print axioms. Lean libs include CayleyPGroupTimesTwo, a name shared with record hamiltonian-cayley-p-times-two (CI-09 notes split/consolidated projects, not accidental duplicate). CI ancestor-reused (run 7 at 7ee92fc built all 184). Kernel not re-run here."
+      },
+      "citations": {
+        "count_external": 5,
+        "kinds": ["doi", "arxiv", "url"],
+        "not_read_mentions": 2,
+        "attribution_flags": [
+          "Witte 1986 and 1982 papers not read; quoted through Ghaderpour-Morris and Maghsoudi-Marusic-Miraftab (README:3,38)"
+        ],
+        "notes": "Distinct linked sources: DOI 10.1016/0095-8956(86)90068-7, arXiv:1111.6216v1, arXiv:2611.13415v1, arXiv:1009.5795v3, Morris talk PDF. Quoted statements attributed to named sections; dataset resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions README:46-52; lakefile pins mathlib commit 0df444a; 12 Lean files, 1778 lines, three lean_libs under one root; default target WittePGroupHamiltonian; outside-Lean citations listed README:38."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We give an independent proof, checked by the Lean kernel, of a theorem proved earlier by D. Witte (1986) (README:3)",
+          "found no Lean formalization of Witte's theorem by others; OpenAlex was not read (README:38)"
+        ],
+        "assessment": "hedged",
+        "notes": "Claim is formalization novelty, not theorem novelty; credit to Witte is explicit. Negative search claim is qualified by listed repositories and an explicit unread source, but no date-stamped reproducible protocol beyond the sentence."
+      },
+      "findings": [
+        {
+          "finding": "Theorem statement is formalized and all four declaration links resolve to matching names; hypotheses |P|>=3 and boundary counterexamples are documented.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/witte-pgroup-hamiltonian/lean/WittePGroupHamiltonian/Main.lean:29; README:40",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Negative priority claim ('no Lean formalization by others') relies on a limited search with OpenAlex unread and Semantic Scholar titles only; it is appropriately qualified but not reproducible from README.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "README:38",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.analytic_confidence_assessment",
+            "critical_review.citation_integrity_review"
+          ]
+        },
+        {
+          "finding": "The CayleyPGroupTimesTwo Lean library name is shared with sibling record hamiltonian-cayley-p-times-two; repo integrity audit CI-09 attributes this to split/consolidated projects, not an accidental duplicate.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/catalogue-integrity.md:130; data/github_history_analysis.json",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Static scan finds no trust flags (only kernel decide and options); CI ancestor-reused success; no independent kernel re-run and no #print axioms in project.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json; problems/witte-pgroup-hamiltonian/lean/WittePGroupHamiltonian/Statement.lean:73",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "critical_review.claim_evidence_audit"
+          ]
+        }
+      ],
+      "strengths": [
+        "Explicit attribution to Witte and careful statement of the |P|>=3 boundary and trivial cases.",
+        "Formalization covers all proof steps with four verified declaration links and explicit quotation of source statements.",
+        "Candid disclosure of search limitations (OpenAlex unread) and outside-Lean citations."
+      ],
+      "gaps": [
+        "Priority search is not fully systematic; pre-existing formalizations outside searched sources remain possible.",
+        "Lean kernel build and axiom claims not independently re-run in this audit.",
+        "CayleyPGroupTimesTwo library duplication with sibling record is structural and could confuse namespace-based tooling."
+      ],
+      "next_check": "Search Mathlib/formal-conjectures and OpenAlex for Witte formalizations, and build the lean directory to verify declarations and axiom list."
+    },
+    {
+      "id": "word-hankel-rank-one",
+      "title": "Rank-one approximation of a two-letter word Hankel operator",
+      "field": "Optimal recovery, approximation and numerical linear algebra",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Both minima and singular values are Lean-linked with matching summary; gaps are a missing Statement file, mutable mathlib tag, and an uncited background theorem.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result (README:7): unrestricted rank-one operator-norm error 1 and word-Hankel rank-one error sqrt2, both attained; optimal Hankel series concentrated at empty word (README:12,15); positive singular values (2,1,1,1) (README:13)."
+      },
+      "claims": [
+        {
+          "claim": "For the series f with f(eps)=f(ab)=1, f(ba)=-1, the least rank-one operator-norm error is 1 and the least rank-one word-Hankel error is sqrt2, both attained.",
+          "evidence_offered": "Lean WordHankelGap.structured_optimum (Basic.lean:404) and unrestricted_optimum (Basic.lean:412); proof sketch README:11-13; research PDF.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Link targets verified directly at Basic.lean:404/412 with matching theorem names; static scan clean; CI ancestor-reused; kernel not re-run here."
+        },
+        {
+          "claim": "g = delta_eps attains sqrt2; the rank-one minor relation g(eps)g(uv)=g(u)g(v) forces g(ab)=g(ba)=c and residual squared norm >= 2+2c^2.",
+          "evidence_offered": "Proof sketch README:11-12; formalized per README:19.",
+          "evidence_type": "proof-sketch",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Argument is short and internally coherent; residual bound matches attained value sqrt2."
+        },
+        {
+          "claim": "Positive singular values of H_f on the full word space are (2,1,1,1), with rank-one optimizer v=2e_eps+e_ab-e_ba.",
+          "evidence_offered": "Proof sketch README:13; Lean formalization reported README:19.",
+          "evidence_type": "proof-sketch",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Explicit competitor and singular-value list given; ordinary-rank-one lower bound via isometry on one-letter plane."
+        },
+        {
+          "claim": "The cited finite-rank realization theorem identifies the series with a real weighted finite automaton whose optimal one-state approximation has unit initial and terminal weights and zero transition weights.",
+          "evidence_offered": "Described as 'the cited finite-rank realization theorem' (README:15) with no bibliographic pointer or inline reference.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Background identification is not load-bearing for the two proved minima, but the reference is absent from README and not formalized."
+        }
+      ],
+      "lean": {
+        "declaration_links": 2,
+        "links_checked": 2,
+        "broken_links": [],
+        "statement_file": false,
+        "outside_lean_disclosed": false,
+        "static_flags": [],
+        "notes": "README links Basic.lean#L404 and #L412 resolve to theorem structured_optimum and theorem unrestricted_optimum (names match papers.declarations; dataset declaration_links symbol null only because README labels omit symbol attribute). No Statement.lean or def Statement; main statements embedded as the two theorems. lakefile requires mathlib rev 'v4.33.1' (mutable tag, unlike pinned commit 0df444a in other records). Static scan no trust tokens; no #print axioms. CI ancestor-reused. No explicit outside-Lean enumeration in README."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Finite-rank realization theorem described as cited but no bibliographic pointer in README (README:15)"
+        ],
+        "notes": "One linked source arXiv:2206.00172v1 (Lacroce-Panangaden-Rabusseau, §4) at README:3; no cited-not-read notices. Dataset external mention extractor returned no author mentions despite named authors."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build README:30-31 is 'lake build' only (no 'lake exe cache get'); lakefile pins mathlib by tag v4.33.1 rather than commit; no Statement.lean; 5 Lean files, 952 lines. Outside-Lean scope stated only implicitly."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "No novelty/priority claim; result is framed as answering a source-paper question (README:3) and no overclaim is made."
+      },
+      "findings": [
+        {
+          "finding": "Both attained minima are statically formalized at Basic.lean:404/412 and README's proof sketch coherently derives the sqrt2/1 gap and singular values.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/word-hankel-rank-one/lean/WordHankelGap/Basic.lean:404,412; README:7-13",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Reproducibility structure is slightly weaker than sibling records: no Statement.lean, no lake exe cache get in build instructions, and mathlib pinned to mutable tag v4.33.1 rather than a commit.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/word-hankel-rank-one/lean/lakefile.toml; README:30-31",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "The finite-rank realization theorem used to identify the automaton is referenced without author or link, and README has no explicit outside-Lean list; background claim is not independently verifiable from the record.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "README:15,19",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "README declaration-link labels omit symbol names (dataset symbol null) although line targets and theorem names match; static scan has no trust flags and CI is ancestor-reused.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "README:21; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.reproducibility_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Sharp, fully explicit separation of constrained and unrestricted rank-one errors with both minima attained.",
+        "Concise proof sketch with explicit witnesses and singular-value list.",
+        "Both main results are present as named Lean declarations at the linked lines."
+      ],
+      "gaps": [
+        "No dedicated Statement.lean and no #print axioms; kernel not re-run in audit.",
+        "mathlib tag pin instead of commit; build instructions omit cache fetch.",
+        "Unnamed finite-rank realization theorem and implicit outside-Lean disclosure."
+      ],
+      "next_check": "Check the research note/GUIDE for the finite-rank realization reference, then pin mathlib to a commit and build the lean directory with #print axioms for both theorems."
+    },
+    {
+      "id": "zames-falb-discrete-no-multiplier",
+      "title": "No O'Shea–Zames–Falb multiplier for the plant of Kharitenko and Scherer at slope bound 2",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-04",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Exact frequency certificate and no-multiplier theorem are Lean-linked with matching summary; scope (LTI only, robust stability separate) is disclosed.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorem 1, Corollary 2 and certificate (README:13-19,36-44): no doubly hyperdominant multiplier for G1 at kappa=2, exact certificate at 2pi/5 and 4pi/5 with weights 21/25, 4/25 in Q(sqrt5), period five."
+      },
+      "claims": [
+        {
+          "claim": "There is no real doubly hyperdominant sequence m with Re{M(e^{iw})(G1(e^{iw})-1/2)}<0 for all w at kappa=2, certified at frequencies 2pi/5, 4pi/5 with weights 21/25, 4/25.",
+          "evidence_offered": "Lean ZamesFalbDiscrete.main (Main.lean:207), cert_le (Main.lean:74), duality not_ozfTest_of_certificate (Duality.lean:43); certificate in Q(sqrt5), README:34-44.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All three declaration lines verified; certificate values and sign checks described as kernel-checked; CI ancestor-reused; kernel not re-run here."
+        },
+        {
+          "claim": "No such multiplier exists with a uniform strict margin epsilon>0 (Corollary 2).",
+          "evidence_offered": "Lean ZamesFalbDiscrete.no_margin_multiplier (Extras.lean:40).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration line verified."
+        },
+        {
+          "claim": "Kharitenko and Scherer state without proof, from a linear program with N=5, that no multiplier exists for kappa>1.86 and conjecture the test is not exact; this record proves kappa=2.",
+          "evidence_offered": "Citation to arXiv:2210.14992v1 §4,6 (README:3); nested definition checks (zero plant, G1 at kappa=1/100) in Lean (README:21,48).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Prior claim correctly qualified as stated without proof and LP-based; not independently resolved in dataset."
+        },
+        {
+          "claim": "Theorem 1 covers LTI multipliers only; a disproof of the necessity direction of the Carrasco conjecture would additionally require robust stability, which is not part of Theorem 1.",
+          "evidence_offered": "README:23 scope statement; cited robust-stability result in arXiv:2607.23599v1 (README:48).",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scope boundary stated explicitly; avoids overclaiming a disproof of the conjecture."
+        },
+        {
+          "claim": "An exact certificate for non-existence of a multiplier at kappa=2 was not found in searches of 3 and 4 December 2026.",
+          "evidence_offered": "Dated search statement README:48.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Qualified novelty statement; search protocol not detailed."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 4 README links resolve at exact lines: Main.lean:207 theorem main, Extras.lean:40 theorem no_margin_multiplier, Duality.lean:43 theorem not_ozfTest_of_certificate, Main.lean:74 theorem cert_le. Statement.lean:49 defines Statement. No sorry/admit/axiom/native_decide in code (static per_project only autoImplicit/set_option); no #print axioms. Cite-level definition checks (zero-excess failure, passing examples, denominator) reported in README:21,48. CI ancestor-reused (run 7, 184 projects). Kernel not re-run here."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Distinct linked sources arXiv:2210.14992v1 (Kharitenko-Scherer) and arXiv:2607.23599v1; Kharitenko, Su-Seiler-Carrasco-Khong, Zhang-Carrasco-Heath and Carrasco named in prose without links. Kharitenko-Scherer claim explicitly marked 'stated without proof' and tied to LP N=5. Dataset resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions README:56-62; lakefile pins mathlib commit 0df444a; 9 Lean files, 883 lines. The floating-point maximisation and rational computation used to find weights are explicitly excluded from the proof (README:44); outside-Lean literature list README:48."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "we prove the case kappa=2 (README:3)",
+          "An exact certificate ... was not found in searches of 3 and 4 December 2026 (README:48)"
+        ],
+        "assessment": "hedged",
+        "notes": "Novelty framed as exact proof of a special case of a literature claim that Kharitenko and Scherer asserted without proof from an LP; source named and scope bounded."
+      },
+      "findings": [
+        {
+          "finding": "Theorem 1 and Corollary 2 are formalized at four verified declaration lines and the certificate is an exact Q(sqrt5) frequency certificate independent of floating-point search.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/zames-falb-discrete-no-multiplier/lean/ZamesFalbDiscrete/Main.lean:207; README:50",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Scope caveats are explicit: only LTI multipliers are excluded, and robust stability needed for a Carrasco-conjecture necessity disproof is not part of Theorem 1; prior Kharitenko-Scherer claim is marked 'stated without proof'.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "README:23,48",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "critical_review.citation_integrity_review"
+          ]
+        },
+        {
+          "finding": "Static scan finds no trust flags; CI ancestor-reused success; no independent kernel re-run and no #print axioms in project.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json; problems/zames-falb-discrete-no-multiplier/lean/ZamesFalbDiscrete/Statement.lean:49",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Exact certificate in Q(sqrt5) with closed-form sign margins; computation for finding weights explicitly excluded from proof.",
+        "Careful definition checks and scope boundaries (LTI only, zero-excess class discussion).",
+        "All four declaration links resolve; statement file present; no static trust flags."
+      ],
+      "gaps": [
+        "Prior Kharitenko-Scherer LP-based claim and arXiv:2607.23599 robust-stability context not independently verified.",
+        "Novelty search protocol beyond dates not documented.",
+        "Lean kernel build and axioms not independently re-run in this audit."
+      ],
+      "next_check": "Verify the Kharitenko-Scherer §4/§6 claim in arXiv:2210.14992v1 and build the lean directory with #print axioms ZamesFalbDiscrete.main."
+    },
+    {
+      "id": "zames-falb-two-frequencies",
+      "title": "Two frequencies that exclude a Zames–Falb multiplier",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Both two-frequency theorems and no-single-frequency results are Lean-linked; citation gap: prior works used to position novelty are named without links.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Theorems 1-2 (README:15-17) and coefficient list (README:28): FIR plants of lengths six and nine, two frequencies exclude M and M_odd, no single frequency excludes, period-six coefficients -3,-3,-3,3,6,0 with minimum at c0."
+      },
+      "claims": [
+        {
+          "claim": "For G(z)=8+2z^-1+12z^-2+4z^-3+7z^-4+3z^-5 there is no suitable multiplier in the monotone class M; frequencies pi/3 and 2pi/3 with weights 1 and 1/3 exclude M, while no single frequency does.",
+          "evidence_offered": "Lean ZamesFalbFrequencies.main (Main.lean:258), not_single_A (Main.lean:184), soundness not_hasSuitable (Sound.lean:68); proof sketch README:23-25,28.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration lines verified; coefficient values and polynomial positivity argument explicit; CI ancestor-reused."
+        },
+        {
+          "claim": "For G(z)=3+5z^-2+6z^-4+4z^-6+2z^-8 there is no suitable odd multiplier in M_odd; frequencies pi/4 and 3pi/4 with equal weights exclude M_odd, while no single frequency does.",
+          "evidence_offered": "Lean ZamesFalbFrequencies.odd_main (Main.lean:512); proof sketch README:26.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration line verified; polynomial argument summarized in README:26."
+        },
+        {
+          "claim": "For the first plant the coefficients c_i have period 6 with values -3,-3,-3,3,6,0, so c0=-3 is the least value as the duality bound requires.",
+          "evidence_offered": "Proof sketch README:24,28; formalized per README:32.",
+          "evidence_type": "proof-sketch",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Consistent with the two-frequency exclusion criterion c0<=c_i."
+        },
+        {
+          "claim": "Lack of a Zames-Falb multiplier does not by itself make the Lur'e system unstable for some nonlinearity; the note's remark is not part of the formal proof.",
+          "evidence_offered": "README:19,32 scope notes.",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Important scope disclaimer prevents overreading exclusion as instability."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 4 README links resolve at exact lines: Main.lean:258 theorem main, Main.lean:512 theorem odd_main, Main.lean:184 theorem not_single_A, Sound.lean:68 theorem not_hasSuitable. Statement.lean:59 defines Statement. No sorry/admit/axiom/native_decide in code (static per_project only autoImplicit/set_option); no #print axioms. README:32 distinguishes what Lean proves from the note remark and prior work; no formal outside-Lean list. CI ancestor-reused (run 7, 184 projects). Kernel not re-run here."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Prior two-frequency examples and continuous-time results named in README:32 without bibliographic links (Pasechnyuk-Vilensky and Takac Prop 3.13; Fotopoulos, Helcig, Deck and Alsbach; Heath, Carrasco and Zhang)"
+        ],
+        "notes": "Only linked source arXiv:2008.11975 (Zhang-Carrasco-Heath) at README:3; several prior works discussed in README:32 lack identifiers. Dataset external count 1."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions README:42-46; lakefile pins mathlib commit 0df444a; 5 Lean files, 823 lines. The note remark is excluded from formal proof (README:32)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove, in a precise form stated by us, that the frequency-domain duality inequalities of Zhang, Carrasco and Heath can need two frequencies (README:3)",
+          "For the class M two frequencies are already needed for rational plants of second order ... Theorem 1 is a short example with a finite impulse response (README:32)"
+        ],
+        "assessment": "hedged",
+        "notes": "Novelty is modest and explicitly positioned against prior two-frequency examples for M; the short FIR example and odd-class example are the contribution; odd-class search dated 24 November 2026."
+      },
+      "findings": [
+        {
+          "finding": "Theorems 1-2, no-single-frequency results and duality soundness are formalized with all four README declaration links resolving at matching lines; static scan has no trust flags.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/zames-falb-two-frequencies/lean/ZamesFalbFrequencies/Main.lean:258; README:34",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Citation completeness gap: several prior works used to position novelty in README:32 are named without links or identifiers, with only one linked source in the record.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "README:32",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Novelty positioning is honest: README:32 acknowledges prior two-frequency examples for the monotone class and restricts the claim to short FIR and odd-class examples; scope note on Lur'e instability (README:19) prevents overclaiming.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "README:19,32",
+          "method_ids": [
+            "research_methods.analytic_confidence_assessment",
+            "critical_review.logical_coherence_review"
+          ]
+        },
+        {
+          "finding": "Static scan clean; CI ancestor-reused; kernel not re-run and no #print axioms in project.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json; problems/zames-falb-two-frequencies/lean/ZamesFalbFrequencies/Statement.lean:59",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.evidence_grading"
+          ]
+        }
+      ],
+      "strengths": [
+        "Explicit short FIR counterexamples with both two-frequency certificate and no-single-frequency proofs.",
+        "Careful scope disclaimers and honest positioning against prior two-frequency examples.",
+        "All four declaration links resolve; static scan clean."
+      ],
+      "gaps": [
+        "Prior works used to position novelty are unlinked (only arXiv:2008.11975 is linked).",
+        "Lean kernel build and axioms not independently re-run in this audit.",
+        "No formal outside-Lean list; disclosure is embedded in the formal-verification paragraph."
+      ],
+      "next_check": "Verify the named prior works (Pasechnyuk-Vilensky-Takac Prop 3.13; Fotopoulos et al.; Heath-Carrasco-Zhang) and build the lean directory with axiom checks."
+    },
+    {
+      "id": "zaremba-bound-five-powers-of-seven",
+      "title": "Folding continued fractions for Zaremba's conjecture on powers of seven",
+      "field": "Number theory and additive combinatorics",
+      "date": "2026-12-23",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "18-result Lean package with 63 verified links and direct CI build; catalogue title/summary mismatch narrows scope to Theorem 5, and novelty search is undocumented.",
+      "summary_accuracy": {
+        "verdict": "partial",
+        "notes": "Catalogue title 'Folding continued fractions for Zaremba's conjecture on powers of seven' and summary (junction law, Theorem 5) narrow an 18-result package: README H1 is 'Powers of seven with partial quotients at most five: doubling, the odd junction and carried fold systems' and README:7-24 lists 18 results. Summary is accurate for Theorem 5 (README:36) but omits the main shaped-word/doubling results and Hughes Conjecture 5 context."
+      },
+      "claims": [
+        {
+          "claim": "Junction law: if a fold of two words with letters <=5 and denominators s_u 7^a, s_v 7^b yields denominator 7^{2a+1} with s_u,s_v>=2 coprime to 7, then a=b, connector x=1, e=-1 and s_u s_v is in {6,10,12,15,18,20,22}.",
+          "evidence_offered": "Lean ZarembaSeven.junction_law (Junction.lean:203), junctionMat (Junction.lean:34); README:36.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration line verified; catalogue summary states this theorem accurately (minor rewording)."
+        },
+        {
+          "claim": "No binary fold system with connectors 1..5, words in the end window 1/6 <= b/q <= 6/7 at every level, and shaped base words has a name of cofactor one (Theorem 13); carries vanish (Theorem 17).",
+          "evidence_offered": "Lean pure_name_empty_prod (PureNameMinimal.lean:322), carry_pure_empty (CarryVanish.lean:124) and related declarations; README:38,40,71-75.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration lines verified via the 63-link table; static scan clean."
+        },
+        {
+          "claim": "Powers 7^{2^j}, 7^{3*2^j} and 7^7 are 5-Zaremba; the package gives an independent proof of Hughes's Theorem 1 with credit, and its doubling/twisted-fold methods follow Hughes.",
+          "evidence_offered": "Lean Shaped.isZaremba/sq (Doubling.lean:138,183), shaped_seven/cube (Doubling.lean:187,275), twisted_two_step_three (Twisted.lean:401); README:24,30,32,56-61.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Known-result reproof is explicitly credited to Hughes (README:24); novelty lies in the other results."
+        },
+        {
+          "claim": "The package proves new theorems on Hughes's question, absent from the literature the authors searched (18 numbered statements).",
+          "evidence_offered": "Claim at README:3,7; 18 statements mapped to Lean declarations in README:54-76; no search protocol or date given.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Novelty is qualified by 'literature we searched' and results are regionally credited, but the search scope/protocol is absent from README, making priority hard to audit."
+        },
+        {
+          "claim": "The induction on j in Corollary 2 from Shaped.sq, shaped_seven and shaped_seven_cube is argued only in the note; Lean checks all other numbered statements.",
+          "evidence_offered": "Disclosure README:52,78; statement_iff_source (Sanity.lean:43).",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Explicit and narrow non-Lean step; all other statements linked."
+        }
+      ],
+      "lean": {
+        "declaration_links": 63,
+        "links_checked": 63,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 63 README declaration links resolve (exists/found/line_ok true); 4 namespace_match=false flags are false positives for nested names theorem Shaped.isZaremba and theorem Shaped.sq (Doubling.lean:138,183) inside namespace ZarembaSeven; 7 links are definitions (Statement, Shaped, IsZaremba, quotients, junctionMat, W7) as expected. Statement.lean:38 defines Statement. No sorry/admit/axiom declaration/native_decide in code (static scan adds kernel decide 6 plus autoImplicit/set_option); no #print axioms. CI direct verified at fa9259a (selected at pin; group 2-5 succeeded per github_history_analysis built_at_pin_groups_2_5; HEAD run cancelled only in ExactGapFamilyTwo). Kernel not re-run here."
+      },
+      "citations": {
+        "count_external": 4,
+        "kinds": ["arxiv", "doi", "url"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Independent reproof of Hughes Theorem 1 openly credited, with Hughes Proposition 4/Lemma 3 cited (README:24)",
+          "Middle-word wall credited to Svyable/zaremba-fold README commit 907cc4821c05; no third-party code copied (README:24,78)"
+        ],
+        "notes": "Distinct linked sources: mathdiscoveries.org Hughes Conjecture 5 (README:3), arXiv:2310.11279 (Dubno), DOI 10.5281/zenodo.24867026 (Correia), DOI 10.1112/blms.13087 (Shulga); further works (Komatsu, Wang, Hughes) named without links. README:78 states literature cited not used in proofs; dataset resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct verified at fa9259a",
+        "notes": "81 Lean files, 16245 lines; default target ZarembaSeven; build instructions README:82-90; lakefile pins mathlib commit 0df444a. One step (induction on j in Corollary 2) argued only in note, disclosed README:52,78; 18-statement mapping table README:54-76."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "This package proves new theorems on the authors' question ... absent from the literature we searched (README:3,7)",
+          "Results claimed earlier and proved again here are credited after the list (README:3,24)"
+        ],
+        "assessment": "hedged",
+        "notes": "Novelty claim is qualified and prior results are credited, but the search protocol/date is not reported; priority context (Hughes Conjecture 5 item 2) is named and linked."
+      },
+      "findings": [
+        {
+          "finding": "Catalogue title and summary do not match README scope: README H1 and 18-result list are replaced by a narrower title and a summary of Theorem 5 only.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "README:1,7-24,36 vs chunk title/summary",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review"
+          ]
+        },
+        {
+          "finding": "All 63 README declaration links resolve to valid declarations (18 statements mapped, 7 defs, 4 nested-name matcher false positives) and CI built the project directly at pinned HEAD.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Statement.lean:38; data/github_history_analysis.json",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Broad novelty claim ('absent from the literature we searched') lacks a documented search scope/date; prior Hughes results are credited but other prior-work boundaries cannot be audited.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "README:3,7,24",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "critical_review.citation_integrity_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Crediting and outside-Lean disclosure are thorough: Hughes Theorem 1 reproof and Lemma 3/Proposition 4 are credited, middle-word statement attributed to Svyable/zaremba-fold, and the sole non-Lean induction step disclosed.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "README:24,52,78",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        }
+      ],
+      "strengths": [
+        "Large 18-statement Lean development (81 files, 16245 lines) with an explicit statement-to-declaration table; all 63 links resolve and CI built it at pinned HEAD.",
+        "Thorough crediting of Hughes and other prior work and explicit disclosure of the single non-Lean induction step.",
+        "Static scan finds no trust flags; statement file and build instructions present."
+      ],
+      "gaps": [
+        "Catalogue title and summary under-describe the package relative to README H1 and the 18 results.",
+        "Literature search protocol behind the novelty claim is not documented.",
+        "One corollary step argued only in the note; no #print axioms; kernel not re-run in this audit."
+      ],
+      "next_check": "Reconcile catalogue title/summary with README's full scope and record the literature search protocol; independently build ZarembaSeven and check axioms."
+    },
+    {
+      "id": "zaremba-powers-of-ten",
+      "title": "Zaremba's conjecture for the powers of ten",
+      "field": "Number theory and additive combinatorics",
+      "date": "2026-12-04",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Summary matches both Lean-proved theorems and scope disclosure; cited-not-read literature is clearly labeled; all four links resolve.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorems 1-2 (README:9-11): strong Zaremba bound 5 for q=10^n (n>=1) and q=2*10^n (n>=0); scope note that other q are not decided; proof mechanism (pairs folded at 5/2, factors 1,2,5/2,5, induction from seven base pairs found by computer search, checked by matrix multiplication) matches README:18-20."
+      },
+      "claims": [
+        {
+          "claim": "The strong form of Zaremba's conjecture with bound 5 holds for q=10^n, n>=1 (Theorem 1) and q=2*10^n, n>=0 (Theorem 2).",
+          "evidence_offered": "Lean ZarembaTen.main (Main.lean:38) and main_double (Main.lean:50); README:9-11,26.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration lines verified; Statement.lean defines both Statement and StatementDouble; static scan clean; CI ancestor-reused."
+        },
+        {
+          "claim": "The theorem concerns only these two denominator families and does not decide the conjecture for other q.",
+          "evidence_offered": "README:3 explicit scope statement.",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Prevents scope drift; summary preserves the caveat."
+        },
+        {
+          "claim": "Pairs fold at factor 5/2 with factors 1,2,5/2,5; induction runs from seven base pairs found by computer search whose matrices are multiplied in the kernel.",
+          "evidence_offered": "Lean pairs (Main.lean:10), pair_2000 (Certificates.lean:12); proof sketch README:18-22; README:26 states base pairs proved by kernel matrix multiplication.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "No trust in search output: base certificates are finite kernel-checked matrix identities; example 2000 pair shown explicitly."
+        },
+        {
+          "claim": "Strong form known for powers of 2,3,5 (Niederreiter), 6 (Yodphotong-Laohakosol), 12 and 18 (Dubno); Shulga gives bound 9 for 10^n.",
+          "evidence_offered": "Citations to Dubno arXiv:2310.11279v1 and README:13,26; other results cited not read / via secondary source.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Literature claims explicitly marked cited, not read, and one after a secondary source; not independently verified."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 4 README links resolve at exact lines: Main.lean:38 main, Main.lean:50 main_double, Main.lean:10 pairs, Certificates.lean:12 pair_2000. Statement.lean:20,23 define Statement and StatementDouble. No sorry/admit/axiom declaration/native_decide in code (static per_project only autoImplicit/set_option); no #print axioms. CI ancestor-reused (run 7, 184 projects). Kernel not re-run here."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 2,
+        "attribution_flags": [
+          "Niederreiter, Yodphotong-Laohakosol and Ayadi-Komatsu cited not read; Ayadi-Komatsu after secondary source (README:13,26)"
+        ],
+        "notes": "One linked source arXiv:2310.11279v1 (Dubno); Shulga and Komatsu named without links; README:26 states statements about the literature lie outside Lean. Dataset resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions README:34-40; lakefile pins mathlib commit 0df444a; 8 Lean files, 591 lines. Base pairs are finite kernel-checked certificates, so computer search is not a proof dependency (README:20,26)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle the case of the denominators q=10^n, n>=1, and q=2*10^n, n>=0, of Zaremba's conjecture in its strong form (README:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Claim is scoped to two explicit families and README:3 states other q are not decided; no broader priority claim."
+      },
+      "findings": [
+        {
+          "finding": "Both main theorems and key lemmas are formalized with four verified declaration links and Statement/StatementDouble; static scan has no trust flags.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/zaremba-powers-of-ten/lean/ZarembaTen/Main.lean:38,50; README:28",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Literature context (Niederreiter, Yodphotong-Laohakosol, Shulga, Komatsu, Ayadi-Komatsu) rests on cited-not-read or secondary-source statements, but README labels each limitation explicitly.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "README:13,26",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Search-derived base pairs are certified by kernel matrix multiplication rather than trusted computation, removing a reproducibility risk; CI ancestor-reused; kernel not re-run here.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "README:20,26; problems/zaremba-powers-of-ten/lean/ZarembaTen/Certificates.lean:12",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Precisely scoped settlement of two denominator families, explicitly not deciding other q.",
+        "Base pairs reduced to kernel-checked matrix identities; no proof reliance on computer search.",
+        "All four declaration links resolve; statement file present; honest cited-not-read disclosures."
+      ],
+      "gaps": [
+        "Cited literature on known cases not independently verified.",
+        "Lean kernel build and axiom list not independently re-run in this audit; no #print axioms in project.",
+        "Search process for base pairs is not documented (though not needed for proof)."
+      ],
+      "next_check": "Build the ZarembaTen lean directory with pinned toolchain and verify #print axioms for main and main_double; spot-check Dubno/Shulga literature statements."
+    },
+    {
+      "id": "zaremba-two-seven-family",
+      "title": "Zaremba’s bound of five for an explicit family built from 2 and 7",
+      "field": "Number theory and additive combinatorics",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Theorem, corollary and Lean links verified; priority claim that the family is 'ours' rests on an undocumented reading search.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Theorem and Corollary (README:9-15): 2^{5K-n}7^n is 5-Zaremba for K=2^k and 0<=n<K; corollary gives a multiple 2^m7^n with 4n<m<=9n; binary-digit induction via paired folding identity matches README:42."
+      },
+      "claims": [
+        {
+          "claim": "For K=2^k and 0<=n<K, the integer 2^{5K-n}7^n is the denominator of a reduced fraction with all partial quotients <=5.",
+          "evidence_offered": "Lean ZarembaTwoSeven.main (Main.lean:43); README:9-13,50.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration line verified; Statement.lean:23 defines Statement; static scan clean; CI ancestor-reused."
+        },
+        {
+          "claim": "For every n>=1 there is m with 4n<m<=9n such that 2^m7^n is 5-Zaremba (take m=5*2^k-n with k=floor(log2 n)+1).",
+          "evidence_offered": "Lean ZarembaTwoSeven.multiple_seven_pow (Extras.lean:13); README:15.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration line verified; bound follows from displayed choice of k."
+        },
+        {
+          "claim": "Pairs fold at factor 7/2 from the base pair for 32 (words (4,1,1,3) and (1,2,1,1,3,1)) and binary-digit induction proves the theorem.",
+          "evidence_offered": "Lean Pair.seven (Pairs.lean:138), pair_32 (Base.lean:12); proof sketch README:25-44.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration lines verified; explicit matrices and fold arithmetic given in README:37-44."
+        },
+        {
+          "claim": "No source we read asks for the constant five on the integers 2^{5K-n}7^n or a class containing them other than all d>=2; the family and statement are ours.",
+          "evidence_offered": "Reading-of-sources statement README:3,52; source list partly cited not read.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Priority claim qualified by 'sources we read', but search scope is not documented beyond README:52; cannot be fully verified."
+        },
+        {
+          "claim": "Open questions remain: 7^n in general; whether c<4 suffices for m<=cn; 4-Zaremba variant; analogous 11^n family.",
+          "evidence_offered": "README:21 explicit open-question list.",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scope limits stated clearly alongside the theorem."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 4 README links resolve at exact lines: Main.lean:43 main, Extras.lean:13 multiple_seven_pow, Pairs.lean:138 Pair.seven, Base.lean:12 pair_32. One namespace_match=false is a false positive for nested declaration Pair.seven inside namespace ZarembaTwoSeven. Statement.lean:23 defines Statement. No sorry/admit/axiom declaration/native_decide in code (static per_project only autoImplicit/set_option); no #print axioms. CI ancestor-reused (run 7, 184 projects). Kernel not re-run here."
+      },
+      "citations": {
+        "count_external": 3,
+        "kinds": ["arxiv", "url"],
+        "not_read_mentions": 4,
+        "attribution_flags": [
+          "Family/statement priority rests on 'sources we read' (README:3,52)",
+          "Folding identity credited to Mendes France (not read, as reported by Hughes and Correia); Hughes Lean repo README read but not built (README:46,52)"
+        ],
+        "notes": "Distinct linked sources: arXiv:2310.11279v1 (Dubno), mathdiscoveries.org Hughes Conjecture 5, arXiv:2605.02518v2 (Zhang); cited-not-read works: Niederreiter, Komatsu, Mendes France, Bourgain-Kontorovich/Huang. Open questions README:21."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions README:58-66; lakefile pins mathlib commit 0df444a; 9 Lean files, 586 lines. Outside-Lean literature list README:52; base pair and expansions kernel-checked (README:50)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "No source we read asks for the constant five on the integers 2^{5K-n}7^n ... the family and the statement are ours (README:3,52)",
+          "The theorem says nothing about 7^n itself or about any denominator outside the family (README:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Priority claim is qualified by sources read and scoped away from 7^n itself; search scope/protocol not documented."
+      },
+      "findings": [
+        {
+          "finding": "Theorem, corollary and folding lemmas are formalized with all four README declaration links resolving at matching lines; static scan has no trust flags.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/zaremba-two-seven-family/lean/ZarembaTwoSeven/Main.lean:43; README:54",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Priority claim ('the family and the statement are ours') rests on an undocumented reading/search of sources; qualified by 'sources we read' but not independently verifiable.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "README:3,52",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.analytic_confidence_assessment",
+            "critical_review.citation_integrity_review"
+          ]
+        },
+        {
+          "finding": "Several cited literature results (Niederreiter, Komatsu, Mendes France, Bourgain-Kontorovich/Huang) are cited not read and disclosed as such; open questions are listed explicitly.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "README:19,21,46,52",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "The one namespace test mismatch (Pair.seven) is a nested-declaration false positive; CI ancestor-reused; kernel not re-run and no #print axioms in project.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json; problems/zaremba-two-seven-family/lean/ZarembaTwoSeven/Pairs.lean:138",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "critical_review.claim_evidence_audit"
+          ]
+        }
+      ],
+      "strengths": [
+        "Explicit family theorem with a clean binary-digit induction and kernel-checked base pair.",
+        "Scope limits and open questions stated precisely, avoiding overclaim about 7^n itself.",
+        "All four declaration links resolve; honest cited-not-read disclosures."
+      ],
+      "gaps": [
+        "Priority claim for the family/statement lacks a documented search protocol.",
+        "Multiple key literature sources cited not read or through secondary reports.",
+        "Lean kernel build and axioms not independently re-run in this audit."
+      ],
+      "next_check": "Document the literature search for the 2^{5K-n}7^n family and build the ZarembaTwoSeven lean directory with #print axioms checks."
+    },
+    {
+      "id": "zero-diagonal-two-paving",
+      "title": "Two-paving of zero-diagonal Hermitian matrices: the attainment question of Weiss and Zarikian",
+      "field": "Operator theory, evolution equations and quantum dynamics",
+      "date": "2026-12-04",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Paving theorem is Lean-linked and summary matches; priority/quote claims depend on an unread 2011 sequel and unverified source quotations, with a disclosed 2007 derivation.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result (README:15): (a) strict two-paving for every nonzero zero-diagonal Hermitian A, (b) no beta2=1, (c) per-order bound c_n<1; proof via dilation to zero-diagonal reflection and Rado-Horn; positive-contraction r-colouring theorem (README:17,23-25)."
+      },
+      "claims": [
+        {
+          "claim": "For every nonzero Hermitian zero-diagonal A there is S with both principal submatrices of strictly smaller norm; no A has beta2(A)=1; for every order beta2<=c_n<1.",
+          "evidence_offered": "Lean TwoPaving.main (Main.lean:170), exists_paving (Main.lean:55), exists_paving_of_posSemidef (Contraction.lean:156), radoHorn (Rado.lean:149); proof sketch README:21-25.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All declaration lines verified; Statement.lean:42 defines Statement; static scan clean; CI ancestor-reused; kernel not re-run here."
+        },
+        {
+          "claim": "The theorem answers the attainment question of Weiss and Zarikian exactly as posed; the quoted question was listed as open and remarkable in Remarks 1.3.2 and 1.4.6.",
+          "evidence_offered": "Quotation from DOI 10.7153/oam-04-17 (README:3) and dated search 24 November 2026; README:3 admits question not found answered and sequel not read.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Quote and open-status are not independently verified; README discloses search scope and unread sequel, and notes theorem also follows by a short argument from 2007 Theorem 11."
+        },
+        {
+          "claim": "The theorem also follows by a short argument from Theorem 11 of Casazza, Edidin, Kalra and Paulsen (2007) on pavings of projections, where the question is not mentioned.",
+          "evidence_offered": "Disclosure README:3,31; note argues it (outside Lean).",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Significant priority qualification is candidly disclosed; novelty is answering the specific open question/attainment formulation, not a new technique."
+        },
+        {
+          "claim": "The per-order constant c_n comes from compactness and is not explicit; identity has beta2=1; diagonal bound 1/2 cannot be raised to 2/3 via the order-3 projection 1-J/3.",
+          "evidence_offered": "Proof sketch README:17,25,27; Lean checks reported README:31.",
+          "evidence_type": "proof-sketch",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Non-explicitness and sharpness example stated clearly."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 4 README links resolve at exact lines: Main.lean:170 theorem main, Main.lean:55 theorem exists_paving, Contraction.lean:156 theorem exists_paving_of_posSemidef, Rado.lean:149 theorem radoHorn. Statement.lean:42 defines Statement. Static scan shows kernel decide (7) plus autoImplicit/set_option; no sorry/admit/axiom declaration/native_decide; no #print axioms. CI ancestor-reused (run 7, 184 projects). Kernel not re-run here."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["doi"],
+        "not_read_mentions": 2,
+        "attribution_flags": [
+          "Weiss-Zarikian quotations taken from DOI source; not independently verified",
+          "Priority qualification: README:3 states theorem follows from Theorem 11 of Casazza-Edidin-Kalra-Paulsen (2007) by a short argument"
+        ],
+        "notes": "One linked source DOI 10.7153/oam-04-17 (Weiss-Zarikian); many other works named without links (Casazza et al., Bodmann et al., Rado/Horn/Edmonds via secondary source, Leake-Ravichandran, Casazza-Tremain, Popa-Vaes, Schmidt-Weiss-Zarikian 2011). Dataset resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions README:39-45; lakefile pins mathlib commit 0df444a; 7 Lean files, 1134 lines. Outside-Lean quotations and the short 2007 derivation are listed README:31; non-explicit c_n disclosed README:17."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "Our theorem answers the attainment question of Weiss and Zarikian ... exactly as they posed it (README:3)",
+          "The note shows that the theorem also follows by a short argument from Theorem 11 of Casazza, Edidin, Kalra and Paulsen (2007) ... the sequel of Schmidt, Weiss and Zarikian (2011) was not read (README:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Priority is carefully bounded by disclosure that the result follows from a 2007 theorem and that a 2011 sequel was not read; quotation of the open question is not independently verified."
+      },
+      "findings": [
+        {
+          "finding": "Theorem (three parts) and proof machinery are formalized with all four README declaration links resolving to matching names and Statement file present; static scan has no trust flags.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/zero-diagonal-two-paving/lean/TwoPaving/Main.lean:170; README:33",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Priority and quote verification are the weak link: the Weiss-Zarikian open-question quotation is not independently verified, the 2011 sequel was not read, and README:3 discloses the theorem follows from 2007 Theorem 11.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "README:3,31",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "critical_review.citation_integrity_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Many contextual sources are quoted or named without links (Casazza et al., Bodmann et al., Leake-Ravichandran, etc.) and some are secondary; citation audit cannot confirm support without source retrieval.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "README:3,31",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Non-explicitness of c_n and sharpness of the 1/2 diagonal bound are disclosed; CI ancestor-reused; kernel not re-run and no #print axioms in project.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "README:17; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.evidence_grading"
+          ]
+        }
+      ],
+      "strengths": [
+        "Complete three-part theorem formalized with four verified declaration links and explicit proof outline (Rado-Horn, dilation, compactness).",
+        "Candid priority qualification: discloses the short derivation from 2007 Theorem 11 and that a 2011 sequel was not read.",
+        "Non-explicit constant and sharpness example clearly stated."
+      ],
+      "gaps": [
+        "Weiss-Zarikian quotation and open-status not independently verified; 2011 sequel unread.",
+        "Many contextual sources named without links; some cited through secondary sources.",
+        "Lean kernel build and axioms not independently re-run in this audit."
+      ],
+      "next_check": "Retrieve DOI 10.7153/oam-04-17 to check the quoted Remarks and retrieve Schmidt-Weiss-Zarikian (2011); build the TwoPaving lean directory with #print axioms TwoPaving.main."
+    }
+  ]
+}

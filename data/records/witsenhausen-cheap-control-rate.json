@@ -1,0 +1,451 @@
+{
+  "id": "witsenhausen-cheap-control-rate",
+  "title": "A lower bound on the second-order gap of Witsenhausen's problem at cheap control",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "In Witsenhausen's counterexample with prior $`\\mathcal N(0,\\sigma^2)`$, $`\\sigma>1/2`$, the cheap-control gap $`\\sigma^2-J^\\star(k)/k^2`$ is at least $`k^{\\theta_3(\\sigma)+\\varepsilon}`$ for all small $`k`$, with $`\\theta_3(\\sigma)=32\\sigma^2/(4\\sigma^2-1)^2`$, so its exponent is at most $`\\min(2,\\theta_3(\\sigma))`$, below the affine exponent $`2`$ exactly when $`\\sigma>(1+\\sqrt2)/2`$. A three-level quantizer with levels at a scale $`\\sqrt{\\ln(1/k)}`$ and a threshold decoder gives the bound, one side of the rate asked for by Zhu.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/witsenhausen-cheap-control-rate/",
+  "paths": {
+    "readme": "problems/witsenhausen-cheap-control-rate/README.md",
+    "research_pdf": "problems/witsenhausen-cheap-control-rate/witsenhausen-cheap-control-rate.pdf",
+    "guide_pdf": "problems/witsenhausen-cheap-control-rate/GUIDE.pdf",
+    "lean_dir": "problems/witsenhausen-cheap-control-rate/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/witsenhausen-cheap-control-rate/README.md",
+      "exists": true,
+      "bytes": 5129,
+      "sha256": "60e592606ab30445e3cf86819e43ccf92796390ab391293a2addf331e51c3679",
+      "git_blob_sha": "d144bb80e4d98045ed9eb838266d1c82ca3b9f5b"
+    },
+    "research_pdf": {
+      "path": "problems/witsenhausen-cheap-control-rate/witsenhausen-cheap-control-rate.pdf",
+      "exists": true,
+      "bytes": 334097,
+      "sha256": "0132dcc127de7d5a6ab670d665d5e0fcba13e29e36b6c3812e4997973a392144",
+      "git_blob_sha": "b7e1d4a3ccd6ff9ac164a354e7a8dbb3ae505f86"
+    },
+    "guide_pdf": {
+      "path": "problems/witsenhausen-cheap-control-rate/GUIDE.pdf",
+      "exists": true,
+      "bytes": 105255,
+      "sha256": "6fb0d2f5c84124efe2cf4ec16d67107e96c930eef3fa7d6cd3436005b8073d85",
+      "git_blob_sha": "210e3f1d451c4a80fc55dd1f98e21affd1a9edb7"
+    },
+    "lean_dir": {
+      "path": "problems/witsenhausen-cheap-control-rate/lean",
+      "exists": true,
+      "entries": 17
+    }
+  },
+  "readme_text": "# A lower bound on the second-order gap of Witsenhausen's problem at cheap control\n\nWe settle a one-sided case of Zhu's question on the second-order cheap-control rate in Witsenhausen's counterexample, the upper side of the exponent: for prior variance $`\\sigma^2`$ with $`\\sigma>1/2`$, the gap $`\\sigma^2-J^\\star(k)/k^2`$ is at least $`k^{\\theta_3(\\sigma)+\\varepsilon}`$ for all small $`k`$, where $`\\theta_3(\\sigma)=32\\sigma^2/(4\\sigma^2-1)^2`$, so its exponent is at most $`\\min(2,\\theta_3(\\sigma))`$. This improves the exponent $`2`$ of the known bound exactly when $`\\sigma>(1+\\sqrt2)/2`$. The problem comes from a list of open problems drawn from the research literature; the question is the item \"second-order cheap-control asymptotics\" in the conclusion of Zhu's paper, which asks for the rate at which the gap tends to zero. The optimal controllers of Witsenhausen's problem and the matching lower side of the exponent are not determined here. [Source paper, conclusion](https://arxiv.org/abs/2609.18992)\n\n## Result\n\nLet $`X_0\\sim\\mathcal N(0,\\sigma^2)`$ with $`\\sigma>0`$ and $`N\\sim\\mathcal N(0,1)`$ be independent, and $`k>0`$. For measurable $`f,g:\\mathbb R\\to\\mathbb R`$ the cost of the two-stage problem, with first input $`f(X_0)-X_0`$ and second-stage estimate $`g`$ of $`f(X_0)`$ from $`f(X_0)+N`$, is\n\n```math\nJ(f,g)=k^2\\,\\mathbb E\\big[(f(X_0)-X_0)^2\\big]+\\mathbb E\\big[(f(X_0)-g(f(X_0)+N))^2\\big]\\in[0,\\infty].\n```\n\nLet $`J^\\star(k)=\\inf_{f,g}J(f,g)`$ and $`G^\\star(k)=\\sigma^2-J^\\star(k)/k^2`$. Zhu proved $`J^\\star(k)=\\sigma^2k^2+o(k^2)`$, so $`G^\\star(k)\\to0`$ as $`k\\downarrow0`$.\n\n**Theorem.** (i) For every $`\\sigma>0`$ and $`k>0`$, $`J^\\star(k)<\\infty`$ and $`G^\\star(k)\\ge\\sigma^2k^2/(1+k^2)`$. (ii) For every $`\\sigma>1/2`$ and $`\\varepsilon>0`$ there is $`k_0>0`$ with $`G^\\star(k)\\ge k^{\\theta_3(\\sigma)+\\varepsilon}`$ for $`0<k<k_0`$. Hence $`\\limsup_{k\\downarrow0}\\ln G^\\star(k)/\\ln k\\le2`$ for $`\\sigma>0`$, and $`\\le\\min(2,\\theta_3(\\sigma))`$ for $`\\sigma>1/2`$.\n\nPart (i) is the bound of Wu and Verdú, with the same affine controller. \"Rate\" is read as the power exponent $`\\lim\\ln G^\\star/\\ln k`$; the theorem bounds it from above, and $`\\theta_3(\\sigma)<2`$ exactly when $`\\sigma>(1+\\sqrt2)/2`$.\n\n## The three-level construction\n\n- **Affine controllers.** With $`f(x)=cx`$ and $`g=0`$ the cost is $`(k^2(c-1)^2+c^2)\\sigma^2`$. The choice $`c=k^2/(1+k^2)`$ gives $`J^\\star(k)\\le\\sigma^2k^2/(1+k^2)`$, which is part (i).\n- **Three levels.** Let $`f_a`$ send $`x`$ to $`a`$, $`0`$ or $`-a`$ according as $`x\\ge a/2`$, $`|x|<a/2`$ or $`x\\le-a/2`$. Let $`g`$ decode with the thresholds $`\\pm z_0`$, $`0\\le z_0\\le a`$. Pointwise, the first-stage error saves at least $`2a`$ against $`x^2`$ whenever $`|x|\\ge a/2+1`$. The second-stage error is at most $`a^2`$ when $`|N|\\ge z_0`$ and at most $`4a^2`$ when $`|x|\\ge a/2`$ and $`|N|\\ge a-z_0`$.\n- **Gaussian tails.** With $`\\Pr(\\mathcal N(0,s^2)\\ge y)\\ge e^{-(y+s)^2/(2s^2)}/3`$ and $`\\Pr(|\\mathcal N(0,s^2)|\\ge y)\\le2e^{-y^2/(2s^2)}`$ one gets\n\n```math\nG^\\star(k)\\ \\ge\\ \\frac{2a}3\\,e^{-(a/2+1+\\sigma)^2/(2\\sigma^2)}-\\frac{2a^2e^{-z_0^2/2}+16a^2e^{-a^2/(8\\sigma^2)-(a-z_0)^2/2}}{k^2}.\n```\n\n- **Two scales.** Put $`k=e^{-r^2}`$, $`a=Ar`$ with $`A`$ slightly above $`16\\sigma^2/(4\\sigma^2-1)`$, and $`z_0=a(4\\sigma^2+1)/(8\\sigma^2)`$. The gain term decays like $`e^{-A^2r^2/(8\\sigma^2)}`$, while the loss term divided by $`k^2`$ decays faster. This gives $`G^\\star(k)\\ge k^{\\theta_3+\\varepsilon}`$ for all small $`k`$.\n\nFor $`\\sigma=2`$: $`\\theta_3(2)=128/225\\approx0.57`$, the threshold is $`a=Ar`$ with $`A`$ above $`64/15`$, and $`z_0=17a/32`$. So the gap is at least $`k^{0.57+\\varepsilon}`$ for small $`k`$, against $`k^2`$ from affine controllers.\n\n## Formal verification\n\nLean proves both parts of the theorem, the exponent bounds, the crossover $`\\theta_3(\\sigma)<2\\iff\\sigma>(1+\\sqrt2)/2`$ and every lemma and the proposition of the note. Here $`J`$ is a lower Lebesgue integral and $`J^\\star`$ the infimum over measurable $`f,g`$. Zhu's leading-order result $`J^\\star(k)=\\sigma^2k^2+o(k^2)`$ and the bound of Wu and Verdú are cited, not formalized; the reading of Zhu's question and the attribution of part (i) to Wu and Verdú are ours. The exponent $`\\theta_3`$ comes from the three-level construction of the note and is not taken from Zhu.\n\n[Both parts of the theorem](lean/WitsenhausenRate/Main.lean#L92 \"WitsenhausenRate.main\") · [Exponent at most min(2, θ₃)](lean/WitsenhausenRate/Exponent.lean#L50 \"WitsenhausenRate.exponent_min\") · [The crossover at (1+√2)/2](lean/WitsenhausenRate/Exponent.lean#L59 \"WitsenhausenRate.theta3_lt_two_iff\") · [Cost bound of the three-level pair](lean/WitsenhausenRate/Three.lean#L101 \"WitsenhausenRate.gap_three\")\n\n[Guide](GUIDE.pdf) · [Research note](witsenhausen-cheap-control-rate.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `WitsenhausenRate`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 5115,
+  "readme_lines": 49,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A lower bound on the second-order gap of Witsenhausen's problem at cheap control",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "The three-level construction",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 33
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 41
+    }
+  ],
+  "sections": {
+    "A lower bound on the second-order gap of Witsenhausen's problem at cheap control": {
+      "level": 1,
+      "line": 1,
+      "chars": 5030,
+      "text": "We settle a one-sided case of Zhu's question on the second-order cheap-control rate in Witsenhausen's counterexample, the upper side of the exponent: for prior variance $`\\sigma^2`$ with $`\\sigma>1/2`$, the gap $`\\sigma^2-J^\\star(k)/k^2`$ is at least $`k^{\\theta_3(\\sigma)+\\varepsilon}`$ for all small $`k`$, where $`\\theta_3(\\sigma)=32\\sigma^2/(4\\sigma^2-1)^2`$, so its exponent is at most $`\\min(2,\\theta_3(\\sigma))`$. This improves the exponent $`2`$ of the known bound exactly when $`\\sigma>(1+\\sqrt2)/2`$. The problem comes from a list of open problems drawn from the research literature; the question is the item \"second-order cheap-control asymptotics\" in the conclusion of Zhu's paper, which asks for the rate at which the gap tends to zero. The optimal controllers of Witsenhausen's problem and the matching lower side of the exponent are not determined here. [Source paper, conclusion](https://arxiv.org/abs/2609.18992)\n\n## Result\n\nLet $`X_0\\sim\\mathcal N(0,\\sigma^2)`$ with $`\\sigma>0`$ and $`N\\sim\\mathcal N(0,1)`$ be independent, and $`k>0`$. For measurable $`f,g:\\mathbb R\\to\\mathbb R`$ the cost of the two-stage problem, with first input $`f(X_0)-X_0`$ and second-stage estimate $`g`$ of $`f(X_0)`$ from $`f(X_0)+N`$, is\n\n```math\nJ(f,g)=k^2\\,\\mathbb E\\big[(f(X_0)-X_0)^2\\big]+\\mathbb E\\big[(f(X_0)-g(f(X_0)+N))^2\\big]\\in[0,\\infty].\n```\n\nLet $`J^\\star(k)=\\inf_{f,g}J(f,g)`$ and $`G^\\star(k)=\\sigma^2-J^\\star(k)/k^2`$. Zhu proved $`J^\\star(k)=\\sigma^2k^2+o(k^2)`$, so $`G^\\star(k)\\to0`$ as $`k\\downarrow0`$.\n\n**Theorem.** (i) For every $`\\sigma>0`$ and $`k>0`$, $`J^\\star(k)<\\infty`$ and $`G^\\star(k)\\ge\\sigma^2k^2/(1+k^2)`$. (ii) For every $`\\sigma>1/2`$ and $`\\varepsilon>0`$ there is $`k_0>0`$ with $`G^\\star(k)\\ge k^{\\theta_3(\\sigma)+\\varepsilon}`$ for $`0<k<k_0`$. Hence $`\\limsup_{k\\downarrow0}\\ln G^\\star(k)/\\ln k\\le2`$ for $`\\sigma>0`$, and $`\\le\\min(2,\\theta_3(\\sigma))`$ for $`\\sigma>1/2`$.\n\nPart (i) is the bound of Wu and Verdú, with the same affine controller. \"Rate\" is read as the power exponent $`\\lim\\ln G^\\star/\\ln k`$; the theorem bounds it from above, and $`\\theta_3(\\sigma)<2`$ exactly when $`\\sigma>(1+\\sqrt2)/2`$.\n\n## The three-level construction\n\n- **Affine controllers.** With $`f(x)=cx`$ and $`g=0`$ the cost is $`(k^2(c-1)^2+c^2)\\sigma^2`$. The choice $`c=k^2/(1+k^2)`$ gives $`J^\\star(k)\\le\\sigma^2k^2/(1+k^2)`$, which is part (i).\n- **Three levels.** Let $`f_a`$ send $`x`$ to $`a`$, $`0`$ or $`-a`$ according as $`x\\ge a/2`$, $`|x|<a/2`$ or $`x\\le-a/2`$. Let $`g`$ decode with the thresholds $`\\pm z_0`$, $`0\\le z_0\\le a`$. Pointwise, the first-stage error saves at least $`2a`$ against $`x^2`$ whenever $`|x|\\ge a/2+1`$. The second-stage error is at most $`a^2`$ when $`|N|\\ge z_0`$ and at most $`4a^2`$ when $`|x|\\ge a/2`$ and $`|N|\\ge a-z_0`$.\n- **Gaussian tails.** With $`\\Pr(\\mathcal N(0,s^2)\\ge y)\\ge e^{-(y+s)^2/(2s^2)}/3`$ and $`\\Pr(|\\mathcal N(0,s^2)|\\ge y)\\le2e^{-y^2/(2s^2)}`$ one gets\n\n```math\nG^\\star(k)\\ \\ge\\ \\frac{2a}3\\,e^{-(a/2+1+\\sigma)^2/(2\\sigma^2)}-\\frac{2a^2e^{-z_0^2/2}+16a^2e^{-a^2/(8\\sigma^2)-(a-z_0)^2/2}}{k^2}.\n```\n\n- **Two scales.** Put $`k=e^{-r^2}`$, $`a=Ar`$ with $`A`$ slightly above $`16\\sigma^2/(4\\sigma^2-1)`$, and $`z_0=a(4\\sigma^2+1)/(8\\sigma^2)`$. The gain term decays like $`e^{-A^2r^2/(8\\sigma^2)}`$, while the loss term divided by $`k^2`$ decays faster. This gives $`G^\\star(k)\\ge k^{\\theta_3+\\varepsilon}`$ for all small $`k`$.\n\nFor $`\\sigma=2`$: $`\\theta_3(2)=128/225\\approx0.57`$, the threshold is $`a=Ar`$ with $`A`$ above $`64/15`$, and $`z_0=17a/32`$. So the gap is at least $`k^{0.57+\\varepsilon}`$ for small $`k`$, against $`k^2`$ from affine controllers.\n\n## Formal verification\n\nLean proves both parts of the theorem, the exponent bounds, the crossover $`\\theta_3(\\sigma)<2\\iff\\sigma>(1+\\sqrt2)/2`$ and every lemma and the proposition of the note. Here $`J`$ is a lower Lebesgue integral and $`J^\\star`$ the infimum over measurable $`f,g`$. Zhu's leading-order result $`J^\\star(k)=\\sigma^2k^2+o(k^2)`$ and the bound of Wu and Verdú are cited, not formalized; the reading of Zhu's question and the attribution of part (i) to Wu and Verdú are ours. The exponent $`\\theta_3`$ comes from the three-level construction of the note and is not taken from Zhu.\n\n[Both parts of the theorem](lean/WitsenhausenRate/Main.lean#L92 \"WitsenhausenRate.main\") · [Exponent at most min(2, θ₃)](lean/WitsenhausenRate/Exponent.lean#L50 \"WitsenhausenRate.exponent_min\") · [The crossover at (1+√2)/2](lean/WitsenhausenRate/Exponent.lean#L59 \"WitsenhausenRate.theta3_lt_two_iff\") · [Cost bound of the three-level pair](lean/WitsenhausenRate/Three.lean#L101 \"WitsenhausenRate.gap_three\")\n\n[Guide](GUIDE.pdf) · [Research note](witsenhausen-cheap-control-rate.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `WitsenhausenRate`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1207,
+      "text": "Let $`X_0\\sim\\mathcal N(0,\\sigma^2)`$ with $`\\sigma>0`$ and $`N\\sim\\mathcal N(0,1)`$ be independent, and $`k>0`$. For measurable $`f,g:\\mathbb R\\to\\mathbb R`$ the cost of the two-stage problem, with first input $`f(X_0)-X_0`$ and second-stage estimate $`g`$ of $`f(X_0)`$ from $`f(X_0)+N`$, is\n\n```math\nJ(f,g)=k^2\\,\\mathbb E\\big[(f(X_0)-X_0)^2\\big]+\\mathbb E\\big[(f(X_0)-g(f(X_0)+N))^2\\big]\\in[0,\\infty].\n```\n\nLet $`J^\\star(k)=\\inf_{f,g}J(f,g)`$ and $`G^\\star(k)=\\sigma^2-J^\\star(k)/k^2`$. Zhu proved $`J^\\star(k)=\\sigma^2k^2+o(k^2)`$, so $`G^\\star(k)\\to0`$ as $`k\\downarrow0`$.\n\n**Theorem.** (i) For every $`\\sigma>0`$ and $`k>0`$, $`J^\\star(k)<\\infty`$ and $`G^\\star(k)\\ge\\sigma^2k^2/(1+k^2)`$. (ii) For every $`\\sigma>1/2`$ and $`\\varepsilon>0`$ there is $`k_0>0`$ with $`G^\\star(k)\\ge k^{\\theta_3(\\sigma)+\\varepsilon}`$ for $`0<k<k_0`$. Hence $`\\limsup_{k\\downarrow0}\\ln G^\\star(k)/\\ln k\\le2`$ for $`\\sigma>0`$, and $`\\le\\min(2,\\theta_3(\\sigma))`$ for $`\\sigma>1/2`$.\n\nPart (i) is the bound of Wu and Verdú, with the same affine controller. \"Rate\" is read as the power exponent $`\\lim\\ln G^\\star/\\ln k`$; the theorem bounds it from above, and $`\\theta_3(\\sigma)<2`$ exactly when $`\\sigma>(1+\\sqrt2)/2`$."
+    },
+    "The three-level construction": {
+      "level": 2,
+      "line": 19,
+      "chars": 1462,
+      "text": "- **Affine controllers.** With $`f(x)=cx`$ and $`g=0`$ the cost is $`(k^2(c-1)^2+c^2)\\sigma^2`$. The choice $`c=k^2/(1+k^2)`$ gives $`J^\\star(k)\\le\\sigma^2k^2/(1+k^2)`$, which is part (i).\n- **Three levels.** Let $`f_a`$ send $`x`$ to $`a`$, $`0`$ or $`-a`$ according as $`x\\ge a/2`$, $`|x|<a/2`$ or $`x\\le-a/2`$. Let $`g`$ decode with the thresholds $`\\pm z_0`$, $`0\\le z_0\\le a`$. Pointwise, the first-stage error saves at least $`2a`$ against $`x^2`$ whenever $`|x|\\ge a/2+1`$. The second-stage error is at most $`a^2`$ when $`|N|\\ge z_0`$ and at most $`4a^2`$ when $`|x|\\ge a/2`$ and $`|N|\\ge a-z_0`$.\n- **Gaussian tails.** With $`\\Pr(\\mathcal N(0,s^2)\\ge y)\\ge e^{-(y+s)^2/(2s^2)}/3`$ and $`\\Pr(|\\mathcal N(0,s^2)|\\ge y)\\le2e^{-y^2/(2s^2)}`$ one gets\n\n```math\nG^\\star(k)\\ \\ge\\ \\frac{2a}3\\,e^{-(a/2+1+\\sigma)^2/(2\\sigma^2)}-\\frac{2a^2e^{-z_0^2/2}+16a^2e^{-a^2/(8\\sigma^2)-(a-z_0)^2/2}}{k^2}.\n```\n\n- **Two scales.** Put $`k=e^{-r^2}`$, $`a=Ar`$ with $`A`$ slightly above $`16\\sigma^2/(4\\sigma^2-1)`$, and $`z_0=a(4\\sigma^2+1)/(8\\sigma^2)`$. The gain term decays like $`e^{-A^2r^2/(8\\sigma^2)}`$, while the loss term divided by $`k^2`$ decays faster. This gives $`G^\\star(k)\\ge k^{\\theta_3+\\varepsilon}`$ for all small $`k`$.\n\nFor $`\\sigma=2`$: $`\\theta_3(2)=128/225\\approx0.57`$, the threshold is $`a=Ar`$ with $`A`$ above $`64/15`$, and $`z_0=17a/32`$. So the gap is at least $`k^{0.57+\\varepsilon}`$ for small $`k`$, against $`k^2`$ from affine controllers."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 33,
+      "chars": 1121,
+      "text": "Lean proves both parts of the theorem, the exponent bounds, the crossover $`\\theta_3(\\sigma)<2\\iff\\sigma>(1+\\sqrt2)/2`$ and every lemma and the proposition of the note. Here $`J`$ is a lower Lebesgue integral and $`J^\\star`$ the infimum over measurable $`f,g`$. Zhu's leading-order result $`J^\\star(k)=\\sigma^2k^2+o(k^2)`$ and the bound of Wu and Verdú are cited, not formalized; the reading of Zhu's question and the attribution of part (i) to Wu and Verdú are ours. The exponent $`\\theta_3`$ comes from the three-level construction of the note and is not taken from Zhu.\n\n[Both parts of the theorem](lean/WitsenhausenRate/Main.lean#L92 \"WitsenhausenRate.main\") · [Exponent at most min(2, θ₃)](lean/WitsenhausenRate/Exponent.lean#L50 \"WitsenhausenRate.exponent_min\") · [The crossover at (1+√2)/2](lean/WitsenhausenRate/Exponent.lean#L59 \"WitsenhausenRate.theta3_lt_two_iff\") · [Cost bound of the three-level pair](lean/WitsenhausenRate/Three.lean#L101 \"WitsenhausenRate.gap_three\")\n\n[Guide](GUIDE.pdf) · [Research note](witsenhausen-cheap-control-rate.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 41,
+      "chars": 225,
+      "text": "The default Lake target is `WitsenhausenRate`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, conclusion",
+      "target": "https://arxiv.org/abs/2609.18992",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Both parts of the theorem",
+      "target": "lean/WitsenhausenRate/Main.lean#L92",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Exponent at most min(2, θ₃)",
+      "target": "lean/WitsenhausenRate/Exponent.lean#L50",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "The crossover at (1+√2)/2",
+      "target": "lean/WitsenhausenRate/Exponent.lean#L59",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Cost bound of the three-level pair",
+      "target": "lean/WitsenhausenRate/Three.lean#L101",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Research note",
+      "target": "witsenhausen-cheap-control-rate.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 39
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 39
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Both parts of the theorem",
+      "path": "lean/WitsenhausenRate/Main.lean",
+      "repo_path": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Main.lean",
+      "line": 92,
+      "symbol": "WitsenhausenRate.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Exponent at most min(2, θ₃)",
+      "path": "lean/WitsenhausenRate/Exponent.lean",
+      "repo_path": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Exponent.lean",
+      "line": 50,
+      "symbol": "WitsenhausenRate.exponent_min",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The crossover at (1+√2)/2",
+      "path": "lean/WitsenhausenRate/Exponent.lean",
+      "repo_path": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Exponent.lean",
+      "line": 59,
+      "symbol": "WitsenhausenRate.theta3_lt_two_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Cost bound of the three-level pair",
+      "path": "lean/WitsenhausenRate/Three.lean",
+      "repo_path": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Three.lean",
+      "line": 101,
+      "symbol": "WitsenhausenRate.gap_three",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2609.18992",
+        "base": "2609.18992",
+        "version": null,
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2609.18992",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle a one-sided case of Zhu's question on the second-order cheap-control rate in Witsenhausen's counterexample, the upper side of the exponent: for prior variance $`\\sigma^2`$ with $`\\sigma>1/2`$, the gap $`\\sigma^2-J^\\star(k)/k^2`$ is at least $`k^{\\theta_3(\\sigma)+\\varepsilon}`$ for all small $`k`$, where $`\\theta_3(\\sigma)=32\\sigma^2/(4\\sigma^2-1)^2`$, so its exponent is at most $`\\min(2,\\theta_3(\\sigma))`$.",
+      "line": 3,
+      "triggers": [
+        "counterexample",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "For measurable $`f,g:\\mathbb R\\to\\mathbb R`$ the cost of the two-stage problem, with first input $`f(X_0)-X_0`$ and second-stage estimate $`g`$ of $`f(X_0)`$ from $`f(X_0)+N`$, is",
+      "line": 7,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Pointwise, the first-stage error saves at least $`2a`$ against $`x^2`$ whenever $`|x|\\ge a/2+1`$.",
+      "line": 22,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Zhu's leading-order result $`J^\\star(k)=\\sigma^2k^2+o(k^2)`$ and the bound of Wu and Verdú are cited, not formalized; the reading of Zhu's question and the attribution of part (i) to Wu and Verdú are ours.",
+      "line": 35,
+      "triggers": [
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Zhu's leading-order result $`J^\\star(k)=\\sigma^2k^2+o(k^2)`$ and the bound of Wu and Verdú are cited, not formalized; the reading of Zhu's question and the attribution of part (i) to Wu and Verdú are ours.",
+      "line": 35
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/witsenhausen-cheap-control-rate/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/witsenhausen-cheap-control-rate/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/witsenhausen-cheap-control-rate/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/witsenhausen-cheap-control-rate/lean/lakefile.toml",
+        "format": "toml",
+        "package": "WitsenhausenRate",
+        "default_targets": [
+          "WitsenhausenRate"
+        ],
+        "lean_libs": [
+          "WitsenhausenRate"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "WitsenhausenRate"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 13,
+    "lean_lines": 987,
+    "lean_bytes": 45367,
+    "statement_files": 11,
+    "statement_file_paths": [
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Asymptotic.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Bounds.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Exponent.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/LeCam.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Main.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/MinForm.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Pointwise.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Sanity.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Tails.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Three.lean",
+      "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Thresholds.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 4967,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2609.18992"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "WitsenhausenRate.main",
+        "description": "Both parts of the theorem",
+        "path": "lean/WitsenhausenRate/Main.lean#L92",
+        "repo_path": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Main.lean",
+        "line": 92,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "WitsenhausenRate.exponent_min",
+        "description": "Exponent at most min(2, θ₃)",
+        "path": "lean/WitsenhausenRate/Exponent.lean#L50",
+        "repo_path": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Exponent.lean",
+        "line": 50,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "WitsenhausenRate.theta3_lt_two_iff",
+        "description": "The crossover at (1+√2)/2",
+        "path": "lean/WitsenhausenRate/Exponent.lean#L59",
+        "repo_path": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Exponent.lean",
+        "line": 59,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "WitsenhausenRate.gap_three",
+        "description": "Cost bound of the three-level pair",
+        "path": "lean/WitsenhausenRate/Three.lean#L101",
+        "repo_path": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Three.lean",
+        "line": 101,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/witsenhausen-cheap-control-rate/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Is there a matching upper bound on $`G^\\star`$ that gives the other side of the exponent?"
+    ],
+    "open_sources": [
+      "problems/witsenhausen-cheap-control-rate/witsenhausen-cheap-control-rate.pdf#page=1"
+    ],
+    "question_source": "problems/witsenhausen-cheap-control-rate/README.md",
+    "idea_source": "problems/witsenhausen-cheap-control-rate/README.md#the-three-level-construction",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "Q. Zhu",
+        "label": "Cheap-control rate · Conclusion",
+        "url": "https://arxiv.org/abs/2609.18992"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

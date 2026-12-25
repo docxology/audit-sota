@@ -1,0 +1,532 @@
+{
+  "id": "exact-query-unbalance-four",
+  "title": "Exact quantum query complexity of EXACT with gap four",
+  "field_index": 6,
+  "field": "Quantum information and computation",
+  "summary": "For $`k+4\\le n`$, deciding exactly whether a Boolean string has $`k`$ or $`k+4`$ ones requires $`\\max\\{n-k,k+4\\}-1`$ quantum queries. An eight-variable rational subroutine and an explicit recursion envelope attain the bound.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/exact-query-unbalance-four/",
+  "paths": {
+    "readme": "problems/exact-query-unbalance-four/README.md",
+    "research_pdf": "problems/exact-query-unbalance-four/exact-query-unbalance-four.pdf",
+    "guide_pdf": "problems/exact-query-unbalance-four/GUIDE.pdf",
+    "lean_dir": "problems/exact-query-unbalance-four/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/exact-query-unbalance-four/README.md",
+      "exists": true,
+      "bytes": 7063,
+      "sha256": "27327292cb8471ef909904691ca3266d9770725374f481ffc4e2b09f6f435b55",
+      "git_blob_sha": "30348ba9939089c4b4497a1bc0d9819b7da5c20e"
+    },
+    "research_pdf": {
+      "path": "problems/exact-query-unbalance-four/exact-query-unbalance-four.pdf",
+      "exists": true,
+      "bytes": 343041,
+      "sha256": "97d5ca010586ca20189b812170e7c7359823a0adf8bd9f93e5c3c381d74ff04e",
+      "git_blob_sha": "a5758cef7eaeae6dab96c8aa0f0a6a12817c00b1"
+    },
+    "guide_pdf": {
+      "path": "problems/exact-query-unbalance-four/GUIDE.pdf",
+      "exists": true,
+      "bytes": 98593,
+      "sha256": "d7cfa08f4dda8672663a7ca72cfc6a8cb0a67ec9eeaec4a97bb71df95629202d",
+      "git_blob_sha": "22ed26e53d95227215aa63aa5ada81bd69006192"
+    },
+    "lean_dir": {
+      "path": "problems/exact-query-unbalance-four/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# Exact quantum query complexity of EXACT with gap four\n\nWe settle the case $`l-k=4`$ of the conjecture of Ambainis, Iraids and Nagaj on the exact quantum query complexity of $`\\mathrm{EXACT}^n_{k,l}`$, the symmetric Boolean function that is $`1`$ exactly when the input has $`k`$ or $`l`$ ones: for all $`n`$ and $`k`$ with $`k+4\\le n`$, $`Q_E(\\mathrm{EXACT}^n_{k,k+4})=\\max\\{n-k,k+4\\}-1`$. Their Conjecture 1 reads: \"If $`d\\ge2`$, then $`Q_E(\\mathrm{EXACT}^n_{k,l})=\\max\\{n-k,l\\}-1`$\", with $`d=l-k`$ [Source paper, Conjecture 1](https://arxiv.org/abs/1608.02374v2); they prove it for $`d\\in\\{2,3\\}`$, the lower bound for every $`d`$, and the upper bound $`\\max\\{n-k,l\\}+1`$ for $`d\\ge4`$. For $`d\\ge4`$, Yao and Ye proved the cases $`k=0`$ and $`(k,l)=(1,n-1)`$ ([Theorem 2](https://arxiv.org/abs/2303.10935v5)), the case $`l=n`$ follows from $`k=0`$ by taking complements of the input, and an anonymous note gives rational certificates for nine triples with $`n\\le9`$; no other infinite family with $`d\\ge4`$ was found in a search of 24 November 2026.\n\n## Result\n\nAn exact quantum query algorithm, in the model of Ambainis, Iraids and Nagaj, works on a query register with basis $`0,1,\\dots,n`$ and a finite workspace. The oracle of the input $`x\\in\\{0,1\\}^n`$ multiplies the basis states with query index $`i\\ge1`$ by $`(-1)^{x_i}`$ and fixes those with index $`0`$. With $`T`$ queries the algorithm applies $`U_TO_xU_{T-1}\\cdots O_xU_0`$ to a fixed basis state, where the unitaries $`U_t`$ do not depend on $`x`$, and labels the basis states by outputs; it computes $`f`$ exactly if for every $`x`$ every basis state with nonzero final amplitude carries the label $`f(x)`$. $`Q_E(f)`$ is the least such $`T`$.\n\n**Theorem 1.** For all $`n`$ and $`k`$ with $`k+4\\le n`$,\n\n```math\nQ_E\\bigl(\\mathrm{EXACT}^n_{k,k+4}\\bigr)=\\max\\{n-k,\\,k+4\\}-1 .\n```\n\nBoth directions are proved: an algorithm with this number of queries, and no algorithm with fewer. The gaps $`d\\ge5`$ are not treated.\n\n## How the proof works\n\n- **Kernels instead of unitaries.** A kernel on inputs, a function $`K(x,y)`$, is solved with $`0`$ queries if it is a Gram kernel $`\\sum_wv_w(x)v_w(y)`$ that vanishes between inputs with different values of $`f`$, and with $`T+1`$ queries if $`K=M_0+\\sum_iM_i`$ with Gram kernels $`M_i`$ such that $`M_0+\\sum_ix_iy_iM_i`$ is solved with $`T`$ queries (here $`x_i=\\pm1`$ are the signs of the bits). If the constant kernel $`1`$ is solved with $`T`$ queries, there is an exact algorithm with $`T`$ queries: families of vectors with the same Gram matrix are exchanged by a unitary.\n- **Nested kernels and one query step.** For symmetric functions the kernels are nested: a polynomial in the sums $`s_A(x)=\\sum_{i\\in A}x_i`$, plus terms $`\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ times a nested kernel on the remaining variables. One query step is given by levels of weighted pairs of functions $`(u,v)`$; the identity $`m\\sum_{l}x_ly_l=s(x)s(y)+\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ turns such a level into an explicit change of the nested kernel.\n- **The recursion of Ambainis, Iraids and Nagaj.** Pad the input to $`m`$ variables so that $`f=1`$ exactly when the sum of all signs is $`\\pm4`$. A property $`R(m,\\gamma,T)`$ of the kernel $`ss'+\\gamma\\cdot(\\dots)`$ passes from $`m-2`$ to $`m`$ variables at the cost of one query, with $`\\gamma`$ replaced by $`\\gamma'=\\bigl(m^2(m-2)^2\\gamma/(1-\\gamma)+256\\bigr)/(m^2-16)^2`$, as long as $`\\gamma\\lt 1`$; and a property $`U(m,T)`$ of the constant kernel follows with one more query.\n- **The starting subroutine.** The new part is $`R(4,0,2)`$, $`R(6,0,3)`$ and $`R(8,0,4)`$, given by explicit positive definite rational $`2\\times2`$ matrices on pairs of polynomial functions of $`s`$. Their correctness is a set of polynomial identities in $`s,s'`$ and a check that the final kernel vanishes between the sums $`\\pm4`$ and the others.\n- **The recursion never stops.** Starting from $`\\gamma_8=0`$, the values $`\\gamma_m`$ stay below $`0.055`$ for $`m\\le22`$, and from $`m=24`$ on $`\\gamma_{m-2}\\le2/(m+16)`$ implies $`\\gamma_m\\le2/(m+18)`$, a polynomial inequality in $`m`$. So $`R(m,\\gamma_m,m/2)`$ for every even $`m\\ge8`$ and $`U(m,m/2+1)`$ for every even $`m\\ge4`$, which with padding to $`2(n-k-2)`$ or $`2(k+2)`$ variables gives the upper bound.\n- **Lower bound.** Amplitudes after $`T`$ queries are polynomials of degree at most $`T`$ in the bits; on inputs $`z_B`$ indexed by subsets of a set $`C`$ of variables, an alternating sum with weights $`|B|-4`$ kills every monomial that misses two variables of $`C`$. Fixing $`k`$ ones, or flipping $`k+4`$ ones, gives $`n-k-1`$ and $`k+3`$.\n\nFor $`n=8`$, $`k=2`$, $`l=6`$ no padding is needed: the sum of the eight signs is $`8-2|x|`$, which is $`\\pm4`$ exactly when $`|x|\\in\\{2,6\\}`$. The starting subroutine $`R(8,0,4)`$ and the main routine of the recursion give $`U(8,5)`$, an algorithm with $`5`$ queries, and the lower bound gives $`\\max\\{6,6\\}-1=5`$.\n\n## Formal verification\n\nLean proves Theorem 1 in the model above, with unitaries on the query register times an arbitrary finite workspace and with $`Q_E`$ as the least number of queries; it proves the realization of solved kernels by algorithms, the query step, the recursion, the three starting subroutines with their rational matrices and polynomial identities, the bounds on $`\\gamma_m`$ for all even $`m`$, and the lower bound. Reading of the source: the properties $`R`$ and $`U`$ are the states of the subroutine and of the main routine of Ambainis, Iraids and Nagaj, where the steps are unitary matrices; the recursion is their Lemma 4 for $`d=4`$ and their Lemma 5, the padding is their Lemma 3, and the lower bound is their Theorem 5; and the record of the literature search of 24 November 2026. Cited from the literature: the definition and Conjecture 1 of Ambainis, Iraids and Nagaj with their Theorems 2, 3 and 5; Theorem 2 of Yao and Ye; the nine certificates of the anonymous note. Cited, not read: the semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy, of which solved kernels are the primal side, as quoted in Lemma 1 of the anonymous note. Argued in the note: the case $`l=n`$ from the case $`k=0`$ of Yao and Ye, by taking complements of the input.\n\n[Exact query complexity of EXACT with gap four](lean/ExactUnbalance/Main.lean#L77 \"ExactUnbalance.main\") · [Starting subroutine on eight variables](lean/ExactUnbalance/Base.lean#L360 \"ExactUnbalance.R_eight\") · [The recursion can be continued for ever](lean/ExactUnbalance/Chain.lean#L101 \"ExactUnbalance.R_chain\") · [Lower bound by an alternating sum](lean/ExactUnbalance/Lower.lean#L137 \"ExactUnbalance.lower_bound\")\n\n[Guide](GUIDE.pdf) · [Research note](exact-query-unbalance-four.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ExactUnbalance`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7057,
+  "readme_lines": 44,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Exact quantum query complexity of EXACT with gap four",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 17
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 28
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 36
+    }
+  ],
+  "sections": {
+    "Exact quantum query complexity of EXACT with gap four": {
+      "level": 1,
+      "line": 1,
+      "chars": 6999,
+      "text": "We settle the case $`l-k=4`$ of the conjecture of Ambainis, Iraids and Nagaj on the exact quantum query complexity of $`\\mathrm{EXACT}^n_{k,l}`$, the symmetric Boolean function that is $`1`$ exactly when the input has $`k`$ or $`l`$ ones: for all $`n`$ and $`k`$ with $`k+4\\le n`$, $`Q_E(\\mathrm{EXACT}^n_{k,k+4})=\\max\\{n-k,k+4\\}-1`$. Their Conjecture 1 reads: \"If $`d\\ge2`$, then $`Q_E(\\mathrm{EXACT}^n_{k,l})=\\max\\{n-k,l\\}-1`$\", with $`d=l-k`$ [Source paper, Conjecture 1](https://arxiv.org/abs/1608.02374v2); they prove it for $`d\\in\\{2,3\\}`$, the lower bound for every $`d`$, and the upper bound $`\\max\\{n-k,l\\}+1`$ for $`d\\ge4`$. For $`d\\ge4`$, Yao and Ye proved the cases $`k=0`$ and $`(k,l)=(1,n-1)`$ ([Theorem 2](https://arxiv.org/abs/2303.10935v5)), the case $`l=n`$ follows from $`k=0`$ by taking complements of the input, and an anonymous note gives rational certificates for nine triples with $`n\\le9`$; no other infinite family with $`d\\ge4`$ was found in a search of 24 November 2026.\n\n## Result\n\nAn exact quantum query algorithm, in the model of Ambainis, Iraids and Nagaj, works on a query register with basis $`0,1,\\dots,n`$ and a finite workspace. The oracle of the input $`x\\in\\{0,1\\}^n`$ multiplies the basis states with query index $`i\\ge1`$ by $`(-1)^{x_i}`$ and fixes those with index $`0`$. With $`T`$ queries the algorithm applies $`U_TO_xU_{T-1}\\cdots O_xU_0`$ to a fixed basis state, where the unitaries $`U_t`$ do not depend on $`x`$, and labels the basis states by outputs; it computes $`f`$ exactly if for every $`x`$ every basis state with nonzero final amplitude carries the label $`f(x)`$. $`Q_E(f)`$ is the least such $`T`$.\n\n**Theorem 1.** For all $`n`$ and $`k`$ with $`k+4\\le n`$,\n\n```math\nQ_E\\bigl(\\mathrm{EXACT}^n_{k,k+4}\\bigr)=\\max\\{n-k,\\,k+4\\}-1 .\n```\n\nBoth directions are proved: an algorithm with this number of queries, and no algorithm with fewer. The gaps $`d\\ge5`$ are not treated.\n\n## How the proof works\n\n- **Kernels instead of unitaries.** A kernel on inputs, a function $`K(x,y)`$, is solved with $`0`$ queries if it is a Gram kernel $`\\sum_wv_w(x)v_w(y)`$ that vanishes between inputs with different values of $`f`$, and with $`T+1`$ queries if $`K=M_0+\\sum_iM_i`$ with Gram kernels $`M_i`$ such that $`M_0+\\sum_ix_iy_iM_i`$ is solved with $`T`$ queries (here $`x_i=\\pm1`$ are the signs of the bits). If the constant kernel $`1`$ is solved with $`T`$ queries, there is an exact algorithm with $`T`$ queries: families of vectors with the same Gram matrix are exchanged by a unitary.\n- **Nested kernels and one query step.** For symmetric functions the kernels are nested: a polynomial in the sums $`s_A(x)=\\sum_{i\\in A}x_i`$, plus terms $`\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ times a nested kernel on the remaining variables. One query step is given by levels of weighted pairs of functions $`(u,v)`$; the identity $`m\\sum_{l}x_ly_l=s(x)s(y)+\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ turns such a level into an explicit change of the nested kernel.\n- **The recursion of Ambainis, Iraids and Nagaj.** Pad the input to $`m`$ variables so that $`f=1`$ exactly when the sum of all signs is $`\\pm4`$. A property $`R(m,\\gamma,T)`$ of the kernel $`ss'+\\gamma\\cdot(\\dots)`$ passes from $`m-2`$ to $`m`$ variables at the cost of one query, with $`\\gamma`$ replaced by $`\\gamma'=\\bigl(m^2(m-2)^2\\gamma/(1-\\gamma)+256\\bigr)/(m^2-16)^2`$, as long as $`\\gamma\\lt 1`$; and a property $`U(m,T)`$ of the constant kernel follows with one more query.\n- **The starting subroutine.** The new part is $`R(4,0,2)`$, $`R(6,0,3)`$ and $`R(8,0,4)`$, given by explicit positive definite rational $`2\\times2`$ matrices on pairs of polynomial functions of $`s`$. Their correctness is a set of polynomial identities in $`s,s'`$ and a check that the final kernel vanishes between the sums $`\\pm4`$ and the others.\n- **The recursion never stops.** Starting from $`\\gamma_8=0`$, the values $`\\gamma_m`$ stay below $`0.055`$ for $`m\\le22`$, and from $`m=24`$ on $`\\gamma_{m-2}\\le2/(m+16)`$ implies $`\\gamma_m\\le2/(m+18)`$, a polynomial inequality in $`m`$. So $`R(m,\\gamma_m,m/2)`$ for every even $`m\\ge8`$ and $`U(m,m/2+1)`$ for every even $`m\\ge4`$, which with padding to $`2(n-k-2)`$ or $`2(k+2)`$ variables gives the upper bound.\n- **Lower bound.** Amplitudes after $`T`$ queries are polynomials of degree at most $`T`$ in the bits; on inputs $`z_B`$ indexed by subsets of a set $`C`$ of variables, an alternating sum with weights $`|B|-4`$ kills every monomial that misses two variables of $`C`$. Fixing $`k`$ ones, or flipping $`k+4`$ ones, gives $`n-k-1`$ and $`k+3`$.\n\nFor $`n=8`$, $`k=2`$, $`l=6`$ no padding is needed: the sum of the eight signs is $`8-2|x|`$, which is $`\\pm4`$ exactly when $`|x|\\in\\{2,6\\}`$. The starting subroutine $`R(8,0,4)`$ and the main routine of the recursion give $`U(8,5)`$, an algorithm with $`5`$ queries, and the lower bound gives $`\\max\\{6,6\\}-1=5`$.\n\n## Formal verification\n\nLean proves Theorem 1 in the model above, with unitaries on the query register times an arbitrary finite workspace and with $`Q_E`$ as the least number of queries; it proves the realization of solved kernels by algorithms, the query step, the recursion, the three starting subroutines with their rational matrices and polynomial identities, the bounds on $`\\gamma_m`$ for all even $`m`$, and the lower bound. Reading of the source: the properties $`R`$ and $`U`$ are the states of the subroutine and of the main routine of Ambainis, Iraids and Nagaj, where the steps are unitary matrices; the recursion is their Lemma 4 for $`d=4`$ and their Lemma 5, the padding is their Lemma 3, and the lower bound is their Theorem 5; and the record of the literature search of 24 November 2026. Cited from the literature: the definition and Conjecture 1 of Ambainis, Iraids and Nagaj with their Theorems 2, 3 and 5; Theorem 2 of Yao and Ye; the nine certificates of the anonymous note. Cited, not read: the semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy, of which solved kernels are the primal side, as quoted in Lemma 1 of the anonymous note. Argued in the note: the case $`l=n`$ from the case $`k=0`$ of Yao and Ye, by taking complements of the input.\n\n[Exact query complexity of EXACT with gap four](lean/ExactUnbalance/Main.lean#L77 \"ExactUnbalance.main\") · [Starting subroutine on eight variables](lean/ExactUnbalance/Base.lean#L360 \"ExactUnbalance.R_eight\") · [The recursion can be continued for ever](lean/ExactUnbalance/Chain.lean#L101 \"ExactUnbalance.R_chain\") · [Lower bound by an alternating sum](lean/ExactUnbalance/Lower.lean#L137 \"ExactUnbalance.lower_bound\")\n\n[Guide](GUIDE.pdf) · [Research note](exact-query-unbalance-four.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ExactUnbalance`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 917,
+      "text": "An exact quantum query algorithm, in the model of Ambainis, Iraids and Nagaj, works on a query register with basis $`0,1,\\dots,n`$ and a finite workspace. The oracle of the input $`x\\in\\{0,1\\}^n`$ multiplies the basis states with query index $`i\\ge1`$ by $`(-1)^{x_i}`$ and fixes those with index $`0`$. With $`T`$ queries the algorithm applies $`U_TO_xU_{T-1}\\cdots O_xU_0`$ to a fixed basis state, where the unitaries $`U_t`$ do not depend on $`x`$, and labels the basis states by outputs; it computes $`f`$ exactly if for every $`x`$ every basis state with nonzero final amplitude carries the label $`f(x)`$. $`Q_E(f)`$ is the least such $`T`$.\n\n**Theorem 1.** For all $`n`$ and $`k`$ with $`k+4\\le n`$,\n\n```math\nQ_E\\bigl(\\mathrm{EXACT}^n_{k,k+4}\\bigr)=\\max\\{n-k,\\,k+4\\}-1 .\n```\n\nBoth directions are proved: an algorithm with this number of queries, and no algorithm with fewer. The gaps $`d\\ge5`$ are not treated."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 17,
+      "chars": 2953,
+      "text": "- **Kernels instead of unitaries.** A kernel on inputs, a function $`K(x,y)`$, is solved with $`0`$ queries if it is a Gram kernel $`\\sum_wv_w(x)v_w(y)`$ that vanishes between inputs with different values of $`f`$, and with $`T+1`$ queries if $`K=M_0+\\sum_iM_i`$ with Gram kernels $`M_i`$ such that $`M_0+\\sum_ix_iy_iM_i`$ is solved with $`T`$ queries (here $`x_i=\\pm1`$ are the signs of the bits). If the constant kernel $`1`$ is solved with $`T`$ queries, there is an exact algorithm with $`T`$ queries: families of vectors with the same Gram matrix are exchanged by a unitary.\n- **Nested kernels and one query step.** For symmetric functions the kernels are nested: a polynomial in the sums $`s_A(x)=\\sum_{i\\in A}x_i`$, plus terms $`\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ times a nested kernel on the remaining variables. One query step is given by levels of weighted pairs of functions $`(u,v)`$; the identity $`m\\sum_{l}x_ly_l=s(x)s(y)+\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ turns such a level into an explicit change of the nested kernel.\n- **The recursion of Ambainis, Iraids and Nagaj.** Pad the input to $`m`$ variables so that $`f=1`$ exactly when the sum of all signs is $`\\pm4`$. A property $`R(m,\\gamma,T)`$ of the kernel $`ss'+\\gamma\\cdot(\\dots)`$ passes from $`m-2`$ to $`m`$ variables at the cost of one query, with $`\\gamma`$ replaced by $`\\gamma'=\\bigl(m^2(m-2)^2\\gamma/(1-\\gamma)+256\\bigr)/(m^2-16)^2`$, as long as $`\\gamma\\lt 1`$; and a property $`U(m,T)`$ of the constant kernel follows with one more query.\n- **The starting subroutine.** The new part is $`R(4,0,2)`$, $`R(6,0,3)`$ and $`R(8,0,4)`$, given by explicit positive definite rational $`2\\times2`$ matrices on pairs of polynomial functions of $`s`$. Their correctness is a set of polynomial identities in $`s,s'`$ and a check that the final kernel vanishes between the sums $`\\pm4`$ and the others.\n- **The recursion never stops.** Starting from $`\\gamma_8=0`$, the values $`\\gamma_m`$ stay below $`0.055`$ for $`m\\le22`$, and from $`m=24`$ on $`\\gamma_{m-2}\\le2/(m+16)`$ implies $`\\gamma_m\\le2/(m+18)`$, a polynomial inequality in $`m`$. So $`R(m,\\gamma_m,m/2)`$ for every even $`m\\ge8`$ and $`U(m,m/2+1)`$ for every even $`m\\ge4`$, which with padding to $`2(n-k-2)`$ or $`2(k+2)`$ variables gives the upper bound.\n- **Lower bound.** Amplitudes after $`T`$ queries are polynomials of degree at most $`T`$ in the bits; on inputs $`z_B`$ indexed by subsets of a set $`C`$ of variables, an alternating sum with weights $`|B|-4`$ kills every monomial that misses two variables of $`C`$. Fixing $`k`$ ones, or flipping $`k+4`$ ones, gives $`n-k-1`$ and $`k+3`$.\n\nFor $`n=8`$, $`k=2`$, $`l=6`$ no padding is needed: the sum of the eight signs is $`8-2|x|`$, which is $`\\pm4`$ exactly when $`|x|\\in\\{2,6\\}`$. The starting subroutine $`R(8,0,4)`$ and the main routine of the recursion give $`U(8,5)`$, an algorithm with $`5`$ queries, and the lower bound gives $`\\max\\{6,6\\}-1=5`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 28,
+      "chars": 1831,
+      "text": "Lean proves Theorem 1 in the model above, with unitaries on the query register times an arbitrary finite workspace and with $`Q_E`$ as the least number of queries; it proves the realization of solved kernels by algorithms, the query step, the recursion, the three starting subroutines with their rational matrices and polynomial identities, the bounds on $`\\gamma_m`$ for all even $`m`$, and the lower bound. Reading of the source: the properties $`R`$ and $`U`$ are the states of the subroutine and of the main routine of Ambainis, Iraids and Nagaj, where the steps are unitary matrices; the recursion is their Lemma 4 for $`d=4`$ and their Lemma 5, the padding is their Lemma 3, and the lower bound is their Theorem 5; and the record of the literature search of 24 November 2026. Cited from the literature: the definition and Conjecture 1 of Ambainis, Iraids and Nagaj with their Theorems 2, 3 and 5; Theorem 2 of Yao and Ye; the nine certificates of the anonymous note. Cited, not read: the semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy, of which solved kernels are the primal side, as quoted in Lemma 1 of the anonymous note. Argued in the note: the case $`l=n`$ from the case $`k=0`$ of Yao and Ye, by taking complements of the input.\n\n[Exact query complexity of EXACT with gap four](lean/ExactUnbalance/Main.lean#L77 \"ExactUnbalance.main\") · [Starting subroutine on eight variables](lean/ExactUnbalance/Base.lean#L360 \"ExactUnbalance.R_eight\") · [The recursion can be continued for ever](lean/ExactUnbalance/Chain.lean#L101 \"ExactUnbalance.R_chain\") · [Lower bound by an alternating sum](lean/ExactUnbalance/Lower.lean#L137 \"ExactUnbalance.lower_bound\")\n\n[Guide](GUIDE.pdf) · [Research note](exact-query-unbalance-four.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 36,
+      "chars": 223,
+      "text": "The default Lake target is `ExactUnbalance`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Conjecture 1",
+      "target": "https://arxiv.org/abs/1608.02374v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Theorem 2",
+      "target": "https://arxiv.org/abs/2303.10935v5",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Exact query complexity of EXACT with gap four",
+      "target": "lean/ExactUnbalance/Main.lean#L77",
+      "kind": "declaration",
+      "line": 32
+    },
+    {
+      "text": "Starting subroutine on eight variables",
+      "target": "lean/ExactUnbalance/Base.lean#L360",
+      "kind": "declaration",
+      "line": 32
+    },
+    {
+      "text": "The recursion can be continued for ever",
+      "target": "lean/ExactUnbalance/Chain.lean#L101",
+      "kind": "declaration",
+      "line": 32
+    },
+    {
+      "text": "Lower bound by an alternating sum",
+      "target": "lean/ExactUnbalance/Lower.lean#L137",
+      "kind": "declaration",
+      "line": 32
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 34
+    },
+    {
+      "text": "Research note",
+      "target": "exact-query-unbalance-four.pdf",
+      "kind": "pdf",
+      "line": 34
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 34
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 34
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exact query complexity of EXACT with gap four",
+      "path": "lean/ExactUnbalance/Main.lean",
+      "repo_path": "problems/exact-query-unbalance-four/lean/ExactUnbalance/Main.lean",
+      "line": 77,
+      "symbol": "ExactUnbalance.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Starting subroutine on eight variables",
+      "path": "lean/ExactUnbalance/Base.lean",
+      "repo_path": "problems/exact-query-unbalance-four/lean/ExactUnbalance/Base.lean",
+      "line": 360,
+      "symbol": "ExactUnbalance.R_eight",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The recursion can be continued for ever",
+      "path": "lean/ExactUnbalance/Chain.lean",
+      "repo_path": "problems/exact-query-unbalance-four/lean/ExactUnbalance/Chain.lean",
+      "line": 101,
+      "symbol": "ExactUnbalance.R_chain",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Lower bound by an alternating sum",
+      "path": "lean/ExactUnbalance/Lower.lean",
+      "repo_path": "problems/exact-query-unbalance-four/lean/ExactUnbalance/Lower.lean",
+      "line": 137,
+      "symbol": "ExactUnbalance.lower_bound",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1608.02374v2",
+        "base": "1608.02374",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "2303.10935v5",
+        "base": "2303.10935",
+        "version": "v5",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1608.02374v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2303.10935v5",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Yao and Ye",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2303.10935v5"
+    },
+    {
+      "text": "Conjecture 1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1608.02374v2"
+    },
+    {
+      "text": "Theorem 2",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2303.10935v5"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case $`l-k=4`$ of the conjecture of Ambainis, Iraids and Nagaj on the exact quantum query complexity of $`\\mathrm{EXACT}^n_{k,l}`$, the symmetric Boolean function that is $`1`$ exactly when the input has $`k`$ or $`l`$ ones: for all $`n`$ and $`k`$ with $`k+4\\le n`$, $`Q_E(\\mathrm{EXACT}^n_{k,k+4})=\\max\\{n-k,k+4\\}-1`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "Their Conjecture 1 reads: \"If $`d\\ge2`$, then $`Q_E(\\mathrm{EXACT}^n_{k,l})=\\max\\{n-k,l\\}-1`$\", with $`d=l-k`$ [Source paper, Conjecture 1](https://arxiv.org/abs/1608.02374v2); they prove it for $`d\\in\\{2,3\\}`$, the lower bound for every $`d`$, and the upper bound $`\\max\\{n-k,l\\}+1`$ for $`d\\ge4`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "A property $`R(m,\\gamma,T)`$ of the kernel $`ss'+\\gamma\\cdot(\\dots)`$ passes from $`m-2`$ to $`m`$ variables at the cost of one query, with $`\\gamma`$ replaced by $`\\gamma'=\\bigl(m^2(m-2)^2\\gamma/(1-\\gamma)+256\\bigr)/(m^2-16)^2`$, as long as $`\\gamma\\lt 1`$; and a property $`U(m,T)`$ of the constant kernel follows with one more query.\n- **The starting subroutine.** The new part is $`R(4,0,2)`$, $`R(6,0,3)`$ and $`R(8,0,4)`$, given by explicit positive definite rational $`2\\times2`$ matrices on pairs of polynomial functions of $`s`$.",
+      "line": 21,
+      "triggers": [
+        "new"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature: the definition and Conjecture 1 of Ambainis, Iraids and Nagaj with their Theorems 2, 3 and 5; Theorem 2 of Yao and Ye; the nine certificates of the anonymous note.",
+      "line": 30,
+      "triggers": [
+        "conjecture",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: the semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy, of which solved kernels are the primal side, as quoted in Lemma 1 of the anonymous note.",
+      "line": 30,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/exact-query-unbalance-four/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/exact-query-unbalance-four/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/exact-query-unbalance-four/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/exact-query-unbalance-four/lean/lakefile.toml",
+        "format": "toml",
+        "package": "ExactUnbalance",
+        "default_targets": [
+          "ExactUnbalance"
+        ],
+        "lean_libs": [
+          "ExactUnbalance"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ExactUnbalance"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 2007,
+    "lean_bytes": 84519,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/exact-query-unbalance-four/lean/ExactUnbalance/Base.lean",
+      "problems/exact-query-unbalance-four/lean/ExactUnbalance/Chain.lean",
+      "problems/exact-query-unbalance-four/lean/ExactUnbalance/Family.lean",
+      "problems/exact-query-unbalance-four/lean/ExactUnbalance/Lower.lean",
+      "problems/exact-query-unbalance-four/lean/ExactUnbalance/Main.lean",
+      "problems/exact-query-unbalance-four/lean/ExactUnbalance/Nested.lean",
+      "problems/exact-query-unbalance-four/lean/ExactUnbalance/Realize.lean",
+      "problems/exact-query-unbalance-four/lean/ExactUnbalance/Sanity.lean",
+      "problems/exact-query-unbalance-four/lean/ExactUnbalance/Solv.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6756,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/1608.02374v2",
+      "https://arxiv.org/abs/2303.10935v5"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "ExactUnbalance.main",
+        "description": "Exact query complexity of EXACT with gap four",
+        "path": "lean/ExactUnbalance/Main.lean#L77",
+        "repo_path": "problems/exact-query-unbalance-four/lean/ExactUnbalance/Main.lean",
+        "line": 77,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactUnbalance.R_eight",
+        "description": "Starting subroutine on eight variables",
+        "path": "lean/ExactUnbalance/Base.lean#L360",
+        "repo_path": "problems/exact-query-unbalance-four/lean/ExactUnbalance/Base.lean",
+        "line": 360,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactUnbalance.R_chain",
+        "description": "The recursion can be continued for ever",
+        "path": "lean/ExactUnbalance/Chain.lean#L101",
+        "repo_path": "problems/exact-query-unbalance-four/lean/ExactUnbalance/Chain.lean",
+        "line": 101,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactUnbalance.lower_bound",
+        "description": "Lower bound by an alternating sum",
+        "path": "lean/ExactUnbalance/Lower.lean#L137",
+        "repo_path": "problems/exact-query-unbalance-four/lean/ExactUnbalance/Lower.lean",
+        "line": 137,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/exact-query-unbalance-four/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/exact-query-unbalance-four/README.md",
+    "idea_source": "problems/exact-query-unbalance-four/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Ambainis",
+        "label": "EXACT query complexity · Conjecture 1",
+        "url": "https://arxiv.org/abs/1608.02374v2"
+      },
+      {
+        "author": "D. Nagaj",
+        "label": "EXACT query complexity · Conjecture 1",
+        "url": "https://arxiv.org/abs/1608.02374v2"
+      },
+      {
+        "author": "J. Iraids",
+        "label": "EXACT query complexity · Conjecture 1",
+        "url": "https://arxiv.org/abs/1608.02374v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "exact-query-all-gaps",
+        "b": "exact-query-unbalance-four",
+        "other": "exact-query-all-gaps",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-unbalance-five",
+        "b": "exact-query-unbalance-four",
+        "other": "exact-query-unbalance-five",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-unbalance-eight",
+        "b": "exact-query-unbalance-four",
+        "other": "exact-query-unbalance-eight",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-unbalance-four",
+        "b": "exact-query-unbalance-seven",
+        "other": "exact-query-unbalance-seven",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-unbalance-four",
+        "b": "exact-query-unbalance-six",
+        "other": "exact-query-unbalance-six",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

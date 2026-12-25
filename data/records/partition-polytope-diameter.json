@@ -1,0 +1,527 @@
+{
+  "id": "partition-polytope-diameter",
+  "title": "The diameter of partition polytopes: coefficient 4/3 up to an arbitrarily small excess",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "For each $`\\varepsilon\\gt 0`$ a constant $`c(\\varepsilon)`$ gives a diameter bound of $`(4/3+\\varepsilon)\\kappa_1+c(\\varepsilon)`$ for every partition polytope with largest cluster size $`\\kappa_1`$. The bound also holds pairwise with the maximum out-degree of the difference graph in place of $`\\kappa_1`$, giving the asymptotic upper coefficient in Borgwardt et al.’s question.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/partition-polytope-diameter/",
+  "paths": {
+    "readme": "problems/partition-polytope-diameter/README.md",
+    "research_pdf": "problems/partition-polytope-diameter/partition-polytope-diameter.pdf",
+    "guide_pdf": "problems/partition-polytope-diameter/GUIDE.pdf",
+    "lean_dir": "problems/partition-polytope-diameter/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/partition-polytope-diameter/README.md",
+      "exists": true,
+      "bytes": 7307,
+      "sha256": "3628ededde519a5eac5a9fe753946ac33e555281a3c4325e9b1532b6ce08ccc2",
+      "git_blob_sha": "cf06117c8ce2590452e689441e2e05d528899591"
+    },
+    "research_pdf": {
+      "path": "problems/partition-polytope-diameter/partition-polytope-diameter.pdf",
+      "exists": true,
+      "bytes": 439624,
+      "sha256": "d1b98cad15820fb1a859d79c130637da1c7243984b91992f7d3938334710d69b",
+      "git_blob_sha": "0038f62bde8ee68ad8f428093e484ce9e6637af7"
+    },
+    "guide_pdf": {
+      "path": "problems/partition-polytope-diameter/GUIDE.pdf",
+      "exists": true,
+      "bytes": 101689,
+      "sha256": "4309cfc11b8ddee972c235720263cee9e01bcc7b203572779c052088453b53d8",
+      "git_blob_sha": "96edf42438ce9c9933bb51d1d4debf7a34899556"
+    },
+    "lean_dir": {
+      "path": "problems/partition-polytope-diameter/lean",
+      "exists": true,
+      "entries": 31
+    }
+  },
+  "readme_text": "# The diameter of partition polytopes: coefficient 4/3 up to an arbitrarily small excess\n\nWe prove a precise form, stated by us, of the conjecture of Borgwardt, Dvořák, Frederickson, Nix and Yoo on the diameter of partition polytopes, with the coefficient $`4/3`$ up to an arbitrarily small excess: for every $`\\varepsilon\\gt 0`$ there is a constant $`c(\\varepsilon)`$ such that every partition polytope whose largest cluster has size $`\\kappa_1`$ has diameter at most $`(4/3+\\varepsilon)\\kappa_1+c(\\varepsilon)`$, for every number of clusters and all cluster sizes. Their Conjecture 1.3 reads: \"There exists a constant $`c`$ such that for any positive integers $`n`$ and $`\\kappa_1\\ge\\cdots\\ge\\kappa_n`$, the partition polytope $`\\mathrm{PP}(\\kappa_1,\\ldots,\\kappa_n)`$ has diameter at most $`\\lceil4\\kappa_1/3\\rceil+c`$.\" [Source paper, §1, Conjecture 1.3](https://arxiv.org/abs/2507.12748v2). The authors prove the bound $`\\kappa_1+\\lceil\\kappa_2/2\\rceil`$, at most $`\\lceil3\\kappa_1/2\\rceil`$, after the bound $`\\kappa_1+\\kappa_2`$ of Borgwardt (2013; cited, not read, after its abstract and the source). Their Lemma 3.3 gives the lower bound $`\\lceil4\\kappa_1/3\\rceil`$ for equal sizes and an even number $`n\\ge4`$ of clusters, so no coefficient below $`4/3`$ is possible for all $`n`$ and sizes. The conjecture itself, the coefficient exactly $`4/3`$ with an absolute constant, is the next question.\n\n## Result\n\nThe partition polytope $`\\mathrm{PP}(\\kappa_1,\\ldots,\\kappa_n)`$ consists of the real $`n\\times m`$ matrices $`y\\ge0`$ with row sums $`\\kappa_i`$ and column sums $`1`$. Its vertices are the incidence matrices of the maps $`p:[m]\\to[n]`$ that put $`\\kappa_i`$ of the $`m`$ items into cluster $`i`$, and two vertices are joined by an edge exactly when one arises from the other by a cyclic exchange: items in pairwise distinct clusters move one step along a cycle of clusters. Sizes may be zero and need not be ordered; $`\\kappa_1`$ denotes the largest size. For two partitions $`p,p'`$ of the same shape, $`\\Delta(p,p')\\le\\kappa_1`$ is the largest out-degree of the clustering difference graph, which has an arc $`p(j)\\to p'(j)`$ for every item $`j`$ with $`p(j)\\ne p'(j)`$.\n\n**Theorem 1.** For every $`\\varepsilon\\gt 0`$ there is a constant $`c`$ such that every partition polytope has diameter at most $`(4/3+\\varepsilon)\\kappa_1+c`$.\n\n**Theorem 2.** For every $`\\varepsilon\\gt 0`$ there is a constant $`c`$ such that the distance of $`p`$ and $`p'`$ is at most $`(4/3+\\varepsilon)\\Delta(p,p')+c`$ for all $`p,p'`$ of the same shape.\n\nThe constants depend on $`\\varepsilon`$ only, not on $`m`$, $`n`$ or the sizes. Theorem 2 is stronger pair by pair, and the two sentences are equivalent. Consequences: $`12\\,\\mathrm{dist}\\le17\\kappa_1+c`$ for one absolute $`c`$, and for every $`\\varepsilon\\gt 0`$ the diameter is at most $`(4/3+\\varepsilon)\\kappa_1`$ once $`\\kappa_1`$ is large enough. For $`\\varepsilon\\ge1/6`$ Theorem 1 already follows from the bound $`\\lceil3\\kappa_1/2\\rceil`$; its content lies in $`\\varepsilon\\lt1/6`$.\n\n## How the proof works\n\n- **Layers.** Hall's theorem splits the arcs of the difference graph into $`\\Delta`$ layers, each a permutation of the clusters. One layer takes two exchanges, two layers three (a link inside one cluster merges their cycles), so $`\\lceil3\\Delta/2\\rceil`$ always suffices.\n- **Long cycles are cheap.** Write each layer as one exchange times a correction on one representative of each of its cycles. The corrections of $`s`$ layers can be collected: if every cluster holds at most $`L`$ representatives, all $`s`$ layers take at most $`s+(3L+1)/2`$ exchanges. If the cycles have length at least $`g`$ and $`s\\le gL`$, Hall's theorem with capacities finds such representatives; so a difference graph without directed cycles shorter than $`g`$ costs $`\\Delta+\\lceil3L/2\\rceil`$.\n- **Many clusters: rerouting a block.** For $`n\\gt 4(b+4)(2b+9)^{b+2}`$ clusters of size at least $`4b+4`$, a block of $`3b`$ layers is moved in four phases, through host clusters chosen with binary labels and an intermediate-value argument, so that every phase has out-degree at most $`b+2`$ and no short cycles. The block costs $`4b+16`$ exchanges, which gives $`3b\\,\\mathrm{dist}\\le(\\Delta+3b)(4b+16)`$.\n- **Few clusters: identical layers.** Among more than $`n!\\cdot3\\cdot2^n`$ layers on $`n`$ clusters some permutation $`F`$ repeats $`3\\cdot2^n`$ times. For a permutation without fixed points of $`N`$ clusters with at least two cycles, $`3\\cdot2^{N-1}`$ copies are routed in $`2^{N+1}`$ exchanges, in two halves; so $`3\\,\\mathrm{dist}\\le4\\Delta+n!\\cdot3\\cdot2^n+2`$.\n- **Small clusters.** Clusters smaller than $`\\tau=\\lfloor\\varepsilon\\Delta/8\\rfloor`$ are packed into bins of total size between $`\\tau`$ and $`\\Delta+\\tau`$; the bins are moved as large clusters, and what remains inside the bins has out-degree at most $`\\tau`$. Choosing $`b\\gt16/(3\\varepsilon)`$ and combining the three cases gives Theorem 2, and the description of the edges gives Theorem 1.\n\nSubstituting $`N=4`$ clusters and $`F=(0\\,1)(2\\,3)`$, the identical-layer routing moves $`24`$ copies of $`F`$ in $`32`$ exchanges, ratio $`4/3`$, where two layers at a time would need $`36`$. The excess $`\\varepsilon`$ enters at two places: a block of $`3b`$ layers costs $`4b+16`$ exchanges, and the bins cost a number of exchanges proportional to $`\\tau`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 with real extreme points and edges of the polytopes in the first and walks of cyclic exchanges in the second, their equivalence, the two corollaries, the three intermediate theorems with their explicit constants, and every lemma and proposition of the note, including the identical-layer routing and the host lemma. Cited from the source are its Theorem 1.1, its Proposition 2.1 and Lemmas 2.2, 2.5 and 3.1, and the lower bounds of its Lemmas 3.3 and 3.4; also cited are the statements of two unreviewed texts on the conjecture and the bound for pairs without opposite arcs from our earlier note. The bound of Borgwardt (2013), the Birkhoff polytopes of Balinski and Russakoff and the edge description of Klee and Witzgall are cited, not read, as reported in the source. The attribution of the steps of the proof to the source, and of the idea of routing identical layers in two halves to the second unreviewed text, is our reading of these texts; the comparisons of the bounds and the consequences drawn from the cited lower bounds are argued in the note.\n\n[Diameter at most (4/3+ε)κ₁+c(ε)](lean/PartitionDiameter/Diameter.lean#L55 \"PartitionPolytope.main_diameter\") · [Pairs: (4/3+ε)Δ+c(ε)](lean/PartitionDiameter/Full.lean#L67 \"PartitionPolytope.main_asymptotic\") · [Many large clusters](lean/PartitionDiameter/Heavy.lean#L34 \"PartitionPolytope.main_heavy_explicit\") · [A bounded number of clusters](lean/PartitionDiameter/Bounded.lean#L153 \"PartitionPolytope.exists_within_bounded\")\n\n[Guide](GUIDE.pdf) · [Research note](partition-polytope-diameter.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `PartitionDiameter`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7290,
+  "readme_lines": 41,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The diameter of partition polytopes: coefficient 4/3 up to an arbitrarily small excess",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 25
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 33
+    }
+  ],
+  "sections": {
+    "The diameter of partition polytopes: coefficient 4/3 up to an arbitrarily small excess": {
+      "level": 1,
+      "line": 1,
+      "chars": 7199,
+      "text": "We prove a precise form, stated by us, of the conjecture of Borgwardt, Dvořák, Frederickson, Nix and Yoo on the diameter of partition polytopes, with the coefficient $`4/3`$ up to an arbitrarily small excess: for every $`\\varepsilon\\gt 0`$ there is a constant $`c(\\varepsilon)`$ such that every partition polytope whose largest cluster has size $`\\kappa_1`$ has diameter at most $`(4/3+\\varepsilon)\\kappa_1+c(\\varepsilon)`$, for every number of clusters and all cluster sizes. Their Conjecture 1.3 reads: \"There exists a constant $`c`$ such that for any positive integers $`n`$ and $`\\kappa_1\\ge\\cdots\\ge\\kappa_n`$, the partition polytope $`\\mathrm{PP}(\\kappa_1,\\ldots,\\kappa_n)`$ has diameter at most $`\\lceil4\\kappa_1/3\\rceil+c`$.\" [Source paper, §1, Conjecture 1.3](https://arxiv.org/abs/2507.12748v2). The authors prove the bound $`\\kappa_1+\\lceil\\kappa_2/2\\rceil`$, at most $`\\lceil3\\kappa_1/2\\rceil`$, after the bound $`\\kappa_1+\\kappa_2`$ of Borgwardt (2013; cited, not read, after its abstract and the source). Their Lemma 3.3 gives the lower bound $`\\lceil4\\kappa_1/3\\rceil`$ for equal sizes and an even number $`n\\ge4`$ of clusters, so no coefficient below $`4/3`$ is possible for all $`n`$ and sizes. The conjecture itself, the coefficient exactly $`4/3`$ with an absolute constant, is the next question.\n\n## Result\n\nThe partition polytope $`\\mathrm{PP}(\\kappa_1,\\ldots,\\kappa_n)`$ consists of the real $`n\\times m`$ matrices $`y\\ge0`$ with row sums $`\\kappa_i`$ and column sums $`1`$. Its vertices are the incidence matrices of the maps $`p:[m]\\to[n]`$ that put $`\\kappa_i`$ of the $`m`$ items into cluster $`i`$, and two vertices are joined by an edge exactly when one arises from the other by a cyclic exchange: items in pairwise distinct clusters move one step along a cycle of clusters. Sizes may be zero and need not be ordered; $`\\kappa_1`$ denotes the largest size. For two partitions $`p,p'`$ of the same shape, $`\\Delta(p,p')\\le\\kappa_1`$ is the largest out-degree of the clustering difference graph, which has an arc $`p(j)\\to p'(j)`$ for every item $`j`$ with $`p(j)\\ne p'(j)`$.\n\n**Theorem 1.** For every $`\\varepsilon\\gt 0`$ there is a constant $`c`$ such that every partition polytope has diameter at most $`(4/3+\\varepsilon)\\kappa_1+c`$.\n\n**Theorem 2.** For every $`\\varepsilon\\gt 0`$ there is a constant $`c`$ such that the distance of $`p`$ and $`p'`$ is at most $`(4/3+\\varepsilon)\\Delta(p,p')+c`$ for all $`p,p'`$ of the same shape.\n\nThe constants depend on $`\\varepsilon`$ only, not on $`m`$, $`n`$ or the sizes. Theorem 2 is stronger pair by pair, and the two sentences are equivalent. Consequences: $`12\\,\\mathrm{dist}\\le17\\kappa_1+c`$ for one absolute $`c`$, and for every $`\\varepsilon\\gt 0`$ the diameter is at most $`(4/3+\\varepsilon)\\kappa_1`$ once $`\\kappa_1`$ is large enough. For $`\\varepsilon\\ge1/6`$ Theorem 1 already follows from the bound $`\\lceil3\\kappa_1/2\\rceil`$; its content lies in $`\\varepsilon\\lt1/6`$.\n\n## How the proof works\n\n- **Layers.** Hall's theorem splits the arcs of the difference graph into $`\\Delta`$ layers, each a permutation of the clusters. One layer takes two exchanges, two layers three (a link inside one cluster merges their cycles), so $`\\lceil3\\Delta/2\\rceil`$ always suffices.\n- **Long cycles are cheap.** Write each layer as one exchange times a correction on one representative of each of its cycles. The corrections of $`s`$ layers can be collected: if every cluster holds at most $`L`$ representatives, all $`s`$ layers take at most $`s+(3L+1)/2`$ exchanges. If the cycles have length at least $`g`$ and $`s\\le gL`$, Hall's theorem with capacities finds such representatives; so a difference graph without directed cycles shorter than $`g`$ costs $`\\Delta+\\lceil3L/2\\rceil`$.\n- **Many clusters: rerouting a block.** For $`n\\gt 4(b+4)(2b+9)^{b+2}`$ clusters of size at least $`4b+4`$, a block of $`3b`$ layers is moved in four phases, through host clusters chosen with binary labels and an intermediate-value argument, so that every phase has out-degree at most $`b+2`$ and no short cycles. The block costs $`4b+16`$ exchanges, which gives $`3b\\,\\mathrm{dist}\\le(\\Delta+3b)(4b+16)`$.\n- **Few clusters: identical layers.** Among more than $`n!\\cdot3\\cdot2^n`$ layers on $`n`$ clusters some permutation $`F`$ repeats $`3\\cdot2^n`$ times. For a permutation without fixed points of $`N`$ clusters with at least two cycles, $`3\\cdot2^{N-1}`$ copies are routed in $`2^{N+1}`$ exchanges, in two halves; so $`3\\,\\mathrm{dist}\\le4\\Delta+n!\\cdot3\\cdot2^n+2`$.\n- **Small clusters.** Clusters smaller than $`\\tau=\\lfloor\\varepsilon\\Delta/8\\rfloor`$ are packed into bins of total size between $`\\tau`$ and $`\\Delta+\\tau`$; the bins are moved as large clusters, and what remains inside the bins has out-degree at most $`\\tau`$. Choosing $`b\\gt16/(3\\varepsilon)`$ and combining the three cases gives Theorem 2, and the description of the edges gives Theorem 1.\n\nSubstituting $`N=4`$ clusters and $`F=(0\\,1)(2\\,3)`$, the identical-layer routing moves $`24`$ copies of $`F`$ in $`32`$ exchanges, ratio $`4/3`$, where two layers at a time would need $`36`$. The excess $`\\varepsilon`$ enters at two places: a block of $`3b`$ layers costs $`4b+16`$ exchanges, and the bins cost a number of exchanges proportional to $`\\tau`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 with real extreme points and edges of the polytopes in the first and walks of cyclic exchanges in the second, their equivalence, the two corollaries, the three intermediate theorems with their explicit constants, and every lemma and proposition of the note, including the identical-layer routing and the host lemma. Cited from the source are its Theorem 1.1, its Proposition 2.1 and Lemmas 2.2, 2.5 and 3.1, and the lower bounds of its Lemmas 3.3 and 3.4; also cited are the statements of two unreviewed texts on the conjecture and the bound for pairs without opposite arcs from our earlier note. The bound of Borgwardt (2013), the Birkhoff polytopes of Balinski and Russakoff and the edge description of Klee and Witzgall are cited, not read, as reported in the source. The attribution of the steps of the proof to the source, and of the idea of routing identical layers in two halves to the second unreviewed text, is our reading of these texts; the comparisons of the bounds and the consequences drawn from the cited lower bounds are argued in the note.\n\n[Diameter at most (4/3+ε)κ₁+c(ε)](lean/PartitionDiameter/Diameter.lean#L55 \"PartitionPolytope.main_diameter\") · [Pairs: (4/3+ε)Δ+c(ε)](lean/PartitionDiameter/Full.lean#L67 \"PartitionPolytope.main_asymptotic\") · [Many large clusters](lean/PartitionDiameter/Heavy.lean#L34 \"PartitionPolytope.main_heavy_explicit\") · [A bounded number of clusters](lean/PartitionDiameter/Bounded.lean#L153 \"PartitionPolytope.exists_within_bounded\")\n\n[Guide](GUIDE.pdf) · [Research note](partition-polytope-diameter.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `PartitionDiameter`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1627,
+      "text": "The partition polytope $`\\mathrm{PP}(\\kappa_1,\\ldots,\\kappa_n)`$ consists of the real $`n\\times m`$ matrices $`y\\ge0`$ with row sums $`\\kappa_i`$ and column sums $`1`$. Its vertices are the incidence matrices of the maps $`p:[m]\\to[n]`$ that put $`\\kappa_i`$ of the $`m`$ items into cluster $`i`$, and two vertices are joined by an edge exactly when one arises from the other by a cyclic exchange: items in pairwise distinct clusters move one step along a cycle of clusters. Sizes may be zero and need not be ordered; $`\\kappa_1`$ denotes the largest size. For two partitions $`p,p'`$ of the same shape, $`\\Delta(p,p')\\le\\kappa_1`$ is the largest out-degree of the clustering difference graph, which has an arc $`p(j)\\to p'(j)`$ for every item $`j`$ with $`p(j)\\ne p'(j)`$.\n\n**Theorem 1.** For every $`\\varepsilon\\gt 0`$ there is a constant $`c`$ such that every partition polytope has diameter at most $`(4/3+\\varepsilon)\\kappa_1+c`$.\n\n**Theorem 2.** For every $`\\varepsilon\\gt 0`$ there is a constant $`c`$ such that the distance of $`p`$ and $`p'`$ is at most $`(4/3+\\varepsilon)\\Delta(p,p')+c`$ for all $`p,p'`$ of the same shape.\n\nThe constants depend on $`\\varepsilon`$ only, not on $`m`$, $`n`$ or the sizes. Theorem 2 is stronger pair by pair, and the two sentences are equivalent. Consequences: $`12\\,\\mathrm{dist}\\le17\\kappa_1+c`$ for one absolute $`c`$, and for every $`\\varepsilon\\gt 0`$ the diameter is at most $`(4/3+\\varepsilon)\\kappa_1`$ once $`\\kappa_1`$ is large enough. For $`\\varepsilon\\ge1/6`$ Theorem 1 already follows from the bound $`\\lceil3\\kappa_1/2\\rceil`$; its content lies in $`\\varepsilon\\lt1/6`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 15,
+      "chars": 2304,
+      "text": "- **Layers.** Hall's theorem splits the arcs of the difference graph into $`\\Delta`$ layers, each a permutation of the clusters. One layer takes two exchanges, two layers three (a link inside one cluster merges their cycles), so $`\\lceil3\\Delta/2\\rceil`$ always suffices.\n- **Long cycles are cheap.** Write each layer as one exchange times a correction on one representative of each of its cycles. The corrections of $`s`$ layers can be collected: if every cluster holds at most $`L`$ representatives, all $`s`$ layers take at most $`s+(3L+1)/2`$ exchanges. If the cycles have length at least $`g`$ and $`s\\le gL`$, Hall's theorem with capacities finds such representatives; so a difference graph without directed cycles shorter than $`g`$ costs $`\\Delta+\\lceil3L/2\\rceil`$.\n- **Many clusters: rerouting a block.** For $`n\\gt 4(b+4)(2b+9)^{b+2}`$ clusters of size at least $`4b+4`$, a block of $`3b`$ layers is moved in four phases, through host clusters chosen with binary labels and an intermediate-value argument, so that every phase has out-degree at most $`b+2`$ and no short cycles. The block costs $`4b+16`$ exchanges, which gives $`3b\\,\\mathrm{dist}\\le(\\Delta+3b)(4b+16)`$.\n- **Few clusters: identical layers.** Among more than $`n!\\cdot3\\cdot2^n`$ layers on $`n`$ clusters some permutation $`F`$ repeats $`3\\cdot2^n`$ times. For a permutation without fixed points of $`N`$ clusters with at least two cycles, $`3\\cdot2^{N-1}`$ copies are routed in $`2^{N+1}`$ exchanges, in two halves; so $`3\\,\\mathrm{dist}\\le4\\Delta+n!\\cdot3\\cdot2^n+2`$.\n- **Small clusters.** Clusters smaller than $`\\tau=\\lfloor\\varepsilon\\Delta/8\\rfloor`$ are packed into bins of total size between $`\\tau`$ and $`\\Delta+\\tau`$; the bins are moved as large clusters, and what remains inside the bins has out-degree at most $`\\tau`$. Choosing $`b\\gt16/(3\\varepsilon)`$ and combining the three cases gives Theorem 2, and the description of the edges gives Theorem 1.\n\nSubstituting $`N=4`$ clusters and $`F=(0\\,1)(2\\,3)`$, the identical-layer routing moves $`24`$ copies of $`F`$ in $`32`$ exchanges, ratio $`4/3`$, where two layers at a time would need $`36`$. The excess $`\\varepsilon`$ enters at two places: a block of $`3b`$ layers costs $`4b+16`$ exchanges, and the bins cost a number of exchanges proportional to $`\\tau`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 25,
+      "chars": 1650,
+      "text": "Lean proves Theorems 1 and 2 with real extreme points and edges of the polytopes in the first and walks of cyclic exchanges in the second, their equivalence, the two corollaries, the three intermediate theorems with their explicit constants, and every lemma and proposition of the note, including the identical-layer routing and the host lemma. Cited from the source are its Theorem 1.1, its Proposition 2.1 and Lemmas 2.2, 2.5 and 3.1, and the lower bounds of its Lemmas 3.3 and 3.4; also cited are the statements of two unreviewed texts on the conjecture and the bound for pairs without opposite arcs from our earlier note. The bound of Borgwardt (2013), the Birkhoff polytopes of Balinski and Russakoff and the edge description of Klee and Witzgall are cited, not read, as reported in the source. The attribution of the steps of the proof to the source, and of the idea of routing identical layers in two halves to the second unreviewed text, is our reading of these texts; the comparisons of the bounds and the consequences drawn from the cited lower bounds are argued in the note.\n\n[Diameter at most (4/3+ε)κ₁+c(ε)](lean/PartitionDiameter/Diameter.lean#L55 \"PartitionPolytope.main_diameter\") · [Pairs: (4/3+ε)Δ+c(ε)](lean/PartitionDiameter/Full.lean#L67 \"PartitionPolytope.main_asymptotic\") · [Many large clusters](lean/PartitionDiameter/Heavy.lean#L34 \"PartitionPolytope.main_heavy_explicit\") · [A bounded number of clusters](lean/PartitionDiameter/Bounded.lean#L153 \"PartitionPolytope.exists_within_bounded\")\n\n[Guide](GUIDE.pdf) · [Research note](partition-polytope-diameter.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 33,
+      "chars": 226,
+      "text": "The default Lake target is `PartitionDiameter`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §1, Conjecture 1.3",
+      "target": "https://arxiv.org/abs/2507.12748v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Diameter at most (4/3+ε)κ₁+c(ε)",
+      "target": "lean/PartitionDiameter/Diameter.lean#L55",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Pairs: (4/3+ε)Δ+c(ε)",
+      "target": "lean/PartitionDiameter/Full.lean#L67",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Many large clusters",
+      "target": "lean/PartitionDiameter/Heavy.lean#L34",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "A bounded number of clusters",
+      "target": "lean/PartitionDiameter/Bounded.lean#L153",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Research note",
+      "target": "partition-polytope-diameter.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 31
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 31
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Diameter at most (4/3+ε)κ₁+c(ε)",
+      "path": "lean/PartitionDiameter/Diameter.lean",
+      "repo_path": "problems/partition-polytope-diameter/lean/PartitionDiameter/Diameter.lean",
+      "line": 55,
+      "symbol": "PartitionPolytope.main_diameter",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Pairs: (4/3+ε)Δ+c(ε)",
+      "path": "lean/PartitionDiameter/Full.lean",
+      "repo_path": "problems/partition-polytope-diameter/lean/PartitionDiameter/Full.lean",
+      "line": 67,
+      "symbol": "PartitionPolytope.main_asymptotic",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Many large clusters",
+      "path": "lean/PartitionDiameter/Heavy.lean",
+      "repo_path": "problems/partition-polytope-diameter/lean/PartitionDiameter/Heavy.lean",
+      "line": 34,
+      "symbol": "PartitionPolytope.main_heavy_explicit",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "A bounded number of clusters",
+      "path": "lean/PartitionDiameter/Bounded.lean",
+      "repo_path": "problems/partition-polytope-diameter/lean/PartitionDiameter/Bounded.lean",
+      "line": 153,
+      "symbol": "PartitionPolytope.exists_within_bounded",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2507.12748v2",
+        "base": "2507.12748",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2507.12748v2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Conjecture 1.3",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2507.12748v2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of the conjecture of Borgwardt, Dvořák, Frederickson, Nix and Yoo on the diameter of partition polytopes, with the coefficient $`4/3`$ up to an arbitrarily small excess: for every $`\\varepsilon\\gt 0`$ there is a constant $`c(\\varepsilon)`$ such that every partition polytope whose largest cluster has size $`\\kappa_1`$ has diameter at most $`(4/3+\\varepsilon)\\kappa_1+c(\\varepsilon)`$, for every number of clusters and all cluster sizes.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "conjecture",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "Their Conjecture 1.3 reads: \"There exists a constant $`c`$ such that for any positive integers $`n`$ and $`\\kappa_1\\ge\\cdots\\ge\\kappa_n`$, the partition polytope $`\\mathrm{PP}(\\kappa_1,\\ldots,\\kappa_n)`$ has diameter at most $`\\lceil4\\kappa_1/3\\rceil+c`$.\" [Source paper, §1, Conjecture 1.3](https://arxiv.org/abs/2507.12748v2).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The authors prove the bound $`\\kappa_1+\\lceil\\kappa_2/2\\rceil`$, at most $`\\lceil3\\kappa_1/2\\rceil`$, after the bound $`\\kappa_1+\\kappa_2`$ of Borgwardt (2013; cited, not read, after its abstract and the source).",
+      "line": 3,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "The conjecture itself, the coefficient exactly $`4/3`$ with an absolute constant, is the next question.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Lean proves Theorems 1 and 2 with real extreme points and edges of the polytopes in the first and walks of cyclic exchanges in the second, their equivalence, the two corollaries, the three intermediate theorems with their explicit constants, and every lemma and proposition of the note, including the identical-layer routing and the host lemma.",
+      "line": 27,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Cited from the source are its Theorem 1.1, its Proposition 2.1 and Lemmas 2.2, 2.5 and 3.1, and the lower bounds of its Lemmas 3.3 and 3.4; also cited are the statements of two unreviewed texts on the conjecture and the bound for pairs without opposite arcs from our earlier note.",
+      "line": 27,
+      "triggers": [
+        "conjecture",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "The bound of Borgwardt (2013), the Birkhoff polytopes of Balinski and Russakoff and the edge description of Klee and Witzgall are cited, not read, as reported in the source.",
+      "line": 27,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "The attribution of the steps of the proof to the source, and of the idea of routing identical layers in two halves to the second unreviewed text, is our reading of these texts; the comparisons of the bounds and the consequences drawn from the cited lower bounds are argued in the note.",
+      "line": 27,
+      "triggers": [
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/partition-polytope-diameter/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/partition-polytope-diameter/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/partition-polytope-diameter/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/partition-polytope-diameter/lean/lakefile.toml",
+        "format": "toml",
+        "package": "PartitionDiameter",
+        "default_targets": [
+          "PartitionDiameter"
+        ],
+        "lean_libs": [
+          "PartitionDiameter"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "PartitionDiameter"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 27,
+    "lean_lines": 5802,
+    "lean_bytes": 262953,
+    "statement_files": 24,
+    "statement_file_paths": [
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Bins.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Block.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Bounded.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Bridge.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Cycles.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Diameter.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Extras.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Full.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Girth.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Group.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Heavy.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Labels.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Layers.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Load.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Main.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Merge.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Peel.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Polytope.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Reach.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Relations.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Representatives.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Sanity.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Stage.lean",
+      "problems/partition-polytope-diameter/lean/PartitionDiameter/Steps.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7158,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2507.12748v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "PartitionPolytope.main_diameter",
+        "description": "Diameter at most (4/3+ε)κ₁+c(ε)",
+        "path": "lean/PartitionDiameter/Diameter.lean#L55",
+        "repo_path": "problems/partition-polytope-diameter/lean/PartitionDiameter/Diameter.lean",
+        "line": 55,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PartitionPolytope.main_asymptotic",
+        "description": "Pairs: (4/3+ε)Δ+c(ε)",
+        "path": "lean/PartitionDiameter/Full.lean#L67",
+        "repo_path": "problems/partition-polytope-diameter/lean/PartitionDiameter/Full.lean",
+        "line": 67,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PartitionPolytope.main_heavy_explicit",
+        "description": "Many large clusters",
+        "path": "lean/PartitionDiameter/Heavy.lean#L34",
+        "repo_path": "problems/partition-polytope-diameter/lean/PartitionDiameter/Heavy.lean",
+        "line": 34,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PartitionPolytope.exists_within_bounded",
+        "description": "A bounded number of clusters",
+        "path": "lean/PartitionDiameter/Bounded.lean#L153",
+        "repo_path": "problems/partition-polytope-diameter/lean/PartitionDiameter/Bounded.lean",
+        "line": 153,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/partition-polytope-diameter/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Can the diameter bound hold with coefficient exactly $`4/3`$ and an absolute additive constant for all cluster counts and sizes?"
+    ],
+    "open_sources": [
+      "problems/partition-polytope-diameter/partition-polytope-diameter.pdf#page=7"
+    ],
+    "question_source": "problems/partition-polytope-diameter/README.md",
+    "idea_source": "problems/partition-polytope-diameter/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Nix",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      },
+      {
+        "author": "B. Frederickson",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      },
+      {
+        "author": "S. Borgwardt",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      },
+      {
+        "author": "Y. Yoo",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      },
+      {
+        "author": "Z. Dvořák",
+        "label": "Diameter · Conjecture 1.3",
+        "url": "https://arxiv.org/abs/2507.12748v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "partition-polytope-diameter",
+        "b": "partition-polytope-distances",
+        "other": "partition-polytope-distances",
+        "reason": "The diameter conjecture for partition polytopes",
+        "url": "https://arxiv.org/abs/2507.12748"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

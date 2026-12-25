@@ -1,0 +1,567 @@
+{
+  "id": "ssm-function-composition",
+  "title": "Function composition by multi-layer state space models",
+  "field_index": 8,
+  "field": "Learning theory and privacy",
+  "summary": "An $`L`$-layer state space model composes $`L+3`$ functions on $`[N]`$ with state dimension $`O(N^{15/16})`$ and $`O(\\log N)`$ bits, so $`dp=\\Omega(N/\\mathrm{poly}(L))`$ fails, while composition with a Boolean last table has $`d^2p`$ of order $`N`$ at every depth. For $`K\\ge L`$ every $`L`$-layer model composing $`K`$ functions has $`N\\le2L(d^2+d)p+1`$ if deterministic and $`N\\le L(L+1)(d^2+d)p+5`$ if randomised with error at most $`1/3`$, by an adversary on interval summaries and an entropy potential, and at $`K=L`$ randomised diagonal models with random windows beat all deterministic ones by a factor unbounded in the depth.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/ssm-function-composition/",
+  "paths": {
+    "readme": "problems/ssm-function-composition/README.md",
+    "research_pdf": "problems/ssm-function-composition/ssm-function-composition.pdf",
+    "guide_pdf": "problems/ssm-function-composition/GUIDE.pdf",
+    "lean_dir": "problems/ssm-function-composition/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/ssm-function-composition/README.md",
+      "exists": true,
+      "bytes": 11452,
+      "sha256": "b06098343f00db9a496f04a9d2660df5decfe7c3759cb0fa09c1c3f9ec73cc54",
+      "git_blob_sha": "0bb0ef170c0577db3a295d9306ca18d20121c221"
+    },
+    "research_pdf": {
+      "path": "problems/ssm-function-composition/ssm-function-composition.pdf",
+      "exists": true,
+      "bytes": 395982,
+      "sha256": "32c66937db50738af641f713c11a6b0ee68140b4e777ddf6339065132e23e7cf",
+      "git_blob_sha": "da8ec5d488b225a6e0a7b9261567e2527c507e50"
+    },
+    "guide_pdf": {
+      "path": "problems/ssm-function-composition/GUIDE.pdf",
+      "exists": true,
+      "bytes": 103006,
+      "sha256": "0e3971619c1c9034f5afc84ace8a39a1ce5befb90368430c22f156560f67f298",
+      "git_blob_sha": "e8c0357f67175539fcde855cfd0fb68606d52bb0"
+    },
+    "lean_dir": {
+      "path": "problems/ssm-function-composition/lean",
+      "exists": true,
+      "entries": 30
+    }
+  },
+  "readme_text": "# Function composition by multi-layer state space models\n\nWe answer the first open problem of Zubić, Li, Wang and Scaramuzza exactly as they posed it, its second sentence read at each fixed depth: $`L`$ layers compose $`L+3`$ functions on $`[N]`$ with state dimension $`O(N^{15/16})`$ and $`O(\\log N)`$ bits, so the lower bound cannot be strengthened to $`dp=\\Omega(N/\\mathrm{poly}(L))`$, and at every depth there are composition tasks with a Boolean last table on which $`d^2p`$ is of order $`N`$ while $`dp`$ is $`O(\\sqrt N)`$. The authors prove that an $`L`$-layer model with state dimension $`d`$ and $`p`$ bits per scalar that composes $`L+3`$ functions on $`[N]`$ has $`d^2p=\\Omega(N/L^3)`$, and ask about $`dp`$, about the dependence on $`L`$, about diagonal transitions and about randomness [Source paper, Discussion, open problems Q1 to Q4](https://arxiv.org/abs/2604.14501v3). For their questions Q2 to Q4 we settle named cases: at every $`K\\ge L`$ the term $`N/L^3`$ improves to $`N/L`$ for deterministic and to $`N/L^2`$ for randomised models, with $`N\\le4Ldp+1`$ for deterministic diagonal transitions, and at $`K=L`$ randomised diagonal models beat all deterministic ones by a factor that is unbounded as the depth grows.\n\n## Result\n\nThe model is that of Definition 1 of the source: $`y_{0,t}=\\mathrm{emb}(x_t,t)`$ and, for layers $`1\\le\\ell\\le L`$ and times $`t\\ge1`$, $`h_{\\ell,t}=A_{\\ell,t}h_{\\ell,t-1}+B_{\\ell,t}y_{\\ell-1,t}`$ and $`y_{\\ell,t}=\\mathrm{out}_{\\ell,t}(h_{\\ell,t},y_{\\ell-1,t})`$, with $`h_{\\ell,t}\\in\\mathbb R^d`$, any width of $`y_{\\ell,t}`$, and matrices that may depend on $`\\ell`$, $`t`$, the input length and $`y_{\\ell-1,t}`$. The composition task with $`K`$ functions on $`[N]`$ streams $`a`$ and then the tables of $`f_1,\\dots,f_K`$; its answer is $`f_K(\\cdots f_1(a)\\cdots)`$, and a model solves it if one decoder reads the answer from the last output. The source speaks of $`p`$ bits per scalar, and its proof uses that the composed affine maps of blocks have entries with $`p`$ bits. Here a model has precision $`p`$ if one set of at most $`2^p`$ reals contains all entries of the composed affine maps of all layers over all nonempty time intervals, on all instances; full precision $`p`$ adds the input matrices, the states and the outputs. Lower bounds assume precision; constructions give full precision.\n\n**Theorem 1 (Q1, first sentence).** For all $`L,N\\ge1`$ and $`\\rho`$ with $`N\\le\\rho^{16}`$, an $`L`$-layer model with $`d=9\\rho^{15}`$ and full precision $`\\lfloor\\log_2N\\rfloor+1`$ composes $`L+3`$ functions. Hence for no $`L\\ge1`$ is there a constant $`C`$ with $`N\\le C\\,dp`$ for all $`N\\ge2`$ and all $`L`$-layer models of full precision $`p`$ that solve the task with $`L+3`$ functions.\n\n**Theorem 2 (Q1, second sentence).** Let $`T_{N,k}`$ be the composition of $`f_1,\\dots,f_k`$ on $`[N]`$ followed by a table $`g:[N]\\to\\{0,1\\}`$, with answer $`g(f_k(\\cdots f_1(a)\\cdots))`$. Every $`(k+1)`$-layer model of precision $`p`$ that solves $`T_{N,k}`$ has $`N\\le2(k+1)(d^2+d)p+1`$, and for $`N\\ge1`$ some $`(k+1)`$-layer model with $`d^2\\le36N`$ and full precision $`1`$ solves it.\n\n**Theorem 3 (Q2 and Q3, deterministic).** For $`K\\ge L\\ge1`$ an $`L`$-layer model of precision $`p`$ that composes $`K`$ functions on $`[N]`$ has $`N\\le2L(d^2+d)p+1`$, and $`N\\le4Ldp+1`$ if all $`A_{\\ell,t}`$ are diagonal. For $`K=L`$ and $`N\\ge1`$ a diagonal model with $`d=N`$ and full precision $`\\lfloor\\log_2N\\rfloor+1`$ solves the task.\n\n**Theorem 4 (Q2, randomised).** Let $`K\\ge L\\ge1`$ and let $`S_\\omega`$, $`\\omega`$ drawn from a probability measure, be $`L`$-layer models with common $`d`$, each of precision $`p`$, with decoders that may depend on $`\\omega`$ (the events \"the answer is right\" are assumed measurable). If every instance is answered rightly with probability at least $`2/3`$, then $`N\\le L(L+1)(d^2+d)p+5`$, and $`N\\le2L(L+1)dp+5`$ if all $`S_\\omega`$ are diagonal; with probability at least $`\\delta`$, $`\\delta N\\le\\frac35L(L+1)(d^2+d)p+\\frac72`$.\n\n**Theorem 5 (Q4).** Let a randomised model be a finite family with the uniform law, one decoder and full precision $`p`$ of every member, right with probability at least $`2/3`$ on every instance; let $`K=L`$. (a) If $`3N\\le rL(L+1)`$, a randomised diagonal model with $`d=2r+2`$ and $`p=\\lfloor\\log_2N\\rfloor+1`$ solves the task. (b) If $`2\\le N`$ and $`L^2\\le N`$, there are such $`d,p`$ with $`L\\,dp\\le80(\\lfloor\\log_2N\\rfloor+1)\\,d'p'`$ for every deterministic diagonal $`L`$-layer model, of dimension $`d'`$ and precision $`p'`$, that solves the task. (c) For every $`C`$ there are $`L,N,p`$ and a randomised diagonal model with $`d=8`$ that solves the task, while every deterministic $`L`$-layer model that solves it has $`d'p'>8Cp`$ and $`d'^2p'>64Cp`$.\n\n**Theorem 6 (one family).** Let $`T_N=T_{N,k}`$ with $`k=\\lfloor\\log_2N\\rfloor`$. (a) For every $`L\\ge1`$ and $`N\\ge2^{L-1}`$, every $`L`$-layer model of precision $`p`$ that solves $`T_N`$ has $`N\\le2L(d^2+d)p+1`$. (b) For every $`N\\ge1`$ a model of depth $`k+1`$ with $`d^2\\le36N`$ and full precision $`1`$ solves $`T_N`$. (c) For no real $`C`$ is $`N\\le C\\,d^2p`$ for all $`N\\ge2`$, all $`L\\ge1`$ and all $`L`$-layer models of full precision $`p`$ that solve $`T_N`$. (d) Every task whose answer is determined by its $`n`$ tokens is solved by a model with $`n`$ layers and $`d=1`$, of full precision $`p`$ whenever $`p\\ge1`$ and all tokens are below $`2^p`$.\n\nSo $`N/L^3`$ improves to $`N/L`$ for deterministic and to $`N/L^2`$ for randomised models at every $`K\\ge L`$. The tasks of Theorem 2 depend on the depth; in Theorem 6 one family has the lower bound at every fixed depth but the upper bound at a growing depth, and (c) shows that a constant independent of the depth is impossible for it. The dimension $`9\\rho^{15}`$ of Theorem 1 is below $`N`$ only for very large $`N`$, and statement 5(b) says something only when $`L>80(\\lfloor\\log_2N\\rfloor+1)`$.\n\n## How the proofs work\n\n- **Summaries (Lemma 7).** Cut the stream into blocks: block $`0`$ is the token $`a`$, block $`i`$ the table of $`f_i`$. The composed affine map $`\\sigma_{\\ell,i}`$ of layer $`\\ell`$ on block $`i`$ is a function of the tokens of block $`i`$ and of the $`\\sigma_{\\ell',i'}`$ with $`\\ell'<\\ell`$, $`i'<i`$, and the last output is a function of the last token and of all summaries. Each summary takes at most $`2^c`$ values, $`c=(d^2+d)p`$, or $`c=2dp`$ for diagonal models.\n- **An adversary (Lemma 8).** If $`K\\ge L`$ and $`N\\ge2(cL+1)`$, two instances whose last tables take values in a fixed pair have the same last token and the same summaries but different answers. Call an argument bad for a set of tables if the set takes at most half of the admissible values there; then $`2^{\\#\\mathrm{bad}}|G|\\le A^N`$. Fixing a popular value of each summary shrinks each set of tables by a factor at most $`2^c`$, so at most $`cL+1`$ arguments are bad, and the pointer can always be steered to a good argument. This gives the deterministic lower bounds of Theorems 2, 3 and 6(a).\n- **Entropy (Lemmas 9 and 10).** For a set $`F`$ of functions with the uniform law, let the defect be $`\\ln(N^N/|F|)`$ and $`D(F,x)`$ the divergence of the law of $`f(x)`$ from uniform. Then the divergences sum to at most the defect, revealing a summary with $`e^c`$ values raises the mean defect by at most $`c`$, and a variational inequality bounds success probabilities. Revealing the summaries layer by layer, $`L(L+1)/2`$ times in all, bounds the success of any predictor on uniform instances by $`\\frac{e-1}N\\bigl(\\frac{L(L+1)}2c\\ln2+2\\bigr)`$, which gives Theorem 4.\n- **Registers (Lemma 11).** If $`1\\le N\\le\\rho^{2^\\kappa}`$, one layer composes $`\\kappa`$ functions with $`d=(2\\kappa+1)\\rho^{2^\\kappa-1}`$: the state holds, for every prefix of guessed high digits, the partial pointer, and each table entry acts linearly. With $`\\kappa=4`$ for the first layer and one extra function per further layer this gives Theorem 1. Two-digit indicator registers in base $`\\rho`$, $`\\rho^2\\ge N`$, give the upper bound of Theorem 2, and an indicator of the pointer multiplied by the coded entries gives that of Theorem 3.\n- **Random windows (Theorem 5(a)).** Each block $`i`$ gets a uniform shift $`\\omega_i`$ modulo $`N`$, and layer $`q`$ records $`r`$ entries of $`f_i`$ at $`\\omega_i+qr+u`$, $`u<r`$, in two blind tables for the two parities of the block. After block $`q`$, layer $`q`$ knows $`x_{q+1}`$ if the pointer $`x_q`$ lies in the window $`\\omega_q+[0,(q+1)r)`$ recorded by layers $`0,\\dots,q`$ (or its second register already holds it); after one such hit all later layers are one block ahead. No hit has probability at most $`\\prod_q(1-\\min(1,(q+1)r/N))\\le e^{-rL(L+1)/(2N)}\\le e^{-3/2}<\\frac13`$. Parts (b) and (c) compare this with Theorem 3; in (c), $`N=L^2`$ and $`r=3`$.\n- **One token per layer (Theorem 6(d)).** Layer $`\\ell`$ stores the token of time $`\\ell`$ and the outputs carry the lower states, so with as many layers as tokens one dimension suffices; this gives (c).\n\nFor instance, substituting $`N=8`$, $`L=3`$, $`r=2`$ into Theorem 5(a) ($`3N=24=rL(L+1)`$): a randomised diagonal model with $`d=6`$ and $`p=4`$ solves the composition of three functions on $`[8]`$, and the probability of no hit is at most $`(1-\\tfrac28)(1-\\tfrac48)(1-\\tfrac68)=\\tfrac3{32}`$.\n\n## Formal verification\n\nLean proves Theorems 1 to 6 and Lemmas 7 to 11, together with the model, precision, full precision, the tasks and both notions of randomised model, and the construction for $`K=L-1`$ with $`d=1`$, which is a theorem of the source. The remark of the note is outside Lean. It records that the lower bound of the source rests on a pointer-chasing bound of Mao, Yang and Zhang, which is not used here; that the adversary fixes popular values, as in round elimination; that the construction of Theorem 5(a) uses the mechanism of the randomised protocol of Nisan and Wigderson for pointer chasing, cited, not read, as described by Mao, Yang and Zhang; and that Guha and McGregor prove a lower bound on the total randomised communication for pointer chasing with one function per player, fewer rounds than players and the functions in reverse order, which gives less than Theorem 4. No theorem of the note was found in a predecessor by the search of 24 November 2026. Rounding, bounds on the width of the outputs, realizability by particular architectures, shift-structured and low-rank transitions, and the optimality of the bounds are not addressed.\n\n[Theorem 1: L + 3 functions with dimension O(N^(15/16))](lean/SSMComposition/Width.lean#L200 \"SSMComposition.main_width\") · [Theorem 2: d²p as the resource at each depth](lean/SSMComposition/Square.lean#L308 \"SSMComposition.main_square\") · [Theorem 3: the deterministic bound for K ≥ L](lean/SSMComposition/Lower.lean#L337 \"SSMComposition.main_depth\") · [Theorem 4: the randomised bound](lean/SSMComposition/RandomLower.lean#L289 \"SSMComposition.main_randomized\") · [Theorem 5: randomness helps at K = L](lean/SSMComposition/CoinMain.lean#L141 \"SSMComposition.main_randomness\")\n\n[Guide](GUIDE.pdf) · [Research note](ssm-function-composition.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SSMComposition`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 11441,
+  "readme_lines": 50,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Function composition by multi-layer state space models",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proofs work",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 34
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 42
+    }
+  ],
+  "sections": {
+    "Function composition by multi-layer state space models": {
+      "level": 1,
+      "line": 1,
+      "chars": 11382,
+      "text": "We answer the first open problem of Zubić, Li, Wang and Scaramuzza exactly as they posed it, its second sentence read at each fixed depth: $`L`$ layers compose $`L+3`$ functions on $`[N]`$ with state dimension $`O(N^{15/16})`$ and $`O(\\log N)`$ bits, so the lower bound cannot be strengthened to $`dp=\\Omega(N/\\mathrm{poly}(L))`$, and at every depth there are composition tasks with a Boolean last table on which $`d^2p`$ is of order $`N`$ while $`dp`$ is $`O(\\sqrt N)`$. The authors prove that an $`L`$-layer model with state dimension $`d`$ and $`p`$ bits per scalar that composes $`L+3`$ functions on $`[N]`$ has $`d^2p=\\Omega(N/L^3)`$, and ask about $`dp`$, about the dependence on $`L`$, about diagonal transitions and about randomness [Source paper, Discussion, open problems Q1 to Q4](https://arxiv.org/abs/2604.14501v3). For their questions Q2 to Q4 we settle named cases: at every $`K\\ge L`$ the term $`N/L^3`$ improves to $`N/L`$ for deterministic and to $`N/L^2`$ for randomised models, with $`N\\le4Ldp+1`$ for deterministic diagonal transitions, and at $`K=L`$ randomised diagonal models beat all deterministic ones by a factor that is unbounded as the depth grows.\n\n## Result\n\nThe model is that of Definition 1 of the source: $`y_{0,t}=\\mathrm{emb}(x_t,t)`$ and, for layers $`1\\le\\ell\\le L`$ and times $`t\\ge1`$, $`h_{\\ell,t}=A_{\\ell,t}h_{\\ell,t-1}+B_{\\ell,t}y_{\\ell-1,t}`$ and $`y_{\\ell,t}=\\mathrm{out}_{\\ell,t}(h_{\\ell,t},y_{\\ell-1,t})`$, with $`h_{\\ell,t}\\in\\mathbb R^d`$, any width of $`y_{\\ell,t}`$, and matrices that may depend on $`\\ell`$, $`t`$, the input length and $`y_{\\ell-1,t}`$. The composition task with $`K`$ functions on $`[N]`$ streams $`a`$ and then the tables of $`f_1,\\dots,f_K`$; its answer is $`f_K(\\cdots f_1(a)\\cdots)`$, and a model solves it if one decoder reads the answer from the last output. The source speaks of $`p`$ bits per scalar, and its proof uses that the composed affine maps of blocks have entries with $`p`$ bits. Here a model has precision $`p`$ if one set of at most $`2^p`$ reals contains all entries of the composed affine maps of all layers over all nonempty time intervals, on all instances; full precision $`p`$ adds the input matrices, the states and the outputs. Lower bounds assume precision; constructions give full precision.\n\n**Theorem 1 (Q1, first sentence).** For all $`L,N\\ge1`$ and $`\\rho`$ with $`N\\le\\rho^{16}`$, an $`L`$-layer model with $`d=9\\rho^{15}`$ and full precision $`\\lfloor\\log_2N\\rfloor+1`$ composes $`L+3`$ functions. Hence for no $`L\\ge1`$ is there a constant $`C`$ with $`N\\le C\\,dp`$ for all $`N\\ge2`$ and all $`L`$-layer models of full precision $`p`$ that solve the task with $`L+3`$ functions.\n\n**Theorem 2 (Q1, second sentence).** Let $`T_{N,k}`$ be the composition of $`f_1,\\dots,f_k`$ on $`[N]`$ followed by a table $`g:[N]\\to\\{0,1\\}`$, with answer $`g(f_k(\\cdots f_1(a)\\cdots))`$. Every $`(k+1)`$-layer model of precision $`p`$ that solves $`T_{N,k}`$ has $`N\\le2(k+1)(d^2+d)p+1`$, and for $`N\\ge1`$ some $`(k+1)`$-layer model with $`d^2\\le36N`$ and full precision $`1`$ solves it.\n\n**Theorem 3 (Q2 and Q3, deterministic).** For $`K\\ge L\\ge1`$ an $`L`$-layer model of precision $`p`$ that composes $`K`$ functions on $`[N]`$ has $`N\\le2L(d^2+d)p+1`$, and $`N\\le4Ldp+1`$ if all $`A_{\\ell,t}`$ are diagonal. For $`K=L`$ and $`N\\ge1`$ a diagonal model with $`d=N`$ and full precision $`\\lfloor\\log_2N\\rfloor+1`$ solves the task.\n\n**Theorem 4 (Q2, randomised).** Let $`K\\ge L\\ge1`$ and let $`S_\\omega`$, $`\\omega`$ drawn from a probability measure, be $`L`$-layer models with common $`d`$, each of precision $`p`$, with decoders that may depend on $`\\omega`$ (the events \"the answer is right\" are assumed measurable). If every instance is answered rightly with probability at least $`2/3`$, then $`N\\le L(L+1)(d^2+d)p+5`$, and $`N\\le2L(L+1)dp+5`$ if all $`S_\\omega`$ are diagonal; with probability at least $`\\delta`$, $`\\delta N\\le\\frac35L(L+1)(d^2+d)p+\\frac72`$.\n\n**Theorem 5 (Q4).** Let a randomised model be a finite family with the uniform law, one decoder and full precision $`p`$ of every member, right with probability at least $`2/3`$ on every instance; let $`K=L`$. (a) If $`3N\\le rL(L+1)`$, a randomised diagonal model with $`d=2r+2`$ and $`p=\\lfloor\\log_2N\\rfloor+1`$ solves the task. (b) If $`2\\le N`$ and $`L^2\\le N`$, there are such $`d,p`$ with $`L\\,dp\\le80(\\lfloor\\log_2N\\rfloor+1)\\,d'p'`$ for every deterministic diagonal $`L`$-layer model, of dimension $`d'`$ and precision $`p'`$, that solves the task. (c) For every $`C`$ there are $`L,N,p`$ and a randomised diagonal model with $`d=8`$ that solves the task, while every deterministic $`L`$-layer model that solves it has $`d'p'>8Cp`$ and $`d'^2p'>64Cp`$.\n\n**Theorem 6 (one family).** Let $`T_N=T_{N,k}`$ with $`k=\\lfloor\\log_2N\\rfloor`$. (a) For every $`L\\ge1`$ and $`N\\ge2^{L-1}`$, every $`L`$-layer model of precision $`p`$ that solves $`T_N`$ has $`N\\le2L(d^2+d)p+1`$. (b) For every $`N\\ge1`$ a model of depth $`k+1`$ with $`d^2\\le36N`$ and full precision $`1`$ solves $`T_N`$. (c) For no real $`C`$ is $`N\\le C\\,d^2p`$ for all $`N\\ge2`$, all $`L\\ge1`$ and all $`L`$-layer models of full precision $`p`$ that solve $`T_N`$. (d) Every task whose answer is determined by its $`n`$ tokens is solved by a model with $`n`$ layers and $`d=1`$, of full precision $`p`$ whenever $`p\\ge1`$ and all tokens are below $`2^p`$.\n\nSo $`N/L^3`$ improves to $`N/L`$ for deterministic and to $`N/L^2`$ for randomised models at every $`K\\ge L`$. The tasks of Theorem 2 depend on the depth; in Theorem 6 one family has the lower bound at every fixed depth but the upper bound at a growing depth, and (c) shows that a constant independent of the depth is impossible for it. The dimension $`9\\rho^{15}`$ of Theorem 1 is below $`N`$ only for very large $`N`$, and statement 5(b) says something only when $`L>80(\\lfloor\\log_2N\\rfloor+1)`$.\n\n## How the proofs work\n\n- **Summaries (Lemma 7).** Cut the stream into blocks: block $`0`$ is the token $`a`$, block $`i`$ the table of $`f_i`$. The composed affine map $`\\sigma_{\\ell,i}`$ of layer $`\\ell`$ on block $`i`$ is a function of the tokens of block $`i`$ and of the $`\\sigma_{\\ell',i'}`$ with $`\\ell'<\\ell`$, $`i'<i`$, and the last output is a function of the last token and of all summaries. Each summary takes at most $`2^c`$ values, $`c=(d^2+d)p`$, or $`c=2dp`$ for diagonal models.\n- **An adversary (Lemma 8).** If $`K\\ge L`$ and $`N\\ge2(cL+1)`$, two instances whose last tables take values in a fixed pair have the same last token and the same summaries but different answers. Call an argument bad for a set of tables if the set takes at most half of the admissible values there; then $`2^{\\#\\mathrm{bad}}|G|\\le A^N`$. Fixing a popular value of each summary shrinks each set of tables by a factor at most $`2^c`$, so at most $`cL+1`$ arguments are bad, and the pointer can always be steered to a good argument. This gives the deterministic lower bounds of Theorems 2, 3 and 6(a).\n- **Entropy (Lemmas 9 and 10).** For a set $`F`$ of functions with the uniform law, let the defect be $`\\ln(N^N/|F|)`$ and $`D(F,x)`$ the divergence of the law of $`f(x)`$ from uniform. Then the divergences sum to at most the defect, revealing a summary with $`e^c`$ values raises the mean defect by at most $`c`$, and a variational inequality bounds success probabilities. Revealing the summaries layer by layer, $`L(L+1)/2`$ times in all, bounds the success of any predictor on uniform instances by $`\\frac{e-1}N\\bigl(\\frac{L(L+1)}2c\\ln2+2\\bigr)`$, which gives Theorem 4.\n- **Registers (Lemma 11).** If $`1\\le N\\le\\rho^{2^\\kappa}`$, one layer composes $`\\kappa`$ functions with $`d=(2\\kappa+1)\\rho^{2^\\kappa-1}`$: the state holds, for every prefix of guessed high digits, the partial pointer, and each table entry acts linearly. With $`\\kappa=4`$ for the first layer and one extra function per further layer this gives Theorem 1. Two-digit indicator registers in base $`\\rho`$, $`\\rho^2\\ge N`$, give the upper bound of Theorem 2, and an indicator of the pointer multiplied by the coded entries gives that of Theorem 3.\n- **Random windows (Theorem 5(a)).** Each block $`i`$ gets a uniform shift $`\\omega_i`$ modulo $`N`$, and layer $`q`$ records $`r`$ entries of $`f_i`$ at $`\\omega_i+qr+u`$, $`u<r`$, in two blind tables for the two parities of the block. After block $`q`$, layer $`q`$ knows $`x_{q+1}`$ if the pointer $`x_q`$ lies in the window $`\\omega_q+[0,(q+1)r)`$ recorded by layers $`0,\\dots,q`$ (or its second register already holds it); after one such hit all later layers are one block ahead. No hit has probability at most $`\\prod_q(1-\\min(1,(q+1)r/N))\\le e^{-rL(L+1)/(2N)}\\le e^{-3/2}<\\frac13`$. Parts (b) and (c) compare this with Theorem 3; in (c), $`N=L^2`$ and $`r=3`$.\n- **One token per layer (Theorem 6(d)).** Layer $`\\ell`$ stores the token of time $`\\ell`$ and the outputs carry the lower states, so with as many layers as tokens one dimension suffices; this gives (c).\n\nFor instance, substituting $`N=8`$, $`L=3`$, $`r=2`$ into Theorem 5(a) ($`3N=24=rL(L+1)`$): a randomised diagonal model with $`d=6`$ and $`p=4`$ solves the composition of three functions on $`[8]`$, and the probability of no hit is at most $`(1-\\tfrac28)(1-\\tfrac48)(1-\\tfrac68)=\\tfrac3{32}`$.\n\n## Formal verification\n\nLean proves Theorems 1 to 6 and Lemmas 7 to 11, together with the model, precision, full precision, the tasks and both notions of randomised model, and the construction for $`K=L-1`$ with $`d=1`$, which is a theorem of the source. The remark of the note is outside Lean. It records that the lower bound of the source rests on a pointer-chasing bound of Mao, Yang and Zhang, which is not used here; that the adversary fixes popular values, as in round elimination; that the construction of Theorem 5(a) uses the mechanism of the randomised protocol of Nisan and Wigderson for pointer chasing, cited, not read, as described by Mao, Yang and Zhang; and that Guha and McGregor prove a lower bound on the total randomised communication for pointer chasing with one function per player, fewer rounds than players and the functions in reverse order, which gives less than Theorem 4. No theorem of the note was found in a predecessor by the search of 24 November 2026. Rounding, bounds on the width of the outputs, realizability by particular architectures, shift-structured and low-rank transitions, and the optimality of the bounds are not addressed.\n\n[Theorem 1: L + 3 functions with dimension O(N^(15/16))](lean/SSMComposition/Width.lean#L200 \"SSMComposition.main_width\") · [Theorem 2: d²p as the resource at each depth](lean/SSMComposition/Square.lean#L308 \"SSMComposition.main_square\") · [Theorem 3: the deterministic bound for K ≥ L](lean/SSMComposition/Lower.lean#L337 \"SSMComposition.main_depth\") · [Theorem 4: the randomised bound](lean/SSMComposition/RandomLower.lean#L289 \"SSMComposition.main_randomized\") · [Theorem 5: randomness helps at K = L](lean/SSMComposition/CoinMain.lean#L141 \"SSMComposition.main_randomness\")\n\n[Guide](GUIDE.pdf) · [Research note](ssm-function-composition.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SSMComposition`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 4692,
+      "text": "The model is that of Definition 1 of the source: $`y_{0,t}=\\mathrm{emb}(x_t,t)`$ and, for layers $`1\\le\\ell\\le L`$ and times $`t\\ge1`$, $`h_{\\ell,t}=A_{\\ell,t}h_{\\ell,t-1}+B_{\\ell,t}y_{\\ell-1,t}`$ and $`y_{\\ell,t}=\\mathrm{out}_{\\ell,t}(h_{\\ell,t},y_{\\ell-1,t})`$, with $`h_{\\ell,t}\\in\\mathbb R^d`$, any width of $`y_{\\ell,t}`$, and matrices that may depend on $`\\ell`$, $`t`$, the input length and $`y_{\\ell-1,t}`$. The composition task with $`K`$ functions on $`[N]`$ streams $`a`$ and then the tables of $`f_1,\\dots,f_K`$; its answer is $`f_K(\\cdots f_1(a)\\cdots)`$, and a model solves it if one decoder reads the answer from the last output. The source speaks of $`p`$ bits per scalar, and its proof uses that the composed affine maps of blocks have entries with $`p`$ bits. Here a model has precision $`p`$ if one set of at most $`2^p`$ reals contains all entries of the composed affine maps of all layers over all nonempty time intervals, on all instances; full precision $`p`$ adds the input matrices, the states and the outputs. Lower bounds assume precision; constructions give full precision.\n\n**Theorem 1 (Q1, first sentence).** For all $`L,N\\ge1`$ and $`\\rho`$ with $`N\\le\\rho^{16}`$, an $`L`$-layer model with $`d=9\\rho^{15}`$ and full precision $`\\lfloor\\log_2N\\rfloor+1`$ composes $`L+3`$ functions. Hence for no $`L\\ge1`$ is there a constant $`C`$ with $`N\\le C\\,dp`$ for all $`N\\ge2`$ and all $`L`$-layer models of full precision $`p`$ that solve the task with $`L+3`$ functions.\n\n**Theorem 2 (Q1, second sentence).** Let $`T_{N,k}`$ be the composition of $`f_1,\\dots,f_k`$ on $`[N]`$ followed by a table $`g:[N]\\to\\{0,1\\}`$, with answer $`g(f_k(\\cdots f_1(a)\\cdots))`$. Every $`(k+1)`$-layer model of precision $`p`$ that solves $`T_{N,k}`$ has $`N\\le2(k+1)(d^2+d)p+1`$, and for $`N\\ge1`$ some $`(k+1)`$-layer model with $`d^2\\le36N`$ and full precision $`1`$ solves it.\n\n**Theorem 3 (Q2 and Q3, deterministic).** For $`K\\ge L\\ge1`$ an $`L`$-layer model of precision $`p`$ that composes $`K`$ functions on $`[N]`$ has $`N\\le2L(d^2+d)p+1`$, and $`N\\le4Ldp+1`$ if all $`A_{\\ell,t}`$ are diagonal. For $`K=L`$ and $`N\\ge1`$ a diagonal model with $`d=N`$ and full precision $`\\lfloor\\log_2N\\rfloor+1`$ solves the task.\n\n**Theorem 4 (Q2, randomised).** Let $`K\\ge L\\ge1`$ and let $`S_\\omega`$, $`\\omega`$ drawn from a probability measure, be $`L`$-layer models with common $`d`$, each of precision $`p`$, with decoders that may depend on $`\\omega`$ (the events \"the answer is right\" are assumed measurable). If every instance is answered rightly with probability at least $`2/3`$, then $`N\\le L(L+1)(d^2+d)p+5`$, and $`N\\le2L(L+1)dp+5`$ if all $`S_\\omega`$ are diagonal; with probability at least $`\\delta`$, $`\\delta N\\le\\frac35L(L+1)(d^2+d)p+\\frac72`$.\n\n**Theorem 5 (Q4).** Let a randomised model be a finite family with the uniform law, one decoder and full precision $`p`$ of every member, right with probability at least $`2/3`$ on every instance; let $`K=L`$. (a) If $`3N\\le rL(L+1)`$, a randomised diagonal model with $`d=2r+2`$ and $`p=\\lfloor\\log_2N\\rfloor+1`$ solves the task. (b) If $`2\\le N`$ and $`L^2\\le N`$, there are such $`d,p`$ with $`L\\,dp\\le80(\\lfloor\\log_2N\\rfloor+1)\\,d'p'`$ for every deterministic diagonal $`L`$-layer model, of dimension $`d'`$ and precision $`p'`$, that solves the task. (c) For every $`C`$ there are $`L,N,p`$ and a randomised diagonal model with $`d=8`$ that solves the task, while every deterministic $`L`$-layer model that solves it has $`d'p'>8Cp`$ and $`d'^2p'>64Cp`$.\n\n**Theorem 6 (one family).** Let $`T_N=T_{N,k}`$ with $`k=\\lfloor\\log_2N\\rfloor`$. (a) For every $`L\\ge1`$ and $`N\\ge2^{L-1}`$, every $`L`$-layer model of precision $`p`$ that solves $`T_N`$ has $`N\\le2L(d^2+d)p+1`$. (b) For every $`N\\ge1`$ a model of depth $`k+1`$ with $`d^2\\le36N`$ and full precision $`1`$ solves $`T_N`$. (c) For no real $`C`$ is $`N\\le C\\,d^2p`$ for all $`N\\ge2`$, all $`L\\ge1`$ and all $`L`$-layer models of full precision $`p`$ that solve $`T_N`$. (d) Every task whose answer is determined by its $`n`$ tokens is solved by a model with $`n`$ layers and $`d=1`$, of full precision $`p`$ whenever $`p\\ge1`$ and all tokens are below $`2^p`$.\n\nSo $`N/L^3`$ improves to $`N/L`$ for deterministic and to $`N/L^2`$ for randomised models at every $`K\\ge L`$. The tasks of Theorem 2 depend on the depth; in Theorem 6 one family has the lower bound at every fixed depth but the upper bound at a growing depth, and (c) shows that a constant independent of the depth is impossible for it. The dimension $`9\\rho^{15}`$ of Theorem 1 is below $`N`$ only for very large $`N`$, and statement 5(b) says something only when $`L>80(\\lfloor\\log_2N\\rfloor+1)`$."
+    },
+    "How the proofs work": {
+      "level": 2,
+      "line": 23,
+      "chars": 3358,
+      "text": "- **Summaries (Lemma 7).** Cut the stream into blocks: block $`0`$ is the token $`a`$, block $`i`$ the table of $`f_i`$. The composed affine map $`\\sigma_{\\ell,i}`$ of layer $`\\ell`$ on block $`i`$ is a function of the tokens of block $`i`$ and of the $`\\sigma_{\\ell',i'}`$ with $`\\ell'<\\ell`$, $`i'<i`$, and the last output is a function of the last token and of all summaries. Each summary takes at most $`2^c`$ values, $`c=(d^2+d)p`$, or $`c=2dp`$ for diagonal models.\n- **An adversary (Lemma 8).** If $`K\\ge L`$ and $`N\\ge2(cL+1)`$, two instances whose last tables take values in a fixed pair have the same last token and the same summaries but different answers. Call an argument bad for a set of tables if the set takes at most half of the admissible values there; then $`2^{\\#\\mathrm{bad}}|G|\\le A^N`$. Fixing a popular value of each summary shrinks each set of tables by a factor at most $`2^c`$, so at most $`cL+1`$ arguments are bad, and the pointer can always be steered to a good argument. This gives the deterministic lower bounds of Theorems 2, 3 and 6(a).\n- **Entropy (Lemmas 9 and 10).** For a set $`F`$ of functions with the uniform law, let the defect be $`\\ln(N^N/|F|)`$ and $`D(F,x)`$ the divergence of the law of $`f(x)`$ from uniform. Then the divergences sum to at most the defect, revealing a summary with $`e^c`$ values raises the mean defect by at most $`c`$, and a variational inequality bounds success probabilities. Revealing the summaries layer by layer, $`L(L+1)/2`$ times in all, bounds the success of any predictor on uniform instances by $`\\frac{e-1}N\\bigl(\\frac{L(L+1)}2c\\ln2+2\\bigr)`$, which gives Theorem 4.\n- **Registers (Lemma 11).** If $`1\\le N\\le\\rho^{2^\\kappa}`$, one layer composes $`\\kappa`$ functions with $`d=(2\\kappa+1)\\rho^{2^\\kappa-1}`$: the state holds, for every prefix of guessed high digits, the partial pointer, and each table entry acts linearly. With $`\\kappa=4`$ for the first layer and one extra function per further layer this gives Theorem 1. Two-digit indicator registers in base $`\\rho`$, $`\\rho^2\\ge N`$, give the upper bound of Theorem 2, and an indicator of the pointer multiplied by the coded entries gives that of Theorem 3.\n- **Random windows (Theorem 5(a)).** Each block $`i`$ gets a uniform shift $`\\omega_i`$ modulo $`N`$, and layer $`q`$ records $`r`$ entries of $`f_i`$ at $`\\omega_i+qr+u`$, $`u<r`$, in two blind tables for the two parities of the block. After block $`q`$, layer $`q`$ knows $`x_{q+1}`$ if the pointer $`x_q`$ lies in the window $`\\omega_q+[0,(q+1)r)`$ recorded by layers $`0,\\dots,q`$ (or its second register already holds it); after one such hit all later layers are one block ahead. No hit has probability at most $`\\prod_q(1-\\min(1,(q+1)r/N))\\le e^{-rL(L+1)/(2N)}\\le e^{-3/2}<\\frac13`$. Parts (b) and (c) compare this with Theorem 3; in (c), $`N=L^2`$ and $`r=3`$.\n- **One token per layer (Theorem 6(d)).** Layer $`\\ell`$ stores the token of time $`\\ell`$ and the outputs carry the lower states, so with as many layers as tokens one dimension suffices; this gives (c).\n\nFor instance, substituting $`N=8`$, $`L=3`$, $`r=2`$ into Theorem 5(a) ($`3N=24=rL(L+1)`$): a randomised diagonal model with $`d=6`$ and $`p=4`$ solves the composition of three functions on $`[8]`$, and the probability of no hit is at most $`(1-\\tfrac28)(1-\\tfrac48)(1-\\tfrac68)=\\tfrac3{32}`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 34,
+      "chars": 1855,
+      "text": "Lean proves Theorems 1 to 6 and Lemmas 7 to 11, together with the model, precision, full precision, the tasks and both notions of randomised model, and the construction for $`K=L-1`$ with $`d=1`$, which is a theorem of the source. The remark of the note is outside Lean. It records that the lower bound of the source rests on a pointer-chasing bound of Mao, Yang and Zhang, which is not used here; that the adversary fixes popular values, as in round elimination; that the construction of Theorem 5(a) uses the mechanism of the randomised protocol of Nisan and Wigderson for pointer chasing, cited, not read, as described by Mao, Yang and Zhang; and that Guha and McGregor prove a lower bound on the total randomised communication for pointer chasing with one function per player, fewer rounds than players and the functions in reverse order, which gives less than Theorem 4. No theorem of the note was found in a predecessor by the search of 24 November 2026. Rounding, bounds on the width of the outputs, realizability by particular architectures, shift-structured and low-rank transitions, and the optimality of the bounds are not addressed.\n\n[Theorem 1: L + 3 functions with dimension O(N^(15/16))](lean/SSMComposition/Width.lean#L200 \"SSMComposition.main_width\") · [Theorem 2: d²p as the resource at each depth](lean/SSMComposition/Square.lean#L308 \"SSMComposition.main_square\") · [Theorem 3: the deterministic bound for K ≥ L](lean/SSMComposition/Lower.lean#L337 \"SSMComposition.main_depth\") · [Theorem 4: the randomised bound](lean/SSMComposition/RandomLower.lean#L289 \"SSMComposition.main_randomized\") · [Theorem 5: randomness helps at K = L](lean/SSMComposition/CoinMain.lean#L141 \"SSMComposition.main_randomness\")\n\n[Guide](GUIDE.pdf) · [Research note](ssm-function-composition.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 42,
+      "chars": 223,
+      "text": "The default Lake target is `SSMComposition`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Discussion, open problems Q1 to Q4",
+      "target": "https://arxiv.org/abs/2604.14501v3",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Theorem 1: L + 3 functions with dimension O(N^(15/16))",
+      "target": "lean/SSMComposition/Width.lean#L200",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Theorem 2: d²p as the resource at each depth",
+      "target": "lean/SSMComposition/Square.lean#L308",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Theorem 3: the deterministic bound for K ≥ L",
+      "target": "lean/SSMComposition/Lower.lean#L337",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Theorem 4: the randomised bound",
+      "target": "lean/SSMComposition/RandomLower.lean#L289",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Theorem 5: randomness helps at K = L",
+      "target": "lean/SSMComposition/CoinMain.lean#L141",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Research note",
+      "target": "ssm-function-composition.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 40
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 40
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Theorem 1: L + 3 functions with dimension O(N^(15/16))",
+      "path": "lean/SSMComposition/Width.lean",
+      "repo_path": "problems/ssm-function-composition/lean/SSMComposition/Width.lean",
+      "line": 200,
+      "symbol": "SSMComposition.main_width",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 2: d²p as the resource at each depth",
+      "path": "lean/SSMComposition/Square.lean",
+      "repo_path": "problems/ssm-function-composition/lean/SSMComposition/Square.lean",
+      "line": 308,
+      "symbol": "SSMComposition.main_square",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 3: the deterministic bound for K ≥ L",
+      "path": "lean/SSMComposition/Lower.lean",
+      "repo_path": "problems/ssm-function-composition/lean/SSMComposition/Lower.lean",
+      "line": 337,
+      "symbol": "SSMComposition.main_depth",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 4: the randomised bound",
+      "path": "lean/SSMComposition/RandomLower.lean",
+      "repo_path": "problems/ssm-function-composition/lean/SSMComposition/RandomLower.lean",
+      "line": 289,
+      "symbol": "SSMComposition.main_randomized",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 5: randomness helps at K = L",
+      "path": "lean/SSMComposition/CoinMain.lean",
+      "repo_path": "problems/ssm-function-composition/lean/SSMComposition/CoinMain.lean",
+      "line": 141,
+      "symbol": "SSMComposition.main_randomness",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2604.14501v3",
+        "base": "2604.14501",
+        "version": "v3",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2604.14501v3",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We answer the first open problem of Zubić, Li, Wang and Scaramuzza exactly as they posed it, its second sentence read at each fixed depth: $`L`$ layers compose $`L+3`$ functions on $`[N]`$ with state dimension $`O(N^{15/16})`$ and $`O(\\log N)`$ bits, so the lower bound cannot be strengthened to $`dp=\\Omega(N/\\mathrm{poly}(L))`$, and at every depth there are composition tasks with a Boolean last table on which $`d^2p`$ is of order $`N`$ while $`dp`$ is $`O(\\sqrt N)`$.",
+      "line": 3,
+      "triggers": [
+        "answer(s)",
+        "first"
+      ]
+    },
+    {
+      "sentence": "For their questions Q2 to Q4 we settle named cases: at every $`K\\ge L`$ the term $`N/L^3`$ improves to $`N/L`$ for deterministic and to $`N/L^2`$ for randomised models, with $`N\\le4Ldp+1`$ for deterministic diagonal transitions, and at $`K=L`$ randomised diagonal models beat all deterministic ones by a factor that is unbounded as the depth grows.",
+      "line": 3,
+      "triggers": [
+        "settles"
+      ]
+    },
+    {
+      "sentence": "The composition task with $`K`$ functions on $`[N]`$ streams $`a`$ and then the tables of $`f_1,\\dots,f_K`$; its answer is $`f_K(\\cdots f_1(a)\\cdots)`$, and a model solves it if one decoder reads the answer from the last output.",
+      "line": 7,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "**Theorem 1 (Q1, first sentence).** For all $`L,N\\ge1`$ and $`\\rho`$ with $`N\\le\\rho^{16}`$, an $`L`$-layer model with $`d=9\\rho^{15}`$ and full precision $`\\lfloor\\log_2N\\rfloor+1`$ composes $`L+3`$ functions.",
+      "line": 9,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "**Theorem 2 (Q1, second sentence).** Let $`T_{N,k}`$ be the composition of $`f_1,\\dots,f_k`$ on $`[N]`$ followed by a table $`g:[N]\\to\\{0,1\\}`$, with answer $`g(f_k(\\cdots f_1(a)\\cdots))`$.",
+      "line": 11,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "**Theorem 4 (Q2, randomised).** Let $`K\\ge L\\ge1`$ and let $`S_\\omega`$, $`\\omega`$ drawn from a probability measure, be $`L`$-layer models with common $`d`$, each of precision $`p`$, with decoders that may depend on $`\\omega`$ (the events \"the answer is right\" are assumed measurable).",
+      "line": 15,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "(d) Every task whose answer is determined by its $`n`$ tokens is solved by a model with $`n`$ layers and $`d=1`$, of full precision $`p`$ whenever $`p\\ge1`$ and all tokens are below $`2^p`$.",
+      "line": 19,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Each summary takes at most $`2^c`$ values, $`c=(d^2+d)p`$, or $`c=2dp`$ for diagonal models.\n- **An adversary (Lemma 8).** If $`K\\ge L`$ and $`N\\ge2(cL+1)`$, two instances whose last tables take values in a fixed pair have the same last token and the same summaries but different answers.",
+      "line": 25,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "With $`\\kappa=4`$ for the first layer and one extra function per further layer this gives Theorem 1.",
+      "line": 28,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The remark of the note is outside Lean.",
+      "line": 36,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "It records that the lower bound of the source rests on a pointer-chasing bound of Mao, Yang and Zhang, which is not used here; that the adversary fixes popular values, as in round elimination; that the construction of Theorem 5(a) uses the mechanism of the randomised protocol of Nisan and Wigderson for pointer chasing, cited, not read, as described by Mao, Yang and Zhang; and that Guha and McGregor prove a lower bound on the total randomised communication for pointer chasing with one function per player, fewer rounds than players and the functions in reverse order, which gives less than Theorem 4.",
+      "line": 36,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The remark of the note is outside Lean.",
+      "line": 36
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/ssm-function-composition/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/ssm-function-composition/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/ssm-function-composition/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/ssm-function-composition/lean/lakefile.toml",
+        "format": "toml",
+        "package": "SSMComposition",
+        "default_targets": [
+          "SSMComposition"
+        ],
+        "lean_libs": [
+          "SSMComposition"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SSMComposition"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 26,
+    "lean_lines": 4995,
+    "lean_bytes": 230603,
+    "statement_files": 22,
+    "statement_file_paths": [
+      "problems/ssm-function-composition/lean/SSMComposition/Adversary.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/CoinCount.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/CoinMachine.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/CoinMain.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/CoinModel.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/CoinTrace.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/CoinWitness.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Diagonal.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Family.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Lower.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Machine.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Pipeline.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/RandomEntropy.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/RandomLower.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/RandomPotential.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/RandomWitness.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Registers.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Sanity.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Square.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Trace.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Width.lean",
+      "problems/ssm-function-composition/lean/SSMComposition/Witness.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 11295,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2604.14501v3"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SSMComposition.main_width",
+        "description": "Theorem 1: L + 3 functions with dimension O(N^(15/16))",
+        "path": "lean/SSMComposition/Width.lean#L200",
+        "repo_path": "problems/ssm-function-composition/lean/SSMComposition/Width.lean",
+        "line": 200,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SSMComposition.main_square",
+        "description": "Theorem 2: d²p as the resource at each depth",
+        "path": "lean/SSMComposition/Square.lean#L308",
+        "repo_path": "problems/ssm-function-composition/lean/SSMComposition/Square.lean",
+        "line": 308,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SSMComposition.main_depth",
+        "description": "Theorem 3: the deterministic bound for K ≥ L",
+        "path": "lean/SSMComposition/Lower.lean#L337",
+        "repo_path": "problems/ssm-function-composition/lean/SSMComposition/Lower.lean",
+        "line": 337,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SSMComposition.main_randomized",
+        "description": "Theorem 4: the randomised bound",
+        "path": "lean/SSMComposition/RandomLower.lean#L289",
+        "repo_path": "problems/ssm-function-composition/lean/SSMComposition/RandomLower.lean",
+        "line": 289,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SSMComposition.main_randomness",
+        "description": "Theorem 5: randomness helps at K = L",
+        "path": "lean/SSMComposition/CoinMain.lean#L141",
+        "repo_path": "problems/ssm-function-composition/lean/SSMComposition/CoinMain.lean",
+        "line": 141,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/ssm-function-composition/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "What is the exact order of the state dimension $`d`$ for composition with $`K=L+3`$ functions?"
+    ],
+    "open_sources": [
+      "problems/ssm-function-composition/ssm-function-composition.pdf#page=4"
+    ],
+    "question_source": "problems/ssm-function-composition/README.md",
+    "idea_source": "problems/ssm-function-composition/README.md#how-the-proofs-work",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "D. Scaramuzza",
+        "label": "Discussion · Questions 1–4",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      },
+      {
+        "author": "N. Zubić",
+        "label": "Discussion · Questions 1–4",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      },
+      {
+        "author": "Q. Li",
+        "label": "Discussion · Questions 1–4",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      },
+      {
+        "author": "Y. Wang",
+        "label": "Discussion · Questions 1–4",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      }
+    ],
+    "edges": [
+      {
+        "a": "ssm-function-composition",
+        "b": "ssm-one-family-explicit",
+        "other": "ssm-one-family-explicit",
+        "reason": "Function composition by state space models in Zubić et al., question 1",
+        "url": "https://arxiv.org/abs/2604.14501"
+      },
+      {
+        "a": "ssm-function-composition",
+        "b": "ssm-one-family",
+        "other": "ssm-one-family",
+        "reason": "Function composition by state space models in Zubić et al., question 1",
+        "url": "https://arxiv.org/abs/2604.14501"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

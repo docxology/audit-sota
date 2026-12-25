@@ -1,0 +1,405 @@
+{
+  "id": "order-convexity-of-exact-masses",
+  "title": "Order convexity of exact atomic masses in a two-site moment problem",
+  "field_index": 1,
+  "field": "Moment problems and real algebraic geometry",
+  "summary": "For a two-site matrix moment problem with positive trace budget $`T`$ and one indefinite Hermitian test $`H`$, the spectral interval $`T\\lambda_{\\min}(H)\\lt c\\lt T\\lambda_{\\max}(H)`$ gives exactly the data for which order convexity fails. Every interior datum admits a forbidden rank-one increment, and real-algebraic decision procedures extend the analysis to finite-site test systems.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/order-convexity-of-exact-masses/",
+  "paths": {
+    "readme": "problems/order-convexity-of-exact-masses/README.md",
+    "research_pdf": "problems/order-convexity-of-exact-masses/order-convexity-of-exact-masses.pdf",
+    "guide_pdf": "problems/order-convexity-of-exact-masses/GUIDE.pdf",
+    "lean_dir": "problems/order-convexity-of-exact-masses/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/order-convexity-of-exact-masses/README.md",
+      "exists": true,
+      "bytes": 3576,
+      "sha256": "9095cb6c98c7a6962c2d1b5af1f23bb700b9fecfb0adf4b0db0567775c5759fc",
+      "git_blob_sha": "1379eacf0fe2bf23c9768ae6d98bf73d5df6b7c1"
+    },
+    "research_pdf": {
+      "path": "problems/order-convexity-of-exact-masses/order-convexity-of-exact-masses.pdf",
+      "exists": true,
+      "bytes": 237245,
+      "sha256": "9be6298cce720d9044bfa67e09f3115956b5b2f7d8c7ad43fb737d1317b56dec",
+      "git_blob_sha": "931ba9f6fe15b0a1825876ec4f3b2195c020aff7"
+    },
+    "guide_pdf": {
+      "path": "problems/order-convexity-of-exact-masses/GUIDE.pdf",
+      "exists": true,
+      "bytes": 110157,
+      "sha256": "d8b96d6807b787c6a24774ea5f001456ccd33db55a181c6d9cf367d5ad0adc02",
+      "git_blob_sha": "c4830e565a06e7979d7facd64f9438cd9f4c838f"
+    },
+    "lean_dir": {
+      "path": "problems/order-convexity-of-exact-masses/lean",
+      "exists": true,
+      "entries": 81
+    }
+  },
+  "readme_text": "# Order convexity of exact atomic masses in a two-site moment problem\n\nMädler and Schmüdgen asked when the masses of positive matrix measures with prescribed moments form an order-convex set (*Linear Algebra and its Applications* **702**, Question 6.15). On two sites with a total trace budget $`T`$ and one Hermitian local test $`H`$, the feasible masses at the first site are [Source paper](https://arxiv.org/abs/2311.10179)\n\n```math\n\\mathcal S(H,T,c)=\\{A\\succeq0:\\mathop{\\mathrm{tr}}\\nolimits A\\le T,\\ \\mathop{\\mathrm{tr}}\\nolimits(HA)=c\\}.\n```\n\nOrder convexity requires every matrix between two feasible masses in the Löwner order to be feasible. If $`H`$ is positive or negative semidefinite, this holds for every $`T,c`$. If $`H`$ is indefinite and $`T\\gt 0`$, it holds exactly when $`c`$ lies outside the open interval $`(T\\lambda_{\\min}(H),T\\lambda_{\\max}(H))`$. For every $`c`$ inside this interval the proof constructs positive definite feasible endpoints $`A,B`$ and an infeasible rank-one increment $`A+uu^*\\preceq B`$. This classifies the two-site, one-local-test case for matrices of arbitrary size.\n\n## Proof and smallest witness\n\nThe mass at the second site can absorb any unused nonnegative trace. This reduces the original measure problem to the matrix set above. For a semidefinite $`H`$ of either sign, the trace pairing with $`H`$ is monotone in the appropriate direction. Between two feasible endpoints the pairing is therefore fixed at $`c`$, and the trace budget is preserved.\n\nFor indefinite $`H`$, suppose a feasible $`A`$ has trace strictly below $`T`$. Choose unit eigenvectors on which $`H`$ has opposite signs. Scale their positive rank-one matrices $`D,E`$ so that $`\\mathop{\\mathrm{tr}}\\nolimits(H(D+E))=0`$ while $`\\mathop{\\mathrm{tr}}\\nolimits(HD)\\gt 0`$. Rescale both to fit the unused trace. Now $`A`$ and $`A+D+E`$ are feasible, whereas $`A+D`$ changes the prescribed datum. Conversely, if every feasible mass uses the entire budget, comparable feasible endpoints must coincide. The spectral inequalities $`\\lambda_{\\min}(H)\\mathop{\\mathrm{tr}}\\nolimits A\\le\\mathop{\\mathrm{tr}}\\nolimits(HA)\\le\\lambda_{\\max}(H)\\mathop{\\mathrm{tr}}\\nolimits A`$ force saturation at the endpoints of the stated interval. In its interior a small multiple of the identity plus a suitable extremal rank-one mass gives strict trace slack.\n\nThe smallest example uses $`H=\\mathop{\\mathrm{diag}}\\nolimits(1,-1)`$, $`T=2`$ and $`c=0`$. The matrices $`I_2/4`$ and $`3I_2/4`$ are feasible. The intermediate matrix $`\\mathop{\\mathrm{diag}}\\nolimits(1/2,1/4)`$ violates the local test. Under a uniformly positive definite test, failure needs at least two sites, matrix size two and a two-dimensional test space. The example attains all three minima.\n\n## Formal scope\n\nLean checks the classification, the witness and the minimality theorem for actual positive matrix measures. It also verifies the general rank-one increment criterion for order convexity of Hermitian sets. The argument decomposes each positive difference into rank-one summands. The project gives an executable decision for finite-site rational and real-algebraic inputs. The simple interval formula specifically uses the two-site trace budget and single local test.\n\n[Spectral criterion for order convexity in Lean](lean/OrderConvexMasses/Spectral.lean#L125)\n\n[Guide](GUIDE.pdf) · [Research note](order-convexity-of-exact-masses.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3570,
+  "readme_lines": 32,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Order convexity of exact atomic masses in a two-site moment problem",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Proof and smallest witness",
+      "line": 11
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 19
+    }
+  ],
+  "sections": {
+    "Order convexity of exact atomic masses in a two-site moment problem": {
+      "level": 1,
+      "line": 1,
+      "chars": 3498,
+      "text": "Mädler and Schmüdgen asked when the masses of positive matrix measures with prescribed moments form an order-convex set (*Linear Algebra and its Applications* **702**, Question 6.15). On two sites with a total trace budget $`T`$ and one Hermitian local test $`H`$, the feasible masses at the first site are [Source paper](https://arxiv.org/abs/2311.10179)\n\n```math\n\\mathcal S(H,T,c)=\\{A\\succeq0:\\mathop{\\mathrm{tr}}\\nolimits A\\le T,\\ \\mathop{\\mathrm{tr}}\\nolimits(HA)=c\\}.\n```\n\nOrder convexity requires every matrix between two feasible masses in the Löwner order to be feasible. If $`H`$ is positive or negative semidefinite, this holds for every $`T,c`$. If $`H`$ is indefinite and $`T\\gt 0`$, it holds exactly when $`c`$ lies outside the open interval $`(T\\lambda_{\\min}(H),T\\lambda_{\\max}(H))`$. For every $`c`$ inside this interval the proof constructs positive definite feasible endpoints $`A,B`$ and an infeasible rank-one increment $`A+uu^*\\preceq B`$. This classifies the two-site, one-local-test case for matrices of arbitrary size.\n\n## Proof and smallest witness\n\nThe mass at the second site can absorb any unused nonnegative trace. This reduces the original measure problem to the matrix set above. For a semidefinite $`H`$ of either sign, the trace pairing with $`H`$ is monotone in the appropriate direction. Between two feasible endpoints the pairing is therefore fixed at $`c`$, and the trace budget is preserved.\n\nFor indefinite $`H`$, suppose a feasible $`A`$ has trace strictly below $`T`$. Choose unit eigenvectors on which $`H`$ has opposite signs. Scale their positive rank-one matrices $`D,E`$ so that $`\\mathop{\\mathrm{tr}}\\nolimits(H(D+E))=0`$ while $`\\mathop{\\mathrm{tr}}\\nolimits(HD)\\gt 0`$. Rescale both to fit the unused trace. Now $`A`$ and $`A+D+E`$ are feasible, whereas $`A+D`$ changes the prescribed datum. Conversely, if every feasible mass uses the entire budget, comparable feasible endpoints must coincide. The spectral inequalities $`\\lambda_{\\min}(H)\\mathop{\\mathrm{tr}}\\nolimits A\\le\\mathop{\\mathrm{tr}}\\nolimits(HA)\\le\\lambda_{\\max}(H)\\mathop{\\mathrm{tr}}\\nolimits A`$ force saturation at the endpoints of the stated interval. In its interior a small multiple of the identity plus a suitable extremal rank-one mass gives strict trace slack.\n\nThe smallest example uses $`H=\\mathop{\\mathrm{diag}}\\nolimits(1,-1)`$, $`T=2`$ and $`c=0`$. The matrices $`I_2/4`$ and $`3I_2/4`$ are feasible. The intermediate matrix $`\\mathop{\\mathrm{diag}}\\nolimits(1/2,1/4)`$ violates the local test. Under a uniformly positive definite test, failure needs at least two sites, matrix size two and a two-dimensional test space. The example attains all three minima.\n\n## Formal scope\n\nLean checks the classification, the witness and the minimality theorem for actual positive matrix measures. It also verifies the general rank-one increment criterion for order convexity of Hermitian sets. The argument decomposes each positive difference into rank-one summands. The project gives an executable decision for finite-site rational and real-algebraic inputs. The simple interval formula specifically uses the two-site trace budget and single local test.\n\n[Spectral criterion for order convexity in Lean](lean/OrderConvexMasses/Spectral.lean#L125)\n\n[Guide](GUIDE.pdf) · [Research note](order-convexity-of-exact-masses.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Proof and smallest witness": {
+      "level": 2,
+      "line": 11,
+      "chars": 1610,
+      "text": "The mass at the second site can absorb any unused nonnegative trace. This reduces the original measure problem to the matrix set above. For a semidefinite $`H`$ of either sign, the trace pairing with $`H`$ is monotone in the appropriate direction. Between two feasible endpoints the pairing is therefore fixed at $`c`$, and the trace budget is preserved.\n\nFor indefinite $`H`$, suppose a feasible $`A`$ has trace strictly below $`T`$. Choose unit eigenvectors on which $`H`$ has opposite signs. Scale their positive rank-one matrices $`D,E`$ so that $`\\mathop{\\mathrm{tr}}\\nolimits(H(D+E))=0`$ while $`\\mathop{\\mathrm{tr}}\\nolimits(HD)\\gt 0`$. Rescale both to fit the unused trace. Now $`A`$ and $`A+D+E`$ are feasible, whereas $`A+D`$ changes the prescribed datum. Conversely, if every feasible mass uses the entire budget, comparable feasible endpoints must coincide. The spectral inequalities $`\\lambda_{\\min}(H)\\mathop{\\mathrm{tr}}\\nolimits A\\le\\mathop{\\mathrm{tr}}\\nolimits(HA)\\le\\lambda_{\\max}(H)\\mathop{\\mathrm{tr}}\\nolimits A`$ force saturation at the endpoints of the stated interval. In its interior a small multiple of the identity plus a suitable extremal rank-one mass gives strict trace slack.\n\nThe smallest example uses $`H=\\mathop{\\mathrm{diag}}\\nolimits(1,-1)`$, $`T=2`$ and $`c=0`$. The matrices $`I_2/4`$ and $`3I_2/4`$ are feasible. The intermediate matrix $`\\mathop{\\mathrm{diag}}\\nolimits(1/2,1/4)`$ violates the local test. Under a uniformly positive definite test, failure needs at least two sites, matrix size two and a two-dimensional test space. The example attains all three minima."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 19,
+      "chars": 794,
+      "text": "Lean checks the classification, the witness and the minimality theorem for actual positive matrix measures. It also verifies the general rank-one increment criterion for order convexity of Hermitian sets. The argument decomposes each positive difference into rank-one summands. The project gives an executable decision for finite-site rational and real-algebraic inputs. The simple interval formula specifically uses the two-site trace budget and single local test.\n\n[Spectral criterion for order convexity in Lean](lean/OrderConvexMasses/Spectral.lean#L125)\n\n[Guide](GUIDE.pdf) · [Research note](order-convexity-of-exact-masses.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://arxiv.org/abs/2311.10179",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Spectral criterion for order convexity in Lean",
+      "target": "lean/OrderConvexMasses/Spectral.lean#L125",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Research note",
+      "target": "order-convexity-of-exact-masses.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 25
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Spectral criterion for order convexity in Lean",
+      "path": "lean/OrderConvexMasses/Spectral.lean",
+      "repo_path": "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/Spectral.lean",
+      "line": 125,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2311.10179",
+        "base": "2311.10179",
+        "version": null,
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2311.10179",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Question 6.15",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2311.10179"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "On two sites with a total trace budget $`T`$ and one Hermitian local test $`H`$, the feasible masses at the first site are [Source paper](https://arxiv.org/abs/2311.10179)",
+      "line": 3,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/order-convexity-of-exact-masses/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/order-convexity-of-exact-masses/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/order-convexity-of-exact-masses/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/order-convexity-of-exact-masses/lean/lakefile.toml",
+        "format": "toml",
+        "package": "ExactMassGeometry",
+        "default_targets": [
+          "OrderConvexMasses"
+        ],
+        "lean_libs": [
+          "OrderConvexMasses",
+          "AdiabaticPositivity",
+          "MatrixMeasureSupport",
+          "ExactAtomicMasses",
+          "RealAlgebraicEffective",
+          "RealAlgebraicQE"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "AdiabaticPositivity",
+      "ExactAtomicMasses",
+      "MatrixMeasureSupport",
+      "OrderConvexMasses",
+      "RealAlgebraicEffective",
+      "RealAlgebraicQE"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 77,
+    "lean_lines": 10389,
+    "lean_bytes": 460092,
+    "statement_files": 74,
+    "statement_file_paths": [
+      "problems/order-convexity-of-exact-masses/lean/AdiabaticPositivity/CoefficientQE.lean",
+      "problems/order-convexity-of-exact-masses/lean/AdiabaticPositivity/ComplexQE.lean",
+      "problems/order-convexity-of-exact-masses/lean/ExactAtomicMasses/FiniteDensity.lean",
+      "problems/order-convexity-of-exact-masses/lean/ExactAtomicMasses/PositiveDensity.lean",
+      "problems/order-convexity-of-exact-masses/lean/MatrixMeasureSupport/AtomicPositiveMeasure.lean",
+      "problems/order-convexity-of-exact-masses/lean/MatrixMeasureSupport/MatrixParameterCompact.lean",
+      "problems/order-convexity-of-exact-masses/lean/MatrixMeasureSupport/PositiveMatrixMeasure.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/Boundary.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/CoordinateSlots.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/Decision.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/DensityTransport.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/ExactDecision.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/Example.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/FailureSyntax.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/Finite.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/FiniteMeasure.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/LocalTest.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/MeasuredMasses.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/MeasuredMinimality.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/MeasuredTheorem.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/RankOne.lean",
+      "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/Spectral.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/AlgebraicCode.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/AlgebraicCodeSyntax.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/AlgebraicCoverage.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/AlgebraicField.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/AlgebraicWitness.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CauchyData.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CoefficientData.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CoefficientGuards.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledDecision.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledElimination.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledEvaluation.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledFormulaFold.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledInput.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledPolynomial.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledProjection.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledQueries.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledSignConditions.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledSyntax.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/CompiledTermOperations.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/ConstrainedQueryData.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/DeferredFormulaData.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/DeferredGuarded.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/DeferredOperations.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/ErasedGuarded.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/Evaluation.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/EvenPseudoRemainder.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/ExecutableSupport.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/FiniteQuantification.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/GuardedData.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/JumpData.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/QEClauses.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/QEExactData.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/QELogic.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/QESampling.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/QESpecialization.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/QuantifierData.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/RationalSpecialization.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/Reification.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/RemainderSpecialization.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/Representation.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/RootDescriptor.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/RootDescriptorSyntax.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/RootQueryData.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/SignSampling.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/SourceEvaluation.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/StandardRefinements.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/SupportCorrespondence.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicEffective/SymbolicNormalForm.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicQE/Coefficients.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicQE/Formula.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicQE/Projection.lean",
+      "problems/order-convexity-of-exact-masses/lean/RealAlgebraicQE/Semialgebraic.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3450,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2311.10179"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "OrderConvexMasses.twoSite_spectral_orderConvex_iff",
+        "description": "Spectral criterion for order convexity",
+        "path": "lean/OrderConvexMasses/Spectral.lean#L125",
+        "repo_path": "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/Spectral.lean",
+        "line": 125,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/order-convexity-of-exact-masses/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/order-convexity-of-exact-masses/README.md",
+    "idea_source": "problems/order-convexity-of-exact-masses/README.md#proof-and-smallest-witness",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "exact-mass-closure",
+        "b": "order-convexity-of-exact-masses",
+        "other": "exact-mass-closure",
+        "reason": "Possible atomic masses of matrix measures with prescribed moments",
+        "url": "https://arxiv.org/abs/2311.10179"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

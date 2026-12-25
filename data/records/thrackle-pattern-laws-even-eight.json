@@ -1,0 +1,1963 @@
+{
+  "id": "thrackle-pattern-laws-even-eight",
+  "title": "Parity obstructions for thrackle patterns and a reduction for even figure-eights",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "No graph containing two vertex-disjoint odd cycles admits an abstract thrackle pattern satisfying condition (K2). For two even cycles of lengths at least six meeting at one vertex, excluding (K)-patterns with the touching rotation is equivalent to two conditions on block tables.",
+  "date": "2026-12-23",
+  "catalogue_release": {
+    "date": "2026-12-23",
+    "label": "23 December 2026",
+    "count": 18
+  },
+  "site_url": "https://sotaresearch.org/research/thrackle-pattern-laws-even-eight/",
+  "paths": {
+    "readme": "problems/thrackle-pattern-laws-even-eight/README.md",
+    "research_pdf": "problems/thrackle-pattern-laws-even-eight/thrackle-pattern-laws-even-eight.pdf",
+    "guide_pdf": "problems/thrackle-pattern-laws-even-eight/GUIDE.pdf",
+    "lean_dir": "problems/thrackle-pattern-laws-even-eight/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/thrackle-pattern-laws-even-eight/README.md",
+      "exists": true,
+      "bytes": 20568,
+      "sha256": "ee9a1e01df3733ab12ab3b5528878586639cd25b56d2e5b402eeeff007a4d202",
+      "git_blob_sha": "109b37dfaece847b8e918362d6e22c2586f0cc23"
+    },
+    "research_pdf": {
+      "path": "problems/thrackle-pattern-laws-even-eight/thrackle-pattern-laws-even-eight.pdf",
+      "exists": true,
+      "bytes": 431651,
+      "sha256": "2ad1f9a56237f787a765ec2eee65cb8f98614b3f926a40e553ed9834fe8cba6a",
+      "git_blob_sha": "a8e522bcff8f94393efb21ecf7c7ba100d37b1d7"
+    },
+    "guide_pdf": {
+      "path": "problems/thrackle-pattern-laws-even-eight/GUIDE.pdf",
+      "exists": true,
+      "bytes": 93985,
+      "sha256": "ba43bb5c28086a6eaf4ca2f44d76d1c77c76ff827d98f5f88e527d75c640a8b8",
+      "git_blob_sha": "d82fc70ba8d1d7fb3a35b11befe1277a3ed0c18b"
+    },
+    "lean_dir": {
+      "path": "problems/thrackle-pattern-laws-even-eight/lean",
+      "exists": true,
+      "entries": 147
+    }
+  },
+  "readme_text": "# Laws of abstract thrackle patterns on the even figure-eight\n\nA thrackle is a drawing of a graph in the plane in which every two edges meet exactly once, at a common end or at a proper\ncrossing. Conway conjectured, in the words of R. Fulek and J. Pach ([arXiv:1002.3904](https://arxiv.org/abs/1002.3904)), that\n\"every thrackle has at most as many edges as vertices\". I. Filković ([arXiv:2612.01414v1](https://arxiv.org/abs/2612.01414v1))\nreduces the conjecture to abstract crossing patterns with two conditions (T) and (K), and asks in Section 5, item 2, whether\nevery figure-eight, dumbbell or theta graph without 4-cycles fails \"to admit an abstract pattern satisfying (T) and (K)\". This package answers the case of dumbbells with two odd cycles: for all odd $`p,q\\ge3`$, every graph containing\nvertex-disjoint cycles of lengths $`p`$ and $`q`$, at every size, admits no abstract pattern satisfying (K2), hence none\nsatisfying (T) and (K). Filković's Lemma 3.3 states this parity law for drawings, and his computation excludes patterns up to 16\nvertices. The package also proves new laws toward the even figure-eights $`C_{2p}\\vee C_{2q}`$, the core of the question from 17\nvertices on: an exact reduction to a no-block law and a no-switch law on block tables, and closed forms and signed laws of (K2)\non block tables at the hub, along the second cycle and at the mixed pairs of the hub.\n\nState of the question: Conway's conjecture holds for every graph with at most 16 vertices (Filković, Theorem 1.1); the best\nrefereed bound is $`\\lvert E\\rvert\\le1.393(\\lvert V\\rvert-1)`$ (Y. Xu, Appl. Math. Comput. 389 (2021) 125573); $`24\\lvert E\\rvert\\le29\\lvert V\\rvert-30`$\nfor $`\\lvert V\\rvert\\ge6`$ is claimed without refereeing (A. Houlberg, Zenodo,\n[doi:10.5281/zenodo.25348903](https://doi.org/10.5281/zenodo.25348903), 17 December 2026).\n\n## Our contribution\n\nProved here, on Filković's question and toward the even figure-eights $`C_{2p}\\vee C_{2q}`$, $`p,q\\ge3`$ (numbering of the note):\n\n* **Theorem 3 (parity laws for patterns).** From (K) alone, two vertex-disjoint cycles of lengths $`p,q\\ge3`$ force the product $`p\\cdot q`$ to be even (the answered case: no dumbbell with two odd cycles admits a (K)-pattern, at every size); a figure-eight forces $`pq\\equiv\\beta_1+\\beta_2`$; a theta graph forces $`ab+bc+ca+[\\rho=\\rho_0]\\equiv0`$; and (K2) excludes 4-cycles. `dumbbell_law`, `figureEight_law`, `theta_law`, `no_four_cycle`.\n* **Theorem 5 (the split).** For $`p,q\\ge3`$ every (K)-pattern on $`C_{2p}\\vee C_{2q}`$ has equal hub bits; \"no (K)-pattern with the touching rotation, for all $`p,q\\ge3`$\" is equivalent to the no-block law together with the no-switch law; and these two laws imply Filković's question for all even figure-eights. `nb3_XF_iff`, `nb3_eightQuestion`.\n* **Theorem 4 (the mirror law).** Negating every sign and reversing every rotation keeps (K). `jmir_condK`.\n* **Propositions 6–11.** Closed forms of (K2) on block tables: adjacent pairs at the hub switch, the hub reading, the place reading, alternating sums, vertex chords with two free bits, the twist at the hub. `hub_switch_first`, `hub_cf`, `piR_read`, `xfAlt_telescope`, `cplc_all`, `cplc_tau_eq`.\n* **Theorems 12 and 14, Proposition 13 (signed laws along the second cycle).** The edge-sum law with an invariant height, the place law, the flip chain, the consistency law, and the transversal laws: the right side of (K2) on two vertices of $`B`$ is the same along every cut off the hub, and its left side vanishes when the cut changes sign at both vertices with opposite signs. They are integer laws of (K2), uniform in $`m,n`$, of the kind Filković's Section 5, item 3, names as needed beyond finite verification. `omg_edgeSum`, `omg_place`, `omg_flipChain`, `omg_consist`, `omg_transversal`, `omg_tvOdd`.\n* **Proposition 15.** A block table on $`C_6\\vee C_6`$ meets the place system, both flip chains and Theorem 14(b) and is no (K)-pattern, so these laws alone do not exclude block tables. `n3h_not_condK2`.\n* **Proposition 16 (mixed pairs at the hub).** If a cut $`A_{x}`$ off the hub changes sign at $`b_{1}`$ and $`B_{1}`$ meets the leg at $`a_{0}`$ of a hub edge $`A_{j}`$, then $`A_x<_{B_1}A_j`$; the same at $`b_{n-1}`$. `hubMixed_succ`, `hubMixed_pred`.\n\nProved again here, with credit: condition (K) for the crossing pattern of a thrackle (I. Filković, arXiv:2612.01414v1, Proposition 2.7), for thrackled cycles $`C_{n}`$, $`n\\ge5`$, without triple points (Theorem 2); the heredity of thrackles and of (K) and the structure lemma for $`\\lvert E\\rvert>\\lvert V\\rvert`$ behind his Lemma 3.1 (Theorem 1). For drawings the laws of Theorem 3 are due to L. Lovász, J. Pach and M. Szegedy, Discrete Comput. Geom. 18 (1997) 369–376, Lemmas 2.1(ii), 2.2 and 2.3. Theorem 2 also proves, for every (K)-pattern on $`C_{n}`$, the rank-parity congruence that Filković verified on all drawings of $`C_{6}`$ and $`C_{8}`$ (his Section 5, item 3).\n## Result\n\nThe numbering is that of the [research note](thrackle-pattern-laws-even-eight.pdf).\n\n* **Theorem 1.** A thrackle restricts to subgraphs; (K) pulls back along embeddings; a finite graph with $`\\lvert E\\rvert>\\lvert V\\rvert`$ contains two vertex-disjoint cycles, two cycles with one common vertex, or a theta graph.\n* **Theorem 2.** For $`n\\ge5`$, the pattern of a thrackled $`C_n`$ without triple points satisfies (K), and $`\\mathop{\\mathrm{rank}}\\nolimits_{a_i}(a_j)+\\mathop{\\mathrm{rank}}\\nolimits_{a_j}(a_i)\\equiv(d-1)(n-d-1)+n \\pmod 2`$.\n* **Theorem 3.** For (K)-patterns: two disjoint cycles give $`pq`$ even; a figure-eight gives $`pq\\equiv\\beta_1+\\beta_2`$; a theta graph gives $`ab+bc+ca+[\\rho=\\rho_0]\\equiv0`$; (K2) excludes 4-cycles.\n* **Theorem 4.** The mirror of a (K)-pattern (signs negated, rotations reversed) is a (K)-pattern.\n* **Theorem 5.** On $`C_{2p}\\vee C_{2q}`$ the hub bits agree, and \"no (K)-pattern with the touching rotation, for all $`p,q\\ge3`$\" is equivalent to the no-block law together with the no-switch law; the conjunction of these two laws implies Filković's figure-eight question for all $`p,q\\ge3`$.\n* **Propositions 6–11.** Closed forms of (K2) on block tables: adjacent pairs at the hub switch, the hub reading, the place reading, alternating-sum identities, the vertex-chord law with two free bits, and the twist law at the hub.\n* **Theorem 12, Proposition 13, Theorem 14.** Along the cycle $`B`$: the edge-sum law and an invariant height, the place law, the flip chain, the consistency law, the transversal law, and the odd transversal law $`LT(l,k)=0`$ across two sides of an edge of $`A`$.\n* **Proposition 15.** An explicit table on $`C_6\\vee C_6`$ satisfies the place system and the odd transversal law with both hub chains active, and violates (K2) at a transversal instance with $`l-k`$ even and at a mixed hub instance.\n* **Proposition 16.** Under (K2) and the block property, if a cut $`A_x`$ off the hub changes sign at $`b_1`$ and $`B_1`$ meets the leg at $`a_0`$ of a hub edge $`A_j`$, then $`A_x<_{B_1}A_j`$; in place bits, $`A_{m-1}<_{B_1}A_x`$ puts the block of $`B`$ before $`A_x`$ along $`A_{m-1}`$ and $`A_0<_{B_1}A_x`$ puts it after $`A_x`$ along $`A_0`$; the same at $`b_{n-1}`$ with the order along $`B_{n-2}`$ reversed.\n\n## How the proof works\n\nCondition (K2), read modulo 2, is bilinear in the cyclic order of the leg ends on the boundary of a cut. Summing it over the\nvertex pairs of two cycles regroups the left sides into a sum over edge pairs, which yields the three parity laws; (K1) turns the\norder of the leg ends at a hub into the rotation there. On the figure-eight with an even number of edges on each cycle the\nfigure-eight law forces the two hub bits to agree, and the mirror pattern moves a pattern with both bits true to the touching\nrotation while keeping (K) and every order; with the switch law (a block table is a pattern with no switch) this splits the\nexclusion of the touching rotation into the no-block law and the no-switch law. On block tables the side of every edge of one\ncycle along an edge of the other is constant, so each instance of (K2) reduces to a few side and order bits; telescoping sums of\nthese readings give the alternating identities, and summing instances along the cycle $`B`$ gives the edge-sum, place and\ntransversal laws. The drawing side (Theorem 2) uses the winding index of closed plane curves: it jumps by one at each transverse\ncrossing, so the crossings of two legs with a closed curve formed by two other legs count both sides of (K2).\n\n## Formal verification\n\nLean proves every numbered statement of the note; the proofs use only the axioms `propext`, `Classical.choice` and\n`Quot.sound`, and `decide` runs only on fixed tables of constant size. The table lists the main declarations;\n[the formalization notes](lean/README.md) match all sixteen numbered statements to their declarations.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1 | Conway's conjecture as a proposition: every thrackle has $`\\lvert E\\rvert\\le\\lvert V\\rvert`$ | [`Statement.lean:55`](lean/ConwayThrackle/Statement.lean#L55 \"ConwayThrackle.Statement\") `Statement` |\n| Theorem 1(a) | a thrackle restricts to every subgraph | [`O6Restrict.lean:34`](lean/ConwayThrackle/O6Restrict.lean#L34 \"ConwayThrackle.Draw.O6Restrict.restrict\") `restrict` |\n| Theorem 1(b) | (K) pulls back along embeddings | [`GenRestrict.lean:170`](lean/ConwayThrackle/GenRestrict.lean#L170 \"ConwayThrackle.Gen.DEmb.condK_comap\") `condK_comap` |\n| Theorem 1(c) | $`\\lvert E\\rvert>\\lvert V\\rvert`$ gives two disjoint cycles, a figure-eight or a theta graph | [`GenBicyclic.lean:269`](lean/ConwayThrackle/GenBicyclic.lean#L269 \"ConwayThrackle.Gen.bicyclic_of_card\") `bicyclic_of_card` |\n| Theorem 2 | the pattern of a thrackled $`C_n`$, $`n\\ge5`$, without triple points satisfies (K) | [`DrawO6.lean:16`](lean/ConwayThrackle/DrawO6.lean#L16 \"ConwayThrackle.Draw.O6cyc\") `O6cyc` |\n| Theorem 2 | rank-parity identity on the drawing | [`DrawO6.lean:29`](lean/ConwayThrackle/DrawO6.lean#L29 \"ConwayThrackle.Draw.rankParity_drawing\") `rankParity_drawing` |\n| Theorem 3(a) | dumbbell: $`pq`$ even | [`GenLaws.lean:165`](lean/ConwayThrackle/GenLaws.lean#L165 \"ConwayThrackle.Gen.dumbbell_law\") `dumbbell_law` |\n| Theorem 3(b) | figure-eight: $`pq\\equiv\\beta_1+\\beta_2`$ | [`GenEight.lean:94`](lean/ConwayThrackle/GenEight.lean#L94 \"ConwayThrackle.Gen.figureEight_law\") `figureEight_law` |\n| Theorem 3(c) | theta: $`ab+bc+ca+[\\rho=\\rho_0]\\equiv0`$ | [`GenTheta.lean:205`](lean/ConwayThrackle/GenTheta.lean#L205 \"ConwayThrackle.Gen.theta_law\") `theta_law` |\n| Theorem 3(d) | no 4-cycle under (K2) | [`GenFour.lean:36`](lean/ConwayThrackle/GenFour.lean#L36 \"ConwayThrackle.Gen.no_four_cycle\") `no_four_cycle` |\n| Theorem 4 | the mirror of a (K)-pattern is a (K)-pattern | [`EightMirLaw.lean:156`](lean/ConwayThrackle/EightMirLaw.lean#L156 \"ConwayThrackle.Gen.jmir_condK\") `jmir_condK` |\n| Theorem 5(a) | hub parity $`\\beta_1=\\beta_2`$ on even eights | [`EightXFCons.lean:77`](lean/ConwayThrackle/EightXFCons.lean#L77 \"ConwayThrackle.Gen.xfc_hub_par\") `xfc_hub_par` |\n| Theorem 5(b) | touching exclusion $`\\iff`$ no-block law and no-switch law, all $`p,q\\ge3`$ | [`EightNoBlock3.lean:66`](lean/ConwayThrackle/EightNoBlock3.lean#L66 \"ConwayThrackle.Gen.EightHub.nb3_XF_iff\") `nb3_XF_iff` |\n| Theorem 5(c) | no-block and no-switch laws give Filković's figure-eight question for all $`p,q\\ge3`$ | [`EightNoBlock3.lean:76`](lean/ConwayThrackle/EightNoBlock3.lean#L76 \"ConwayThrackle.Gen.EightHub.nb3_eightQuestion\") `nb3_eightQuestion` |\n| Theorem 5(d) | on $`\\mathcal F`$: no (K)-pattern with $`\\rho_0`$ $`\\iff`$ no block table with $`\\rho_0`$ and every pattern with $`\\rho_0`$ a block table | [`EightXFCons.lean:133`](lean/ConwayThrackle/EightXFCons.lean#L133 \"ConwayThrackle.Gen.xfc_O10F_iff\") `xfc_O10F_iff` |\n| Theorem 5(d) | on $`\\mathcal F`$: no block table with $`\\rho_0`$ $`\\iff`$ no block table at all | [`EightCplCOrd.lean:44`](lean/ConwayThrackle/EightCplCOrd.lean#L44 \"ConwayThrackle.Gen.EightHub.cplc_CPLC_iff_noBlock\") `cplc_CPLC_iff_noBlock` |\n| Theorem 5(d) | on $`\\mathcal F`$: every pattern with $`\\rho_0`$ a block table $`\\iff`$ no switch | [`EightBlkSwitch.lean:164`](lean/ConwayThrackle/EightBlkSwitch.lean#L164 \"ConwayThrackle.Gen.jblk_blk_iff\") `jblk_blk_iff` |\n| Theorem 5(d) | on $`\\mathcal F`$: the two block statements give the figure-eight question | [`EightMirLaw.lean:207`](lean/ConwayThrackle/EightMirLaw.lean#L207 \"ConwayThrackle.Gen.jmir_eightQuestion\") `jmir_eightQuestion` |\n| Proposition 6 | adjacent-pair law at the hub switch, $`c`$ minimal | [`GenHubSwitch.lean:105`](lean/ConwayThrackle/GenHubSwitch.lean#L105 \"ConwayThrackle.Gen.hub_switch_first\") `hub_switch_first` |\n| Proposition 6 | the same, $`c`$ maximal | [`GenHubSwitch.lean:121`](lean/ConwayThrackle/GenHubSwitch.lean#L121 \"ConwayThrackle.Gen.hub_switch_last\") `hub_switch_last` |\n| Proposition 6 | the second hub-switch path, $`c`$ minimal | [`GenHubSwitch.lean:137`](lean/ConwayThrackle/GenHubSwitch.lean#L137 \"ConwayThrackle.Gen.hub_switch_first'\") `hub_switch_first'` |\n| Proposition 6 | the second hub-switch path, $`c`$ maximal | [`GenHubSwitch.lean:153`](lean/ConwayThrackle/GenHubSwitch.lean#L153 \"ConwayThrackle.Gen.hub_switch_last'\") `hub_switch_last'` |\n| Proposition 7 | hub reading $`\\chi_{r_0}=I+H`$ | [`EightHubInv.lean:102`](lean/ConwayThrackle/EightHubInv.lean#L102 \"ConwayThrackle.Gen.EightHub.hub_cf\") `hub_cf` |\n| Proposition 7 | closed form $`\\rho(f_1)-\\rho(f_2)=I+H`$ | [`EightHubRead.lean:119`](lean/ConwayThrackle/EightHubRead.lean#L119 \"ConwayThrackle.Gen.EightHub.hubR_hub_eq\") `hubR_hub_eq` |\n| Proposition 8 | place reading of (K2) as a bilinear form | [`EightPiRead.lean:108`](lean/ConwayThrackle/EightPiRead.lean#L108 \"ConwayThrackle.Gen.EightHub.piR_read\") `piR_read` |\n| Proposition 8 | place reading at $`J(1,t)`$ on the eight | [`EightPiRead.lean:162`](lean/ConwayThrackle/EightPiRead.lean#L162 \"ConwayThrackle.Gen.EightHub.piR_eight\") `piR_eight` |\n| Proposition 9(a) | telescoping identity | [`EightXFAlt.lean:31`](lean/ConwayThrackle/EightXFAlt.lean#L31 \"ConwayThrackle.Gen.EightHub.xfAlt_telescope\") `xfAlt_telescope` |\n| Proposition 9(b) | alternating hub sum from the hub equations | [`EightXFAlt.lean:189`](lean/ConwayThrackle/EightXFAlt.lean#L189 \"ConwayThrackle.Gen.EightHub.xfAlt_sum_of_hub\") `xfAlt_sum_of_hub` |\n| Proposition 9(c) | alternating place sum | [`EightCpl.lean:142`](lean/ConwayThrackle/EightCpl.lean#L142 \"ConwayThrackle.Gen.EightHub.cpl_alt\") `cpl_alt` |\n| Proposition 9(c) | $`\\Phi(t)`$ is the self invariant along any interior cut | [`EightCpl.lean:175`](lean/ConwayThrackle/EightCpl.lean#L175 \"ConwayThrackle.Gen.EightHub.cpl_K\") `cpl_K` |\n| Proposition 9(c) | coupling identity | [`EightCpl.lean:199`](lean/ConwayThrackle/EightCpl.lean#L199 \"ConwayThrackle.Gen.EightHub.cpl_sum\") `cpl_sum` |\n| Proposition 9(c) | mirrored alternating sum at $`b_{n-1}`$ | [`EightCplCMirror.lean:183`](lean/ConwayThrackle/EightCplCMirror.lean#L183 \"ConwayThrackle.Gen.EightHub.cplc_sumM\") `cplc_sumM` |\n| Proposition 10 | vertex-chord law | [`EightCplAll.lean:85`](lean/ConwayThrackle/EightCplAll.lean#L85 \"ConwayThrackle.Gen.EightHub.cplc_all\") `cplc_all` |\n| Proposition 10 | two order bits enter no vertex-chord equation | [`EightCplAll.lean:134`](lean/ConwayThrackle/EightCplAll.lean#L134 \"ConwayThrackle.Gen.EightHub.cplc_free\") `cplc_free` |\n| Proposition 11(a) | double-corner law | [`EightCplCHub.lean:150`](lean/ConwayThrackle/EightCplCHub.lean#L150 \"ConwayThrackle.Gen.EightHub.cplc_dc\") `cplc_dc` |\n| Proposition 11(b) | twist law under (K1) | [`EightCplCTau.lean:96`](lean/ConwayThrackle/EightCplCTau.lean#L96 \"ConwayThrackle.Gen.EightHub.cplc_tau_eq\") `cplc_tau_eq` |\n| Proposition 11(b) | double-corner law without the rotation | [`EightCplCTau.lean:116`](lean/ConwayThrackle/EightCplCTau.lean#L116 \"ConwayThrackle.Gen.EightHub.cplc_dc_tau\") `cplc_dc_tau` |\n| Proposition 11(c) | cross form of the touching rotation | [`EightCplCRho.lean:108`](lean/ConwayThrackle/EightCplCRho.lean#L108 \"ConwayThrackle.Gen.EightHub.cplc_rho0X\") `cplc_rho0X` |\n| Theorem 12 | edge-sum law | [`EightOmegaEdgeSum.lean:215`](lean/ConwayThrackle/EightOmegaEdgeSum.lean#L215 \"ConwayThrackle.Gen.EightHub.omg_edgeSum\") `omg_edgeSum` |\n| Theorem 12 | segment law and the height $`h(x)`$ | [`EightOmegaEdgeSum.lean:450`](lean/ConwayThrackle/EightOmegaEdgeSum.lean#L450 \"ConwayThrackle.Gen.EightHub.omg_segment\") `omg_segment` |\n| Theorem 12 | the table `MalNo.T` meets the vertex sums and breaks the edge sum | [`EightOmegaEdgeSum.lean:486`](lean/ConwayThrackle/EightOmegaEdgeSum.lean#L486 \"ConwayThrackle.Gen.EightHub.omg_malNo_fail\") `omg_malNo_fail` |\n| Proposition 13(a) | place law of one (K2) instance | [`EightOmegaPlace.lean:192`](lean/ConwayThrackle/EightOmegaPlace.lean#L192 \"ConwayThrackle.Gen.EightHub.omg_place\") `omg_place` |\n| Proposition 13(b) | flip chain | [`EightOmegaFlipChain.lean:57`](lean/ConwayThrackle/EightOmegaFlipChain.lean#L57 \"ConwayThrackle.Gen.EightHub.omg_flipChain\") `omg_flipChain` |\n| Proposition 13(c) | consistency law | [`EightOmegaConsist.lean:43`](lean/ConwayThrackle/EightOmegaConsist.lean#L43 \"ConwayThrackle.Gen.EightHub.omg_consist\") `omg_consist` |\n| Theorem 14(a) | transversal law | [`EightOmegaTransversal.lean:66`](lean/ConwayThrackle/EightOmegaTransversal.lean#L66 \"ConwayThrackle.Gen.EightHub.omg_transversal\") `omg_transversal` |\n| Theorem 14(b) | odd transversal law: $`LT(l,k)=0`$ across two sides of $`A_y`$ | [`EightOmegaTvOdd.lean:75`](lean/ConwayThrackle/EightOmegaTvOdd.lean#L75 \"ConwayThrackle.Gen.EightHub.omg_tvOdd\") `omg_tvOdd` |\n| Proposition 15 | the table `N3H` violates (K2) | [`EightOmegaN3H.lean:154`](lean/ConwayThrackle/EightOmegaN3H.lean#L154 \"ConwayThrackle.Gen.EightHub.n3h_not_condK2\") `n3h_not_condK2` |\n| Proposition 15 | every instance of Theorem 14(b) holds on `N3H` | [`EightOmegaTvOdd.lean:127`](lean/ConwayThrackle/EightOmegaTvOdd.lean#L127 \"ConwayThrackle.Gen.EightHub.n3h_tvOdd\") `n3h_tvOdd` |\n| Proposition 16 | mixed pair at $`b_1`$: the leg of a hub edge meets $`B_1`$ only if $`A_x<_{B_1}A_j`$ | [`EightHubMixed.lean:64`](lean/ConwayThrackle/EightHubMixed.lean#L64 \"ConwayThrackle.Gen.EightHub.hubMixed_succ\") `hubMixed_succ` |\n| Proposition 16 | mixed pair at $`b_{n-1}`$ | [`EightHubMixed.lean:173`](lean/ConwayThrackle/EightHubMixed.lean#L173 \"ConwayThrackle.Gen.EightHub.hubMixed_pred\") `hubMixed_pred` |\n| Proposition 16 | the leg of a hub edge at $`a_0`$ read as a place bit | [`EightHubMixed.lean:282`](lean/ConwayThrackle/EightHubMixed.lean#L282 \"ConwayThrackle.Gen.EightHub.meetsLeg_hubIn\") `meetsLeg_hubIn` |\n| Proposition 16 | the place bit of $`A_{m-1}`$ forced at $`b_1`$ | [`EightHubMixed.lean:347`](lean/ConwayThrackle/EightHubMixed.lean#L347 \"ConwayThrackle.Gen.EightHub.hubMixed_succ_last\") `hubMixed_succ_last` |\n| Proposition 16 | the place bit of $`A_0`$ forced at $`b_1`$ | [`EightHubMixed.lean:366`](lean/ConwayThrackle/EightHubMixed.lean#L366 \"ConwayThrackle.Gen.EightHub.hubMixed_succ_first\") `hubMixed_succ_first` |\n\nOutside Lean, argued in the literature and cited: that the pattern of every thrackle satisfies (T) and (K) (Filković,\nProposition 2.7) and that a minimal counterexample is a figure-eight, a dumbbell or a theta graph (Filković, Lemma 3.1, with a\ncomputer check up to 16 vertices); Theorem 2 covers cycles without triple points. The parity laws were proved for drawings by\nL. Lovász, J. Pach and M. Szegedy (Discrete Comput. Geom. 18 (1997) 369–376); Theorem 3 proves them for abstract patterns from\n(K).\n\nCredits: the library `CurveIndex` of this project (winding index of closed plane curves, its local constancy, the jump at\ntransverse crossings, corner values) is written on mathlib. No third-party code is copied. The definitions of pattern, leg end,\nrank and the conditions (K) and (T) follow Filković's paper; his reproducibility repository\n([trivial-si/ctc](https://github.com/trivial-si/ctc), MIT licence for code) was read as text for these definitions only.\nR. Fulek and J. Pach, Comput. Geom. 44 (2011) 345–355, was read for the definition of a thrackle and Conway's doubling.\n\n[Guide](GUIDE.pdf) · [Research note](thrackle-pattern-laws-even-eight.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ConwayThrackle`. With Git and Elan installed, build it from this problem directory using the pinned\nLean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 20540,
+  "readme_lines": 144,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Laws of abstract thrackle patterns on the even figure-eight",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Our contribution",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 32
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 46
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 59
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 135
+    }
+  ],
+  "sections": {
+    "Laws of abstract thrackle patterns on the even figure-eight": {
+      "level": 1,
+      "line": 1,
+      "chars": 20476,
+      "text": "A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once, at a common end or at a proper\ncrossing. Conway conjectured, in the words of R. Fulek and J. Pach ([arXiv:1002.3904](https://arxiv.org/abs/1002.3904)), that\n\"every thrackle has at most as many edges as vertices\". I. Filković ([arXiv:2612.01414v1](https://arxiv.org/abs/2612.01414v1))\nreduces the conjecture to abstract crossing patterns with two conditions (T) and (K), and asks in Section 5, item 2, whether\nevery figure-eight, dumbbell or theta graph without 4-cycles fails \"to admit an abstract pattern satisfying (T) and (K)\". This package answers the case of dumbbells with two odd cycles: for all odd $`p,q\\ge3`$, every graph containing\nvertex-disjoint cycles of lengths $`p`$ and $`q`$, at every size, admits no abstract pattern satisfying (K2), hence none\nsatisfying (T) and (K). Filković's Lemma 3.3 states this parity law for drawings, and his computation excludes patterns up to 16\nvertices. The package also proves new laws toward the even figure-eights $`C_{2p}\\vee C_{2q}`$, the core of the question from 17\nvertices on: an exact reduction to a no-block law and a no-switch law on block tables, and closed forms and signed laws of (K2)\non block tables at the hub, along the second cycle and at the mixed pairs of the hub.\n\nState of the question: Conway's conjecture holds for every graph with at most 16 vertices (Filković, Theorem 1.1); the best\nrefereed bound is $`\\lvert E\\rvert\\le1.393(\\lvert V\\rvert-1)`$ (Y. Xu, Appl. Math. Comput. 389 (2021) 125573); $`24\\lvert E\\rvert\\le29\\lvert V\\rvert-30`$\nfor $`\\lvert V\\rvert\\ge6`$ is claimed without refereeing (A. Houlberg, Zenodo,\n[doi:10.5281/zenodo.25348903](https://doi.org/10.5281/zenodo.25348903), 17 December 2026).\n\n## Our contribution\n\nProved here, on Filković's question and toward the even figure-eights $`C_{2p}\\vee C_{2q}`$, $`p,q\\ge3`$ (numbering of the note):\n\n* **Theorem 3 (parity laws for patterns).** From (K) alone, two vertex-disjoint cycles of lengths $`p,q\\ge3`$ force the product $`p\\cdot q`$ to be even (the answered case: no dumbbell with two odd cycles admits a (K)-pattern, at every size); a figure-eight forces $`pq\\equiv\\beta_1+\\beta_2`$; a theta graph forces $`ab+bc+ca+[\\rho=\\rho_0]\\equiv0`$; and (K2) excludes 4-cycles. `dumbbell_law`, `figureEight_law`, `theta_law`, `no_four_cycle`.\n* **Theorem 5 (the split).** For $`p,q\\ge3`$ every (K)-pattern on $`C_{2p}\\vee C_{2q}`$ has equal hub bits; \"no (K)-pattern with the touching rotation, for all $`p,q\\ge3`$\" is equivalent to the no-block law together with the no-switch law; and these two laws imply Filković's question for all even figure-eights. `nb3_XF_iff`, `nb3_eightQuestion`.\n* **Theorem 4 (the mirror law).** Negating every sign and reversing every rotation keeps (K). `jmir_condK`.\n* **Propositions 6–11.** Closed forms of (K2) on block tables: adjacent pairs at the hub switch, the hub reading, the place reading, alternating sums, vertex chords with two free bits, the twist at the hub. `hub_switch_first`, `hub_cf`, `piR_read`, `xfAlt_telescope`, `cplc_all`, `cplc_tau_eq`.\n* **Theorems 12 and 14, Proposition 13 (signed laws along the second cycle).** The edge-sum law with an invariant height, the place law, the flip chain, the consistency law, and the transversal laws: the right side of (K2) on two vertices of $`B`$ is the same along every cut off the hub, and its left side vanishes when the cut changes sign at both vertices with opposite signs. They are integer laws of (K2), uniform in $`m,n`$, of the kind Filković's Section 5, item 3, names as needed beyond finite verification. `omg_edgeSum`, `omg_place`, `omg_flipChain`, `omg_consist`, `omg_transversal`, `omg_tvOdd`.\n* **Proposition 15.** A block table on $`C_6\\vee C_6`$ meets the place system, both flip chains and Theorem 14(b) and is no (K)-pattern, so these laws alone do not exclude block tables. `n3h_not_condK2`.\n* **Proposition 16 (mixed pairs at the hub).** If a cut $`A_{x}`$ off the hub changes sign at $`b_{1}`$ and $`B_{1}`$ meets the leg at $`a_{0}`$ of a hub edge $`A_{j}`$, then $`A_x<_{B_1}A_j`$; the same at $`b_{n-1}`$. `hubMixed_succ`, `hubMixed_pred`.\n\nProved again here, with credit: condition (K) for the crossing pattern of a thrackle (I. Filković, arXiv:2612.01414v1, Proposition 2.7), for thrackled cycles $`C_{n}`$, $`n\\ge5`$, without triple points (Theorem 2); the heredity of thrackles and of (K) and the structure lemma for $`\\lvert E\\rvert>\\lvert V\\rvert`$ behind his Lemma 3.1 (Theorem 1). For drawings the laws of Theorem 3 are due to L. Lovász, J. Pach and M. Szegedy, Discrete Comput. Geom. 18 (1997) 369–376, Lemmas 2.1(ii), 2.2 and 2.3. Theorem 2 also proves, for every (K)-pattern on $`C_{n}`$, the rank-parity congruence that Filković verified on all drawings of $`C_{6}`$ and $`C_{8}`$ (his Section 5, item 3).\n## Result\n\nThe numbering is that of the [research note](thrackle-pattern-laws-even-eight.pdf).\n\n* **Theorem 1.** A thrackle restricts to subgraphs; (K) pulls back along embeddings; a finite graph with $`\\lvert E\\rvert>\\lvert V\\rvert`$ contains two vertex-disjoint cycles, two cycles with one common vertex, or a theta graph.\n* **Theorem 2.** For $`n\\ge5`$, the pattern of a thrackled $`C_n`$ without triple points satisfies (K), and $`\\mathop{\\mathrm{rank}}\\nolimits_{a_i}(a_j)+\\mathop{\\mathrm{rank}}\\nolimits_{a_j}(a_i)\\equiv(d-1)(n-d-1)+n \\pmod 2`$.\n* **Theorem 3.** For (K)-patterns: two disjoint cycles give $`pq`$ even; a figure-eight gives $`pq\\equiv\\beta_1+\\beta_2`$; a theta graph gives $`ab+bc+ca+[\\rho=\\rho_0]\\equiv0`$; (K2) excludes 4-cycles.\n* **Theorem 4.** The mirror of a (K)-pattern (signs negated, rotations reversed) is a (K)-pattern.\n* **Theorem 5.** On $`C_{2p}\\vee C_{2q}`$ the hub bits agree, and \"no (K)-pattern with the touching rotation, for all $`p,q\\ge3`$\" is equivalent to the no-block law together with the no-switch law; the conjunction of these two laws implies Filković's figure-eight question for all $`p,q\\ge3`$.\n* **Propositions 6–11.** Closed forms of (K2) on block tables: adjacent pairs at the hub switch, the hub reading, the place reading, alternating-sum identities, the vertex-chord law with two free bits, and the twist law at the hub.\n* **Theorem 12, Proposition 13, Theorem 14.** Along the cycle $`B`$: the edge-sum law and an invariant height, the place law, the flip chain, the consistency law, the transversal law, and the odd transversal law $`LT(l,k)=0`$ across two sides of an edge of $`A`$.\n* **Proposition 15.** An explicit table on $`C_6\\vee C_6`$ satisfies the place system and the odd transversal law with both hub chains active, and violates (K2) at a transversal instance with $`l-k`$ even and at a mixed hub instance.\n* **Proposition 16.** Under (K2) and the block property, if a cut $`A_x`$ off the hub changes sign at $`b_1`$ and $`B_1`$ meets the leg at $`a_0`$ of a hub edge $`A_j`$, then $`A_x<_{B_1}A_j`$; in place bits, $`A_{m-1}<_{B_1}A_x`$ puts the block of $`B`$ before $`A_x`$ along $`A_{m-1}`$ and $`A_0<_{B_1}A_x`$ puts it after $`A_x`$ along $`A_0`$; the same at $`b_{n-1}`$ with the order along $`B_{n-2}`$ reversed.\n\n## How the proof works\n\nCondition (K2), read modulo 2, is bilinear in the cyclic order of the leg ends on the boundary of a cut. Summing it over the\nvertex pairs of two cycles regroups the left sides into a sum over edge pairs, which yields the three parity laws; (K1) turns the\norder of the leg ends at a hub into the rotation there. On the figure-eight with an even number of edges on each cycle the\nfigure-eight law forces the two hub bits to agree, and the mirror pattern moves a pattern with both bits true to the touching\nrotation while keeping (K) and every order; with the switch law (a block table is a pattern with no switch) this splits the\nexclusion of the touching rotation into the no-block law and the no-switch law. On block tables the side of every edge of one\ncycle along an edge of the other is constant, so each instance of (K2) reduces to a few side and order bits; telescoping sums of\nthese readings give the alternating identities, and summing instances along the cycle $`B`$ gives the edge-sum, place and\ntransversal laws. The drawing side (Theorem 2) uses the winding index of closed plane curves: it jumps by one at each transverse\ncrossing, so the crossings of two legs with a closed curve formed by two other legs count both sides of (K2).\n\n## Formal verification\n\nLean proves every numbered statement of the note; the proofs use only the axioms `propext`, `Classical.choice` and\n`Quot.sound`, and `decide` runs only on fixed tables of constant size. The table lists the main declarations;\n[the formalization notes](lean/README.md) match all sixteen numbered statements to their declarations.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1 | Conway's conjecture as a proposition: every thrackle has $`\\lvert E\\rvert\\le\\lvert V\\rvert`$ | [`Statement.lean:55`](lean/ConwayThrackle/Statement.lean#L55 \"ConwayThrackle.Statement\") `Statement` |\n| Theorem 1(a) | a thrackle restricts to every subgraph | [`O6Restrict.lean:34`](lean/ConwayThrackle/O6Restrict.lean#L34 \"ConwayThrackle.Draw.O6Restrict.restrict\") `restrict` |\n| Theorem 1(b) | (K) pulls back along embeddings | [`GenRestrict.lean:170`](lean/ConwayThrackle/GenRestrict.lean#L170 \"ConwayThrackle.Gen.DEmb.condK_comap\") `condK_comap` |\n| Theorem 1(c) | $`\\lvert E\\rvert>\\lvert V\\rvert`$ gives two disjoint cycles, a figure-eight or a theta graph | [`GenBicyclic.lean:269`](lean/ConwayThrackle/GenBicyclic.lean#L269 \"ConwayThrackle.Gen.bicyclic_of_card\") `bicyclic_of_card` |\n| Theorem 2 | the pattern of a thrackled $`C_n`$, $`n\\ge5`$, without triple points satisfies (K) | [`DrawO6.lean:16`](lean/ConwayThrackle/DrawO6.lean#L16 \"ConwayThrackle.Draw.O6cyc\") `O6cyc` |\n| Theorem 2 | rank-parity identity on the drawing | [`DrawO6.lean:29`](lean/ConwayThrackle/DrawO6.lean#L29 \"ConwayThrackle.Draw.rankParity_drawing\") `rankParity_drawing` |\n| Theorem 3(a) | dumbbell: $`pq`$ even | [`GenLaws.lean:165`](lean/ConwayThrackle/GenLaws.lean#L165 \"ConwayThrackle.Gen.dumbbell_law\") `dumbbell_law` |\n| Theorem 3(b) | figure-eight: $`pq\\equiv\\beta_1+\\beta_2`$ | [`GenEight.lean:94`](lean/ConwayThrackle/GenEight.lean#L94 \"ConwayThrackle.Gen.figureEight_law\") `figureEight_law` |\n| Theorem 3(c) | theta: $`ab+bc+ca+[\\rho=\\rho_0]\\equiv0`$ | [`GenTheta.lean:205`](lean/ConwayThrackle/GenTheta.lean#L205 \"ConwayThrackle.Gen.theta_law\") `theta_law` |\n| Theorem 3(d) | no 4-cycle under (K2) | [`GenFour.lean:36`](lean/ConwayThrackle/GenFour.lean#L36 \"ConwayThrackle.Gen.no_four_cycle\") `no_four_cycle` |\n| Theorem 4 | the mirror of a (K)-pattern is a (K)-pattern | [`EightMirLaw.lean:156`](lean/ConwayThrackle/EightMirLaw.lean#L156 \"ConwayThrackle.Gen.jmir_condK\") `jmir_condK` |\n| Theorem 5(a) | hub parity $`\\beta_1=\\beta_2`$ on even eights | [`EightXFCons.lean:77`](lean/ConwayThrackle/EightXFCons.lean#L77 \"ConwayThrackle.Gen.xfc_hub_par\") `xfc_hub_par` |\n| Theorem 5(b) | touching exclusion $`\\iff`$ no-block law and no-switch law, all $`p,q\\ge3`$ | [`EightNoBlock3.lean:66`](lean/ConwayThrackle/EightNoBlock3.lean#L66 \"ConwayThrackle.Gen.EightHub.nb3_XF_iff\") `nb3_XF_iff` |\n| Theorem 5(c) | no-block and no-switch laws give Filković's figure-eight question for all $`p,q\\ge3`$ | [`EightNoBlock3.lean:76`](lean/ConwayThrackle/EightNoBlock3.lean#L76 \"ConwayThrackle.Gen.EightHub.nb3_eightQuestion\") `nb3_eightQuestion` |\n| Theorem 5(d) | on $`\\mathcal F`$: no (K)-pattern with $`\\rho_0`$ $`\\iff`$ no block table with $`\\rho_0`$ and every pattern with $`\\rho_0`$ a block table | [`EightXFCons.lean:133`](lean/ConwayThrackle/EightXFCons.lean#L133 \"ConwayThrackle.Gen.xfc_O10F_iff\") `xfc_O10F_iff` |\n| Theorem 5(d) | on $`\\mathcal F`$: no block table with $`\\rho_0`$ $`\\iff`$ no block table at all | [`EightCplCOrd.lean:44`](lean/ConwayThrackle/EightCplCOrd.lean#L44 \"ConwayThrackle.Gen.EightHub.cplc_CPLC_iff_noBlock\") `cplc_CPLC_iff_noBlock` |\n| Theorem 5(d) | on $`\\mathcal F`$: every pattern with $`\\rho_0`$ a block table $`\\iff`$ no switch | [`EightBlkSwitch.lean:164`](lean/ConwayThrackle/EightBlkSwitch.lean#L164 \"ConwayThrackle.Gen.jblk_blk_iff\") `jblk_blk_iff` |\n| Theorem 5(d) | on $`\\mathcal F`$: the two block statements give the figure-eight question | [`EightMirLaw.lean:207`](lean/ConwayThrackle/EightMirLaw.lean#L207 \"ConwayThrackle.Gen.jmir_eightQuestion\") `jmir_eightQuestion` |\n| Proposition 6 | adjacent-pair law at the hub switch, $`c`$ minimal | [`GenHubSwitch.lean:105`](lean/ConwayThrackle/GenHubSwitch.lean#L105 \"ConwayThrackle.Gen.hub_switch_first\") `hub_switch_first` |\n| Proposition 6 | the same, $`c`$ maximal | [`GenHubSwitch.lean:121`](lean/ConwayThrackle/GenHubSwitch.lean#L121 \"ConwayThrackle.Gen.hub_switch_last\") `hub_switch_last` |\n| Proposition 6 | the second hub-switch path, $`c`$ minimal | [`GenHubSwitch.lean:137`](lean/ConwayThrackle/GenHubSwitch.lean#L137 \"ConwayThrackle.Gen.hub_switch_first'\") `hub_switch_first'` |\n| Proposition 6 | the second hub-switch path, $`c`$ maximal | [`GenHubSwitch.lean:153`](lean/ConwayThrackle/GenHubSwitch.lean#L153 \"ConwayThrackle.Gen.hub_switch_last'\") `hub_switch_last'` |\n| Proposition 7 | hub reading $`\\chi_{r_0}=I+H`$ | [`EightHubInv.lean:102`](lean/ConwayThrackle/EightHubInv.lean#L102 \"ConwayThrackle.Gen.EightHub.hub_cf\") `hub_cf` |\n| Proposition 7 | closed form $`\\rho(f_1)-\\rho(f_2)=I+H`$ | [`EightHubRead.lean:119`](lean/ConwayThrackle/EightHubRead.lean#L119 \"ConwayThrackle.Gen.EightHub.hubR_hub_eq\") `hubR_hub_eq` |\n| Proposition 8 | place reading of (K2) as a bilinear form | [`EightPiRead.lean:108`](lean/ConwayThrackle/EightPiRead.lean#L108 \"ConwayThrackle.Gen.EightHub.piR_read\") `piR_read` |\n| Proposition 8 | place reading at $`J(1,t)`$ on the eight | [`EightPiRead.lean:162`](lean/ConwayThrackle/EightPiRead.lean#L162 \"ConwayThrackle.Gen.EightHub.piR_eight\") `piR_eight` |\n| Proposition 9(a) | telescoping identity | [`EightXFAlt.lean:31`](lean/ConwayThrackle/EightXFAlt.lean#L31 \"ConwayThrackle.Gen.EightHub.xfAlt_telescope\") `xfAlt_telescope` |\n| Proposition 9(b) | alternating hub sum from the hub equations | [`EightXFAlt.lean:189`](lean/ConwayThrackle/EightXFAlt.lean#L189 \"ConwayThrackle.Gen.EightHub.xfAlt_sum_of_hub\") `xfAlt_sum_of_hub` |\n| Proposition 9(c) | alternating place sum | [`EightCpl.lean:142`](lean/ConwayThrackle/EightCpl.lean#L142 \"ConwayThrackle.Gen.EightHub.cpl_alt\") `cpl_alt` |\n| Proposition 9(c) | $`\\Phi(t)`$ is the self invariant along any interior cut | [`EightCpl.lean:175`](lean/ConwayThrackle/EightCpl.lean#L175 \"ConwayThrackle.Gen.EightHub.cpl_K\") `cpl_K` |\n| Proposition 9(c) | coupling identity | [`EightCpl.lean:199`](lean/ConwayThrackle/EightCpl.lean#L199 \"ConwayThrackle.Gen.EightHub.cpl_sum\") `cpl_sum` |\n| Proposition 9(c) | mirrored alternating sum at $`b_{n-1}`$ | [`EightCplCMirror.lean:183`](lean/ConwayThrackle/EightCplCMirror.lean#L183 \"ConwayThrackle.Gen.EightHub.cplc_sumM\") `cplc_sumM` |\n| Proposition 10 | vertex-chord law | [`EightCplAll.lean:85`](lean/ConwayThrackle/EightCplAll.lean#L85 \"ConwayThrackle.Gen.EightHub.cplc_all\") `cplc_all` |\n| Proposition 10 | two order bits enter no vertex-chord equation | [`EightCplAll.lean:134`](lean/ConwayThrackle/EightCplAll.lean#L134 \"ConwayThrackle.Gen.EightHub.cplc_free\") `cplc_free` |\n| Proposition 11(a) | double-corner law | [`EightCplCHub.lean:150`](lean/ConwayThrackle/EightCplCHub.lean#L150 \"ConwayThrackle.Gen.EightHub.cplc_dc\") `cplc_dc` |\n| Proposition 11(b) | twist law under (K1) | [`EightCplCTau.lean:96`](lean/ConwayThrackle/EightCplCTau.lean#L96 \"ConwayThrackle.Gen.EightHub.cplc_tau_eq\") `cplc_tau_eq` |\n| Proposition 11(b) | double-corner law without the rotation | [`EightCplCTau.lean:116`](lean/ConwayThrackle/EightCplCTau.lean#L116 \"ConwayThrackle.Gen.EightHub.cplc_dc_tau\") `cplc_dc_tau` |\n| Proposition 11(c) | cross form of the touching rotation | [`EightCplCRho.lean:108`](lean/ConwayThrackle/EightCplCRho.lean#L108 \"ConwayThrackle.Gen.EightHub.cplc_rho0X\") `cplc_rho0X` |\n| Theorem 12 | edge-sum law | [`EightOmegaEdgeSum.lean:215`](lean/ConwayThrackle/EightOmegaEdgeSum.lean#L215 \"ConwayThrackle.Gen.EightHub.omg_edgeSum\") `omg_edgeSum` |\n| Theorem 12 | segment law and the height $`h(x)`$ | [`EightOmegaEdgeSum.lean:450`](lean/ConwayThrackle/EightOmegaEdgeSum.lean#L450 \"ConwayThrackle.Gen.EightHub.omg_segment\") `omg_segment` |\n| Theorem 12 | the table `MalNo.T` meets the vertex sums and breaks the edge sum | [`EightOmegaEdgeSum.lean:486`](lean/ConwayThrackle/EightOmegaEdgeSum.lean#L486 \"ConwayThrackle.Gen.EightHub.omg_malNo_fail\") `omg_malNo_fail` |\n| Proposition 13(a) | place law of one (K2) instance | [`EightOmegaPlace.lean:192`](lean/ConwayThrackle/EightOmegaPlace.lean#L192 \"ConwayThrackle.Gen.EightHub.omg_place\") `omg_place` |\n| Proposition 13(b) | flip chain | [`EightOmegaFlipChain.lean:57`](lean/ConwayThrackle/EightOmegaFlipChain.lean#L57 \"ConwayThrackle.Gen.EightHub.omg_flipChain\") `omg_flipChain` |\n| Proposition 13(c) | consistency law | [`EightOmegaConsist.lean:43`](lean/ConwayThrackle/EightOmegaConsist.lean#L43 \"ConwayThrackle.Gen.EightHub.omg_consist\") `omg_consist` |\n| Theorem 14(a) | transversal law | [`EightOmegaTransversal.lean:66`](lean/ConwayThrackle/EightOmegaTransversal.lean#L66 \"ConwayThrackle.Gen.EightHub.omg_transversal\") `omg_transversal` |\n| Theorem 14(b) | odd transversal law: $`LT(l,k)=0`$ across two sides of $`A_y`$ | [`EightOmegaTvOdd.lean:75`](lean/ConwayThrackle/EightOmegaTvOdd.lean#L75 \"ConwayThrackle.Gen.EightHub.omg_tvOdd\") `omg_tvOdd` |\n| Proposition 15 | the table `N3H` violates (K2) | [`EightOmegaN3H.lean:154`](lean/ConwayThrackle/EightOmegaN3H.lean#L154 \"ConwayThrackle.Gen.EightHub.n3h_not_condK2\") `n3h_not_condK2` |\n| Proposition 15 | every instance of Theorem 14(b) holds on `N3H` | [`EightOmegaTvOdd.lean:127`](lean/ConwayThrackle/EightOmegaTvOdd.lean#L127 \"ConwayThrackle.Gen.EightHub.n3h_tvOdd\") `n3h_tvOdd` |\n| Proposition 16 | mixed pair at $`b_1`$: the leg of a hub edge meets $`B_1`$ only if $`A_x<_{B_1}A_j`$ | [`EightHubMixed.lean:64`](lean/ConwayThrackle/EightHubMixed.lean#L64 \"ConwayThrackle.Gen.EightHub.hubMixed_succ\") `hubMixed_succ` |\n| Proposition 16 | mixed pair at $`b_{n-1}`$ | [`EightHubMixed.lean:173`](lean/ConwayThrackle/EightHubMixed.lean#L173 \"ConwayThrackle.Gen.EightHub.hubMixed_pred\") `hubMixed_pred` |\n| Proposition 16 | the leg of a hub edge at $`a_0`$ read as a place bit | [`EightHubMixed.lean:282`](lean/ConwayThrackle/EightHubMixed.lean#L282 \"ConwayThrackle.Gen.EightHub.meetsLeg_hubIn\") `meetsLeg_hubIn` |\n| Proposition 16 | the place bit of $`A_{m-1}`$ forced at $`b_1`$ | [`EightHubMixed.lean:347`](lean/ConwayThrackle/EightHubMixed.lean#L347 \"ConwayThrackle.Gen.EightHub.hubMixed_succ_last\") `hubMixed_succ_last` |\n| Proposition 16 | the place bit of $`A_0`$ forced at $`b_1`$ | [`EightHubMixed.lean:366`](lean/ConwayThrackle/EightHubMixed.lean#L366 \"ConwayThrackle.Gen.EightHub.hubMixed_succ_first\") `hubMixed_succ_first` |\n\nOutside Lean, argued in the literature and cited: that the pattern of every thrackle satisfies (T) and (K) (Filković,\nProposition 2.7) and that a minimal counterexample is a figure-eight, a dumbbell or a theta graph (Filković, Lemma 3.1, with a\ncomputer check up to 16 vertices); Theorem 2 covers cycles without triple points. The parity laws were proved for drawings by\nL. Lovász, J. Pach and M. Szegedy (Discrete Comput. Geom. 18 (1997) 369–376); Theorem 3 proves them for abstract patterns from\n(K).\n\nCredits: the library `CurveIndex` of this project (winding index of closed plane curves, its local constancy, the jump at\ntransverse crossings, corner values) is written on mathlib. No third-party code is copied. The definitions of pattern, leg end,\nrank and the conditions (K) and (T) follow Filković's paper; his reproducibility repository\n([trivial-si/ctc](https://github.com/trivial-si/ctc), MIT licence for code) was read as text for these definitions only.\nR. Fulek and J. Pach, Comput. Geom. 44 (2011) 345–355, was read for the definition of a thrackle and Conway's doubling.\n\n[Guide](GUIDE.pdf) · [Research note](thrackle-pattern-laws-even-eight.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ConwayThrackle`. With Git and Elan installed, build it from this problem directory using the pinned\nLean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Our contribution": {
+      "level": 2,
+      "line": 19,
+      "chars": 3067,
+      "text": "Proved here, on Filković's question and toward the even figure-eights $`C_{2p}\\vee C_{2q}`$, $`p,q\\ge3`$ (numbering of the note):\n\n* **Theorem 3 (parity laws for patterns).** From (K) alone, two vertex-disjoint cycles of lengths $`p,q\\ge3`$ force the product $`p\\cdot q`$ to be even (the answered case: no dumbbell with two odd cycles admits a (K)-pattern, at every size); a figure-eight forces $`pq\\equiv\\beta_1+\\beta_2`$; a theta graph forces $`ab+bc+ca+[\\rho=\\rho_0]\\equiv0`$; and (K2) excludes 4-cycles. `dumbbell_law`, `figureEight_law`, `theta_law`, `no_four_cycle`.\n* **Theorem 5 (the split).** For $`p,q\\ge3`$ every (K)-pattern on $`C_{2p}\\vee C_{2q}`$ has equal hub bits; \"no (K)-pattern with the touching rotation, for all $`p,q\\ge3`$\" is equivalent to the no-block law together with the no-switch law; and these two laws imply Filković's question for all even figure-eights. `nb3_XF_iff`, `nb3_eightQuestion`.\n* **Theorem 4 (the mirror law).** Negating every sign and reversing every rotation keeps (K). `jmir_condK`.\n* **Propositions 6–11.** Closed forms of (K2) on block tables: adjacent pairs at the hub switch, the hub reading, the place reading, alternating sums, vertex chords with two free bits, the twist at the hub. `hub_switch_first`, `hub_cf`, `piR_read`, `xfAlt_telescope`, `cplc_all`, `cplc_tau_eq`.\n* **Theorems 12 and 14, Proposition 13 (signed laws along the second cycle).** The edge-sum law with an invariant height, the place law, the flip chain, the consistency law, and the transversal laws: the right side of (K2) on two vertices of $`B`$ is the same along every cut off the hub, and its left side vanishes when the cut changes sign at both vertices with opposite signs. They are integer laws of (K2), uniform in $`m,n`$, of the kind Filković's Section 5, item 3, names as needed beyond finite verification. `omg_edgeSum`, `omg_place`, `omg_flipChain`, `omg_consist`, `omg_transversal`, `omg_tvOdd`.\n* **Proposition 15.** A block table on $`C_6\\vee C_6`$ meets the place system, both flip chains and Theorem 14(b) and is no (K)-pattern, so these laws alone do not exclude block tables. `n3h_not_condK2`.\n* **Proposition 16 (mixed pairs at the hub).** If a cut $`A_{x}`$ off the hub changes sign at $`b_{1}`$ and $`B_{1}`$ meets the leg at $`a_{0}`$ of a hub edge $`A_{j}`$, then $`A_x<_{B_1}A_j`$; the same at $`b_{n-1}`$. `hubMixed_succ`, `hubMixed_pred`.\n\nProved again here, with credit: condition (K) for the crossing pattern of a thrackle (I. Filković, arXiv:2612.01414v1, Proposition 2.7), for thrackled cycles $`C_{n}`$, $`n\\ge5`$, without triple points (Theorem 2); the heredity of thrackles and of (K) and the structure lemma for $`\\lvert E\\rvert>\\lvert V\\rvert`$ behind his Lemma 3.1 (Theorem 1). For drawings the laws of Theorem 3 are due to L. Lovász, J. Pach and M. Szegedy, Discrete Comput. Geom. 18 (1997) 369–376, Lemmas 2.1(ii), 2.2 and 2.3. Theorem 2 also proves, for every (K)-pattern on $`C_{n}`$, the rank-parity congruence that Filković verified on all drawings of $`C_{6}`$ and $`C_{8}`$ (his Section 5, item 3)."
+    },
+    "Result": {
+      "level": 2,
+      "line": 32,
+      "chars": 2279,
+      "text": "The numbering is that of the [research note](thrackle-pattern-laws-even-eight.pdf).\n\n* **Theorem 1.** A thrackle restricts to subgraphs; (K) pulls back along embeddings; a finite graph with $`\\lvert E\\rvert>\\lvert V\\rvert`$ contains two vertex-disjoint cycles, two cycles with one common vertex, or a theta graph.\n* **Theorem 2.** For $`n\\ge5`$, the pattern of a thrackled $`C_n`$ without triple points satisfies (K), and $`\\mathop{\\mathrm{rank}}\\nolimits_{a_i}(a_j)+\\mathop{\\mathrm{rank}}\\nolimits_{a_j}(a_i)\\equiv(d-1)(n-d-1)+n \\pmod 2`$.\n* **Theorem 3.** For (K)-patterns: two disjoint cycles give $`pq`$ even; a figure-eight gives $`pq\\equiv\\beta_1+\\beta_2`$; a theta graph gives $`ab+bc+ca+[\\rho=\\rho_0]\\equiv0`$; (K2) excludes 4-cycles.\n* **Theorem 4.** The mirror of a (K)-pattern (signs negated, rotations reversed) is a (K)-pattern.\n* **Theorem 5.** On $`C_{2p}\\vee C_{2q}`$ the hub bits agree, and \"no (K)-pattern with the touching rotation, for all $`p,q\\ge3`$\" is equivalent to the no-block law together with the no-switch law; the conjunction of these two laws implies Filković's figure-eight question for all $`p,q\\ge3`$.\n* **Propositions 6–11.** Closed forms of (K2) on block tables: adjacent pairs at the hub switch, the hub reading, the place reading, alternating-sum identities, the vertex-chord law with two free bits, and the twist law at the hub.\n* **Theorem 12, Proposition 13, Theorem 14.** Along the cycle $`B`$: the edge-sum law and an invariant height, the place law, the flip chain, the consistency law, the transversal law, and the odd transversal law $`LT(l,k)=0`$ across two sides of an edge of $`A`$.\n* **Proposition 15.** An explicit table on $`C_6\\vee C_6`$ satisfies the place system and the odd transversal law with both hub chains active, and violates (K2) at a transversal instance with $`l-k`$ even and at a mixed hub instance.\n* **Proposition 16.** Under (K2) and the block property, if a cut $`A_x`$ off the hub changes sign at $`b_1`$ and $`B_1`$ meets the leg at $`a_0`$ of a hub edge $`A_j`$, then $`A_x<_{B_1}A_j`$; in place bits, $`A_{m-1}<_{B_1}A_x`$ puts the block of $`B`$ before $`A_x`$ along $`A_{m-1}`$ and $`A_0<_{B_1}A_x`$ puts it after $`A_x`$ along $`A_0`$; the same at $`b_{n-1}`$ with the order along $`B_{n-2}`$ reversed."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 46,
+      "chars": 1243,
+      "text": "Condition (K2), read modulo 2, is bilinear in the cyclic order of the leg ends on the boundary of a cut. Summing it over the\nvertex pairs of two cycles regroups the left sides into a sum over edge pairs, which yields the three parity laws; (K1) turns the\norder of the leg ends at a hub into the rotation there. On the figure-eight with an even number of edges on each cycle the\nfigure-eight law forces the two hub bits to agree, and the mirror pattern moves a pattern with both bits true to the touching\nrotation while keeping (K) and every order; with the switch law (a block table is a pattern with no switch) this splits the\nexclusion of the touching rotation into the no-block law and the no-switch law. On block tables the side of every edge of one\ncycle along an edge of the other is constant, so each instance of (K2) reduces to a few side and order bits; telescoping sums of\nthese readings give the alternating identities, and summing instances along the cycle $`B`$ gives the edge-sum, place and\ntransversal laws. The drawing side (Theorem 2) uses the winding index of closed plane curves: it jumps by one at each transverse\ncrossing, so the crossings of two legs with a closed curve formed by two other legs count both sides of (K2)."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 59,
+      "chars": 11789,
+      "text": "Lean proves every numbered statement of the note; the proofs use only the axioms `propext`, `Classical.choice` and\n`Quot.sound`, and `decide` runs only on fixed tables of constant size. The table lists the main declarations;\n[the formalization notes](lean/README.md) match all sixteen numbered statements to their declarations.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1 | Conway's conjecture as a proposition: every thrackle has $`\\lvert E\\rvert\\le\\lvert V\\rvert`$ | [`Statement.lean:55`](lean/ConwayThrackle/Statement.lean#L55 \"ConwayThrackle.Statement\") `Statement` |\n| Theorem 1(a) | a thrackle restricts to every subgraph | [`O6Restrict.lean:34`](lean/ConwayThrackle/O6Restrict.lean#L34 \"ConwayThrackle.Draw.O6Restrict.restrict\") `restrict` |\n| Theorem 1(b) | (K) pulls back along embeddings | [`GenRestrict.lean:170`](lean/ConwayThrackle/GenRestrict.lean#L170 \"ConwayThrackle.Gen.DEmb.condK_comap\") `condK_comap` |\n| Theorem 1(c) | $`\\lvert E\\rvert>\\lvert V\\rvert`$ gives two disjoint cycles, a figure-eight or a theta graph | [`GenBicyclic.lean:269`](lean/ConwayThrackle/GenBicyclic.lean#L269 \"ConwayThrackle.Gen.bicyclic_of_card\") `bicyclic_of_card` |\n| Theorem 2 | the pattern of a thrackled $`C_n`$, $`n\\ge5`$, without triple points satisfies (K) | [`DrawO6.lean:16`](lean/ConwayThrackle/DrawO6.lean#L16 \"ConwayThrackle.Draw.O6cyc\") `O6cyc` |\n| Theorem 2 | rank-parity identity on the drawing | [`DrawO6.lean:29`](lean/ConwayThrackle/DrawO6.lean#L29 \"ConwayThrackle.Draw.rankParity_drawing\") `rankParity_drawing` |\n| Theorem 3(a) | dumbbell: $`pq`$ even | [`GenLaws.lean:165`](lean/ConwayThrackle/GenLaws.lean#L165 \"ConwayThrackle.Gen.dumbbell_law\") `dumbbell_law` |\n| Theorem 3(b) | figure-eight: $`pq\\equiv\\beta_1+\\beta_2`$ | [`GenEight.lean:94`](lean/ConwayThrackle/GenEight.lean#L94 \"ConwayThrackle.Gen.figureEight_law\") `figureEight_law` |\n| Theorem 3(c) | theta: $`ab+bc+ca+[\\rho=\\rho_0]\\equiv0`$ | [`GenTheta.lean:205`](lean/ConwayThrackle/GenTheta.lean#L205 \"ConwayThrackle.Gen.theta_law\") `theta_law` |\n| Theorem 3(d) | no 4-cycle under (K2) | [`GenFour.lean:36`](lean/ConwayThrackle/GenFour.lean#L36 \"ConwayThrackle.Gen.no_four_cycle\") `no_four_cycle` |\n| Theorem 4 | the mirror of a (K)-pattern is a (K)-pattern | [`EightMirLaw.lean:156`](lean/ConwayThrackle/EightMirLaw.lean#L156 \"ConwayThrackle.Gen.jmir_condK\") `jmir_condK` |\n| Theorem 5(a) | hub parity $`\\beta_1=\\beta_2`$ on even eights | [`EightXFCons.lean:77`](lean/ConwayThrackle/EightXFCons.lean#L77 \"ConwayThrackle.Gen.xfc_hub_par\") `xfc_hub_par` |\n| Theorem 5(b) | touching exclusion $`\\iff`$ no-block law and no-switch law, all $`p,q\\ge3`$ | [`EightNoBlock3.lean:66`](lean/ConwayThrackle/EightNoBlock3.lean#L66 \"ConwayThrackle.Gen.EightHub.nb3_XF_iff\") `nb3_XF_iff` |\n| Theorem 5(c) | no-block and no-switch laws give Filković's figure-eight question for all $`p,q\\ge3`$ | [`EightNoBlock3.lean:76`](lean/ConwayThrackle/EightNoBlock3.lean#L76 \"ConwayThrackle.Gen.EightHub.nb3_eightQuestion\") `nb3_eightQuestion` |\n| Theorem 5(d) | on $`\\mathcal F`$: no (K)-pattern with $`\\rho_0`$ $`\\iff`$ no block table with $`\\rho_0`$ and every pattern with $`\\rho_0`$ a block table | [`EightXFCons.lean:133`](lean/ConwayThrackle/EightXFCons.lean#L133 \"ConwayThrackle.Gen.xfc_O10F_iff\") `xfc_O10F_iff` |\n| Theorem 5(d) | on $`\\mathcal F`$: no block table with $`\\rho_0`$ $`\\iff`$ no block table at all | [`EightCplCOrd.lean:44`](lean/ConwayThrackle/EightCplCOrd.lean#L44 \"ConwayThrackle.Gen.EightHub.cplc_CPLC_iff_noBlock\") `cplc_CPLC_iff_noBlock` |\n| Theorem 5(d) | on $`\\mathcal F`$: every pattern with $`\\rho_0`$ a block table $`\\iff`$ no switch | [`EightBlkSwitch.lean:164`](lean/ConwayThrackle/EightBlkSwitch.lean#L164 \"ConwayThrackle.Gen.jblk_blk_iff\") `jblk_blk_iff` |\n| Theorem 5(d) | on $`\\mathcal F`$: the two block statements give the figure-eight question | [`EightMirLaw.lean:207`](lean/ConwayThrackle/EightMirLaw.lean#L207 \"ConwayThrackle.Gen.jmir_eightQuestion\") `jmir_eightQuestion` |\n| Proposition 6 | adjacent-pair law at the hub switch, $`c`$ minimal | [`GenHubSwitch.lean:105`](lean/ConwayThrackle/GenHubSwitch.lean#L105 \"ConwayThrackle.Gen.hub_switch_first\") `hub_switch_first` |\n| Proposition 6 | the same, $`c`$ maximal | [`GenHubSwitch.lean:121`](lean/ConwayThrackle/GenHubSwitch.lean#L121 \"ConwayThrackle.Gen.hub_switch_last\") `hub_switch_last` |\n| Proposition 6 | the second hub-switch path, $`c`$ minimal | [`GenHubSwitch.lean:137`](lean/ConwayThrackle/GenHubSwitch.lean#L137 \"ConwayThrackle.Gen.hub_switch_first'\") `hub_switch_first'` |\n| Proposition 6 | the second hub-switch path, $`c`$ maximal | [`GenHubSwitch.lean:153`](lean/ConwayThrackle/GenHubSwitch.lean#L153 \"ConwayThrackle.Gen.hub_switch_last'\") `hub_switch_last'` |\n| Proposition 7 | hub reading $`\\chi_{r_0}=I+H`$ | [`EightHubInv.lean:102`](lean/ConwayThrackle/EightHubInv.lean#L102 \"ConwayThrackle.Gen.EightHub.hub_cf\") `hub_cf` |\n| Proposition 7 | closed form $`\\rho(f_1)-\\rho(f_2)=I+H`$ | [`EightHubRead.lean:119`](lean/ConwayThrackle/EightHubRead.lean#L119 \"ConwayThrackle.Gen.EightHub.hubR_hub_eq\") `hubR_hub_eq` |\n| Proposition 8 | place reading of (K2) as a bilinear form | [`EightPiRead.lean:108`](lean/ConwayThrackle/EightPiRead.lean#L108 \"ConwayThrackle.Gen.EightHub.piR_read\") `piR_read` |\n| Proposition 8 | place reading at $`J(1,t)`$ on the eight | [`EightPiRead.lean:162`](lean/ConwayThrackle/EightPiRead.lean#L162 \"ConwayThrackle.Gen.EightHub.piR_eight\") `piR_eight` |\n| Proposition 9(a) | telescoping identity | [`EightXFAlt.lean:31`](lean/ConwayThrackle/EightXFAlt.lean#L31 \"ConwayThrackle.Gen.EightHub.xfAlt_telescope\") `xfAlt_telescope` |\n| Proposition 9(b) | alternating hub sum from the hub equations | [`EightXFAlt.lean:189`](lean/ConwayThrackle/EightXFAlt.lean#L189 \"ConwayThrackle.Gen.EightHub.xfAlt_sum_of_hub\") `xfAlt_sum_of_hub` |\n| Proposition 9(c) | alternating place sum | [`EightCpl.lean:142`](lean/ConwayThrackle/EightCpl.lean#L142 \"ConwayThrackle.Gen.EightHub.cpl_alt\") `cpl_alt` |\n| Proposition 9(c) | $`\\Phi(t)`$ is the self invariant along any interior cut | [`EightCpl.lean:175`](lean/ConwayThrackle/EightCpl.lean#L175 \"ConwayThrackle.Gen.EightHub.cpl_K\") `cpl_K` |\n| Proposition 9(c) | coupling identity | [`EightCpl.lean:199`](lean/ConwayThrackle/EightCpl.lean#L199 \"ConwayThrackle.Gen.EightHub.cpl_sum\") `cpl_sum` |\n| Proposition 9(c) | mirrored alternating sum at $`b_{n-1}`$ | [`EightCplCMirror.lean:183`](lean/ConwayThrackle/EightCplCMirror.lean#L183 \"ConwayThrackle.Gen.EightHub.cplc_sumM\") `cplc_sumM` |\n| Proposition 10 | vertex-chord law | [`EightCplAll.lean:85`](lean/ConwayThrackle/EightCplAll.lean#L85 \"ConwayThrackle.Gen.EightHub.cplc_all\") `cplc_all` |\n| Proposition 10 | two order bits enter no vertex-chord equation | [`EightCplAll.lean:134`](lean/ConwayThrackle/EightCplAll.lean#L134 \"ConwayThrackle.Gen.EightHub.cplc_free\") `cplc_free` |\n| Proposition 11(a) | double-corner law | [`EightCplCHub.lean:150`](lean/ConwayThrackle/EightCplCHub.lean#L150 \"ConwayThrackle.Gen.EightHub.cplc_dc\") `cplc_dc` |\n| Proposition 11(b) | twist law under (K1) | [`EightCplCTau.lean:96`](lean/ConwayThrackle/EightCplCTau.lean#L96 \"ConwayThrackle.Gen.EightHub.cplc_tau_eq\") `cplc_tau_eq` |\n| Proposition 11(b) | double-corner law without the rotation | [`EightCplCTau.lean:116`](lean/ConwayThrackle/EightCplCTau.lean#L116 \"ConwayThrackle.Gen.EightHub.cplc_dc_tau\") `cplc_dc_tau` |\n| Proposition 11(c) | cross form of the touching rotation | [`EightCplCRho.lean:108`](lean/ConwayThrackle/EightCplCRho.lean#L108 \"ConwayThrackle.Gen.EightHub.cplc_rho0X\") `cplc_rho0X` |\n| Theorem 12 | edge-sum law | [`EightOmegaEdgeSum.lean:215`](lean/ConwayThrackle/EightOmegaEdgeSum.lean#L215 \"ConwayThrackle.Gen.EightHub.omg_edgeSum\") `omg_edgeSum` |\n| Theorem 12 | segment law and the height $`h(x)`$ | [`EightOmegaEdgeSum.lean:450`](lean/ConwayThrackle/EightOmegaEdgeSum.lean#L450 \"ConwayThrackle.Gen.EightHub.omg_segment\") `omg_segment` |\n| Theorem 12 | the table `MalNo.T` meets the vertex sums and breaks the edge sum | [`EightOmegaEdgeSum.lean:486`](lean/ConwayThrackle/EightOmegaEdgeSum.lean#L486 \"ConwayThrackle.Gen.EightHub.omg_malNo_fail\") `omg_malNo_fail` |\n| Proposition 13(a) | place law of one (K2) instance | [`EightOmegaPlace.lean:192`](lean/ConwayThrackle/EightOmegaPlace.lean#L192 \"ConwayThrackle.Gen.EightHub.omg_place\") `omg_place` |\n| Proposition 13(b) | flip chain | [`EightOmegaFlipChain.lean:57`](lean/ConwayThrackle/EightOmegaFlipChain.lean#L57 \"ConwayThrackle.Gen.EightHub.omg_flipChain\") `omg_flipChain` |\n| Proposition 13(c) | consistency law | [`EightOmegaConsist.lean:43`](lean/ConwayThrackle/EightOmegaConsist.lean#L43 \"ConwayThrackle.Gen.EightHub.omg_consist\") `omg_consist` |\n| Theorem 14(a) | transversal law | [`EightOmegaTransversal.lean:66`](lean/ConwayThrackle/EightOmegaTransversal.lean#L66 \"ConwayThrackle.Gen.EightHub.omg_transversal\") `omg_transversal` |\n| Theorem 14(b) | odd transversal law: $`LT(l,k)=0`$ across two sides of $`A_y`$ | [`EightOmegaTvOdd.lean:75`](lean/ConwayThrackle/EightOmegaTvOdd.lean#L75 \"ConwayThrackle.Gen.EightHub.omg_tvOdd\") `omg_tvOdd` |\n| Proposition 15 | the table `N3H` violates (K2) | [`EightOmegaN3H.lean:154`](lean/ConwayThrackle/EightOmegaN3H.lean#L154 \"ConwayThrackle.Gen.EightHub.n3h_not_condK2\") `n3h_not_condK2` |\n| Proposition 15 | every instance of Theorem 14(b) holds on `N3H` | [`EightOmegaTvOdd.lean:127`](lean/ConwayThrackle/EightOmegaTvOdd.lean#L127 \"ConwayThrackle.Gen.EightHub.n3h_tvOdd\") `n3h_tvOdd` |\n| Proposition 16 | mixed pair at $`b_1`$: the leg of a hub edge meets $`B_1`$ only if $`A_x<_{B_1}A_j`$ | [`EightHubMixed.lean:64`](lean/ConwayThrackle/EightHubMixed.lean#L64 \"ConwayThrackle.Gen.EightHub.hubMixed_succ\") `hubMixed_succ` |\n| Proposition 16 | mixed pair at $`b_{n-1}`$ | [`EightHubMixed.lean:173`](lean/ConwayThrackle/EightHubMixed.lean#L173 \"ConwayThrackle.Gen.EightHub.hubMixed_pred\") `hubMixed_pred` |\n| Proposition 16 | the leg of a hub edge at $`a_0`$ read as a place bit | [`EightHubMixed.lean:282`](lean/ConwayThrackle/EightHubMixed.lean#L282 \"ConwayThrackle.Gen.EightHub.meetsLeg_hubIn\") `meetsLeg_hubIn` |\n| Proposition 16 | the place bit of $`A_{m-1}`$ forced at $`b_1`$ | [`EightHubMixed.lean:347`](lean/ConwayThrackle/EightHubMixed.lean#L347 \"ConwayThrackle.Gen.EightHub.hubMixed_succ_last\") `hubMixed_succ_last` |\n| Proposition 16 | the place bit of $`A_0`$ forced at $`b_1`$ | [`EightHubMixed.lean:366`](lean/ConwayThrackle/EightHubMixed.lean#L366 \"ConwayThrackle.Gen.EightHub.hubMixed_succ_first\") `hubMixed_succ_first` |\n\nOutside Lean, argued in the literature and cited: that the pattern of every thrackle satisfies (T) and (K) (Filković,\nProposition 2.7) and that a minimal counterexample is a figure-eight, a dumbbell or a theta graph (Filković, Lemma 3.1, with a\ncomputer check up to 16 vertices); Theorem 2 covers cycles without triple points. The parity laws were proved for drawings by\nL. Lovász, J. Pach and M. Szegedy (Discrete Comput. Geom. 18 (1997) 369–376); Theorem 3 proves them for abstract patterns from\n(K).\n\nCredits: the library `CurveIndex` of this project (winding index of closed plane curves, its local constancy, the jump at\ntransverse crossings, corner values) is written on mathlib. No third-party code is copied. The definitions of pattern, leg end,\nrank and the conditions (K) and (T) follow Filković's paper; his reproducibility repository\n([trivial-si/ctc](https://github.com/trivial-si/ctc), MIT licence for code) was read as text for these definitions only.\nR. Fulek and J. Pach, Comput. Geom. 44 (2011) 345–355, was read for the definition of a thrackle and Conway's doubling.\n\n[Guide](GUIDE.pdf) · [Research note](thrackle-pattern-laws-even-eight.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 135,
+      "chars": 223,
+      "text": "The default Lake target is `ConwayThrackle`. With Git and Elan installed, build it from this problem directory using the pinned\nLean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "arXiv:1002.3904",
+      "target": "https://arxiv.org/abs/1002.3904",
+      "kind": "arxiv",
+      "line": 4
+    },
+    {
+      "text": "arXiv:2612.01414v1",
+      "target": "https://arxiv.org/abs/2612.01414v1",
+      "kind": "arxiv",
+      "line": 5
+    },
+    {
+      "text": "doi:10.5281/zenodo.25348903",
+      "target": "https://doi.org/10.5281/zenodo.25348903",
+      "kind": "doi",
+      "line": 17
+    },
+    {
+      "text": "research note",
+      "target": "thrackle-pattern-laws-even-eight.pdf",
+      "kind": "pdf",
+      "line": 34
+    },
+    {
+      "text": "the formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 63
+    },
+    {
+      "text": "`Statement.lean:55`",
+      "target": "lean/ConwayThrackle/Statement.lean#L55",
+      "kind": "declaration",
+      "line": 67
+    },
+    {
+      "text": "`O6Restrict.lean:34`",
+      "target": "lean/ConwayThrackle/O6Restrict.lean#L34",
+      "kind": "declaration",
+      "line": 68
+    },
+    {
+      "text": "`GenRestrict.lean:170`",
+      "target": "lean/ConwayThrackle/GenRestrict.lean#L170",
+      "kind": "declaration",
+      "line": 69
+    },
+    {
+      "text": "`GenBicyclic.lean:269`",
+      "target": "lean/ConwayThrackle/GenBicyclic.lean#L269",
+      "kind": "declaration",
+      "line": 70
+    },
+    {
+      "text": "`DrawO6.lean:16`",
+      "target": "lean/ConwayThrackle/DrawO6.lean#L16",
+      "kind": "declaration",
+      "line": 71
+    },
+    {
+      "text": "`DrawO6.lean:29`",
+      "target": "lean/ConwayThrackle/DrawO6.lean#L29",
+      "kind": "declaration",
+      "line": 72
+    },
+    {
+      "text": "`GenLaws.lean:165`",
+      "target": "lean/ConwayThrackle/GenLaws.lean#L165",
+      "kind": "declaration",
+      "line": 73
+    },
+    {
+      "text": "`GenEight.lean:94`",
+      "target": "lean/ConwayThrackle/GenEight.lean#L94",
+      "kind": "declaration",
+      "line": 74
+    },
+    {
+      "text": "`GenTheta.lean:205`",
+      "target": "lean/ConwayThrackle/GenTheta.lean#L205",
+      "kind": "declaration",
+      "line": 75
+    },
+    {
+      "text": "`GenFour.lean:36`",
+      "target": "lean/ConwayThrackle/GenFour.lean#L36",
+      "kind": "declaration",
+      "line": 76
+    },
+    {
+      "text": "`EightMirLaw.lean:156`",
+      "target": "lean/ConwayThrackle/EightMirLaw.lean#L156",
+      "kind": "declaration",
+      "line": 77
+    },
+    {
+      "text": "`EightXFCons.lean:77`",
+      "target": "lean/ConwayThrackle/EightXFCons.lean#L77",
+      "kind": "declaration",
+      "line": 78
+    },
+    {
+      "text": "`EightNoBlock3.lean:66`",
+      "target": "lean/ConwayThrackle/EightNoBlock3.lean#L66",
+      "kind": "declaration",
+      "line": 79
+    },
+    {
+      "text": "`EightNoBlock3.lean:76`",
+      "target": "lean/ConwayThrackle/EightNoBlock3.lean#L76",
+      "kind": "declaration",
+      "line": 80
+    },
+    {
+      "text": "`EightXFCons.lean:133`",
+      "target": "lean/ConwayThrackle/EightXFCons.lean#L133",
+      "kind": "declaration",
+      "line": 81
+    },
+    {
+      "text": "`EightCplCOrd.lean:44`",
+      "target": "lean/ConwayThrackle/EightCplCOrd.lean#L44",
+      "kind": "declaration",
+      "line": 82
+    },
+    {
+      "text": "`EightBlkSwitch.lean:164`",
+      "target": "lean/ConwayThrackle/EightBlkSwitch.lean#L164",
+      "kind": "declaration",
+      "line": 83
+    },
+    {
+      "text": "`EightMirLaw.lean:207`",
+      "target": "lean/ConwayThrackle/EightMirLaw.lean#L207",
+      "kind": "declaration",
+      "line": 84
+    },
+    {
+      "text": "`GenHubSwitch.lean:105`",
+      "target": "lean/ConwayThrackle/GenHubSwitch.lean#L105",
+      "kind": "declaration",
+      "line": 85
+    },
+    {
+      "text": "`GenHubSwitch.lean:121`",
+      "target": "lean/ConwayThrackle/GenHubSwitch.lean#L121",
+      "kind": "declaration",
+      "line": 86
+    },
+    {
+      "text": "`GenHubSwitch.lean:137`",
+      "target": "lean/ConwayThrackle/GenHubSwitch.lean#L137",
+      "kind": "declaration",
+      "line": 87
+    },
+    {
+      "text": "`GenHubSwitch.lean:153`",
+      "target": "lean/ConwayThrackle/GenHubSwitch.lean#L153",
+      "kind": "declaration",
+      "line": 88
+    },
+    {
+      "text": "`EightHubInv.lean:102`",
+      "target": "lean/ConwayThrackle/EightHubInv.lean#L102",
+      "kind": "declaration",
+      "line": 89
+    },
+    {
+      "text": "`EightHubRead.lean:119`",
+      "target": "lean/ConwayThrackle/EightHubRead.lean#L119",
+      "kind": "declaration",
+      "line": 90
+    },
+    {
+      "text": "`EightPiRead.lean:108`",
+      "target": "lean/ConwayThrackle/EightPiRead.lean#L108",
+      "kind": "declaration",
+      "line": 91
+    },
+    {
+      "text": "`EightPiRead.lean:162`",
+      "target": "lean/ConwayThrackle/EightPiRead.lean#L162",
+      "kind": "declaration",
+      "line": 92
+    },
+    {
+      "text": "`EightXFAlt.lean:31`",
+      "target": "lean/ConwayThrackle/EightXFAlt.lean#L31",
+      "kind": "declaration",
+      "line": 93
+    },
+    {
+      "text": "`EightXFAlt.lean:189`",
+      "target": "lean/ConwayThrackle/EightXFAlt.lean#L189",
+      "kind": "declaration",
+      "line": 94
+    },
+    {
+      "text": "`EightCpl.lean:142`",
+      "target": "lean/ConwayThrackle/EightCpl.lean#L142",
+      "kind": "declaration",
+      "line": 95
+    },
+    {
+      "text": "`EightCpl.lean:175`",
+      "target": "lean/ConwayThrackle/EightCpl.lean#L175",
+      "kind": "declaration",
+      "line": 96
+    },
+    {
+      "text": "`EightCpl.lean:199`",
+      "target": "lean/ConwayThrackle/EightCpl.lean#L199",
+      "kind": "declaration",
+      "line": 97
+    },
+    {
+      "text": "`EightCplCMirror.lean:183`",
+      "target": "lean/ConwayThrackle/EightCplCMirror.lean#L183",
+      "kind": "declaration",
+      "line": 98
+    },
+    {
+      "text": "`EightCplAll.lean:85`",
+      "target": "lean/ConwayThrackle/EightCplAll.lean#L85",
+      "kind": "declaration",
+      "line": 99
+    },
+    {
+      "text": "`EightCplAll.lean:134`",
+      "target": "lean/ConwayThrackle/EightCplAll.lean#L134",
+      "kind": "declaration",
+      "line": 100
+    },
+    {
+      "text": "`EightCplCHub.lean:150`",
+      "target": "lean/ConwayThrackle/EightCplCHub.lean#L150",
+      "kind": "declaration",
+      "line": 101
+    },
+    {
+      "text": "`EightCplCTau.lean:96`",
+      "target": "lean/ConwayThrackle/EightCplCTau.lean#L96",
+      "kind": "declaration",
+      "line": 102
+    },
+    {
+      "text": "`EightCplCTau.lean:116`",
+      "target": "lean/ConwayThrackle/EightCplCTau.lean#L116",
+      "kind": "declaration",
+      "line": 103
+    },
+    {
+      "text": "`EightCplCRho.lean:108`",
+      "target": "lean/ConwayThrackle/EightCplCRho.lean#L108",
+      "kind": "declaration",
+      "line": 104
+    },
+    {
+      "text": "`EightOmegaEdgeSum.lean:215`",
+      "target": "lean/ConwayThrackle/EightOmegaEdgeSum.lean#L215",
+      "kind": "declaration",
+      "line": 105
+    },
+    {
+      "text": "`EightOmegaEdgeSum.lean:450`",
+      "target": "lean/ConwayThrackle/EightOmegaEdgeSum.lean#L450",
+      "kind": "declaration",
+      "line": 106
+    },
+    {
+      "text": "`EightOmegaEdgeSum.lean:486`",
+      "target": "lean/ConwayThrackle/EightOmegaEdgeSum.lean#L486",
+      "kind": "declaration",
+      "line": 107
+    },
+    {
+      "text": "`EightOmegaPlace.lean:192`",
+      "target": "lean/ConwayThrackle/EightOmegaPlace.lean#L192",
+      "kind": "declaration",
+      "line": 108
+    },
+    {
+      "text": "`EightOmegaFlipChain.lean:57`",
+      "target": "lean/ConwayThrackle/EightOmegaFlipChain.lean#L57",
+      "kind": "declaration",
+      "line": 109
+    },
+    {
+      "text": "`EightOmegaConsist.lean:43`",
+      "target": "lean/ConwayThrackle/EightOmegaConsist.lean#L43",
+      "kind": "declaration",
+      "line": 110
+    },
+    {
+      "text": "`EightOmegaTransversal.lean:66`",
+      "target": "lean/ConwayThrackle/EightOmegaTransversal.lean#L66",
+      "kind": "declaration",
+      "line": 111
+    },
+    {
+      "text": "`EightOmegaTvOdd.lean:75`",
+      "target": "lean/ConwayThrackle/EightOmegaTvOdd.lean#L75",
+      "kind": "declaration",
+      "line": 112
+    },
+    {
+      "text": "`EightOmegaN3H.lean:154`",
+      "target": "lean/ConwayThrackle/EightOmegaN3H.lean#L154",
+      "kind": "declaration",
+      "line": 113
+    },
+    {
+      "text": "`EightOmegaTvOdd.lean:127`",
+      "target": "lean/ConwayThrackle/EightOmegaTvOdd.lean#L127",
+      "kind": "declaration",
+      "line": 114
+    },
+    {
+      "text": "`EightHubMixed.lean:64`",
+      "target": "lean/ConwayThrackle/EightHubMixed.lean#L64",
+      "kind": "declaration",
+      "line": 115
+    },
+    {
+      "text": "`EightHubMixed.lean:173`",
+      "target": "lean/ConwayThrackle/EightHubMixed.lean#L173",
+      "kind": "declaration",
+      "line": 116
+    },
+    {
+      "text": "`EightHubMixed.lean:282`",
+      "target": "lean/ConwayThrackle/EightHubMixed.lean#L282",
+      "kind": "declaration",
+      "line": 117
+    },
+    {
+      "text": "`EightHubMixed.lean:347`",
+      "target": "lean/ConwayThrackle/EightHubMixed.lean#L347",
+      "kind": "declaration",
+      "line": 118
+    },
+    {
+      "text": "`EightHubMixed.lean:366`",
+      "target": "lean/ConwayThrackle/EightHubMixed.lean#L366",
+      "kind": "declaration",
+      "line": 119
+    },
+    {
+      "text": "trivial-si/ctc",
+      "target": "https://github.com/trivial-si/ctc",
+      "kind": "url",
+      "line": 130
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 133
+    },
+    {
+      "text": "Research note",
+      "target": "thrackle-pattern-laws-even-eight.pdf",
+      "kind": "pdf",
+      "line": 133
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 133
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 133
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "`Statement.lean:55`",
+      "path": "lean/ConwayThrackle/Statement.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean",
+      "line": 55,
+      "symbol": "ConwayThrackle.Statement",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`O6Restrict.lean:34`",
+      "path": "lean/ConwayThrackle/O6Restrict.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O6Restrict.lean",
+      "line": 34,
+      "symbol": "ConwayThrackle.Draw.O6Restrict.restrict",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenRestrict.lean:170`",
+      "path": "lean/ConwayThrackle/GenRestrict.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenRestrict.lean",
+      "line": 170,
+      "symbol": "ConwayThrackle.Gen.DEmb.condK_comap",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenBicyclic.lean:269`",
+      "path": "lean/ConwayThrackle/GenBicyclic.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenBicyclic.lean",
+      "line": 269,
+      "symbol": "ConwayThrackle.Gen.bicyclic_of_card",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`DrawO6.lean:16`",
+      "path": "lean/ConwayThrackle/DrawO6.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawO6.lean",
+      "line": 16,
+      "symbol": "ConwayThrackle.Draw.O6cyc",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`DrawO6.lean:29`",
+      "path": "lean/ConwayThrackle/DrawO6.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawO6.lean",
+      "line": 29,
+      "symbol": "ConwayThrackle.Draw.rankParity_drawing",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenLaws.lean:165`",
+      "path": "lean/ConwayThrackle/GenLaws.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenLaws.lean",
+      "line": 165,
+      "symbol": "ConwayThrackle.Gen.dumbbell_law",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenEight.lean:94`",
+      "path": "lean/ConwayThrackle/GenEight.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenEight.lean",
+      "line": 94,
+      "symbol": "ConwayThrackle.Gen.figureEight_law",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenTheta.lean:205`",
+      "path": "lean/ConwayThrackle/GenTheta.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenTheta.lean",
+      "line": 205,
+      "symbol": "ConwayThrackle.Gen.theta_law",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenFour.lean:36`",
+      "path": "lean/ConwayThrackle/GenFour.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenFour.lean",
+      "line": 36,
+      "symbol": "ConwayThrackle.Gen.no_four_cycle",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightMirLaw.lean:156`",
+      "path": "lean/ConwayThrackle/EightMirLaw.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightMirLaw.lean",
+      "line": 156,
+      "symbol": "ConwayThrackle.Gen.jmir_condK",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightXFCons.lean:77`",
+      "path": "lean/ConwayThrackle/EightXFCons.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFCons.lean",
+      "line": 77,
+      "symbol": "ConwayThrackle.Gen.xfc_hub_par",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightNoBlock3.lean:66`",
+      "path": "lean/ConwayThrackle/EightNoBlock3.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightNoBlock3.lean",
+      "line": 66,
+      "symbol": "ConwayThrackle.Gen.EightHub.nb3_XF_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightNoBlock3.lean:76`",
+      "path": "lean/ConwayThrackle/EightNoBlock3.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightNoBlock3.lean",
+      "line": 76,
+      "symbol": "ConwayThrackle.Gen.EightHub.nb3_eightQuestion",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightXFCons.lean:133`",
+      "path": "lean/ConwayThrackle/EightXFCons.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFCons.lean",
+      "line": 133,
+      "symbol": "ConwayThrackle.Gen.xfc_O10F_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCplCOrd.lean:44`",
+      "path": "lean/ConwayThrackle/EightCplCOrd.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCOrd.lean",
+      "line": 44,
+      "symbol": "ConwayThrackle.Gen.EightHub.cplc_CPLC_iff_noBlock",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightBlkSwitch.lean:164`",
+      "path": "lean/ConwayThrackle/EightBlkSwitch.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightBlkSwitch.lean",
+      "line": 164,
+      "symbol": "ConwayThrackle.Gen.jblk_blk_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightMirLaw.lean:207`",
+      "path": "lean/ConwayThrackle/EightMirLaw.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightMirLaw.lean",
+      "line": 207,
+      "symbol": "ConwayThrackle.Gen.jmir_eightQuestion",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenHubSwitch.lean:105`",
+      "path": "lean/ConwayThrackle/GenHubSwitch.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubSwitch.lean",
+      "line": 105,
+      "symbol": "ConwayThrackle.Gen.hub_switch_first",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenHubSwitch.lean:121`",
+      "path": "lean/ConwayThrackle/GenHubSwitch.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubSwitch.lean",
+      "line": 121,
+      "symbol": "ConwayThrackle.Gen.hub_switch_last",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenHubSwitch.lean:137`",
+      "path": "lean/ConwayThrackle/GenHubSwitch.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubSwitch.lean",
+      "line": 137,
+      "symbol": "ConwayThrackle.Gen.hub_switch_first'",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`GenHubSwitch.lean:153`",
+      "path": "lean/ConwayThrackle/GenHubSwitch.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubSwitch.lean",
+      "line": 153,
+      "symbol": "ConwayThrackle.Gen.hub_switch_last'",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightHubInv.lean:102`",
+      "path": "lean/ConwayThrackle/EightHubInv.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubInv.lean",
+      "line": 102,
+      "symbol": "ConwayThrackle.Gen.EightHub.hub_cf",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightHubRead.lean:119`",
+      "path": "lean/ConwayThrackle/EightHubRead.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubRead.lean",
+      "line": 119,
+      "symbol": "ConwayThrackle.Gen.EightHub.hubR_hub_eq",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightPiRead.lean:108`",
+      "path": "lean/ConwayThrackle/EightPiRead.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightPiRead.lean",
+      "line": 108,
+      "symbol": "ConwayThrackle.Gen.EightHub.piR_read",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightPiRead.lean:162`",
+      "path": "lean/ConwayThrackle/EightPiRead.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightPiRead.lean",
+      "line": 162,
+      "symbol": "ConwayThrackle.Gen.EightHub.piR_eight",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightXFAlt.lean:31`",
+      "path": "lean/ConwayThrackle/EightXFAlt.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFAlt.lean",
+      "line": 31,
+      "symbol": "ConwayThrackle.Gen.EightHub.xfAlt_telescope",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightXFAlt.lean:189`",
+      "path": "lean/ConwayThrackle/EightXFAlt.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFAlt.lean",
+      "line": 189,
+      "symbol": "ConwayThrackle.Gen.EightHub.xfAlt_sum_of_hub",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCpl.lean:142`",
+      "path": "lean/ConwayThrackle/EightCpl.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCpl.lean",
+      "line": 142,
+      "symbol": "ConwayThrackle.Gen.EightHub.cpl_alt",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCpl.lean:175`",
+      "path": "lean/ConwayThrackle/EightCpl.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCpl.lean",
+      "line": 175,
+      "symbol": "ConwayThrackle.Gen.EightHub.cpl_K",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCpl.lean:199`",
+      "path": "lean/ConwayThrackle/EightCpl.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCpl.lean",
+      "line": 199,
+      "symbol": "ConwayThrackle.Gen.EightHub.cpl_sum",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCplCMirror.lean:183`",
+      "path": "lean/ConwayThrackle/EightCplCMirror.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCMirror.lean",
+      "line": 183,
+      "symbol": "ConwayThrackle.Gen.EightHub.cplc_sumM",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCplAll.lean:85`",
+      "path": "lean/ConwayThrackle/EightCplAll.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplAll.lean",
+      "line": 85,
+      "symbol": "ConwayThrackle.Gen.EightHub.cplc_all",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCplAll.lean:134`",
+      "path": "lean/ConwayThrackle/EightCplAll.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplAll.lean",
+      "line": 134,
+      "symbol": "ConwayThrackle.Gen.EightHub.cplc_free",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCplCHub.lean:150`",
+      "path": "lean/ConwayThrackle/EightCplCHub.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCHub.lean",
+      "line": 150,
+      "symbol": "ConwayThrackle.Gen.EightHub.cplc_dc",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCplCTau.lean:96`",
+      "path": "lean/ConwayThrackle/EightCplCTau.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCTau.lean",
+      "line": 96,
+      "symbol": "ConwayThrackle.Gen.EightHub.cplc_tau_eq",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCplCTau.lean:116`",
+      "path": "lean/ConwayThrackle/EightCplCTau.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCTau.lean",
+      "line": 116,
+      "symbol": "ConwayThrackle.Gen.EightHub.cplc_dc_tau",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightCplCRho.lean:108`",
+      "path": "lean/ConwayThrackle/EightCplCRho.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCRho.lean",
+      "line": 108,
+      "symbol": "ConwayThrackle.Gen.EightHub.cplc_rho0X",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaEdgeSum.lean:215`",
+      "path": "lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+      "line": 215,
+      "symbol": "ConwayThrackle.Gen.EightHub.omg_edgeSum",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaEdgeSum.lean:450`",
+      "path": "lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+      "line": 450,
+      "symbol": "ConwayThrackle.Gen.EightHub.omg_segment",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaEdgeSum.lean:486`",
+      "path": "lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+      "line": 486,
+      "symbol": "ConwayThrackle.Gen.EightHub.omg_malNo_fail",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaPlace.lean:192`",
+      "path": "lean/ConwayThrackle/EightOmegaPlace.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaPlace.lean",
+      "line": 192,
+      "symbol": "ConwayThrackle.Gen.EightHub.omg_place",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaFlipChain.lean:57`",
+      "path": "lean/ConwayThrackle/EightOmegaFlipChain.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaFlipChain.lean",
+      "line": 57,
+      "symbol": "ConwayThrackle.Gen.EightHub.omg_flipChain",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaConsist.lean:43`",
+      "path": "lean/ConwayThrackle/EightOmegaConsist.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaConsist.lean",
+      "line": 43,
+      "symbol": "ConwayThrackle.Gen.EightHub.omg_consist",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaTransversal.lean:66`",
+      "path": "lean/ConwayThrackle/EightOmegaTransversal.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaTransversal.lean",
+      "line": 66,
+      "symbol": "ConwayThrackle.Gen.EightHub.omg_transversal",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaTvOdd.lean:75`",
+      "path": "lean/ConwayThrackle/EightOmegaTvOdd.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaTvOdd.lean",
+      "line": 75,
+      "symbol": "ConwayThrackle.Gen.EightHub.omg_tvOdd",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaN3H.lean:154`",
+      "path": "lean/ConwayThrackle/EightOmegaN3H.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaN3H.lean",
+      "line": 154,
+      "symbol": "ConwayThrackle.Gen.EightHub.n3h_not_condK2",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightOmegaTvOdd.lean:127`",
+      "path": "lean/ConwayThrackle/EightOmegaTvOdd.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaTvOdd.lean",
+      "line": 127,
+      "symbol": "ConwayThrackle.Gen.EightHub.n3h_tvOdd",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightHubMixed.lean:64`",
+      "path": "lean/ConwayThrackle/EightHubMixed.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+      "line": 64,
+      "symbol": "ConwayThrackle.Gen.EightHub.hubMixed_succ",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightHubMixed.lean:173`",
+      "path": "lean/ConwayThrackle/EightHubMixed.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+      "line": 173,
+      "symbol": "ConwayThrackle.Gen.EightHub.hubMixed_pred",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightHubMixed.lean:282`",
+      "path": "lean/ConwayThrackle/EightHubMixed.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+      "line": 282,
+      "symbol": "ConwayThrackle.Gen.EightHub.meetsLeg_hubIn",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightHubMixed.lean:347`",
+      "path": "lean/ConwayThrackle/EightHubMixed.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+      "line": 347,
+      "symbol": "ConwayThrackle.Gen.EightHub.hubMixed_succ_last",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EightHubMixed.lean:366`",
+      "path": "lean/ConwayThrackle/EightHubMixed.lean",
+      "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+      "line": 366,
+      "symbol": "ConwayThrackle.Gen.EightHub.hubMixed_succ_first",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 2,
+      "url": 4
+    },
+    "dois": [
+      {
+        "value": "10.5281/zenodo.25348903](https://doi.org/10.5281/zenodo.25348903)",
+        "line": 17
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "1002.3904",
+        "base": "1002.3904",
+        "version": null,
+        "line": 4
+      },
+      {
+        "value": "2612.01414v1",
+        "base": "2612.01414",
+        "version": "v1",
+        "line": 5
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1002.3904",
+        "kind": "arxiv",
+        "line": 4
+      },
+      {
+        "value": "https://arxiv.org/abs/2612.01414v1",
+        "kind": "arxiv",
+        "line": 5
+      },
+      {
+        "value": "https://doi.org/10.5281/zenodo.25348903",
+        "kind": "doi",
+        "line": 17
+      },
+      {
+        "value": "https://github.com/trivial-si/ctc",
+        "kind": "url",
+        "line": 130
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "J. Pach",
+      "kind": "author",
+      "line": 4,
+      "link": "https://arxiv.org/abs/1002.3904"
+    },
+    {
+      "text": "R. Fulek",
+      "kind": "author",
+      "line": 4,
+      "link": "https://arxiv.org/abs/1002.3904"
+    },
+    {
+      "text": "I. Filković",
+      "kind": "author",
+      "line": 5,
+      "link": "https://arxiv.org/abs/2612.01414v1"
+    },
+    {
+      "text": "J. Pach",
+      "kind": "author",
+      "line": 5,
+      "link": "https://arxiv.org/abs/2612.01414v1"
+    },
+    {
+      "text": "R. Fulek",
+      "kind": "author",
+      "line": 5,
+      "link": "https://arxiv.org/abs/2612.01414v1"
+    },
+    {
+      "text": "Section 5",
+      "kind": "reference",
+      "line": 5,
+      "link": "https://arxiv.org/abs/2612.01414v1"
+    },
+    {
+      "text": "A. Houlberg",
+      "kind": "author",
+      "line": 17,
+      "link": "https://doi.org/10.5281/zenodo.25348903"
+    },
+    {
+      "text": "Y. Xu",
+      "kind": "author",
+      "line": 17,
+      "link": "https://doi.org/10.5281/zenodo.25348903"
+    },
+    {
+      "text": "J. Pach",
+      "kind": "author",
+      "line": 130,
+      "link": "https://github.com/trivial-si/ctc"
+    },
+    {
+      "text": "R. Fulek",
+      "kind": "author",
+      "line": 130,
+      "link": "https://github.com/trivial-si/ctc"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "I. Filković ([arXiv:2612.01414v1](https://arxiv.org/abs/2612.01414v1))\nreduces the conjecture to abstract crossing patterns with two conditions (T) and (K), and asks in Section 5, item 2, whether\nevery figure-eight, dumbbell or theta graph without 4-cycles fails \"to admit an abstract pattern satisfying (T) and (K)\".",
+      "line": 5,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "This package answers the case of dumbbells with two odd cycles: for all odd $`p,q\\ge3`$, every graph containing\nvertex-disjoint cycles of lengths $`p`$ and $`q`$, at every size, admits no abstract pattern satisfying (K2), hence none\nsatisfying (T) and (K).",
+      "line": 7,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "The package also proves new laws toward the even figure-eights $`C_{2p}\\vee C_{2q}`$, the core of the question from 17\nvertices on: an exact reduction to a no-block law and a no-switch law on block tables, and closed forms and signed laws of (K2)\non block tables at the hub, along the second cycle and at the mixed pairs of the hub.",
+      "line": 10,
+      "triggers": [
+        "new"
+      ]
+    },
+    {
+      "sentence": "State of the question: Conway's conjecture holds for every graph with at most 16 vertices (Filković, Theorem 1.1); the best\nrefereed bound is $`\\lvert E\\rvert\\le1.393(\\lvert V\\rvert-1)`$ (Y. Xu, Appl.",
+      "line": 14,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "| Theorem 1 | Conway's conjecture as a proposition: every thrackle has $`\\lvert E\\rvert\\le\\lvert V\\rvert`$ | [`Statement.lean:55`](lean/ConwayThrackle/Statement.lean#L55 \"ConwayThrackle.Statement\") `Statement` |",
+      "line": 67,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Outside Lean, argued in the literature and cited: that the pattern of every thrackle satisfies (T) and (K) (Filković,\nProposition 2.7) and that a minimal counterexample is a figure-eight, a dumbbell or a theta graph (Filković, Lemma 3.1, with a\ncomputer check up to 16 vertices); Theorem 2 covers cycles without triple points.",
+      "line": 121,
+      "triggers": [
+        "counterexample",
+        "outside Lean",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean, argued in the literature and cited: that the pattern of every thrackle satisfies (T) and (K) (Filković,\nProposition 2.7) and that a minimal counterexample is a figure-eight, a dumbbell or a theta graph (Filković, Lemma 3.1, with a\ncomputer check up to 16 vertices); Theorem 2 covers cycles without triple points.",
+      "line": 121
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/thrackle-pattern-laws-even-eight/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/thrackle-pattern-laws-even-eight/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/thrackle-pattern-laws-even-eight/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/thrackle-pattern-laws-even-eight/lean/lakefile.toml",
+        "format": "toml",
+        "package": "ConwayThrackle",
+        "default_targets": [
+          "ConwayThrackle"
+        ],
+        "lean_libs": [
+          "ConwayThrackle",
+          "CurveIndex"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ConwayThrackle",
+      "CurveIndex"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 143,
+    "lean_lines": 31386,
+    "lean_bytes": 1584842,
+    "statement_files": 140,
+    "statement_file_paths": [
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawCornerCross.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawCornerLeg.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawCornerPack.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawCross.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawCycle.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawEndOrder.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawGGPack.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawKTwoCorner.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawKTwoGen.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawKTwoNonAdj.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawKTwoSide.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawKTwoSwap.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawLeg.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawLegCross.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawNoTriple.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawO6.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawPack.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawPentagram.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawSmooth.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawTieAll.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawTieEdge.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawTieOpp.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawTriple.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightBlkSwitch.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCpl.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplAll.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCHub.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCMirror.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCOrd.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCRho.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCTau.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubInv.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubRead.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubReadPair.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightMirLaw.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightNoBlock3.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaConsist.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaFlipChain.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaN3H.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaPlace.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaTransversal.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaTvOdd.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightPiRead.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFAlt.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFCons.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFCutFree.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFMalNo.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenAdjPair.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenAltLhs.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenAltRhs.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenAltSum.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenBicyclic.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenBlock.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenBridge.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenCondT.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenCondTSanity.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenCrossLast.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenCutSide.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenCutSideSanity.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenCycles.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenDouble.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenDoubleK.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenDoubleNd.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenDoubleSanity.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenEight.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenEvenTouch.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenFour.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenGlue.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHub.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubRead.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubSwitch.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenKTwoXHub.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenLaws.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenMal.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenMalEight.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenMalNo.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenMalSum.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenPairs.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenParity.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenPathLast.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenPattern.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenPin.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenPinS.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenPinX.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenPinch.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenReSign.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenRegime.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenRestrict.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenReverse.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenSignFree.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenSignSys.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenSum.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenTheta.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenThetaAll.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenTwoReg.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GeoYLegs.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GeoYRot.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O5GenCyc.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O5GenEnd.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O5GenOrient.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O5GenPat.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O5GenRot.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O6Restrict.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O6TieSym.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O6Transport.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/PatternGenLocal.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/PinXNo.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/PinXNonEntail.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParityA.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParityB.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParityInt.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParityIntLegs.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParityK2.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParityOrder.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParityProof.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParitySum.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Sanity.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Assembly.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Cone.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Corner.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/CornerAll.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/CornerCircle.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/CornerCircleX.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/CornerOrder.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/CornerValue.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Index.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Join.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Jump.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Junction.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/KTwo.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/KTwoCorner.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/KTwoCornerEnd.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/KTwoCornerRefl.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Lift.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Plane.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Side.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Sum.lean",
+      "problems/thrackle-pattern-laws-even-eight/lean/CurveIndex/Tube.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 1
+    },
+    "forbidden_token_total": 1,
+    "forbidden_token_hits": [
+      {
+        "token": "macro",
+        "file": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParitySum.lean",
+        "line": 228,
+        "context": "macro \"cyc\" : tactic => `(tactic|"
+      }
+    ]
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources",
+      "contribution"
+    ],
+    "text_chars": 23914,
+    "link_count": 4,
+    "links": [
+      "https://github.com/trivial-si/ctc",
+      "https://arxiv.org/abs/1002.3904",
+      "https://arxiv.org/abs/2612.01414v1",
+      "https://doi.org/10.5281/zenodo.25348903"
+    ],
+    "declarations": [
+      {
+        "kind": "def",
+        "name": "ConwayThrackle.Statement",
+        "description": "Conway's thrackle conjecture: a finite simple graph drawn in ℝ² as a thrackle (smooth Jordan arcs, every two distinct edges meet exactly once, at a common end or at one proper transverse crossing) has at most as many edges as vertices.",
+        "path": "lean/ConwayThrackle/Statement.lean#L55",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean",
+        "line": 55,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "ConwayThrackle.Draw.O6Restrict.restrict",
+        "description": "The restriction of a thrackle to a subgraph.",
+        "path": "lean/ConwayThrackle/O6Restrict.lean#L34",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/O6Restrict.lean",
+        "line": 34,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.DEmb.condK_comap",
+        "description": "(K) restricts to subgraphs.",
+        "path": "lean/ConwayThrackle/GenRestrict.lean#L170",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenRestrict.lean",
+        "line": 170,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.bicyclic_of_card",
+        "description": "A graph with more edges than vertices contains a dumbbell, a figure-eight or a theta: two vertex-disjoint cycles, or two cycles with exactly one common vertex, or a theta graph at most one of whose three paths is a single edge.",
+        "path": "lean/ConwayThrackle/GenBicyclic.lean#L269",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenBicyclic.lean",
+        "line": 269,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Draw.O6cyc",
+        "description": "The pattern of a thrackled cycle of length at least five without triple points satisfies (K).",
+        "path": "lean/ConwayThrackle/DrawO6.lean#L16",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawO6.lean",
+        "line": 16,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Draw.rankParity_drawing",
+        "description": "The rank-parity identity on the drawing. For a thrackled Cₙ, n ≥ 5, without triple points and independent edges aᵢ, aⱼ, i < j, d = j - i: the number of edges crossing aᵢ before aⱼ along aᵢ plus the number crossing aⱼ before aᵢ along aⱼ is (d - 1)(n - d - 1) + n modulo 2.",
+        "path": "lean/ConwayThrackle/DrawO6.lean#L29",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/DrawO6.lean",
+        "line": 29,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.dumbbell_law",
+        "description": "Dumbbell law (Filković, Lemma 3.3 (b); Lovász–Pach–Szegedy, Lemma 2.1 (ii)), for abstract (K2)-patterns. If a graph with a pattern satisfying (K2) has two vertex-disjoint cycles of lengths p, q ≥ 3, then pq ≡ 0 (mod 2).",
+        "path": "lean/ConwayThrackle/GenLaws.lean#L165",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenLaws.lean",
+        "line": 165,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.figureEight_law",
+        "description": "For a figure-eight with cycle lengths p and q in a (K)-pattern, pq is odd exactly when the cycles cross at the hub.",
+        "path": "lean/ConwayThrackle/GenEight.lean#L94",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenEight.lean",
+        "line": 94,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.theta_law",
+        "description": "For a theta graph with path lengths a, b, c and c ≥ 3 in a (K)-pattern, ab + bc + ca is odd exactly when the paths have the same cyclic order at both ends.",
+        "path": "lean/ConwayThrackle/GenTheta.lean#L205",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenTheta.lean",
+        "line": 205,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.no_four_cycle",
+        "description": "A graph with a (K2)-pattern has no 4-cycle (Filković's refutation of C₄ by (K2), for any graph containing a 4-cycle and any directions of its edges).",
+        "path": "lean/ConwayThrackle/GenFour.lean#L36",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenFour.lean",
+        "line": 36,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.jmir_condK",
+        "description": "The mirror law: the mirror of a (K)-pattern is a (K)-pattern, on every graph.",
+        "path": "lean/ConwayThrackle/EightMirLaw.lean#L156",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightMirLaw.lean",
+        "line": 156,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.xfc_hub_par",
+        "description": "The hub parity on an even-even eight. For every (K)-pattern on Glue.eight (2p) (2q) the two hub bits agree: either ρ₀ or both hub edges of B on the arc (the figure-eight law, (2p)(2q) - 4 even).",
+        "path": "lean/ConwayThrackle/EightXFCons.lean#L77",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFCons.lean",
+        "line": 77,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.nb3_XF_iff",
+        "description": "The split of the touching exclusion on all sizes: nb3_XF ↔ nb3_NoBlock3 ∧ nb3_NoSw3.",
+        "path": "lean/ConwayThrackle/EightNoBlock3.lean#L66",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightNoBlock3.lean",
+        "line": 66,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.nb3_eightQuestion",
+        "description": "EightQuestion on every even-even eight with p, q ≥ 3 from the no-block law and the no-switch law.",
+        "path": "lean/ConwayThrackle/EightNoBlock3.lean#L76",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightNoBlock3.lean",
+        "line": 76,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.xfc_O10F_iff",
+        "description": "The joint law: xfc_O10F ↔ xfc_CPLC ∧ xfc_BLK. Both follow from xfc_O10F because their hypotheses then never hold; the converse is the chain.",
+        "path": "lean/ConwayThrackle/EightXFCons.lean#L133",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFCons.lean",
+        "line": 133,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cplc_CPLC_iff_noBlock",
+        "description": "The gauge law: the block exclusion at the touching rotation is exactly the no-block law.",
+        "path": "lean/ConwayThrackle/EightCplCOrd.lean#L44",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCOrd.lean",
+        "line": 44,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.jblk_blk_iff",
+        "description": "The switch law. xfc_BLK holds iff every (K)-pattern on an F-eight with ρ₀ has no switch at two consecutive edges of either cycle (no switch along the edges of B and no switch along the edges of A).",
+        "path": "lean/ConwayThrackle/EightBlkSwitch.lean#L164",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightBlkSwitch.lean",
+        "line": 164,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.jmir_eightQuestion",
+        "description": "With two arguments: xfc_CPLC → xfc_BLK → EightQuestion p q on F.",
+        "path": "lean/ConwayThrackle/EightMirLaw.lean#L207",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightMirLaw.lean",
+        "line": 207,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.hub_switch_first",
+        "description": "The adjacent-pair law at the hub switch, c = B_{j₀} first on r (path A_{i₀-2} → A_{i₀-1} → B_{j₀}).",
+        "path": "lean/ConwayThrackle/GenHubSwitch.lean#L105",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubSwitch.lean",
+        "line": 105,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.hub_switch_last",
+        "description": "The adjacent-pair law at the hub switch, c = B_{j₀} last on r (path A_{i₀-2} → A_{i₀-1} → B_{j₀}).",
+        "path": "lean/ConwayThrackle/GenHubSwitch.lean#L121",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubSwitch.lean",
+        "line": 121,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.hub_switch_first'",
+        "description": "The adjacent-pair law at the hub switch, c = B_{j₀+1} first on r (path A_{i₀-1} → B_{j₀} → B_{j₀+1}).",
+        "path": "lean/ConwayThrackle/GenHubSwitch.lean#L137",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubSwitch.lean",
+        "line": 137,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.hub_switch_last'",
+        "description": "The adjacent-pair law at the hub switch, c = B_{j₀+1} last on r (path A_{i₀-1} → B_{j₀} → B_{j₀+1}).",
+        "path": "lean/ConwayThrackle/GenHubSwitch.lean#L153",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/GenHubSwitch.lean",
+        "line": 153,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.hub_cf",
+        "description": "The hub correction law. Under (K2) on Block P S T: for a cut r₀ ∈ T sharing an end with e₁ and a cut r ∈ T independent of the four edges (e₂, f₁, f₂ independent of r₀ as well), the reading of the instance along the hub cut is the invariant plus the hub correction: k2Rhs P r₀ = I + H.",
+        "path": "lean/ConwayThrackle/EightHubInv.lean#L102",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubInv.lean",
+        "line": 102,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.hubR_hub_eq",
+        "description": "The hub equation in closed form. Under (K2) on Block P S T, with the hypotheses of hub_cf and e₁ at the tail of the hub cut r₀: ρ(f₁) - ρ(f₂) = I + H.",
+        "path": "lean/ConwayThrackle/EightHubRead.lean#L119",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubRead.lean",
+        "line": 119,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.piR_read",
+        "description": "The place reading. Four pairwise different edges independent of the cut: k2Rhs P r z w e₁ e₂ f₁ f₂ = ρ(e₂, f₁) - ρ(e₁, f₁) - ρ(e₂, f₂) + ρ(e₁, f₂), ρ = hubR_rho P r z w.",
+        "path": "lean/ConwayThrackle/EightPiRead.lean#L108",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightPiRead.lean",
+        "line": 108,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.piR_eight",
+        "description": "The place reading on the eight. At ι(2, t + 1) = (b₂, b_{t+1}; B₁, B₂; B_t, B_{t+1}) along A₀, for 3 ≤ t and t + 3 ≤ n: k2Rhs = Φ(t).",
+        "path": "lean/ConwayThrackle/EightPiRead.lean#L162",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightPiRead.lean",
+        "line": 162,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.xfAlt_telescope",
+        "description": "Telescoping. The alternating sum of the differences a(y-1) - b(y): every interior index t enters with its a-term (from y = t+1) and its b-term (from y = t) under one coefficient (-1)^{t+1}.",
+        "path": "lean/ConwayThrackle/EightXFAlt.lean#L31",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFAlt.lean",
+        "line": 31,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.xfAlt_sum_of_hub",
+        "description": "The alternating hub sum from the hub equations alone. For any pattern on the eight (no (K) hypothesis): if the hub equations (b₁, b_y) hold along the cut A_i for 3 ≤ y ≤ n - 2, then, n even, Σ (-1)^y (I + H)(b₁, b_y) = -ρ(B₂, b₃) - ρ(B_{n-2}, b_{n-2}) + Σ_{t=3}^{n-3} (-1)^{t+1} π(t). The identity is the telescoping and the two-ends law hubR_rho_pair; it reads no further entry of the table.",
+        "path": "lean/ConwayThrackle/EightXFAlt.lean#L189",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightXFAlt.lean",
+        "line": 189,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cpl_alt",
+        "description": "The alternating place sum. The alternating sum of the place reading values over 3 ≤ t ≤ n - 3, n even.",
+        "path": "lean/ConwayThrackle/EightCpl.lean#L142",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCpl.lean",
+        "line": 142,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cpl_K",
+        "description": "The self-invariant reading at k = 2. Under CondK2 and Block P S T the place reading value Φ(t) is the self invariant I(ι(2, t + 1)) read along any cut A_i.",
+        "path": "lean/ConwayThrackle/EightCpl.lean#L175",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCpl.lean",
+        "line": 175,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cpl_sum",
+        "description": "The coupling identity. Under CondK2 and Block P S T, n even, n ≥ 6, A_i an interior cut: the alternating functional of <_{A₀} against B₂ is fixed by the self data of B (the invariants I and L) and six boundary readings along A₀.",
+        "path": "lean/ConwayThrackle/EightCpl.lean#L199",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCpl.lean",
+        "line": 199,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cplc_sumM",
+        "description": "The mirrored alternating sum. Under CondK2 and Block P S T, n even, n ≥ 6, A_i interior: Σ_{y=2}^{n-3} (-1)^y (I + H)'(b_{n-1}, b_y) = ρ'(B₁, b₂) + ρ'(B_{n-3}, b_{n-3}) + Σ_{t=2}^{n-4} (-1)^{t+1} π'(t).",
+        "path": "lean/ConwayThrackle/EightCplCMirror.lean#L183",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCMirror.lean",
+        "line": 183,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cplc_all",
+        "description": "The vertex-chord law. Under CondK2 and Block P S T (S the edges of B, T the edges of A), for 1 ≤ k, k + 2 ≤ l, l + 3 ≤ n: the self invariant of ι(k, l) along any cut A_i equals Φ(k, l), the reading of the vertex chords at b_{k+1} and b_{l+1} along A₀.",
+        "path": "lean/ConwayThrackle/EightCplAll.lean#L85",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplAll.lean",
+        "line": 85,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cplc_free",
+        "description": "Free bits. If two patterns on the eight have equal sides of B₁, ..., B_{n-2} against A₀ and equal order of A₀ on every pair of these edges except {B₁, B₂} and {B_{n-3}, B_{n-2}}, then every vertex-chord law reading Φ(k, l) (1 ≤ k, k + 2 ≤ l, l + 3 ≤ n) is the same for both: the vertex-chord law ignores [B₁ <_{A₀} B₂] and [B_{n-3} <_{A₀} B_{n-2}].",
+        "path": "lean/ConwayThrackle/EightCplAll.lean#L134",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplAll.lean",
+        "line": 134,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cplc_dc",
+        "description": "The double-corner law. Under CondK2 and Block P S T (S the edges of B, T the edges of A), n ≥ 5, an interior cut A_i: ρ(B_{n-2}, b_{n-1}) - [τ] = cplc_IDC P i.",
+        "path": "lean/ConwayThrackle/EightCplCHub.lean#L150",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCHub.lean",
+        "line": 150,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cplc_tau_eq",
+        "description": "The twist law. Under (K1), for 2 ≤ i ≤ m - 2: [τ] = cplc_tauX P i.",
+        "path": "lean/ConwayThrackle/EightCplCTau.lean#L96",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCTau.lean",
+        "line": 96,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cplc_dc_tau",
+        "description": "The double-corner law without the rotation. Under CondK and Block P S T (S the edges of B, T the edges of A), n ≥ 5, 2 ≤ i ≤ m - 2: ρ(B_{n-2}, b_{n-1}) = cplc_IDC P i + cplc_tauX P i.",
+        "path": "lean/ConwayThrackle/EightCplCTau.lean#L116",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCTau.lean",
+        "line": 116,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.cplc_rho0X",
+        "description": "The cross form of the touching rotation. Under (K1) and ρ₀, for 2 ≤ i ≤ m - 3: neither hub end of B lies on the arc from E(A_{m-1}, a₀) to E(A₀, a₀) along A_i.",
+        "path": "lean/ConwayThrackle/EightCplCRho.lean#L108",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightCplCRho.lean",
+        "line": 108,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.omg_edgeSum",
+        "description": "The edge-sum law : on a pattern with (K2) whose A-edges see the B-edges as one block, for every cut A_x off the hub and every vertex b_l off the hub, Σ_{A_x <_{B_{l-1}} A_y} σ_{l-1}(y) + Σ_{A_y <_{B_l} A_x} σ_l(y) = -σ_l(x) [σ_{l-1}(x) = σ_l(x)], σ_t(y) = sgn(B_t, A_y).",
+        "path": "lean/ConwayThrackle/EightOmegaEdgeSum.lean#L215",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+        "line": 215,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.omg_segment",
+        "description": "The segment law : along the B-cycle the lower end of the segment of an A-edge off the hub drops by the row sum, low_l(x) = low_{l-1}(x) - S_{l-1} for l ≠ 0; so h(x) = low_t(x) + S_0 + ... + S_{t-1} is one height for all t.",
+        "path": "lean/ConwayThrackle/EightOmegaEdgeSum.lean#L450",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+        "line": 450,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.omg_malNo_fail",
+        "description": "The edge-sum law separates the vertex sums from (K2): the table MalNo.T (GenMalNo), which meets every per-vertex instance (malNo_vertex, malNo_vertex') and whose A-edges see the B-edges as one block (omg_malNo_blockAB, the block hypothesis of omg_edgeSum), breaks the edge-sum law at the cut A_1 and the vertex b_1.",
+        "path": "lean/ConwayThrackle/EightOmegaEdgeSum.lean#L486",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaEdgeSum.lean",
+        "line": 486,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.omg_place",
+        "description": "The place law : one (K2) instance on a block cut, the places written as bits: (1 - Π(k-1,x)) G(A_{k-1}) + Π(k,x) G(A_k) = bet(A_{k-1}) - bet(A_k), with the factor 1 at the neighbours A_{x+1} (k = x+2) and A_{x-1} (k = x-1) of the cut.",
+        "path": "lean/ConwayThrackle/EightOmegaPlace.lean#L192",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaPlace.lean",
+        "line": 192,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.omg_flipChain",
+        "description": "The flip chain: at a sign flip of A_x at b_l, the place bit of κ_i times its term is the negative partial sum of the terms before it; at i = m-2 (κ_i = A_{x-1}) the factor is 1.",
+        "path": "lean/ConwayThrackle/EightOmegaFlipChain.lean#L57",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaFlipChain.lean",
+        "line": 57,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.omg_consist",
+        "description": "The consistency law: one place bit for all flipping rows. Where two flipping rows l, l' both have a nonzero term at κ_i, their partial sums before κ_i vanish together.",
+        "path": "lean/ConwayThrackle/EightOmegaConsist.lean#L43",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaConsist.lean",
+        "line": 43,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.omg_transversal",
+        "description": "The transversal law: on a pattern with (K2) whose B-edges see the A-edges as one block, the right side of the B-cycle instance at z = b_l, w = b_k (l, k ≠ 0, l ≠ k), (B_{l-1}, B_l), (B_{k-1}, B_k), is the same at every cut A_y off the hub.",
+        "path": "lean/ConwayThrackle/EightOmegaTransversal.lean#L66",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaTransversal.lean",
+        "line": 66,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.omg_tvOdd",
+        "description": "The odd transversal law: if A_y (off the hub) changes its sign at b_l and at b_k and the legs at b_l and at b_k lie on opposite sides of A_y, the left side of the B-cycle instance of (K2) vanishes.",
+        "path": "lean/ConwayThrackle/EightOmegaTvOdd.lean#L75",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaTvOdd.lean",
+        "line": 75,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.n3h_not_condK2",
+        "description": "N3H is no (K)-pattern (class N3H excluded).",
+        "path": "lean/ConwayThrackle/EightOmegaN3H.lean#L154",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaN3H.lean",
+        "line": 154,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.n3h_tvOdd",
+        "description": "The odd transversal law on N3H: every B-cycle instance of (K2) at a cut A_y off the hub with l - k odd holds on the table N3H.",
+        "path": "lean/ConwayThrackle/EightOmegaTvOdd.lean#L127",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightOmegaTvOdd.lean",
+        "line": 127,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.hubMixed_succ",
+        "description": "Mixed pair at the hub, w = b_1. Cut A_x off the hub, z = a₀, w = b_l with l - 1 = 0, pairs (A_j, B_0) at a₀ (A_j a hub A-edge) and (B_0, B_1) at b_1: with a sign flip of A_x at b_1 the leg of A_j at a₀ does not meet B_1 or A_x <_{B_1} A_j.",
+        "path": "lean/ConwayThrackle/EightHubMixed.lean#L64",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+        "line": 64,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.hubMixed_pred",
+        "description": "Mixed pair at the hub, w = b_{n-1}. Cut A_x off the hub, z = a₀, w = b_l with l + 1 = 0, pairs (A_j, B_{n-1}) at a₀ (A_j a hub A-edge) and (B_{n-2}, B_{n-1}) at b_{n-1}: with a sign flip of A_x at b_{n-1} the leg of A_j at a₀ does not meet B_{n-2} or A_j <_{B_{n-2}} A_x.",
+        "path": "lean/ConwayThrackle/EightHubMixed.lean#L173",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+        "line": 173,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.meetsLeg_hubIn",
+        "description": "The leg of the hub A-edge A_j into a₀ (j = m - 1) against a B-edge B_t: it meets B_t iff A_j is adjacent to the cut A_x or no B-edge comes before A_x along A_j.",
+        "path": "lean/ConwayThrackle/EightHubMixed.lean#L282",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+        "line": 282,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.hubMixed_succ_last",
+        "description": "The mixed hub law at b_1, the edge into the hub. If A_{m-1} <_{B_1} A_x (with a sign flip of A_x at b_1), then A_{m-1} is independent of A_x and some B-edge comes before A_x along A_{m-1}.",
+        "path": "lean/ConwayThrackle/EightHubMixed.lean#L347",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+        "line": 347,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ConwayThrackle.Gen.EightHub.hubMixed_succ_first",
+        "description": "The mixed hub law at b_1, the edge out of the hub. If A_0 <_{B_1} A_x (with a sign flip of A_x at b_1), then A_0 is independent of A_x and no B-edge precedes A_x along A_0.",
+        "path": "lean/ConwayThrackle/EightHubMixed.lean#L366",
+        "repo_path": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/EightHubMixed.lean",
+        "line": 366,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/thrackle-pattern-laws-even-eight/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does the pattern of every thrackle of a finite simple graph satisfy condition (K)?",
+      "For odd $`k\\ge3`$, does Conway’s doubling carry every pattern satisfying (K) on $`C_k`$ to one satisfying (K) on $`C_{2k}`$?"
+    ],
+    "open_sources": [
+      "problems/thrackle-pattern-laws-even-eight/GUIDE.pdf#page=5",
+      "problems/thrackle-pattern-laws-even-eight/GUIDE.pdf#page=5"
+    ],
+    "question_source": "problems/thrackle-pattern-laws-even-eight/README.md",
+    "idea_source": "problems/thrackle-pattern-laws-even-eight/README.md#how-the-proof-works",
+    "contribution_present": true,
+    "evidence_authors": [
+      {
+        "author": "I. Filković",
+        "label": "Abstract thrackle patterns · §5, item 2",
+        "url": "https://arxiv.org/abs/2612.01414v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "first_added_date": "2026-12-23",
+    "first_added_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "last_touched_commit": "37cdde57d04bec7bb63abf2ddce58439df2b06aa",
+    "last_touched_date": "2026-12-23",
+    "last_touched_subject": "Shorten Lean comments, restore certificate swap and retain verified build groups",
+    "commits_touching": 2,
+    "add_events": [
+      {
+        "commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+        "date": "2026-12-23",
+        "subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects"
+      }
+    ],
+    "present_at": {
+      "b520eda": false,
+      "e18ec6c": false,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-23",
+      "label": "23 December 2026",
+      "count": 18
+    },
+    "release_consistency": true,
+    "last_add_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "id": "psd-tar-hamilton-cycle",
+  "title": "A Hamilton cycle for PSD zero forcing on the gem",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "The five-vertex gem answers the existence question of Curtis, Flagg and Hogben with a Hamilton cycle through all 22 PSD forcing sets. Six minimal pairs generate the family, and a parity argument rules out Hamilton cycles under size caps two, three and four.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/psd-tar-hamilton-cycle/",
+  "paths": {
+    "readme": "problems/psd-tar-hamilton-cycle/README.md",
+    "research_pdf": "problems/psd-tar-hamilton-cycle/psd-tar-hamilton-cycle.pdf",
+    "guide_pdf": "problems/psd-tar-hamilton-cycle/GUIDE.pdf",
+    "lean_dir": "problems/psd-tar-hamilton-cycle/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/psd-tar-hamilton-cycle/README.md",
+      "exists": true,
+      "bytes": 3154,
+      "sha256": "87c342da792c8624698071bb6659d632ba854ea53485f5cdd471c473af6c44ec",
+      "git_blob_sha": "7d74a665edd1d73c8f4c26490d4b5bf75bd74ef2"
+    },
+    "research_pdf": {
+      "path": "problems/psd-tar-hamilton-cycle/psd-tar-hamilton-cycle.pdf",
+      "exists": true,
+      "bytes": 211337,
+      "sha256": "1135d5f344b6aaff5b32a6cb1501fb06887b5cbc2181e7b7437565d48e85bb25",
+      "git_blob_sha": "74b509dc7755db524ce61429017cd3ed24eec63e"
+    },
+    "guide_pdf": {
+      "path": "problems/psd-tar-hamilton-cycle/GUIDE.pdf",
+      "exists": true,
+      "bytes": 82326,
+      "sha256": "34033e11741e23f49d2924a3458e773abcd3fc177229b9fc35d283cc352cab64",
+      "git_blob_sha": "574f62b01e60710733e4cacd7df18f7d71b3da9a"
+    },
+    "lean_dir": {
+      "path": "problems/psd-tar-hamilton-cycle/lean",
+      "exists": true,
+      "entries": 5
+    }
+  },
+  "readme_text": "# A Hamilton cycle for PSD zero forcing on the gem\n\nCurtis, Flagg and Hogben ask for a graph whose positive semidefinite (PSD) zero forcing sets admit a Hamilton cycle under single-vertex additions and removals. The five-vertex gem supplies a witness.\n\nLabel the universal vertex $`0`$ and take $`4,1,2,3`$ as the path through the remaining vertices. A set forces the gem exactly when it contains one of the pairs $`01,02,03,04,14,23`$. These six minimal sets generate 22 forcing sets. The note exhibits a closed tour visiting all 22 once, and the Lean proof checks its support, length and every adjacency. Imposing a size cap of two, three or four destroys Hamiltonicity in this example.\n\n## How to check the witness\n\nFor a blue seed $`B`$, a blue vertex may force a white neighbor if that neighbor is its only neighbor in the corresponding connected component of the white induced graph. As more vertices turn blue, each remaining white component can only shrink. Consequently a successful chronology can be replayed from any superset of its starting seed, skipping targets already colored.\n\nFor instance, from $`01`$ vertex $`1`$ forces $`2`$ in the white component $`23`$, after which the hub forces $`3`$ and $`4`$ in their singleton components. The note gives chronologies for the other five pairs. A seed avoiding every listed pair is contained in one of $`0`$, $`12`$, $`13`$, $`24`$, $`34`$. These five sets have no initial legal force. Monotonicity then gives both directions of the characterization, including exclusion of every singleton.\n\nThere are fifteen successful seeds containing the hub. A successful seed omitting it must contain $`14`$ or $`23`$, contributing four choices for each pair and one common choice. This gives the count $`15+4+4-1=22`$. With digit strings denoting sets, the following cycle gives an independently inspectable certificate.\n\n```text\n01 → 013 → 03 → 034 → 04 → 014 → 14 → 134 → 0134 → 01234 → 0124\n→ 124 → 1234 → 234 → 23 → 123 → 0123 → 023 → 0234 → 024 → 02 → 012 → 01\n```\n\n## Formal scope and size restrictions\n\nAt sizes two through five, the numbers of forcing sets are $`6,10,5,1`$. Each move changes the parity of set size, so an imbalance between parity classes excludes Hamiltonicity at each smaller cap. The minimal pairs nevertheless lie in one connected component at cap three. Lean checks these counts, the connectivity claim, and the explicit cycle against mathlib's definition of a Hamiltonian cycle. The construction answers the source's existence question for the full graph of successful sets. [Curtis, Flagg and Hogben, §4.1](https://doi.org/10.1007/s44007-026-00207-y)\n\n[Guide](GUIDE.pdf) · [Research note](psd-tar-hamilton-cycle.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Hamiltonicity of the PSD forcing graph of the gem](lean/PSDTAR.lean#L441).\n\nThe default build target is `PSDTAR`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3106,
+  "readme_lines": 35,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A Hamilton cycle for PSD zero forcing on the gem",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "How to check the witness",
+      "line": 7
+    },
+    {
+      "level": 2,
+      "text": "Formal scope and size restrictions",
+      "line": 20
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 26
+    }
+  ],
+  "sections": {
+    "A Hamilton cycle for PSD zero forcing on the gem": {
+      "level": 1,
+      "line": 1,
+      "chars": 3053,
+      "text": "Curtis, Flagg and Hogben ask for a graph whose positive semidefinite (PSD) zero forcing sets admit a Hamilton cycle under single-vertex additions and removals. The five-vertex gem supplies a witness.\n\nLabel the universal vertex $`0`$ and take $`4,1,2,3`$ as the path through the remaining vertices. A set forces the gem exactly when it contains one of the pairs $`01,02,03,04,14,23`$. These six minimal sets generate 22 forcing sets. The note exhibits a closed tour visiting all 22 once, and the Lean proof checks its support, length and every adjacency. Imposing a size cap of two, three or four destroys Hamiltonicity in this example.\n\n## How to check the witness\n\nFor a blue seed $`B`$, a blue vertex may force a white neighbor if that neighbor is its only neighbor in the corresponding connected component of the white induced graph. As more vertices turn blue, each remaining white component can only shrink. Consequently a successful chronology can be replayed from any superset of its starting seed, skipping targets already colored.\n\nFor instance, from $`01`$ vertex $`1`$ forces $`2`$ in the white component $`23`$, after which the hub forces $`3`$ and $`4`$ in their singleton components. The note gives chronologies for the other five pairs. A seed avoiding every listed pair is contained in one of $`0`$, $`12`$, $`13`$, $`24`$, $`34`$. These five sets have no initial legal force. Monotonicity then gives both directions of the characterization, including exclusion of every singleton.\n\nThere are fifteen successful seeds containing the hub. A successful seed omitting it must contain $`14`$ or $`23`$, contributing four choices for each pair and one common choice. This gives the count $`15+4+4-1=22`$. With digit strings denoting sets, the following cycle gives an independently inspectable certificate.\n\n```text\n01 → 013 → 03 → 034 → 04 → 014 → 14 → 134 → 0134 → 01234 → 0124\n→ 124 → 1234 → 234 → 23 → 123 → 0123 → 023 → 0234 → 024 → 02 → 012 → 01\n```\n\n## Formal scope and size restrictions\n\nAt sizes two through five, the numbers of forcing sets are $`6,10,5,1`$. Each move changes the parity of set size, so an imbalance between parity classes excludes Hamiltonicity at each smaller cap. The minimal pairs nevertheless lie in one connected component at cap three. Lean checks these counts, the connectivity claim, and the explicit cycle against mathlib's definition of a Hamiltonian cycle. The construction answers the source's existence question for the full graph of successful sets. [Curtis, Flagg and Hogben, §4.1](https://doi.org/10.1007/s44007-026-00207-y)\n\n[Guide](GUIDE.pdf) · [Research note](psd-tar-hamilton-cycle.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Hamiltonicity of the PSD forcing graph of the gem](lean/PSDTAR.lean#L441).\n\nThe default build target is `PSDTAR`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "How to check the witness": {
+      "level": 2,
+      "line": 7,
+      "chars": 1300,
+      "text": "For a blue seed $`B`$, a blue vertex may force a white neighbor if that neighbor is its only neighbor in the corresponding connected component of the white induced graph. As more vertices turn blue, each remaining white component can only shrink. Consequently a successful chronology can be replayed from any superset of its starting seed, skipping targets already colored.\n\nFor instance, from $`01`$ vertex $`1`$ forces $`2`$ in the white component $`23`$, after which the hub forces $`3`$ and $`4`$ in their singleton components. The note gives chronologies for the other five pairs. A seed avoiding every listed pair is contained in one of $`0`$, $`12`$, $`13`$, $`24`$, $`34`$. These five sets have no initial legal force. Monotonicity then gives both directions of the characterization, including exclusion of every singleton.\n\nThere are fifteen successful seeds containing the hub. A successful seed omitting it must contain $`14`$ or $`23`$, contributing four choices for each pair and one common choice. This gives the count $`15+4+4-1=22`$. With digit strings denoting sets, the following cycle gives an independently inspectable certificate.\n\n```text\n01 → 013 → 03 → 034 → 04 → 014 → 14 → 134 → 0134 → 01234 → 0124\n→ 124 → 1234 → 234 → 23 → 123 → 0123 → 023 → 0234 → 024 → 02 → 012 → 01\n```"
+    },
+    "Formal scope and size restrictions": {
+      "level": 2,
+      "line": 20,
+      "chars": 702,
+      "text": "At sizes two through five, the numbers of forcing sets are $`6,10,5,1`$. Each move changes the parity of set size, so an imbalance between parity classes excludes Hamiltonicity at each smaller cap. The minimal pairs nevertheless lie in one connected component at cap three. Lean checks these counts, the connectivity claim, and the explicit cycle against mathlib's definition of a Hamiltonian cycle. The construction answers the source's existence question for the full graph of successful sets. [Curtis, Flagg and Hogben, §4.1](https://doi.org/10.1007/s44007-026-00207-y)\n\n[Guide](GUIDE.pdf) · [Research note](psd-tar-hamilton-cycle.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 26,
+      "chars": 321,
+      "text": "[Hamiltonicity of the PSD forcing graph of the gem](lean/PSDTAR.lean#L441).\n\nThe default build target is `PSDTAR`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Curtis, Flagg and Hogben, §4.1",
+      "target": "https://doi.org/10.1007/s44007-026-00207-y",
+      "kind": "doi",
+      "line": 22
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 24
+    },
+    {
+      "text": "Research note",
+      "target": "psd-tar-hamilton-cycle.pdf",
+      "kind": "pdf",
+      "line": 24
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 24
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 24
+    },
+    {
+      "text": "Hamiltonicity of the PSD forcing graph of the gem",
+      "target": "lean/PSDTAR.lean#L441",
+      "kind": "declaration",
+      "line": 28
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Hamiltonicity of the PSD forcing graph of the gem",
+      "path": "lean/PSDTAR.lean",
+      "repo_path": "problems/psd-tar-hamilton-cycle/lean/PSDTAR.lean",
+      "line": 441,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [
+      {
+        "value": "10.1007/s44007-026-00207-y",
+        "line": 22
+      }
+    ],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://doi.org/10.1007/s44007-026-00207-y",
+        "kind": "doi",
+        "line": 22
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Curtis, Flagg and Hogben",
+      "kind": "author",
+      "line": 22,
+      "link": "https://doi.org/10.1007/s44007-026-00207-y"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "The construction answers the source's existence question for the full graph of successful sets.",
+      "line": 22,
+      "triggers": [
+        "answer(s)"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/psd-tar-hamilton-cycle/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/psd-tar-hamilton-cycle/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/psd-tar-hamilton-cycle/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/psd-tar-hamilton-cycle/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TARReconstructionAndHamiltonicity",
+        "default_targets": [
+          "PSDTAR"
+        ],
+        "lean_libs": [
+          "PSDTAR"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "PSDTAR"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 1,
+    "lean_lines": 595,
+    "lean_bytes": 28519,
+    "statement_files": 1,
+    "statement_file_paths": [
+      "problems/psd-tar-hamilton-cycle/lean/PSDTAR.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 2981,
+    "link_count": 1,
+    "links": [
+      "https://doi.org/10.1007/s44007-026-00207-y"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "PSDTAR.gem_tar_isHamiltonian",
+        "description": "Hamiltonicity of the PSD forcing graph of the gem",
+        "path": "lean/PSDTAR.lean#L441",
+        "repo_path": "problems/psd-tar-hamilton-cycle/lean/PSDTAR.lean",
+        "line": 441,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope and size restrictions",
+    "command": "cd problems/psd-tar-hamilton-cycle/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/psd-tar-hamilton-cycle/README.md",
+    "idea_source": "problems/psd-tar-hamilton-cycle/README.md#how-to-check-the-witness",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "power-domination-reconstruction",
+        "b": "psd-tar-hamilton-cycle",
+        "other": "power-domination-reconstruction",
+        "reason": "Reconfiguration graphs under single-vertex addition and removal",
+        "url": "https://doi.org/10.1007/s44007-026-00207-y"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

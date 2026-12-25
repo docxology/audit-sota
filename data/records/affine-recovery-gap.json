@@ -1,0 +1,355 @@
+{
+  "id": "affine-recovery-gap",
+  "title": "The affine gap for recovery from coupled point samples",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "For coupled point sampling with $`\\ell_1`$ loss, the affine-to-unrestricted error ratio can grow at least as $`\\sqrt{N/24}`$, matching Foucart’s upper order. The lower bound also holds for nonnegative components whose pointwise sum is one.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/affine-recovery-gap/",
+  "paths": {
+    "readme": "problems/affine-recovery-gap/README.md",
+    "research_pdf": "problems/affine-recovery-gap/affine-recovery-gap.pdf",
+    "guide_pdf": "problems/affine-recovery-gap/GUIDE.pdf",
+    "lean_dir": "problems/affine-recovery-gap/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/affine-recovery-gap/README.md",
+      "exists": true,
+      "bytes": 3362,
+      "sha256": "9df331cd3454a90ca80d16e3fc28fbdf620204c9ff974b54ba32ed0e2b725783",
+      "git_blob_sha": "e9a869de4e75b11047cf92ad4dc15f0dfaa54dc0"
+    },
+    "research_pdf": {
+      "path": "problems/affine-recovery-gap/affine-recovery-gap.pdf",
+      "exists": true,
+      "bytes": 233546,
+      "sha256": "a3de46ef4fd8b3d06e004187b4676802a6de3fadd4cf5ba0bf5e8c44d790b8db",
+      "git_blob_sha": "64d9d2953eb3f83412bdfd34b9d39559b335c325"
+    },
+    "guide_pdf": {
+      "path": "problems/affine-recovery-gap/GUIDE.pdf",
+      "exists": true,
+      "bytes": 109842,
+      "sha256": "6bddb59d2b213a2d780a99e33fe6c58ebe13882bab20021371307239ffb48a45",
+      "git_blob_sha": "3cdac5bdb3f7fd1250de43fb5da596a4ab936167"
+    },
+    "lean_dir": {
+      "path": "problems/affine-recovery-gap/lean",
+      "exists": true,
+      "entries": 12
+    }
+  },
+  "readme_text": "# The affine gap for recovery from coupled point samples\n\nHow much worst-case error does an affine decoder incur when the unknown components obey a common sum constraint? In *Optimal prediction of vector-valued functions from point samples* (Journal of Complexity, 2026, §5), Simon Foucart asks whether the ratio between optimal affine and unrestricted risks admits a dimension-independent bound. [Source paper](https://foucart.github.io/publi/OR_Multivalued_v_final.pdf).\n\nFor every $`d\\ge 1`$, the construction gives compact convex component models on a finite sample space with $`N=2d`$ components. Their sum is prescribed at every point. All components are observed at the same sample points, and the target is their vector of values at a further point, with $`\\ell_1`$ loss. The minimax risks satisfy\n\n```math\n\\frac{R_{\\mathrm{aff}}}{R_*}\\ge \\sqrt{\\frac{N}{24}}.\n```\n\nA second realization has nonnegative components summing to one and the same risk ratio. The lower bound grows with dimension in both models and answers Foucart’s question.\n\n## Proof outline\n\n1. Let $`S=\\{-1,1\\}^d`$ and take bounded functions $`z:S\\to[-1,1]`$ as the hidden states. The map $`H`$ extracts their first-order Walsh coefficients. The observation $`Qz`$ deletes precisely this linear component. If an affine estimator has linear part $`A`$, its residual $`H-AQ`$ must recover every embedded linear function. Testing on pairs $`z,-z`$ cancels the estimator’s constant term. Averaging suitable sign tests gives the lower bound $`c_d=\\mathbb E|\\sum_{j=1}^d s_j|`$ for independent uniform signs $`s_j`$. The zero estimator attains $`c_d`$.\n2. Two states with the same observation can have targets two units apart. At the same time, every observation fiber has target diameter at most two in $`\\ell_1`$. Choosing any feasible representative in each fiber proves $`1\\le R_*\\le2`$. The second and fourth moments of $`\\sum_j s_j`$ are $`d`$ and $`3d^2-2d`$. Cauchy–Schwarz then yields $`c_d\\ge\\sqrt{d/3}`$.\n3. To realize the cube experiment by actual point samples, embed $`x\\in\\mathbb R^d`$ in the component pairs $`(x_j/2,-x_j/2)`$. This preserves the $`\\ell_1`$ norm and its pairwise-difference inverse is contractive. Additional unsampled marker values enforce the common state across components. Translating and rescaling all components makes them probability vectors while multiplying both optimal risks by the same positive factor.\n\n## Formal scope\n\nLean checks the sample construction, the transfer in both decoder classes, the exact affine optimum and both ratio bounds. The choice of one feasible representative per fiber is an existence proof for unrestricted recovery. Foucart’s Proposition 13 supplies the matching upper order $`O(\\sqrt N)`$ in the literature. The package proves the lower order within the coupled observation model.\n\n[Minimax risk-ratio bound in Lean](lean/CoupledAffineRecovery/Risk.lean#L149) · [Preservation of the ratio in the probability model](lean/CoupledAffineRecovery/SimplexRisk.lean#L138)\n\n[Guide](GUIDE.pdf) · [Research note](affine-recovery-gap.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3347,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The affine gap for recovery from coupled point samples",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Proof outline",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 27
+    }
+  ],
+  "sections": {
+    "The affine gap for recovery from coupled point samples": {
+      "level": 1,
+      "line": 1,
+      "chars": 3288,
+      "text": "How much worst-case error does an affine decoder incur when the unknown components obey a common sum constraint? In *Optimal prediction of vector-valued functions from point samples* (Journal of Complexity, 2026, §5), Simon Foucart asks whether the ratio between optimal affine and unrestricted risks admits a dimension-independent bound. [Source paper](https://foucart.github.io/publi/OR_Multivalued_v_final.pdf).\n\nFor every $`d\\ge 1`$, the construction gives compact convex component models on a finite sample space with $`N=2d`$ components. Their sum is prescribed at every point. All components are observed at the same sample points, and the target is their vector of values at a further point, with $`\\ell_1`$ loss. The minimax risks satisfy\n\n```math\n\\frac{R_{\\mathrm{aff}}}{R_*}\\ge \\sqrt{\\frac{N}{24}}.\n```\n\nA second realization has nonnegative components summing to one and the same risk ratio. The lower bound grows with dimension in both models and answers Foucart’s question.\n\n## Proof outline\n\n1. Let $`S=\\{-1,1\\}^d`$ and take bounded functions $`z:S\\to[-1,1]`$ as the hidden states. The map $`H`$ extracts their first-order Walsh coefficients. The observation $`Qz`$ deletes precisely this linear component. If an affine estimator has linear part $`A`$, its residual $`H-AQ`$ must recover every embedded linear function. Testing on pairs $`z,-z`$ cancels the estimator’s constant term. Averaging suitable sign tests gives the lower bound $`c_d=\\mathbb E|\\sum_{j=1}^d s_j|`$ for independent uniform signs $`s_j`$. The zero estimator attains $`c_d`$.\n2. Two states with the same observation can have targets two units apart. At the same time, every observation fiber has target diameter at most two in $`\\ell_1`$. Choosing any feasible representative in each fiber proves $`1\\le R_*\\le2`$. The second and fourth moments of $`\\sum_j s_j`$ are $`d`$ and $`3d^2-2d`$. Cauchy–Schwarz then yields $`c_d\\ge\\sqrt{d/3}`$.\n3. To realize the cube experiment by actual point samples, embed $`x\\in\\mathbb R^d`$ in the component pairs $`(x_j/2,-x_j/2)`$. This preserves the $`\\ell_1`$ norm and its pairwise-difference inverse is contractive. Additional unsampled marker values enforce the common state across components. Translating and rescaling all components makes them probability vectors while multiplying both optimal risks by the same positive factor.\n\n## Formal scope\n\nLean checks the sample construction, the transfer in both decoder classes, the exact affine optimum and both ratio bounds. The choice of one feasible representative per fiber is an existence proof for unrestricted recovery. Foucart’s Proposition 13 supplies the matching upper order $`O(\\sqrt N)`$ in the literature. The package proves the lower order within the coupled observation model.\n\n[Minimax risk-ratio bound in Lean](lean/CoupledAffineRecovery/Risk.lean#L149) · [Preservation of the ratio in the probability model](lean/CoupledAffineRecovery/SimplexRisk.lean#L138)\n\n[Guide](GUIDE.pdf) · [Research note](affine-recovery-gap.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Proof outline": {
+      "level": 2,
+      "line": 13,
+      "chars": 1350,
+      "text": "1. Let $`S=\\{-1,1\\}^d`$ and take bounded functions $`z:S\\to[-1,1]`$ as the hidden states. The map $`H`$ extracts their first-order Walsh coefficients. The observation $`Qz`$ deletes precisely this linear component. If an affine estimator has linear part $`A`$, its residual $`H-AQ`$ must recover every embedded linear function. Testing on pairs $`z,-z`$ cancels the estimator’s constant term. Averaging suitable sign tests gives the lower bound $`c_d=\\mathbb E|\\sum_{j=1}^d s_j|`$ for independent uniform signs $`s_j`$. The zero estimator attains $`c_d`$.\n2. Two states with the same observation can have targets two units apart. At the same time, every observation fiber has target diameter at most two in $`\\ell_1`$. Choosing any feasible representative in each fiber proves $`1\\le R_*\\le2`$. The second and fourth moments of $`\\sum_j s_j`$ are $`d`$ and $`3d^2-2d`$. Cauchy–Schwarz then yields $`c_d\\ge\\sqrt{d/3}`$.\n3. To realize the cube experiment by actual point samples, embed $`x\\in\\mathbb R^d`$ in the component pairs $`(x_j/2,-x_j/2)`$. This preserves the $`\\ell_1`$ norm and its pairwise-difference inverse is contractive. Additional unsampled marker values enforce the common state across components. Translating and rescaling all components makes them probability vectors while multiplying both optimal risks by the same positive factor."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 19,
+      "chars": 700,
+      "text": "Lean checks the sample construction, the transfer in both decoder classes, the exact affine optimum and both ratio bounds. The choice of one feasible representative per fiber is an existence proof for unrestricted recovery. Foucart’s Proposition 13 supplies the matching upper order $`O(\\sqrt N)`$ in the literature. The package proves the lower order within the coupled observation model.\n\n[Minimax risk-ratio bound in Lean](lean/CoupledAffineRecovery/Risk.lean#L149) · [Preservation of the ratio in the probability model](lean/CoupledAffineRecovery/SimplexRisk.lean#L138)\n\n[Guide](GUIDE.pdf) · [Research note](affine-recovery-gap.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 27,
+      "chars": 191,
+      "text": "With Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://foucart.github.io/publi/OR_Multivalued_v_final.pdf",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Minimax risk-ratio bound in Lean",
+      "target": "lean/CoupledAffineRecovery/Risk.lean#L149",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Preservation of the ratio in the probability model",
+      "target": "lean/CoupledAffineRecovery/SimplexRisk.lean#L138",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Research note",
+      "target": "affine-recovery-gap.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 25
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Minimax risk-ratio bound in Lean",
+      "path": "lean/CoupledAffineRecovery/Risk.lean",
+      "repo_path": "problems/affine-recovery-gap/lean/CoupledAffineRecovery/Risk.lean",
+      "line": 149,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Preservation of the ratio in the probability model",
+      "path": "lean/CoupledAffineRecovery/SimplexRisk.lean",
+      "repo_path": "problems/affine-recovery-gap/lean/CoupledAffineRecovery/SimplexRisk.lean",
+      "line": 138,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://foucart.github.io/publi/OR_Multivalued_v_final.pdf",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "The lower bound grows with dimension in both models and answers Foucart’s question.",
+      "line": 11,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "The map $`H`$ extracts their first-order Walsh coefficients.",
+      "line": 15,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/affine-recovery-gap/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/affine-recovery-gap/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/affine-recovery-gap/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/affine-recovery-gap/lean/lakefile.toml",
+        "format": "toml",
+        "package": "CentersAndOptimalRecovery",
+        "default_targets": [
+          "CoupledAffineRecovery"
+        ],
+        "lean_libs": [
+          "CoupledAffineRecovery"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "CoupledAffineRecovery"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 8,
+    "lean_lines": 1115,
+    "lean_bytes": 45125,
+    "statement_files": 7,
+    "statement_file_paths": [
+      "problems/affine-recovery-gap/lean/CoupledAffineRecovery/Cube.lean",
+      "problems/affine-recovery-gap/lean/CoupledAffineRecovery/LowerBound.lean",
+      "problems/affine-recovery-gap/lean/CoupledAffineRecovery/Model.lean",
+      "problems/affine-recovery-gap/lean/CoupledAffineRecovery/Moments.lean",
+      "problems/affine-recovery-gap/lean/CoupledAffineRecovery/Risk.lean",
+      "problems/affine-recovery-gap/lean/CoupledAffineRecovery/Simplex.lean",
+      "problems/affine-recovery-gap/lean/CoupledAffineRecovery/SimplexRisk.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3129,
+    "link_count": 1,
+    "links": [
+      "https://foucart.github.io/publi/OR_Multivalued_v_final.pdf"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "CoupledAffineRecovery.risk_ratio_lower",
+        "description": "Minimax risk-ratio bound",
+        "path": "lean/CoupledAffineRecovery/Risk.lean#L149",
+        "repo_path": "problems/affine-recovery-gap/lean/CoupledAffineRecovery/Risk.lean",
+        "line": 149,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CoupledAffineRecovery.simplex_risk_ratio_eq",
+        "description": "Preservation of the ratio in the probability model",
+        "path": "lean/CoupledAffineRecovery/SimplexRisk.lean#L138",
+        "repo_path": "problems/affine-recovery-gap/lean/CoupledAffineRecovery/SimplexRisk.lean",
+        "line": 138,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/affine-recovery-gap/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/affine-recovery-gap/README.md",
+    "idea_source": "problems/affine-recovery-gap/README.md#proof-outline",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "S. Foucart",
+        "label": "Affine risk question · §5",
+        "url": "https://foucart.github.io/publi/OR_Multivalued_v_final.pdf"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

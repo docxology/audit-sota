@@ -1,0 +1,411 @@
+{
+  "id": "fixed-signal-realization",
+  "title": "Exact state dimensions for a switched system with fixed switching times",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "For every positive dwell tuple in Hossain and Trenn’s Example 19, the exact middle dimension is two if $`\\cos\\tau\\ne0`$ and one if $`\\cos\\tau=0`$, while the algorithm retains three. Explicit realizations and matching rank bounds refute the conjecture of almost-everywhere minimality in the fixed-signal model.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/fixed-signal-realization/",
+  "paths": {
+    "readme": "problems/fixed-signal-realization/README.md",
+    "research_pdf": "problems/fixed-signal-realization/fixed-signal-realization.pdf",
+    "guide_pdf": "problems/fixed-signal-realization/GUIDE.pdf",
+    "lean_dir": "problems/fixed-signal-realization/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/fixed-signal-realization/README.md",
+      "exists": true,
+      "bytes": 3492,
+      "sha256": "e4b2a003e7a7348f5cc06be2bfd860bd8c30b49739ce25f44ea23d3c3896b4c6",
+      "git_blob_sha": "1060dbd70447f1324b278665ac5131ad8d934b7a"
+    },
+    "research_pdf": {
+      "path": "problems/fixed-signal-realization/fixed-signal-realization.pdf",
+      "exists": true,
+      "bytes": 202084,
+      "sha256": "d1458f133c6ffeefa13ec9162ffdecbbc3980cf12e02f4a7527af52912e9029b",
+      "git_blob_sha": "1c3acc1815901a91838061827350c534f13cb51d"
+    },
+    "guide_pdf": {
+      "path": "problems/fixed-signal-realization/GUIDE.pdf",
+      "exists": true,
+      "bytes": 102141,
+      "sha256": "9727172a441a0397b9fa1594a47d8baebc4fb5a7dd7fdae3e3a2003c3503288d",
+      "git_blob_sha": "e5e9e5fb90c94a4fadcb3272d2b7dce1e6b6154f"
+    },
+    "lean_dir": {
+      "path": "problems/fixed-signal-realization/lean",
+      "exists": true,
+      "entries": 8
+    }
+  },
+  "readme_text": "# Exact state dimensions for a switched system with fixed switching times\n\nHossain and Trenn conjectured that their reduction algorithm gives a minimal realization for almost all switching times when the sequence of modes is known. Consider their three-mode Example 19 and fix the switching signal, with positive dwell times. If $`\\tau`$ is the middle dwell time, the componentwise smallest state dimensions realizing the zero-state input–output map are\n\n```math\n\\begin{cases}\n(1,2,1), & \\cos\\tau\\ne0,\\\\ (1,1,1), & \\cos\\tau=0.\n\\end{cases}\n```\n\nThe algorithm’s recursions give $`(1,3,1)`$ at every signal, correcting the printed profile $`(1,3,2)`$ by using the final unobservable subspace $`\\ker C_2`$. The proof constructs realizations attaining both minima and derives matching lower bounds. This refutes the almost-everywhere minimality conjecture under the fixed-signal definition in Hossain and Trenn, *Reduced realization for switched linear systems with known mode sequence* (*Automatica* 154, 2023). [Published author copy, Example 19](https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf)\n\n## How the lower and upper bounds meet\n\n1. Let $`I(t)`$ be the integral of the input from the initial time and $`a=I(s_1)`$ its value at the first switch. The middle mode rotates two coordinates while integrating the input in the first. The output is $`I(t)`$ on the first two dwells and $`I(t)+a\\cos\\tau`$ on the last, with the entering mode giving the output at a switch.\n2. A scalar integrator suffices on the first and last dwells. In the middle, retain the running integral $`z`$ and a constant memory $`m=a`$. The first reset duplicates the state and the second outputs $`z+m\\cos\\tau`$. If $`\\cos\\tau=0`$, the scalar integrator alone realizes the entire output with identity resets.\n3. Cut the middle dwell at an interior time $`c`$ and set the future input to zero. The past input can prescribe $`I(s_1)=a`$ and $`I(c)=b`$ independently. The output at one later middle time and one final time is then $`(b,b+a\\cos\\tau)`$. This fills the plane when $`\\cos\\tau\\ne0`$ and factors through the middle state in every realization, proving the two-dimensional lower bound. A pulse supported within each dwell proves that each mode needs at least one dimension.\n\n## Formal scope and algorithmic comparison\n\nThe algorithm propagates reachable spaces forward and unobservable spaces backward. On the printed matrices, the final unobservable space is the plane $`\\ker C_2`$ and the middle unobservable space is zero. Substituting into the retained-dimension formula gives $`(1,3,1)`$. The note uses the source's conventions on integrable inputs, the observation interval and switch outputs. Lean verifies the explicit realizations, rank lower bounds and recursion calculation. A fixed-signal realization may depend on the chosen $`\\tau`$; requiring one set of reset matrices to work for an interval of dwell times is a different problem.\n\n[Source paper](https://doi.org/10.1016/j.automatica.2023.111065)\n\n## Files and verification\n\n[Guide](GUIDE.pdf) · [Research note](fixed-signal-realization.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Strict dimension comparison in Lean](lean/SwitchedRealization.lean#L8)\n\nWith Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3482,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Exact state dimensions for a switched system with fixed switching times",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "How the lower and upper bounds meet",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal scope and algorithmic comparison",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Files and verification",
+      "line": 25
+    }
+  ],
+  "sections": {
+    "Exact state dimensions for a switched system with fixed switching times": {
+      "level": 1,
+      "line": 1,
+      "chars": 3406,
+      "text": "Hossain and Trenn conjectured that their reduction algorithm gives a minimal realization for almost all switching times when the sequence of modes is known. Consider their three-mode Example 19 and fix the switching signal, with positive dwell times. If $`\\tau`$ is the middle dwell time, the componentwise smallest state dimensions realizing the zero-state input–output map are\n\n```math\n\\begin{cases}\n(1,2,1), & \\cos\\tau\\ne0,\\\\ (1,1,1), & \\cos\\tau=0.\n\\end{cases}\n```\n\nThe algorithm’s recursions give $`(1,3,1)`$ at every signal, correcting the printed profile $`(1,3,2)`$ by using the final unobservable subspace $`\\ker C_2`$. The proof constructs realizations attaining both minima and derives matching lower bounds. This refutes the almost-everywhere minimality conjecture under the fixed-signal definition in Hossain and Trenn, *Reduced realization for switched linear systems with known mode sequence* (*Automatica* 154, 2023). [Published author copy, Example 19](https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf)\n\n## How the lower and upper bounds meet\n\n1. Let $`I(t)`$ be the integral of the input from the initial time and $`a=I(s_1)`$ its value at the first switch. The middle mode rotates two coordinates while integrating the input in the first. The output is $`I(t)`$ on the first two dwells and $`I(t)+a\\cos\\tau`$ on the last, with the entering mode giving the output at a switch.\n2. A scalar integrator suffices on the first and last dwells. In the middle, retain the running integral $`z`$ and a constant memory $`m=a`$. The first reset duplicates the state and the second outputs $`z+m\\cos\\tau`$. If $`\\cos\\tau=0`$, the scalar integrator alone realizes the entire output with identity resets.\n3. Cut the middle dwell at an interior time $`c`$ and set the future input to zero. The past input can prescribe $`I(s_1)=a`$ and $`I(c)=b`$ independently. The output at one later middle time and one final time is then $`(b,b+a\\cos\\tau)`$. This fills the plane when $`\\cos\\tau\\ne0`$ and factors through the middle state in every realization, proving the two-dimensional lower bound. A pulse supported within each dwell proves that each mode needs at least one dimension.\n\n## Formal scope and algorithmic comparison\n\nThe algorithm propagates reachable spaces forward and unobservable spaces backward. On the printed matrices, the final unobservable space is the plane $`\\ker C_2`$ and the middle unobservable space is zero. Substituting into the retained-dimension formula gives $`(1,3,1)`$. The note uses the source's conventions on integrable inputs, the observation interval and switch outputs. Lean verifies the explicit realizations, rank lower bounds and recursion calculation. A fixed-signal realization may depend on the chosen $`\\tau`$; requiring one set of reset matrices to work for an interval of dwell times is a different problem.\n\n[Source paper](https://doi.org/10.1016/j.automatica.2023.111065)\n\n## Files and verification\n\n[Guide](GUIDE.pdf) · [Research note](fixed-signal-realization.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Strict dimension comparison in Lean](lean/SwitchedRealization.lean#L8)\n\nWith Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "How the lower and upper bounds meet": {
+      "level": 2,
+      "line": 13,
+      "chars": 1119,
+      "text": "1. Let $`I(t)`$ be the integral of the input from the initial time and $`a=I(s_1)`$ its value at the first switch. The middle mode rotates two coordinates while integrating the input in the first. The output is $`I(t)`$ on the first two dwells and $`I(t)+a\\cos\\tau`$ on the last, with the entering mode giving the output at a switch.\n2. A scalar integrator suffices on the first and last dwells. In the middle, retain the running integral $`z`$ and a constant memory $`m=a`$. The first reset duplicates the state and the second outputs $`z+m\\cos\\tau`$. If $`\\cos\\tau=0`$, the scalar integrator alone realizes the entire output with identity resets.\n3. Cut the middle dwell at an interior time $`c`$ and set the future input to zero. The past input can prescribe $`I(s_1)=a`$ and $`I(c)=b`$ independently. The output at one later middle time and one final time is then $`(b,b+a\\cos\\tau)`$. This fills the plane when $`\\cos\\tau\\ne0`$ and factors through the middle state in every realization, proving the two-dimensional lower bound. A pulse supported within each dwell proves that each mode needs at least one dimension."
+    },
+    "Formal scope and algorithmic comparison": {
+      "level": 2,
+      "line": 19,
+      "chars": 693,
+      "text": "The algorithm propagates reachable spaces forward and unobservable spaces backward. On the printed matrices, the final unobservable space is the plane $`\\ker C_2`$ and the middle unobservable space is zero. Substituting into the retained-dimension formula gives $`(1,3,1)`$. The note uses the source's conventions on integrable inputs, the observation interval and switch outputs. Lean verifies the explicit realizations, rank lower bounds and recursion calculation. A fixed-signal realization may depend on the chosen $`\\tau`$; requiring one set of reset matrices to work for an interval of dwell times is a different problem.\n\n[Source paper](https://doi.org/10.1016/j.automatica.2023.111065)"
+    },
+    "Files and verification": {
+      "level": 2,
+      "line": 25,
+      "chars": 440,
+      "text": "[Guide](GUIDE.pdf) · [Research note](fixed-signal-realization.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Strict dimension comparison in Lean](lean/SwitchedRealization.lean#L8)\n\nWith Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Published author copy, Example 19",
+      "target": "https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf",
+      "kind": "url",
+      "line": 11
+    },
+    {
+      "text": "Source paper",
+      "target": "https://doi.org/10.1016/j.automatica.2023.111065",
+      "kind": "doi",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Research note",
+      "target": "fixed-signal-realization.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Strict dimension comparison in Lean",
+      "target": "lean/SwitchedRealization.lean#L8",
+      "kind": "declaration",
+      "line": 27
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Strict dimension comparison in Lean",
+      "path": "lean/SwitchedRealization.lean",
+      "repo_path": "problems/fixed-signal-realization/lean/SwitchedRealization.lean",
+      "line": 8,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 0,
+      "url": 2
+    },
+    "dois": [
+      {
+        "value": "10.1016/j.automatica.2023.111065",
+        "line": 23
+      }
+    ],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf",
+        "kind": "url",
+        "line": 11
+      },
+      {
+        "value": "https://doi.org/10.1016/j.automatica.2023.111065",
+        "kind": "doi",
+        "line": 23
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Hossain and Trenn",
+      "kind": "author",
+      "line": 11,
+      "link": "https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf"
+    },
+    {
+      "text": "Example 19",
+      "kind": "reference",
+      "line": 11,
+      "link": "https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "This refutes the almost-everywhere minimality conjecture under the fixed-signal definition in Hossain and Trenn, *Reduced realization for switched linear systems with known mode sequence* (*Automatica* 154, 2023).",
+      "line": 11,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Let $`I(t)`$ be the integral of the input from the initial time and $`a=I(s_1)`$ its value at the first switch.",
+      "line": 15,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The middle mode rotates two coordinates while integrating the input in the first.",
+      "line": 15,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The output is $`I(t)`$ on the first two dwells and $`I(t)+a\\cos\\tau`$ on the last, with the entering mode giving the output at a switch.\n2.",
+      "line": 15,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "A scalar integrator suffices on the first and last dwells.",
+      "line": 16,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The first reset duplicates the state and the second outputs $`z+m\\cos\\tau`$.",
+      "line": 16,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/fixed-signal-realization/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/fixed-signal-realization/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/fixed-signal-realization/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/fixed-signal-realization/lean/lakefile.toml",
+        "format": "toml",
+        "package": "switched-realization",
+        "default_targets": [
+          "SwitchedRealization"
+        ],
+        "lean_libs": [
+          "SwitchedRealization"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SwitchedRealization"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 4,
+    "lean_lines": 792,
+    "lean_bytes": 34930,
+    "statement_files": 4,
+    "statement_file_paths": [
+      "problems/fixed-signal-realization/lean/SwitchedRealization.lean",
+      "problems/fixed-signal-realization/lean/SwitchedRealization/Algorithm.lean",
+      "problems/fixed-signal-realization/lean/SwitchedRealization/Minimum.lean",
+      "problems/fixed-signal-realization/lean/SwitchedRealization/Model.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3219,
+    "link_count": 1,
+    "links": [
+      "https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SwitchedRealization.smaller_than_algorithm",
+        "description": "For every positive dwell tuple the two-coordinate middle realization improves the total dimension of the algorithmic realization.",
+        "path": "lean/SwitchedRealization.lean#L8",
+        "repo_path": "problems/fixed-signal-realization/lean/SwitchedRealization.lean",
+        "line": 8,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope and algorithmic comparison",
+    "command": "cd problems/fixed-signal-realization/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/fixed-signal-realization/README.md",
+    "idea_source": "problems/fixed-signal-realization/README.md#how-the-lower-and-upper-bounds-meet",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "Md. S. Hossain",
+        "label": "Three-mode system · Example 19",
+        "url": "https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf"
+      },
+      {
+        "author": "S. Trenn",
+        "label": "Three-mode system · Example 19",
+        "url": "https://stephantrenn.net/wp-content/uploads/2024/02/HossTren23a.pdf"
+      }
+    ],
+    "edges": [
+      {
+        "a": "fixed-signal-realization",
+        "b": "switched-minimal-realization",
+        "other": "switched-minimal-realization",
+        "reason": "Minimal realizations and the switching-time reduction of Hossain and Trenn",
+        "url": "https://doi.org/10.1016/j.automatica.2023.111065"
+      },
+      {
+        "a": "fixed-signal-realization",
+        "b": "switched-minimal-generic",
+        "other": "switched-minimal-generic",
+        "reason": "Minimal realizations and the switching-time reduction of Hossain and Trenn",
+        "url": "https://doi.org/10.1016/j.automatica.2023.111065"
+      },
+      {
+        "a": "fixed-signal-realization",
+        "b": "switched-observability-conjecture",
+        "other": "switched-observability-conjecture",
+        "reason": "Minimal state dimensions of switched systems with a known switching signal",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

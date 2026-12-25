@@ -1,0 +1,186 @@
+# Methodology — CogSecSkills audit of the SOTA RESEARCH catalogue
+
+**Audit date:** 2026-12-24 (America/Los_Angeles; evidence snapshots 2026-12-25 UTC)
+**Target:** `https://sotaresearch.org/catalogue.html` and `continuable-intelligence/continuable-intelligence-mathematical-results` at pinned commit `fa9259a13ae1a2f902e2bbe50e4909ff180f4154`
+**Audit repository:** `docxology/audit-sota` (private) at `/Volumes/GitVault/Username/docxology/Private/audit-sota`
+
+## 1. Question and boundaries
+
+The audit asks what is verifiably true about the SOTA RESEARCH catalogue, its formal
+artifacts, publication history, trust claims, site/entity provenance, and cited
+literature — and where public evidence does not support the presentation.
+
+It is a **defensive, read-only provenance and cognitive-security audit**. It does not:
+- contact the operator, submit the contact form, or interact with any third party;
+- attempt to access private systems, credentials, or personal data;
+- adjudicate mathematical truth beyond checking formal statements statically and
+  checking that cited sources exist and match their citations;
+- infer intent, protected traits, or private identity beyond public records.
+
+Every claim in the reports is labelled as observed, derived, inferred, or unknown.
+Negative findings (e.g., no evidence of astroturfing, no evidence the withdrawal
+concealed a proof failure) are stated as explicitly as positives.
+
+## 2. Evidence collection and chain of custody
+
+| Source | Acquisition | Pinning / integrity |
+|---|---|---|
+| Website pages, scripts, assets | `scripts/snapshot_sources.py` fetched `index.html`, `about.html`, `catalogue.html`, `invitation.html`, `contact.html`, 20 assets, `robots.txt`, `sitemap.xml`, the `sotaresearch-org.web.app` mirror, DNS/WHOIS/TLS metadata | `sources/site/MANIFEST.json` records URL, UTC fetch time, HTTP status, bytes, SHA-256. 27/27 saved files re-hash clean. Three extra referenced assets (contact.js/css, pages.js, KaTeX) were not saved at snapshot and were checked live by the site auditor. |
+| GitHub API | `gh api` snapshots into `sources/github/`: `repo.json`, `commits.json`, `workflow_runs.json`, `jobs/*.json` (15 runs), `logs/run-*.log` (7 decisive runs, hashes in `logs/MANIFEST.json`), `pinned_commit.json`, `workflow_file_lean.yml`, `contributors.json`, `branches.json`, `tags.json`, `releases.json`, `issues.json`, `pulls.json` | API responses are the observed state at fetch time; logs are the GitHub Actions receipts. 7/7 log hashes re-verified by OSINT audit. |
+| Source repository | Full clone of `continuable-intelligence/continuable-intelligence-mathematical-results` into `/Volumes/GitVault/Local/tmp/sota-source` (read-only), HEAD `fa9259a…`; 15 commits, 5,684 blobs, 187.1 MB, tree `ad6a2adb53f24cebe37bbd030cd6cf1b0f4bd622` | Site `catalogueData.commit` equals clone HEAD. `data/source_manifest.json` records commit, tree, and counts. `data/file_inventory.json` records all blobs and sizes. |
+| Site data | Parsed `results.js` (catalogueData) and `papers.js` (paperData) exactly via Node VM into `data/catalogue.json`, `data/papers.json` | SHA-256 of both JS files recorded in `data/source_manifest.json`. 202 records, 169 authors, 4 releases, 10 fields, 202 papers, 206 edges. |
+| Citation metadata | Live read-only queries to arXiv API (batched), Crossref, DataCite/Zenodo, OpenAlex, and HTTP HEAD/ranged GET | Cached in `data/citation_cache.json`; results in `data/citation_verification.json`. 352/360 arXiv/DOI mentions resolved; 41/42 other URLs 2xx, 1 redirect. |
+
+Snapshots are immutable in git; live external state can change after 2026-12-25 UTC.
+Citation resolution, HTTP status, and search results are time-stamped and network-dependent.
+
+## 3. Analytic framework: CogSecSkills
+
+The audit applies the complete **CogSecSkills** library (v1.8.0 local checkout, 100
+methods across seven groups) from
+`/Volumes/GitVault/Username/docxology/Public/CogSecSkills`. Every method's `SKILL.md`
+and `workflow.md` was read before application; coverage is recorded in
+`data/method_coverage.json` and rendered in [`METHOD_MATRIX.md`](METHOD_MATRIX.md).
+
+| Group | Methods | Report |
+|---|---:|---|
+| Structured Analytic Techniques (SAT) | 34 | `method-reports/sat-01-structured-mapping.md`, `method-reports/sat-02-hypotheses-and-critique.md` |
+| Cognitive Security | 24 | `method-reports/cogsec-01-narrative-and-trust.md`, `method-reports/cogsec-02-techniques-and-resilience.md` |
+| Critical Review | 12 | `method-reports/critical-review.md` |
+| OSINT Integrity | 10 | `method-reports/osint-integrity.md` |
+| Counterintelligence | 8 | `method-reports/counterintelligence.md` |
+| Information Environment | 7 | `method-reports/information-environment.md` |
+| Research Methods | 5 | `method-reports/research-methods.md` |
+
+Methods that genuinely did not apply (e.g., geolocation of people, honeypot/canary
+design for a third-party site, insider-threat behavioural inference, disinformation
+attribution) are recorded as not applicable or limited with reasons, rather than
+forced into findings.
+
+### Analytic layers
+
+1. **Collection-level technical audits** (`audits/`): site/entity, GitHub history
+   and CI, Lean formalization, citations/provenance, catalogue integrity,
+   cross-result consistency, statement faithfulness. Each has a machine-readable
+   JSON mirror in `data/`.
+2. **Method reports** (`method-reports/`): explicit application of all 100
+   CogSecSkills methods; each report logs applicability, evidence, confidence,
+   alternatives, limitations, and next discriminating checks.
+3. **Per-result audits** (`results/`): all 202 catalogue entries audited
+   individually against the pinned README, catalogue summary, site paper text,
+   cited sources, and Lean metadata, using seven core CogSecSkills methods:
+   - `critical_review.claim_evidence_audit`
+   - `critical_review.citation_integrity_review`
+   - `critical_review.reproducibility_assessment`
+   - `critical_review.logical_coherence_review`
+   - `osint_integrity.claim_provenance_verification`
+   - `research_methods.evidence_grading`
+   - `research_methods.analytic_confidence_assessment`
+4. **Consolidation**: `findings.json` / `FINDINGS.md` aggregate all top-level
+   findings with source IDs preserved (overlaps left visible as convergence).
+   `results/result-audits.json` merges the 20 per-result chunks (202/202 coverage,
+   schema-validated). `data/method_coverage.json` validates 100/100 method
+   application.
+
+## 4. Verification methods
+
+- **Lean static audit** (`scripts/audit_lean.py`): comment/string-aware Lean lexer
+  (nested block comments, line comments, strings, chars) across 4,232 files;
+  scan for `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `implemented_by`,
+  `extern`, `native_decide`, `bv_decide`, `#exit`, `run_cmd`, `elab`, `macro`,
+  `#eval`, `initialize`, `partial def`, `addDecl`; inventory 210 Lake roots,
+  toolchains, Mathlib revisions, manifests, statement files; verify 1,270 README
+  declaration links against file, line, namespace, symbol, and theorem status.
+- **CI coverage reconstruction** (`scripts/analyze_history.py` and
+  `scripts/audit_lean.py`): parse GitHub jobs/logs and reproduce the workflow's
+  content-addressed input inventory offline to map each Lake root to direct build,
+  ancestor reuse, or no successful build evidence.
+- **Catalogue integrity** (`scripts/check_catalogue.py`): recompute counts,
+  bijections, matrices, graph metrics, and claim-vs-artifact checks from site data,
+  git trees, READMEs, PDFs, and invitation page.
+- **Citation audit** (`scripts/check_citations.py`): extract every external link,
+  bare URL, DOI, and arXiv ID from 202 READMEs; resolve scholarly metadata with
+  bounded concurrency and cache; compare author surnames, titles, versions, and
+  site/README link parity; bounded novelty search on 15 highest-risk named-answer
+  claims.
+- **Dataset builder** (`scripts/build_dataset.py`): deterministic extraction of
+  `data/catalogue.json`, `data/papers.json`, `data/records/<id>.json`,
+  `data/chunks/chunk-01…20.json`, `data/file_inventory.json`,
+  `data/source_manifest.json`; deep validation re-hashes 404 PDFs and rescans
+  4,232 Lean files (`checks/validate_dataset.py` → 54 checks pass).
+- **Consolidation & validation** (`scripts/consolidate_results.py`,
+  `scripts/build_method_matrix.py`, `scripts/consolidate_findings.py`,
+  `checks/validate_audit.py`): schema/coverage checks for 202 records, 20 chunks,
+  100 methods, all report files, and snapshot hashes.
+
+## 5. Severity, confidence, and evidence labels
+
+**Severity** (impact on a reader, citer, or operator relying on the claim):
+
+| Level | Meaning |
+|---|---|
+| critical | Direct, broad harm or falsification risk requiring immediate reader action |
+| high | Material trust/claim failure affecting citation, verification, or reuse decisions |
+| medium | Significant gap or mismatch that changes how a claim should be qualified or verified |
+| low | Minor inconsistency, hygiene gap, or qualified caveat |
+| info | Verified strength, descriptive baseline, or negative finding |
+
+**Confidence**:
+
+| Level | Meaning |
+|---|---|
+| high | Multiple direct artifacts or exact recomputation agree; stable under re-check |
+| medium | Direct evidence but a plausible alternative remains or coverage is partial |
+| low | Sparse, single-source, or inferential evidence; provisional |
+
+**Labels used in findings:** observed fact, derived count, inference (with
+alternative), unknown/not established. Findings never convert absence of evidence
+into proof of misconduct; intent is not inferred from artifacts that have benign
+explanations. Where reports disagree, the consolidated register retains both and
+the README states the reconciled figure.
+
+## 6. Orchestration and independence
+
+The audit was executed as 37 parallel read-only task agents: six collection-level
+audits, nine CogSecSkills method reports, twenty per-result chunks, and two
+cross-cutting audits (cross-result duplication; informal-to-formal statement
+faithfulness). Each owned disjoint files; no subagent committed, pushed, or ran
+project-wide gates. The orchestrator verified artifact coverage, ran consolidation
+and validation scripts, reconciled numeric conflicts against raw evidence, and
+wrote the final README/METHODOLOGY synthesis. Per-result agents could read
+sibling audits that existed at the time but were not required to; independent
+convergence of the same findings across reports is therefore an evidence signal,
+not an assumption.
+
+## 7. Limitations
+
+- **No local kernel rebuild.** The host has Lean `v4.35.0`/`v4.36.0`; the projects
+  pin `v4.33.1`. Static scan and CI receipts are not a substitute for a full
+  `lake build` at the pin. At the pin, 197/210 roots rest on ancestor-verified
+  identical inputs, 12 were built directly, and `ExactGapFamilyTwo` has no
+  successful build evidence.
+- **No full mathematical correctness or statement-faithfulness proof.** Static
+  linkage shows Lean declarations exist and are not `sorry`-based; whether a
+  formal statement matches its prose claim requires specialist review and is
+  sampled in `audits/statement-faithfulness.md`.
+- **Citation resolution is metadata-level and time-stamped.** 352/360 arXiv/DOI
+  mentions resolved; 4 Zenodo DOIs hit DataCite rate limits; 2 `arxiv.org/html`
+  links were parser gaps. Quote-level verification was sampled, not exhaustive.
+- **Novelty is not established.** The bounded search on 15 claims found related
+  literature but no proven precedence; “not found” is not “new”.
+- **No internal records.** Generation logs, human/AI contribution split, audit
+  artifacts behind the guide footnote, funding, and intent are not public.
+- **Snapshot time.** Site/GitHub captures are 2026-12-25 UTC; live state, link
+  status, CI reruns, and the withdrawn-release absence can change.
+- **No Wayback capture of the 21 Dec release was available at audit time.**
+
+## 8. What would change conclusions
+
+1. A green `workflow_dispatch(scope=all)` run at `fa9259a` — or a local build —
+   covering `ExactGapFamilyTwo` and the 197 reused roots.
+2. Publication of the independent-audit manifest (auditor, SHA-256 list, axiom
+   output, note comparison) or retraction of the guide footnote/claim.
+3. Reinstatement of the 21 Dec withdrawal row and a correction log; disclosure of
+   the removal of self-scoping caveats on republished entries.
+4. Operator identity, license, and autonomy/oversight statement.
+5. Independent statement-faithfulness review and expert novelty review.

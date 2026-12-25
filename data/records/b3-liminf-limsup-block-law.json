@@ -1,0 +1,520 @@
+{
+  "id": "b3-liminf-limsup-block-law",
+  "title": "A block law for the lower and upper densities of a B₃ set",
+  "field_index": 7,
+  "field": "Number theory and additive combinatorics",
+  "summary": "An explicit block sum relates the lower and upper limits $`\\ell,L`$ of $`|A\\cap[1,N]|/N^{1/3}`$ for an infinite $`B_3`$ set with $`\\ell\\gt 0`$. Its divergence at $`L/\\ell=1`$ recovers Helm’s theorem $`\\ell=0`$ or $`\\ell\\lt L`$.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/b3-liminf-limsup-block-law/",
+  "paths": {
+    "readme": "problems/b3-liminf-limsup-block-law/README.md",
+    "research_pdf": "problems/b3-liminf-limsup-block-law/b3-liminf-limsup-block-law.pdf",
+    "guide_pdf": "problems/b3-liminf-limsup-block-law/GUIDE.pdf",
+    "lean_dir": "problems/b3-liminf-limsup-block-law/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/b3-liminf-limsup-block-law/README.md",
+      "exists": true,
+      "bytes": 11067,
+      "sha256": "8489f177312fc35b5771ccdefad3ae9a1ec9de34d4d225f4c1ca5a09d4d12b64",
+      "git_blob_sha": "f1ff149cabe13d5c1aa368064247a1ad1b6f85f2"
+    },
+    "research_pdf": {
+      "path": "problems/b3-liminf-limsup-block-law/b3-liminf-limsup-block-law.pdf",
+      "exists": true,
+      "bytes": 400146,
+      "sha256": "3586a3fb1e7bb55cba354390cb7268ef700ef77f5de9b67b32916f9b58e576ab",
+      "git_blob_sha": "c5e20ce23b98a93ae99c6a48478cd4921ff3414f"
+    },
+    "guide_pdf": {
+      "path": "problems/b3-liminf-limsup-block-law/GUIDE.pdf",
+      "exists": true,
+      "bytes": 120087,
+      "sha256": "e6ff291658ebbe4a38730e42fb33e5b8c5727b23ce7862bf3720f991531995ab",
+      "git_blob_sha": "adb1c3d8a010f2aa73e953a97ff2ecdd74be7eb3"
+    },
+    "lean_dir": {
+      "path": "problems/b3-liminf-limsup-block-law/lean",
+      "exists": true,
+      "entries": 13
+    }
+  },
+  "readme_text": "# A block law between the lower and upper limits of the counting function of a B3 set\n\nWe prove, in a precise form that we state, a law between the lower and upper limits $`l`$ and $`L`$ of $`|A\\cap[1,N]|/N^{1/3}`$ for an infinite set $`A`$ of natural numbers whose sums of three elements are distinct: every truncation of an explicit block sum obeys $`l^3S_I(L/l)\\le6`$, and the block sums $`S_I(1)`$ are unbounded. The question behind it is [Erdős Problem 41](https://www.erdosproblems.com/41), which asks whether $`l=0`$ for every infinite such set; the law constrains only sets with $`l\\gt 0`$ and says nothing about whether $`l=0`$. O'Bryant announces, for a later part of his series, a bound of the lower limit in terms of the upper limit for odd $`h`$, without a formula [O'Bryant, Section 5.2](https://arxiv.org/abs/2607.23795v2); no source we read asks for either of the two statements, and the block sum and both statements are ours. Together the two theorems give $`l=0`$ or $`l\\lt L`$, and hence Helm's theorem (1996) that no such set has $`|A\\cap[1,N]|/N^{1/3}\\to\\alpha`$ with $`\\alpha\\gt 0`$: this is Helm's published theorem, formalized here in Lean and credited to him; his papers were not read, and we know the theorem as cited by Parobek and from Helm's abstract as quoted in O'Bryant's annotated bibliography.\n\n## Result\n\nA set $`A\\subset\\mathbb N`$ is a $`B_3`$ set if $`a+b+c=d+e+f`$ with elements of $`A`$ implies that the multisets $`\\{a,b,c\\}`$ and $`\\{d,e,f\\}`$ are equal. Put $`A(N)=|A\\cap[1,N]|`$ and\n\n```math\nl(A)=\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}},\\qquad L(A)=\\limsup_{N\\to\\infty}\\frac{A(N)}{N^{1/3}} .\n```\n\nFor a $`B_3`$ set, $`A(N)^3\\le27(3N+1)`$ and $`A(N)/N^{1/3}\\le5`$ for $`N\\ge1`$, so $`0\\le l(A)\\le L(A)\\le5`$. For $`r\\in\\mathbb R`$ and $`i,I\\in\\mathbb N`$ let\n\n```math\nh_r(i)=\\max\\bigl(0,\\,(i+1)^{1/3}-r\\,i^{1/3}\\bigr),\\qquad S_I(r)=\\sum_{i=1}^{I}\\sum_{j=1}^{I}h_r(i)\\,h_r(j)\\,h_r(i+j) .\n```\n\nWhen $`l=0`$ the quotient $`L/l`$ is read as $`0`$, as in Lean; since then $`l^3=0`$, its value is immaterial.\n\n**Theorem 1 (block law).** For every infinite $`B_3`$ set $`A`$ and every $`I\\in\\mathbb N`$, with $`l=l(A)`$ and $`L=L(A)`$,\n\n```math\nl^3\\,S_I(L/l)\\le6 .\n```\n\n**Theorem 2 (divergence).** For every $`M\\in\\mathbb R`$ there is $`I`$ with $`S_I(1)\\gt M`$; explicitly $`S_{2m}(1)\\ge\\bigl(\\log(m+2)-\\log2\\bigr)/108`$ for every $`m\\in\\mathbb N`$.\n\nTheorem 2 concerns the function $`S_I`$ alone and no set. With Theorem 1 it gives a corollary that is a published theorem of Helm (1996), not our result: for every infinite $`B_3`$ set $`A`$, $`l(A)=0`$ or $`l(A)\\lt L(A)`$; in Helm's form, no infinite $`B_3`$ set has $`A(N)/N^{1/3}\\to\\alpha`$ with $`\\alpha\\gt 0`$.\n\nThe inequality of Theorem 1 holds for every set with $`l(A)=0`$, since then its left side is $`0`$. Theorem 1 therefore constrains only infinite $`B_3`$ sets with $`l(A)\\gt 0`$, the sets that a positive answer to Erdős's question would exclude, and it says nothing about whether $`l(A)=0`$. It does not improve the upper bounds of $`l(A)`$ alone: Parobek proves $`l(A)\\le3^{1/3}`$, in Lean, and $`l(A)\\le1.199856`$, and an earlier note of ours proves $`l(A)\\le59/50`$.\n\nThe hypotheses are used. The powers of $`4`$ form an infinite $`B_3`$ set, so Theorem 1 is not vacuous. The cubes $`C=\\{k^3:k\\ge1\\}`$ are not a $`B_3`$ set ($`1+1+12^3=1+9^3+10^3`$) and have $`l(C)=L(C)=1`$, so the conclusion of the corollary fails for them. The set $`D=\\{(k+2)^3+j:k\\in\\mathbb N,\\ 0\\le j\\lt10\\}`$ is not a $`B_3`$ set ($`8+8+10=8+9+9`$) and has $`l(D)=L(D)=10`$; since $`S_1(1)=h_1(1)^2h_1(2)\\gt 9/800`$, the inequality of Theorem 1 fails for $`D`$ at $`I=1`$. Finally $`S_I(2)=0`$ for every $`I`$, so the divergence of Theorem 2 belongs to the ratio $`1`$.\n\nBy Theorem 1, $`l(A)`$ lies in $`\\Lambda(L)=\\{x\\in[0,L]:\\ x=0\\ \\text{or}\\ x^3S_I(L/x)\\le6\\ \\text{for all}\\ I\\}`$ with $`L=L(A)`$. An explicit function $`\\varphi`$ with $`\\varphi(L)\\lt L`$ for every $`L\\gt 0`$ and $`l(A)\\le\\varphi(L(A))`$ for every infinite $`B_3`$ set is the next question; so is the analogue for odd $`h\\ge5`$, with the sum over $`h-1`$ indices of $`\\prod_s h^{(h)}_r(i_s)\\cdot h^{(h)}_r(i_1+\\dots+i_{h-1})`$ and $`h^{(h)}_r(i)=\\max(0,(i+1)^{1/h}-r\\,i^{1/h})`$.\n\n## How the proof works\n\n- **Few triples in blocks.** For a block length $`\\ell\\ge1`$ let $`n_i=|A\\cap[i\\ell,(i+1)\\ell)|`$. A triple $`(a,b,c)`$ with $`a`$ in block $`i`$, $`b`$ in block $`j`$ and $`c`$ in block $`i+j`$ has $`c\\notin\\{a,b\\}`$ and $`0\\lt a+b+\\ell-c\\lt3\\ell`$. If two such triples give the same value, then $`a+b+c'=a'+b'+c`$, and the $`B_3`$ property with $`c\\notin\\{a,b\\}`$ gives $`c=c'`$ and $`\\{a,b\\}=\\{a',b'\\}`$. So each of the $`3\\ell`$ values is taken by at most two triples, and\n\n```math\n\\sum_{i=1}^{K}\\sum_{j=1}^{K}n_i\\,n_j\\,n_{i+j}\\le6\\ell\\qquad\\text{for all }\\ell,K .\n```\n\n- **Blocks are filled from below.** For $`t\\gt 0`$ there is $`x_0\\ge1`$ with $`(l-t)N^{1/3}\\le A(N)\\le(L+t)N^{1/3}`$ for all $`N\\ge x_0`$. If moreover $`t\\le l`$, $`t\\lt1`$, $`\\ell\\ge x_0`$ and $`t\\ell\\ge1`$, then $`A((i+1)\\ell-1)\\le n_i+A(i\\ell)`$ and $`(i+1)\\ell-1\\ge(i+1-t)\\ell`$ give\n\n```math\nn_i\\ge\\ell^{1/3}g_t(i),\\qquad g_t(i)=\\max\\bigl(0,\\,(l-t)(i+1-t)^{1/3}-(L+t)\\,i^{1/3}\\bigr).\n```\n\n- **Slack, then the limit.** With $`G_I(t)=\\sum_{i,j=1}^{I}g_t(i)g_t(j)g_t(i+j)`$ and $`\\ell=\\max(x_0,\\lceil1/t\\rceil)`$, the two steps give $`\\ell\\,G_I(t)\\le6\\ell`$, so $`G_I(t)\\le6`$ for $`0\\lt t\\lt\\min(l,1)`$. Each term is continuous in $`t`$, and for $`l\\gt 0`$, $`g_0(i)=l\\,h_{L/l}(i)`$, so $`G_I(0)=l^3S_I(L/l)`$; letting $`t\\to0^+`$ proves Theorem 1. For $`l\\le0`$ the left side is at most $`0`$.\n- **A harmonic lower bound at ratio one.** With $`x=(k+1)^{1/3}`$, $`y=k^{1/3}`$, the identity $`3x^2(x-y)-(x^3-y^3)=(x-y)^2(2x+y)`$ gives $`1\\le3(k+1)^{2/3}h_1(k)`$. Multiplying three such bounds and using $`(i+1)(j+1)(i+j+1)\\le6(i+1)^3`$ on the strip $`i\\le j\\le2i`$ gives $`1\\le108\\,(i+1)^2h_1(i)h_1(j)h_1(i+j)`$ there. Row $`i\\le m`$ of $`S_{2m}(1)`$ holds $`i+1`$ such terms and all terms are nonnegative, so\n\n```math\nS_{2m}(1)\\ge\\frac1{108}\\sum_{i=1}^{m}\\frac1{i+1}\\ge\\frac{\\log(m+2)-\\log2}{108},\n```\n\n  the last step by $`\\log x\\le x-1`$ and induction; given $`M`$, $`m=\\lceil\\exp(108M+\\log2)\\rceil`$ proves Theorem 2.\n- **Helm's theorem as a consequence.** If $`l\\gt 0`$ and $`l=L`$, Theorem 2 gives $`I`$ with $`S_I(1)\\gt 6/l^3`$, and then $`l^3S_I(L/l)=l^3S_I(1)\\gt 6`$ contradicts Theorem 1. If $`A(N)/N^{1/3}\\to\\alpha\\gt 0`$, then $`l=L=\\alpha`$, which this excludes.\n\n## Formal verification\n\nLean proves Theorem 1 and Theorem 2 with the definitions of the formal statement `erdos_41` in formal-conjectures: a $`B_3`$ set is one in which the sum of a multiset of three of its elements determines the multiset, and $`l`$ and $`L`$ are the `liminf` and `limsup` of $`|A\\cap[1,N]|/N^{1/3}`$ along the natural numbers. It proves every numbered statement of the accompanying note: the bound $`A(N)^3\\le27(3N+1)`$ and $`0\\le l\\le L\\le5`$, the bound on triples in blocks, the lower bound for the blocks, the slack inequality with its continuity and its value at $`t=0`$, the inequality on the strip, the explicit harmonic lower bound, both forms of Helm's theorem as a consequence of the two theorems, and the examples (the powers of $`4`$, the cubes, the set $`D`$, $`S_I(2)=0`$, and the law at $`l=0`$). The proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.\n\nCited from the literature and outside the Lean project: the question of Erdős Problem 41 and its formal statement `erdos_41` in formal-conjectures; O'Bryant's announcement, in Section 5.2 of the second part of his series, of a bound of the lower limit in terms of the upper limit for odd $`h`$; Parobek's bounds $`l\\le3^{1/3}`$ (in Lean) and $`l\\le1.199856`$, his Lemma 1 on the distinct values $`a+b-c`$, Theorem 2.4 of his withdrawn manuscript (if $`A(x)/x^{1/3}`$ tends to $`c`$, then $`c=0`$), retained by the README of his repository, and his bound $`S^{(N)}\\le2N+1`$ for the two-sided count $`S^{(N)}`$ considered by Helm; the section \"Consequence for counting functions\" of the README of the repository erdos-b3-density of dhhjejjd (no $`B_3`$ set has $`A(t)=t^{1/3}p(\\log_qt)+o(t^{1/3})`$ with $`p`$ positive, continuously differentiable and of period one); the concentration theorem under positive lower limit of jeanfelixM; and the Lean proof of the Sidon analogue $`\\liminf A(N)/N^{1/2}=0`$ by laughingbear. Cited, not read: Helm's theorem and Lemma 1 of his paper in J. Number Theory 58 (1996), and his two-sided count $`S^{(N)}=\\#\\{(a,b,c)\\in A^3:a\\le b\\lt c,\\ |a+b-c|\\le N\\}`$ in Progr. Math. 139 (1996), as cited by Parobek, with Helm's abstract of the former as quoted in O'Bryant's annotated bibliography (the full texts were refused); the distinctness device of Graham, as cited by Parobek; and the construction of Wang and Yang of sets with positive upper limit and lower limit $`0`$, as cited by Parobek and by jeanfelixM. Argued in the note: that the corollary $`l=0`$ or $`l\\lt L`$ is Helm's theorem, and that Helm's theorem is a case of Theorem 2.4 of Parobek's withdrawn manuscript, of the consequence for counting functions of dhhjejjd (with $`p`$ constant) and of the concentration theorem of jeanfelixM; and that Theorem 1 improves neither $`l\\le3^{1/3}`$, $`l\\le1.199856`$ nor $`l\\le59/50`$. Reading of the sources: no text we read asks for Theorem 1 or Theorem 2; O'Bryant's announcement gives no formula, his arXiv submissions of 11 December 2026 show no third part, and we do not know whether Theorem 1 agrees with the announced bound; none of the texts of the repository of dhhjejjd that we read (the README and $`18`$ notes) states an inequality between the lower and the upper limit; since Helm's papers were not read, we do not know whether his statement that a $`B_3`$ sequence with positive lower limit must oscillate is quantitative in a form like Theorem 1. A Lean proof of Theorem 1 or Theorem 2 was not found by the recorded search of 10–11 December 2026 (GitHub repositories, two online catalogues of Erdős problems, formal-conjectures and arXiv); OpenAlex and Semantic Scholar refused the requests and were not read.\n\n[The block law l³ S_I(L/l) ≤ 6 for every infinite B3 set](lean/BThreeBlockLaw/Main.lean#L179 \"BThreeBlockLaw.main\") · [The block sums at ratio one are unbounded](lean/BThreeBlockLaw/Divergence.lean#L161 \"BThreeBlockLaw.main_divergence\") · [Helm's theorem, l = 0 or L exceeds l, as a consequence of the two theorems](lean/BThreeBlockLaw/Main.lean#L196 \"BThreeBlockLaw.helm\") · [At most 6ℓ triples in blocks of a B3 set](lean/BThreeBlockLaw/Triples.lean#L111 \"BThreeBlockLaw.block_triples\")\n\n[Guide](GUIDE.pdf) · [Research note](b3-liminf-limsup-block-law.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BThreeBlockLaw`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 11050,
+  "readme_lines": 79,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A block law between the lower and upper limits of the counting function of a B3 set",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 37
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 61
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 71
+    }
+  ],
+  "sections": {
+    "A block law between the lower and upper limits of the counting function of a B3 set": {
+      "level": 1,
+      "line": 1,
+      "chars": 10962,
+      "text": "We prove, in a precise form that we state, a law between the lower and upper limits $`l`$ and $`L`$ of $`|A\\cap[1,N]|/N^{1/3}`$ for an infinite set $`A`$ of natural numbers whose sums of three elements are distinct: every truncation of an explicit block sum obeys $`l^3S_I(L/l)\\le6`$, and the block sums $`S_I(1)`$ are unbounded. The question behind it is [Erdős Problem 41](https://www.erdosproblems.com/41), which asks whether $`l=0`$ for every infinite such set; the law constrains only sets with $`l\\gt 0`$ and says nothing about whether $`l=0`$. O'Bryant announces, for a later part of his series, a bound of the lower limit in terms of the upper limit for odd $`h`$, without a formula [O'Bryant, Section 5.2](https://arxiv.org/abs/2607.23795v2); no source we read asks for either of the two statements, and the block sum and both statements are ours. Together the two theorems give $`l=0`$ or $`l\\lt L`$, and hence Helm's theorem (1996) that no such set has $`|A\\cap[1,N]|/N^{1/3}\\to\\alpha`$ with $`\\alpha\\gt 0`$: this is Helm's published theorem, formalized here in Lean and credited to him; his papers were not read, and we know the theorem as cited by Parobek and from Helm's abstract as quoted in O'Bryant's annotated bibliography.\n\n## Result\n\nA set $`A\\subset\\mathbb N`$ is a $`B_3`$ set if $`a+b+c=d+e+f`$ with elements of $`A`$ implies that the multisets $`\\{a,b,c\\}`$ and $`\\{d,e,f\\}`$ are equal. Put $`A(N)=|A\\cap[1,N]|`$ and\n\n```math\nl(A)=\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}},\\qquad L(A)=\\limsup_{N\\to\\infty}\\frac{A(N)}{N^{1/3}} .\n```\n\nFor a $`B_3`$ set, $`A(N)^3\\le27(3N+1)`$ and $`A(N)/N^{1/3}\\le5`$ for $`N\\ge1`$, so $`0\\le l(A)\\le L(A)\\le5`$. For $`r\\in\\mathbb R`$ and $`i,I\\in\\mathbb N`$ let\n\n```math\nh_r(i)=\\max\\bigl(0,\\,(i+1)^{1/3}-r\\,i^{1/3}\\bigr),\\qquad S_I(r)=\\sum_{i=1}^{I}\\sum_{j=1}^{I}h_r(i)\\,h_r(j)\\,h_r(i+j) .\n```\n\nWhen $`l=0`$ the quotient $`L/l`$ is read as $`0`$, as in Lean; since then $`l^3=0`$, its value is immaterial.\n\n**Theorem 1 (block law).** For every infinite $`B_3`$ set $`A`$ and every $`I\\in\\mathbb N`$, with $`l=l(A)`$ and $`L=L(A)`$,\n\n```math\nl^3\\,S_I(L/l)\\le6 .\n```\n\n**Theorem 2 (divergence).** For every $`M\\in\\mathbb R`$ there is $`I`$ with $`S_I(1)\\gt M`$; explicitly $`S_{2m}(1)\\ge\\bigl(\\log(m+2)-\\log2\\bigr)/108`$ for every $`m\\in\\mathbb N`$.\n\nTheorem 2 concerns the function $`S_I`$ alone and no set. With Theorem 1 it gives a corollary that is a published theorem of Helm (1996), not our result: for every infinite $`B_3`$ set $`A`$, $`l(A)=0`$ or $`l(A)\\lt L(A)`$; in Helm's form, no infinite $`B_3`$ set has $`A(N)/N^{1/3}\\to\\alpha`$ with $`\\alpha\\gt 0`$.\n\nThe inequality of Theorem 1 holds for every set with $`l(A)=0`$, since then its left side is $`0`$. Theorem 1 therefore constrains only infinite $`B_3`$ sets with $`l(A)\\gt 0`$, the sets that a positive answer to Erdős's question would exclude, and it says nothing about whether $`l(A)=0`$. It does not improve the upper bounds of $`l(A)`$ alone: Parobek proves $`l(A)\\le3^{1/3}`$, in Lean, and $`l(A)\\le1.199856`$, and an earlier note of ours proves $`l(A)\\le59/50`$.\n\nThe hypotheses are used. The powers of $`4`$ form an infinite $`B_3`$ set, so Theorem 1 is not vacuous. The cubes $`C=\\{k^3:k\\ge1\\}`$ are not a $`B_3`$ set ($`1+1+12^3=1+9^3+10^3`$) and have $`l(C)=L(C)=1`$, so the conclusion of the corollary fails for them. The set $`D=\\{(k+2)^3+j:k\\in\\mathbb N,\\ 0\\le j\\lt10\\}`$ is not a $`B_3`$ set ($`8+8+10=8+9+9`$) and has $`l(D)=L(D)=10`$; since $`S_1(1)=h_1(1)^2h_1(2)\\gt 9/800`$, the inequality of Theorem 1 fails for $`D`$ at $`I=1`$. Finally $`S_I(2)=0`$ for every $`I`$, so the divergence of Theorem 2 belongs to the ratio $`1`$.\n\nBy Theorem 1, $`l(A)`$ lies in $`\\Lambda(L)=\\{x\\in[0,L]:\\ x=0\\ \\text{or}\\ x^3S_I(L/x)\\le6\\ \\text{for all}\\ I\\}`$ with $`L=L(A)`$. An explicit function $`\\varphi`$ with $`\\varphi(L)\\lt L`$ for every $`L\\gt 0`$ and $`l(A)\\le\\varphi(L(A))`$ for every infinite $`B_3`$ set is the next question; so is the analogue for odd $`h\\ge5`$, with the sum over $`h-1`$ indices of $`\\prod_s h^{(h)}_r(i_s)\\cdot h^{(h)}_r(i_1+\\dots+i_{h-1})`$ and $`h^{(h)}_r(i)=\\max(0,(i+1)^{1/h}-r\\,i^{1/h})`$.\n\n## How the proof works\n\n- **Few triples in blocks.** For a block length $`\\ell\\ge1`$ let $`n_i=|A\\cap[i\\ell,(i+1)\\ell)|`$. A triple $`(a,b,c)`$ with $`a`$ in block $`i`$, $`b`$ in block $`j`$ and $`c`$ in block $`i+j`$ has $`c\\notin\\{a,b\\}`$ and $`0\\lt a+b+\\ell-c\\lt3\\ell`$. If two such triples give the same value, then $`a+b+c'=a'+b'+c`$, and the $`B_3`$ property with $`c\\notin\\{a,b\\}`$ gives $`c=c'`$ and $`\\{a,b\\}=\\{a',b'\\}`$. So each of the $`3\\ell`$ values is taken by at most two triples, and\n\n```math\n\\sum_{i=1}^{K}\\sum_{j=1}^{K}n_i\\,n_j\\,n_{i+j}\\le6\\ell\\qquad\\text{for all }\\ell,K .\n```\n\n- **Blocks are filled from below.** For $`t\\gt 0`$ there is $`x_0\\ge1`$ with $`(l-t)N^{1/3}\\le A(N)\\le(L+t)N^{1/3}`$ for all $`N\\ge x_0`$. If moreover $`t\\le l`$, $`t\\lt1`$, $`\\ell\\ge x_0`$ and $`t\\ell\\ge1`$, then $`A((i+1)\\ell-1)\\le n_i+A(i\\ell)`$ and $`(i+1)\\ell-1\\ge(i+1-t)\\ell`$ give\n\n```math\nn_i\\ge\\ell^{1/3}g_t(i),\\qquad g_t(i)=\\max\\bigl(0,\\,(l-t)(i+1-t)^{1/3}-(L+t)\\,i^{1/3}\\bigr).\n```\n\n- **Slack, then the limit.** With $`G_I(t)=\\sum_{i,j=1}^{I}g_t(i)g_t(j)g_t(i+j)`$ and $`\\ell=\\max(x_0,\\lceil1/t\\rceil)`$, the two steps give $`\\ell\\,G_I(t)\\le6\\ell`$, so $`G_I(t)\\le6`$ for $`0\\lt t\\lt\\min(l,1)`$. Each term is continuous in $`t`$, and for $`l\\gt 0`$, $`g_0(i)=l\\,h_{L/l}(i)`$, so $`G_I(0)=l^3S_I(L/l)`$; letting $`t\\to0^+`$ proves Theorem 1. For $`l\\le0`$ the left side is at most $`0`$.\n- **A harmonic lower bound at ratio one.** With $`x=(k+1)^{1/3}`$, $`y=k^{1/3}`$, the identity $`3x^2(x-y)-(x^3-y^3)=(x-y)^2(2x+y)`$ gives $`1\\le3(k+1)^{2/3}h_1(k)`$. Multiplying three such bounds and using $`(i+1)(j+1)(i+j+1)\\le6(i+1)^3`$ on the strip $`i\\le j\\le2i`$ gives $`1\\le108\\,(i+1)^2h_1(i)h_1(j)h_1(i+j)`$ there. Row $`i\\le m`$ of $`S_{2m}(1)`$ holds $`i+1`$ such terms and all terms are nonnegative, so\n\n```math\nS_{2m}(1)\\ge\\frac1{108}\\sum_{i=1}^{m}\\frac1{i+1}\\ge\\frac{\\log(m+2)-\\log2}{108},\n```\n\n  the last step by $`\\log x\\le x-1`$ and induction; given $`M`$, $`m=\\lceil\\exp(108M+\\log2)\\rceil`$ proves Theorem 2.\n- **Helm's theorem as a consequence.** If $`l\\gt 0`$ and $`l=L`$, Theorem 2 gives $`I`$ with $`S_I(1)\\gt 6/l^3`$, and then $`l^3S_I(L/l)=l^3S_I(1)\\gt 6`$ contradicts Theorem 1. If $`A(N)/N^{1/3}\\to\\alpha\\gt 0`$, then $`l=L=\\alpha`$, which this excludes.\n\n## Formal verification\n\nLean proves Theorem 1 and Theorem 2 with the definitions of the formal statement `erdos_41` in formal-conjectures: a $`B_3`$ set is one in which the sum of a multiset of three of its elements determines the multiset, and $`l`$ and $`L`$ are the `liminf` and `limsup` of $`|A\\cap[1,N]|/N^{1/3}`$ along the natural numbers. It proves every numbered statement of the accompanying note: the bound $`A(N)^3\\le27(3N+1)`$ and $`0\\le l\\le L\\le5`$, the bound on triples in blocks, the lower bound for the blocks, the slack inequality with its continuity and its value at $`t=0`$, the inequality on the strip, the explicit harmonic lower bound, both forms of Helm's theorem as a consequence of the two theorems, and the examples (the powers of $`4`$, the cubes, the set $`D`$, $`S_I(2)=0`$, and the law at $`l=0`$). The proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.\n\nCited from the literature and outside the Lean project: the question of Erdős Problem 41 and its formal statement `erdos_41` in formal-conjectures; O'Bryant's announcement, in Section 5.2 of the second part of his series, of a bound of the lower limit in terms of the upper limit for odd $`h`$; Parobek's bounds $`l\\le3^{1/3}`$ (in Lean) and $`l\\le1.199856`$, his Lemma 1 on the distinct values $`a+b-c`$, Theorem 2.4 of his withdrawn manuscript (if $`A(x)/x^{1/3}`$ tends to $`c`$, then $`c=0`$), retained by the README of his repository, and his bound $`S^{(N)}\\le2N+1`$ for the two-sided count $`S^{(N)}`$ considered by Helm; the section \"Consequence for counting functions\" of the README of the repository erdos-b3-density of dhhjejjd (no $`B_3`$ set has $`A(t)=t^{1/3}p(\\log_qt)+o(t^{1/3})`$ with $`p`$ positive, continuously differentiable and of period one); the concentration theorem under positive lower limit of jeanfelixM; and the Lean proof of the Sidon analogue $`\\liminf A(N)/N^{1/2}=0`$ by laughingbear. Cited, not read: Helm's theorem and Lemma 1 of his paper in J. Number Theory 58 (1996), and his two-sided count $`S^{(N)}=\\#\\{(a,b,c)\\in A^3:a\\le b\\lt c,\\ |a+b-c|\\le N\\}`$ in Progr. Math. 139 (1996), as cited by Parobek, with Helm's abstract of the former as quoted in O'Bryant's annotated bibliography (the full texts were refused); the distinctness device of Graham, as cited by Parobek; and the construction of Wang and Yang of sets with positive upper limit and lower limit $`0`$, as cited by Parobek and by jeanfelixM. Argued in the note: that the corollary $`l=0`$ or $`l\\lt L`$ is Helm's theorem, and that Helm's theorem is a case of Theorem 2.4 of Parobek's withdrawn manuscript, of the consequence for counting functions of dhhjejjd (with $`p`$ constant) and of the concentration theorem of jeanfelixM; and that Theorem 1 improves neither $`l\\le3^{1/3}`$, $`l\\le1.199856`$ nor $`l\\le59/50`$. Reading of the sources: no text we read asks for Theorem 1 or Theorem 2; O'Bryant's announcement gives no formula, his arXiv submissions of 11 December 2026 show no third part, and we do not know whether Theorem 1 agrees with the announced bound; none of the texts of the repository of dhhjejjd that we read (the README and $`18`$ notes) states an inequality between the lower and the upper limit; since Helm's papers were not read, we do not know whether his statement that a $`B_3`$ sequence with positive lower limit must oscillate is quantitative in a form like Theorem 1. A Lean proof of Theorem 1 or Theorem 2 was not found by the recorded search of 10–11 December 2026 (GitHub repositories, two online catalogues of Erdős problems, formal-conjectures and arXiv); OpenAlex and Semantic Scholar refused the requests and were not read.\n\n[The block law l³ S_I(L/l) ≤ 6 for every infinite B3 set](lean/BThreeBlockLaw/Main.lean#L179 \"BThreeBlockLaw.main\") · [The block sums at ratio one are unbounded](lean/BThreeBlockLaw/Divergence.lean#L161 \"BThreeBlockLaw.main_divergence\") · [Helm's theorem, l = 0 or L exceeds l, as a consequence of the two theorems](lean/BThreeBlockLaw/Main.lean#L196 \"BThreeBlockLaw.helm\") · [At most 6ℓ triples in blocks of a B3 set](lean/BThreeBlockLaw/Triples.lean#L111 \"BThreeBlockLaw.block_triples\")\n\n[Guide](GUIDE.pdf) · [Research note](b3-liminf-limsup-block-law.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BThreeBlockLaw`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2892,
+      "text": "A set $`A\\subset\\mathbb N`$ is a $`B_3`$ set if $`a+b+c=d+e+f`$ with elements of $`A`$ implies that the multisets $`\\{a,b,c\\}`$ and $`\\{d,e,f\\}`$ are equal. Put $`A(N)=|A\\cap[1,N]|`$ and\n\n```math\nl(A)=\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}},\\qquad L(A)=\\limsup_{N\\to\\infty}\\frac{A(N)}{N^{1/3}} .\n```\n\nFor a $`B_3`$ set, $`A(N)^3\\le27(3N+1)`$ and $`A(N)/N^{1/3}\\le5`$ for $`N\\ge1`$, so $`0\\le l(A)\\le L(A)\\le5`$. For $`r\\in\\mathbb R`$ and $`i,I\\in\\mathbb N`$ let\n\n```math\nh_r(i)=\\max\\bigl(0,\\,(i+1)^{1/3}-r\\,i^{1/3}\\bigr),\\qquad S_I(r)=\\sum_{i=1}^{I}\\sum_{j=1}^{I}h_r(i)\\,h_r(j)\\,h_r(i+j) .\n```\n\nWhen $`l=0`$ the quotient $`L/l`$ is read as $`0`$, as in Lean; since then $`l^3=0`$, its value is immaterial.\n\n**Theorem 1 (block law).** For every infinite $`B_3`$ set $`A`$ and every $`I\\in\\mathbb N`$, with $`l=l(A)`$ and $`L=L(A)`$,\n\n```math\nl^3\\,S_I(L/l)\\le6 .\n```\n\n**Theorem 2 (divergence).** For every $`M\\in\\mathbb R`$ there is $`I`$ with $`S_I(1)\\gt M`$; explicitly $`S_{2m}(1)\\ge\\bigl(\\log(m+2)-\\log2\\bigr)/108`$ for every $`m\\in\\mathbb N`$.\n\nTheorem 2 concerns the function $`S_I`$ alone and no set. With Theorem 1 it gives a corollary that is a published theorem of Helm (1996), not our result: for every infinite $`B_3`$ set $`A`$, $`l(A)=0`$ or $`l(A)\\lt L(A)`$; in Helm's form, no infinite $`B_3`$ set has $`A(N)/N^{1/3}\\to\\alpha`$ with $`\\alpha\\gt 0`$.\n\nThe inequality of Theorem 1 holds for every set with $`l(A)=0`$, since then its left side is $`0`$. Theorem 1 therefore constrains only infinite $`B_3`$ sets with $`l(A)\\gt 0`$, the sets that a positive answer to Erdős's question would exclude, and it says nothing about whether $`l(A)=0`$. It does not improve the upper bounds of $`l(A)`$ alone: Parobek proves $`l(A)\\le3^{1/3}`$, in Lean, and $`l(A)\\le1.199856`$, and an earlier note of ours proves $`l(A)\\le59/50`$.\n\nThe hypotheses are used. The powers of $`4`$ form an infinite $`B_3`$ set, so Theorem 1 is not vacuous. The cubes $`C=\\{k^3:k\\ge1\\}`$ are not a $`B_3`$ set ($`1+1+12^3=1+9^3+10^3`$) and have $`l(C)=L(C)=1`$, so the conclusion of the corollary fails for them. The set $`D=\\{(k+2)^3+j:k\\in\\mathbb N,\\ 0\\le j\\lt10\\}`$ is not a $`B_3`$ set ($`8+8+10=8+9+9`$) and has $`l(D)=L(D)=10`$; since $`S_1(1)=h_1(1)^2h_1(2)\\gt 9/800`$, the inequality of Theorem 1 fails for $`D`$ at $`I=1`$. Finally $`S_I(2)=0`$ for every $`I`$, so the divergence of Theorem 2 belongs to the ratio $`1`$.\n\nBy Theorem 1, $`l(A)`$ lies in $`\\Lambda(L)=\\{x\\in[0,L]:\\ x=0\\ \\text{or}\\ x^3S_I(L/x)\\le6\\ \\text{for all}\\ I\\}`$ with $`L=L(A)`$. An explicit function $`\\varphi`$ with $`\\varphi(L)\\lt L`$ for every $`L\\gt 0`$ and $`l(A)\\le\\varphi(L(A))`$ for every infinite $`B_3`$ set is the next question; so is the analogue for odd $`h\\ge5`$, with the sum over $`h-1`$ indices of $`\\prod_s h^{(h)}_r(i_s)\\cdot h^{(h)}_r(i_1+\\dots+i_{h-1})`$ and $`h^{(h)}_r(i)=\\max(0,(i+1)^{1/h}-r\\,i^{1/h})`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 37,
+      "chars": 2251,
+      "text": "- **Few triples in blocks.** For a block length $`\\ell\\ge1`$ let $`n_i=|A\\cap[i\\ell,(i+1)\\ell)|`$. A triple $`(a,b,c)`$ with $`a`$ in block $`i`$, $`b`$ in block $`j`$ and $`c`$ in block $`i+j`$ has $`c\\notin\\{a,b\\}`$ and $`0\\lt a+b+\\ell-c\\lt3\\ell`$. If two such triples give the same value, then $`a+b+c'=a'+b'+c`$, and the $`B_3`$ property with $`c\\notin\\{a,b\\}`$ gives $`c=c'`$ and $`\\{a,b\\}=\\{a',b'\\}`$. So each of the $`3\\ell`$ values is taken by at most two triples, and\n\n```math\n\\sum_{i=1}^{K}\\sum_{j=1}^{K}n_i\\,n_j\\,n_{i+j}\\le6\\ell\\qquad\\text{for all }\\ell,K .\n```\n\n- **Blocks are filled from below.** For $`t\\gt 0`$ there is $`x_0\\ge1`$ with $`(l-t)N^{1/3}\\le A(N)\\le(L+t)N^{1/3}`$ for all $`N\\ge x_0`$. If moreover $`t\\le l`$, $`t\\lt1`$, $`\\ell\\ge x_0`$ and $`t\\ell\\ge1`$, then $`A((i+1)\\ell-1)\\le n_i+A(i\\ell)`$ and $`(i+1)\\ell-1\\ge(i+1-t)\\ell`$ give\n\n```math\nn_i\\ge\\ell^{1/3}g_t(i),\\qquad g_t(i)=\\max\\bigl(0,\\,(l-t)(i+1-t)^{1/3}-(L+t)\\,i^{1/3}\\bigr).\n```\n\n- **Slack, then the limit.** With $`G_I(t)=\\sum_{i,j=1}^{I}g_t(i)g_t(j)g_t(i+j)`$ and $`\\ell=\\max(x_0,\\lceil1/t\\rceil)`$, the two steps give $`\\ell\\,G_I(t)\\le6\\ell`$, so $`G_I(t)\\le6`$ for $`0\\lt t\\lt\\min(l,1)`$. Each term is continuous in $`t`$, and for $`l\\gt 0`$, $`g_0(i)=l\\,h_{L/l}(i)`$, so $`G_I(0)=l^3S_I(L/l)`$; letting $`t\\to0^+`$ proves Theorem 1. For $`l\\le0`$ the left side is at most $`0`$.\n- **A harmonic lower bound at ratio one.** With $`x=(k+1)^{1/3}`$, $`y=k^{1/3}`$, the identity $`3x^2(x-y)-(x^3-y^3)=(x-y)^2(2x+y)`$ gives $`1\\le3(k+1)^{2/3}h_1(k)`$. Multiplying three such bounds and using $`(i+1)(j+1)(i+j+1)\\le6(i+1)^3`$ on the strip $`i\\le j\\le2i`$ gives $`1\\le108\\,(i+1)^2h_1(i)h_1(j)h_1(i+j)`$ there. Row $`i\\le m`$ of $`S_{2m}(1)`$ holds $`i+1`$ such terms and all terms are nonnegative, so\n\n```math\nS_{2m}(1)\\ge\\frac1{108}\\sum_{i=1}^{m}\\frac1{i+1}\\ge\\frac{\\log(m+2)-\\log2}{108},\n```\n\n  the last step by $`\\log x\\le x-1`$ and induction; given $`M`$, $`m=\\lceil\\exp(108M+\\log2)\\rceil`$ proves Theorem 2.\n- **Helm's theorem as a consequence.** If $`l\\gt 0`$ and $`l=L`$, Theorem 2 gives $`I`$ with $`S_I(1)\\gt 6/l^3`$, and then $`l^3S_I(L/l)=l^3S_I(1)\\gt 6`$ contradicts Theorem 1. If $`A(N)/N^{1/3}\\to\\alpha\\gt 0`$, then $`l=L=\\alpha`$, which this excludes."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 61,
+      "chars": 4278,
+      "text": "Lean proves Theorem 1 and Theorem 2 with the definitions of the formal statement `erdos_41` in formal-conjectures: a $`B_3`$ set is one in which the sum of a multiset of three of its elements determines the multiset, and $`l`$ and $`L`$ are the `liminf` and `limsup` of $`|A\\cap[1,N]|/N^{1/3}`$ along the natural numbers. It proves every numbered statement of the accompanying note: the bound $`A(N)^3\\le27(3N+1)`$ and $`0\\le l\\le L\\le5`$, the bound on triples in blocks, the lower bound for the blocks, the slack inequality with its continuity and its value at $`t=0`$, the inequality on the strip, the explicit harmonic lower bound, both forms of Helm's theorem as a consequence of the two theorems, and the examples (the powers of $`4`$, the cubes, the set $`D`$, $`S_I(2)=0`$, and the law at $`l=0`$). The proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.\n\nCited from the literature and outside the Lean project: the question of Erdős Problem 41 and its formal statement `erdos_41` in formal-conjectures; O'Bryant's announcement, in Section 5.2 of the second part of his series, of a bound of the lower limit in terms of the upper limit for odd $`h`$; Parobek's bounds $`l\\le3^{1/3}`$ (in Lean) and $`l\\le1.199856`$, his Lemma 1 on the distinct values $`a+b-c`$, Theorem 2.4 of his withdrawn manuscript (if $`A(x)/x^{1/3}`$ tends to $`c`$, then $`c=0`$), retained by the README of his repository, and his bound $`S^{(N)}\\le2N+1`$ for the two-sided count $`S^{(N)}`$ considered by Helm; the section \"Consequence for counting functions\" of the README of the repository erdos-b3-density of dhhjejjd (no $`B_3`$ set has $`A(t)=t^{1/3}p(\\log_qt)+o(t^{1/3})`$ with $`p`$ positive, continuously differentiable and of period one); the concentration theorem under positive lower limit of jeanfelixM; and the Lean proof of the Sidon analogue $`\\liminf A(N)/N^{1/2}=0`$ by laughingbear. Cited, not read: Helm's theorem and Lemma 1 of his paper in J. Number Theory 58 (1996), and his two-sided count $`S^{(N)}=\\#\\{(a,b,c)\\in A^3:a\\le b\\lt c,\\ |a+b-c|\\le N\\}`$ in Progr. Math. 139 (1996), as cited by Parobek, with Helm's abstract of the former as quoted in O'Bryant's annotated bibliography (the full texts were refused); the distinctness device of Graham, as cited by Parobek; and the construction of Wang and Yang of sets with positive upper limit and lower limit $`0`$, as cited by Parobek and by jeanfelixM. Argued in the note: that the corollary $`l=0`$ or $`l\\lt L`$ is Helm's theorem, and that Helm's theorem is a case of Theorem 2.4 of Parobek's withdrawn manuscript, of the consequence for counting functions of dhhjejjd (with $`p`$ constant) and of the concentration theorem of jeanfelixM; and that Theorem 1 improves neither $`l\\le3^{1/3}`$, $`l\\le1.199856`$ nor $`l\\le59/50`$. Reading of the sources: no text we read asks for Theorem 1 or Theorem 2; O'Bryant's announcement gives no formula, his arXiv submissions of 11 December 2026 show no third part, and we do not know whether Theorem 1 agrees with the announced bound; none of the texts of the repository of dhhjejjd that we read (the README and $`18`$ notes) states an inequality between the lower and the upper limit; since Helm's papers were not read, we do not know whether his statement that a $`B_3`$ sequence with positive lower limit must oscillate is quantitative in a form like Theorem 1. A Lean proof of Theorem 1 or Theorem 2 was not found by the recorded search of 10–11 December 2026 (GitHub repositories, two online catalogues of Erdős problems, formal-conjectures and arXiv); OpenAlex and Semantic Scholar refused the requests and were not read.\n\n[The block law l³ S_I(L/l) ≤ 6 for every infinite B3 set](lean/BThreeBlockLaw/Main.lean#L179 \"BThreeBlockLaw.main\") · [The block sums at ratio one are unbounded](lean/BThreeBlockLaw/Divergence.lean#L161 \"BThreeBlockLaw.main_divergence\") · [Helm's theorem, l = 0 or L exceeds l, as a consequence of the two theorems](lean/BThreeBlockLaw/Main.lean#L196 \"BThreeBlockLaw.helm\") · [At most 6ℓ triples in blocks of a B3 set](lean/BThreeBlockLaw/Triples.lean#L111 \"BThreeBlockLaw.block_triples\")\n\n[Guide](GUIDE.pdf) · [Research note](b3-liminf-limsup-block-law.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 71,
+      "chars": 223,
+      "text": "The default Lake target is `BThreeBlockLaw`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Erdős Problem 41",
+      "target": "https://www.erdosproblems.com/41",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "O'Bryant, Section 5.2",
+      "target": "https://arxiv.org/abs/2607.23795v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "The block law l³ S_I(L/l) ≤ 6 for every infinite B3 set",
+      "target": "lean/BThreeBlockLaw/Main.lean#L179",
+      "kind": "declaration",
+      "line": 67
+    },
+    {
+      "text": "The block sums at ratio one are unbounded",
+      "target": "lean/BThreeBlockLaw/Divergence.lean#L161",
+      "kind": "declaration",
+      "line": 67
+    },
+    {
+      "text": "Helm's theorem, l = 0 or L exceeds l, as a consequence of the two theorems",
+      "target": "lean/BThreeBlockLaw/Main.lean#L196",
+      "kind": "declaration",
+      "line": 67
+    },
+    {
+      "text": "At most 6ℓ triples in blocks of a B3 set",
+      "target": "lean/BThreeBlockLaw/Triples.lean#L111",
+      "kind": "declaration",
+      "line": 67
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 69
+    },
+    {
+      "text": "Research note",
+      "target": "b3-liminf-limsup-block-law.pdf",
+      "kind": "pdf",
+      "line": 69
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 69
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 69
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "The block law l³ S_I(L/l) ≤ 6 for every infinite B3 set",
+      "path": "lean/BThreeBlockLaw/Main.lean",
+      "repo_path": "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Main.lean",
+      "line": 179,
+      "symbol": "BThreeBlockLaw.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The block sums at ratio one are unbounded",
+      "path": "lean/BThreeBlockLaw/Divergence.lean",
+      "repo_path": "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Divergence.lean",
+      "line": 161,
+      "symbol": "BThreeBlockLaw.main_divergence",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Helm's theorem, l = 0 or L exceeds l, as a consequence of the two theorems",
+      "path": "lean/BThreeBlockLaw/Main.lean",
+      "repo_path": "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Main.lean",
+      "line": 196,
+      "symbol": "BThreeBlockLaw.helm",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "At most 6ℓ triples in blocks of a B3 set",
+      "path": "lean/BThreeBlockLaw/Triples.lean",
+      "repo_path": "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Triples.lean",
+      "line": 111,
+      "symbol": "BThreeBlockLaw.block_triples",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2607.23795v2",
+        "base": "2607.23795",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2607.23795v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://www.erdosproblems.com/41",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Problem 41",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/41"
+    },
+    {
+      "text": "Section 5.2",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2607.23795v2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form that we state, a law between the lower and upper limits $`l`$ and $`L`$ of $`|A\\cap[1,N]|/N^{1/3}`$ for an infinite set $`A`$ of natural numbers whose sums of three elements are distinct: every truncation of an explicit block sum obeys $`l^3S_I(L/l)\\le6`$, and the block sums $`S_I(1)`$ are unbounded.",
+      "line": 3,
+      "triggers": [
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "Together the two theorems give $`l=0`$ or $`l\\lt L`$, and hence Helm's theorem (1996) that no such set has $`|A\\cap[1,N]|/N^{1/3}\\to\\alpha`$ with $`\\alpha\\gt 0`$: this is Helm's published theorem, formalized here in Lean and credited to him; his papers were not read, and we know the theorem as cited by Parobek and from Helm's abstract as quoted in O'Bryant's annotated bibliography.",
+      "line": 3,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Theorem 1 therefore constrains only infinite $`B_3`$ sets with $`l(A)\\gt 0`$, the sets that a positive answer to Erdős's question would exclude, and it says nothing about whether $`l(A)=0`$.",
+      "line": 31,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Lean proves Theorem 1 and Theorem 2 with the definitions of the formal statement `erdos_41` in formal-conjectures: a $`B_3`$ set is one in which the sum of a multiset of three of its elements determines the multiset, and $`l`$ and $`L`$ are the `liminf` and `limsup` of $`|A\\cap[1,N]|/N^{1/3}`$ along the natural numbers.",
+      "line": 63,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature and outside the Lean project: the question of Erdős Problem 41 and its formal statement `erdos_41` in formal-conjectures; O'Bryant's announcement, in Section 5.2 of the second part of his series, of a bound of the lower limit in terms of the upper limit for odd $`h`$; Parobek's bounds $`l\\le3^{1/3}`$ (in Lean) and $`l\\le1.199856`$, his Lemma 1 on the distinct values $`a+b-c`$, Theorem 2.4 of his withdrawn manuscript (if $`A(x)/x^{1/3}`$ tends to $`c`$, then $`c=0`$), retained by the README of his repository, and his bound $`S^{(N)}\\le2N+1`$ for the two-sided count $`S^{(N)}`$ considered by Helm; the section \"Consequence for counting functions\" of the README of the repository erdos-b3-density of dhhjejjd (no $`B_3`$ set has $`A(t)=t^{1/3}p(\\log_qt)+o(t^{1/3})`$ with $`p`$ positive, continuously differentiable and of period one); the concentration theorem under positive lower limit of jeanfelixM; and the Lean proof of the Sidon analogue $`\\liminf A(N)/N^{1/2}=0`$ by laughingbear.",
+      "line": 65,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: Helm's theorem and Lemma 1 of his paper in J. Number Theory 58 (1996), and his two-sided count $`S^{(N)}=\\#\\{(a,b,c)\\in A^3:a\\le b\\lt c,\\ |a+b-c|\\le N\\}`$ in Progr.",
+      "line": 65,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Math. 139 (1996), as cited by Parobek, with Helm's abstract of the former as quoted in O'Bryant's annotated bibliography (the full texts were refused); the distinctness device of Graham, as cited by Parobek; and the construction of Wang and Yang of sets with positive upper limit and lower limit $`0`$, as cited by Parobek and by jeanfelixM.",
+      "line": 65,
+      "triggers": [
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Reading of the sources: no text we read asks for Theorem 1 or Theorem 2; O'Bryant's announcement gives no formula, his arXiv submissions of 11 December 2026 show no third part, and we do not know whether Theorem 1 agrees with the announced bound; none of the texts of the repository of dhhjejjd that we read (the README and $`18`$ notes) states an inequality between the lower and the upper limit; since Helm's papers were not read, we do not know whether his statement that a $`B_3`$ sequence with positive lower limit must oscillate is quantitative in a form like Theorem 1.",
+      "line": 65,
+      "triggers": [
+        "not read"
+      ]
+    },
+    {
+      "sentence": "A Lean proof of Theorem 1 or Theorem 2 was not found by the recorded search of 10–11 December 2026 (GitHub repositories, two online catalogues of Erdős problems, formal-conjectures and arXiv); OpenAlex and Semantic Scholar refused the requests and were not read.",
+      "line": 65,
+      "triggers": [
+        "conjecture",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from the literature and outside the Lean project: the question of Erdős Problem 41 and its formal statement `erdos_41` in formal-conjectures; O'Bryant's announcement, in Section 5.2 of the second part of his series, of a bound of the lower limit in terms of the upper limit for odd $`h`$; Parobek's bounds $`l\\le3^{1/3}`$ (in Lean) and $`l\\le1.199856`$, his Lemma 1 on the distinct values $`a+b-c`$, Theorem 2.4 of his withdrawn manuscript (if $`A(x)/x^{1/3}`$ tends to $`c`$, then $`c=0`$), retained by the README of his repository, and his bound $`S^{(N)}\\le2N+1`$ for the two-sided count $`S^{(N)}`$ considered by Helm; the section \"Consequence for counting functions\" of the README of the repository erdos-b3-density of dhhjejjd (no $`B_3`$ set has $`A(t)=t^{1/3}p(\\log_qt)+o(t^{1/3})`$ with $`p`$ positive, continuously differentiable and of period one); the concentration theorem under positive lower limit of jeanfelixM; and the Lean proof of the Sidon analogue $`\\liminf A(N)/N^{1/2}=0`$ by laughingbear.",
+      "line": 65
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/b3-liminf-limsup-block-law/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/b3-liminf-limsup-block-law/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/b3-liminf-limsup-block-law/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/b3-liminf-limsup-block-law/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BThreeBlockLaw",
+        "default_targets": [
+          "BThreeBlockLaw"
+        ],
+        "lean_libs": [
+          "BThreeBlockLaw"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BThreeBlockLaw"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 9,
+    "lean_lines": 1195,
+    "lean_bytes": 56159,
+    "statement_files": 7,
+    "statement_file_paths": [
+      "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Bounded.lean",
+      "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Divergence.lean",
+      "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Extras.lean",
+      "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Helm.lean",
+      "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Main.lean",
+      "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Sanity.lean",
+      "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Triples.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 10894,
+    "link_count": 2,
+    "links": [
+      "https://www.erdosproblems.com/41",
+      "https://arxiv.org/abs/2607.23795v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BThreeBlockLaw.main",
+        "description": "The block law l³ S_I(L/l) ≤ 6 for every infinite B3 set",
+        "path": "lean/BThreeBlockLaw/Main.lean#L179",
+        "repo_path": "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Main.lean",
+        "line": 179,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BThreeBlockLaw.main_divergence",
+        "description": "The block sums at ratio one are unbounded",
+        "path": "lean/BThreeBlockLaw/Divergence.lean#L161",
+        "repo_path": "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Divergence.lean",
+        "line": 161,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BThreeBlockLaw.helm",
+        "description": "Helm's theorem, l = 0 or L exceeds l, as a consequence of the two theorems",
+        "path": "lean/BThreeBlockLaw/Main.lean#L196",
+        "repo_path": "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Main.lean",
+        "line": 196,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BThreeBlockLaw.block_triples",
+        "description": "At most 6ℓ triples in blocks of a B3 set",
+        "path": "lean/BThreeBlockLaw/Triples.lean#L111",
+        "repo_path": "problems/b3-liminf-limsup-block-law/lean/BThreeBlockLaw/Triples.lean",
+        "line": 111,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/b3-liminf-limsup-block-law/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does every infinite $`B_3`$ set $`A`$ satisfy $`\\liminf_{N\\to\\infty}|A\\cap\\{1,\\ldots,N\\}|/N^{1/3}=0`$?"
+    ],
+    "open_sources": [
+      "problems/b3-liminf-limsup-block-law/b3-liminf-limsup-block-law.pdf#page=3"
+    ],
+    "question_source": "problems/b3-liminf-limsup-block-law/README.md",
+    "idea_source": "problems/b3-liminf-limsup-block-law/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "K. O'Bryant",
+        "label": "Density bounds · §5.2",
+        "url": "https://arxiv.org/abs/2607.23795v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "b3-liminf-limsup-block-law",
+        "b": "b3-lower-limit",
+        "other": "b3-lower-limit",
+        "reason": "Erdős problem 41 on the density of B₃ sets",
+        "url": "https://www.erdosproblems.com/41"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "44bdfc0d939cc83e9a504ca1db34f7499f47e3b2",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Fix Lean verification for the December 11 release",
+    "commits_touching": 2,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "id": "laplacian-signed-forts",
+  "title": "Leaders that control a weighted Laplacian for all positive weights",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "Leader vertices control a finite graph’s Laplacian for every positive edge weighting exactly when they meet every signed fort. Connected graphs with $`3(k+1)`$ vertices require three leaders while their zero forcing number is $`k+3`$.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/laplacian-signed-forts/",
+  "paths": {
+    "readme": "problems/laplacian-signed-forts/README.md",
+    "research_pdf": "problems/laplacian-signed-forts/laplacian-signed-forts.pdf",
+    "guide_pdf": "problems/laplacian-signed-forts/GUIDE.pdf",
+    "lean_dir": "problems/laplacian-signed-forts/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/laplacian-signed-forts/README.md",
+      "exists": true,
+      "bytes": 6075,
+      "sha256": "96df1dc84247e86e157ba2d78a1f4caab3279f623f5558e57e68c0df9c58bbc7",
+      "git_blob_sha": "60cd1962899a3f573673df1934b3f34f7b78475e"
+    },
+    "research_pdf": {
+      "path": "problems/laplacian-signed-forts/laplacian-signed-forts.pdf",
+      "exists": true,
+      "bytes": 317395,
+      "sha256": "755c35358d797a244ba8ef97c2041c0672180b05ae0ca8aab26958c51ccab9ce",
+      "git_blob_sha": "6d57a0bd402f6de98fcd73f64ee5a0cce2a1f7a8"
+    },
+    "guide_pdf": {
+      "path": "problems/laplacian-signed-forts/GUIDE.pdf",
+      "exists": true,
+      "bytes": 94100,
+      "sha256": "d0fa3da6cd43083bcd8e75b33bc98a90e6580e076dab80011c89820e65f52590",
+      "git_blob_sha": "e09298177678056d2094ab467d6a56db2f4a1e79"
+    },
+    "lean_dir": {
+      "path": "problems/laplacian-signed-forts/lean",
+      "exists": true,
+      "entries": 14
+    }
+  },
+  "readme_text": "# Leaders that control a weighted Laplacian for all positive weights\n\nWe prove, in a precise form stated by us, that a set of leader vertices controls the weighted Laplacian of a finite graph for all positive edge weights exactly when it meets every signed fort, and we give connected graphs on $`3(k+1)`$ vertices in which three leaders suffice while the zero forcing number is $`k+3`$. The problem comes from a list of open problems drawn from the research literature; we found no source that asks for this characterization, and the formulation is ours. Monshizadeh, Zhang and Camlibel characterize controllability for all symmetric matrices with a given graph and an arbitrary diagonal by zero forcing, and note that the converse does not hold in general for Laplacian-type classes. [Related setting: zero forcing and controllability of systems on graphs](https://arxiv.org/abs/1403.4868)\n\n## Result\n\nFor a finite simple graph $`G`$ on $`V`$ and weights $`w_e\\gt 0`$ on its edges, the weighted Laplacian is $`(L_wx)_v=\\sum_{u\\sim v}w_{uv}(x_v-x_u)`$. For $`S\\subseteq V`$ let $`B_S`$ have the columns $`e_s`$, $`s\\in S`$. A set $`S`$ controls all weights if $`(L_w,B_S)`$ is controllable, that is $`[B_S,L_wB_S,\\dots,L_w^{n-1}B_S]`$ has rank $`n`$, for all positive weights $`w`$. A signed fort is a nonzero $`\\sigma\\in\\{0,+,-\\}^V`$ in which every vertex with $`\\sigma_v=0`$ either has only zero neighbours or has a neighbour of each sign.\n\n**Theorem 1.** For every graph $`G`$ and every set $`S`$ of its vertices, $`S`$ controls all weights if and only if every signed fort $`\\sigma`$ of $`G`$ has a vertex $`s\\in S`$ with $`\\sigma_s\\ne0`$.\n\nNo connectedness is assumed and $`S`$ may be empty. Every zero forcing set controls all weights; in a forest the sets that control all weights are exactly the zero forcing sets. Moreover $`S`$ controls all weights exactly when $`(A,B_S)`$ is controllable for every symmetric $`A`$ with negative entries on the edges, zeros at the other off-diagonal places and an arbitrary diagonal.\n\n**Theorem 3.** Let $`H_k`$ have the vertices $`\\{0,\\dots,k\\}\\times\\{0,1,2\\}`$, with $`(i,c)\\sim(j,c')`$ when $`|i-j|\\le1`$ and $`c\\ne c'`$. Every layer is a triangle, and consecutive layers are joined by a complete bipartite graph without a perfect matching. For every $`k\\ge1`$, $`H_k`$ is connected, the least number of vertices that control all weights is $`3`$, and the zero forcing number is $`k+3`$.\n\n## How the proof works\n\n- **Eigenvector test.** For symmetric $`A`$, $`(A,B)`$ is controllable exactly when no eigenvector of $`A`$ vanishes on the leaders.\n- **Sufficiency.** If $`L_wx=\\mu x`$ and $`x_v=0`$, then $`0=(L_wx)_v`$ is a combination of the neighbouring $`x_u`$ with negative coefficients. So these are all zero or have both signs, and the signs of an eigenvector form a signed fort.\n- **Necessity.** Given a signed fort $`\\sigma`$, weights are built so that some eigenvector has exactly its zero pattern. Unit flows go across edges between opposite signs and split flows toward zero vertices, which balance the zero vertices. A small-eigenvalue solution of $`E+Ly=\\mu y`$ for the Laplacian $`L`$ of the same-sign edges, with $`y\\gt 0`$ where needed, then gives the eigenvector $`x=\\sigma y`$.\n- **The layer graphs.** A signed fort that vanishes on layer $`0`$ vanishes layer by layer: at $`(i,c)`$ the two vertices $`(i+1,c')`$, $`c'\\ne c`$, are both zero or of opposite signs, and three signs cannot be pairwise opposite. Two leaders never suffice, because every vertex has at least three neighbours. A zero forcing set meets every layer and, by its first force, contains three vertices of one layer or two of each of two adjacent layers, which gives $`k+3`$. Layer $`0`$ together with one vertex of each further layer attains this.\n\nFor example, in the path $`1-2-3-4`$ the signs $`(+,0,-,-)`$ form a signed fort that vanishes at vertex $`2`$, so vertex $`2`$ alone does not control all weights. In $`H_2`$ the three vertices of layer $`0`$ control all weights, while every zero forcing set has at least $`5`$ vertices.\n\n## Formal verification\n\nLean proves Theorems 1 and 3, the two propositions (zero forcing, forests, the one-sign class, and the path and crown examples) and all lemmas. Theorem 1 is stated for every finite type of vertices and every simple graph. The remarks of the note cite the literature. Sufficiency in Theorem 1 is essentially in Goldberg and Berman, who adapt zero forcing to sign patterns, and in Mousavi, Haeri and Mesbahi. From their results it follows at once, as the note observes, that the three vertices of layer $`0`$ control all weights of $`H_k`$. Goldberg and Berman also prove that for trees the signed and the classical zero forcing number agree (their Theorem 7.1), from which the note obtains the agreement of Proposition 2(b) for trees; they also give the octahedron numbers $`3`$ and $`4`$, and an unbounded difference for hypercubes. The zero forcing direction is due to Monshizadeh, Zhang and Camlibel. A search dated 24 November 2026 did not find necessity for symmetric weighted Laplacians, nor graphs with a bounded number of leaders and unbounded zero forcing number.\n\n[Leaders control all weights iff they meet all signed forts](lean/LaplacianSignedForts/Necessity.lean#L284 \"LaplacianSignedForts.main\") · [Three leaders against zero forcing number k + 3](lean/LaplacianSignedForts/Layers.lean#L267 \"LaplacianSignedForts.gap_main\") · [The one-sign matrix class](lean/LaplacianSignedForts/Extras.lean#L24 \"LaplacianSignedForts.controlsAllWeights_iff_oneSign\") · [Weights for a given signed fort](lean/LaplacianSignedForts/Necessity.lean#L234 \"LaplacianSignedForts.exists_weights_of_isSignedFort\")\n\n[Guide](GUIDE.pdf) · [Research note](laplacian-signed-forts.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `LaplacianSignedForts`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6069,
+  "readme_lines": 40,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Leaders that control a weighted Laplacian for all positive weights",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 24
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 32
+    }
+  ],
+  "sections": {
+    "Leaders that control a weighted Laplacian for all positive weights": {
+      "level": 1,
+      "line": 1,
+      "chars": 5998,
+      "text": "We prove, in a precise form stated by us, that a set of leader vertices controls the weighted Laplacian of a finite graph for all positive edge weights exactly when it meets every signed fort, and we give connected graphs on $`3(k+1)`$ vertices in which three leaders suffice while the zero forcing number is $`k+3`$. The problem comes from a list of open problems drawn from the research literature; we found no source that asks for this characterization, and the formulation is ours. Monshizadeh, Zhang and Camlibel characterize controllability for all symmetric matrices with a given graph and an arbitrary diagonal by zero forcing, and note that the converse does not hold in general for Laplacian-type classes. [Related setting: zero forcing and controllability of systems on graphs](https://arxiv.org/abs/1403.4868)\n\n## Result\n\nFor a finite simple graph $`G`$ on $`V`$ and weights $`w_e\\gt 0`$ on its edges, the weighted Laplacian is $`(L_wx)_v=\\sum_{u\\sim v}w_{uv}(x_v-x_u)`$. For $`S\\subseteq V`$ let $`B_S`$ have the columns $`e_s`$, $`s\\in S`$. A set $`S`$ controls all weights if $`(L_w,B_S)`$ is controllable, that is $`[B_S,L_wB_S,\\dots,L_w^{n-1}B_S]`$ has rank $`n`$, for all positive weights $`w`$. A signed fort is a nonzero $`\\sigma\\in\\{0,+,-\\}^V`$ in which every vertex with $`\\sigma_v=0`$ either has only zero neighbours or has a neighbour of each sign.\n\n**Theorem 1.** For every graph $`G`$ and every set $`S`$ of its vertices, $`S`$ controls all weights if and only if every signed fort $`\\sigma`$ of $`G`$ has a vertex $`s\\in S`$ with $`\\sigma_s\\ne0`$.\n\nNo connectedness is assumed and $`S`$ may be empty. Every zero forcing set controls all weights; in a forest the sets that control all weights are exactly the zero forcing sets. Moreover $`S`$ controls all weights exactly when $`(A,B_S)`$ is controllable for every symmetric $`A`$ with negative entries on the edges, zeros at the other off-diagonal places and an arbitrary diagonal.\n\n**Theorem 3.** Let $`H_k`$ have the vertices $`\\{0,\\dots,k\\}\\times\\{0,1,2\\}`$, with $`(i,c)\\sim(j,c')`$ when $`|i-j|\\le1`$ and $`c\\ne c'`$. Every layer is a triangle, and consecutive layers are joined by a complete bipartite graph without a perfect matching. For every $`k\\ge1`$, $`H_k`$ is connected, the least number of vertices that control all weights is $`3`$, and the zero forcing number is $`k+3`$.\n\n## How the proof works\n\n- **Eigenvector test.** For symmetric $`A`$, $`(A,B)`$ is controllable exactly when no eigenvector of $`A`$ vanishes on the leaders.\n- **Sufficiency.** If $`L_wx=\\mu x`$ and $`x_v=0`$, then $`0=(L_wx)_v`$ is a combination of the neighbouring $`x_u`$ with negative coefficients. So these are all zero or have both signs, and the signs of an eigenvector form a signed fort.\n- **Necessity.** Given a signed fort $`\\sigma`$, weights are built so that some eigenvector has exactly its zero pattern. Unit flows go across edges between opposite signs and split flows toward zero vertices, which balance the zero vertices. A small-eigenvalue solution of $`E+Ly=\\mu y`$ for the Laplacian $`L`$ of the same-sign edges, with $`y\\gt 0`$ where needed, then gives the eigenvector $`x=\\sigma y`$.\n- **The layer graphs.** A signed fort that vanishes on layer $`0`$ vanishes layer by layer: at $`(i,c)`$ the two vertices $`(i+1,c')`$, $`c'\\ne c`$, are both zero or of opposite signs, and three signs cannot be pairwise opposite. Two leaders never suffice, because every vertex has at least three neighbours. A zero forcing set meets every layer and, by its first force, contains three vertices of one layer or two of each of two adjacent layers, which gives $`k+3`$. Layer $`0`$ together with one vertex of each further layer attains this.\n\nFor example, in the path $`1-2-3-4`$ the signs $`(+,0,-,-)`$ form a signed fort that vanishes at vertex $`2`$, so vertex $`2`$ alone does not control all weights. In $`H_2`$ the three vertices of layer $`0`$ control all weights, while every zero forcing set has at least $`5`$ vertices.\n\n## Formal verification\n\nLean proves Theorems 1 and 3, the two propositions (zero forcing, forests, the one-sign class, and the path and crown examples) and all lemmas. Theorem 1 is stated for every finite type of vertices and every simple graph. The remarks of the note cite the literature. Sufficiency in Theorem 1 is essentially in Goldberg and Berman, who adapt zero forcing to sign patterns, and in Mousavi, Haeri and Mesbahi. From their results it follows at once, as the note observes, that the three vertices of layer $`0`$ control all weights of $`H_k`$. Goldberg and Berman also prove that for trees the signed and the classical zero forcing number agree (their Theorem 7.1), from which the note obtains the agreement of Proposition 2(b) for trees; they also give the octahedron numbers $`3`$ and $`4`$, and an unbounded difference for hypercubes. The zero forcing direction is due to Monshizadeh, Zhang and Camlibel. A search dated 24 November 2026 did not find necessity for symmetric weighted Laplacians, nor graphs with a bounded number of leaders and unbounded zero forcing number.\n\n[Leaders control all weights iff they meet all signed forts](lean/LaplacianSignedForts/Necessity.lean#L284 \"LaplacianSignedForts.main\") · [Three leaders against zero forcing number k + 3](lean/LaplacianSignedForts/Layers.lean#L267 \"LaplacianSignedForts.gap_main\") · [The one-sign matrix class](lean/LaplacianSignedForts/Extras.lean#L24 \"LaplacianSignedForts.controlsAllWeights_iff_oneSign\") · [Weights for a given signed fort](lean/LaplacianSignedForts/Necessity.lean#L234 \"LaplacianSignedForts.exists_weights_of_isSignedFort\")\n\n[Guide](GUIDE.pdf) · [Research note](laplacian-signed-forts.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `LaplacianSignedForts`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1531,
+      "text": "For a finite simple graph $`G`$ on $`V`$ and weights $`w_e\\gt 0`$ on its edges, the weighted Laplacian is $`(L_wx)_v=\\sum_{u\\sim v}w_{uv}(x_v-x_u)`$. For $`S\\subseteq V`$ let $`B_S`$ have the columns $`e_s`$, $`s\\in S`$. A set $`S`$ controls all weights if $`(L_w,B_S)`$ is controllable, that is $`[B_S,L_wB_S,\\dots,L_w^{n-1}B_S]`$ has rank $`n`$, for all positive weights $`w`$. A signed fort is a nonzero $`\\sigma\\in\\{0,+,-\\}^V`$ in which every vertex with $`\\sigma_v=0`$ either has only zero neighbours or has a neighbour of each sign.\n\n**Theorem 1.** For every graph $`G`$ and every set $`S`$ of its vertices, $`S`$ controls all weights if and only if every signed fort $`\\sigma`$ of $`G`$ has a vertex $`s\\in S`$ with $`\\sigma_s\\ne0`$.\n\nNo connectedness is assumed and $`S`$ may be empty. Every zero forcing set controls all weights; in a forest the sets that control all weights are exactly the zero forcing sets. Moreover $`S`$ controls all weights exactly when $`(A,B_S)`$ is controllable for every symmetric $`A`$ with negative entries on the edges, zeros at the other off-diagonal places and an arbitrary diagonal.\n\n**Theorem 3.** Let $`H_k`$ have the vertices $`\\{0,\\dots,k\\}\\times\\{0,1,2\\}`$, with $`(i,c)\\sim(j,c')`$ when $`|i-j|\\le1`$ and $`c\\ne c'`$. Every layer is a triangle, and consecutive layers are joined by a complete bipartite graph without a perfect matching. For every $`k\\ge1`$, $`H_k`$ is connected, the least number of vertices that control all weights is $`3`$, and the zero forcing number is $`k+3`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 15,
+      "chars": 1610,
+      "text": "- **Eigenvector test.** For symmetric $`A`$, $`(A,B)`$ is controllable exactly when no eigenvector of $`A`$ vanishes on the leaders.\n- **Sufficiency.** If $`L_wx=\\mu x`$ and $`x_v=0`$, then $`0=(L_wx)_v`$ is a combination of the neighbouring $`x_u`$ with negative coefficients. So these are all zero or have both signs, and the signs of an eigenvector form a signed fort.\n- **Necessity.** Given a signed fort $`\\sigma`$, weights are built so that some eigenvector has exactly its zero pattern. Unit flows go across edges between opposite signs and split flows toward zero vertices, which balance the zero vertices. A small-eigenvalue solution of $`E+Ly=\\mu y`$ for the Laplacian $`L`$ of the same-sign edges, with $`y\\gt 0`$ where needed, then gives the eigenvector $`x=\\sigma y`$.\n- **The layer graphs.** A signed fort that vanishes on layer $`0`$ vanishes layer by layer: at $`(i,c)`$ the two vertices $`(i+1,c')`$, $`c'\\ne c`$, are both zero or of opposite signs, and three signs cannot be pairwise opposite. Two leaders never suffice, because every vertex has at least three neighbours. A zero forcing set meets every layer and, by its first force, contains three vertices of one layer or two of each of two adjacent layers, which gives $`k+3`$. Layer $`0`$ together with one vertex of each further layer attains this.\n\nFor example, in the path $`1-2-3-4`$ the signs $`(+,0,-,-)`$ form a signed fort that vanishes at vertex $`2`$, so vertex $`2`$ alone does not control all weights. In $`H_2`$ the three vertices of layer $`0`$ control all weights, while every zero forcing set has at least $`5`$ vertices."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 24,
+      "chars": 1730,
+      "text": "Lean proves Theorems 1 and 3, the two propositions (zero forcing, forests, the one-sign class, and the path and crown examples) and all lemmas. Theorem 1 is stated for every finite type of vertices and every simple graph. The remarks of the note cite the literature. Sufficiency in Theorem 1 is essentially in Goldberg and Berman, who adapt zero forcing to sign patterns, and in Mousavi, Haeri and Mesbahi. From their results it follows at once, as the note observes, that the three vertices of layer $`0`$ control all weights of $`H_k`$. Goldberg and Berman also prove that for trees the signed and the classical zero forcing number agree (their Theorem 7.1), from which the note obtains the agreement of Proposition 2(b) for trees; they also give the octahedron numbers $`3`$ and $`4`$, and an unbounded difference for hypercubes. The zero forcing direction is due to Monshizadeh, Zhang and Camlibel. A search dated 24 November 2026 did not find necessity for symmetric weighted Laplacians, nor graphs with a bounded number of leaders and unbounded zero forcing number.\n\n[Leaders control all weights iff they meet all signed forts](lean/LaplacianSignedForts/Necessity.lean#L284 \"LaplacianSignedForts.main\") · [Three leaders against zero forcing number k + 3](lean/LaplacianSignedForts/Layers.lean#L267 \"LaplacianSignedForts.gap_main\") · [The one-sign matrix class](lean/LaplacianSignedForts/Extras.lean#L24 \"LaplacianSignedForts.controlsAllWeights_iff_oneSign\") · [Weights for a given signed fort](lean/LaplacianSignedForts/Necessity.lean#L234 \"LaplacianSignedForts.exists_weights_of_isSignedFort\")\n\n[Guide](GUIDE.pdf) · [Research note](laplacian-signed-forts.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 32,
+      "chars": 229,
+      "text": "The default Lake target is `LaplacianSignedForts`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Related setting: zero forcing and controllability of systems on graphs",
+      "target": "https://arxiv.org/abs/1403.4868",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Leaders control all weights iff they meet all signed forts",
+      "target": "lean/LaplacianSignedForts/Necessity.lean#L284",
+      "kind": "declaration",
+      "line": 28
+    },
+    {
+      "text": "Three leaders against zero forcing number k + 3",
+      "target": "lean/LaplacianSignedForts/Layers.lean#L267",
+      "kind": "declaration",
+      "line": 28
+    },
+    {
+      "text": "The one-sign matrix class",
+      "target": "lean/LaplacianSignedForts/Extras.lean#L24",
+      "kind": "declaration",
+      "line": 28
+    },
+    {
+      "text": "Weights for a given signed fort",
+      "target": "lean/LaplacianSignedForts/Necessity.lean#L234",
+      "kind": "declaration",
+      "line": 28
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 30
+    },
+    {
+      "text": "Research note",
+      "target": "laplacian-signed-forts.pdf",
+      "kind": "pdf",
+      "line": 30
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 30
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 30
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Leaders control all weights iff they meet all signed forts",
+      "path": "lean/LaplacianSignedForts/Necessity.lean",
+      "repo_path": "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Necessity.lean",
+      "line": 284,
+      "symbol": "LaplacianSignedForts.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Three leaders against zero forcing number k + 3",
+      "path": "lean/LaplacianSignedForts/Layers.lean",
+      "repo_path": "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Layers.lean",
+      "line": 267,
+      "symbol": "LaplacianSignedForts.gap_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The one-sign matrix class",
+      "path": "lean/LaplacianSignedForts/Extras.lean",
+      "repo_path": "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Extras.lean",
+      "line": 24,
+      "symbol": "LaplacianSignedForts.controlsAllWeights_iff_oneSign",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Weights for a given signed fort",
+      "path": "lean/LaplacianSignedForts/Necessity.lean",
+      "repo_path": "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Necessity.lean",
+      "line": 234,
+      "symbol": "LaplacianSignedForts.exists_weights_of_isSignedFort",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1403.4868",
+        "base": "1403.4868",
+        "version": null,
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1403.4868",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form stated by us, that a set of leader vertices controls the weighted Laplacian of a finite graph for all positive edge weights exactly when it meets every signed fort, and we give connected graphs on $`3(k+1)`$ vertices in which three leaders suffice while the zero forcing number is $`k+3`$.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "A zero forcing set meets every layer and, by its first force, contains three vertices of one layer or two of each of two adjacent layers, which gives $`k+3`$.",
+      "line": 20,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/laplacian-signed-forts/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/laplacian-signed-forts/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/laplacian-signed-forts/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/laplacian-signed-forts/lean/lakefile.toml",
+        "format": "toml",
+        "package": "LaplacianSignedForts",
+        "default_targets": [
+          "LaplacianSignedForts"
+        ],
+        "lean_libs": [
+          "LaplacianSignedForts"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "LaplacianSignedForts"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 10,
+    "lean_lines": 1577,
+    "lean_bytes": 71438,
+    "statement_files": 8,
+    "statement_file_paths": [
+      "problems/laplacian-signed-forts/lean/LaplacianSignedForts/AntiMaximum.lean",
+      "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Extras.lean",
+      "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Kalman.lean",
+      "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Layers.lean",
+      "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Necessity.lean",
+      "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Sanity.lean",
+      "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Sufficiency.lean",
+      "problems/laplacian-signed-forts/lean/LaplacianSignedForts/ZeroForcing.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5934,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/1403.4868"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "LaplacianSignedForts.main",
+        "description": "Leaders control all weights iff they meet all signed forts",
+        "path": "lean/LaplacianSignedForts/Necessity.lean#L284",
+        "repo_path": "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Necessity.lean",
+        "line": 284,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LaplacianSignedForts.gap_main",
+        "description": "Three leaders against zero forcing number k + 3",
+        "path": "lean/LaplacianSignedForts/Layers.lean#L267",
+        "repo_path": "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Layers.lean",
+        "line": 267,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LaplacianSignedForts.controlsAllWeights_iff_oneSign",
+        "description": "The one-sign matrix class",
+        "path": "lean/LaplacianSignedForts/Extras.lean#L24",
+        "repo_path": "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Extras.lean",
+        "line": 24,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LaplacianSignedForts.exists_weights_of_isSignedFort",
+        "description": "Weights for a given signed fort",
+        "path": "lean/LaplacianSignedForts/Necessity.lean#L234",
+        "repo_path": "problems/laplacian-signed-forts/lean/LaplacianSignedForts/Necessity.lean",
+        "line": 234,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/laplacian-signed-forts/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "What is the complexity of deciding whether a given vertex set controls the graph for every choice of positive symmetric weights?"
+    ],
+    "open_sources": [
+      "problems/laplacian-signed-forts/laplacian-signed-forts.pdf#page=3"
+    ],
+    "question_source": "problems/laplacian-signed-forts/README.md",
+    "idea_source": "problems/laplacian-signed-forts/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

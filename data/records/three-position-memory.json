@@ -1,0 +1,362 @@
+{
+  "id": "three-position-memory",
+  "title": "The exact cost of one-bit memory in three-position tracking",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "In the three-position beacon–odometry model with hidden rewards and erasures, a stationary deterministic controller attains the exact optimal discounted value among one-bit controllers. A sharp $`2/3`$ contraction per clean odometry step gives a closed-form value loss and quantifies the gap beyond the counting bound.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/three-position-memory/",
+  "paths": {
+    "readme": "problems/three-position-memory/README.md",
+    "research_pdf": "problems/three-position-memory/three-position-memory.pdf",
+    "guide_pdf": "problems/three-position-memory/GUIDE.pdf",
+    "lean_dir": "problems/three-position-memory/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/three-position-memory/README.md",
+      "exists": true,
+      "bytes": 4366,
+      "sha256": "09835d19baaa34ca563729496d07ab91a38d5f8adb5b2b9c967925ffd762c65e",
+      "git_blob_sha": "29d23c5e11e5f6aa8552fc5f7508aab9ab426733"
+    },
+    "research_pdf": {
+      "path": "problems/three-position-memory/three-position-memory.pdf",
+      "exists": true,
+      "bytes": 187235,
+      "sha256": "5d649cd186ecbaba1965c571622849a27bb3050189cdfe15a83d6802bdaffacc",
+      "git_blob_sha": "45e42aed507084699ce4e09887957fb11976cd89"
+    },
+    "guide_pdf": {
+      "path": "problems/three-position-memory/GUIDE.pdf",
+      "exists": true,
+      "bytes": 100886,
+      "sha256": "6f0bda6210f52c00f27dd0d01e709e6e5e52e1d13ee47990efc8a1166f09d280",
+      "git_blob_sha": "e4ecbb0279208d455b98de180a2e7e0ca333c2ae"
+    },
+    "lean_dir": {
+      "path": "problems/three-position-memory/lean",
+      "exists": true,
+      "entries": 14
+    }
+  },
+  "readme_text": "# The exact cost of one-bit memory in three-position tracking\n\nKutay, Eryilmaz and Shroff ask how much optimal discounted value is lost as the controller’s memory capacity varies in a partially observed model. Their counting argument for beacon–odometry tracking leaves a gap when the memory alphabet neither divides nor covers the position alphabet. The smallest one-bit instance has three positions. [Source paper, Appendix C](https://arxiv.org/abs/2611.03414v1)\n\n## Result\n\nA walker starts uniformly on $`\\mathbb Z/3\\mathbb Z`$ and takes independent steps uniform on $`\\{-1,0,1\\}`$. An initial beacon gives its position. Each subsequent reading reports the position with probability $`q`$ or the increment otherwise. Independently, an erasure with probability $`p`$ removes the numerical value and leaves the sensor type visible. The controller guesses the position at every time. It receives one point for a correct guess and has no access to the realized rewards.\n\nLet $`V_{\\rm full}`$ be the optimal discounted score given all observations and past actions, and $`V_{\\rm bit}`$ the optimum with one bit of memory. For $`b=q(1-p)`$, $`x=\\gamma(1-q)(1-p)`$ and discount $`0\\le\\gamma\\lt 1`$, the gap is\n\n```math\nV_{\\rm full}-V_{\\rm bit}\n=\\left(1+\\frac{\\gamma b}{1-\\gamma}\\right)\n\\frac{x(1-x/3)}{3(1-x)(1-2x/3)}.\n```\n\nThe one-bit class allows time-dependent randomized guesses and memory updates. A stationary deterministic controller attains the optimum. Clean odometry contracts the oscillation of the position-to-memory channel by a sharp factor of $`2/3`$.\n\n## Proof of the gap\n\n- **Compress the past into a conditional channel.** Fix the sequence of sensor types and erasure flags, leaving the numerical readings random. The old position is uniform. Write $`a_i`$ for the conditional probability that the controller holds bit zero given old position $`i`$. At a clean odometry reading, the best possible guess has success $`(1+\\max_i a_i-\\min_i a_i)/3`$. This follows by choosing a maximum-likelihood old position separately for each bit and adding the observed increment.\n- **Find the cost of propagating the bit.** For any two distinct new positions, subtract the two channel updates and sum over the three possible increments. The three shifted pairs run through all unordered pairs of old positions. Their absolute differences sum to $`2(\\max a-\\min a)`$, so one clean increment multiplies the channel oscillation by at most $`2/3`$. This bound allows a randomized memory update depending on the action.\n- **Realize equality at every stage.** At a beacon write bit zero precisely when the reported position is zero. At clean increment $`d`$, guess $`d+z`$ modulo three for the old bit $`z`$, and flip the bit precisely when $`d\\ne0`$. The success probability at the $`k`$th clean step after a beacon is then $`[1+(2/3)^{k-1}]/3`$. Full history recovers the position at each such step. After an erasure, the unobserved uniform increment makes the position uniform for both classes until the next beacon.\n- **Sum over clean runs.** A run starts at the initial beacon or at a subsequent reliable beacon of probability $`b`$. Weighting the stage deficits by the probability of $`k`$ clean increments and by the discount produces the two geometric sums in the displayed formula. The full-history argument factors out the conditional action probabilities in the posterior, including the initial action.\n\n## Formal verification\n\nLean proves both optima and their difference on the full parameter ranges $`p,q\\in[0,1]`$ and $`0\\le\\gamma\\lt 1`$, including the degenerate endpoints. The theorem in the note is stated on the source paper’s interior range for $`q,\\gamma`$ and for $`p\\lt 1`$. The result gives one point on the memory–performance curve. Other walk sizes and memory budgets require separate analysis.\n\n[Exact gap for controllers with access to past actions](lean/ThreePositionMemory/PastActions.lean#L180) · [Sharp success at each clean step](lean/ThreePositionMemory/Attainment.lean#L187)\n\n[Guide](GUIDE.pdf) · [Research note](three-position-memory.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ThreePositionMemory`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 4354,
+  "readme_lines": 41,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The exact cost of one-bit memory in three-position tracking",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Proof of the gap",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 26
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 34
+    }
+  ],
+  "sections": {
+    "The exact cost of one-bit memory in three-position tracking": {
+      "level": 1,
+      "line": 1,
+      "chars": 4290,
+      "text": "Kutay, Eryilmaz and Shroff ask how much optimal discounted value is lost as the controller’s memory capacity varies in a partially observed model. Their counting argument for beacon–odometry tracking leaves a gap when the memory alphabet neither divides nor covers the position alphabet. The smallest one-bit instance has three positions. [Source paper, Appendix C](https://arxiv.org/abs/2611.03414v1)\n\n## Result\n\nA walker starts uniformly on $`\\mathbb Z/3\\mathbb Z`$ and takes independent steps uniform on $`\\{-1,0,1\\}`$. An initial beacon gives its position. Each subsequent reading reports the position with probability $`q`$ or the increment otherwise. Independently, an erasure with probability $`p`$ removes the numerical value and leaves the sensor type visible. The controller guesses the position at every time. It receives one point for a correct guess and has no access to the realized rewards.\n\nLet $`V_{\\rm full}`$ be the optimal discounted score given all observations and past actions, and $`V_{\\rm bit}`$ the optimum with one bit of memory. For $`b=q(1-p)`$, $`x=\\gamma(1-q)(1-p)`$ and discount $`0\\le\\gamma\\lt 1`$, the gap is\n\n```math\nV_{\\rm full}-V_{\\rm bit}\n=\\left(1+\\frac{\\gamma b}{1-\\gamma}\\right)\n\\frac{x(1-x/3)}{3(1-x)(1-2x/3)}.\n```\n\nThe one-bit class allows time-dependent randomized guesses and memory updates. A stationary deterministic controller attains the optimum. Clean odometry contracts the oscillation of the position-to-memory channel by a sharp factor of $`2/3`$.\n\n## Proof of the gap\n\n- **Compress the past into a conditional channel.** Fix the sequence of sensor types and erasure flags, leaving the numerical readings random. The old position is uniform. Write $`a_i`$ for the conditional probability that the controller holds bit zero given old position $`i`$. At a clean odometry reading, the best possible guess has success $`(1+\\max_i a_i-\\min_i a_i)/3`$. This follows by choosing a maximum-likelihood old position separately for each bit and adding the observed increment.\n- **Find the cost of propagating the bit.** For any two distinct new positions, subtract the two channel updates and sum over the three possible increments. The three shifted pairs run through all unordered pairs of old positions. Their absolute differences sum to $`2(\\max a-\\min a)`$, so one clean increment multiplies the channel oscillation by at most $`2/3`$. This bound allows a randomized memory update depending on the action.\n- **Realize equality at every stage.** At a beacon write bit zero precisely when the reported position is zero. At clean increment $`d`$, guess $`d+z`$ modulo three for the old bit $`z`$, and flip the bit precisely when $`d\\ne0`$. The success probability at the $`k`$th clean step after a beacon is then $`[1+(2/3)^{k-1}]/3`$. Full history recovers the position at each such step. After an erasure, the unobserved uniform increment makes the position uniform for both classes until the next beacon.\n- **Sum over clean runs.** A run starts at the initial beacon or at a subsequent reliable beacon of probability $`b`$. Weighting the stage deficits by the probability of $`k`$ clean increments and by the discount produces the two geometric sums in the displayed formula. The full-history argument factors out the conditional action probabilities in the posterior, including the initial action.\n\n## Formal verification\n\nLean proves both optima and their difference on the full parameter ranges $`p,q\\in[0,1]`$ and $`0\\le\\gamma\\lt 1`$, including the degenerate endpoints. The theorem in the note is stated on the source paper’s interior range for $`q,\\gamma`$ and for $`p\\lt 1`$. The result gives one point on the memory–performance curve. Other walk sizes and memory budgets require separate analysis.\n\n[Exact gap for controllers with access to past actions](lean/ThreePositionMemory/PastActions.lean#L180) · [Sharp success at each clean step](lean/ThreePositionMemory/Attainment.lean#L187)\n\n[Guide](GUIDE.pdf) · [Research note](three-position-memory.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ThreePositionMemory`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1085,
+      "text": "A walker starts uniformly on $`\\mathbb Z/3\\mathbb Z`$ and takes independent steps uniform on $`\\{-1,0,1\\}`$. An initial beacon gives its position. Each subsequent reading reports the position with probability $`q`$ or the increment otherwise. Independently, an erasure with probability $`p`$ removes the numerical value and leaves the sensor type visible. The controller guesses the position at every time. It receives one point for a correct guess and has no access to the realized rewards.\n\nLet $`V_{\\rm full}`$ be the optimal discounted score given all observations and past actions, and $`V_{\\rm bit}`$ the optimum with one bit of memory. For $`b=q(1-p)`$, $`x=\\gamma(1-q)(1-p)`$ and discount $`0\\le\\gamma\\lt 1`$, the gap is\n\n```math\nV_{\\rm full}-V_{\\rm bit}\n=\\left(1+\\frac{\\gamma b}{1-\\gamma}\\right)\n\\frac{x(1-x/3)}{3(1-x)(1-2x/3)}.\n```\n\nThe one-bit class allows time-dependent randomized guesses and memory updates. A stationary deterministic controller attains the optimum. Clean odometry contracts the oscillation of the position-to-memory channel by a sharp factor of $`2/3`$."
+    },
+    "Proof of the gap": {
+      "level": 2,
+      "line": 19,
+      "chars": 1822,
+      "text": "- **Compress the past into a conditional channel.** Fix the sequence of sensor types and erasure flags, leaving the numerical readings random. The old position is uniform. Write $`a_i`$ for the conditional probability that the controller holds bit zero given old position $`i`$. At a clean odometry reading, the best possible guess has success $`(1+\\max_i a_i-\\min_i a_i)/3`$. This follows by choosing a maximum-likelihood old position separately for each bit and adding the observed increment.\n- **Find the cost of propagating the bit.** For any two distinct new positions, subtract the two channel updates and sum over the three possible increments. The three shifted pairs run through all unordered pairs of old positions. Their absolute differences sum to $`2(\\max a-\\min a)`$, so one clean increment multiplies the channel oscillation by at most $`2/3`$. This bound allows a randomized memory update depending on the action.\n- **Realize equality at every stage.** At a beacon write bit zero precisely when the reported position is zero. At clean increment $`d`$, guess $`d+z`$ modulo three for the old bit $`z`$, and flip the bit precisely when $`d\\ne0`$. The success probability at the $`k`$th clean step after a beacon is then $`[1+(2/3)^{k-1}]/3`$. Full history recovers the position at each such step. After an erasure, the unobserved uniform increment makes the position uniform for both classes until the next beacon.\n- **Sum over clean runs.** A run starts at the initial beacon or at a subsequent reliable beacon of probability $`b`$. Weighting the stage deficits by the probability of $`k`$ clean increments and by the discount produces the two geometric sums in the displayed formula. The full-history argument factors out the conditional action probabilities in the posterior, including the initial action."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 26,
+      "chars": 699,
+      "text": "Lean proves both optima and their difference on the full parameter ranges $`p,q\\in[0,1]`$ and $`0\\le\\gamma\\lt 1`$, including the degenerate endpoints. The theorem in the note is stated on the source paper’s interior range for $`q,\\gamma`$ and for $`p\\lt 1`$. The result gives one point on the memory–performance curve. Other walk sizes and memory budgets require separate analysis.\n\n[Exact gap for controllers with access to past actions](lean/ThreePositionMemory/PastActions.lean#L180) · [Sharp success at each clean step](lean/ThreePositionMemory/Attainment.lean#L187)\n\n[Guide](GUIDE.pdf) · [Research note](three-position-memory.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 34,
+      "chars": 209,
+      "text": "The default Lake target is `ThreePositionMemory`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Appendix C",
+      "target": "https://arxiv.org/abs/2611.03414v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Exact gap for controllers with access to past actions",
+      "target": "lean/ThreePositionMemory/PastActions.lean#L180",
+      "kind": "declaration",
+      "line": 30
+    },
+    {
+      "text": "Sharp success at each clean step",
+      "target": "lean/ThreePositionMemory/Attainment.lean#L187",
+      "kind": "declaration",
+      "line": 30
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 32
+    },
+    {
+      "text": "Research note",
+      "target": "three-position-memory.pdf",
+      "kind": "pdf",
+      "line": 32
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 32
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 32
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exact gap for controllers with access to past actions",
+      "path": "lean/ThreePositionMemory/PastActions.lean",
+      "repo_path": "problems/three-position-memory/lean/ThreePositionMemory/PastActions.lean",
+      "line": 180,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Sharp success at each clean step",
+      "path": "lean/ThreePositionMemory/Attainment.lean",
+      "repo_path": "problems/three-position-memory/lean/ThreePositionMemory/Attainment.lean",
+      "line": 187,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2611.03414v1",
+        "base": "2611.03414",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2611.03414v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "This follows by choosing a maximum-likelihood old position separately for each bit and adding the observed increment.\n- **Find the cost of propagating the bit.** For any two distinct new positions, subtract the two channel updates and sum over the three possible increments.",
+      "line": 21,
+      "triggers": [
+        "new"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/three-position-memory/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/three-position-memory/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/three-position-memory/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/three-position-memory/lean/lakefile.toml",
+        "format": "toml",
+        "package": "ThreePositionMemory",
+        "default_targets": [
+          "ThreePositionMemory"
+        ],
+        "lean_libs": [
+          "ThreePositionMemory"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ThreePositionMemory"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 10,
+    "lean_lines": 1859,
+    "lean_bytes": 75726,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/three-position-memory/lean/ThreePositionMemory/Attainment.lean",
+      "problems/three-position-memory/lean/ThreePositionMemory/Channel.lean",
+      "problems/three-position-memory/lean/ThreePositionMemory/Discount.lean",
+      "problems/three-position-memory/lean/ThreePositionMemory/ExactGap.lean",
+      "problems/three-position-memory/lean/ThreePositionMemory/FullHistory.lean",
+      "problems/three-position-memory/lean/ThreePositionMemory/History.lean",
+      "problems/three-position-memory/lean/ThreePositionMemory/Model.lean",
+      "problems/three-position-memory/lean/ThreePositionMemory/PastActions.lean",
+      "problems/three-position-memory/lean/ThreePositionMemory/Smallest.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 4130,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2611.03414v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "ThreePositionMemory.exact_gap_with_past_actions",
+        "description": "Exact gap for controllers with access to past actions",
+        "path": "lean/ThreePositionMemory/PastActions.lean#L180",
+        "repo_path": "problems/three-position-memory/lean/ThreePositionMemory/PastActions.lean",
+        "line": 180,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ThreePositionMemory.optimal_run_success",
+        "description": "Sharp success at each clean step",
+        "path": "lean/ThreePositionMemory/Attainment.lean#L187",
+        "repo_path": "problems/three-position-memory/lean/ThreePositionMemory/Attainment.lean",
+        "line": 187,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/three-position-memory/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/three-position-memory/README.md",
+    "idea_source": "problems/three-position-memory/README.md#proof-of-the-gap",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,1254 @@
+{
+  "id": "mub-ten-six-parity-classes",
+  "title": "Arithmetic obstructions to four mutually unbiased bases in dimensions six and ten",
+  "field_index": 6,
+  "field": "Quantum information and computation",
+  "summary": "For $`d=2m`$ with $`m`$ odd, four mutually unbiased bases cannot have all three transition matrices from the first basis in $`\\mathbb Q(i)/\\sqrt d`$ entrywise. The same exclusion holds over $`\\mathbb Q(\\sqrt{-2})/\\sqrt d`$ and, in dimension ten, over $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$.",
+  "date": "2026-12-23",
+  "catalogue_release": {
+    "date": "2026-12-23",
+    "label": "23 December 2026",
+    "count": 18
+  },
+  "site_url": "https://sotaresearch.org/research/mub-ten-six-parity-classes/",
+  "paths": {
+    "readme": "problems/mub-ten-six-parity-classes/README.md",
+    "research_pdf": "problems/mub-ten-six-parity-classes/mub-ten-six-parity-classes.pdf",
+    "guide_pdf": "problems/mub-ten-six-parity-classes/GUIDE.pdf",
+    "lean_dir": "problems/mub-ten-six-parity-classes/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/mub-ten-six-parity-classes/README.md",
+      "exists": true,
+      "bytes": 18988,
+      "sha256": "2938a359810c5c877eab606025f56b19d2bfe90c78c626b2e32e4a8d927b859c",
+      "git_blob_sha": "31e74c1b34331e36adf881d0b50a7bba358b8829"
+    },
+    "research_pdf": {
+      "path": "problems/mub-ten-six-parity-classes/mub-ten-six-parity-classes.pdf",
+      "exists": true,
+      "bytes": 486555,
+      "sha256": "a13765212ee703969f24572cc15e4530a6b65a84792c5b4577f0d5733bb7258a",
+      "git_blob_sha": "499abd55026c175678ad1227131a21b82e76d3db"
+    },
+    "guide_pdf": {
+      "path": "problems/mub-ten-six-parity-classes/GUIDE.pdf",
+      "exists": true,
+      "bytes": 107296,
+      "sha256": "f1162eedde74949a207c4bc194a1f521c8fd94d37c62782108c9f81689d13c04",
+      "git_blob_sha": "ce7c09872ab2f657553ece2c797abe8a863036ea"
+    },
+    "lean_dir": {
+      "path": "problems/mub-ten-six-parity-classes/lean",
+      "exists": true,
+      "entries": 47
+    }
+  },
+  "readme_text": "# Mutually unbiased bases in dimensions 10 and 6: three bases, a reduction to triples, and 2-adic parity laws\n\nMcNulty and Weigert ask, in Problem 10.2 of their review [arXiv:2410.23997v2](https://arxiv.org/abs/2410.23997v2), to \"show that no set of four MU bases exists when $`d = 6`$\", and, in Problem 10.7, whether one can \"improve the lower bound provided in Thm. 6.1, to find larger sets of MU bases in composite dimensions\", recalling that for $`d=2\\times p`$ with $`p`$ an odd prime that bound gives only three bases. Yang, Liu, Li and Deng write that \"Dimension ten is now the smallest dimension in which N (d) is unknown: 3 ≤ N (10) ≤ 11\" [arXiv:2611.21188v2, Sec. 1](https://arxiv.org/abs/2611.21188v2). Here $`N(d)`$ is the largest number of pairwise mutually unbiased bases of $`\\mathbb C^d`$. For $`d=6`$ and $`d=10`$ we prove $`N(d)\\ge3`$ with the identity, the Fourier matrix and a chirp matrix, and that $`N(d)=3`$ is equivalent to the statement $`U_d`$ that no three unitary matrices unbiased to the identity are pairwise unbiased. For every $`d=2m`$ with $`m`$ odd we prove parity laws at the prime $`2`$ which settle $`U_d`$ on three arithmetic classes of matrices, and at $`d=10`$ a five-adic law settles $`U_{10}`$ on a fourth class, $`\\mathbb Q(\\sqrt{-15})`$; the section below lists what is ours and what is proved again.\n\n## Our contribution\n\nThe theorems proved here, with their Lean names:\n\n- the two-step parity law at the prime $`2`$, over any commutative ring with an involution and an invariant map onto $`\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)`$ (`parity_two_step`), and its ramified form (`parity_no_three`);\n- for every odd $`m`$, no three Gaussian-rational matrices unbiased to the identity are pairwise unbiased, so no four mutually unbiased bases of $`\\mathbb C^{2m}`$ have transitions in $`\\mathbb Q(i)/\\sqrt{2m}`$ (`no_three_gaussRational`, `no_four_qi`, at $`d=10`$ `no_four_qi_ten`);\n- for every odd $`m`$, no three bases unbiased to the identity with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{2m}`$ are pairwise unbiased (`no_three_sqrtNegTwo`);\n- for every odd $`m`$, no two matrices with entries in $`\\mathbb Q(\\sqrt{-3})/\\sqrt{2m}`$ are unbiased, and at $`d=10`$ none with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{10}`$ (`no_pair_sqrtNegThree`, `no_pair_sqrtNegTwo_ten`);\n- in $`\\mathbb C^{10}`$, the Clifford-type sign relations of every fourth basis are equivalent to $`U_{10}`$ (`kPrime_ten_iff_U10`);\n- in $`\\mathbb C^{10}`$, a triple through the Paley–Turyn basis $`T_{10}`$ carries no anticommuting balanced sign involutions, while the chirp triple carries them (`et_not_aRel`, `aRel_chirp_witness`);\n- in $`\\mathbb C^{10}`$, a fourth basis through $`(\\mathbf 1,T_{10})`$ obeys the flatness equations $`\\mathrm{Re}((3-i)p_j\\bar q_j)=0`$, has at most two star-split columns, and its flat vectors are not isolated modulo phase (`flatPair_split_iff`, `starSplit_columns_card`, `vPlus_not_isolated`);\n- in $`\\mathbb C^{10}`$, a five-adic frame law at the ramified place over $`5`$ of $`\\mathbb Q(\\sqrt{-15})`$, with the $`5`$-integrality descent, shows that no three bases unbiased to the identity with entries in $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$ are pairwise unbiased (`U10_sqrtNegFifteen`, `no_four_frames_mod_five`, `integral_of_embEntries`).\n\nProved again, with credit: for odd $`n`$, at most two mutually unbiased complex Hadamard matrices of order $`2n`$ with entries $`\\pm1,\\pm i`$ exist (Best and Kharaghani, Cryptogr. Commun. 2 (2010) 199–209, [arXiv:1209.4315](https://arxiv.org/abs/1209.4315); Sec. 9.2 of the review); it is the case of entries $`\\pm1,\\pm i`$ of `no_three_gaussRational`. The lower bound $`N(d)\\ge3`$ (`three_mem`) is Thm. 6.1 of the review, due to Klappenecker and Rötteler (2004); the reduction $`N(d)=3\\iff U_d`$ (`statement_iff_U10`) is standard; the residue rank laws of Lemma 7 (`two_mul_rank_le_of_mul_map_transpose`, `split_rank`) are instances of Sylvester's rank inequality; that no complex Hadamard matrix of odd order $`m\\ge3`$ has entries $`\\pm1,\\pm i`$ (`no_odd_gaussian_hadamard`, Turyn 1970) and that four pairwise anticommuting involutions force $`4\\mid d`$ (`four_dvd_of_anticomm_sq`) are classical. At $`d=6`$ every class statement on four bases is a case of $`N(6)=3`$, claimed in 2026 with computer-assisted proofs, among them the classification of all mutually unbiased triples of $`\\mathbb C^6`$ by Cárdenes Wuttig and Tindall ([arXiv:2611.06917](https://arxiv.org/abs/2611.06917); repository [JoeyT1994/NoFourMUBS](https://github.com/JoeyT1994/NoFourMUBS)). A neighbouring class bound: mutually unbiased bases from nice error bases number at most $`1`$ plus the smallest prime power dividing $`d`$ (Aschbacher, Childs and Wocjan, J. Algebraic Combin. 25 (2007), [arXiv:quant-ph/0412066](https://arxiv.org/abs/quant-ph/0412066)). Our Lean proofs are independent of these works.\n\n## Result\n\nTwo unitary matrices $`U,V`$ of order $`d`$ are mutually unbiased if $`\\lvert(U^*V)_{ij}\\rvert^2=1/d`$ for all $`i,j`$; $`S_d`$ is the set of $`m`$ for which $`m`$ pairwise unbiased unitaries of order $`d`$ exist and $`N(d)=\\max S_d`$; $`H`$ is unbiased to $`\\mathbf 1`$ if $`\\lvert H_{ab}\\rvert^2=1/d`$; $`U_d`$: no three unitaries $`H_1,H_2,H_3`$, each unbiased to $`\\mathbf 1`$, are pairwise unbiased.\n\n1. **Theorem 1.** For $`d\\in\\{6,10\\}`$, $`e(t)=e^{\\pi it/d}`$ and $`C_d=\\mathrm{diag}(e(k^2))F_d`$: $`\\lvert\\sum_{k=0}^{d-1}e(k^2+2sk)\\rvert^2=d`$ for every integer $`s`$, and $`\\mathbf 1,F_d,C_d`$ are pairwise unbiased; so $`3\\in S_d`$.\n2. **Theorem 2.** Every family of mutually unbiased bases can be moved to one containing $`\\mathbf 1`$; $`4\\in S_d`$ iff $`U_d`$ fails; for $`d\\in\\{6,10\\}`$, $`N(d)=3\\iff U_d`$.\n3. **Theorem 3** (two-step parity law). Over a commutative ring with an involution and an invariant ring map $`\\psi`$ to $`\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)`$, matrices with entries of odd image satisfying $`E_yY_{yz}=\\kappa E_z`$ and $`Y_{xy}E_y^*=\\kappa E_x^*`$, $`\\psi(\\kappa)=\\varepsilon`$, have $`\\psi(Y_{xy}Y_{yz})=0`$.\n4. **Theorem 4** (the Gaussian class). For $`d=2m`$, $`m`$ odd: no three matrices unbiased to $`\\mathbf 1`$ with $`L\\sqrt d H\\in M_d(\\mathbb Z[i])`$, $`L`$ odd, are pairwise unbiased; every matrix unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(i)/\\sqrt d`$ has such an $`L`$; and no four mutually unbiased bases have all transitions $`\\sqrt d B_0^*B_i`$ in $`\\mathbb Q(i)`$.\n5. **Theorem 5** (ramified parity law). The same three-basis exclusion for any cancellable $`\\pi`$ with $`\\psi(\\pi)=\\varepsilon`$; for $`d=2m`$, $`m`$ odd, no three bases unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt d`$ are pairwise unbiased.\n6. **Theorem 6** (pair laws). $`XX^*\\ne c`$ when an invariant valuation of $`c`$ is odd; $`X^2+3Y^2\\ne2mN^2`$ ($`m`$ odd, $`N>0`$), so no two matrices with entries in $`\\mathbb Q(\\sqrt{-3})/\\sqrt{2m}`$ are unbiased (every Butson matrix over the sixth roots of unity, $`F_6`$ among them); $`X^2+2Y^2\\ne puN^2`$ when $`-2`$ is not a square modulo $`p\\nmid u`$, so no two matrices with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{10}`$ are unbiased.\n7. **Lemma 7** (residue laws). $`E(E^\\sigma)^{\\mathsf T}=0`$ over a field gives $`2\\,\\mathrm{rank}\\,E\\le n`$; for a ring map $`\\psi`$ to a field with $`\\psi(c)=0`$ and $`EE^*=c\\mathbf 1`$, $`\\mathrm{rank}\\,\\psi(E)+\\mathrm{rank}\\,\\psi(E^*)\\le n`$, consecutive cross Grams have residues with product $`0`$, and their supports are complementary.\n8. **Theorem 8** (sign relations). Four pairwise anticommuting involutions of $`\\mathbb C^d`$, or three with $`\\mathrm{tr}(s_0s_1s_2)=0`$, force $`4\\mid d`$; for $`d=2m`$, $`m`$ odd, the involutions $`B_x\\mathrm{diag}(e_x)B_x^*`$ never satisfy the Clifford-type relations; so these relations for every quadruple of mutually unbiased bases of $`\\mathbb C^{10}`$ are equivalent to $`U_{10}`$.\n9. **Theorem 9** (two triples). No Gaussian Hadamard matrix of odd order $`m\\ge3`$ exists; for a conference matrix $`C`$ of order $`2m`$, $`m`$ odd, the sign involutions of $`\\mathbf 1`$ and $`(C+i\\mathbf 1)/\\sqrt{2m}`$ never anticommute; the chirp triple $`(\\mathbf 1,F_{10},C_{10})`$ carries pairwise anticommuting balanced involutions; a triple $`(\\mathbf 1,T_{10},K)`$ through the Paley–Turyn basis $`T_{10}`$ exists and carries none.\n10. **Theorem 10** (a fourth basis through $`(\\mathbf 1,T_{10})`$). Flat eigenvectors of the Paley matrix are flat to $`T_{10}`$; columns in opposite eigenspaces are never unbiased; the flatness equations read $`\\mathrm{Re}((3-i)p_j\\bar q_j)=0`$ in eigen coordinates; a unitary has at most two star-split columns; the set of flat vectors is not finite modulo phase.\n11. **Theorem 11** (the class $`\\mathbb Q(\\sqrt{-15})`$ at $`d=10`$). Every matrix unbiased to $`\\mathbf 1`$ with entries of $`\\sqrt{10}\\,H`$ in $`\\mathbb Q(\\sqrt{-15})`$ has $`\\sqrt{10}\\,qH`$ over $`\\mathbb Z[\\sqrt{-15}]`$ with $`5\\nmid q`$; no residue data of four frames modulo $`\\varpi^2`$, $`\\varpi=\\sqrt{-15}`$, exist (signs $`A_{ab}`$ over $`\\mathbb F_5`$ with $`A_{ab}^{\\mathsf T}A_{ac}=0`$ and $`A_{ab}^{\\mathsf T}B_{ac}-B_{ab}^{\\mathsf T}A_{ac}=-A_{bc}`$); so no three bases unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$ are pairwise unbiased.\n\n## How the proof works\n\nThe chirp law: $`n\\mapsto e^{\\pi i(n^2+2sn)/d}`$ has period $`d`$ for even $`d`$, so the square of the sum collapses to $`\\sum_te^{\\pi i(t^2+2st)/d}\\sum_le^{2\\pi itl/d}=d`$. The reduction multiplies a family by $`B_0^*`$. The parity laws read the Gram identities $`E_yE_y^*=d\\mathbf 1`$ and $`(E_x^*E_y)(E_y^*E_z)=d\\,E_x^*E_z`$ of the scaled matrices $`E=\\sqrt d\\,H`$ in $`\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)`$: since $`v_2(d)=1`$, every cross entry carries exactly one factor of a prime over $`2`$, and the two-step identity forces the product of two cross entries to carry two, contradicting the third pair. Over $`\\mathbb Z[i]`$ the map is $`a+bi\\mapsto(a+b)+b\\varepsilon`$; over $`\\mathbb Z[\\sqrt{-2}]`$ it is $`a+b\\sqrt{-2}\\mapsto a+b\\varepsilon`$. At inert or odd primes a norm equation $`x^2+3y^2=2mn^2`$ or $`x^2+2y^2=10n^2`$ has no solution by descent. In dimension ten, $`s_0s_1s_2`$ squares to $`-\\mathbf 1`$ and has trace $`0`$ under the fourth relation, which forces $`4\\mid d`$; the Paley–Turyn basis acts on the eigenvectors $`\\pm3`$ of the Paley matrix by unimodular scalars. At the place over $`5`$ of $`\\mathbb Q(\\sqrt{-15})`$ the uniformiser $`\\varpi=\\sqrt{-15}`$ gives $`\\mathbb Z[\\sqrt{-15}]/(\\varpi^2)\\cong\\mathbb F_5[\\varepsilon]/(\\varepsilon^2)`$ with $`\\bar\\varepsilon=-\\varepsilon`$; sign columns of length $`10`$ with zero product modulo $`5`$ are parallel or balanced, three pairwise balanced ones would need $`4\\mid10`$, and the classes of four frames cannot be distributed consistently.\n\n## Formal verification\n\nLean proves every numbered statement of the note; the table lists the main declarations, and [the formalization notes](lean/README.md) match all eleven numbered statements to their declarations.\n\n| Theorem | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1 | $`\\mathbf 1,F_{10},C_{10}`$ are three mutually unbiased bases of $`\\mathbb C^{10}`$ | [`MubTenMaximum/ChirpBasis.lean:176`](lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L176 \"MubTenMaximum.three_mem\") `three_mem` |\n| Theorem 1(a) | $`\\lvert\\sum_{k<10}e^{\\pi i(k^2+2sk)/10}\\rvert^2=10`$ for every $`s\\in\\mathbb Z`$ | [`MubTenMaximum/ChirpBasis.lean:106`](lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L106 \"MubTenMaximum.gauss_sq\") `gauss_sq` |\n| Theorem 1 | the same in $`\\mathbb C^{6}`$, with $`\\lvert\\sum_{k<6}e^{\\pi i(k^2+2sk)/6}\\rvert^2=6`$ | [`MubSixMaximum/ChirpBasis.lean:183`](lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L183 \"MubSixMaximum.three_mem\") `three_mem`, [`MubSixMaximum/ChirpBasis.lean:113`](lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L113 \"MubSixMaximum.gauss_sq6\") `gauss_sq6` |\n| Theorem 2(b) | $`4\\in S_d`$ iff three unitaries unbiased to $`\\mathbf 1`$ are pairwise unbiased (every $`d`$) | [`MubTenMaximum/Reduction.lean:47`](lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L47 \"MubTenMaximum.four_mem_iff\") `four_mem_iff` |\n| Theorem 2(c) | $`N(10)=3\\iff U_{10}`$; four bases give $`N(10)\\ne3`$ | [`MubTenMaximum/Reduction.lean:108`](lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L108 \"MubTenMaximum.statement_iff_U10\") `statement_iff_U10`, [`MubTenMaximum/Reduction.lean:113`](lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L113 \"MubTenMaximum.not_statement_of_four_mem\") `not_statement_of_four_mem` |\n| Theorem 2(c) | $`N(6)=3\\iff U_{6}`$; four bases give $`N(6)\\ne3`$ | [`MubSixMaximum/Reduction.lean:112`](lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L112 \"MubSixMaximum.statement_iff_U6\") `statement_iff_U6`, [`MubSixMaximum/Reduction.lean:117`](lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L117 \"MubSixMaximum.not_statement_of_four_mem\") `not_statement_of_four_mem` |\n| Theorem 3 | the two-step parity law over any commutative ring with an involution | [`MubSixMaximum/TwoAdicParity.lean:112`](lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L112 \"MubSixMaximum.parity_two_step\") `parity_two_step` |\n| Theorem 4(b) | no three Gaussian-rational bases unbiased to $`\\mathbf 1`$ are pairwise unbiased, $`d=2m`$, $`m`$ odd | [`MubSixMaximum/TwoAdicParity.lean:407`](lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L407 \"MubSixMaximum.no_three_gaussRational\") `no_three_gaussRational` |\n| Theorem 4(d) | no four MUBs of $`\\mathbb C^{2m}`$ with transitions in $`\\mathbb Q(i)/\\sqrt{2m}`$; $`d=10`$ | [`MubTenMaximum/TwoAdicParity.lean:560`](lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L560 \"MubTenMaximum.no_four_qi\") `no_four_qi`, [`MubTenMaximum/TwoAdicParity.lean:582`](lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L582 \"MubTenMaximum.no_four_qi_ten\") `no_four_qi_ten` |\n| Theorem 5 | the ramified parity law; the class $`\\mathbb Q(\\sqrt{-2})`$ for every $`d=2m`$, $`m`$ odd | [`MubSixMaximum/RamifiedParity.lean:42`](lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L42 \"MubSixMaximum.parity_no_three\") `parity_no_three`, [`MubSixMaximum/RamifiedParity.lean:414`](lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L414 \"MubSixMaximum.no_three_sqrtNegTwo\") `no_three_sqrtNegTwo` |\n| Theorem 6(b) | no unbiased pair with entries in $`\\mathbb Q(\\sqrt{-3})/\\sqrt d`$, $`d=2m`$, $`m`$ odd | [`MubSixMaximum/RamifiedParity.lean:620`](lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L620 \"MubSixMaximum.no_pair_sqrtNegThree\") `no_pair_sqrtNegThree` |\n| Theorem 6(c) | no unbiased pair with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{10}`$ | [`MubTenMaximum/FiveAndSplit.lean:102`](lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L102 \"MubTenMaximum.no_pair_sqrtNegTwo_ten\") `no_pair_sqrtNegTwo_ten` |\n| Lemma 7 | residue laws: $`2\\,\\mathrm{rank}\\,E\\le n`$; $`\\mathrm{rank}\\,\\psi(E)+\\mathrm{rank}\\,\\psi(E^*)\\le n`$ | [`MubSixMaximum/ResidueRank.lean:58`](lean/MubSixMaximum/MubSixMaximum/ResidueRank.lean#L58 \"MubSixMaximum.two_mul_rank_le_of_mul_map_transpose\") `two_mul_rank_le_of_mul_map_transpose`, [`MubTenMaximum/FiveAndSplit.lean:149`](lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L149 \"MubTenMaximum.split_rank\") `split_rank` |\n| Theorem 8(c) | the sign relations of a fourth basis are equivalent to $`U_{10}`$ | [`MubTenMaximum/Central.lean:210`](lean/MubTenMaximum/MubTenMaximum/Central.lean#L210 \"MubTenMaximum.kPrime_ten_iff_U10\") `kPrime_ten_iff_U10` |\n| Theorem 9(e) | a triple through $`(\\mathbf 1,T_{10})`$ on which no balanced signs anticommute | [`MubTenMaximum/EtTriple.lean:208`](lean/MubTenMaximum/MubTenMaximum/EtTriple.lean#L208 \"MubTenMaximum.et_not_aRel\") `et_not_aRel` |\n| Theorem 10(d) | the flatness equations through $`(\\mathbf 1,T_{10})`$ in eigen coordinates | [`MubTenMaximum/EtSplit.lean:58`](lean/MubTenMaximum/MubTenMaximum/EtSplit.lean#L58 \"MubTenMaximum.flatPair_split_iff\") `flatPair_split_iff` |\n| Theorem 10(e) | at most two star-split columns | [`MubTenMaximum/EtStarSplit.lean:621`](lean/MubTenMaximum/MubTenMaximum/EtStarSplit.lean#L621 \"MubTenMaximum.starSplit_columns_card\") `starSplit_columns_card` |\n| Theorem 11 | no three bases unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$ are pairwise unbiased; the five-adic frame law; the descent at $`5`$ | [`MubTenMaximum/SqrtNegFifteenFrames.lean:322`](lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteenFrames.lean#L322 \"MubTenMaximum.FiveAdic.U10_sqrtNegFifteen\") `U10_sqrtNegFifteen`, [`MubTenMaximum/FiveAdicFrames.lean:460`](lean/MubTenMaximum/MubTenMaximum/FiveAdicFrames.lean#L460 \"MubTenMaximum.FiveAdic.no_four_frames_mod_five\") `no_four_frames_mod_five`, [`MubTenMaximum/SqrtNegFifteen.lean:266`](lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteen.lean#L266 \"MubTenMaximum.FiveAdic.integral_of_embEntries\") `integral_of_embEntries` |\n\nEvery declaration depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The two Lake projects depend on Lean 4 and Mathlib only; no third-party code is copied or adapted. We read the documentation of item 266 of the openai/math repository, a Lean formalization for dimension six whose theorem bounds every family in its model by five members, and the README of the repository [JoeyT1994/NoFourMUBS](https://github.com/JoeyT1994/NoFourMUBS) of M. Cárdenes Wuttig and J. Tindall (MIT License), a computer-assisted proof of $`N(6)=3`$ whose last step is a Lean theorem that a certified atlas of balls excludes four bases; nothing of either is used.\n\nOutside Lean, argued in the note: the reading of Theorem 5(a) at a prime over $`2`$ with ramification index $`2`$ and residue degree $`1`$; the remark that at $`d=6`$ the Gaussian class has no unbiased pair ($`x^2+y^2\\not\\equiv6\\pmod 8`$); the reading of Lemma 7 at the primes over $`2`$; and the arithmetic of $`\\mathbb Q(\\zeta_{15})`$ in Section 7 of the note. Cited from their abstracts: Best and Kharaghani, \"Unbiased complex Hadamard matrices and bases\", Cryptogr. Commun. 2 (2010); Cárdenes Wuttig and Tindall, arXiv:2611.06917; Aschbacher, Childs and Wocjan (2007). Cited, not read: Klappenecker and Rötteler, \"Constructions of mutually unbiased bases\" (Finite Fields and Applications, Springer LNCS, 2004); Wootters and Fields (Ann. Physics 191 (1989)) on complete sets in prime-power dimensions, Paley's conference matrices (J. Math. Phys. 12 (1933)), Turyn's complex Hadamard matrices (1970), and the computer-assisted proofs of $`N(6)=3`$ cited by Yang, Liu, Li and Deng.\n\n[Guide](GUIDE.pdf) · [Research note](mub-ten-six-parity-classes.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nEach of the two Lake projects builds on its own with the pinned Lean 4.33.1 toolchain and dependency manifest. With Git and Elan installed, from this directory:\n\n```sh\ncd lean/MubTenMaximum && lake exe cache get && lake build && cd ../..\ncd lean/MubSixMaximum && lake exe cache get && lake build && cd ../..\n```\n",
+  "readme_chars": 18968,
+  "readme_lines": 78,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Mutually unbiased bases in dimensions 10 and 6: three bases, a reduction to triples, and 2-adic parity laws",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Our contribution",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 20
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 36
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 40
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 71
+    }
+  ],
+  "sections": {
+    "Mutually unbiased bases in dimensions 10 and 6: three bases, a reduction to triples, and 2-adic parity laws": {
+      "level": 1,
+      "line": 1,
+      "chars": 18856,
+      "text": "McNulty and Weigert ask, in Problem 10.2 of their review [arXiv:2410.23997v2](https://arxiv.org/abs/2410.23997v2), to \"show that no set of four MU bases exists when $`d = 6`$\", and, in Problem 10.7, whether one can \"improve the lower bound provided in Thm. 6.1, to find larger sets of MU bases in composite dimensions\", recalling that for $`d=2\\times p`$ with $`p`$ an odd prime that bound gives only three bases. Yang, Liu, Li and Deng write that \"Dimension ten is now the smallest dimension in which N (d) is unknown: 3 ≤ N (10) ≤ 11\" [arXiv:2611.21188v2, Sec. 1](https://arxiv.org/abs/2611.21188v2). Here $`N(d)`$ is the largest number of pairwise mutually unbiased bases of $`\\mathbb C^d`$. For $`d=6`$ and $`d=10`$ we prove $`N(d)\\ge3`$ with the identity, the Fourier matrix and a chirp matrix, and that $`N(d)=3`$ is equivalent to the statement $`U_d`$ that no three unitary matrices unbiased to the identity are pairwise unbiased. For every $`d=2m`$ with $`m`$ odd we prove parity laws at the prime $`2`$ which settle $`U_d`$ on three arithmetic classes of matrices, and at $`d=10`$ a five-adic law settles $`U_{10}`$ on a fourth class, $`\\mathbb Q(\\sqrt{-15})`$; the section below lists what is ours and what is proved again.\n\n## Our contribution\n\nThe theorems proved here, with their Lean names:\n\n- the two-step parity law at the prime $`2`$, over any commutative ring with an involution and an invariant map onto $`\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)`$ (`parity_two_step`), and its ramified form (`parity_no_three`);\n- for every odd $`m`$, no three Gaussian-rational matrices unbiased to the identity are pairwise unbiased, so no four mutually unbiased bases of $`\\mathbb C^{2m}`$ have transitions in $`\\mathbb Q(i)/\\sqrt{2m}`$ (`no_three_gaussRational`, `no_four_qi`, at $`d=10`$ `no_four_qi_ten`);\n- for every odd $`m`$, no three bases unbiased to the identity with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{2m}`$ are pairwise unbiased (`no_three_sqrtNegTwo`);\n- for every odd $`m`$, no two matrices with entries in $`\\mathbb Q(\\sqrt{-3})/\\sqrt{2m}`$ are unbiased, and at $`d=10`$ none with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{10}`$ (`no_pair_sqrtNegThree`, `no_pair_sqrtNegTwo_ten`);\n- in $`\\mathbb C^{10}`$, the Clifford-type sign relations of every fourth basis are equivalent to $`U_{10}`$ (`kPrime_ten_iff_U10`);\n- in $`\\mathbb C^{10}`$, a triple through the Paley–Turyn basis $`T_{10}`$ carries no anticommuting balanced sign involutions, while the chirp triple carries them (`et_not_aRel`, `aRel_chirp_witness`);\n- in $`\\mathbb C^{10}`$, a fourth basis through $`(\\mathbf 1,T_{10})`$ obeys the flatness equations $`\\mathrm{Re}((3-i)p_j\\bar q_j)=0`$, has at most two star-split columns, and its flat vectors are not isolated modulo phase (`flatPair_split_iff`, `starSplit_columns_card`, `vPlus_not_isolated`);\n- in $`\\mathbb C^{10}`$, a five-adic frame law at the ramified place over $`5`$ of $`\\mathbb Q(\\sqrt{-15})`$, with the $`5`$-integrality descent, shows that no three bases unbiased to the identity with entries in $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$ are pairwise unbiased (`U10_sqrtNegFifteen`, `no_four_frames_mod_five`, `integral_of_embEntries`).\n\nProved again, with credit: for odd $`n`$, at most two mutually unbiased complex Hadamard matrices of order $`2n`$ with entries $`\\pm1,\\pm i`$ exist (Best and Kharaghani, Cryptogr. Commun. 2 (2010) 199–209, [arXiv:1209.4315](https://arxiv.org/abs/1209.4315); Sec. 9.2 of the review); it is the case of entries $`\\pm1,\\pm i`$ of `no_three_gaussRational`. The lower bound $`N(d)\\ge3`$ (`three_mem`) is Thm. 6.1 of the review, due to Klappenecker and Rötteler (2004); the reduction $`N(d)=3\\iff U_d`$ (`statement_iff_U10`) is standard; the residue rank laws of Lemma 7 (`two_mul_rank_le_of_mul_map_transpose`, `split_rank`) are instances of Sylvester's rank inequality; that no complex Hadamard matrix of odd order $`m\\ge3`$ has entries $`\\pm1,\\pm i`$ (`no_odd_gaussian_hadamard`, Turyn 1970) and that four pairwise anticommuting involutions force $`4\\mid d`$ (`four_dvd_of_anticomm_sq`) are classical. At $`d=6`$ every class statement on four bases is a case of $`N(6)=3`$, claimed in 2026 with computer-assisted proofs, among them the classification of all mutually unbiased triples of $`\\mathbb C^6`$ by Cárdenes Wuttig and Tindall ([arXiv:2611.06917](https://arxiv.org/abs/2611.06917); repository [JoeyT1994/NoFourMUBS](https://github.com/JoeyT1994/NoFourMUBS)). A neighbouring class bound: mutually unbiased bases from nice error bases number at most $`1`$ plus the smallest prime power dividing $`d`$ (Aschbacher, Childs and Wocjan, J. Algebraic Combin. 25 (2007), [arXiv:quant-ph/0412066](https://arxiv.org/abs/quant-ph/0412066)). Our Lean proofs are independent of these works.\n\n## Result\n\nTwo unitary matrices $`U,V`$ of order $`d`$ are mutually unbiased if $`\\lvert(U^*V)_{ij}\\rvert^2=1/d`$ for all $`i,j`$; $`S_d`$ is the set of $`m`$ for which $`m`$ pairwise unbiased unitaries of order $`d`$ exist and $`N(d)=\\max S_d`$; $`H`$ is unbiased to $`\\mathbf 1`$ if $`\\lvert H_{ab}\\rvert^2=1/d`$; $`U_d`$: no three unitaries $`H_1,H_2,H_3`$, each unbiased to $`\\mathbf 1`$, are pairwise unbiased.\n\n1. **Theorem 1.** For $`d\\in\\{6,10\\}`$, $`e(t)=e^{\\pi it/d}`$ and $`C_d=\\mathrm{diag}(e(k^2))F_d`$: $`\\lvert\\sum_{k=0}^{d-1}e(k^2+2sk)\\rvert^2=d`$ for every integer $`s`$, and $`\\mathbf 1,F_d,C_d`$ are pairwise unbiased; so $`3\\in S_d`$.\n2. **Theorem 2.** Every family of mutually unbiased bases can be moved to one containing $`\\mathbf 1`$; $`4\\in S_d`$ iff $`U_d`$ fails; for $`d\\in\\{6,10\\}`$, $`N(d)=3\\iff U_d`$.\n3. **Theorem 3** (two-step parity law). Over a commutative ring with an involution and an invariant ring map $`\\psi`$ to $`\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)`$, matrices with entries of odd image satisfying $`E_yY_{yz}=\\kappa E_z`$ and $`Y_{xy}E_y^*=\\kappa E_x^*`$, $`\\psi(\\kappa)=\\varepsilon`$, have $`\\psi(Y_{xy}Y_{yz})=0`$.\n4. **Theorem 4** (the Gaussian class). For $`d=2m`$, $`m`$ odd: no three matrices unbiased to $`\\mathbf 1`$ with $`L\\sqrt d H\\in M_d(\\mathbb Z[i])`$, $`L`$ odd, are pairwise unbiased; every matrix unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(i)/\\sqrt d`$ has such an $`L`$; and no four mutually unbiased bases have all transitions $`\\sqrt d B_0^*B_i`$ in $`\\mathbb Q(i)`$.\n5. **Theorem 5** (ramified parity law). The same three-basis exclusion for any cancellable $`\\pi`$ with $`\\psi(\\pi)=\\varepsilon`$; for $`d=2m`$, $`m`$ odd, no three bases unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt d`$ are pairwise unbiased.\n6. **Theorem 6** (pair laws). $`XX^*\\ne c`$ when an invariant valuation of $`c`$ is odd; $`X^2+3Y^2\\ne2mN^2`$ ($`m`$ odd, $`N>0`$), so no two matrices with entries in $`\\mathbb Q(\\sqrt{-3})/\\sqrt{2m}`$ are unbiased (every Butson matrix over the sixth roots of unity, $`F_6`$ among them); $`X^2+2Y^2\\ne puN^2`$ when $`-2`$ is not a square modulo $`p\\nmid u`$, so no two matrices with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{10}`$ are unbiased.\n7. **Lemma 7** (residue laws). $`E(E^\\sigma)^{\\mathsf T}=0`$ over a field gives $`2\\,\\mathrm{rank}\\,E\\le n`$; for a ring map $`\\psi`$ to a field with $`\\psi(c)=0`$ and $`EE^*=c\\mathbf 1`$, $`\\mathrm{rank}\\,\\psi(E)+\\mathrm{rank}\\,\\psi(E^*)\\le n`$, consecutive cross Grams have residues with product $`0`$, and their supports are complementary.\n8. **Theorem 8** (sign relations). Four pairwise anticommuting involutions of $`\\mathbb C^d`$, or three with $`\\mathrm{tr}(s_0s_1s_2)=0`$, force $`4\\mid d`$; for $`d=2m`$, $`m`$ odd, the involutions $`B_x\\mathrm{diag}(e_x)B_x^*`$ never satisfy the Clifford-type relations; so these relations for every quadruple of mutually unbiased bases of $`\\mathbb C^{10}`$ are equivalent to $`U_{10}`$.\n9. **Theorem 9** (two triples). No Gaussian Hadamard matrix of odd order $`m\\ge3`$ exists; for a conference matrix $`C`$ of order $`2m`$, $`m`$ odd, the sign involutions of $`\\mathbf 1`$ and $`(C+i\\mathbf 1)/\\sqrt{2m}`$ never anticommute; the chirp triple $`(\\mathbf 1,F_{10},C_{10})`$ carries pairwise anticommuting balanced involutions; a triple $`(\\mathbf 1,T_{10},K)`$ through the Paley–Turyn basis $`T_{10}`$ exists and carries none.\n10. **Theorem 10** (a fourth basis through $`(\\mathbf 1,T_{10})`$). Flat eigenvectors of the Paley matrix are flat to $`T_{10}`$; columns in opposite eigenspaces are never unbiased; the flatness equations read $`\\mathrm{Re}((3-i)p_j\\bar q_j)=0`$ in eigen coordinates; a unitary has at most two star-split columns; the set of flat vectors is not finite modulo phase.\n11. **Theorem 11** (the class $`\\mathbb Q(\\sqrt{-15})`$ at $`d=10`$). Every matrix unbiased to $`\\mathbf 1`$ with entries of $`\\sqrt{10}\\,H`$ in $`\\mathbb Q(\\sqrt{-15})`$ has $`\\sqrt{10}\\,qH`$ over $`\\mathbb Z[\\sqrt{-15}]`$ with $`5\\nmid q`$; no residue data of four frames modulo $`\\varpi^2`$, $`\\varpi=\\sqrt{-15}`$, exist (signs $`A_{ab}`$ over $`\\mathbb F_5`$ with $`A_{ab}^{\\mathsf T}A_{ac}=0`$ and $`A_{ab}^{\\mathsf T}B_{ac}-B_{ab}^{\\mathsf T}A_{ac}=-A_{bc}`$); so no three bases unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$ are pairwise unbiased.\n\n## How the proof works\n\nThe chirp law: $`n\\mapsto e^{\\pi i(n^2+2sn)/d}`$ has period $`d`$ for even $`d`$, so the square of the sum collapses to $`\\sum_te^{\\pi i(t^2+2st)/d}\\sum_le^{2\\pi itl/d}=d`$. The reduction multiplies a family by $`B_0^*`$. The parity laws read the Gram identities $`E_yE_y^*=d\\mathbf 1`$ and $`(E_x^*E_y)(E_y^*E_z)=d\\,E_x^*E_z`$ of the scaled matrices $`E=\\sqrt d\\,H`$ in $`\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)`$: since $`v_2(d)=1`$, every cross entry carries exactly one factor of a prime over $`2`$, and the two-step identity forces the product of two cross entries to carry two, contradicting the third pair. Over $`\\mathbb Z[i]`$ the map is $`a+bi\\mapsto(a+b)+b\\varepsilon`$; over $`\\mathbb Z[\\sqrt{-2}]`$ it is $`a+b\\sqrt{-2}\\mapsto a+b\\varepsilon`$. At inert or odd primes a norm equation $`x^2+3y^2=2mn^2`$ or $`x^2+2y^2=10n^2`$ has no solution by descent. In dimension ten, $`s_0s_1s_2`$ squares to $`-\\mathbf 1`$ and has trace $`0`$ under the fourth relation, which forces $`4\\mid d`$; the Paley–Turyn basis acts on the eigenvectors $`\\pm3`$ of the Paley matrix by unimodular scalars. At the place over $`5`$ of $`\\mathbb Q(\\sqrt{-15})`$ the uniformiser $`\\varpi=\\sqrt{-15}`$ gives $`\\mathbb Z[\\sqrt{-15}]/(\\varpi^2)\\cong\\mathbb F_5[\\varepsilon]/(\\varepsilon^2)`$ with $`\\bar\\varepsilon=-\\varepsilon`$; sign columns of length $`10`$ with zero product modulo $`5`$ are parallel or balanced, three pairwise balanced ones would need $`4\\mid10`$, and the classes of four frames cannot be distributed consistently.\n\n## Formal verification\n\nLean proves every numbered statement of the note; the table lists the main declarations, and [the formalization notes](lean/README.md) match all eleven numbered statements to their declarations.\n\n| Theorem | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1 | $`\\mathbf 1,F_{10},C_{10}`$ are three mutually unbiased bases of $`\\mathbb C^{10}`$ | [`MubTenMaximum/ChirpBasis.lean:176`](lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L176 \"MubTenMaximum.three_mem\") `three_mem` |\n| Theorem 1(a) | $`\\lvert\\sum_{k<10}e^{\\pi i(k^2+2sk)/10}\\rvert^2=10`$ for every $`s\\in\\mathbb Z`$ | [`MubTenMaximum/ChirpBasis.lean:106`](lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L106 \"MubTenMaximum.gauss_sq\") `gauss_sq` |\n| Theorem 1 | the same in $`\\mathbb C^{6}`$, with $`\\lvert\\sum_{k<6}e^{\\pi i(k^2+2sk)/6}\\rvert^2=6`$ | [`MubSixMaximum/ChirpBasis.lean:183`](lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L183 \"MubSixMaximum.three_mem\") `three_mem`, [`MubSixMaximum/ChirpBasis.lean:113`](lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L113 \"MubSixMaximum.gauss_sq6\") `gauss_sq6` |\n| Theorem 2(b) | $`4\\in S_d`$ iff three unitaries unbiased to $`\\mathbf 1`$ are pairwise unbiased (every $`d`$) | [`MubTenMaximum/Reduction.lean:47`](lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L47 \"MubTenMaximum.four_mem_iff\") `four_mem_iff` |\n| Theorem 2(c) | $`N(10)=3\\iff U_{10}`$; four bases give $`N(10)\\ne3`$ | [`MubTenMaximum/Reduction.lean:108`](lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L108 \"MubTenMaximum.statement_iff_U10\") `statement_iff_U10`, [`MubTenMaximum/Reduction.lean:113`](lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L113 \"MubTenMaximum.not_statement_of_four_mem\") `not_statement_of_four_mem` |\n| Theorem 2(c) | $`N(6)=3\\iff U_{6}`$; four bases give $`N(6)\\ne3`$ | [`MubSixMaximum/Reduction.lean:112`](lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L112 \"MubSixMaximum.statement_iff_U6\") `statement_iff_U6`, [`MubSixMaximum/Reduction.lean:117`](lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L117 \"MubSixMaximum.not_statement_of_four_mem\") `not_statement_of_four_mem` |\n| Theorem 3 | the two-step parity law over any commutative ring with an involution | [`MubSixMaximum/TwoAdicParity.lean:112`](lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L112 \"MubSixMaximum.parity_two_step\") `parity_two_step` |\n| Theorem 4(b) | no three Gaussian-rational bases unbiased to $`\\mathbf 1`$ are pairwise unbiased, $`d=2m`$, $`m`$ odd | [`MubSixMaximum/TwoAdicParity.lean:407`](lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L407 \"MubSixMaximum.no_three_gaussRational\") `no_three_gaussRational` |\n| Theorem 4(d) | no four MUBs of $`\\mathbb C^{2m}`$ with transitions in $`\\mathbb Q(i)/\\sqrt{2m}`$; $`d=10`$ | [`MubTenMaximum/TwoAdicParity.lean:560`](lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L560 \"MubTenMaximum.no_four_qi\") `no_four_qi`, [`MubTenMaximum/TwoAdicParity.lean:582`](lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L582 \"MubTenMaximum.no_four_qi_ten\") `no_four_qi_ten` |\n| Theorem 5 | the ramified parity law; the class $`\\mathbb Q(\\sqrt{-2})`$ for every $`d=2m`$, $`m`$ odd | [`MubSixMaximum/RamifiedParity.lean:42`](lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L42 \"MubSixMaximum.parity_no_three\") `parity_no_three`, [`MubSixMaximum/RamifiedParity.lean:414`](lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L414 \"MubSixMaximum.no_three_sqrtNegTwo\") `no_three_sqrtNegTwo` |\n| Theorem 6(b) | no unbiased pair with entries in $`\\mathbb Q(\\sqrt{-3})/\\sqrt d`$, $`d=2m`$, $`m`$ odd | [`MubSixMaximum/RamifiedParity.lean:620`](lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L620 \"MubSixMaximum.no_pair_sqrtNegThree\") `no_pair_sqrtNegThree` |\n| Theorem 6(c) | no unbiased pair with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{10}`$ | [`MubTenMaximum/FiveAndSplit.lean:102`](lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L102 \"MubTenMaximum.no_pair_sqrtNegTwo_ten\") `no_pair_sqrtNegTwo_ten` |\n| Lemma 7 | residue laws: $`2\\,\\mathrm{rank}\\,E\\le n`$; $`\\mathrm{rank}\\,\\psi(E)+\\mathrm{rank}\\,\\psi(E^*)\\le n`$ | [`MubSixMaximum/ResidueRank.lean:58`](lean/MubSixMaximum/MubSixMaximum/ResidueRank.lean#L58 \"MubSixMaximum.two_mul_rank_le_of_mul_map_transpose\") `two_mul_rank_le_of_mul_map_transpose`, [`MubTenMaximum/FiveAndSplit.lean:149`](lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L149 \"MubTenMaximum.split_rank\") `split_rank` |\n| Theorem 8(c) | the sign relations of a fourth basis are equivalent to $`U_{10}`$ | [`MubTenMaximum/Central.lean:210`](lean/MubTenMaximum/MubTenMaximum/Central.lean#L210 \"MubTenMaximum.kPrime_ten_iff_U10\") `kPrime_ten_iff_U10` |\n| Theorem 9(e) | a triple through $`(\\mathbf 1,T_{10})`$ on which no balanced signs anticommute | [`MubTenMaximum/EtTriple.lean:208`](lean/MubTenMaximum/MubTenMaximum/EtTriple.lean#L208 \"MubTenMaximum.et_not_aRel\") `et_not_aRel` |\n| Theorem 10(d) | the flatness equations through $`(\\mathbf 1,T_{10})`$ in eigen coordinates | [`MubTenMaximum/EtSplit.lean:58`](lean/MubTenMaximum/MubTenMaximum/EtSplit.lean#L58 \"MubTenMaximum.flatPair_split_iff\") `flatPair_split_iff` |\n| Theorem 10(e) | at most two star-split columns | [`MubTenMaximum/EtStarSplit.lean:621`](lean/MubTenMaximum/MubTenMaximum/EtStarSplit.lean#L621 \"MubTenMaximum.starSplit_columns_card\") `starSplit_columns_card` |\n| Theorem 11 | no three bases unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$ are pairwise unbiased; the five-adic frame law; the descent at $`5`$ | [`MubTenMaximum/SqrtNegFifteenFrames.lean:322`](lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteenFrames.lean#L322 \"MubTenMaximum.FiveAdic.U10_sqrtNegFifteen\") `U10_sqrtNegFifteen`, [`MubTenMaximum/FiveAdicFrames.lean:460`](lean/MubTenMaximum/MubTenMaximum/FiveAdicFrames.lean#L460 \"MubTenMaximum.FiveAdic.no_four_frames_mod_five\") `no_four_frames_mod_five`, [`MubTenMaximum/SqrtNegFifteen.lean:266`](lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteen.lean#L266 \"MubTenMaximum.FiveAdic.integral_of_embEntries\") `integral_of_embEntries` |\n\nEvery declaration depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The two Lake projects depend on Lean 4 and Mathlib only; no third-party code is copied or adapted. We read the documentation of item 266 of the openai/math repository, a Lean formalization for dimension six whose theorem bounds every family in its model by five members, and the README of the repository [JoeyT1994/NoFourMUBS](https://github.com/JoeyT1994/NoFourMUBS) of M. Cárdenes Wuttig and J. Tindall (MIT License), a computer-assisted proof of $`N(6)=3`$ whose last step is a Lean theorem that a certified atlas of balls excludes four bases; nothing of either is used.\n\nOutside Lean, argued in the note: the reading of Theorem 5(a) at a prime over $`2`$ with ramification index $`2`$ and residue degree $`1`$; the remark that at $`d=6`$ the Gaussian class has no unbiased pair ($`x^2+y^2\\not\\equiv6\\pmod 8`$); the reading of Lemma 7 at the primes over $`2`$; and the arithmetic of $`\\mathbb Q(\\zeta_{15})`$ in Section 7 of the note. Cited from their abstracts: Best and Kharaghani, \"Unbiased complex Hadamard matrices and bases\", Cryptogr. Commun. 2 (2010); Cárdenes Wuttig and Tindall, arXiv:2611.06917; Aschbacher, Childs and Wocjan (2007). Cited, not read: Klappenecker and Rötteler, \"Constructions of mutually unbiased bases\" (Finite Fields and Applications, Springer LNCS, 2004); Wootters and Fields (Ann. Physics 191 (1989)) on complete sets in prime-power dimensions, Paley's conference matrices (J. Math. Phys. 12 (1933)), Turyn's complex Hadamard matrices (1970), and the computer-assisted proofs of $`N(6)=3`$ cited by Yang, Liu, Li and Deng.\n\n[Guide](GUIDE.pdf) · [Research note](mub-ten-six-parity-classes.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nEach of the two Lake projects builds on its own with the pinned Lean 4.33.1 toolchain and dependency manifest. With Git and Elan installed, from this directory:\n\n```sh\ncd lean/MubTenMaximum && lake exe cache get && lake build && cd ../..\ncd lean/MubSixMaximum && lake exe cache get && lake build && cd ../..\n```"
+    },
+    "Our contribution": {
+      "level": 2,
+      "line": 5,
+      "chars": 3509,
+      "text": "The theorems proved here, with their Lean names:\n\n- the two-step parity law at the prime $`2`$, over any commutative ring with an involution and an invariant map onto $`\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)`$ (`parity_two_step`), and its ramified form (`parity_no_three`);\n- for every odd $`m`$, no three Gaussian-rational matrices unbiased to the identity are pairwise unbiased, so no four mutually unbiased bases of $`\\mathbb C^{2m}`$ have transitions in $`\\mathbb Q(i)/\\sqrt{2m}`$ (`no_three_gaussRational`, `no_four_qi`, at $`d=10`$ `no_four_qi_ten`);\n- for every odd $`m`$, no three bases unbiased to the identity with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{2m}`$ are pairwise unbiased (`no_three_sqrtNegTwo`);\n- for every odd $`m`$, no two matrices with entries in $`\\mathbb Q(\\sqrt{-3})/\\sqrt{2m}`$ are unbiased, and at $`d=10`$ none with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{10}`$ (`no_pair_sqrtNegThree`, `no_pair_sqrtNegTwo_ten`);\n- in $`\\mathbb C^{10}`$, the Clifford-type sign relations of every fourth basis are equivalent to $`U_{10}`$ (`kPrime_ten_iff_U10`);\n- in $`\\mathbb C^{10}`$, a triple through the Paley–Turyn basis $`T_{10}`$ carries no anticommuting balanced sign involutions, while the chirp triple carries them (`et_not_aRel`, `aRel_chirp_witness`);\n- in $`\\mathbb C^{10}`$, a fourth basis through $`(\\mathbf 1,T_{10})`$ obeys the flatness equations $`\\mathrm{Re}((3-i)p_j\\bar q_j)=0`$, has at most two star-split columns, and its flat vectors are not isolated modulo phase (`flatPair_split_iff`, `starSplit_columns_card`, `vPlus_not_isolated`);\n- in $`\\mathbb C^{10}`$, a five-adic frame law at the ramified place over $`5`$ of $`\\mathbb Q(\\sqrt{-15})`$, with the $`5`$-integrality descent, shows that no three bases unbiased to the identity with entries in $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$ are pairwise unbiased (`U10_sqrtNegFifteen`, `no_four_frames_mod_five`, `integral_of_embEntries`).\n\nProved again, with credit: for odd $`n`$, at most two mutually unbiased complex Hadamard matrices of order $`2n`$ with entries $`\\pm1,\\pm i`$ exist (Best and Kharaghani, Cryptogr. Commun. 2 (2010) 199–209, [arXiv:1209.4315](https://arxiv.org/abs/1209.4315); Sec. 9.2 of the review); it is the case of entries $`\\pm1,\\pm i`$ of `no_three_gaussRational`. The lower bound $`N(d)\\ge3`$ (`three_mem`) is Thm. 6.1 of the review, due to Klappenecker and Rötteler (2004); the reduction $`N(d)=3\\iff U_d`$ (`statement_iff_U10`) is standard; the residue rank laws of Lemma 7 (`two_mul_rank_le_of_mul_map_transpose`, `split_rank`) are instances of Sylvester's rank inequality; that no complex Hadamard matrix of odd order $`m\\ge3`$ has entries $`\\pm1,\\pm i`$ (`no_odd_gaussian_hadamard`, Turyn 1970) and that four pairwise anticommuting involutions force $`4\\mid d`$ (`four_dvd_of_anticomm_sq`) are classical. At $`d=6`$ every class statement on four bases is a case of $`N(6)=3`$, claimed in 2026 with computer-assisted proofs, among them the classification of all mutually unbiased triples of $`\\mathbb C^6`$ by Cárdenes Wuttig and Tindall ([arXiv:2611.06917](https://arxiv.org/abs/2611.06917); repository [JoeyT1994/NoFourMUBS](https://github.com/JoeyT1994/NoFourMUBS)). A neighbouring class bound: mutually unbiased bases from nice error bases number at most $`1`$ plus the smallest prime power dividing $`d`$ (Aschbacher, Childs and Wocjan, J. Algebraic Combin. 25 (2007), [arXiv:quant-ph/0412066](https://arxiv.org/abs/quant-ph/0412066)). Our Lean proofs are independent of these works."
+    },
+    "Result": {
+      "level": 2,
+      "line": 20,
+      "chars": 4373,
+      "text": "Two unitary matrices $`U,V`$ of order $`d`$ are mutually unbiased if $`\\lvert(U^*V)_{ij}\\rvert^2=1/d`$ for all $`i,j`$; $`S_d`$ is the set of $`m`$ for which $`m`$ pairwise unbiased unitaries of order $`d`$ exist and $`N(d)=\\max S_d`$; $`H`$ is unbiased to $`\\mathbf 1`$ if $`\\lvert H_{ab}\\rvert^2=1/d`$; $`U_d`$: no three unitaries $`H_1,H_2,H_3`$, each unbiased to $`\\mathbf 1`$, are pairwise unbiased.\n\n1. **Theorem 1.** For $`d\\in\\{6,10\\}`$, $`e(t)=e^{\\pi it/d}`$ and $`C_d=\\mathrm{diag}(e(k^2))F_d`$: $`\\lvert\\sum_{k=0}^{d-1}e(k^2+2sk)\\rvert^2=d`$ for every integer $`s`$, and $`\\mathbf 1,F_d,C_d`$ are pairwise unbiased; so $`3\\in S_d`$.\n2. **Theorem 2.** Every family of mutually unbiased bases can be moved to one containing $`\\mathbf 1`$; $`4\\in S_d`$ iff $`U_d`$ fails; for $`d\\in\\{6,10\\}`$, $`N(d)=3\\iff U_d`$.\n3. **Theorem 3** (two-step parity law). Over a commutative ring with an involution and an invariant ring map $`\\psi`$ to $`\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)`$, matrices with entries of odd image satisfying $`E_yY_{yz}=\\kappa E_z`$ and $`Y_{xy}E_y^*=\\kappa E_x^*`$, $`\\psi(\\kappa)=\\varepsilon`$, have $`\\psi(Y_{xy}Y_{yz})=0`$.\n4. **Theorem 4** (the Gaussian class). For $`d=2m`$, $`m`$ odd: no three matrices unbiased to $`\\mathbf 1`$ with $`L\\sqrt d H\\in M_d(\\mathbb Z[i])`$, $`L`$ odd, are pairwise unbiased; every matrix unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(i)/\\sqrt d`$ has such an $`L`$; and no four mutually unbiased bases have all transitions $`\\sqrt d B_0^*B_i`$ in $`\\mathbb Q(i)`$.\n5. **Theorem 5** (ramified parity law). The same three-basis exclusion for any cancellable $`\\pi`$ with $`\\psi(\\pi)=\\varepsilon`$; for $`d=2m`$, $`m`$ odd, no three bases unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt d`$ are pairwise unbiased.\n6. **Theorem 6** (pair laws). $`XX^*\\ne c`$ when an invariant valuation of $`c`$ is odd; $`X^2+3Y^2\\ne2mN^2`$ ($`m`$ odd, $`N>0`$), so no two matrices with entries in $`\\mathbb Q(\\sqrt{-3})/\\sqrt{2m}`$ are unbiased (every Butson matrix over the sixth roots of unity, $`F_6`$ among them); $`X^2+2Y^2\\ne puN^2`$ when $`-2`$ is not a square modulo $`p\\nmid u`$, so no two matrices with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{10}`$ are unbiased.\n7. **Lemma 7** (residue laws). $`E(E^\\sigma)^{\\mathsf T}=0`$ over a field gives $`2\\,\\mathrm{rank}\\,E\\le n`$; for a ring map $`\\psi`$ to a field with $`\\psi(c)=0`$ and $`EE^*=c\\mathbf 1`$, $`\\mathrm{rank}\\,\\psi(E)+\\mathrm{rank}\\,\\psi(E^*)\\le n`$, consecutive cross Grams have residues with product $`0`$, and their supports are complementary.\n8. **Theorem 8** (sign relations). Four pairwise anticommuting involutions of $`\\mathbb C^d`$, or three with $`\\mathrm{tr}(s_0s_1s_2)=0`$, force $`4\\mid d`$; for $`d=2m`$, $`m`$ odd, the involutions $`B_x\\mathrm{diag}(e_x)B_x^*`$ never satisfy the Clifford-type relations; so these relations for every quadruple of mutually unbiased bases of $`\\mathbb C^{10}`$ are equivalent to $`U_{10}`$.\n9. **Theorem 9** (two triples). No Gaussian Hadamard matrix of odd order $`m\\ge3`$ exists; for a conference matrix $`C`$ of order $`2m`$, $`m`$ odd, the sign involutions of $`\\mathbf 1`$ and $`(C+i\\mathbf 1)/\\sqrt{2m}`$ never anticommute; the chirp triple $`(\\mathbf 1,F_{10},C_{10})`$ carries pairwise anticommuting balanced involutions; a triple $`(\\mathbf 1,T_{10},K)`$ through the Paley–Turyn basis $`T_{10}`$ exists and carries none.\n10. **Theorem 10** (a fourth basis through $`(\\mathbf 1,T_{10})`$). Flat eigenvectors of the Paley matrix are flat to $`T_{10}`$; columns in opposite eigenspaces are never unbiased; the flatness equations read $`\\mathrm{Re}((3-i)p_j\\bar q_j)=0`$ in eigen coordinates; a unitary has at most two star-split columns; the set of flat vectors is not finite modulo phase.\n11. **Theorem 11** (the class $`\\mathbb Q(\\sqrt{-15})`$ at $`d=10`$). Every matrix unbiased to $`\\mathbf 1`$ with entries of $`\\sqrt{10}\\,H`$ in $`\\mathbb Q(\\sqrt{-15})`$ has $`\\sqrt{10}\\,qH`$ over $`\\mathbb Z[\\sqrt{-15}]`$ with $`5\\nmid q`$; no residue data of four frames modulo $`\\varpi^2`$, $`\\varpi=\\sqrt{-15}`$, exist (signs $`A_{ab}`$ over $`\\mathbb F_5`$ with $`A_{ab}^{\\mathsf T}A_{ac}=0`$ and $`A_{ab}^{\\mathsf T}B_{ac}-B_{ab}^{\\mathsf T}A_{ac}=-A_{bc}`$); so no three bases unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$ are pairwise unbiased."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 36,
+      "chars": 1521,
+      "text": "The chirp law: $`n\\mapsto e^{\\pi i(n^2+2sn)/d}`$ has period $`d`$ for even $`d`$, so the square of the sum collapses to $`\\sum_te^{\\pi i(t^2+2st)/d}\\sum_le^{2\\pi itl/d}=d`$. The reduction multiplies a family by $`B_0^*`$. The parity laws read the Gram identities $`E_yE_y^*=d\\mathbf 1`$ and $`(E_x^*E_y)(E_y^*E_z)=d\\,E_x^*E_z`$ of the scaled matrices $`E=\\sqrt d\\,H`$ in $`\\mathbb F_2[\\varepsilon]/(\\varepsilon^2)`$: since $`v_2(d)=1`$, every cross entry carries exactly one factor of a prime over $`2`$, and the two-step identity forces the product of two cross entries to carry two, contradicting the third pair. Over $`\\mathbb Z[i]`$ the map is $`a+bi\\mapsto(a+b)+b\\varepsilon`$; over $`\\mathbb Z[\\sqrt{-2}]`$ it is $`a+b\\sqrt{-2}\\mapsto a+b\\varepsilon`$. At inert or odd primes a norm equation $`x^2+3y^2=2mn^2`$ or $`x^2+2y^2=10n^2`$ has no solution by descent. In dimension ten, $`s_0s_1s_2`$ squares to $`-\\mathbf 1`$ and has trace $`0`$ under the fourth relation, which forces $`4\\mid d`$; the Paley–Turyn basis acts on the eigenvectors $`\\pm3`$ of the Paley matrix by unimodular scalars. At the place over $`5`$ of $`\\mathbb Q(\\sqrt{-15})`$ the uniformiser $`\\varpi=\\sqrt{-15}`$ gives $`\\mathbb Z[\\sqrt{-15}]/(\\varpi^2)\\cong\\mathbb F_5[\\varepsilon]/(\\varepsilon^2)`$ with $`\\bar\\varepsilon=-\\varepsilon`$; sign columns of length $`10`$ with zero product modulo $`5`$ are parallel or balanced, three pairwise balanced ones would need $`4\\mid10`$, and the classes of four frames cannot be distributed consistently."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 40,
+      "chars": 7809,
+      "text": "Lean proves every numbered statement of the note; the table lists the main declarations, and [the formalization notes](lean/README.md) match all eleven numbered statements to their declarations.\n\n| Theorem | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1 | $`\\mathbf 1,F_{10},C_{10}`$ are three mutually unbiased bases of $`\\mathbb C^{10}`$ | [`MubTenMaximum/ChirpBasis.lean:176`](lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L176 \"MubTenMaximum.three_mem\") `three_mem` |\n| Theorem 1(a) | $`\\lvert\\sum_{k<10}e^{\\pi i(k^2+2sk)/10}\\rvert^2=10`$ for every $`s\\in\\mathbb Z`$ | [`MubTenMaximum/ChirpBasis.lean:106`](lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L106 \"MubTenMaximum.gauss_sq\") `gauss_sq` |\n| Theorem 1 | the same in $`\\mathbb C^{6}`$, with $`\\lvert\\sum_{k<6}e^{\\pi i(k^2+2sk)/6}\\rvert^2=6`$ | [`MubSixMaximum/ChirpBasis.lean:183`](lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L183 \"MubSixMaximum.three_mem\") `three_mem`, [`MubSixMaximum/ChirpBasis.lean:113`](lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L113 \"MubSixMaximum.gauss_sq6\") `gauss_sq6` |\n| Theorem 2(b) | $`4\\in S_d`$ iff three unitaries unbiased to $`\\mathbf 1`$ are pairwise unbiased (every $`d`$) | [`MubTenMaximum/Reduction.lean:47`](lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L47 \"MubTenMaximum.four_mem_iff\") `four_mem_iff` |\n| Theorem 2(c) | $`N(10)=3\\iff U_{10}`$; four bases give $`N(10)\\ne3`$ | [`MubTenMaximum/Reduction.lean:108`](lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L108 \"MubTenMaximum.statement_iff_U10\") `statement_iff_U10`, [`MubTenMaximum/Reduction.lean:113`](lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L113 \"MubTenMaximum.not_statement_of_four_mem\") `not_statement_of_four_mem` |\n| Theorem 2(c) | $`N(6)=3\\iff U_{6}`$; four bases give $`N(6)\\ne3`$ | [`MubSixMaximum/Reduction.lean:112`](lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L112 \"MubSixMaximum.statement_iff_U6\") `statement_iff_U6`, [`MubSixMaximum/Reduction.lean:117`](lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L117 \"MubSixMaximum.not_statement_of_four_mem\") `not_statement_of_four_mem` |\n| Theorem 3 | the two-step parity law over any commutative ring with an involution | [`MubSixMaximum/TwoAdicParity.lean:112`](lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L112 \"MubSixMaximum.parity_two_step\") `parity_two_step` |\n| Theorem 4(b) | no three Gaussian-rational bases unbiased to $`\\mathbf 1`$ are pairwise unbiased, $`d=2m`$, $`m`$ odd | [`MubSixMaximum/TwoAdicParity.lean:407`](lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L407 \"MubSixMaximum.no_three_gaussRational\") `no_three_gaussRational` |\n| Theorem 4(d) | no four MUBs of $`\\mathbb C^{2m}`$ with transitions in $`\\mathbb Q(i)/\\sqrt{2m}`$; $`d=10`$ | [`MubTenMaximum/TwoAdicParity.lean:560`](lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L560 \"MubTenMaximum.no_four_qi\") `no_four_qi`, [`MubTenMaximum/TwoAdicParity.lean:582`](lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L582 \"MubTenMaximum.no_four_qi_ten\") `no_four_qi_ten` |\n| Theorem 5 | the ramified parity law; the class $`\\mathbb Q(\\sqrt{-2})`$ for every $`d=2m`$, $`m`$ odd | [`MubSixMaximum/RamifiedParity.lean:42`](lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L42 \"MubSixMaximum.parity_no_three\") `parity_no_three`, [`MubSixMaximum/RamifiedParity.lean:414`](lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L414 \"MubSixMaximum.no_three_sqrtNegTwo\") `no_three_sqrtNegTwo` |\n| Theorem 6(b) | no unbiased pair with entries in $`\\mathbb Q(\\sqrt{-3})/\\sqrt d`$, $`d=2m`$, $`m`$ odd | [`MubSixMaximum/RamifiedParity.lean:620`](lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L620 \"MubSixMaximum.no_pair_sqrtNegThree\") `no_pair_sqrtNegThree` |\n| Theorem 6(c) | no unbiased pair with entries in $`\\mathbb Q(\\sqrt{-2})/\\sqrt{10}`$ | [`MubTenMaximum/FiveAndSplit.lean:102`](lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L102 \"MubTenMaximum.no_pair_sqrtNegTwo_ten\") `no_pair_sqrtNegTwo_ten` |\n| Lemma 7 | residue laws: $`2\\,\\mathrm{rank}\\,E\\le n`$; $`\\mathrm{rank}\\,\\psi(E)+\\mathrm{rank}\\,\\psi(E^*)\\le n`$ | [`MubSixMaximum/ResidueRank.lean:58`](lean/MubSixMaximum/MubSixMaximum/ResidueRank.lean#L58 \"MubSixMaximum.two_mul_rank_le_of_mul_map_transpose\") `two_mul_rank_le_of_mul_map_transpose`, [`MubTenMaximum/FiveAndSplit.lean:149`](lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L149 \"MubTenMaximum.split_rank\") `split_rank` |\n| Theorem 8(c) | the sign relations of a fourth basis are equivalent to $`U_{10}`$ | [`MubTenMaximum/Central.lean:210`](lean/MubTenMaximum/MubTenMaximum/Central.lean#L210 \"MubTenMaximum.kPrime_ten_iff_U10\") `kPrime_ten_iff_U10` |\n| Theorem 9(e) | a triple through $`(\\mathbf 1,T_{10})`$ on which no balanced signs anticommute | [`MubTenMaximum/EtTriple.lean:208`](lean/MubTenMaximum/MubTenMaximum/EtTriple.lean#L208 \"MubTenMaximum.et_not_aRel\") `et_not_aRel` |\n| Theorem 10(d) | the flatness equations through $`(\\mathbf 1,T_{10})`$ in eigen coordinates | [`MubTenMaximum/EtSplit.lean:58`](lean/MubTenMaximum/MubTenMaximum/EtSplit.lean#L58 \"MubTenMaximum.flatPair_split_iff\") `flatPair_split_iff` |\n| Theorem 10(e) | at most two star-split columns | [`MubTenMaximum/EtStarSplit.lean:621`](lean/MubTenMaximum/MubTenMaximum/EtStarSplit.lean#L621 \"MubTenMaximum.starSplit_columns_card\") `starSplit_columns_card` |\n| Theorem 11 | no three bases unbiased to $`\\mathbf 1`$ with entries in $`\\mathbb Q(\\sqrt{-15})/\\sqrt{10}`$ are pairwise unbiased; the five-adic frame law; the descent at $`5`$ | [`MubTenMaximum/SqrtNegFifteenFrames.lean:322`](lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteenFrames.lean#L322 \"MubTenMaximum.FiveAdic.U10_sqrtNegFifteen\") `U10_sqrtNegFifteen`, [`MubTenMaximum/FiveAdicFrames.lean:460`](lean/MubTenMaximum/MubTenMaximum/FiveAdicFrames.lean#L460 \"MubTenMaximum.FiveAdic.no_four_frames_mod_five\") `no_four_frames_mod_five`, [`MubTenMaximum/SqrtNegFifteen.lean:266`](lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteen.lean#L266 \"MubTenMaximum.FiveAdic.integral_of_embEntries\") `integral_of_embEntries` |\n\nEvery declaration depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The two Lake projects depend on Lean 4 and Mathlib only; no third-party code is copied or adapted. We read the documentation of item 266 of the openai/math repository, a Lean formalization for dimension six whose theorem bounds every family in its model by five members, and the README of the repository [JoeyT1994/NoFourMUBS](https://github.com/JoeyT1994/NoFourMUBS) of M. Cárdenes Wuttig and J. Tindall (MIT License), a computer-assisted proof of $`N(6)=3`$ whose last step is a Lean theorem that a certified atlas of balls excludes four bases; nothing of either is used.\n\nOutside Lean, argued in the note: the reading of Theorem 5(a) at a prime over $`2`$ with ramification index $`2`$ and residue degree $`1`$; the remark that at $`d=6`$ the Gaussian class has no unbiased pair ($`x^2+y^2\\not\\equiv6\\pmod 8`$); the reading of Lemma 7 at the primes over $`2`$; and the arithmetic of $`\\mathbb Q(\\zeta_{15})`$ in Section 7 of the note. Cited from their abstracts: Best and Kharaghani, \"Unbiased complex Hadamard matrices and bases\", Cryptogr. Commun. 2 (2010); Cárdenes Wuttig and Tindall, arXiv:2611.06917; Aschbacher, Childs and Wocjan (2007). Cited, not read: Klappenecker and Rötteler, \"Constructions of mutually unbiased bases\" (Finite Fields and Applications, Springer LNCS, 2004); Wootters and Fields (Ann. Physics 191 (1989)) on complete sets in prime-power dimensions, Paley's conference matrices (J. Math. Phys. 12 (1933)), Turyn's complex Hadamard matrices (1970), and the computer-assisted proofs of $`N(6)=3`$ cited by Yang, Liu, Li and Deng.\n\n[Guide](GUIDE.pdf) · [Research note](mub-ten-six-parity-classes.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 71,
+      "chars": 311,
+      "text": "Each of the two Lake projects builds on its own with the pinned Lean 4.33.1 toolchain and dependency manifest. With Git and Elan installed, from this directory:\n\n```sh\ncd lean/MubTenMaximum && lake exe cache get && lake build && cd ../..\ncd lean/MubSixMaximum && lake exe cache get && lake build && cd ../..\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "arXiv:2410.23997v2",
+      "target": "https://arxiv.org/abs/2410.23997v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "arXiv:2611.21188v2, Sec. 1",
+      "target": "https://arxiv.org/abs/2611.21188v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "arXiv:1209.4315",
+      "target": "https://arxiv.org/abs/1209.4315",
+      "kind": "arxiv",
+      "line": 18
+    },
+    {
+      "text": "arXiv:2611.06917",
+      "target": "https://arxiv.org/abs/2611.06917",
+      "kind": "arxiv",
+      "line": 18
+    },
+    {
+      "text": "JoeyT1994/NoFourMUBS",
+      "target": "https://github.com/JoeyT1994/NoFourMUBS",
+      "kind": "url",
+      "line": 18
+    },
+    {
+      "text": "arXiv:quant-ph/0412066",
+      "target": "https://arxiv.org/abs/quant-ph/0412066",
+      "kind": "arxiv",
+      "line": 18
+    },
+    {
+      "text": "the formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 42
+    },
+    {
+      "text": "`MubTenMaximum/ChirpBasis.lean:176`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L176",
+      "kind": "declaration",
+      "line": 46
+    },
+    {
+      "text": "`MubTenMaximum/ChirpBasis.lean:106`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L106",
+      "kind": "declaration",
+      "line": 47
+    },
+    {
+      "text": "`MubSixMaximum/ChirpBasis.lean:183`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L183",
+      "kind": "declaration",
+      "line": 48
+    },
+    {
+      "text": "`MubSixMaximum/ChirpBasis.lean:113`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L113",
+      "kind": "declaration",
+      "line": 48
+    },
+    {
+      "text": "`MubTenMaximum/Reduction.lean:47`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L47",
+      "kind": "declaration",
+      "line": 49
+    },
+    {
+      "text": "`MubTenMaximum/Reduction.lean:108`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L108",
+      "kind": "declaration",
+      "line": 50
+    },
+    {
+      "text": "`MubTenMaximum/Reduction.lean:113`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L113",
+      "kind": "declaration",
+      "line": 50
+    },
+    {
+      "text": "`MubSixMaximum/Reduction.lean:112`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L112",
+      "kind": "declaration",
+      "line": 51
+    },
+    {
+      "text": "`MubSixMaximum/Reduction.lean:117`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L117",
+      "kind": "declaration",
+      "line": 51
+    },
+    {
+      "text": "`MubSixMaximum/TwoAdicParity.lean:112`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L112",
+      "kind": "declaration",
+      "line": 52
+    },
+    {
+      "text": "`MubSixMaximum/TwoAdicParity.lean:407`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L407",
+      "kind": "declaration",
+      "line": 53
+    },
+    {
+      "text": "`MubTenMaximum/TwoAdicParity.lean:560`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L560",
+      "kind": "declaration",
+      "line": 54
+    },
+    {
+      "text": "`MubTenMaximum/TwoAdicParity.lean:582`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L582",
+      "kind": "declaration",
+      "line": 54
+    },
+    {
+      "text": "`MubSixMaximum/RamifiedParity.lean:42`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L42",
+      "kind": "declaration",
+      "line": 55
+    },
+    {
+      "text": "`MubSixMaximum/RamifiedParity.lean:414`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L414",
+      "kind": "declaration",
+      "line": 55
+    },
+    {
+      "text": "`MubSixMaximum/RamifiedParity.lean:620`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L620",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`MubTenMaximum/FiveAndSplit.lean:102`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L102",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`MubSixMaximum/ResidueRank.lean:58`",
+      "target": "lean/MubSixMaximum/MubSixMaximum/ResidueRank.lean#L58",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`MubTenMaximum/FiveAndSplit.lean:149`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L149",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`MubTenMaximum/Central.lean:210`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/Central.lean#L210",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`MubTenMaximum/EtTriple.lean:208`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/EtTriple.lean#L208",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`MubTenMaximum/EtSplit.lean:58`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/EtSplit.lean#L58",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`MubTenMaximum/EtStarSplit.lean:621`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/EtStarSplit.lean#L621",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`MubTenMaximum/SqrtNegFifteenFrames.lean:322`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteenFrames.lean#L322",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`MubTenMaximum/FiveAdicFrames.lean:460`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/FiveAdicFrames.lean#L460",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`MubTenMaximum/SqrtNegFifteen.lean:266`",
+      "target": "lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteen.lean#L266",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "JoeyT1994/NoFourMUBS",
+      "target": "https://github.com/JoeyT1994/NoFourMUBS",
+      "kind": "url",
+      "line": 65
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 69
+    },
+    {
+      "text": "Research note",
+      "target": "mub-ten-six-parity-classes.pdf",
+      "kind": "pdf",
+      "line": 69
+    },
+    {
+      "text": "Lean projects",
+      "target": "lean/",
+      "kind": "url",
+      "line": 69
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 69
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "`MubTenMaximum/ChirpBasis.lean:176`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean",
+      "line": 176,
+      "symbol": "MubTenMaximum.three_mem",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/ChirpBasis.lean:106`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean",
+      "line": 106,
+      "symbol": "MubTenMaximum.gauss_sq",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/ChirpBasis.lean:183`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean",
+      "line": 183,
+      "symbol": "MubSixMaximum.three_mem",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/ChirpBasis.lean:113`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean",
+      "line": 113,
+      "symbol": "MubSixMaximum.gauss_sq6",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/Reduction.lean:47`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+      "line": 47,
+      "symbol": "MubTenMaximum.four_mem_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/Reduction.lean:108`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+      "line": 108,
+      "symbol": "MubTenMaximum.statement_iff_U10",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/Reduction.lean:113`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+      "line": 113,
+      "symbol": "MubTenMaximum.not_statement_of_four_mem",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/Reduction.lean:112`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/Reduction.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/Reduction.lean",
+      "line": 112,
+      "symbol": "MubSixMaximum.statement_iff_U6",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/Reduction.lean:117`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/Reduction.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/Reduction.lean",
+      "line": 117,
+      "symbol": "MubSixMaximum.not_statement_of_four_mem",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/TwoAdicParity.lean:112`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean",
+      "line": 112,
+      "symbol": "MubSixMaximum.parity_two_step",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/TwoAdicParity.lean:407`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean",
+      "line": 407,
+      "symbol": "MubSixMaximum.no_three_gaussRational",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/TwoAdicParity.lean:560`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean",
+      "line": 560,
+      "symbol": "MubTenMaximum.no_four_qi",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/TwoAdicParity.lean:582`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean",
+      "line": 582,
+      "symbol": "MubTenMaximum.no_four_qi_ten",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/RamifiedParity.lean:42`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+      "line": 42,
+      "symbol": "MubSixMaximum.parity_no_three",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/RamifiedParity.lean:414`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+      "line": 414,
+      "symbol": "MubSixMaximum.no_three_sqrtNegTwo",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/RamifiedParity.lean:620`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+      "line": 620,
+      "symbol": "MubSixMaximum.no_pair_sqrtNegThree",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/FiveAndSplit.lean:102`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean",
+      "line": 102,
+      "symbol": "MubTenMaximum.no_pair_sqrtNegTwo_ten",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubSixMaximum/ResidueRank.lean:58`",
+      "path": "lean/MubSixMaximum/MubSixMaximum/ResidueRank.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/ResidueRank.lean",
+      "line": 58,
+      "symbol": "MubSixMaximum.two_mul_rank_le_of_mul_map_transpose",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/FiveAndSplit.lean:149`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean",
+      "line": 149,
+      "symbol": "MubTenMaximum.split_rank",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/Central.lean:210`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/Central.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Central.lean",
+      "line": 210,
+      "symbol": "MubTenMaximum.kPrime_ten_iff_U10",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/EtTriple.lean:208`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/EtTriple.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtTriple.lean",
+      "line": 208,
+      "symbol": "MubTenMaximum.et_not_aRel",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/EtSplit.lean:58`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/EtSplit.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtSplit.lean",
+      "line": 58,
+      "symbol": "MubTenMaximum.flatPair_split_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/EtStarSplit.lean:621`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/EtStarSplit.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtStarSplit.lean",
+      "line": 621,
+      "symbol": "MubTenMaximum.starSplit_columns_card",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/SqrtNegFifteenFrames.lean:322`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteenFrames.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteenFrames.lean",
+      "line": 322,
+      "symbol": "MubTenMaximum.FiveAdic.U10_sqrtNegFifteen",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/FiveAdicFrames.lean:460`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/FiveAdicFrames.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/FiveAdicFrames.lean",
+      "line": 460,
+      "symbol": "MubTenMaximum.FiveAdic.no_four_frames_mod_five",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`MubTenMaximum/SqrtNegFifteen.lean:266`",
+      "path": "lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteen.lean",
+      "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteen.lean",
+      "line": 266,
+      "symbol": "MubTenMaximum.FiveAdic.integral_of_embEntries",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 5,
+      "url": 6
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2410.23997v2",
+        "base": "2410.23997",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "2611.21188v2",
+        "base": "2611.21188",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "1209.4315",
+        "base": "1209.4315",
+        "version": null,
+        "line": 18
+      },
+      {
+        "value": "2611.06917",
+        "base": "2611.06917",
+        "version": null,
+        "line": 18
+      },
+      {
+        "value": "quant-ph/0412066",
+        "base": "quant-ph/0412066",
+        "version": null,
+        "line": 18
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2410.23997v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2611.21188v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/1209.4315",
+        "kind": "arxiv",
+        "line": 18
+      },
+      {
+        "value": "https://arxiv.org/abs/2611.06917",
+        "kind": "arxiv",
+        "line": 18
+      },
+      {
+        "value": "https://arxiv.org/abs/quant-ph/0412066",
+        "kind": "arxiv",
+        "line": 18
+      },
+      {
+        "value": "https://github.com/JoeyT1994/NoFourMUBS",
+        "kind": "url",
+        "line": 18
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "McNulty and Weigert",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2410.23997v2"
+    },
+    {
+      "text": "Yang, Liu, Li and Deng",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.21188v2"
+    },
+    {
+      "text": "Problem 10.2",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2410.23997v2"
+    },
+    {
+      "text": "Problem 10.7",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2410.23997v2"
+    },
+    {
+      "text": "Aschbacher, Childs and Wocjan, J. Algebraic",
+      "kind": "author",
+      "line": 18,
+      "link": "https://arxiv.org/abs/quant-ph/0412066"
+    },
+    {
+      "text": "Best and Kharaghani, Cryptogr",
+      "kind": "author",
+      "line": 18,
+      "link": "https://arxiv.org/abs/1209.4315"
+    },
+    {
+      "text": "Klappenecker and Rötteler",
+      "kind": "author",
+      "line": 18,
+      "link": "https://arxiv.org/abs/2611.06917"
+    },
+    {
+      "text": "Wuttig and Tindall",
+      "kind": "author",
+      "line": 18,
+      "link": "https://arxiv.org/abs/2611.06917"
+    },
+    {
+      "text": "Lemma 7",
+      "kind": "reference",
+      "line": 18,
+      "link": "https://arxiv.org/abs/2611.06917"
+    },
+    {
+      "text": "M. Cárdenes",
+      "kind": "author",
+      "line": 65,
+      "link": "https://github.com/JoeyT1994/NoFourMUBS"
+    },
+    {
+      "text": "Wuttig and J. Tindall",
+      "kind": "author",
+      "line": 65,
+      "link": "https://github.com/JoeyT1994/NoFourMUBS"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "For $`d=6`$ and $`d=10`$ we prove $`N(d)\\ge3`$ with the identity, the Fourier matrix and a chirp matrix, and that $`N(d)=3`$ is equivalent to the statement $`U_d`$ that no three unitary matrices unbiased to the identity are pairwise unbiased.",
+      "line": 3,
+      "triggers": [
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "For every $`d=2m`$ with $`m`$ odd we prove parity laws at the prime $`2`$ which settle $`U_d`$ on three arithmetic classes of matrices, and at $`d=10`$ a five-adic law settles $`U_{10}`$ on a fourth class, $`\\mathbb Q(\\sqrt{-15})`$; the section below lists what is ours and what is proved again.",
+      "line": 3,
+      "triggers": [
+        "we prove",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "Outside Lean, argued in the note: the reading of Theorem 5(a) at a prime over $`2`$ with ramification index $`2`$ and residue degree $`1`$; the remark that at $`d=6`$ the Gaussian class has no unbiased pair ($`x^2+y^2\\not\\equiv6\\pmod 8`$); the reading of Lemma 7 at the primes over $`2`$; and the arithmetic of $`\\mathbb Q(\\zeta_{15})`$ in Section 7 of the note.",
+      "line": 67,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Cited from their abstracts: Best and Kharaghani, \"Unbiased complex Hadamard matrices and bases\", Cryptogr.",
+      "line": 67,
+      "triggers": [
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: Klappenecker and Rötteler, \"Constructions of mutually unbiased bases\" (Finite Fields and Applications, Springer LNCS, 2004); Wootters and Fields (Ann. Physics 191 (1989)) on complete sets in prime-power dimensions, Paley's conference matrices (J. Math. Phys.",
+      "line": 67,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "12 (1933)), Turyn's complex Hadamard matrices (1970), and the computer-assisted proofs of $`N(6)=3`$ cited by Yang, Liu, Li and Deng.",
+      "line": 67,
+      "triggers": [
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean, argued in the note: the reading of Theorem 5(a) at a prime over $`2`$ with ramification index $`2`$ and residue degree $`1`$; the remark that at $`d=6`$ the Gaussian class has no unbiased pair ($`x^2+y^2\\not\\equiv6\\pmod 8`$); the reading of Lemma 7 at the primes over $`2`$; and the arithmetic of $`\\mathbb Q(\\zeta_{15})`$ in Section 7 of the note.",
+      "line": 67
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/mub-ten-six-parity-classes/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/lakefile.toml",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      },
+      {
+        "path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/lakefile.toml",
+        "format": "toml",
+        "package": "MubSixMaximum",
+        "default_targets": [
+          "MubSixMaximum"
+        ],
+        "lean_libs": [
+          "MubSixMaximum"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      },
+      {
+        "path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/lakefile.toml",
+        "format": "toml",
+        "package": "MubTenMaximum",
+        "default_targets": [
+          "MubTenMaximum"
+        ],
+        "lean_libs": [
+          "MubTenMaximum"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "MubSixMaximum",
+      "MubTenMaximum"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 38,
+    "lean_lines": 8587,
+    "lean_bytes": 412406,
+    "statement_files": 34,
+    "statement_file_paths": [
+      "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/Reduction.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/ResidueRank.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/Sanity.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Blocks.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Central.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/ChirpTriple.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Clifford.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtBalance.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtCircle.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtCrossSplit.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtEigen.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtMixed.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtOrbit.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtQubit.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtSplit.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtStarSplit.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtTriple.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Expect.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/FiveAdicFrames.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/PairBlocks.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/RamifiedParity.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Sanity.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/SignInvWitness.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteen.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteenFrames.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Turyn.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/TurynTriple.lean",
+      "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources",
+      "contribution"
+    ],
+    "text_chars": 18429,
+    "link_count": 6,
+    "links": [
+      "https://github.com/JoeyT1994/NoFourMUBS",
+      "https://arxiv.org/abs/2410.23997v2",
+      "https://arxiv.org/abs/2611.21188v2",
+      "https://arxiv.org/abs/1209.4315",
+      "https://arxiv.org/abs/2611.06917",
+      "https://arxiv.org/abs/quant-ph/0412066"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.three_mem",
+        "description": "Three mutually unbiased bases of ℂ^10 (part (A), the first component of Statement).",
+        "path": "lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L176",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean",
+        "line": 176,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.gauss_sq",
+        "description": "The quadratic Gauss sum of order 10: |∑_{k<10} e^{πi (k² + 2 s k)/10}|² = 10.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean#L106",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/ChirpBasis.lean",
+        "line": 106,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.three_mem",
+        "description": "Three mutually unbiased bases of ℂ^6 (part (A), the lower half of Statement).",
+        "path": "lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L183",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean",
+        "line": 183,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.gauss_sq6",
+        "description": "The quadratic Gauss sum of order 6: |∑_{k<6} e^{πi (k² + 2 s k)/6}|² = 6 (the identity behind three_mem).",
+        "path": "lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean#L113",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/ChirpBasis.lean",
+        "line": 113,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.four_mem_iff",
+        "description": "Four mutually unbiased bases exist exactly when three unitaries unbiased to the identity can be pairwise unbiased.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L47",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+        "line": 47,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.statement_iff_U10",
+        "description": "The whole question is U10: Statement ↔ U10.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L108",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+        "line": 108,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.not_statement_of_four_mem",
+        "description": "The pole \"no\": four mutually unbiased bases of ℂ^10 refute Statement.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/Reduction.lean#L113",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Reduction.lean",
+        "line": 113,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.statement_iff_U6",
+        "description": "The whole question in dimension six is U6: Statement ↔ U6.",
+        "path": "lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L112",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/Reduction.lean",
+        "line": 112,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.not_statement_of_four_mem",
+        "description": "Four mutually unbiased bases of ℂ^6 refute Statement.",
+        "path": "lean/MubSixMaximum/MubSixMaximum/Reduction.lean#L117",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/Reduction.lean",
+        "line": 117,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.parity_two_step",
+        "description": "The parity bookkeeping of two unbiased steps x ~ y ~ z, over any commutative ring with a star-invariant ring map ψ to 𝔽₂[ε]/(ε²).",
+        "path": "lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L112",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean",
+        "line": 112,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.no_three_gaussRational",
+        "description": "The Gaussian-rational class of U_d for d = 2 m, m odd: three unitaries unbiased to the standard basis, with entries in ℚ(i) up to 1 / √d (GaussRational), are never pairwise mutually unbiased. Only the middle basis needs unitarity; the others enter through their entries.",
+        "path": "lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean#L407",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/TwoAdicParity.lean",
+        "line": 407,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.no_four_qi",
+        "description": "No four mutually unbiased bases of ℂ^(2m), m odd, whose transition matrices from the first basis, (B 0)ᴴ B i for i ≠ 0, have every entry in ℚ(i) / √(2m).",
+        "path": "lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L560",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean",
+        "line": 560,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.no_four_qi_ten",
+        "description": "d = 10: no four mutually unbiased bases of ℂ^10 whose transition matrices from the first basis have every entry in ℚ(i) / √10.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean#L582",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/TwoAdicParity.lean",
+        "line": 582,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.parity_no_three",
+        "description": "No three bases of the ramified parity type.",
+        "path": "lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L42",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+        "line": 42,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.no_three_sqrtNegTwo",
+        "description": "The ℚ(√-2)-class of U_d, d = 2 m, m odd.",
+        "path": "lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L414",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+        "line": 414,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.no_pair_sqrtNegThree",
+        "description": "The pair law at the inert place: for d = 2 m, m odd, no two matrices with entries of √d H in ℚ(√-3) are mutually unbiased.",
+        "path": "lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean#L620",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/RamifiedParity.lean",
+        "line": 620,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.no_pair_sqrtNegTwo_ten",
+        "description": "d = 10: no two matrices with every entry of √10 H in ℚ(√-2) are mutually unbiased.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L102",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean",
+        "line": 102,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubSixMaximum.two_mul_rank_le_of_mul_map_transpose",
+        "description": "E (E^σ)ᵀ = 0 forces 2 rank E ≤ n.",
+        "path": "lean/MubSixMaximum/MubSixMaximum/ResidueRank.lean#L58",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubSixMaximum/MubSixMaximum/ResidueRank.lean",
+        "line": 58,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.split_rank",
+        "description": "The residue rank law at the split place: rank ψ(E) + rank ψ(Eᴴ) ≤ n.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean#L149",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/FiveAndSplit.lean",
+        "line": 149,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.kPrime_ten_iff_U10",
+        "description": "Consequence: KPrime 10 is equivalent to U10; it locates the contradiction and transfers no logical strength.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/Central.lean#L210",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Central.lean",
+        "line": 210,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.et_not_aRel",
+        "description": "On the MU triple (1, turynTen, K) of et_exists relation (a) fails for every balance of signs (not_aRel_turyn_zero_one at m = 5). The Paley-Turyn pair admits an MU triple, so a sign law for MU quadruples through that pair must use the fourth basis.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/EtTriple.lean#L208",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtTriple.lean",
+        "line": 208,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.flatPair_split_iff",
+        "description": "The equations of V in eigen coordinates (d = 10).",
+        "path": "lean/MubTenMaximum/MubTenMaximum/EtSplit.lean#L58",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtSplit.lean",
+        "line": 58,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.starSplit_columns_card",
+        "description": "At most two star-split columns: a unitary matrix of order 10 has at most one star-split column of each kind.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/EtStarSplit.lean#L621",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/EtStarSplit.lean",
+        "line": 621,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.FiveAdic.U10_sqrtNegFifteen",
+        "description": "No four mutually unbiased bases of ℂ^10 in the ℚ(√-15)-class: U10 on the class (all hypotheses of U10 plus EmbEntries r15_mul_self Hᵢ).",
+        "path": "lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteenFrames.lean#L322",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteenFrames.lean",
+        "line": 322,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.FiveAdic.no_four_frames_mod_five",
+        "description": "The five-adic frame law, unfolded. For all A B : Fin 4 → Fin 4 → Matrix (Fin 10) (Fin 10) (ZMod 5): sign entries off the diagonal of frames, the order-1 identities (A a b)ᵀ A a c = 0, and the order-ε identities (A a b)ᵀ B a c - (B a b)ᵀ A a c = -A b c (b ≠ c) and = 0 (b = c) are incompatible.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/FiveAdicFrames.lean#L460",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/FiveAdicFrames.lean",
+        "line": 460,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "MubTenMaximum.FiveAdic.integral_of_embEntries",
+        "description": "Every basis unbiased to 1 with scaled entries in ℚ(√-15) has an integral form over ℤ[√-15] with a common denominator prime to 5.",
+        "path": "lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteen.lean#L266",
+        "repo_path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/SqrtNegFifteen.lean",
+        "line": 266,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/mub-ten-six-parity-classes/lean\n(cd MubSixMaximum && lake exe cache get && lake build)\n(cd MubTenMaximum && lake exe cache get && lake build)",
+    "open_questions": [
+      "For every odd $`m`$, is it impossible for three unitary matrices of order $`2m`$ that are unbiased to the identity to be pairwise unbiased?",
+      "In dimension ten, can three pairwise unbiased unitaries, each unbiased to the identity, be constructed with all their entries in a common number field after scaling by $`\\sqrt{10}`$?"
+    ],
+    "open_sources": [
+      "problems/mub-ten-six-parity-classes/GUIDE.pdf#page=5",
+      "problems/mub-ten-six-parity-classes/GUIDE.pdf#page=5"
+    ],
+    "question_source": "problems/mub-ten-six-parity-classes/README.md",
+    "idea_source": "problems/mub-ten-six-parity-classes/README.md#how-the-proof-works",
+    "contribution_present": true,
+    "evidence_authors": [
+      {
+        "author": "D. McNulty",
+        "label": "Mutually unbiased bases · Problems 10.2 and 10.7",
+        "url": "https://arxiv.org/abs/2410.23997v2"
+      },
+      {
+        "author": "S. Weigert",
+        "label": "Mutually unbiased bases · Problems 10.2 and 10.7",
+        "url": "https://arxiv.org/abs/2410.23997v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "mub-ten-six-parity-classes",
+        "b": "qubit-mub-incompatibility",
+        "other": "qubit-mub-incompatibility",
+        "reason": "Mutually unbiased bases in different dimensions, studied through existence and robustness",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "first_added_date": "2026-12-23",
+    "first_added_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "last_touched_commit": "37cdde57d04bec7bb63abf2ddce58439df2b06aa",
+    "last_touched_date": "2026-12-23",
+    "last_touched_subject": "Shorten Lean comments, restore certificate swap and retain verified build groups",
+    "commits_touching": 2,
+    "add_events": [
+      {
+        "commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+        "date": "2026-12-23",
+        "subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects"
+      }
+    ],
+    "present_at": {
+      "b520eda": false,
+      "e18ec6c": false,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-23",
+      "label": "23 December 2026",
+      "count": 18
+    },
+    "release_consistency": true,
+    "last_add_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "id": "harmonic-interval-connected",
+  "title": "Tuples of harmonic intervals whose union is an interval",
+  "field_index": 7,
+  "field": "Number theory and additive combinatorics",
+  "summary": "For every $`k`$, only finitely many $`k`$-tuples of intervals of positive integers whose union is an interval have a positive integral sum of reciprocals, and every end is below $`2(k+1)\\cdot k\\cdot2(k+1)\\cdot(2(k+1))!`$; this restriction of the $`k`$-interval form of Erdős Problem 288 is stated by us. A $`p`$-adic sieve, whose conclusion appeared earlier under a slightly stronger hypothesis in a formal reduction by Gupta (cited, not read), is applied with a prime from Bertrand's postulate and forces the union above a multiple of that prime, where its sum is below one. For two intersecting intervals the theorem gives, by another proof, the case proved earlier by Nayak.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/harmonic-interval-connected/",
+  "paths": {
+    "readme": "problems/harmonic-interval-connected/README.md",
+    "research_pdf": "problems/harmonic-interval-connected/harmonic-interval-connected.pdf",
+    "guide_pdf": "problems/harmonic-interval-connected/GUIDE.pdf",
+    "lean_dir": "problems/harmonic-interval-connected/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/harmonic-interval-connected/README.md",
+      "exists": true,
+      "bytes": 6072,
+      "sha256": "d0f9c01f89fda8402bd87482bba995abdb62a210886dd75f0f84b961da4e8159",
+      "git_blob_sha": "ccfe674920b26bae20de7a8d7c019c9898ab8de1"
+    },
+    "research_pdf": {
+      "path": "problems/harmonic-interval-connected/harmonic-interval-connected.pdf",
+      "exists": true,
+      "bytes": 346673,
+      "sha256": "ab0493a0b5ccc850f029f4cbbeba210835f2d8588f672e858b4172c251d532ca",
+      "git_blob_sha": "92e2c58e47dac7861dbfe38aac7ba04ff2c0e478"
+    },
+    "guide_pdf": {
+      "path": "problems/harmonic-interval-connected/GUIDE.pdf",
+      "exists": true,
+      "bytes": 92848,
+      "sha256": "f513d44667f2f25d57ebb256d6bbecdce31bec616c80f5ee674d54fc5f51fee8",
+      "git_blob_sha": "c1dda818cdda116beda95f8a9ecced30c3c732b8"
+    },
+    "lean_dir": {
+      "path": "problems/harmonic-interval-connected/lean",
+      "exists": true,
+      "entries": 11
+    }
+  },
+  "readme_text": "# Tuples of harmonic intervals whose union is an interval\n\nWe prove a precise form, stated by us, of a restriction of the finiteness question of Erdős and Graham for sums of reciprocals over several intervals: for every $`k`$, only finitely many $`k`$-tuples of intervals of positive integers whose union is again an interval have a sum of reciprocals that is a positive integer. The problem comes from a list of open problems drawn from the research literature; Erdős and Graham (1980, p. 34) asked whether two such sums, or $`k`$ of them, can be an integer only finitely often, and the question is [Erdős Problem 288](https://www.erdosproblems.com/288), stated in Lean as `erdos_288` and `erdos_288.variants.k_intervals` in formal-conjectures. Our condition that the union be an interval is ours; it excludes intervals separated by gaps, which carry the difficulty of the problem. For two intersecting intervals the theorem covers the intersecting case of Problem 288; R. Nayak's Theorem 3.2 (May 2026) proves that case with the explicit list of its four pairs, so, as the note argues, part (b) was proved there earlier; the case $`k\\ge3`$ was not found by the recorded search of 27 November 2026.\n\n## Result\n\nAn interval is $`[u,v]=\\{m\\in\\mathbb Z: u\\le m\\le v\\}`$. For $`k\\ge0`$ let $`\\mathcal C_k`$ be the set of $`k`$-tuples $`\\bigl((u_1,v_1),\\dots,(u_k,v_k)\\bigr)`$ of pairs of positive integers such that\n\n- (i) $`u_j\\le v_j`$ for every $`j`$, and, if $`k\\ge1`$, $`\\sum_{j=1}^k\\sum_{m=u_j}^{v_j}1/m`$ is a positive integer;\n- (ii) $`\\bigcup_{j=1}^k[u_j,v_j]=[a,b]`$ for some positive integers $`a,b`$.\n\nLet $`\\mathcal P`$ be the set of pairs that satisfy (i) with $`k=2`$ and have $`[u_1,v_1]\\cap[u_2,v_2]\\ne\\emptyset`$.\n\n**Theorem 1.** (a) For every $`k\\ge0`$ the set $`\\mathcal C_k`$ is finite. (b) The set $`\\mathcal P`$ is finite.\n\nCondition (i) is the clause of `erdos_288.variants.k_intervals`: tuples are ordered and an interval may occur more than once. The bound is explicit: every tuple of $`\\mathcal C_k`$ with $`k\\ge1`$ has all its ends below\n\n```math\n\\beta(k)=2(k+1)\\cdot k\\cdot 2(k+1)\\cdot\\bigl(2(k+1)\\bigr)! .\n```\n\nPart (b) follows from part (a) with $`k=2`$, since two intersecting intervals have an interval as their union. Both sets are nonempty: $`[1,1],[1,1]`$ has the sum $`2`$.\n\n## How the proof works\n\n- **A $`p`$-adic sieve.** Let $`K`$ intervals lie in $`[1,B]`$, let $`p`$ be a prime and $`c=\\lfloor B/p\\rfloor`$ with $`K\\,c\\,c!<p`$. If the sum of reciprocals is an integer, no element of any interval is divisible by $`p`$. The multiples $`pi`$ contribute $`X/p`$ with $`X=S/c!`$ and $`1\\le S\\le K\\,c\\,c!<p`$, so $`X`$ is a $`p`$-adic unit and $`X/p`$ cannot be cancelled by the terms prime to $`p`$. This conclusion appeared earlier as the lemma `prime_avoids_blocks` of N. Gupta's formal reduction of the $`k`$-interval variant (cited, not read; as quoted at lefttosolve.com, in the agent notes of 28 November 2026; merged 26 November 2026 according to that quotation; the platform records it at 03:58 UTC on 27 November 2026); as quoted there, its hypothesis is $`K\\,M\\,M!<p`$ with every right end at most $`Mp`$. In our comparison, for $`cp<B<(c+1)p`$ that needs $`K(c+1)(c+1)!<p`$, and for $`B=cp`$ the two hypotheses coincide.\n- **A prime from Bertrand's postulate.** If $`R\\cdot K\\,R\\,R!\\le B`$, a prime $`p`$ with $`B<Rp\\le 2B`$ satisfies the sieve condition. An interval with at least $`p`$ elements contains a multiple of $`p`$, so every interval has fewer than $`2B/R`$ elements.\n- **A union that is an interval is short and far out.** Let the union be $`[a,B]`$ with $`B\\ge\\beta(k)`$. The prime for $`R=2(k+1)`$ has $`(k+1)p\\le B`$. The multiple $`p\\lfloor B/p\\rfloor`$ lies in $`[B+1-p,B]`$ and must avoid the union, so $`a>B+1-p`$. Then $`k(B+1-a)\\le kp\\le B-p<a`$, and each interval contributes at most $`(B+1-a)/a`$, so the total is below $`1`$, which is impossible.\n- **Finiteness.** All ends are therefore below $`\\beta(k)`$, and there are finitely many tuples of pairs with bounded ends.\n\nFor pairs the length bound is an explicit form of T. Tao's remark that both lengths are $`o(N)`$, where $`N`$ is the largest element.\n\n## Formal verification\n\nLean proves Theorem 1 for the sets of the formal-conjectures statements, written with their conventions (pairs in $`\\mathbb N_{>0}\\times\\mathbb N_{>0}`$, sums over `Set.Icc`, an integral value in $`\\mathbb N_{>0}`$), each with its added condition: an intersection for pairs and a union equal to an interval for $`k`$-tuples. It also proves the sieve, the Bertrand prime, the length bound, the bound $`\\beta(k)`$ on the largest element, the bound on the ends and the nonempty witnesses. The quotations of Erdős and Graham, of the problem page and of formal-conjectures, Nayak's theorem, and Tao's remarks are cited, and Gupta's lemma is cited, not read (as quoted at lefttosolve.com, in the agent notes of 28 November 2026); all lie outside Lean, as do the note's comparisons with Gupta's lemma and Nayak's theorem, our reading of the formal-conjectures statements and our translation of Tao's configuration. The next question of the note, whether only finitely many pairs of intervals separated by a gap have an integral sum, is posed there and not answered.\n\n[Finiteness for connected unions and intersecting pairs](lean/HarmonicConnected/Main.lean#L84 \"HarmonicConnected.main\") · [The bound on the largest element](lean/HarmonicConnected/Bound.lean#L86 \"HarmonicConnected.connected_bound\") · [The p-adic sieve](lean/HarmonicConnected/Valuation.lean#L87 \"HarmonicConnected.sieve\") · [Intervals are shorter than 2B/R](lean/HarmonicConnected/Bound.lean#L59 \"HarmonicConnected.length_lt\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-interval-connected.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `HarmonicConnected`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6062,
+  "readme_lines": 49,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Tuples of harmonic intervals whose union is an interval",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 24
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 33
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 41
+    }
+  ],
+  "sections": {
+    "Tuples of harmonic intervals whose union is an interval": {
+      "level": 1,
+      "line": 1,
+      "chars": 6002,
+      "text": "We prove a precise form, stated by us, of a restriction of the finiteness question of Erdős and Graham for sums of reciprocals over several intervals: for every $`k`$, only finitely many $`k`$-tuples of intervals of positive integers whose union is again an interval have a sum of reciprocals that is a positive integer. The problem comes from a list of open problems drawn from the research literature; Erdős and Graham (1980, p. 34) asked whether two such sums, or $`k`$ of them, can be an integer only finitely often, and the question is [Erdős Problem 288](https://www.erdosproblems.com/288), stated in Lean as `erdos_288` and `erdos_288.variants.k_intervals` in formal-conjectures. Our condition that the union be an interval is ours; it excludes intervals separated by gaps, which carry the difficulty of the problem. For two intersecting intervals the theorem covers the intersecting case of Problem 288; R. Nayak's Theorem 3.2 (May 2026) proves that case with the explicit list of its four pairs, so, as the note argues, part (b) was proved there earlier; the case $`k\\ge3`$ was not found by the recorded search of 27 November 2026.\n\n## Result\n\nAn interval is $`[u,v]=\\{m\\in\\mathbb Z: u\\le m\\le v\\}`$. For $`k\\ge0`$ let $`\\mathcal C_k`$ be the set of $`k`$-tuples $`\\bigl((u_1,v_1),\\dots,(u_k,v_k)\\bigr)`$ of pairs of positive integers such that\n\n- (i) $`u_j\\le v_j`$ for every $`j`$, and, if $`k\\ge1`$, $`\\sum_{j=1}^k\\sum_{m=u_j}^{v_j}1/m`$ is a positive integer;\n- (ii) $`\\bigcup_{j=1}^k[u_j,v_j]=[a,b]`$ for some positive integers $`a,b`$.\n\nLet $`\\mathcal P`$ be the set of pairs that satisfy (i) with $`k=2`$ and have $`[u_1,v_1]\\cap[u_2,v_2]\\ne\\emptyset`$.\n\n**Theorem 1.** (a) For every $`k\\ge0`$ the set $`\\mathcal C_k`$ is finite. (b) The set $`\\mathcal P`$ is finite.\n\nCondition (i) is the clause of `erdos_288.variants.k_intervals`: tuples are ordered and an interval may occur more than once. The bound is explicit: every tuple of $`\\mathcal C_k`$ with $`k\\ge1`$ has all its ends below\n\n```math\n\\beta(k)=2(k+1)\\cdot k\\cdot 2(k+1)\\cdot\\bigl(2(k+1)\\bigr)! .\n```\n\nPart (b) follows from part (a) with $`k=2`$, since two intersecting intervals have an interval as their union. Both sets are nonempty: $`[1,1],[1,1]`$ has the sum $`2`$.\n\n## How the proof works\n\n- **A $`p`$-adic sieve.** Let $`K`$ intervals lie in $`[1,B]`$, let $`p`$ be a prime and $`c=\\lfloor B/p\\rfloor`$ with $`K\\,c\\,c!<p`$. If the sum of reciprocals is an integer, no element of any interval is divisible by $`p`$. The multiples $`pi`$ contribute $`X/p`$ with $`X=S/c!`$ and $`1\\le S\\le K\\,c\\,c!<p`$, so $`X`$ is a $`p`$-adic unit and $`X/p`$ cannot be cancelled by the terms prime to $`p`$. This conclusion appeared earlier as the lemma `prime_avoids_blocks` of N. Gupta's formal reduction of the $`k`$-interval variant (cited, not read; as quoted at lefttosolve.com, in the agent notes of 28 November 2026; merged 26 November 2026 according to that quotation; the platform records it at 03:58 UTC on 27 November 2026); as quoted there, its hypothesis is $`K\\,M\\,M!<p`$ with every right end at most $`Mp`$. In our comparison, for $`cp<B<(c+1)p`$ that needs $`K(c+1)(c+1)!<p`$, and for $`B=cp`$ the two hypotheses coincide.\n- **A prime from Bertrand's postulate.** If $`R\\cdot K\\,R\\,R!\\le B`$, a prime $`p`$ with $`B<Rp\\le 2B`$ satisfies the sieve condition. An interval with at least $`p`$ elements contains a multiple of $`p`$, so every interval has fewer than $`2B/R`$ elements.\n- **A union that is an interval is short and far out.** Let the union be $`[a,B]`$ with $`B\\ge\\beta(k)`$. The prime for $`R=2(k+1)`$ has $`(k+1)p\\le B`$. The multiple $`p\\lfloor B/p\\rfloor`$ lies in $`[B+1-p,B]`$ and must avoid the union, so $`a>B+1-p`$. Then $`k(B+1-a)\\le kp\\le B-p<a`$, and each interval contributes at most $`(B+1-a)/a`$, so the total is below $`1`$, which is impossible.\n- **Finiteness.** All ends are therefore below $`\\beta(k)`$, and there are finitely many tuples of pairs with bounded ends.\n\nFor pairs the length bound is an explicit form of T. Tao's remark that both lengths are $`o(N)`$, where $`N`$ is the largest element.\n\n## Formal verification\n\nLean proves Theorem 1 for the sets of the formal-conjectures statements, written with their conventions (pairs in $`\\mathbb N_{>0}\\times\\mathbb N_{>0}`$, sums over `Set.Icc`, an integral value in $`\\mathbb N_{>0}`$), each with its added condition: an intersection for pairs and a union equal to an interval for $`k`$-tuples. It also proves the sieve, the Bertrand prime, the length bound, the bound $`\\beta(k)`$ on the largest element, the bound on the ends and the nonempty witnesses. The quotations of Erdős and Graham, of the problem page and of formal-conjectures, Nayak's theorem, and Tao's remarks are cited, and Gupta's lemma is cited, not read (as quoted at lefttosolve.com, in the agent notes of 28 November 2026); all lie outside Lean, as do the note's comparisons with Gupta's lemma and Nayak's theorem, our reading of the formal-conjectures statements and our translation of Tao's configuration. The next question of the note, whether only finitely many pairs of intervals separated by a gap have an integral sum, is posed there and not answered.\n\n[Finiteness for connected unions and intersecting pairs](lean/HarmonicConnected/Main.lean#L84 \"HarmonicConnected.main\") · [The bound on the largest element](lean/HarmonicConnected/Bound.lean#L86 \"HarmonicConnected.connected_bound\") · [The p-adic sieve](lean/HarmonicConnected/Valuation.lean#L87 \"HarmonicConnected.sieve\") · [Intervals are shorter than 2B/R](lean/HarmonicConnected/Bound.lean#L59 \"HarmonicConnected.length_lt\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-interval-connected.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `HarmonicConnected`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1095,
+      "text": "An interval is $`[u,v]=\\{m\\in\\mathbb Z: u\\le m\\le v\\}`$. For $`k\\ge0`$ let $`\\mathcal C_k`$ be the set of $`k`$-tuples $`\\bigl((u_1,v_1),\\dots,(u_k,v_k)\\bigr)`$ of pairs of positive integers such that\n\n- (i) $`u_j\\le v_j`$ for every $`j`$, and, if $`k\\ge1`$, $`\\sum_{j=1}^k\\sum_{m=u_j}^{v_j}1/m`$ is a positive integer;\n- (ii) $`\\bigcup_{j=1}^k[u_j,v_j]=[a,b]`$ for some positive integers $`a,b`$.\n\nLet $`\\mathcal P`$ be the set of pairs that satisfy (i) with $`k=2`$ and have $`[u_1,v_1]\\cap[u_2,v_2]\\ne\\emptyset`$.\n\n**Theorem 1.** (a) For every $`k\\ge0`$ the set $`\\mathcal C_k`$ is finite. (b) The set $`\\mathcal P`$ is finite.\n\nCondition (i) is the clause of `erdos_288.variants.k_intervals`: tuples are ordered and an interval may occur more than once. The bound is explicit: every tuple of $`\\mathcal C_k`$ with $`k\\ge1`$ has all its ends below\n\n```math\n\\beta(k)=2(k+1)\\cdot k\\cdot 2(k+1)\\cdot\\bigl(2(k+1)\\bigr)! .\n```\n\nPart (b) follows from part (a) with $`k=2`$, since two intersecting intervals have an interval as their union. Both sets are nonempty: $`[1,1],[1,1]`$ has the sum $`2`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 24,
+      "chars": 1843,
+      "text": "- **A $`p`$-adic sieve.** Let $`K`$ intervals lie in $`[1,B]`$, let $`p`$ be a prime and $`c=\\lfloor B/p\\rfloor`$ with $`K\\,c\\,c!<p`$. If the sum of reciprocals is an integer, no element of any interval is divisible by $`p`$. The multiples $`pi`$ contribute $`X/p`$ with $`X=S/c!`$ and $`1\\le S\\le K\\,c\\,c!<p`$, so $`X`$ is a $`p`$-adic unit and $`X/p`$ cannot be cancelled by the terms prime to $`p`$. This conclusion appeared earlier as the lemma `prime_avoids_blocks` of N. Gupta's formal reduction of the $`k`$-interval variant (cited, not read; as quoted at lefttosolve.com, in the agent notes of 28 November 2026; merged 26 November 2026 according to that quotation; the platform records it at 03:58 UTC on 27 November 2026); as quoted there, its hypothesis is $`K\\,M\\,M!<p`$ with every right end at most $`Mp`$. In our comparison, for $`cp<B<(c+1)p`$ that needs $`K(c+1)(c+1)!<p`$, and for $`B=cp`$ the two hypotheses coincide.\n- **A prime from Bertrand's postulate.** If $`R\\cdot K\\,R\\,R!\\le B`$, a prime $`p`$ with $`B<Rp\\le 2B`$ satisfies the sieve condition. An interval with at least $`p`$ elements contains a multiple of $`p`$, so every interval has fewer than $`2B/R`$ elements.\n- **A union that is an interval is short and far out.** Let the union be $`[a,B]`$ with $`B\\ge\\beta(k)`$. The prime for $`R=2(k+1)`$ has $`(k+1)p\\le B`$. The multiple $`p\\lfloor B/p\\rfloor`$ lies in $`[B+1-p,B]`$ and must avoid the union, so $`a>B+1-p`$. Then $`k(B+1-a)\\le kp\\le B-p<a`$, and each interval contributes at most $`(B+1-a)/a`$, so the total is below $`1`$, which is impossible.\n- **Finiteness.** All ends are therefore below $`\\beta(k)`$, and there are finitely many tuples of pairs with bounded ends.\n\nFor pairs the length bound is an explicit form of T. Tao's remark that both lengths are $`o(N)`$, where $`N`$ is the largest element."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 33,
+      "chars": 1621,
+      "text": "Lean proves Theorem 1 for the sets of the formal-conjectures statements, written with their conventions (pairs in $`\\mathbb N_{>0}\\times\\mathbb N_{>0}`$, sums over `Set.Icc`, an integral value in $`\\mathbb N_{>0}`$), each with its added condition: an intersection for pairs and a union equal to an interval for $`k`$-tuples. It also proves the sieve, the Bertrand prime, the length bound, the bound $`\\beta(k)`$ on the largest element, the bound on the ends and the nonempty witnesses. The quotations of Erdős and Graham, of the problem page and of formal-conjectures, Nayak's theorem, and Tao's remarks are cited, and Gupta's lemma is cited, not read (as quoted at lefttosolve.com, in the agent notes of 28 November 2026); all lie outside Lean, as do the note's comparisons with Gupta's lemma and Nayak's theorem, our reading of the formal-conjectures statements and our translation of Tao's configuration. The next question of the note, whether only finitely many pairs of intervals separated by a gap have an integral sum, is posed there and not answered.\n\n[Finiteness for connected unions and intersecting pairs](lean/HarmonicConnected/Main.lean#L84 \"HarmonicConnected.main\") · [The bound on the largest element](lean/HarmonicConnected/Bound.lean#L86 \"HarmonicConnected.connected_bound\") · [The p-adic sieve](lean/HarmonicConnected/Valuation.lean#L87 \"HarmonicConnected.sieve\") · [Intervals are shorter than 2B/R](lean/HarmonicConnected/Bound.lean#L59 \"HarmonicConnected.length_lt\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-interval-connected.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 41,
+      "chars": 226,
+      "text": "The default Lake target is `HarmonicConnected`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Erdős Problem 288",
+      "target": "https://www.erdosproblems.com/288",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Finiteness for connected unions and intersecting pairs",
+      "target": "lean/HarmonicConnected/Main.lean#L84",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "The bound on the largest element",
+      "target": "lean/HarmonicConnected/Bound.lean#L86",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "The p-adic sieve",
+      "target": "lean/HarmonicConnected/Valuation.lean#L87",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Intervals are shorter than 2B/R",
+      "target": "lean/HarmonicConnected/Bound.lean#L59",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Research note",
+      "target": "harmonic-interval-connected.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 39
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 39
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Finiteness for connected unions and intersecting pairs",
+      "path": "lean/HarmonicConnected/Main.lean",
+      "repo_path": "problems/harmonic-interval-connected/lean/HarmonicConnected/Main.lean",
+      "line": 84,
+      "symbol": "HarmonicConnected.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The bound on the largest element",
+      "path": "lean/HarmonicConnected/Bound.lean",
+      "repo_path": "problems/harmonic-interval-connected/lean/HarmonicConnected/Bound.lean",
+      "line": 86,
+      "symbol": "HarmonicConnected.connected_bound",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The p-adic sieve",
+      "path": "lean/HarmonicConnected/Valuation.lean",
+      "repo_path": "problems/harmonic-interval-connected/lean/HarmonicConnected/Valuation.lean",
+      "line": 87,
+      "symbol": "HarmonicConnected.sieve",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Intervals are shorter than 2B/R",
+      "path": "lean/HarmonicConnected/Bound.lean",
+      "repo_path": "problems/harmonic-interval-connected/lean/HarmonicConnected/Bound.lean",
+      "line": 59,
+      "symbol": "HarmonicConnected.length_lt",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://www.erdosproblems.com/288",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Erdős and Graham",
+      "kind": "author",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/288"
+    },
+    {
+      "text": "Problem 288",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/288"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of a restriction of the finiteness question of Erdős and Graham for sums of reciprocals over several intervals: for every $`k`$, only finitely many $`k`$-tuples of intervals of positive integers whose union is again an interval have a sum of reciprocals that is a positive integer.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "The problem comes from a list of open problems drawn from the research literature; Erdős and Graham (1980, p. 34) asked whether two such sums, or $`k`$ of them, can be an integer only finitely often, and the question is [Erdős Problem 288](https://www.erdosproblems.com/288), stated in Lean as `erdos_288` and `erdos_288.variants.k_intervals` in formal-conjectures.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "This conclusion appeared earlier as the lemma `prime_avoids_blocks` of N. Gupta's formal reduction of the $`k`$-interval variant (cited, not read; as quoted at lefttosolve.com, in the agent notes of 28 November 2026; merged 26 November 2026 according to that quotation; the platform records it at 03:58 UTC on 27 November 2026); as quoted there, its hypothesis is $`K\\,M\\,M!<p`$ with every right end at most $`Mp`$.",
+      "line": 26,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Lean proves Theorem 1 for the sets of the formal-conjectures statements, written with their conventions (pairs in $`\\mathbb N_{>0}\\times\\mathbb N_{>0}`$, sums over `Set.Icc`, an integral value in $`\\mathbb N_{>0}`$), each with its added condition: an intersection for pairs and a union equal to an interval for $`k`$-tuples.",
+      "line": 35,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The quotations of Erdős and Graham, of the problem page and of formal-conjectures, Nayak's theorem, and Tao's remarks are cited, and Gupta's lemma is cited, not read (as quoted at lefttosolve.com, in the agent notes of 28 November 2026); all lie outside Lean, as do the note's comparisons with Gupta's lemma and Nayak's theorem, our reading of the formal-conjectures statements and our translation of Tao's configuration.",
+      "line": 35,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The quotations of Erdős and Graham, of the problem page and of formal-conjectures, Nayak's theorem, and Tao's remarks are cited, and Gupta's lemma is cited, not read (as quoted at lefttosolve.com, in the agent notes of 28 November 2026); all lie outside Lean, as do the note's comparisons with Gupta's lemma and Nayak's theorem, our reading of the formal-conjectures statements and our translation of Tao's configuration.",
+      "line": 35
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/harmonic-interval-connected/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/harmonic-interval-connected/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/harmonic-interval-connected/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/harmonic-interval-connected/lean/lakefile.toml",
+        "format": "toml",
+        "package": "HarmonicConnected",
+        "default_targets": [
+          "HarmonicConnected"
+        ],
+        "lean_libs": [
+          "HarmonicConnected"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "HarmonicConnected"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 7,
+    "lean_lines": 511,
+    "lean_bytes": 24181,
+    "statement_files": 5,
+    "statement_file_paths": [
+      "problems/harmonic-interval-connected/lean/HarmonicConnected/Bound.lean",
+      "problems/harmonic-interval-connected/lean/HarmonicConnected/Main.lean",
+      "problems/harmonic-interval-connected/lean/HarmonicConnected/Sanity.lean",
+      "problems/harmonic-interval-connected/lean/HarmonicConnected/Transfer.lean",
+      "problems/harmonic-interval-connected/lean/HarmonicConnected/Valuation.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5950,
+    "link_count": 1,
+    "links": [
+      "https://www.erdosproblems.com/288"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "HarmonicConnected.main",
+        "description": "Finiteness for connected unions and intersecting pairs",
+        "path": "lean/HarmonicConnected/Main.lean#L84",
+        "repo_path": "problems/harmonic-interval-connected/lean/HarmonicConnected/Main.lean",
+        "line": 84,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicConnected.connected_bound",
+        "description": "The bound on the largest element",
+        "path": "lean/HarmonicConnected/Bound.lean#L86",
+        "repo_path": "problems/harmonic-interval-connected/lean/HarmonicConnected/Bound.lean",
+        "line": 86,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicConnected.sieve",
+        "description": "The p-adic sieve",
+        "path": "lean/HarmonicConnected/Valuation.lean#L87",
+        "repo_path": "problems/harmonic-interval-connected/lean/HarmonicConnected/Valuation.lean",
+        "line": 87,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicConnected.length_lt",
+        "description": "Intervals are shorter than 2B/R",
+        "path": "lean/HarmonicConnected/Bound.lean#L59",
+        "repo_path": "problems/harmonic-interval-connected/lean/HarmonicConnected/Bound.lean",
+        "line": 59,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/harmonic-interval-connected/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Are there only finitely many pairs of integer intervals separated by a gap whose two harmonic sums add to an integer?"
+    ],
+    "open_sources": [
+      "problems/harmonic-interval-connected/harmonic-interval-connected.pdf#page=1"
+    ],
+    "question_source": "problems/harmonic-interval-connected/README.md",
+    "idea_source": "problems/harmonic-interval-connected/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "T. Tao",
+        "label": "Problem 288 · Comment of 2 Feb 2026",
+        "url": "https://www.erdosproblems.com/forum/thread/288"
+      }
+    ],
+    "edges": [
+      {
+        "a": "harmonic-interval-connected",
+        "b": "harmonic-interval-value-two-count",
+        "other": "harmonic-interval-value-two-count",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-connected",
+        "b": "harmonic-interval-value-two",
+        "other": "harmonic-interval-value-two",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-connected",
+        "b": "harmonic-interval-second-floor",
+        "other": "harmonic-interval-second-floor",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-connected",
+        "b": "harmonic-interval-region",
+        "other": "harmonic-interval-region",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-connected",
+        "b": "harmonic-interval-unit-fraction",
+        "other": "harmonic-interval-unit-fraction",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-comparable",
+        "b": "harmonic-interval-connected",
+        "other": "harmonic-interval-comparable",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

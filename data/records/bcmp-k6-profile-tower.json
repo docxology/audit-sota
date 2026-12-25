@@ -1,0 +1,581 @@
+{
+  "id": "bcmp-k6-profile-tower",
+  "title": "The profile tower of a winning strategy: a Boolean combination of 2|Q|+2 F_sigma sets inside W_3",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "In a three-priority game, each winning strategy of Eve yields a subset of $`W_3`$ described by a Boolean combination of $`2|Q|+2`$ $`F_\\sigma`$ sets. The construction uses maximal priority-three profiles for each of the $`|Q|`$ game states.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/bcmp-k6-profile-tower/",
+  "paths": {
+    "readme": "problems/bcmp-k6-profile-tower/README.md",
+    "research_pdf": "problems/bcmp-k6-profile-tower/bcmp-k6-profile-tower.pdf",
+    "guide_pdf": "problems/bcmp-k6-profile-tower/GUIDE.pdf",
+    "lean_dir": "problems/bcmp-k6-profile-tower/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/bcmp-k6-profile-tower/README.md",
+      "exists": true,
+      "bytes": 7786,
+      "sha256": "369af4a54b7572a6d17d8552b00f65224b4c797c34c85bc862150711602a9384",
+      "git_blob_sha": "18ac3815d5fd6806fbdb188975572b99449c1d8e"
+    },
+    "research_pdf": {
+      "path": "problems/bcmp-k6-profile-tower/bcmp-k6-profile-tower.pdf",
+      "exists": true,
+      "bytes": 397907,
+      "sha256": "60605a0cc6781f00fe43df160f11dc69d902d00363bb85b864d9ea9c26f233a0",
+      "git_blob_sha": "04f1c36fa73a9acd1d1bb1e5aa25935a028dae9c"
+    },
+    "guide_pdf": {
+      "path": "problems/bcmp-k6-profile-tower/GUIDE.pdf",
+      "exists": true,
+      "bytes": 104910,
+      "sha256": "edf0994df8f2512d49c0ee05ad0c546941f2353d34391cef47d1a8187f0a663f",
+      "git_blob_sha": "d5b214406883f78e7546681163d57462d333876a"
+    },
+    "lean_dir": {
+      "path": "problems/bcmp-k6-profile-tower/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# The profile tower of a winning strategy: a Boolean combination of 2|Q|+2 F_sigma sets inside W_3\n\nWe prove, in a precise form stated by us, that in every prioritized game with three priorities on a tree with finitely many directions and finitely many states $`Q`$, every winning strategy $`\\sigma`$ of Eve has a profile tower $`W_3'(\\sigma)\\subseteq W_3`$ that is a Boolean combination of $`2|Q|+2`$ $`F_\\sigma`$ sets. Bojańczyk, Casares, Manthe and Parys conjecture that whenever Eve wins a prioritized Borel game, the winning sets can be replaced by smaller Boolean combinations of $`F_\\sigma`$ sets of bounded complexity so that Eve still wins, and note that this implies their Conjecture 19; their Remark 25 builds such a set for two priorities and one state. The tower is the analogous set for three priorities, with one maximal profile per state; whether Eve still wins after $`W_3`$ is replaced by it is the question this result leads to. [Source paper: Section 5.2.1, Remark 25 and Conjecture 19](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nA prioritized game with three priorities is played on positions $`(w,q)`$ of a node $`w`$ of a tree with a finite set $`D`$ of directions and a state $`q\\in Q`$; edges move to children and carry priorities $`1,2,3`$, and Eve wins a play when its branch lies in $`W_i`$ for the largest priority $`i`$ occurring infinitely often. Fix a strategy $`\\sigma`$ of Eve.\n\n- A **$`\\sigma`$-history** is a history in which every edge of Eve is the one $`\\sigma`$ chooses; $`(w,q)`$ is **$`\\sigma`$-reachable** if some $`\\sigma`$-history ends there. The **profile** $`\\mathrm{prof}_3(h)`$ is the 0/1 sequence marking the edges of $`h`$ with priority $`3`$, and $`\\lambda_q(w)`$ is the lexicographically greatest profile of a $`\\sigma`$-history ending at $`(w,q)`$ (the constant $`0`$ if there is none).\n- **Increases and decreases.** For a state $`q`$, a $`\\sigma`$-reachable $`(w,q)`$ is an increase (decrease) for $`q`$ if $`\\lambda_q`$ at $`w`$ is lexicographically larger (smaller) than at the previous prefix of $`w`$ at which $`q`$ is $`\\sigma`$-reachable.\n- **Witnesses.** The start is a witness, and a node is the next witness when every $`\\sigma`$-history ending there has an edge of priority $`3`$ whose source has depth at least that of the previous witness on the same branch.\n- **The tower.** With $`W_\\sigma`$ the set of branches of the plays consistent with $`\\sigma`$, and $`\\mathrm{Inf}(N)`$, $`\\mathrm{Fin}(N)`$ the branches passing infinitely or finitely many nodes of $`N`$,\n\n```math\nW_3'(\\sigma)=W_\\sigma\\cap\\Bigl(\\mathrm{Inf}(\\mathrm{Wit}_\\sigma)\\cup\\bigcup_{q\\in Q}\\bigl(\\mathrm{Fin}(\\mathrm{decr}_q)\\cap\\mathrm{Inf}(\\mathrm{incr}_q)\\bigr)\\Bigr).\n```\n\nA set is in $`\\mathrm{Bool}_m`$ if membership in it is decided by the pattern of membership in $`m`$ fixed $`F_\\sigma`$ sets, countable unions of closed sets.\n\n**Theorem.** For every prioritized game with three priorities on a tree with finitely many directions and finitely many states $`Q`$, with any $`W_1,W_2,W_3`$ and any initial position, and every winning strategy $`\\sigma`$ of Eve: $`W_3'(\\sigma)\\subseteq W_3`$ and $`W_3'(\\sigma)\\in\\mathrm{Bool}_{2|Q|+2}`$.\n\n**Replacing $`W_3`$.** If $`W_1`$ is all branches and $`W_2=\\emptyset`$, the game with $`W_3`$ replaced by $`W_3'(\\sigma)`$ has the same arena, $`W_1`$ full, $`W_2`$ empty and all three winning sets in $`\\mathrm{Bool}_{2|Q|+2}`$; and, for any $`X\\subseteq W_3`$, every strategy of Eve that wins the game with $`W_3`$ replaced by $`X`$ wins the original game, with the same memory.\n\n## How the proof works\n\n- **The count.** $`W_\\sigma`$ is closed: a branch lies in it exactly when each of its prefixes ends a $`\\sigma`$-history, by Kőnig's lemma. Every $`\\mathrm{Fin}(N)`$ is $`F_\\sigma`$, and $`\\mathrm{Inf}(N)`$ is its complement. So the $`2|Q|+2`$ sets $`W_\\sigma`$, $`\\mathrm{Fin}(\\mathrm{Wit}_\\sigma)`$, $`\\mathrm{Fin}(\\mathrm{decr}_q)`$ and $`\\mathrm{Fin}(\\mathrm{incr}_q)`$ for $`q\\in Q`$ decide membership in the tower.\n- **Witness case.** Along a branch of $`W_\\sigma`$ with infinitely many witnesses, every play of $`\\sigma`$ on that branch sees priority $`3`$ between consecutive witnesses, so priority $`3`$ recurs; $`\\sigma`$ wins the play, and the branch lies in $`W_3`$.\n- **Tower case.** If for some $`q`$ the profiles $`\\lambda_q`$ at the $`q`$-reachable prefixes decrease finitely often and increase infinitely often, they converge lexicographically to a limit with infinitely many $`1`$s. Kőnig's lemma over $`\\sigma`$-histories gives a play of $`\\sigma`$ along the same branch with priority $`3`$ exactly at those places; $`\\sigma`$ wins it, so the branch lies in $`W_3`$.\n- **Replacement.** A play won in the modified game is won in the original one, since only $`W_3`$ changes and $`X\\subseteq W_3`$; the arena, and with it every strategy with memory, is the same.\n\nIn our reading, witness nodes, the maximal profile at a node, $`W_\\sigma`$ and its closedness, and Kőnig's lemma along a branch are taken from the source (Propositions 23 and 24, Remark 25) and from Manthe's thesis; the witness and tower cases carry the arguments (i) and (ii) of Remark 25 from two priorities and one state to three priorities, with priority $`3`$ in the role of priority $`2`$, and the count is the coloring count of Remark 25 taken per state. The tower with one maximal profile per state compared with the previous $`q`$-reachable prefix, the count $`2|Q|+2`$, and the statements are ours. With one state, increases and decreases are those from a node to its child on the branches of $`W_\\sigma`$, as in Remark 25.\n\n## Formal verification\n\nLean proves the theorem for every $`W_1,W_2,W_3`$, its form with $`W_1`$ full and $`W_2`$ empty, the one-state reading, the replacement statements with the same memory, and every lemma: finiteness of $`\\sigma`$-histories, lexicographic limits, Kőnig's lemma over $`\\sigma`$-histories (Kőnig's lemma for inverse systems from Mathlib), closedness of $`W_\\sigma`$, the $`F_\\sigma`$ count and the two cases. The question whether Eve still wins after the replacement is stated in Lean as a proposition and not asserted. Cited and outside Lean, all read in the originals: Definition 18, Conjecture 19 and two sentences of Section 5.2.1 of the source, including the step from winning sets in $`\\mathrm{Bool}_m`$ to a memory bound depending on the numbers of priorities and sets; its Section 4.3, the proofs of Propositions 23 and 24, and Remark 25; Section A11 of its ancillary comparison of paper and formalization, which gives four $`F_\\sigma`$ sets for one state; and Definition 3.4.3(c), the proof of Proposition 3.4.1 and Remark 3.4.4 of S. Manthe, *Decidability in Borel Monadic Logic* (Bonn, 2026). Our reading of the sources, outside Lean: what the proof takes from them, as said above, and the formal readings of their phrases (Boolean combinations of $`F_\\sigma`$ sets, witness nodes, increases from a node to its child, the branches produced by $`\\sigma`$).\n\n[The tower lies in W₃ and is a Boolean combination of 2|Q| + 2 F_σ sets](lean/BCMPK6/Main.lean#L62 \"BCMPK6.main\") · [The same for every W₁ and W₂](lean/BCMPK6/Next.lean#L29 \"BCMPK6.tower_general\") · [Replacing W₃ by the tower keeps the class](lean/BCMPK6/Next.lean#L151 \"BCMPK6.withW3_tower\") · [A strategy winning the modified game wins the original one](lean/BCMPK6/Next.lean#L113 \"BCMPK6.isWinning_of_withW3\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k6-profile-tower.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK6`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7765,
+  "readme_lines": 49,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The profile tower of a winning strategy: a Boolean combination of 2|Q|+2 F_sigma sets inside W_3",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 24
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 33
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 41
+    }
+  ],
+  "sections": {
+    "The profile tower of a winning strategy: a Boolean combination of 2|Q|+2 F_sigma sets inside W_3": {
+      "level": 1,
+      "line": 1,
+      "chars": 7664,
+      "text": "We prove, in a precise form stated by us, that in every prioritized game with three priorities on a tree with finitely many directions and finitely many states $`Q`$, every winning strategy $`\\sigma`$ of Eve has a profile tower $`W_3'(\\sigma)\\subseteq W_3`$ that is a Boolean combination of $`2|Q|+2`$ $`F_\\sigma`$ sets. Bojańczyk, Casares, Manthe and Parys conjecture that whenever Eve wins a prioritized Borel game, the winning sets can be replaced by smaller Boolean combinations of $`F_\\sigma`$ sets of bounded complexity so that Eve still wins, and note that this implies their Conjecture 19; their Remark 25 builds such a set for two priorities and one state. The tower is the analogous set for three priorities, with one maximal profile per state; whether Eve still wins after $`W_3`$ is replaced by it is the question this result leads to. [Source paper: Section 5.2.1, Remark 25 and Conjecture 19](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nA prioritized game with three priorities is played on positions $`(w,q)`$ of a node $`w`$ of a tree with a finite set $`D`$ of directions and a state $`q\\in Q`$; edges move to children and carry priorities $`1,2,3`$, and Eve wins a play when its branch lies in $`W_i`$ for the largest priority $`i`$ occurring infinitely often. Fix a strategy $`\\sigma`$ of Eve.\n\n- A **$`\\sigma`$-history** is a history in which every edge of Eve is the one $`\\sigma`$ chooses; $`(w,q)`$ is **$`\\sigma`$-reachable** if some $`\\sigma`$-history ends there. The **profile** $`\\mathrm{prof}_3(h)`$ is the 0/1 sequence marking the edges of $`h`$ with priority $`3`$, and $`\\lambda_q(w)`$ is the lexicographically greatest profile of a $`\\sigma`$-history ending at $`(w,q)`$ (the constant $`0`$ if there is none).\n- **Increases and decreases.** For a state $`q`$, a $`\\sigma`$-reachable $`(w,q)`$ is an increase (decrease) for $`q`$ if $`\\lambda_q`$ at $`w`$ is lexicographically larger (smaller) than at the previous prefix of $`w`$ at which $`q`$ is $`\\sigma`$-reachable.\n- **Witnesses.** The start is a witness, and a node is the next witness when every $`\\sigma`$-history ending there has an edge of priority $`3`$ whose source has depth at least that of the previous witness on the same branch.\n- **The tower.** With $`W_\\sigma`$ the set of branches of the plays consistent with $`\\sigma`$, and $`\\mathrm{Inf}(N)`$, $`\\mathrm{Fin}(N)`$ the branches passing infinitely or finitely many nodes of $`N`$,\n\n```math\nW_3'(\\sigma)=W_\\sigma\\cap\\Bigl(\\mathrm{Inf}(\\mathrm{Wit}_\\sigma)\\cup\\bigcup_{q\\in Q}\\bigl(\\mathrm{Fin}(\\mathrm{decr}_q)\\cap\\mathrm{Inf}(\\mathrm{incr}_q)\\bigr)\\Bigr).\n```\n\nA set is in $`\\mathrm{Bool}_m`$ if membership in it is decided by the pattern of membership in $`m`$ fixed $`F_\\sigma`$ sets, countable unions of closed sets.\n\n**Theorem.** For every prioritized game with three priorities on a tree with finitely many directions and finitely many states $`Q`$, with any $`W_1,W_2,W_3`$ and any initial position, and every winning strategy $`\\sigma`$ of Eve: $`W_3'(\\sigma)\\subseteq W_3`$ and $`W_3'(\\sigma)\\in\\mathrm{Bool}_{2|Q|+2}`$.\n\n**Replacing $`W_3`$.** If $`W_1`$ is all branches and $`W_2=\\emptyset`$, the game with $`W_3`$ replaced by $`W_3'(\\sigma)`$ has the same arena, $`W_1`$ full, $`W_2`$ empty and all three winning sets in $`\\mathrm{Bool}_{2|Q|+2}`$; and, for any $`X\\subseteq W_3`$, every strategy of Eve that wins the game with $`W_3`$ replaced by $`X`$ wins the original game, with the same memory.\n\n## How the proof works\n\n- **The count.** $`W_\\sigma`$ is closed: a branch lies in it exactly when each of its prefixes ends a $`\\sigma`$-history, by Kőnig's lemma. Every $`\\mathrm{Fin}(N)`$ is $`F_\\sigma`$, and $`\\mathrm{Inf}(N)`$ is its complement. So the $`2|Q|+2`$ sets $`W_\\sigma`$, $`\\mathrm{Fin}(\\mathrm{Wit}_\\sigma)`$, $`\\mathrm{Fin}(\\mathrm{decr}_q)`$ and $`\\mathrm{Fin}(\\mathrm{incr}_q)`$ for $`q\\in Q`$ decide membership in the tower.\n- **Witness case.** Along a branch of $`W_\\sigma`$ with infinitely many witnesses, every play of $`\\sigma`$ on that branch sees priority $`3`$ between consecutive witnesses, so priority $`3`$ recurs; $`\\sigma`$ wins the play, and the branch lies in $`W_3`$.\n- **Tower case.** If for some $`q`$ the profiles $`\\lambda_q`$ at the $`q`$-reachable prefixes decrease finitely often and increase infinitely often, they converge lexicographically to a limit with infinitely many $`1`$s. Kőnig's lemma over $`\\sigma`$-histories gives a play of $`\\sigma`$ along the same branch with priority $`3`$ exactly at those places; $`\\sigma`$ wins it, so the branch lies in $`W_3`$.\n- **Replacement.** A play won in the modified game is won in the original one, since only $`W_3`$ changes and $`X\\subseteq W_3`$; the arena, and with it every strategy with memory, is the same.\n\nIn our reading, witness nodes, the maximal profile at a node, $`W_\\sigma`$ and its closedness, and Kőnig's lemma along a branch are taken from the source (Propositions 23 and 24, Remark 25) and from Manthe's thesis; the witness and tower cases carry the arguments (i) and (ii) of Remark 25 from two priorities and one state to three priorities, with priority $`3`$ in the role of priority $`2`$, and the count is the coloring count of Remark 25 taken per state. The tower with one maximal profile per state compared with the previous $`q`$-reachable prefix, the count $`2|Q|+2`$, and the statements are ours. With one state, increases and decreases are those from a node to its child on the branches of $`W_\\sigma`$, as in Remark 25.\n\n## Formal verification\n\nLean proves the theorem for every $`W_1,W_2,W_3`$, its form with $`W_1`$ full and $`W_2`$ empty, the one-state reading, the replacement statements with the same memory, and every lemma: finiteness of $`\\sigma`$-histories, lexicographic limits, Kőnig's lemma over $`\\sigma`$-histories (Kőnig's lemma for inverse systems from Mathlib), closedness of $`W_\\sigma`$, the $`F_\\sigma`$ count and the two cases. The question whether Eve still wins after the replacement is stated in Lean as a proposition and not asserted. Cited and outside Lean, all read in the originals: Definition 18, Conjecture 19 and two sentences of Section 5.2.1 of the source, including the step from winning sets in $`\\mathrm{Bool}_m`$ to a memory bound depending on the numbers of priorities and sets; its Section 4.3, the proofs of Propositions 23 and 24, and Remark 25; Section A11 of its ancillary comparison of paper and formalization, which gives four $`F_\\sigma`$ sets for one state; and Definition 3.4.3(c), the proof of Proposition 3.4.1 and Remark 3.4.4 of S. Manthe, *Decidability in Borel Monadic Logic* (Bonn, 2026). Our reading of the sources, outside Lean: what the proof takes from them, as said above, and the formal readings of their phrases (Boolean combinations of $`F_\\sigma`$ sets, witness nodes, increases from a node to its child, the branches produced by $`\\sigma`$).\n\n[The tower lies in W₃ and is a Boolean combination of 2|Q| + 2 F_σ sets](lean/BCMPK6/Main.lean#L62 \"BCMPK6.main\") · [The same for every W₁ and W₂](lean/BCMPK6/Next.lean#L29 \"BCMPK6.tower_general\") · [Replacing W₃ by the tower keeps the class](lean/BCMPK6/Next.lean#L151 \"BCMPK6.withW3_tower\") · [A strategy winning the modified game wins the original one](lean/BCMPK6/Next.lean#L113 \"BCMPK6.isWinning_of_withW3\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k6-profile-tower.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK6`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2512,
+      "text": "A prioritized game with three priorities is played on positions $`(w,q)`$ of a node $`w`$ of a tree with a finite set $`D`$ of directions and a state $`q\\in Q`$; edges move to children and carry priorities $`1,2,3`$, and Eve wins a play when its branch lies in $`W_i`$ for the largest priority $`i`$ occurring infinitely often. Fix a strategy $`\\sigma`$ of Eve.\n\n- A **$`\\sigma`$-history** is a history in which every edge of Eve is the one $`\\sigma`$ chooses; $`(w,q)`$ is **$`\\sigma`$-reachable** if some $`\\sigma`$-history ends there. The **profile** $`\\mathrm{prof}_3(h)`$ is the 0/1 sequence marking the edges of $`h`$ with priority $`3`$, and $`\\lambda_q(w)`$ is the lexicographically greatest profile of a $`\\sigma`$-history ending at $`(w,q)`$ (the constant $`0`$ if there is none).\n- **Increases and decreases.** For a state $`q`$, a $`\\sigma`$-reachable $`(w,q)`$ is an increase (decrease) for $`q`$ if $`\\lambda_q`$ at $`w`$ is lexicographically larger (smaller) than at the previous prefix of $`w`$ at which $`q`$ is $`\\sigma`$-reachable.\n- **Witnesses.** The start is a witness, and a node is the next witness when every $`\\sigma`$-history ending there has an edge of priority $`3`$ whose source has depth at least that of the previous witness on the same branch.\n- **The tower.** With $`W_\\sigma`$ the set of branches of the plays consistent with $`\\sigma`$, and $`\\mathrm{Inf}(N)`$, $`\\mathrm{Fin}(N)`$ the branches passing infinitely or finitely many nodes of $`N`$,\n\n```math\nW_3'(\\sigma)=W_\\sigma\\cap\\Bigl(\\mathrm{Inf}(\\mathrm{Wit}_\\sigma)\\cup\\bigcup_{q\\in Q}\\bigl(\\mathrm{Fin}(\\mathrm{decr}_q)\\cap\\mathrm{Inf}(\\mathrm{incr}_q)\\bigr)\\Bigr).\n```\n\nA set is in $`\\mathrm{Bool}_m`$ if membership in it is decided by the pattern of membership in $`m`$ fixed $`F_\\sigma`$ sets, countable unions of closed sets.\n\n**Theorem.** For every prioritized game with three priorities on a tree with finitely many directions and finitely many states $`Q`$, with any $`W_1,W_2,W_3`$ and any initial position, and every winning strategy $`\\sigma`$ of Eve: $`W_3'(\\sigma)\\subseteq W_3`$ and $`W_3'(\\sigma)\\in\\mathrm{Bool}_{2|Q|+2}`$.\n\n**Replacing $`W_3`$.** If $`W_1`$ is all branches and $`W_2=\\emptyset`$, the game with $`W_3`$ replaced by $`W_3'(\\sigma)`$ has the same arena, $`W_1`$ full, $`W_2`$ empty and all three winning sets in $`\\mathrm{Bool}_{2|Q|+2}`$; and, for any $`X\\subseteq W_3`$, every strategy of Eve that wins the game with $`W_3`$ replaced by $`X`$ wins the original game, with the same memory."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 24,
+      "chars": 2014,
+      "text": "- **The count.** $`W_\\sigma`$ is closed: a branch lies in it exactly when each of its prefixes ends a $`\\sigma`$-history, by Kőnig's lemma. Every $`\\mathrm{Fin}(N)`$ is $`F_\\sigma`$, and $`\\mathrm{Inf}(N)`$ is its complement. So the $`2|Q|+2`$ sets $`W_\\sigma`$, $`\\mathrm{Fin}(\\mathrm{Wit}_\\sigma)`$, $`\\mathrm{Fin}(\\mathrm{decr}_q)`$ and $`\\mathrm{Fin}(\\mathrm{incr}_q)`$ for $`q\\in Q`$ decide membership in the tower.\n- **Witness case.** Along a branch of $`W_\\sigma`$ with infinitely many witnesses, every play of $`\\sigma`$ on that branch sees priority $`3`$ between consecutive witnesses, so priority $`3`$ recurs; $`\\sigma`$ wins the play, and the branch lies in $`W_3`$.\n- **Tower case.** If for some $`q`$ the profiles $`\\lambda_q`$ at the $`q`$-reachable prefixes decrease finitely often and increase infinitely often, they converge lexicographically to a limit with infinitely many $`1`$s. Kőnig's lemma over $`\\sigma`$-histories gives a play of $`\\sigma`$ along the same branch with priority $`3`$ exactly at those places; $`\\sigma`$ wins it, so the branch lies in $`W_3`$.\n- **Replacement.** A play won in the modified game is won in the original one, since only $`W_3`$ changes and $`X\\subseteq W_3`$; the arena, and with it every strategy with memory, is the same.\n\nIn our reading, witness nodes, the maximal profile at a node, $`W_\\sigma`$ and its closedness, and Kőnig's lemma along a branch are taken from the source (Propositions 23 and 24, Remark 25) and from Manthe's thesis; the witness and tower cases carry the arguments (i) and (ii) of Remark 25 from two priorities and one state to three priorities, with priority $`3`$ in the role of priority $`2`$, and the count is the coloring count of Remark 25 taken per state. The tower with one maximal profile per state compared with the previous $`q`$-reachable prefix, the count $`2|Q|+2`$, and the statements are ours. With one state, increases and decreases are those from a node to its child on the branches of $`W_\\sigma`$, as in Remark 25."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 33,
+      "chars": 1904,
+      "text": "Lean proves the theorem for every $`W_1,W_2,W_3`$, its form with $`W_1`$ full and $`W_2`$ empty, the one-state reading, the replacement statements with the same memory, and every lemma: finiteness of $`\\sigma`$-histories, lexicographic limits, Kőnig's lemma over $`\\sigma`$-histories (Kőnig's lemma for inverse systems from Mathlib), closedness of $`W_\\sigma`$, the $`F_\\sigma`$ count and the two cases. The question whether Eve still wins after the replacement is stated in Lean as a proposition and not asserted. Cited and outside Lean, all read in the originals: Definition 18, Conjecture 19 and two sentences of Section 5.2.1 of the source, including the step from winning sets in $`\\mathrm{Bool}_m`$ to a memory bound depending on the numbers of priorities and sets; its Section 4.3, the proofs of Propositions 23 and 24, and Remark 25; Section A11 of its ancillary comparison of paper and formalization, which gives four $`F_\\sigma`$ sets for one state; and Definition 3.4.3(c), the proof of Proposition 3.4.1 and Remark 3.4.4 of S. Manthe, *Decidability in Borel Monadic Logic* (Bonn, 2026). Our reading of the sources, outside Lean: what the proof takes from them, as said above, and the formal readings of their phrases (Boolean combinations of $`F_\\sigma`$ sets, witness nodes, increases from a node to its child, the branches produced by $`\\sigma`$).\n\n[The tower lies in W₃ and is a Boolean combination of 2|Q| + 2 F_σ sets](lean/BCMPK6/Main.lean#L62 \"BCMPK6.main\") · [The same for every W₁ and W₂](lean/BCMPK6/Next.lean#L29 \"BCMPK6.tower_general\") · [Replacing W₃ by the tower keeps the class](lean/BCMPK6/Next.lean#L151 \"BCMPK6.withW3_tower\") · [A strategy winning the modified game wins the original one](lean/BCMPK6/Next.lean#L113 \"BCMPK6.isWinning_of_withW3\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k6-profile-tower.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 41,
+      "chars": 215,
+      "text": "The default Lake target is `BCMPK6`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper: Section 5.2.1, Remark 25 and Conjecture 19",
+      "target": "https://arxiv.org/abs/2611.10136v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "The tower lies in W₃ and is a Boolean combination of 2|Q| + 2 F_σ sets",
+      "target": "lean/BCMPK6/Main.lean#L62",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "The same for every W₁ and W₂",
+      "target": "lean/BCMPK6/Next.lean#L29",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Replacing W₃ by the tower keeps the class",
+      "target": "lean/BCMPK6/Next.lean#L151",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "A strategy winning the modified game wins the original one",
+      "target": "lean/BCMPK6/Next.lean#L113",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Research note",
+      "target": "bcmp-k6-profile-tower.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 39
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 39
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "The tower lies in W₃ and is a Boolean combination of 2|Q| + 2 F_σ sets",
+      "path": "lean/BCMPK6/Main.lean",
+      "repo_path": "problems/bcmp-k6-profile-tower/lean/BCMPK6/Main.lean",
+      "line": 62,
+      "symbol": "BCMPK6.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The same for every W₁ and W₂",
+      "path": "lean/BCMPK6/Next.lean",
+      "repo_path": "problems/bcmp-k6-profile-tower/lean/BCMPK6/Next.lean",
+      "line": 29,
+      "symbol": "BCMPK6.tower_general",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Replacing W₃ by the tower keeps the class",
+      "path": "lean/BCMPK6/Next.lean",
+      "repo_path": "problems/bcmp-k6-profile-tower/lean/BCMPK6/Next.lean",
+      "line": 151,
+      "symbol": "BCMPK6.withW3_tower",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "A strategy winning the modified game wins the original one",
+      "path": "lean/BCMPK6/Next.lean",
+      "repo_path": "problems/bcmp-k6-profile-tower/lean/BCMPK6/Next.lean",
+      "line": 113,
+      "symbol": "BCMPK6.isWinning_of_withW3",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2611.10136v1",
+        "base": "2611.10136",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2611.10136v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Conjecture 19",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    },
+    {
+      "text": "Remark 25",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    },
+    {
+      "text": "Section 5.2.1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form stated by us, that in every prioritized game with three priorities on a tree with finitely many directions and finitely many states $`Q`$, every winning strategy $`\\sigma`$ of Eve has a profile tower $`W_3'(\\sigma)\\subseteq W_3`$ that is a Boolean combination of $`2|Q|+2`$ $`F_\\sigma`$ sets.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "Bojańczyk, Casares, Manthe and Parys conjecture that whenever Eve wins a prioritized Borel game, the winning sets can be replaced by smaller Boolean combinations of $`F_\\sigma`$ sets of bounded complexity so that Eve still wins, and note that this implies their Conjecture 19; their Remark 25 builds such a set for two priorities and one state.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "[Source paper: Section 5.2.1, Remark 25 and Conjecture 19](https://arxiv.org/abs/2611.10136v1)",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Cited and outside Lean, all read in the originals: Definition 18, Conjecture 19 and two sentences of Section 5.2.1 of the source, including the step from winning sets in $`\\mathrm{Bool}_m`$ to a memory bound depending on the numbers of priorities and sets; its Section 4.3, the proofs of Propositions 23 and 24, and Remark 25; Section A11 of its ancillary comparison of paper and formalization, which gives four $`F_\\sigma`$ sets for one state; and Definition 3.4.3(c), the proof of Proposition 3.4.1 and Remark 3.4.4 of S. Manthe, *Decidability in Borel Monadic Logic* (Bonn, 2026).",
+      "line": 35,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Our reading of the sources, outside Lean: what the proof takes from them, as said above, and the formal readings of their phrases (Boolean combinations of $`F_\\sigma`$ sets, witness nodes, increases from a node to its child, the branches produced by $`\\sigma`$).",
+      "line": 35,
+      "triggers": [
+        "outside Lean"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited and outside Lean, all read in the originals: Definition 18, Conjecture 19 and two sentences of Section 5.2.1 of the source, including the step from winning sets in $`\\mathrm{Bool}_m`$ to a memory bound depending on the numbers of priorities and sets; its Section 4.3, the proofs of Propositions 23 and 24, and Remark 25; Section A11 of its ancillary comparison of paper and formalization, which gives four $`F_\\sigma`$ sets for one state; and Definition 3.4.3(c), the proof of Proposition 3.4.1 and Remark 3.4.4 of S. Manthe, *Decidability in Borel Monadic Logic* (Bonn, 2026).",
+      "line": 35
+    },
+    {
+      "sentence": "Our reading of the sources, outside Lean: what the proof takes from them, as said above, and the formal readings of their phrases (Boolean combinations of $`F_\\sigma`$ sets, witness nodes, increases from a node to its child, the branches produced by $`\\sigma`$).",
+      "line": 35
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/bcmp-k6-profile-tower/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/bcmp-k6-profile-tower/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/bcmp-k6-profile-tower/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/bcmp-k6-profile-tower/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BCMPK6",
+        "default_targets": [
+          "BCMPK6"
+        ],
+        "lean_libs": [
+          "BCMPK6"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BCMPK6"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 2031,
+    "lean_bytes": 93308,
+    "statement_files": 8,
+    "statement_file_paths": [
+      "problems/bcmp-k6-profile-tower/lean/BCMPK6/Basic.lean",
+      "problems/bcmp-k6-profile-tower/lean/BCMPK6/Cases.lean",
+      "problems/bcmp-k6-profile-tower/lean/BCMPK6/Konig.lean",
+      "problems/bcmp-k6-profile-tower/lean/BCMPK6/LexLimit.lean",
+      "problems/bcmp-k6-profile-tower/lean/BCMPK6/Main.lean",
+      "problems/bcmp-k6-profile-tower/lean/BCMPK6/Next.lean",
+      "problems/bcmp-k6-profile-tower/lean/BCMPK6/Nodes.lean",
+      "problems/bcmp-k6-profile-tower/lean/BCMPK6/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7655,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2611.10136v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BCMPK6.main",
+        "description": "The tower lies in W₃ and is a Boolean combination of 2|Q| + 2 F_σ sets",
+        "path": "lean/BCMPK6/Main.lean#L62",
+        "repo_path": "problems/bcmp-k6-profile-tower/lean/BCMPK6/Main.lean",
+        "line": 62,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK6.tower_general",
+        "description": "The same for every W₁ and W₂",
+        "path": "lean/BCMPK6/Next.lean#L29",
+        "repo_path": "problems/bcmp-k6-profile-tower/lean/BCMPK6/Next.lean",
+        "line": 29,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK6.withW3_tower",
+        "description": "Replacing W₃ by the tower keeps the class",
+        "path": "lean/BCMPK6/Next.lean#L151",
+        "repo_path": "problems/bcmp-k6-profile-tower/lean/BCMPK6/Next.lean",
+        "line": 151,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK6.isWinning_of_withW3",
+        "description": "A strategy winning the modified game wins the original one",
+        "path": "lean/BCMPK6/Next.lean#L113",
+        "repo_path": "problems/bcmp-k6-profile-tower/lean/BCMPK6/Next.lean",
+        "line": 113,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/bcmp-k6-profile-tower/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "In every winning game for Eve under the hypotheses of Section 5, is there a winning strategy $`\\sigma`$ such that Eve still wins after replacing $`W_3`$ by $`W'_3(\\sigma)`$?"
+    ],
+    "open_sources": [
+      "problems/bcmp-k6-profile-tower/bcmp-k6-profile-tower.pdf#page=5"
+    ],
+    "question_source": "problems/bcmp-k6-profile-tower/README.md",
+    "idea_source": "problems/bcmp-k6-profile-tower/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Casares",
+        "label": "Conjecture 19 · Remark 25",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "M. Bojańczyk",
+        "label": "Conjecture 19 · Remark 25",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "P. Parys",
+        "label": "Conjecture 19 · Remark 25",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "S. Manthe",
+        "label": "Conjecture 19 · Remark 25",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "bcmp-k6-profile-tower",
+        "b": "bcmp-k7-hs-memory",
+        "other": "bcmp-k7-hs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k4-compressed-gs",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k4-compressed-gs",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k1-h1",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k6-profile-tower",
+        "b": "chromatic-memory-borel-games",
+        "other": "chromatic-memory-borel-games",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k2-gs-memory",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k2-gs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k11-landing-ambiguity",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k5-binary-simulation",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k5-binary-simulation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k3-theorem-r",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k3-theorem-r",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k10-reset-uniformisation",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k10-reset-uniformisation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k12-segment-coherence",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k12-segment-coherence",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k14-public-bound",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k6-profile-tower",
+        "b": "bcmp-k8-residual-index",
+        "other": "bcmp-k8-residual-index",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

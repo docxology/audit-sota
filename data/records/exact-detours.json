@@ -1,0 +1,388 @@
+{
+  "id": "exact-detours",
+  "title": "Exact detours in token sliding on subdivided stars",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "In four-arm trees with $`r`$ tokens on the long arm, two specified $`k`$-path covers have net transport two and exact slide distance $`2r(k-\\lfloor(k-1)/2\\rfloor)+2`$. The distance grows linearly with tree size at fixed $`k`$, quantifying the cost of temporary displacements.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/exact-detours/",
+  "paths": {
+    "readme": "problems/exact-detours/README.md",
+    "research_pdf": "problems/exact-detours/exact-detours.pdf",
+    "guide_pdf": "problems/exact-detours/GUIDE.pdf",
+    "lean_dir": "problems/exact-detours/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/exact-detours/README.md",
+      "exists": true,
+      "bytes": 3165,
+      "sha256": "69530fd7c290257586f6be59dd323d8bf0536ee7a2fc7f0027bfc1c1b21f1a47",
+      "git_blob_sha": "d32b8c43961925f28cf9d017def0be2bfb387e9f"
+    },
+    "research_pdf": {
+      "path": "problems/exact-detours/exact-detours.pdf",
+      "exists": true,
+      "bytes": 198551,
+      "sha256": "4ddcab1754e31deced752019b3b2a9edef989b5ba36ed5479c6fbdce62e9ecf9",
+      "git_blob_sha": "33bc3b564180827b6d231c03abe3ee977f83607e"
+    },
+    "guide_pdf": {
+      "path": "problems/exact-detours/GUIDE.pdf",
+      "exists": true,
+      "bytes": 90844,
+      "sha256": "ba4bc51583d574f6b751f49b0886c9d9a1fade575de01edcaef196160b3f5a2f",
+      "git_blob_sha": "f38034260c2730da4cb003e9803ba1158c19f5a4"
+    },
+    "lean_dir": {
+      "path": "problems/exact-detours/lean",
+      "exists": true,
+      "entries": 11
+    }
+  },
+  "readme_text": "# Exact detours in token sliding on subdivided stars\n\nFix $`k\\ge 3`$ and $`r\\ge 1`$. Take a star with three arms of length $`\\lfloor k/2\\rfloor`$ and one of length $`kr`$. Both endpoint configurations carry a token at the center and at positions $`k,2k,\\ldots,rk`$ on the long arm. The remaining token starts next to the center on one short arm and finishes next to it on another. Each slide moves one token along an edge and must preserve coverage of every path on $`k`$ vertices.\n\nThe minimum number of slides is\n\n```math\n2r\\bigl(k-\\lfloor(k-1)/2\\rfloor\\bigr)+2.\n```\n\nThe net transport across edge cuts is two. For fixed $`k`$, the distance grows linearly in the tree size. This quantifies the cost of temporary displacements in a family motivated by D. A. Hoang’s question about constructing polynomial-length routes in polynomial time on trees. [Source paper, §6](https://arxiv.org/html/2610.31261v1)\n\n## Why the long arm has to move twice\n\n1. Put $`a=\\lfloor k/2\\rfloor`$ and $`b=\\lfloor(k-1)/2\\rfloor`$, so $`a+b+1=k`$. A path avoiding the center lies in one arm. A path through an empty center uses prefixes of at most two arms. Coverage therefore reduces to hitting every internal interval of length $`k`$ and forbidding two empty prefixes that, together with the center, contain $`k`$ vertices.\n2. The center token must move because the source and target counts on a short arm differ. At the first such move, one formerly empty short arm must receive this token. Another short arm remains empty, forcing the first long-arm token to lie at position at most $`b`$. Consecutive tokens have gaps at most $`k`$, so token $`i`$ lies at position at most $`b+(i-1)k`$. The sum of long-arm positions has fallen by at least $`r(k-b)`$. Reversing the final part of any route gives the same preparation cost at the other end.\n3. To attain the bound, shift each long-arm token inward by $`k-b`$, starting at the far end. This order keeps all successive gaps between one and $`k`$. Move the center token onto the target short arm and the source short-arm token into the center, then undo the long-arm sweep. The two center moves account for the final additive two.\n\n## Formal scope\n\nLean works with the finite subdivided star, paths and admissible unit slides. It proves existence of a route of the displayed length and the lower bound for every route. On these stars it also checks the cut identity: length equals net transport plus twice the number of oppositely directed crossing pairs, summed over edges. Thus every shortest route has exactly $`r(k-b)`$ such pairs. The broader quadratic upper-bound question for arbitrary trees is open.\n\n[Source question](https://arxiv.org/abs/2610.31261v1)\n\n## Files and verification\n\n[Guide](GUIDE.pdf) · [Research note](exact-detours.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Exact slide-distance theorem in Lean](lean/PathCoverDetours/Lower.lean#L404)\n\nWith Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3156,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Exact detours in token sliding on subdivided stars",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Why the long arm has to move twice",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Files and verification",
+      "line": 25
+    }
+  ],
+  "sections": {
+    "Exact detours in token sliding on subdivided stars": {
+      "level": 1,
+      "line": 1,
+      "chars": 3101,
+      "text": "Fix $`k\\ge 3`$ and $`r\\ge 1`$. Take a star with three arms of length $`\\lfloor k/2\\rfloor`$ and one of length $`kr`$. Both endpoint configurations carry a token at the center and at positions $`k,2k,\\ldots,rk`$ on the long arm. The remaining token starts next to the center on one short arm and finishes next to it on another. Each slide moves one token along an edge and must preserve coverage of every path on $`k`$ vertices.\n\nThe minimum number of slides is\n\n```math\n2r\\bigl(k-\\lfloor(k-1)/2\\rfloor\\bigr)+2.\n```\n\nThe net transport across edge cuts is two. For fixed $`k`$, the distance grows linearly in the tree size. This quantifies the cost of temporary displacements in a family motivated by D. A. Hoang’s question about constructing polynomial-length routes in polynomial time on trees. [Source paper, §6](https://arxiv.org/html/2610.31261v1)\n\n## Why the long arm has to move twice\n\n1. Put $`a=\\lfloor k/2\\rfloor`$ and $`b=\\lfloor(k-1)/2\\rfloor`$, so $`a+b+1=k`$. A path avoiding the center lies in one arm. A path through an empty center uses prefixes of at most two arms. Coverage therefore reduces to hitting every internal interval of length $`k`$ and forbidding two empty prefixes that, together with the center, contain $`k`$ vertices.\n2. The center token must move because the source and target counts on a short arm differ. At the first such move, one formerly empty short arm must receive this token. Another short arm remains empty, forcing the first long-arm token to lie at position at most $`b`$. Consecutive tokens have gaps at most $`k`$, so token $`i`$ lies at position at most $`b+(i-1)k`$. The sum of long-arm positions has fallen by at least $`r(k-b)`$. Reversing the final part of any route gives the same preparation cost at the other end.\n3. To attain the bound, shift each long-arm token inward by $`k-b`$, starting at the far end. This order keeps all successive gaps between one and $`k`$. Move the center token onto the target short arm and the source short-arm token into the center, then undo the long-arm sweep. The two center moves account for the final additive two.\n\n## Formal scope\n\nLean works with the finite subdivided star, paths and admissible unit slides. It proves existence of a route of the displayed length and the lower bound for every route. On these stars it also checks the cut identity: length equals net transport plus twice the number of oppositely directed crossing pairs, summed over edges. Thus every shortest route has exactly $`r(k-b)`$ such pairs. The broader quadratic upper-bound question for arbitrary trees is open.\n\n[Source question](https://arxiv.org/abs/2610.31261v1)\n\n## Files and verification\n\n[Guide](GUIDE.pdf) · [Research note](exact-detours.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Exact slide-distance theorem in Lean](lean/PathCoverDetours/Lower.lean#L404)\n\nWith Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Why the long arm has to move twice": {
+      "level": 2,
+      "line": 13,
+      "chars": 1214,
+      "text": "1. Put $`a=\\lfloor k/2\\rfloor`$ and $`b=\\lfloor(k-1)/2\\rfloor`$, so $`a+b+1=k`$. A path avoiding the center lies in one arm. A path through an empty center uses prefixes of at most two arms. Coverage therefore reduces to hitting every internal interval of length $`k`$ and forbidding two empty prefixes that, together with the center, contain $`k`$ vertices.\n2. The center token must move because the source and target counts on a short arm differ. At the first such move, one formerly empty short arm must receive this token. Another short arm remains empty, forcing the first long-arm token to lie at position at most $`b`$. Consecutive tokens have gaps at most $`k`$, so token $`i`$ lies at position at most $`b+(i-1)k`$. The sum of long-arm positions has fallen by at least $`r(k-b)`$. Reversing the final part of any route gives the same preparation cost at the other end.\n3. To attain the bound, shift each long-arm token inward by $`k-b`$, starting at the far end. This order keeps all successive gaps between one and $`k`$. Move the center token onto the target short arm and the source short-arm token into the center, then undo the long-arm sweep. The two center moves account for the final additive two."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 19,
+      "chars": 513,
+      "text": "Lean works with the finite subdivided star, paths and admissible unit slides. It proves existence of a route of the displayed length and the lower bound for every route. On these stars it also checks the cut identity: length equals net transport plus twice the number of oppositely directed crossing pairs, summed over edges. Thus every shortest route has exactly $`r(k-b)`$ such pairs. The broader quadratic upper-bound question for arbitrary trees is open.\n\n[Source question](https://arxiv.org/abs/2610.31261v1)"
+    },
+    "Files and verification": {
+      "level": 2,
+      "line": 25,
+      "chars": 435,
+      "text": "[Guide](GUIDE.pdf) · [Research note](exact-detours.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Exact slide-distance theorem in Lean](lean/PathCoverDetours/Lower.lean#L404)\n\nWith Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §6",
+      "target": "https://arxiv.org/html/2610.31261v1",
+      "kind": "arxiv",
+      "line": 11
+    },
+    {
+      "text": "Source question",
+      "target": "https://arxiv.org/abs/2610.31261v1",
+      "kind": "arxiv",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Research note",
+      "target": "exact-detours.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Exact slide-distance theorem in Lean",
+      "target": "lean/PathCoverDetours/Lower.lean#L404",
+      "kind": "declaration",
+      "line": 27
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exact slide-distance theorem in Lean",
+      "path": "lean/PathCoverDetours/Lower.lean",
+      "repo_path": "problems/exact-detours/lean/PathCoverDetours/Lower.lean",
+      "line": 404,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2610.31261v1",
+        "base": "2610.31261",
+        "version": "v1",
+        "line": 23
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/html/2610.31261v1",
+        "kind": "arxiv",
+        "line": 11
+      },
+      {
+        "value": "https://arxiv.org/abs/2610.31261v1",
+        "kind": "arxiv",
+        "line": 23
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "D. A. Hoang",
+      "kind": "author",
+      "line": 11,
+      "link": "https://arxiv.org/html/2610.31261v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "At the first such move, one formerly empty short arm must receive this token.",
+      "line": 16,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Another short arm remains empty, forcing the first long-arm token to lie at position at most $`b`$.",
+      "line": 16,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/exact-detours/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/exact-detours/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/exact-detours/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/exact-detours/lean/lakefile.toml",
+        "format": "toml",
+        "package": "PathCoverDetours",
+        "default_targets": [
+          "PathCoverDetours"
+        ],
+        "lean_libs": [
+          "PathCoverDetours"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "PathCoverDetours"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 7,
+    "lean_lines": 1801,
+    "lean_bytes": 73848,
+    "statement_files": 6,
+    "statement_file_paths": [
+      "problems/exact-detours/lean/PathCoverDetours/Arms.lean",
+      "problems/exact-detours/lean/PathCoverDetours/Cuts.lean",
+      "problems/exact-detours/lean/PathCoverDetours/Graph.lean",
+      "problems/exact-detours/lean/PathCoverDetours/Growth.lean",
+      "problems/exact-detours/lean/PathCoverDetours/Lower.lean",
+      "problems/exact-detours/lean/PathCoverDetours/Sweep.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 2807,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/html/2610.31261v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "PathCoverDetours.exact_distance",
+        "description": "Exact slide-distance theorem",
+        "path": "lean/PathCoverDetours/Lower.lean#L404",
+        "repo_path": "problems/exact-detours/lean/PathCoverDetours/Lower.lean",
+        "line": 404,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/exact-detours/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/exact-detours/README.md",
+    "idea_source": "problems/exact-detours/README.md#why-the-long-arm-has-to-move-twice",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Suzuki",
+        "label": "Earlier result on paths",
+        "url": "https://arxiv.org/abs/1911.03026v2"
+      },
+      {
+        "author": "D. A. Hoang",
+        "label": "Routes on trees · §6",
+        "url": "https://arxiv.org/html/2610.31261v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "exact-detours",
+        "b": "path-cover-route-search",
+        "other": "path-cover-route-search",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "exact-detours",
+        "b": "tree-path-covers",
+        "other": "tree-path-covers",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "exact-detours",
+        "b": "spider-path-covers",
+        "other": "spider-path-covers",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "exact-detours",
+        "b": "tree-slides-not-quadratic",
+        "other": "tree-slides-not-quadratic",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

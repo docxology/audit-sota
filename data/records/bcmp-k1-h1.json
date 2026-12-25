@@ -1,0 +1,593 @@
+{
+  "id": "bcmp-k1-h1",
+  "title": "A two-state prioritized Borel game with three priorities in which Eve needs two memory states",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "A two-state prioritized Borel game on the binary tree with three priorities requires exactly two memory states for Eve to win. An alternating strategy stores one bit, and Adam can defeat every memoryless strategy.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/bcmp-k1-h1/",
+  "paths": {
+    "readme": "problems/bcmp-k1-h1/README.md",
+    "research_pdf": "problems/bcmp-k1-h1/bcmp-k1-h1.pdf",
+    "guide_pdf": "problems/bcmp-k1-h1/GUIDE.pdf",
+    "lean_dir": "problems/bcmp-k1-h1/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/bcmp-k1-h1/README.md",
+      "exists": true,
+      "bytes": 6627,
+      "sha256": "db5383703744e58cd7d6b2e3b550e45e8afceb0e696abf2b990ca775a00933e4",
+      "git_blob_sha": "a3599097deed58ec09d02d2f673526e3246c5906"
+    },
+    "research_pdf": {
+      "path": "problems/bcmp-k1-h1/bcmp-k1-h1.pdf",
+      "exists": true,
+      "bytes": 347753,
+      "sha256": "7eecf3766bd24b80bf06d2ff55ca2626170860ca27bc6ac6be42f79193c63dd6",
+      "git_blob_sha": "2f38973bd55882cfa9ce47d3936792581ed953d7"
+    },
+    "guide_pdf": {
+      "path": "problems/bcmp-k1-h1/GUIDE.pdf",
+      "exists": true,
+      "bytes": 100598,
+      "sha256": "1cc368243f52b233811cdc9a0a3782b9d5ac0fc44de971c96eff02f54374ed25",
+      "git_blob_sha": "f0b23805104c62496e218535e4b5270173822543"
+    },
+    "lean_dir": {
+      "path": "problems/bcmp-k1-h1/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# A two-state prioritized Borel game with three priorities in which Eve needs two memory states\n\nWe prove, in a precise form stated by us, that a prioritized Borel game $`H_1`$ on the binary tree with two states, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$ is won by Eve with two memory states and not with one. Games of this shape are the class in which Bojańczyk, Casares, Manthe and Parys show, with their games $`G_s`$ (Proposition 41), that three priorities need memory growing with the number of states; their Conjecture 19 asks whether every prioritized Borel game has a winner with finite memory bounded by a computable function of the numbers of states and priorities. $`H_1`$ is our two-state variant of their game $`G_1`$, with its two Adam states merged into one. [Source paper: Conjecture 19, and the games G_s of Proposition 41 that H_1 varies](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nA prioritized game is played on positions $`(w,q)`$, where $`w`$ is a node of the binary tree, a word over the directions $`c_1,c_2`$, and $`q`$ is a state from a finite set $`Q`$; each state belongs to Adam or to Eve. Every edge moves to a child $`wd`$ and carries a priority in $`\\{1,\\dots,k\\}`$. For an infinite play, let $`i`$ be the largest priority occurring infinitely often; Eve wins when the branch of the play, the infinite sequence of directions, lies in $`W_i`$. A strategy of Eve with memory $`M`$ is an initial memory $`m_0\\in M`$, an update $`\\delta\\colon M\\times\\text{edges}\\to M`$ that reads the edges of both players, and a choice $`\\sigma(m,v)`$ of an edge at each position $`v`$ of Eve; Eve wins with memory $`M`$ if some such strategy wins every play consistent with it.\n\nThe game $`H_1`$ has states $`q`$ (Adam) and $`p`$ (Eve) and starts at the root in state $`q`$. At every node $`w`$:\n\n- from $`(w,q)`$ Adam emits priority $`1`$ and either moves to $`(wd,q)`$ for either direction $`d`$ (a filler) or moves to $`(wc_1,p)`$ (a request);\n- from $`(w,p)`$ Eve either emits priority $`2`$ and moves to $`(wc_2,q)`$, or emits priority $`3`$ and moves to $`(wc_1,q)`$.\n\nIts winning sets are $`W_1=2^\\omega`$, $`W_2=\\emptyset`$ and $`W_3=\\{b: c_2 \\text{ occurs infinitely often in } b\\}`$.\n\n**Theorem.** In the game $`H_1`$: (1) the sets $`W_1,W_2,W_3`$ are Borel; (2) Eve wins with memory $`\\{0,1\\}`$; (3) for every finite set $`M`$ with $`|M|\\le1`$, Eve does not win with memory $`M`$.\n\nItem (3) says that Eve has no memoryless winning strategy. The set $`W_3`$ is a countable intersection of countable unions of cylinders,\n\n```math\nW_3=\\bigcap_{a}\\bigcup_{m\\ge a}\\{b: b_m=c_2\\},\n```\n\nand for two directions it is the condition of $`G_s`$ that the highest child direction occurring infinitely often is even. So $`H_1`$ lies in the class $`\\mathcal G_{\\mathrm{alt}}(2)`$ of prioritized Borel games on the binary tree with at most two states, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$.\n\n## How the proof works\n\n- **Two states suffice.** Eve keeps a bit $`\\ell`$, starting at $`0`$, flipped by each of her own moves and kept by Adam's. She answers with priority $`3`$ and direction $`c_1`$ when $`\\ell=1`$, and with priority $`2`$ and direction $`c_2`$ when $`\\ell=0`$. If she moves finitely often, the largest priority seen infinitely often is $`1`$ and $`W_1`$ is everything. Otherwise two consecutive moves of hers carry opposite bits, so both priority $`3`$ and direction $`c_2`$ recur, and the branch lies in $`W_3`$.\n- **A memoryless Eve has one answer per node.** With $`|M|\\le1`$ the memory never changes, so at a position $`(uc_1,p)`$ Eve's priority is a fixed label $`\\mathrm{ans}(u)`$ of the node $`u`$.\n- **Adam steers by a goal map.** For a map $`T`$ on nodes with $`a\\preceq T(a)`$, Adam keeps a goal $`g`$, starting at $`T(\\varepsilon)`$ and reset to $`T(a)`$ after each move of Eve to a node $`a`$; he follows the letters of $`g`$ by fillers and requests once he reaches it. Then Eve moves at arbitrarily late steps, and an invariant along the play keeps every request at a node that the goal map chose.\n- **Case A.** If beyond some node $`w_1`$ every answer is priority $`3`$, Adam first steers to $`w_1`$ and then always requests. From then on every direction is $`c_1`$ while priority $`3`$ recurs, so the largest priority is $`3`$ and the branch is outside $`W_3`$.\n- **Case B.** Otherwise every node $`a`$ has an extension $`T(a)`$ with $`\\mathrm{ans}(T(a))\\ne3`$. Adam requests only at such nodes, so Eve only ever emits priority $`2`$, which recurs; the largest priority is $`2`$, and $`W_2`$ is empty.\n\nFor example, against an Adam who requests at once at every node, the two-state strategy produces the edges with priorities $`1,2,1,3`$ repeated forever and the branch $`(c_1c_2c_1c_1)^\\omega`$: the largest priority seen infinitely often is $`3`$, $`c_2`$ occurs infinitely often, and Eve wins.\n\n## Formal verification\n\nLean proves the theorem in the form above: the three sets are Borel, Eve wins $`H_1`$ with memory `Fin 2`, and for every finite type $`M`$ with at most one element she does not win with memory $`M`$; it also proves that $`H_1`$ lies in $`\\mathcal G_{\\mathrm{alt}}(2)`$, the formula for $`W_3`$, its reading as the condition of $`G_s`$, and every lemma of the two directions. The definitions of arenas, strategies with memory and prioritized Borel games follow Definitions 1, 10 and 18 of the source and are formalised in the project, with Conjecture 19 stated there as a proposition and not asserted. Cited from the source and outside Lean: the wording of Definitions 1 and 18 and of Conjecture 19, Proposition 41 with Lemma 42 and the games $`G_s`$, the sentence of its Section 5.2.2 on three priorities, Proposition 24 and Proposition 40 with its simulation on the binary tree. Our own sentence that the set $`W_1`$ of the games of Proposition 40 is not the set of all branches for $`k\\ge2`$ directions is proved in Lean.\n\n[Eve needs exactly two memory states in H₁](lean/BCMPK1/Main.lean#L15 \"BCMPK1.main\") · [The two-state strategy wins](lean/BCMPK1/Upper.lean#L113 \"BCMPK1.h1_upper\") · [No memoryless winning strategy](lean/BCMPK1/Lower.lean#L346 \"BCMPK1.h1_lower\") · [H₁ lies in the class with W₁ full and W₂ empty](lean/BCMPK1/Class.lean#L30 \"BCMPK1.h1_inGalt\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k1-h1.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK1`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6612,
+  "readme_lines": 52,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A two-state prioritized Borel game with three priorities in which Eve needs two memory states",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 26
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 36
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 44
+    }
+  ],
+  "sections": {
+    "A two-state prioritized Borel game with three priorities in which Eve needs two memory states": {
+      "level": 1,
+      "line": 1,
+      "chars": 6514,
+      "text": "We prove, in a precise form stated by us, that a prioritized Borel game $`H_1`$ on the binary tree with two states, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$ is won by Eve with two memory states and not with one. Games of this shape are the class in which Bojańczyk, Casares, Manthe and Parys show, with their games $`G_s`$ (Proposition 41), that three priorities need memory growing with the number of states; their Conjecture 19 asks whether every prioritized Borel game has a winner with finite memory bounded by a computable function of the numbers of states and priorities. $`H_1`$ is our two-state variant of their game $`G_1`$, with its two Adam states merged into one. [Source paper: Conjecture 19, and the games G_s of Proposition 41 that H_1 varies](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nA prioritized game is played on positions $`(w,q)`$, where $`w`$ is a node of the binary tree, a word over the directions $`c_1,c_2`$, and $`q`$ is a state from a finite set $`Q`$; each state belongs to Adam or to Eve. Every edge moves to a child $`wd`$ and carries a priority in $`\\{1,\\dots,k\\}`$. For an infinite play, let $`i`$ be the largest priority occurring infinitely often; Eve wins when the branch of the play, the infinite sequence of directions, lies in $`W_i`$. A strategy of Eve with memory $`M`$ is an initial memory $`m_0\\in M`$, an update $`\\delta\\colon M\\times\\text{edges}\\to M`$ that reads the edges of both players, and a choice $`\\sigma(m,v)`$ of an edge at each position $`v`$ of Eve; Eve wins with memory $`M`$ if some such strategy wins every play consistent with it.\n\nThe game $`H_1`$ has states $`q`$ (Adam) and $`p`$ (Eve) and starts at the root in state $`q`$. At every node $`w`$:\n\n- from $`(w,q)`$ Adam emits priority $`1`$ and either moves to $`(wd,q)`$ for either direction $`d`$ (a filler) or moves to $`(wc_1,p)`$ (a request);\n- from $`(w,p)`$ Eve either emits priority $`2`$ and moves to $`(wc_2,q)`$, or emits priority $`3`$ and moves to $`(wc_1,q)`$.\n\nIts winning sets are $`W_1=2^\\omega`$, $`W_2=\\emptyset`$ and $`W_3=\\{b: c_2 \\text{ occurs infinitely often in } b\\}`$.\n\n**Theorem.** In the game $`H_1`$: (1) the sets $`W_1,W_2,W_3`$ are Borel; (2) Eve wins with memory $`\\{0,1\\}`$; (3) for every finite set $`M`$ with $`|M|\\le1`$, Eve does not win with memory $`M`$.\n\nItem (3) says that Eve has no memoryless winning strategy. The set $`W_3`$ is a countable intersection of countable unions of cylinders,\n\n```math\nW_3=\\bigcap_{a}\\bigcup_{m\\ge a}\\{b: b_m=c_2\\},\n```\n\nand for two directions it is the condition of $`G_s`$ that the highest child direction occurring infinitely often is even. So $`H_1`$ lies in the class $`\\mathcal G_{\\mathrm{alt}}(2)`$ of prioritized Borel games on the binary tree with at most two states, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$.\n\n## How the proof works\n\n- **Two states suffice.** Eve keeps a bit $`\\ell`$, starting at $`0`$, flipped by each of her own moves and kept by Adam's. She answers with priority $`3`$ and direction $`c_1`$ when $`\\ell=1`$, and with priority $`2`$ and direction $`c_2`$ when $`\\ell=0`$. If she moves finitely often, the largest priority seen infinitely often is $`1`$ and $`W_1`$ is everything. Otherwise two consecutive moves of hers carry opposite bits, so both priority $`3`$ and direction $`c_2`$ recur, and the branch lies in $`W_3`$.\n- **A memoryless Eve has one answer per node.** With $`|M|\\le1`$ the memory never changes, so at a position $`(uc_1,p)`$ Eve's priority is a fixed label $`\\mathrm{ans}(u)`$ of the node $`u`$.\n- **Adam steers by a goal map.** For a map $`T`$ on nodes with $`a\\preceq T(a)`$, Adam keeps a goal $`g`$, starting at $`T(\\varepsilon)`$ and reset to $`T(a)`$ after each move of Eve to a node $`a`$; he follows the letters of $`g`$ by fillers and requests once he reaches it. Then Eve moves at arbitrarily late steps, and an invariant along the play keeps every request at a node that the goal map chose.\n- **Case A.** If beyond some node $`w_1`$ every answer is priority $`3`$, Adam first steers to $`w_1`$ and then always requests. From then on every direction is $`c_1`$ while priority $`3`$ recurs, so the largest priority is $`3`$ and the branch is outside $`W_3`$.\n- **Case B.** Otherwise every node $`a`$ has an extension $`T(a)`$ with $`\\mathrm{ans}(T(a))\\ne3`$. Adam requests only at such nodes, so Eve only ever emits priority $`2`$, which recurs; the largest priority is $`2`$, and $`W_2`$ is empty.\n\nFor example, against an Adam who requests at once at every node, the two-state strategy produces the edges with priorities $`1,2,1,3`$ repeated forever and the branch $`(c_1c_2c_1c_1)^\\omega`$: the largest priority seen infinitely often is $`3`$, $`c_2`$ occurs infinitely often, and Eve wins.\n\n## Formal verification\n\nLean proves the theorem in the form above: the three sets are Borel, Eve wins $`H_1`$ with memory `Fin 2`, and for every finite type $`M`$ with at most one element she does not win with memory $`M`$; it also proves that $`H_1`$ lies in $`\\mathcal G_{\\mathrm{alt}}(2)`$, the formula for $`W_3`$, its reading as the condition of $`G_s`$, and every lemma of the two directions. The definitions of arenas, strategies with memory and prioritized Borel games follow Definitions 1, 10 and 18 of the source and are formalised in the project, with Conjecture 19 stated there as a proposition and not asserted. Cited from the source and outside Lean: the wording of Definitions 1 and 18 and of Conjecture 19, Proposition 41 with Lemma 42 and the games $`G_s`$, the sentence of its Section 5.2.2 on three priorities, Proposition 24 and Proposition 40 with its simulation on the binary tree. Our own sentence that the set $`W_1`$ of the games of Proposition 40 is not the set of all branches for $`k\\ge2`$ directions is proved in Lean.\n\n[Eve needs exactly two memory states in H₁](lean/BCMPK1/Main.lean#L15 \"BCMPK1.main\") · [The two-state strategy wins](lean/BCMPK1/Upper.lean#L113 \"BCMPK1.h1_upper\") · [No memoryless winning strategy](lean/BCMPK1/Lower.lean#L346 \"BCMPK1.h1_lower\") · [H₁ lies in the class with W₁ full and W₂ empty](lean/BCMPK1/Class.lean#L30 \"BCMPK1.h1_inGalt\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k1-h1.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK1`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2018,
+      "text": "A prioritized game is played on positions $`(w,q)`$, where $`w`$ is a node of the binary tree, a word over the directions $`c_1,c_2`$, and $`q`$ is a state from a finite set $`Q`$; each state belongs to Adam or to Eve. Every edge moves to a child $`wd`$ and carries a priority in $`\\{1,\\dots,k\\}`$. For an infinite play, let $`i`$ be the largest priority occurring infinitely often; Eve wins when the branch of the play, the infinite sequence of directions, lies in $`W_i`$. A strategy of Eve with memory $`M`$ is an initial memory $`m_0\\in M`$, an update $`\\delta\\colon M\\times\\text{edges}\\to M`$ that reads the edges of both players, and a choice $`\\sigma(m,v)`$ of an edge at each position $`v`$ of Eve; Eve wins with memory $`M`$ if some such strategy wins every play consistent with it.\n\nThe game $`H_1`$ has states $`q`$ (Adam) and $`p`$ (Eve) and starts at the root in state $`q`$. At every node $`w`$:\n\n- from $`(w,q)`$ Adam emits priority $`1`$ and either moves to $`(wd,q)`$ for either direction $`d`$ (a filler) or moves to $`(wc_1,p)`$ (a request);\n- from $`(w,p)`$ Eve either emits priority $`2`$ and moves to $`(wc_2,q)`$, or emits priority $`3`$ and moves to $`(wc_1,q)`$.\n\nIts winning sets are $`W_1=2^\\omega`$, $`W_2=\\emptyset`$ and $`W_3=\\{b: c_2 \\text{ occurs infinitely often in } b\\}`$.\n\n**Theorem.** In the game $`H_1`$: (1) the sets $`W_1,W_2,W_3`$ are Borel; (2) Eve wins with memory $`\\{0,1\\}`$; (3) for every finite set $`M`$ with $`|M|\\le1`$, Eve does not win with memory $`M`$.\n\nItem (3) says that Eve has no memoryless winning strategy. The set $`W_3`$ is a countable intersection of countable unions of cylinders,\n\n```math\nW_3=\\bigcap_{a}\\bigcup_{m\\ge a}\\{b: b_m=c_2\\},\n```\n\nand for two directions it is the condition of $`G_s`$ that the highest child direction occurring infinitely often is even. So $`H_1`$ lies in the class $`\\mathcal G_{\\mathrm{alt}}(2)`$ of prioritized Borel games on the binary tree with at most two states, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 26,
+      "chars": 1908,
+      "text": "- **Two states suffice.** Eve keeps a bit $`\\ell`$, starting at $`0`$, flipped by each of her own moves and kept by Adam's. She answers with priority $`3`$ and direction $`c_1`$ when $`\\ell=1`$, and with priority $`2`$ and direction $`c_2`$ when $`\\ell=0`$. If she moves finitely often, the largest priority seen infinitely often is $`1`$ and $`W_1`$ is everything. Otherwise two consecutive moves of hers carry opposite bits, so both priority $`3`$ and direction $`c_2`$ recur, and the branch lies in $`W_3`$.\n- **A memoryless Eve has one answer per node.** With $`|M|\\le1`$ the memory never changes, so at a position $`(uc_1,p)`$ Eve's priority is a fixed label $`\\mathrm{ans}(u)`$ of the node $`u`$.\n- **Adam steers by a goal map.** For a map $`T`$ on nodes with $`a\\preceq T(a)`$, Adam keeps a goal $`g`$, starting at $`T(\\varepsilon)`$ and reset to $`T(a)`$ after each move of Eve to a node $`a`$; he follows the letters of $`g`$ by fillers and requests once he reaches it. Then Eve moves at arbitrarily late steps, and an invariant along the play keeps every request at a node that the goal map chose.\n- **Case A.** If beyond some node $`w_1`$ every answer is priority $`3`$, Adam first steers to $`w_1`$ and then always requests. From then on every direction is $`c_1`$ while priority $`3`$ recurs, so the largest priority is $`3`$ and the branch is outside $`W_3`$.\n- **Case B.** Otherwise every node $`a`$ has an extension $`T(a)`$ with $`\\mathrm{ans}(T(a))\\ne3`$. Adam requests only at such nodes, so Eve only ever emits priority $`2`$, which recurs; the largest priority is $`2`$, and $`W_2`$ is empty.\n\nFor example, against an Adam who requests at once at every node, the two-state strategy produces the edges with priorities $`1,2,1,3`$ repeated forever and the branch $`(c_1c_2c_1c_1)^\\omega`$: the largest priority seen infinitely often is $`3`$, $`c_2`$ occurs infinitely often, and Eve wins."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 36,
+      "chars": 1486,
+      "text": "Lean proves the theorem in the form above: the three sets are Borel, Eve wins $`H_1`$ with memory `Fin 2`, and for every finite type $`M`$ with at most one element she does not win with memory $`M`$; it also proves that $`H_1`$ lies in $`\\mathcal G_{\\mathrm{alt}}(2)`$, the formula for $`W_3`$, its reading as the condition of $`G_s`$, and every lemma of the two directions. The definitions of arenas, strategies with memory and prioritized Borel games follow Definitions 1, 10 and 18 of the source and are formalised in the project, with Conjecture 19 stated there as a proposition and not asserted. Cited from the source and outside Lean: the wording of Definitions 1 and 18 and of Conjecture 19, Proposition 41 with Lemma 42 and the games $`G_s`$, the sentence of its Section 5.2.2 on three priorities, Proposition 24 and Proposition 40 with its simulation on the binary tree. Our own sentence that the set $`W_1`$ of the games of Proposition 40 is not the set of all branches for $`k\\ge2`$ directions is proved in Lean.\n\n[Eve needs exactly two memory states in H₁](lean/BCMPK1/Main.lean#L15 \"BCMPK1.main\") · [The two-state strategy wins](lean/BCMPK1/Upper.lean#L113 \"BCMPK1.h1_upper\") · [No memoryless winning strategy](lean/BCMPK1/Lower.lean#L346 \"BCMPK1.h1_lower\") · [H₁ lies in the class with W₁ full and W₂ empty](lean/BCMPK1/Class.lean#L30 \"BCMPK1.h1_inGalt\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k1-h1.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 44,
+      "chars": 215,
+      "text": "The default Lake target is `BCMPK1`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper: Conjecture 19, and the games G_s of Proposition 41 that H_1 varies",
+      "target": "https://arxiv.org/abs/2611.10136v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Eve needs exactly two memory states in H₁",
+      "target": "lean/BCMPK1/Main.lean#L15",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "The two-state strategy wins",
+      "target": "lean/BCMPK1/Upper.lean#L113",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "No memoryless winning strategy",
+      "target": "lean/BCMPK1/Lower.lean#L346",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "H₁ lies in the class with W₁ full and W₂ empty",
+      "target": "lean/BCMPK1/Class.lean#L30",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Research note",
+      "target": "bcmp-k1-h1.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 42
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 42
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Eve needs exactly two memory states in H₁",
+      "path": "lean/BCMPK1/Main.lean",
+      "repo_path": "problems/bcmp-k1-h1/lean/BCMPK1/Main.lean",
+      "line": 15,
+      "symbol": "BCMPK1.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The two-state strategy wins",
+      "path": "lean/BCMPK1/Upper.lean",
+      "repo_path": "problems/bcmp-k1-h1/lean/BCMPK1/Upper.lean",
+      "line": 113,
+      "symbol": "BCMPK1.h1_upper",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "No memoryless winning strategy",
+      "path": "lean/BCMPK1/Lower.lean",
+      "repo_path": "problems/bcmp-k1-h1/lean/BCMPK1/Lower.lean",
+      "line": 346,
+      "symbol": "BCMPK1.h1_lower",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "H₁ lies in the class with W₁ full and W₂ empty",
+      "path": "lean/BCMPK1/Class.lean",
+      "repo_path": "problems/bcmp-k1-h1/lean/BCMPK1/Class.lean",
+      "line": 30,
+      "symbol": "BCMPK1.h1_inGalt",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2611.10136v1",
+        "base": "2611.10136",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2611.10136v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Conjecture 19",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    },
+    {
+      "text": "Proposition 41",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form stated by us, that a prioritized Borel game $`H_1`$ on the binary tree with two states, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$ is won by Eve with two memory states and not with one.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "Games of this shape are the class in which Bojańczyk, Casares, Manthe and Parys show, with their games $`G_s`$ (Proposition 41), that three priorities need memory growing with the number of states; their Conjecture 19 asks whether every prioritized Borel game has a winner with finite memory bounded by a computable function of the numbers of states and priorities.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "[Source paper: Conjecture 19, and the games G_s of Proposition 41 that H_1 varies](https://arxiv.org/abs/2611.10136v1)",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "She answers with priority $`3`$ and direction $`c_1`$ when $`\\ell=1`$, and with priority $`2`$ and direction $`c_2`$ when $`\\ell=0`$.",
+      "line": 28,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Otherwise two consecutive moves of hers carry opposite bits, so both priority $`3`$ and direction $`c_2`$ recur, and the branch lies in $`W_3`$.\n- **A memoryless Eve has one answer per node.** With $`|M|\\le1`$ the memory never changes, so at a position $`(uc_1,p)`$ Eve's priority is a fixed label $`\\mathrm{ans}(u)`$ of the node $`u`$.\n- **Adam steers by a goal map.** For a map $`T`$ on nodes with $`a\\preceq T(a)`$, Adam keeps a goal $`g`$, starting at $`T(\\varepsilon)`$ and reset to $`T(a)`$ after each move of Eve to a node $`a`$; he follows the letters of $`g`$ by fillers and requests once he reaches it.",
+      "line": 28,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Then Eve moves at arbitrarily late steps, and an invariant along the play keeps every request at a node that the goal map chose.\n- **Case A.** If beyond some node $`w_1`$ every answer is priority $`3`$, Adam first steers to $`w_1`$ and then always requests.",
+      "line": 30,
+      "triggers": [
+        "answer(s)",
+        "first"
+      ]
+    },
+    {
+      "sentence": "The definitions of arenas, strategies with memory and prioritized Borel games follow Definitions 1, 10 and 18 of the source and are formalised in the project, with Conjecture 19 stated there as a proposition and not asserted.",
+      "line": 38,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Cited from the source and outside Lean: the wording of Definitions 1 and 18 and of Conjecture 19, Proposition 41 with Lemma 42 and the games $`G_s`$, the sentence of its Section 5.2.2 on three priorities, Proposition 24 and Proposition 40 with its simulation on the binary tree.",
+      "line": 38,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from the source and outside Lean: the wording of Definitions 1 and 18 and of Conjecture 19, Proposition 41 with Lemma 42 and the games $`G_s`$, the sentence of its Section 5.2.2 on three priorities, Proposition 24 and Proposition 40 with its simulation on the binary tree.",
+      "line": 38
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/bcmp-k1-h1/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/bcmp-k1-h1/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/bcmp-k1-h1/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/bcmp-k1-h1/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BCMPK1",
+        "default_targets": [
+          "BCMPK1"
+        ],
+        "lean_libs": [
+          "BCMPK1"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BCMPK1"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 1500,
+    "lean_bytes": 64747,
+    "statement_files": 8,
+    "statement_file_paths": [
+      "problems/bcmp-k1-h1/lean/BCMPK1/Basic.lean",
+      "problems/bcmp-k1-h1/lean/BCMPK1/CaseB.lean",
+      "problems/bcmp-k1-h1/lean/BCMPK1/Class.lean",
+      "problems/bcmp-k1-h1/lean/BCMPK1/Lower.lean",
+      "problems/bcmp-k1-h1/lean/BCMPK1/Main.lean",
+      "problems/bcmp-k1-h1/lean/BCMPK1/Plays.lean",
+      "problems/bcmp-k1-h1/lean/BCMPK1/Sanity.lean",
+      "problems/bcmp-k1-h1/lean/BCMPK1/Upper.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6418,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2611.10136v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BCMPK1.main",
+        "description": "Eve needs exactly two memory states in H₁",
+        "path": "lean/BCMPK1/Main.lean#L15",
+        "repo_path": "problems/bcmp-k1-h1/lean/BCMPK1/Main.lean",
+        "line": 15,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK1.h1_upper",
+        "description": "The two-state strategy wins",
+        "path": "lean/BCMPK1/Upper.lean#L113",
+        "repo_path": "problems/bcmp-k1-h1/lean/BCMPK1/Upper.lean",
+        "line": 113,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK1.h1_lower",
+        "description": "No memoryless winning strategy",
+        "path": "lean/BCMPK1/Lower.lean#L346",
+        "repo_path": "problems/bcmp-k1-h1/lean/BCMPK1/Lower.lean",
+        "line": 346,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK1.h1_inGalt",
+        "description": "H₁ lies in the class with W₁ full and W₂ empty",
+        "path": "lean/BCMPK1/Class.lean#L30",
+        "repo_path": "problems/bcmp-k1-h1/lean/BCMPK1/Class.lean",
+        "line": 30,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/bcmp-k1-h1/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Is there a uniform memory bound for a winning player in every game of $`G_{\\mathrm{alt}}(2)`$? If so, is the least such bound two?"
+    ],
+    "open_sources": [
+      "problems/bcmp-k1-h1/bcmp-k1-h1.pdf#page=4"
+    ],
+    "question_source": "problems/bcmp-k1-h1/README.md",
+    "idea_source": "problems/bcmp-k1-h1/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Casares",
+        "label": "Conjecture 19 · Proposition 41",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "M. Bojańczyk",
+        "label": "Conjecture 19 · Proposition 41",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "P. Parys",
+        "label": "Conjecture 19 · Proposition 41",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "S. Manthe",
+        "label": "Conjecture 19 · Proposition 41",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k7-hs-memory",
+        "other": "bcmp-k7-hs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k4-compressed-gs",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "chromatic-memory-borel-games",
+        "other": "chromatic-memory-borel-games",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k2-gs-memory",
+        "other": "bcmp-k2-gs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k11-landing-ambiguity",
+        "other": "bcmp-k11-landing-ambiguity",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k5-binary-simulation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k3-theorem-r",
+        "other": "bcmp-k3-theorem-r",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k10-reset-uniformisation",
+        "other": "bcmp-k10-reset-uniformisation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k12-segment-coherence",
+        "other": "bcmp-k12-segment-coherence",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k6-profile-tower",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k14-public-bound",
+        "other": "bcmp-k14-public-bound",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k8-residual-index",
+        "other": "bcmp-k8-residual-index",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,533 @@
+{
+  "id": "exact-query-unbalance-six",
+  "title": "Exact quantum query complexity with a Hamming-weight gap of six",
+  "field_index": 6,
+  "field": "Quantum information and computation",
+  "summary": "Deciding whether an $`n`$-bit input has weight $`k`$ or $`k+6`$ requires exactly $`\\max\\{n-k,k+6\\}-1`$ quantum queries for every $`k+6\\le n`$. Seven rational base certificates and a recurrence with a uniform tail bound establish the matching upper bound.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/exact-query-unbalance-six/",
+  "paths": {
+    "readme": "problems/exact-query-unbalance-six/README.md",
+    "research_pdf": "problems/exact-query-unbalance-six/exact-query-unbalance-six.pdf",
+    "guide_pdf": "problems/exact-query-unbalance-six/GUIDE.pdf",
+    "lean_dir": "problems/exact-query-unbalance-six/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/exact-query-unbalance-six/README.md",
+      "exists": true,
+      "bytes": 8543,
+      "sha256": "f5c9b525352f4d324eb96f6f2f3278981c627580223a8d91834ba7a358af1702",
+      "git_blob_sha": "d4314380a31b6f476d86d8457f7fc001fa8dc3fd"
+    },
+    "research_pdf": {
+      "path": "problems/exact-query-unbalance-six/exact-query-unbalance-six.pdf",
+      "exists": true,
+      "bytes": 372121,
+      "sha256": "11f8c5716eb78b10e3d8099efae137029fab29d81471eaa0121277d3e69a9531",
+      "git_blob_sha": "57178325a436adcb7a10952c0a7c2c72ac979e4d"
+    },
+    "guide_pdf": {
+      "path": "problems/exact-query-unbalance-six/GUIDE.pdf",
+      "exists": true,
+      "bytes": 105729,
+      "sha256": "404f4948e633b52595bf43d692c48b43bcf6462435301315a33fdab1cc230d95",
+      "git_blob_sha": "e6ba41ad51286696bd826833305c7ba3d5934313"
+    },
+    "lean_dir": {
+      "path": "problems/exact-query-unbalance-six/lean",
+      "exists": true,
+      "entries": 24
+    }
+  },
+  "readme_text": "# Exact quantum query complexity of EXACT with gap six, for all n and k\n\nWe settle the case $`l-k=6`$, for all $`n`$ and $`k`$ with $`k+6\\le n`$, of the question of Ambainis, Iraids and Nagaj on the exact quantum query complexity of $`\\mathop{\\mathrm{EXACT}}\\nolimits^n_{k,l}`$, the symmetric Boolean function that is $`1`$ exactly when the input has $`k`$ or $`l`$ ones: $`Q_E(\\mathop{\\mathrm{EXACT}}\\nolimits^n_{k,k+6})=\\max\\{n-k,k+6\\}-1`$. Their question is Conjecture 1: \"If $`d\\ge2`$, then $`Q_E(\\mathrm{EXACT}^n_{k,l})=\\max\\{n-k,l\\}-1`$\", with $`d=l-k`$ [Source paper, Conjecture 1](https://arxiv.org/abs/1608.02374v2); they prove it for $`d\\in\\{2,3\\}`$, the lower bound for every $`d`$, and the upper bound $`\\max\\{n-k,l\\}+1`$ for $`d\\ge4`$. For every gap $`d\\ge2`$, Yao and Ye proved the cases $`k=0`$ and $`(k,l)=(1,n-1)`$ ([Theorem 2](https://arxiv.org/abs/2303.10935v5)), and a Lean formalization of that theorem is in the repository google-deepmind/formal-papers-2023; an anonymous note certifies nine triples with $`n\\le9`$, of which $`(9,\\{1,7\\})`$ has $`d=6`$; the gaps four and five, for all $`n`$ and $`k`$, are proved in earlier notes of the same authors.\n\n## Result\n\nIn the model of Ambainis, Iraids and Nagaj the query register has the basis $`0,1,\\dots,n`$ and the workspace is any finite set; the oracle of $`x\\in\\{0,1\\}^n`$ multiplies the basis states with query index $`i\\ge1`$ by $`(-1)^{x_i}`$ and fixes those with index $`0`$. An algorithm with $`T`$ queries applies $`U_TO_xU_{T-1}\\cdots O_xU_0`$, with unitaries independent of $`x`$, to a fixed basis state and labels the basis states by outputs; it computes $`f`$ exactly if for every $`x`$ every basis state with nonzero final amplitude carries the label $`f(x)`$. $`Q_E(f)`$ is the least such $`T`$.\n\n**Theorem 1 (gap six, all $`n`$ and $`k`$).** For all $`n`$ and $`k`$ with $`k+6\\le n`$,\n\n```math\nQ_E\\bigl(\\mathop{\\mathrm{EXACT}}\\nolimits^n_{k,k+6}\\bigr)=\\max\\{n-k,\\,k+6\\}-1 .\n```\n\nBoth directions are proved: an algorithm with this number of queries, and no algorithm with fewer. The realization of solved kernels, the query step, the recursion and the lower bound are proved for every gap $`d`$; the starting subroutines, the bound for the recursion and the padding are written for $`d=6`$. At $`(n,k)=(6,0)`$, $`(8,1)`$ and $`(9,1)`$ the theorem gives $`5`$, $`6`$ and $`7`$ queries.\n\n## How the proof works\n\n- **Solved kernels.** A Gram kernel $`\\sum_wv_w(x)v_w(y)`$ that vanishes between inputs with different values of $`f`$ is solved with $`0`$ queries; $`K`$ is solved with $`T+1`$ queries if $`K=M_0+\\sum_iM_i`$ with Gram kernels $`M_i`$ such that $`M_0+\\sum_ix_iy_iM_i`$ is solved with $`T`$ queries, where $`x_i=\\pm1`$ are the signs of the bits. A solution of the constant kernel $`1`$ with $`T`$ queries yields an exact algorithm with $`T`$ queries, since families of vectors with the same Gram matrix are exchanged by a unitary.\n- **Nested kernels and one query step.** For symmetric functions the kernels are polynomials in sums of signs $`s_A(x)=\\sum_{i\\in A}x_i`$ plus terms $`\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ times kernels on fewer variables. One query step is given by levels of weighted triples $`(c,u,v)`$ of functions of $`s`$, and the identity $`m\\sum_lx_ly_l=s(x)s(y)+\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ turns it into an explicit change of the nested kernel.\n- **Recursion for every gap.** After padding, $`f=1`$ exactly when the sum of all signs is $`\\pm d`$. The property $`R(m,\\gamma,T)`$ of the kernel $`ss'+\\gamma\\cdot(\\dots)`$ passes from $`m-2`$ to $`m`$ variables at the cost of one query, with $`\\gamma'=\\bigl(m^2(m-2)^2\\gamma/(1-\\gamma)+d^4\\bigr)/(m^2-d^2)^2`$, as long as $`\\gamma\\lt 1`$; the property $`U(m,T)`$ of the constant kernel follows with one more query.\n- **Seven starting subroutines.** $`R(6,0,4)`$, $`R(8,0,5)`$, $`R(10,0,6)`$, $`R(12,0,7)`$, $`R(14,0,8)`$, $`R(16,0,9)`$ and $`R(18,\\frac1{500},10)`$ are given by explicit lists of levels with rational weights $`c\\ge0`$ and polynomials $`u,v`$ with rational coefficients. Their correctness is a set of polynomial identities in $`s,s'`$ linking consecutive steps and the vanishing of the last kernel at the pairs $`(\\pm6,s')`$ and $`(s',\\pm6)`$. The levels were located with floating-point interior-point solvers (the conic solver Clarabel for $`16`$ and $`18`$ variables), then rounded and solved exactly over the rationals, each Gram block written as $`LDL^T`$; no floating-point number enters the proof.\n- **The recursion never stops.** From $`\\gamma_{18}=\\frac1{500}`$, rational upper bounds for $`\\gamma_{20},\\dots,\\gamma_{480}`$, each from the previous one, stay at most $`\\frac1{25}`$, and $`\\gamma_{480}\\le\\frac2{500}`$; from $`m=482`$ on, $`\\gamma_{m-2}\\le2/(m+18)`$ implies $`\\gamma_m\\le2/(m+20)`$, which with $`m=482+2t`$ reads $`691008+3814144\\,t+31232\\,t^2+64\\,t^3\\ge0`$. With a constant $`a`$ in place of $`20`$ the coefficient of $`m^3`$ in the numerator of $`2/(m+a)-\\gamma_m`$ is $`8a-152`$, so $`20`$ is the least integer for which it is positive.\n- **Padding and lower bound.** Padding with $`n-2k-6`$ ones if $`2k+6\\le n`$, else with $`2k+6-n`$ zeros, makes the sum of all signs $`2k+6-2|x|`$, which is $`\\pm6`$ exactly when $`|x|\\in\\{k,k+6\\}`$, on $`2(n-k-3)`$ or $`2k+6`$ variables; with $`U(m,m/2+2)`$ for even $`m\\ge6`$ this gives $`n-k-1`$ or $`k+5`$ queries. The lower bound is the alternating-sum argument for polynomials of degree at most $`T`$ in the bits, with weights $`|B|-6`$.\n\nFor $`n=9`$, $`k=1`$, $`l=7`$, the triple of the anonymous note, one added one gives ten variables with sum of signs $`8-2|x|`$, which is $`\\pm6`$ exactly when $`|x|\\in\\{1,7\\}`$; $`R(10,0,6)`$ and the main routine give $`U(10,7)`$, seven queries, and the lower bound gives $`\\max\\{8,7\\}-1=7`$.\n\n## Formal verification\n\nLean proves Theorem 1 in the model above, with $`Q_E`$ as the least number of queries over all finite workspaces, together with the realization of solved kernels by algorithms, the query step, the recursion and the lower bound for every gap, the seven starting subroutines with all their identities and sign conditions, the bounds for $`\\gamma_m`$ for every even $`m\\ge18`$, the constant $`20`$ of the envelope, and the instances $`(6,0)`$, $`(8,1)`$ and $`(9,1)`$. The way the data were located (an interior point of the semidefinite problem, rounding of free variables to rationals with a power of ten as denominator, exact solution of the linear equations, an $`LDL^T`$ decomposition) is a description of the method; Lean checks the data themselves. Much of the code is copied or adapted from the package on the gap five. Cited from the literature: the definition, Conjecture 1 and the results of Ambainis, Iraids and Nagaj for $`d\\in\\{2,3\\}`$, for the lower bound and for the upper bound with $`d\\ge4`$; Theorem 2 of Yao and Ye; the Lean formalization of that theorem in google-deepmind/formal-papers-2023, whose README was read as text, the project neither built nor run; the nine triples of the anonymous note; and the earlier notes of the same authors on the gaps four and five, each proved in its own Lean project. Cited, not read: the semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy, as quoted in Lemma 1 of the anonymous note. Reading of the source: solved kernels are the primal side of that characterization; the properties $`R`$ and $`U`$ are the states of the subroutine and of the main routine of Ambainis, Iraids and Nagaj, the recursion is their Lemmas 4 and 5, the padding their Lemma 3 and the lower bound their Theorem 5; and the instances $`(6,0)`$, $`(8,1)`$ and $`(9,1)`$ are cases of Yao and Ye and of the anonymous note.\n\n[Exact query complexity of EXACT with gap six](lean/ExactUnbalanceSix/Main.lean#L79 \"ExactUnbalanceSix.main\") · [Starting subroutine on eighteen variables](lean/ExactUnbalanceSix/Base18.lean#L3640 \"ExactUnbalanceSix.R_18\") · [The recursion can be continued for every even size](lean/ExactUnbalanceSix/Chain.lean#L1083 \"ExactUnbalanceSix.R_chain\") · [The envelope constant 20](lean/ExactUnbalanceSix/EnvelopeConstant.lean#L66 \"ExactUnbalanceSix.envelope_constant\")\n\n[Guide](GUIDE.pdf) · [Research note](exact-query-unbalance-six.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ExactUnbalanceSix`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 8537,
+  "readme_lines": 44,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Exact quantum query complexity of EXACT with gap six, for all n and k",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 17
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 28
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 36
+    }
+  ],
+  "sections": {
+    "Exact quantum query complexity of EXACT with gap six, for all n and k": {
+      "level": 1,
+      "line": 1,
+      "chars": 8463,
+      "text": "We settle the case $`l-k=6`$, for all $`n`$ and $`k`$ with $`k+6\\le n`$, of the question of Ambainis, Iraids and Nagaj on the exact quantum query complexity of $`\\mathop{\\mathrm{EXACT}}\\nolimits^n_{k,l}`$, the symmetric Boolean function that is $`1`$ exactly when the input has $`k`$ or $`l`$ ones: $`Q_E(\\mathop{\\mathrm{EXACT}}\\nolimits^n_{k,k+6})=\\max\\{n-k,k+6\\}-1`$. Their question is Conjecture 1: \"If $`d\\ge2`$, then $`Q_E(\\mathrm{EXACT}^n_{k,l})=\\max\\{n-k,l\\}-1`$\", with $`d=l-k`$ [Source paper, Conjecture 1](https://arxiv.org/abs/1608.02374v2); they prove it for $`d\\in\\{2,3\\}`$, the lower bound for every $`d`$, and the upper bound $`\\max\\{n-k,l\\}+1`$ for $`d\\ge4`$. For every gap $`d\\ge2`$, Yao and Ye proved the cases $`k=0`$ and $`(k,l)=(1,n-1)`$ ([Theorem 2](https://arxiv.org/abs/2303.10935v5)), and a Lean formalization of that theorem is in the repository google-deepmind/formal-papers-2023; an anonymous note certifies nine triples with $`n\\le9`$, of which $`(9,\\{1,7\\})`$ has $`d=6`$; the gaps four and five, for all $`n`$ and $`k`$, are proved in earlier notes of the same authors.\n\n## Result\n\nIn the model of Ambainis, Iraids and Nagaj the query register has the basis $`0,1,\\dots,n`$ and the workspace is any finite set; the oracle of $`x\\in\\{0,1\\}^n`$ multiplies the basis states with query index $`i\\ge1`$ by $`(-1)^{x_i}`$ and fixes those with index $`0`$. An algorithm with $`T`$ queries applies $`U_TO_xU_{T-1}\\cdots O_xU_0`$, with unitaries independent of $`x`$, to a fixed basis state and labels the basis states by outputs; it computes $`f`$ exactly if for every $`x`$ every basis state with nonzero final amplitude carries the label $`f(x)`$. $`Q_E(f)`$ is the least such $`T`$.\n\n**Theorem 1 (gap six, all $`n`$ and $`k`$).** For all $`n`$ and $`k`$ with $`k+6\\le n`$,\n\n```math\nQ_E\\bigl(\\mathop{\\mathrm{EXACT}}\\nolimits^n_{k,k+6}\\bigr)=\\max\\{n-k,\\,k+6\\}-1 .\n```\n\nBoth directions are proved: an algorithm with this number of queries, and no algorithm with fewer. The realization of solved kernels, the query step, the recursion and the lower bound are proved for every gap $`d`$; the starting subroutines, the bound for the recursion and the padding are written for $`d=6`$. At $`(n,k)=(6,0)`$, $`(8,1)`$ and $`(9,1)`$ the theorem gives $`5`$, $`6`$ and $`7`$ queries.\n\n## How the proof works\n\n- **Solved kernels.** A Gram kernel $`\\sum_wv_w(x)v_w(y)`$ that vanishes between inputs with different values of $`f`$ is solved with $`0`$ queries; $`K`$ is solved with $`T+1`$ queries if $`K=M_0+\\sum_iM_i`$ with Gram kernels $`M_i`$ such that $`M_0+\\sum_ix_iy_iM_i`$ is solved with $`T`$ queries, where $`x_i=\\pm1`$ are the signs of the bits. A solution of the constant kernel $`1`$ with $`T`$ queries yields an exact algorithm with $`T`$ queries, since families of vectors with the same Gram matrix are exchanged by a unitary.\n- **Nested kernels and one query step.** For symmetric functions the kernels are polynomials in sums of signs $`s_A(x)=\\sum_{i\\in A}x_i`$ plus terms $`\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ times kernels on fewer variables. One query step is given by levels of weighted triples $`(c,u,v)`$ of functions of $`s`$, and the identity $`m\\sum_lx_ly_l=s(x)s(y)+\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ turns it into an explicit change of the nested kernel.\n- **Recursion for every gap.** After padding, $`f=1`$ exactly when the sum of all signs is $`\\pm d`$. The property $`R(m,\\gamma,T)`$ of the kernel $`ss'+\\gamma\\cdot(\\dots)`$ passes from $`m-2`$ to $`m`$ variables at the cost of one query, with $`\\gamma'=\\bigl(m^2(m-2)^2\\gamma/(1-\\gamma)+d^4\\bigr)/(m^2-d^2)^2`$, as long as $`\\gamma\\lt 1`$; the property $`U(m,T)`$ of the constant kernel follows with one more query.\n- **Seven starting subroutines.** $`R(6,0,4)`$, $`R(8,0,5)`$, $`R(10,0,6)`$, $`R(12,0,7)`$, $`R(14,0,8)`$, $`R(16,0,9)`$ and $`R(18,\\frac1{500},10)`$ are given by explicit lists of levels with rational weights $`c\\ge0`$ and polynomials $`u,v`$ with rational coefficients. Their correctness is a set of polynomial identities in $`s,s'`$ linking consecutive steps and the vanishing of the last kernel at the pairs $`(\\pm6,s')`$ and $`(s',\\pm6)`$. The levels were located with floating-point interior-point solvers (the conic solver Clarabel for $`16`$ and $`18`$ variables), then rounded and solved exactly over the rationals, each Gram block written as $`LDL^T`$; no floating-point number enters the proof.\n- **The recursion never stops.** From $`\\gamma_{18}=\\frac1{500}`$, rational upper bounds for $`\\gamma_{20},\\dots,\\gamma_{480}`$, each from the previous one, stay at most $`\\frac1{25}`$, and $`\\gamma_{480}\\le\\frac2{500}`$; from $`m=482`$ on, $`\\gamma_{m-2}\\le2/(m+18)`$ implies $`\\gamma_m\\le2/(m+20)`$, which with $`m=482+2t`$ reads $`691008+3814144\\,t+31232\\,t^2+64\\,t^3\\ge0`$. With a constant $`a`$ in place of $`20`$ the coefficient of $`m^3`$ in the numerator of $`2/(m+a)-\\gamma_m`$ is $`8a-152`$, so $`20`$ is the least integer for which it is positive.\n- **Padding and lower bound.** Padding with $`n-2k-6`$ ones if $`2k+6\\le n`$, else with $`2k+6-n`$ zeros, makes the sum of all signs $`2k+6-2|x|`$, which is $`\\pm6`$ exactly when $`|x|\\in\\{k,k+6\\}`$, on $`2(n-k-3)`$ or $`2k+6`$ variables; with $`U(m,m/2+2)`$ for even $`m\\ge6`$ this gives $`n-k-1`$ or $`k+5`$ queries. The lower bound is the alternating-sum argument for polynomials of degree at most $`T`$ in the bits, with weights $`|B|-6`$.\n\nFor $`n=9`$, $`k=1`$, $`l=7`$, the triple of the anonymous note, one added one gives ten variables with sum of signs $`8-2|x|`$, which is $`\\pm6`$ exactly when $`|x|\\in\\{1,7\\}`$; $`R(10,0,6)`$ and the main routine give $`U(10,7)`$, seven queries, and the lower bound gives $`\\max\\{8,7\\}-1=7`$.\n\n## Formal verification\n\nLean proves Theorem 1 in the model above, with $`Q_E`$ as the least number of queries over all finite workspaces, together with the realization of solved kernels by algorithms, the query step, the recursion and the lower bound for every gap, the seven starting subroutines with all their identities and sign conditions, the bounds for $`\\gamma_m`$ for every even $`m\\ge18`$, the constant $`20`$ of the envelope, and the instances $`(6,0)`$, $`(8,1)`$ and $`(9,1)`$. The way the data were located (an interior point of the semidefinite problem, rounding of free variables to rationals with a power of ten as denominator, exact solution of the linear equations, an $`LDL^T`$ decomposition) is a description of the method; Lean checks the data themselves. Much of the code is copied or adapted from the package on the gap five. Cited from the literature: the definition, Conjecture 1 and the results of Ambainis, Iraids and Nagaj for $`d\\in\\{2,3\\}`$, for the lower bound and for the upper bound with $`d\\ge4`$; Theorem 2 of Yao and Ye; the Lean formalization of that theorem in google-deepmind/formal-papers-2023, whose README was read as text, the project neither built nor run; the nine triples of the anonymous note; and the earlier notes of the same authors on the gaps four and five, each proved in its own Lean project. Cited, not read: the semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy, as quoted in Lemma 1 of the anonymous note. Reading of the source: solved kernels are the primal side of that characterization; the properties $`R`$ and $`U`$ are the states of the subroutine and of the main routine of Ambainis, Iraids and Nagaj, the recursion is their Lemmas 4 and 5, the padding their Lemma 3 and the lower bound their Theorem 5; and the instances $`(6,0)`$, $`(8,1)`$ and $`(9,1)`$ are cases of Yao and Ye and of the anonymous note.\n\n[Exact query complexity of EXACT with gap six](lean/ExactUnbalanceSix/Main.lean#L79 \"ExactUnbalanceSix.main\") · [Starting subroutine on eighteen variables](lean/ExactUnbalanceSix/Base18.lean#L3640 \"ExactUnbalanceSix.R_18\") · [The recursion can be continued for every even size](lean/ExactUnbalanceSix/Chain.lean#L1083 \"ExactUnbalanceSix.R_chain\") · [The envelope constant 20](lean/ExactUnbalanceSix/EnvelopeConstant.lean#L66 \"ExactUnbalanceSix.envelope_constant\")\n\n[Guide](GUIDE.pdf) · [Research note](exact-query-unbalance-six.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ExactUnbalanceSix`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1184,
+      "text": "In the model of Ambainis, Iraids and Nagaj the query register has the basis $`0,1,\\dots,n`$ and the workspace is any finite set; the oracle of $`x\\in\\{0,1\\}^n`$ multiplies the basis states with query index $`i\\ge1`$ by $`(-1)^{x_i}`$ and fixes those with index $`0`$. An algorithm with $`T`$ queries applies $`U_TO_xU_{T-1}\\cdots O_xU_0`$, with unitaries independent of $`x`$, to a fixed basis state and labels the basis states by outputs; it computes $`f`$ exactly if for every $`x`$ every basis state with nonzero final amplitude carries the label $`f(x)`$. $`Q_E(f)`$ is the least such $`T`$.\n\n**Theorem 1 (gap six, all $`n`$ and $`k`$).** For all $`n`$ and $`k`$ with $`k+6\\le n`$,\n\n```math\nQ_E\\bigl(\\mathop{\\mathrm{EXACT}}\\nolimits^n_{k,k+6}\\bigr)=\\max\\{n-k,\\,k+6\\}-1 .\n```\n\nBoth directions are proved: an algorithm with this number of queries, and no algorithm with fewer. The realization of solved kernels, the query step, the recursion and the lower bound are proved for every gap $`d`$; the starting subroutines, the bound for the recursion and the padding are written for $`d=6`$. At $`(n,k)=(6,0)`$, $`(8,1)`$ and $`(9,1)`$ the theorem gives $`5`$, $`6`$ and $`7`$ queries."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 17,
+      "chars": 3397,
+      "text": "- **Solved kernels.** A Gram kernel $`\\sum_wv_w(x)v_w(y)`$ that vanishes between inputs with different values of $`f`$ is solved with $`0`$ queries; $`K`$ is solved with $`T+1`$ queries if $`K=M_0+\\sum_iM_i`$ with Gram kernels $`M_i`$ such that $`M_0+\\sum_ix_iy_iM_i`$ is solved with $`T`$ queries, where $`x_i=\\pm1`$ are the signs of the bits. A solution of the constant kernel $`1`$ with $`T`$ queries yields an exact algorithm with $`T`$ queries, since families of vectors with the same Gram matrix are exchanged by a unitary.\n- **Nested kernels and one query step.** For symmetric functions the kernels are polynomials in sums of signs $`s_A(x)=\\sum_{i\\in A}x_i`$ plus terms $`\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ times kernels on fewer variables. One query step is given by levels of weighted triples $`(c,u,v)`$ of functions of $`s`$, and the identity $`m\\sum_lx_ly_l=s(x)s(y)+\\frac12\\sum_{i,j}(x_i-x_j)(y_i-y_j)`$ turns it into an explicit change of the nested kernel.\n- **Recursion for every gap.** After padding, $`f=1`$ exactly when the sum of all signs is $`\\pm d`$. The property $`R(m,\\gamma,T)`$ of the kernel $`ss'+\\gamma\\cdot(\\dots)`$ passes from $`m-2`$ to $`m`$ variables at the cost of one query, with $`\\gamma'=\\bigl(m^2(m-2)^2\\gamma/(1-\\gamma)+d^4\\bigr)/(m^2-d^2)^2`$, as long as $`\\gamma\\lt 1`$; the property $`U(m,T)`$ of the constant kernel follows with one more query.\n- **Seven starting subroutines.** $`R(6,0,4)`$, $`R(8,0,5)`$, $`R(10,0,6)`$, $`R(12,0,7)`$, $`R(14,0,8)`$, $`R(16,0,9)`$ and $`R(18,\\frac1{500},10)`$ are given by explicit lists of levels with rational weights $`c\\ge0`$ and polynomials $`u,v`$ with rational coefficients. Their correctness is a set of polynomial identities in $`s,s'`$ linking consecutive steps and the vanishing of the last kernel at the pairs $`(\\pm6,s')`$ and $`(s',\\pm6)`$. The levels were located with floating-point interior-point solvers (the conic solver Clarabel for $`16`$ and $`18`$ variables), then rounded and solved exactly over the rationals, each Gram block written as $`LDL^T`$; no floating-point number enters the proof.\n- **The recursion never stops.** From $`\\gamma_{18}=\\frac1{500}`$, rational upper bounds for $`\\gamma_{20},\\dots,\\gamma_{480}`$, each from the previous one, stay at most $`\\frac1{25}`$, and $`\\gamma_{480}\\le\\frac2{500}`$; from $`m=482`$ on, $`\\gamma_{m-2}\\le2/(m+18)`$ implies $`\\gamma_m\\le2/(m+20)`$, which with $`m=482+2t`$ reads $`691008+3814144\\,t+31232\\,t^2+64\\,t^3\\ge0`$. With a constant $`a`$ in place of $`20`$ the coefficient of $`m^3`$ in the numerator of $`2/(m+a)-\\gamma_m`$ is $`8a-152`$, so $`20`$ is the least integer for which it is positive.\n- **Padding and lower bound.** Padding with $`n-2k-6`$ ones if $`2k+6\\le n`$, else with $`2k+6-n`$ zeros, makes the sum of all signs $`2k+6-2|x|`$, which is $`\\pm6`$ exactly when $`|x|\\in\\{k,k+6\\}`$, on $`2(n-k-3)`$ or $`2k+6`$ variables; with $`U(m,m/2+2)`$ for even $`m\\ge6`$ this gives $`n-k-1`$ or $`k+5`$ queries. The lower bound is the alternating-sum argument for polynomials of degree at most $`T`$ in the bits, with weights $`|B|-6`$.\n\nFor $`n=9`$, $`k=1`$, $`l=7`$, the triple of the anonymous note, one added one gives ten variables with sum of signs $`8-2|x|`$, which is $`\\pm6`$ exactly when $`|x|\\in\\{1,7\\}`$; $`R(10,0,6)`$ and the main routine give $`U(10,7)`$, seven queries, and the lower bound gives $`\\max\\{8,7\\}-1=7`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 28,
+      "chars": 2479,
+      "text": "Lean proves Theorem 1 in the model above, with $`Q_E`$ as the least number of queries over all finite workspaces, together with the realization of solved kernels by algorithms, the query step, the recursion and the lower bound for every gap, the seven starting subroutines with all their identities and sign conditions, the bounds for $`\\gamma_m`$ for every even $`m\\ge18`$, the constant $`20`$ of the envelope, and the instances $`(6,0)`$, $`(8,1)`$ and $`(9,1)`$. The way the data were located (an interior point of the semidefinite problem, rounding of free variables to rationals with a power of ten as denominator, exact solution of the linear equations, an $`LDL^T`$ decomposition) is a description of the method; Lean checks the data themselves. Much of the code is copied or adapted from the package on the gap five. Cited from the literature: the definition, Conjecture 1 and the results of Ambainis, Iraids and Nagaj for $`d\\in\\{2,3\\}`$, for the lower bound and for the upper bound with $`d\\ge4`$; Theorem 2 of Yao and Ye; the Lean formalization of that theorem in google-deepmind/formal-papers-2023, whose README was read as text, the project neither built nor run; the nine triples of the anonymous note; and the earlier notes of the same authors on the gaps four and five, each proved in its own Lean project. Cited, not read: the semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy, as quoted in Lemma 1 of the anonymous note. Reading of the source: solved kernels are the primal side of that characterization; the properties $`R`$ and $`U`$ are the states of the subroutine and of the main routine of Ambainis, Iraids and Nagaj, the recursion is their Lemmas 4 and 5, the padding their Lemma 3 and the lower bound their Theorem 5; and the instances $`(6,0)`$, $`(8,1)`$ and $`(9,1)`$ are cases of Yao and Ye and of the anonymous note.\n\n[Exact query complexity of EXACT with gap six](lean/ExactUnbalanceSix/Main.lean#L79 \"ExactUnbalanceSix.main\") · [Starting subroutine on eighteen variables](lean/ExactUnbalanceSix/Base18.lean#L3640 \"ExactUnbalanceSix.R_18\") · [The recursion can be continued for every even size](lean/ExactUnbalanceSix/Chain.lean#L1083 \"ExactUnbalanceSix.R_chain\") · [The envelope constant 20](lean/ExactUnbalanceSix/EnvelopeConstant.lean#L66 \"ExactUnbalanceSix.envelope_constant\")\n\n[Guide](GUIDE.pdf) · [Research note](exact-query-unbalance-six.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 36,
+      "chars": 226,
+      "text": "The default Lake target is `ExactUnbalanceSix`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Conjecture 1",
+      "target": "https://arxiv.org/abs/1608.02374v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Theorem 2",
+      "target": "https://arxiv.org/abs/2303.10935v5",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Exact query complexity of EXACT with gap six",
+      "target": "lean/ExactUnbalanceSix/Main.lean#L79",
+      "kind": "declaration",
+      "line": 32
+    },
+    {
+      "text": "Starting subroutine on eighteen variables",
+      "target": "lean/ExactUnbalanceSix/Base18.lean#L3640",
+      "kind": "declaration",
+      "line": 32
+    },
+    {
+      "text": "The recursion can be continued for every even size",
+      "target": "lean/ExactUnbalanceSix/Chain.lean#L1083",
+      "kind": "declaration",
+      "line": 32
+    },
+    {
+      "text": "The envelope constant 20",
+      "target": "lean/ExactUnbalanceSix/EnvelopeConstant.lean#L66",
+      "kind": "declaration",
+      "line": 32
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 34
+    },
+    {
+      "text": "Research note",
+      "target": "exact-query-unbalance-six.pdf",
+      "kind": "pdf",
+      "line": 34
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 34
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 34
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exact query complexity of EXACT with gap six",
+      "path": "lean/ExactUnbalanceSix/Main.lean",
+      "repo_path": "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Main.lean",
+      "line": 79,
+      "symbol": "ExactUnbalanceSix.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Starting subroutine on eighteen variables",
+      "path": "lean/ExactUnbalanceSix/Base18.lean",
+      "repo_path": "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Base18.lean",
+      "line": 3640,
+      "symbol": "ExactUnbalanceSix.R_18",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The recursion can be continued for every even size",
+      "path": "lean/ExactUnbalanceSix/Chain.lean",
+      "repo_path": "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Chain.lean",
+      "line": 1083,
+      "symbol": "ExactUnbalanceSix.R_chain",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The envelope constant 20",
+      "path": "lean/ExactUnbalanceSix/EnvelopeConstant.lean",
+      "repo_path": "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/EnvelopeConstant.lean",
+      "line": 66,
+      "symbol": "ExactUnbalanceSix.envelope_constant",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1608.02374v2",
+        "base": "1608.02374",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "2303.10935v5",
+        "base": "2303.10935",
+        "version": "v5",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1608.02374v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2303.10935v5",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Yao and Ye",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2303.10935v5"
+    },
+    {
+      "text": "Conjecture 1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1608.02374v2"
+    },
+    {
+      "text": "Theorem 2",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2303.10935v5"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case $`l-k=6`$, for all $`n`$ and $`k`$ with $`k+6\\le n`$, of the question of Ambainis, Iraids and Nagaj on the exact quantum query complexity of $`\\mathop{\\mathrm{EXACT}}\\nolimits^n_{k,l}`$, the symmetric Boolean function that is $`1`$ exactly when the input has $`k`$ or $`l`$ ones: $`Q_E(\\mathop{\\mathrm{EXACT}}\\nolimits^n_{k,k+6})=\\max\\{n-k,k+6\\}-1`$.",
+      "line": 3,
+      "triggers": [
+        "settles"
+      ]
+    },
+    {
+      "sentence": "Their question is Conjecture 1: \"If $`d\\ge2`$, then $`Q_E(\\mathrm{EXACT}^n_{k,l})=\\max\\{n-k,l\\}-1`$\", with $`d=l-k`$ [Source paper, Conjecture 1](https://arxiv.org/abs/1608.02374v2); they prove it for $`d\\in\\{2,3\\}`$, the lower bound for every $`d`$, and the upper bound $`\\max\\{n-k,l\\}+1`$ for $`d\\ge4`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature: the definition, Conjecture 1 and the results of Ambainis, Iraids and Nagaj for $`d\\in\\{2,3\\}`$, for the lower bound and for the upper bound with $`d\\ge4`$; Theorem 2 of Yao and Ye; the Lean formalization of that theorem in google-deepmind/formal-papers-2023, whose README was read as text, the project neither built nor run; the nine triples of the anonymous note; and the earlier notes of the same authors on the gaps four and five, each proved in its own Lean project.",
+      "line": 30,
+      "triggers": [
+        "conjecture",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: the semidefinite characterization of exact query algorithms by Barnum, Saks and Szegedy, as quoted in Lemma 1 of the anonymous note.",
+      "line": 30,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/exact-query-unbalance-six/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/exact-query-unbalance-six/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/exact-query-unbalance-six/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/exact-query-unbalance-six/lean/lakefile.toml",
+        "format": "toml",
+        "package": "ExactUnbalanceSix",
+        "default_targets": [
+          "ExactUnbalanceSix"
+        ],
+        "lean_libs": [
+          "ExactUnbalanceSix"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ExactUnbalanceSix"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 20,
+    "lean_lines": 9801,
+    "lean_bytes": 538983,
+    "statement_files": 18,
+    "statement_file_paths": [
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Base10.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Base12.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Base14.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Base16.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Base18.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Base6.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Base8.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Cases.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Chain.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Ends.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/EnvelopeConstant.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Family.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Lower.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Main.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Nested.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Realize.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Sanity.lean",
+      "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Solv.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 8215,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/1608.02374v2",
+      "https://arxiv.org/abs/2303.10935v5"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "ExactUnbalanceSix.main",
+        "description": "Exact query complexity of EXACT with gap six",
+        "path": "lean/ExactUnbalanceSix/Main.lean#L79",
+        "repo_path": "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Main.lean",
+        "line": 79,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactUnbalanceSix.R_18",
+        "description": "Starting subroutine on eighteen variables",
+        "path": "lean/ExactUnbalanceSix/Base18.lean#L3640",
+        "repo_path": "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Base18.lean",
+        "line": 3640,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactUnbalanceSix.R_chain",
+        "description": "The recursion can be continued for every even size",
+        "path": "lean/ExactUnbalanceSix/Chain.lean#L1083",
+        "repo_path": "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/Chain.lean",
+        "line": 1083,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactUnbalanceSix.envelope_constant",
+        "description": "The envelope constant 20",
+        "path": "lean/ExactUnbalanceSix/EnvelopeConstant.lean#L66",
+        "repo_path": "problems/exact-query-unbalance-six/lean/ExactUnbalanceSix/EnvelopeConstant.lean",
+        "line": 66,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/exact-query-unbalance-six/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/exact-query-unbalance-six/README.md",
+    "idea_source": "problems/exact-query-unbalance-six/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Ambainis",
+        "label": "EXACT query complexity · Conjecture 1",
+        "url": "https://arxiv.org/abs/1608.02374v2"
+      },
+      {
+        "author": "D. Nagaj",
+        "label": "EXACT query complexity · Conjecture 1",
+        "url": "https://arxiv.org/abs/1608.02374v2"
+      },
+      {
+        "author": "J. Iraids",
+        "label": "EXACT query complexity · Conjecture 1",
+        "url": "https://arxiv.org/abs/1608.02374v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "exact-query-all-gaps",
+        "b": "exact-query-unbalance-six",
+        "other": "exact-query-all-gaps",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-unbalance-five",
+        "b": "exact-query-unbalance-six",
+        "other": "exact-query-unbalance-five",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-unbalance-four",
+        "b": "exact-query-unbalance-six",
+        "other": "exact-query-unbalance-four",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-unbalance-eight",
+        "b": "exact-query-unbalance-six",
+        "other": "exact-query-unbalance-eight",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-unbalance-seven",
+        "b": "exact-query-unbalance-six",
+        "other": "exact-query-unbalance-seven",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "id": "rational-plateau-gap",
+  "title": "A rational gap at the plateau endpoints of the 1-ratio function",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "The formula of Morris and Sidorov for a rational plateau’s left endpoint satisfies an explicit integer quadratic under the stated matrix hypotheses. Its coefficient bound gives a computable separation from any distinct rational approximant in terms of the approximant’s denominator, the plateau denominator and the two matrices.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/rational-plateau-gap/",
+  "paths": {
+    "readme": "problems/rational-plateau-gap/README.md",
+    "research_pdf": "problems/rational-plateau-gap/rational-plateau-gap.pdf",
+    "guide_pdf": "problems/rational-plateau-gap/GUIDE.pdf",
+    "lean_dir": "problems/rational-plateau-gap/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/rational-plateau-gap/README.md",
+      "exists": true,
+      "bytes": 7178,
+      "sha256": "98ea11b94bc5a4065ebd32d23aeef5b212167b1f487f594771d30d9ee4c8c2ca",
+      "git_blob_sha": "301971af8ac899b1ee91a3a921e1d687ac96066d"
+    },
+    "research_pdf": {
+      "path": "problems/rational-plateau-gap/rational-plateau-gap.pdf",
+      "exists": true,
+      "bytes": 344441,
+      "sha256": "0eca2190f70df9fa5062268d3db13888116d4d48962a0bbfc2d9d5f34718528f",
+      "git_blob_sha": "1796ec87400e86f5c58b68ffbb9d56118e0fc6dc"
+    },
+    "guide_pdf": {
+      "path": "problems/rational-plateau-gap/GUIDE.pdf",
+      "exists": true,
+      "bytes": 102556,
+      "sha256": "fcbc1c59cbb24923ef1ecff8099d309c0202a625f0b558fd63f087bd747fb160",
+      "git_blob_sha": "ffa354fb1f05bd371fa795e5ec73baf24ffb0550"
+    },
+    "lean_dir": {
+      "path": "problems/rational-plateau-gap/lean",
+      "exists": true,
+      "entries": 12
+    }
+  },
+  "readme_text": "# A rational gap at the plateau endpoints of the 1-ratio function\n\nWe prove a precise form, stated by us, of a Diophantine step toward Question 3 of Hare, Morris, Sidorov and Theys: for all integer $`2\\times2`$ matrices $`B_1,B_2\\ge I`$ (entrywise) of determinant one with $`\\mathop{\\mathrm{tr}}\\nolimits (B_1B_2)\\gt 2`$ and all natural numbers $`q_1\\le q`$, the number $`e=\\rho(B_1P)^q/\\rho(B_1B_2)^{q_1}`$ of the closed formula of Morris and Sidorov for the left plateau endpoint is a root of an integer quadratic with coefficients at most $`2H^2`$, $`H=(8\\sigma^4)^q`$, and every rational $`a/b`$ with $`|a/b-e|\\lt 1/(3b^2H^2)`$ equals $`e`$. For the pair $`\\{A_0,\\alpha A_1\\}`$ with $`A_0=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}`$, $`A_1=A_0^{\\mathsf T}`$ and the 1-ratio $`\\mathfrak r(\\alpha)`$ of its products of maximal growth, the question reads: \"If the answer to the previous question is yes, then is it true that $`\\mathfrak r^{-1}(\\gamma)\\notin\\mathbb Q`$ whenever $`\\gamma\\notin\\mathbb Q`$?\" [Source paper, §9 Question 3](https://arxiv.org/abs/1006.2117v2). The previous question, whether $`\\mathfrak r^{-1}(\\gamma)`$ is a single point for irrational $`\\gamma`$, is answered yes by Theorem 2.3(iii) of Morris and Sidorov, whose Theorem 2.3(ii) gives the closed formula [Endpoint formula, Theorem 2.3](https://arxiv.org/abs/1107.3506v3). Question 3 itself is not decided by our theorem: it is the half of a Liouville argument that does not depend on $`\\gamma`$.\n\n## Result\n\nLet $`B_1,B_2`$ be integer $`2\\times2`$ matrices with $`B_1,B_2\\ge I`$ entrywise and $`\\det B_1=\\det B_2=1`$, let $`A=B_1B_2`$ with $`T=\\mathop{\\mathrm{tr}}\\nolimits A\\gt 2`$, and let $`q_1\\le q`$ be natural numbers. Put\n\n```math\n\\rho=\\frac{T+\\sqrt{T^2-4}}2,\\qquad P=\\frac{A-\\rho^{-1}I}{\\rho-\\rho^{-1}},\\qquad e=\\frac{\\mathop{\\mathrm{tr}}\\nolimits (B_1P)^q}{\\rho^{q_1}},\n```\n\n$`\\sigma`$ the sum of the entries of $`A`$, and $`H=(8\\sigma^4)^q`$. Here $`\\rho`$ is the spectral radius of $`A`$, $`P=\\lim_n\\rho^{-n}A^n`$ is its Perron projection, and $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)`$ is the spectral radius of the rank-one matrix $`B_1P`$, so $`e=\\rho(B_1P)^q/\\rho(A)^{q_1}`$ is the closed formula of Morris and Sidorov.\n\n**Theorem 1.** (i) There are integers $`c_2\\ne0`$, $`c_1`$, $`c_0`$ with $`c_2e^2+c_1e+c_0=0`$ and $`|c_i|\\le2H^2`$. (ii) If $`a\\in\\mathbb Z`$, $`b\\ge1`$ and $`|a/b-e|\\lt 1/(3b^2H^2)`$, then $`a/b=e`$.\n\nFor a standard pair $`(u,v)`$ of a rational $`p/q`$, with $`B_1=\\mathcal A(u)`$, $`B_2=\\mathcal A(v)`$, $`q=|u|+|v|`$ and $`q_1=|u|`$, the number $`e`$ is the left endpoint of the plateau $`\\mathfrak r^{-1}(p/q)`$ (Morris and Sidorov, Theorem 2.3(ii)). The theorem is stated on wider data: the pair need not be standard, and $`q,q_1`$ are not tied to word lengths. The bound $`1/(3b^2H^2)`$ is explicit in $`b`$, $`q`$ and the entries of $`A`$.\n\n## How the proof works\n\n- **Liouville gap (Lemma 2).** If an integer quadratic $`Ax^2+Bx+C=A(x-e)(x-e')`$ does not vanish at $`a/b`$, then $`b^2|A|\\,|a/b-e|\\,|a/b-e'|\\ge1`$, because the left side is $`|Aa^2+Bab+Cb^2|`$, a nonzero integer.\n- **Perron data (Lemma 3).** Since $`\\det A=1`$, the characteristic polynomial of $`A`$ is $`X^2-TX+1`$, with roots $`\\rho\\gt 1`$ and $`\\rho^{-1}`$. Cayley-Hamilton makes $`P`$ idempotent with $`AP=PA=\\rho P`$, so $`\\rho^{-n}A^n=P+\\rho^{-2n}(I-P)\\to P`$; moreover $`\\det(B_1P)=0`$ and $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)\\gt 0`$, because $`B_1,B_2\\ge I`$ make all entries nonnegative and the diagonals at least $`1`$.\n- **The endpoint in $`\\mathbb Z[s]`$ (Lemma 4).** With $`s=\\sqrt{T^2-4}`$, $`m=\\mathop{\\mathrm{tr}}\\nolimits (B_1A)`$ and $`\\tau=\\mathop{\\mathrm{tr}}\\nolimits B_1`$ one has $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)=(2m-\\tau T+\\tau s)/(2s)`$ and $`\\rho^{-1}=(T-s)/2`$, so $`e=(x+ys)/M`$ with integers $`x,y`$ and $`M=2^{q+q_1}(T^2-4)^q`$. The weight $`w(x+ys)=|x|+|y|T`$ is submultiplicative on $`\\mathbb Z[s]`$ since $`s^2\\le T^2`$, and $`\\tau,T\\le\\sigma`$, $`m\\le\\sigma^2`$ give $`0\\lt M\\le H`$ and $`|x|+|y|T\\le H`$.\n- **Height (part (i)).** $`e`$ and $`e'=(x-ys)/M`$ are the roots of $`M^2X^2-2xMX+(x^2-(T^2-4)y^2)`$, whose coefficients are at most $`2H^2`$.\n- **Exclusion (part (ii)).** Suppose $`a/b\\ne e`$ with $`\\delta=|a/b-e|\\lt 1/(3b^2H^2)\\le1/M`$. If $`a/b`$ is a root, it is $`e'`$, and then $`\\delta=2|y|s/M\\ge2/M`$, since $`s\\ge1`$ for the integer $`T\\ge3`$. Otherwise Lemma 2 gives $`1\\le b^2M^2\\delta\\,|a/b-e'|`$, and $`M^2|a/b-e'|\\le M^2+2M|y|s\\le3H^2`$, so $`1\\le3b^2H^2\\delta`$. Both cases contradict the hypothesis.\n\n**Example.** The note's fixed instance is the slope $`2/5`$: $`B_1=A_0A_1A_0=\\begin{pmatrix}2&3\\\\1&2\\end{pmatrix}`$, $`B_2=A_0A_1=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}`$, $`q=5`$, $`q_1=3`$. Then $`A=\\begin{pmatrix}7&5\\\\4&3\\end{pmatrix}`$, $`T=10`$, $`\\rho=5+2\\sqrt6`$, $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)=2+17\\sqrt6/24`$, and\n\n```math\ne=\\frac{(2+17\\sqrt6/24)^5}{(5+2\\sqrt6)^3}=\\frac{18577}{18432}-\\frac{23339}{221184}\\sqrt6=0.7494\\ldots\\lt \\frac34 .\n```\n\nHere $`\\sigma=19`$ and $`H=(8\\cdot19^4)^5=1042568^5\\gt 10^{30}`$, so Theorem 1(ii) says that no fraction other than $`e`$ comes within $`1/(3b^2H^2)\\lt 10^{-60}/b^2`$ of $`e`$.\n\n## Formal verification\n\nLean proves Theorem 1 as three statements: the Liouville gap of Lemma 2, the height bound (i) and the exclusion (ii), for all matrices and numbers allowed above. It also proves Lemmas 3 and 4, including that $`P`$ is the limit of $`\\rho^{-n}A^n`$, the definition of the Perron projection in the source, and that $`B_1P`$ has determinant zero, so that its spectral radius is its trace. The value of $`e`$ for the slope $`2/5`$ and the inequality $`e\\lt 3/4`$ are checked exactly in $`\\mathbb Q(\\sqrt6)`$, as a regression of the formula. Cited from Morris and Sidorov and not checked in Lean: the identification of $`e`$ with the left plateau endpoint for a standard pair (Theorem 2.3(ii)), Theorem 2.3(iii), and the plateau length bound of Corollary 6.6. The note argues in its abstract, outside Lean, that a bound $`|\\alpha_\\gamma-e_n|\\le K\\,q_{n+1}^2\\vartheta^{q_{n+1}}`$ for the convergents $`p_n/q_n\\gt \\gamma`$ of an irrational $`\\gamma`$, which is the next question, would together with Theorem 1(ii) exclude a rational $`\\alpha_\\gamma`$ whenever $`q_{n+1}\\log(1/\\vartheta)-2q_n\\log(8\\sigma_n^4)-2\\log q_{n+1}\\to\\infty`$.\n\n[Height and exclusion at the left endpoint](lean/RationalPlateauGap/Main.lean#L156 \"RationalPlateauGap.main\") · [Exclusion of close rationals](lean/RationalPlateauGap/Main.lean#L58 \"RationalPlateauGap.exclusionStatement\") · [The endpoint as an element of Z[s] of bounded weight](lean/RationalPlateauGap/Core.lean#L82 \"RationalPlateauGap.core\") · [The endpoint for the slope 2/5](lean/RationalPlateauGap/Sanity.lean#L223 \"RationalPlateauGap.leftEndpoint_two_fifths\")\n\n[Guide](GUIDE.pdf) · [Research note](rational-plateau-gap.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `RationalPlateauGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7171,
+  "readme_lines": 51,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A rational gap at the plateau endpoints of the 1-ratio function",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 35
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 43
+    }
+  ],
+  "sections": {
+    "A rational gap at the plateau endpoints of the 1-ratio function": {
+      "level": 1,
+      "line": 1,
+      "chars": 7103,
+      "text": "We prove a precise form, stated by us, of a Diophantine step toward Question 3 of Hare, Morris, Sidorov and Theys: for all integer $`2\\times2`$ matrices $`B_1,B_2\\ge I`$ (entrywise) of determinant one with $`\\mathop{\\mathrm{tr}}\\nolimits (B_1B_2)\\gt 2`$ and all natural numbers $`q_1\\le q`$, the number $`e=\\rho(B_1P)^q/\\rho(B_1B_2)^{q_1}`$ of the closed formula of Morris and Sidorov for the left plateau endpoint is a root of an integer quadratic with coefficients at most $`2H^2`$, $`H=(8\\sigma^4)^q`$, and every rational $`a/b`$ with $`|a/b-e|\\lt 1/(3b^2H^2)`$ equals $`e`$. For the pair $`\\{A_0,\\alpha A_1\\}`$ with $`A_0=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}`$, $`A_1=A_0^{\\mathsf T}`$ and the 1-ratio $`\\mathfrak r(\\alpha)`$ of its products of maximal growth, the question reads: \"If the answer to the previous question is yes, then is it true that $`\\mathfrak r^{-1}(\\gamma)\\notin\\mathbb Q`$ whenever $`\\gamma\\notin\\mathbb Q`$?\" [Source paper, §9 Question 3](https://arxiv.org/abs/1006.2117v2). The previous question, whether $`\\mathfrak r^{-1}(\\gamma)`$ is a single point for irrational $`\\gamma`$, is answered yes by Theorem 2.3(iii) of Morris and Sidorov, whose Theorem 2.3(ii) gives the closed formula [Endpoint formula, Theorem 2.3](https://arxiv.org/abs/1107.3506v3). Question 3 itself is not decided by our theorem: it is the half of a Liouville argument that does not depend on $`\\gamma`$.\n\n## Result\n\nLet $`B_1,B_2`$ be integer $`2\\times2`$ matrices with $`B_1,B_2\\ge I`$ entrywise and $`\\det B_1=\\det B_2=1`$, let $`A=B_1B_2`$ with $`T=\\mathop{\\mathrm{tr}}\\nolimits A\\gt 2`$, and let $`q_1\\le q`$ be natural numbers. Put\n\n```math\n\\rho=\\frac{T+\\sqrt{T^2-4}}2,\\qquad P=\\frac{A-\\rho^{-1}I}{\\rho-\\rho^{-1}},\\qquad e=\\frac{\\mathop{\\mathrm{tr}}\\nolimits (B_1P)^q}{\\rho^{q_1}},\n```\n\n$`\\sigma`$ the sum of the entries of $`A`$, and $`H=(8\\sigma^4)^q`$. Here $`\\rho`$ is the spectral radius of $`A`$, $`P=\\lim_n\\rho^{-n}A^n`$ is its Perron projection, and $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)`$ is the spectral radius of the rank-one matrix $`B_1P`$, so $`e=\\rho(B_1P)^q/\\rho(A)^{q_1}`$ is the closed formula of Morris and Sidorov.\n\n**Theorem 1.** (i) There are integers $`c_2\\ne0`$, $`c_1`$, $`c_0`$ with $`c_2e^2+c_1e+c_0=0`$ and $`|c_i|\\le2H^2`$. (ii) If $`a\\in\\mathbb Z`$, $`b\\ge1`$ and $`|a/b-e|\\lt 1/(3b^2H^2)`$, then $`a/b=e`$.\n\nFor a standard pair $`(u,v)`$ of a rational $`p/q`$, with $`B_1=\\mathcal A(u)`$, $`B_2=\\mathcal A(v)`$, $`q=|u|+|v|`$ and $`q_1=|u|`$, the number $`e`$ is the left endpoint of the plateau $`\\mathfrak r^{-1}(p/q)`$ (Morris and Sidorov, Theorem 2.3(ii)). The theorem is stated on wider data: the pair need not be standard, and $`q,q_1`$ are not tied to word lengths. The bound $`1/(3b^2H^2)`$ is explicit in $`b`$, $`q`$ and the entries of $`A`$.\n\n## How the proof works\n\n- **Liouville gap (Lemma 2).** If an integer quadratic $`Ax^2+Bx+C=A(x-e)(x-e')`$ does not vanish at $`a/b`$, then $`b^2|A|\\,|a/b-e|\\,|a/b-e'|\\ge1`$, because the left side is $`|Aa^2+Bab+Cb^2|`$, a nonzero integer.\n- **Perron data (Lemma 3).** Since $`\\det A=1`$, the characteristic polynomial of $`A`$ is $`X^2-TX+1`$, with roots $`\\rho\\gt 1`$ and $`\\rho^{-1}`$. Cayley-Hamilton makes $`P`$ idempotent with $`AP=PA=\\rho P`$, so $`\\rho^{-n}A^n=P+\\rho^{-2n}(I-P)\\to P`$; moreover $`\\det(B_1P)=0`$ and $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)\\gt 0`$, because $`B_1,B_2\\ge I`$ make all entries nonnegative and the diagonals at least $`1`$.\n- **The endpoint in $`\\mathbb Z[s]`$ (Lemma 4).** With $`s=\\sqrt{T^2-4}`$, $`m=\\mathop{\\mathrm{tr}}\\nolimits (B_1A)`$ and $`\\tau=\\mathop{\\mathrm{tr}}\\nolimits B_1`$ one has $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)=(2m-\\tau T+\\tau s)/(2s)`$ and $`\\rho^{-1}=(T-s)/2`$, so $`e=(x+ys)/M`$ with integers $`x,y`$ and $`M=2^{q+q_1}(T^2-4)^q`$. The weight $`w(x+ys)=|x|+|y|T`$ is submultiplicative on $`\\mathbb Z[s]`$ since $`s^2\\le T^2`$, and $`\\tau,T\\le\\sigma`$, $`m\\le\\sigma^2`$ give $`0\\lt M\\le H`$ and $`|x|+|y|T\\le H`$.\n- **Height (part (i)).** $`e`$ and $`e'=(x-ys)/M`$ are the roots of $`M^2X^2-2xMX+(x^2-(T^2-4)y^2)`$, whose coefficients are at most $`2H^2`$.\n- **Exclusion (part (ii)).** Suppose $`a/b\\ne e`$ with $`\\delta=|a/b-e|\\lt 1/(3b^2H^2)\\le1/M`$. If $`a/b`$ is a root, it is $`e'`$, and then $`\\delta=2|y|s/M\\ge2/M`$, since $`s\\ge1`$ for the integer $`T\\ge3`$. Otherwise Lemma 2 gives $`1\\le b^2M^2\\delta\\,|a/b-e'|`$, and $`M^2|a/b-e'|\\le M^2+2M|y|s\\le3H^2`$, so $`1\\le3b^2H^2\\delta`$. Both cases contradict the hypothesis.\n\n**Example.** The note's fixed instance is the slope $`2/5`$: $`B_1=A_0A_1A_0=\\begin{pmatrix}2&3\\\\1&2\\end{pmatrix}`$, $`B_2=A_0A_1=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}`$, $`q=5`$, $`q_1=3`$. Then $`A=\\begin{pmatrix}7&5\\\\4&3\\end{pmatrix}`$, $`T=10`$, $`\\rho=5+2\\sqrt6`$, $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)=2+17\\sqrt6/24`$, and\n\n```math\ne=\\frac{(2+17\\sqrt6/24)^5}{(5+2\\sqrt6)^3}=\\frac{18577}{18432}-\\frac{23339}{221184}\\sqrt6=0.7494\\ldots\\lt \\frac34 .\n```\n\nHere $`\\sigma=19`$ and $`H=(8\\cdot19^4)^5=1042568^5\\gt 10^{30}`$, so Theorem 1(ii) says that no fraction other than $`e`$ comes within $`1/(3b^2H^2)\\lt 10^{-60}/b^2`$ of $`e`$.\n\n## Formal verification\n\nLean proves Theorem 1 as three statements: the Liouville gap of Lemma 2, the height bound (i) and the exclusion (ii), for all matrices and numbers allowed above. It also proves Lemmas 3 and 4, including that $`P`$ is the limit of $`\\rho^{-n}A^n`$, the definition of the Perron projection in the source, and that $`B_1P`$ has determinant zero, so that its spectral radius is its trace. The value of $`e`$ for the slope $`2/5`$ and the inequality $`e\\lt 3/4`$ are checked exactly in $`\\mathbb Q(\\sqrt6)`$, as a regression of the formula. Cited from Morris and Sidorov and not checked in Lean: the identification of $`e`$ with the left plateau endpoint for a standard pair (Theorem 2.3(ii)), Theorem 2.3(iii), and the plateau length bound of Corollary 6.6. The note argues in its abstract, outside Lean, that a bound $`|\\alpha_\\gamma-e_n|\\le K\\,q_{n+1}^2\\vartheta^{q_{n+1}}`$ for the convergents $`p_n/q_n\\gt \\gamma`$ of an irrational $`\\gamma`$, which is the next question, would together with Theorem 1(ii) exclude a rational $`\\alpha_\\gamma`$ whenever $`q_{n+1}\\log(1/\\vartheta)-2q_n\\log(8\\sigma_n^4)-2\\log q_{n+1}\\to\\infty`$.\n\n[Height and exclusion at the left endpoint](lean/RationalPlateauGap/Main.lean#L156 \"RationalPlateauGap.main\") · [Exclusion of close rationals](lean/RationalPlateauGap/Main.lean#L58 \"RationalPlateauGap.exclusionStatement\") · [The endpoint as an element of Z[s] of bounded weight](lean/RationalPlateauGap/Core.lean#L82 \"RationalPlateauGap.core\") · [The endpoint for the slope 2/5](lean/RationalPlateauGap/Sanity.lean#L223 \"RationalPlateauGap.leftEndpoint_two_fifths\")\n\n[Guide](GUIDE.pdf) · [Research note](rational-plateau-gap.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `RationalPlateauGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1373,
+      "text": "Let $`B_1,B_2`$ be integer $`2\\times2`$ matrices with $`B_1,B_2\\ge I`$ entrywise and $`\\det B_1=\\det B_2=1`$, let $`A=B_1B_2`$ with $`T=\\mathop{\\mathrm{tr}}\\nolimits A\\gt 2`$, and let $`q_1\\le q`$ be natural numbers. Put\n\n```math\n\\rho=\\frac{T+\\sqrt{T^2-4}}2,\\qquad P=\\frac{A-\\rho^{-1}I}{\\rho-\\rho^{-1}},\\qquad e=\\frac{\\mathop{\\mathrm{tr}}\\nolimits (B_1P)^q}{\\rho^{q_1}},\n```\n\n$`\\sigma`$ the sum of the entries of $`A`$, and $`H=(8\\sigma^4)^q`$. Here $`\\rho`$ is the spectral radius of $`A`$, $`P=\\lim_n\\rho^{-n}A^n`$ is its Perron projection, and $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)`$ is the spectral radius of the rank-one matrix $`B_1P`$, so $`e=\\rho(B_1P)^q/\\rho(A)^{q_1}`$ is the closed formula of Morris and Sidorov.\n\n**Theorem 1.** (i) There are integers $`c_2\\ne0`$, $`c_1`$, $`c_0`$ with $`c_2e^2+c_1e+c_0=0`$ and $`|c_i|\\le2H^2`$. (ii) If $`a\\in\\mathbb Z`$, $`b\\ge1`$ and $`|a/b-e|\\lt 1/(3b^2H^2)`$, then $`a/b=e`$.\n\nFor a standard pair $`(u,v)`$ of a rational $`p/q`$, with $`B_1=\\mathcal A(u)`$, $`B_2=\\mathcal A(v)`$, $`q=|u|+|v|`$ and $`q_1=|u|`$, the number $`e`$ is the left endpoint of the plateau $`\\mathfrak r^{-1}(p/q)`$ (Morris and Sidorov, Theorem 2.3(ii)). The theorem is stated on wider data: the pair need not be standard, and $`q,q_1`$ are not tied to word lengths. The bound $`1/(3b^2H^2)`$ is explicit in $`b`$, $`q`$ and the entries of $`A`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 19,
+      "chars": 2302,
+      "text": "- **Liouville gap (Lemma 2).** If an integer quadratic $`Ax^2+Bx+C=A(x-e)(x-e')`$ does not vanish at $`a/b`$, then $`b^2|A|\\,|a/b-e|\\,|a/b-e'|\\ge1`$, because the left side is $`|Aa^2+Bab+Cb^2|`$, a nonzero integer.\n- **Perron data (Lemma 3).** Since $`\\det A=1`$, the characteristic polynomial of $`A`$ is $`X^2-TX+1`$, with roots $`\\rho\\gt 1`$ and $`\\rho^{-1}`$. Cayley-Hamilton makes $`P`$ idempotent with $`AP=PA=\\rho P`$, so $`\\rho^{-n}A^n=P+\\rho^{-2n}(I-P)\\to P`$; moreover $`\\det(B_1P)=0`$ and $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)\\gt 0`$, because $`B_1,B_2\\ge I`$ make all entries nonnegative and the diagonals at least $`1`$.\n- **The endpoint in $`\\mathbb Z[s]`$ (Lemma 4).** With $`s=\\sqrt{T^2-4}`$, $`m=\\mathop{\\mathrm{tr}}\\nolimits (B_1A)`$ and $`\\tau=\\mathop{\\mathrm{tr}}\\nolimits B_1`$ one has $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)=(2m-\\tau T+\\tau s)/(2s)`$ and $`\\rho^{-1}=(T-s)/2`$, so $`e=(x+ys)/M`$ with integers $`x,y`$ and $`M=2^{q+q_1}(T^2-4)^q`$. The weight $`w(x+ys)=|x|+|y|T`$ is submultiplicative on $`\\mathbb Z[s]`$ since $`s^2\\le T^2`$, and $`\\tau,T\\le\\sigma`$, $`m\\le\\sigma^2`$ give $`0\\lt M\\le H`$ and $`|x|+|y|T\\le H`$.\n- **Height (part (i)).** $`e`$ and $`e'=(x-ys)/M`$ are the roots of $`M^2X^2-2xMX+(x^2-(T^2-4)y^2)`$, whose coefficients are at most $`2H^2`$.\n- **Exclusion (part (ii)).** Suppose $`a/b\\ne e`$ with $`\\delta=|a/b-e|\\lt 1/(3b^2H^2)\\le1/M`$. If $`a/b`$ is a root, it is $`e'`$, and then $`\\delta=2|y|s/M\\ge2/M`$, since $`s\\ge1`$ for the integer $`T\\ge3`$. Otherwise Lemma 2 gives $`1\\le b^2M^2\\delta\\,|a/b-e'|`$, and $`M^2|a/b-e'|\\le M^2+2M|y|s\\le3H^2`$, so $`1\\le3b^2H^2\\delta`$. Both cases contradict the hypothesis.\n\n**Example.** The note's fixed instance is the slope $`2/5`$: $`B_1=A_0A_1A_0=\\begin{pmatrix}2&3\\\\1&2\\end{pmatrix}`$, $`B_2=A_0A_1=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}`$, $`q=5`$, $`q_1=3`$. Then $`A=\\begin{pmatrix}7&5\\\\4&3\\end{pmatrix}`$, $`T=10`$, $`\\rho=5+2\\sqrt6`$, $`\\mathop{\\mathrm{tr}}\\nolimits (B_1P)=2+17\\sqrt6/24`$, and\n\n```math\ne=\\frac{(2+17\\sqrt6/24)^5}{(5+2\\sqrt6)^3}=\\frac{18577}{18432}-\\frac{23339}{221184}\\sqrt6=0.7494\\ldots\\lt \\frac34 .\n```\n\nHere $`\\sigma=19`$ and $`H=(8\\cdot19^4)^5=1042568^5\\gt 10^{30}`$, so Theorem 1(ii) says that no fraction other than $`e`$ comes within $`1/(3b^2H^2)\\lt 10^{-60}/b^2`$ of $`e`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 35,
+      "chars": 1721,
+      "text": "Lean proves Theorem 1 as three statements: the Liouville gap of Lemma 2, the height bound (i) and the exclusion (ii), for all matrices and numbers allowed above. It also proves Lemmas 3 and 4, including that $`P`$ is the limit of $`\\rho^{-n}A^n`$, the definition of the Perron projection in the source, and that $`B_1P`$ has determinant zero, so that its spectral radius is its trace. The value of $`e`$ for the slope $`2/5`$ and the inequality $`e\\lt 3/4`$ are checked exactly in $`\\mathbb Q(\\sqrt6)`$, as a regression of the formula. Cited from Morris and Sidorov and not checked in Lean: the identification of $`e`$ with the left plateau endpoint for a standard pair (Theorem 2.3(ii)), Theorem 2.3(iii), and the plateau length bound of Corollary 6.6. The note argues in its abstract, outside Lean, that a bound $`|\\alpha_\\gamma-e_n|\\le K\\,q_{n+1}^2\\vartheta^{q_{n+1}}`$ for the convergents $`p_n/q_n\\gt \\gamma`$ of an irrational $`\\gamma`$, which is the next question, would together with Theorem 1(ii) exclude a rational $`\\alpha_\\gamma`$ whenever $`q_{n+1}\\log(1/\\vartheta)-2q_n\\log(8\\sigma_n^4)-2\\log q_{n+1}\\to\\infty`$.\n\n[Height and exclusion at the left endpoint](lean/RationalPlateauGap/Main.lean#L156 \"RationalPlateauGap.main\") · [Exclusion of close rationals](lean/RationalPlateauGap/Main.lean#L58 \"RationalPlateauGap.exclusionStatement\") · [The endpoint as an element of Z[s] of bounded weight](lean/RationalPlateauGap/Core.lean#L82 \"RationalPlateauGap.core\") · [The endpoint for the slope 2/5](lean/RationalPlateauGap/Sanity.lean#L223 \"RationalPlateauGap.leftEndpoint_two_fifths\")\n\n[Guide](GUIDE.pdf) · [Research note](rational-plateau-gap.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 43,
+      "chars": 227,
+      "text": "The default Lake target is `RationalPlateauGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §9 Question 3",
+      "target": "https://arxiv.org/abs/1006.2117v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Endpoint formula, Theorem 2.3",
+      "target": "https://arxiv.org/abs/1107.3506v3",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Height and exclusion at the left endpoint",
+      "target": "lean/RationalPlateauGap/Main.lean#L156",
+      "kind": "declaration",
+      "line": 39
+    },
+    {
+      "text": "Exclusion of close rationals",
+      "target": "lean/RationalPlateauGap/Main.lean#L58",
+      "kind": "declaration",
+      "line": 39
+    },
+    {
+      "text": "The endpoint as an element of Z[s] of bounded weight",
+      "target": "lean/RationalPlateauGap/Core.lean#L82",
+      "kind": "declaration",
+      "line": 39
+    },
+    {
+      "text": "The endpoint for the slope 2/5",
+      "target": "lean/RationalPlateauGap/Sanity.lean#L223",
+      "kind": "declaration",
+      "line": 39
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 41
+    },
+    {
+      "text": "Research note",
+      "target": "rational-plateau-gap.pdf",
+      "kind": "pdf",
+      "line": 41
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 41
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 41
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Height and exclusion at the left endpoint",
+      "path": "lean/RationalPlateauGap/Main.lean",
+      "repo_path": "problems/rational-plateau-gap/lean/RationalPlateauGap/Main.lean",
+      "line": 156,
+      "symbol": "RationalPlateauGap.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Exclusion of close rationals",
+      "path": "lean/RationalPlateauGap/Main.lean",
+      "repo_path": "problems/rational-plateau-gap/lean/RationalPlateauGap/Main.lean",
+      "line": 58,
+      "symbol": "RationalPlateauGap.exclusionStatement",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The endpoint as an element of Z[s] of bounded weight",
+      "path": "lean/RationalPlateauGap/Core.lean",
+      "repo_path": "problems/rational-plateau-gap/lean/RationalPlateauGap/Core.lean",
+      "line": 82,
+      "symbol": "RationalPlateauGap.core",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The endpoint for the slope 2/5",
+      "path": "lean/RationalPlateauGap/Sanity.lean",
+      "repo_path": "problems/rational-plateau-gap/lean/RationalPlateauGap/Sanity.lean",
+      "line": 223,
+      "symbol": "RationalPlateauGap.leftEndpoint_two_fifths",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1006.2117v2",
+        "base": "1006.2117",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "1107.3506v3",
+        "base": "1107.3506",
+        "version": "v3",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1006.2117v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/1107.3506v3",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Morris and Sidorov",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1107.3506v3"
+    },
+    {
+      "text": "Question 3",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1006.2117v2"
+    },
+    {
+      "text": "Theorem 2.3",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1107.3506v3"
+    },
+    {
+      "text": "Theorem 2.3(ii)",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1107.3506v3"
+    },
+    {
+      "text": "Theorem 2.3(iii) of Morris and Sidorov",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1107.3506v3"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of a Diophantine step toward Question 3 of Hare, Morris, Sidorov and Theys: for all integer $`2\\times2`$ matrices $`B_1,B_2\\ge I`$ (entrywise) of determinant one with $`\\mathop{\\mathrm{tr}}\\nolimits (B_1B_2)\\gt 2`$ and all natural numbers $`q_1\\le q`$, the number $`e=\\rho(B_1P)^q/\\rho(B_1B_2)^{q_1}`$ of the closed formula of Morris and Sidorov for the left plateau endpoint is a root of an integer quadratic with coefficients at most $`2H^2`$, $`H=(8\\sigma^4)^q`$, and every rational $`a/b`$ with $`|a/b-e|\\lt 1/(3b^2H^2)`$ equals $`e`$.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "For the pair $`\\{A_0,\\alpha A_1\\}`$ with $`A_0=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}`$, $`A_1=A_0^{\\mathsf T}`$ and the 1-ratio $`\\mathfrak r(\\alpha)`$ of its products of maximal growth, the question reads: \"If the answer to the previous question is yes, then is it true that $`\\mathfrak r^{-1}(\\gamma)\\notin\\mathbb Q`$ whenever $`\\gamma\\notin\\mathbb Q`$?\" [Source paper, §9 Question 3](https://arxiv.org/abs/1006.2117v2).",
+      "line": 3,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Cited from Morris and Sidorov and not checked in Lean: the identification of $`e`$ with the left plateau endpoint for a standard pair (Theorem 2.3(ii)), Theorem 2.3(iii), and the plateau length bound of Corollary 6.6.",
+      "line": 37,
+      "triggers": [
+        "checked in Lean",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "The note argues in its abstract, outside Lean, that a bound $`|\\alpha_\\gamma-e_n|\\le K\\,q_{n+1}^2\\vartheta^{q_{n+1}}`$ for the convergents $`p_n/q_n\\gt \\gamma`$ of an irrational $`\\gamma`$, which is the next question, would together with Theorem 1(ii) exclude a rational $`\\alpha_\\gamma`$ whenever $`q_{n+1}\\log(1/\\vartheta)-2q_n\\log(8\\sigma_n^4)-2\\log q_{n+1}\\to\\infty`$.",
+      "line": 37,
+      "triggers": [
+        "outside Lean"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from Morris and Sidorov and not checked in Lean: the identification of $`e`$ with the left plateau endpoint for a standard pair (Theorem 2.3(ii)), Theorem 2.3(iii), and the plateau length bound of Corollary 6.6.",
+      "line": 37
+    },
+    {
+      "sentence": "The note argues in its abstract, outside Lean, that a bound $`|\\alpha_\\gamma-e_n|\\le K\\,q_{n+1}^2\\vartheta^{q_{n+1}}`$ for the convergents $`p_n/q_n\\gt \\gamma`$ of an irrational $`\\gamma`$, which is the next question, would together with Theorem 1(ii) exclude a rational $`\\alpha_\\gamma`$ whenever $`q_{n+1}\\log(1/\\vartheta)-2q_n\\log(8\\sigma_n^4)-2\\log q_{n+1}\\to\\infty`$.",
+      "line": 37
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/rational-plateau-gap/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/rational-plateau-gap/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/rational-plateau-gap/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/rational-plateau-gap/lean/lakefile.toml",
+        "format": "toml",
+        "package": "RationalPlateauGap",
+        "default_targets": [
+          "RationalPlateauGap"
+        ],
+        "lean_libs": [
+          "RationalPlateauGap"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "RationalPlateauGap"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 8,
+    "lean_lines": 875,
+    "lean_bytes": 43662,
+    "statement_files": 6,
+    "statement_file_paths": [
+      "problems/rational-plateau-gap/lean/RationalPlateauGap/Core.lean",
+      "problems/rational-plateau-gap/lean/RationalPlateauGap/Gap.lean",
+      "problems/rational-plateau-gap/lean/RationalPlateauGap/Main.lean",
+      "problems/rational-plateau-gap/lean/RationalPlateauGap/Regression.lean",
+      "problems/rational-plateau-gap/lean/RationalPlateauGap/Sanity.lean",
+      "problems/rational-plateau-gap/lean/RationalPlateauGap/Surd.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7152,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/1006.2117v2",
+      "https://arxiv.org/abs/1107.3506v3"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "RationalPlateauGap.main",
+        "description": "Height and exclusion at the left endpoint",
+        "path": "lean/RationalPlateauGap/Main.lean#L156",
+        "repo_path": "problems/rational-plateau-gap/lean/RationalPlateauGap/Main.lean",
+        "line": 156,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RationalPlateauGap.exclusionStatement",
+        "description": "Exclusion of close rationals",
+        "path": "lean/RationalPlateauGap/Main.lean#L58",
+        "repo_path": "problems/rational-plateau-gap/lean/RationalPlateauGap/Main.lean",
+        "line": 58,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RationalPlateauGap.core",
+        "description": "The endpoint as an element of Z[s] of bounded weight",
+        "path": "lean/RationalPlateauGap/Core.lean#L82",
+        "repo_path": "problems/rational-plateau-gap/lean/RationalPlateauGap/Core.lean",
+        "line": 82,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RationalPlateauGap.leftEndpoint_two_fifths",
+        "description": "The endpoint for the slope 2/5",
+        "path": "lean/RationalPlateauGap/Sanity.lean#L223",
+        "repo_path": "problems/rational-plateau-gap/lean/RationalPlateauGap/Sanity.lean",
+        "line": 223,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/rational-plateau-gap/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For irrational $`\\gamma\\in(0,1)`$ and its convergents $`p_n/q_n>\\gamma`$, does $`|\\alpha_\\gamma-e_n|\\le K q_{n+1}^2\\vartheta^{q_{n+1}}`$ hold with $`K>0`$ and $`0<\\vartheta<1`$ depending only on a compact subset of $`(0,1)`$ containing $`\\gamma`$?"
+    ],
+    "open_sources": [
+      "problems/rational-plateau-gap/rational-plateau-gap.pdf#page=1"
+    ],
+    "question_source": "problems/rational-plateau-gap/README.md",
+    "idea_source": "problems/rational-plateau-gap/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "I. D. Morris",
+        "label": "Question 3 · §9",
+        "url": "https://arxiv.org/abs/1006.2117v2"
+      },
+      {
+        "author": "K. G. Hare",
+        "label": "Question 3 · §9",
+        "url": "https://arxiv.org/abs/1006.2117v2"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

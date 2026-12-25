@@ -1,0 +1,462 @@
+{
+  "id": "adversarial-estimation-radius",
+  "title": "Worst-case error of state estimation with bounded noise and corrupted sensors",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "The worst-case Chebyshev radius of states compatible with sensor data is exactly half the largest compatible-set diameter. A radius-transfer argument makes the lower side of Mo and Murray’s two-sided error bound exact under their hypotheses.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/adversarial-estimation-radius/",
+  "paths": {
+    "readme": "problems/adversarial-estimation-radius/README.md",
+    "research_pdf": "problems/adversarial-estimation-radius/adversarial-estimation-radius.pdf",
+    "guide_pdf": "problems/adversarial-estimation-radius/GUIDE.pdf",
+    "lean_dir": "problems/adversarial-estimation-radius/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/adversarial-estimation-radius/README.md",
+      "exists": true,
+      "bytes": 5378,
+      "sha256": "f80c7f888e3991f519a940e3ee39c861f6e71dd30764ba888ff66b443f9931c6",
+      "git_blob_sha": "58da9d29289fb047cb29a001b318b6b7271a7167"
+    },
+    "research_pdf": {
+      "path": "problems/adversarial-estimation-radius/adversarial-estimation-radius.pdf",
+      "exists": true,
+      "bytes": 348004,
+      "sha256": "09d7c80fd06702a62f257e45700dc0dde9fa7a6ab07b8d60644b2bc0512088ea",
+      "git_blob_sha": "5f5556484cf4a8b57dd74eb238e867fdd0fa873f"
+    },
+    "guide_pdf": {
+      "path": "problems/adversarial-estimation-radius/GUIDE.pdf",
+      "exists": true,
+      "bytes": 104019,
+      "sha256": "761fee0505a93de590b8e422951cb8b618e997b0e0ae0e855b387713d78213b7",
+      "git_blob_sha": "21ebe68f628403a82143d35eb29898ec932abcbd"
+    },
+    "lean_dir": {
+      "path": "problems/adversarial-estimation-radius/lean",
+      "exists": true,
+      "entries": 11
+    }
+  },
+  "readme_text": "# Worst-case error of state estimation with bounded noise and corrupted sensors\n\nWe prove a precise form, stated by us, of the exact worst-case error in Mo and Murray's model of state estimation with bounded noise and corrupted sensors: the largest Chebyshev radius of the sets of states compatible with an output equals half their largest diameter, for all dimensions, all matrices, every number of corrupted sensors and every noise level. Mo and Murray introduced the model and bounded this error between $`\\delta\\max_K\\sqrt{\\sigma(P_K)}`$ and $`\\sqrt2`$ times that value [Model and two-sided bound, Theorem 2 and (3)](https://doi.org/10.1109/ChiCC.2015.7260376). Under their hypotheses our theorem makes the lower side exact. We did not find the theorem or the closed form in the literature.\n\n## Result\n\nA state $`x\\in\\mathbb R^n`$ is observed through $`y=Hx+Gw+a`$ with $`H\\in\\mathbb R^{m\\times n}`$, $`G\\in\\mathbb R^{m\\times m}`$, noise $`\\|w\\|\\le\\delta`$ and an attack $`a`$ with at most $`l`$ nonzero entries. The compatible states of an output $`y`$ are\n\n```math\nX(y)=\\{x:\\ \\exists\\,w,a,\\ \\|w\\|\\le\\delta,\\ |\\mathop{\\mathrm{supp}}\\nolimits a|\\le l,\\ y=Hx+Gw+a\\}.\n```\n\nWith the Chebyshev radius $`r(S)=\\inf_c\\sup_{x\\in S}\\|x-c\\|`$ and the diameter $`d(S)`$, both in $`[0,\\infty]`$ and $`0`$ for the empty set, the best worst-case error of an estimator is $`e^*=\\sup_y r(X(y))`$.\n\n**Theorem.** For all $`m,n,l`$, all $`H`$, $`G`$ and every $`\\delta\\ge0`$,\n\n```math\n\\sup_{y} r(X(y))=\\tfrac12\\sup_{y} d(X(y))\\qquad\\text{in }[0,\\infty].\n```\n\nFor a single set only $`r\\ge d/2`$ holds, and it can be strict. The theorem says that the largest radius over all outputs never exceeds half the largest diameter. In particular $`e^*=\\infty`$ exactly when the compatible sets have unbounded diameters. If $`G`$ has full rank, $`2l\\le m`$ and every $`H_K`$ with $`|K|=m-2l`$ has full column rank, Mo and Murray's formula for the largest diameter gives the closed form $`e^*=\\delta\\max_{|K|=m-2l}\\sqrt{\\sigma(P_K)}`$, with $`P_K=(H_K^{\\mathsf T}(G_KG_K^{\\mathsf T})^{-1}H_K)^{-1}`$ and $`\\sigma`$ the spectral radius. The factor $`\\sqrt2`$ that Jung's theorem (cited, not read; as used by Mo and Murray) left in their upper bound is not needed.\n\n## How the proof works\n\n- **Lower half.** For every set, $`d(S)\\le 2\\sup_{x\\in S}\\|x-c\\|`$ by the triangle inequality, so $`d/2\\le r`$.\n- **Doubled displacements.** Let $`\\gamma`$ be the largest $`\\|z\\|`$ for which a noise $`v`$ with $`\\|v\\|\\le\\delta`$ makes $`Hz-Gv`$ vanish off $`2l`$ sensors. Splitting those $`2l`$ sensors into two attacks of size $`l`$ puts $`z`$ and $`-z`$ in one compatible set, so $`\\gamma\\le\\frac12\\sup_y d(X(y))`$.\n- **Witnesses control distances.** Two compatible states with witness noises $`w,w'`$ satisfy $`\\|x-x'\\|\\le(\\gamma/\\delta)\\|w-w'\\|`$, because their difference, scaled, is a displacement of the kind that defines $`\\gamma`$.\n- **Radius transfer.** If $`\\|x_i-x_j\\|\\le L\\|u_i-u_j\\|`$ and $`\\|u_i\\|\\le\\rho`$, the points $`x_i`$ lie in one ball of radius $`L\\rho`$. The proof maximizes the variance $`\\sum_ip_i\\|x_i\\|^2-\\|\\sum_ip_ix_i\\|^2`$ over probability vectors and takes the weighted mean as the center. Infinite families follow by compactness. Applied to the witnesses ($`L=\\gamma/\\delta`$, $`\\rho=\\delta`$), every $`X(y)`$ lies in a ball of radius $`\\gamma\\le\\frac12\\sup_yd`$.\n\nThe variance step replaces the Kirszbraun–Valentine extension theorem (cited, not read), from which, as the note argues, the radius transfer also follows; Lean avoids that theorem.\n\nFor example, take one scalar state observed by three sensors, $`H=(1,1,1)^{\\mathsf T}`$, $`G=I`$, $`\\delta=1`$ and $`l=1`$. Then $`\\gamma=1`$. For $`y=(0,1,-1)`$ the compatible set is $`[0,1]\\cup[-1,0]=[-1,1]`$, with diameter $`2`$ and radius $`1`$, so $`e^*=1`$. This agrees with the closed form, since every $`P_K`$ with $`|K|=1`$ equals $`1`$.\n\n## Formal verification\n\nLean proves the theorem in $`[0,\\infty]`$ for all dimensions, matrices, attack sizes and $`\\delta\\ge0`$, together with the radius transfer, the two halves and the witness bound. It also proves Mo and Murray's formula for the largest diameter under their hypotheses and the resulting closed form for $`e^*`$. Outside Lean are the quotations from Mo and Murray (cited), Jung's theorem (cited, not read; as used by Mo and Murray) and the Kirszbraun–Valentine theorem (cited, not read), the note's own argued remark that the radius transfer also follows from the latter, and our reading of Mo and Murray's proof of their Theorem 2.\n\n[Largest radius equals half the largest diameter](lean/AdversarialRadius/Main.lean#L182 \"AdversarialRadius.main\") · [Radius transfer](lean/AdversarialRadius/Radius.lean#L144 \"AdversarialRadius.exists_center\") · [Mo and Murray's diameter formula](lean/AdversarialRadius/MoMurray.lean#L219 \"AdversarialRadius.moMurray_diameter\") · [Closed form of the worst-case error](lean/AdversarialRadius/MoMurray.lean#L231 \"AdversarialRadius.worstCase_closedForm\")\n\n[Guide](GUIDE.pdf) · [Research note](adversarial-estimation-radius.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `AdversarialRadius`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 5368,
+  "readme_lines": 50,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Worst-case error of state estimation with bounded noise and corrupted sensors",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 34
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 42
+    }
+  ],
+  "sections": {
+    "Worst-case error of state estimation with bounded noise and corrupted sensors": {
+      "level": 1,
+      "line": 1,
+      "chars": 5286,
+      "text": "We prove a precise form, stated by us, of the exact worst-case error in Mo and Murray's model of state estimation with bounded noise and corrupted sensors: the largest Chebyshev radius of the sets of states compatible with an output equals half their largest diameter, for all dimensions, all matrices, every number of corrupted sensors and every noise level. Mo and Murray introduced the model and bounded this error between $`\\delta\\max_K\\sqrt{\\sigma(P_K)}`$ and $`\\sqrt2`$ times that value [Model and two-sided bound, Theorem 2 and (3)](https://doi.org/10.1109/ChiCC.2015.7260376). Under their hypotheses our theorem makes the lower side exact. We did not find the theorem or the closed form in the literature.\n\n## Result\n\nA state $`x\\in\\mathbb R^n`$ is observed through $`y=Hx+Gw+a`$ with $`H\\in\\mathbb R^{m\\times n}`$, $`G\\in\\mathbb R^{m\\times m}`$, noise $`\\|w\\|\\le\\delta`$ and an attack $`a`$ with at most $`l`$ nonzero entries. The compatible states of an output $`y`$ are\n\n```math\nX(y)=\\{x:\\ \\exists\\,w,a,\\ \\|w\\|\\le\\delta,\\ |\\mathop{\\mathrm{supp}}\\nolimits a|\\le l,\\ y=Hx+Gw+a\\}.\n```\n\nWith the Chebyshev radius $`r(S)=\\inf_c\\sup_{x\\in S}\\|x-c\\|`$ and the diameter $`d(S)`$, both in $`[0,\\infty]`$ and $`0`$ for the empty set, the best worst-case error of an estimator is $`e^*=\\sup_y r(X(y))`$.\n\n**Theorem.** For all $`m,n,l`$, all $`H`$, $`G`$ and every $`\\delta\\ge0`$,\n\n```math\n\\sup_{y} r(X(y))=\\tfrac12\\sup_{y} d(X(y))\\qquad\\text{in }[0,\\infty].\n```\n\nFor a single set only $`r\\ge d/2`$ holds, and it can be strict. The theorem says that the largest radius over all outputs never exceeds half the largest diameter. In particular $`e^*=\\infty`$ exactly when the compatible sets have unbounded diameters. If $`G`$ has full rank, $`2l\\le m`$ and every $`H_K`$ with $`|K|=m-2l`$ has full column rank, Mo and Murray's formula for the largest diameter gives the closed form $`e^*=\\delta\\max_{|K|=m-2l}\\sqrt{\\sigma(P_K)}`$, with $`P_K=(H_K^{\\mathsf T}(G_KG_K^{\\mathsf T})^{-1}H_K)^{-1}`$ and $`\\sigma`$ the spectral radius. The factor $`\\sqrt2`$ that Jung's theorem (cited, not read; as used by Mo and Murray) left in their upper bound is not needed.\n\n## How the proof works\n\n- **Lower half.** For every set, $`d(S)\\le 2\\sup_{x\\in S}\\|x-c\\|`$ by the triangle inequality, so $`d/2\\le r`$.\n- **Doubled displacements.** Let $`\\gamma`$ be the largest $`\\|z\\|`$ for which a noise $`v`$ with $`\\|v\\|\\le\\delta`$ makes $`Hz-Gv`$ vanish off $`2l`$ sensors. Splitting those $`2l`$ sensors into two attacks of size $`l`$ puts $`z`$ and $`-z`$ in one compatible set, so $`\\gamma\\le\\frac12\\sup_y d(X(y))`$.\n- **Witnesses control distances.** Two compatible states with witness noises $`w,w'`$ satisfy $`\\|x-x'\\|\\le(\\gamma/\\delta)\\|w-w'\\|`$, because their difference, scaled, is a displacement of the kind that defines $`\\gamma`$.\n- **Radius transfer.** If $`\\|x_i-x_j\\|\\le L\\|u_i-u_j\\|`$ and $`\\|u_i\\|\\le\\rho`$, the points $`x_i`$ lie in one ball of radius $`L\\rho`$. The proof maximizes the variance $`\\sum_ip_i\\|x_i\\|^2-\\|\\sum_ip_ix_i\\|^2`$ over probability vectors and takes the weighted mean as the center. Infinite families follow by compactness. Applied to the witnesses ($`L=\\gamma/\\delta`$, $`\\rho=\\delta`$), every $`X(y)`$ lies in a ball of radius $`\\gamma\\le\\frac12\\sup_yd`$.\n\nThe variance step replaces the Kirszbraun–Valentine extension theorem (cited, not read), from which, as the note argues, the radius transfer also follows; Lean avoids that theorem.\n\nFor example, take one scalar state observed by three sensors, $`H=(1,1,1)^{\\mathsf T}`$, $`G=I`$, $`\\delta=1`$ and $`l=1`$. Then $`\\gamma=1`$. For $`y=(0,1,-1)`$ the compatible set is $`[0,1]\\cup[-1,0]=[-1,1]`$, with diameter $`2`$ and radius $`1`$, so $`e^*=1`$. This agrees with the closed form, since every $`P_K`$ with $`|K|=1`$ equals $`1`$.\n\n## Formal verification\n\nLean proves the theorem in $`[0,\\infty]`$ for all dimensions, matrices, attack sizes and $`\\delta\\ge0`$, together with the radius transfer, the two halves and the witness bound. It also proves Mo and Murray's formula for the largest diameter under their hypotheses and the resulting closed form for $`e^*`$. Outside Lean are the quotations from Mo and Murray (cited), Jung's theorem (cited, not read; as used by Mo and Murray) and the Kirszbraun–Valentine theorem (cited, not read), the note's own argued remark that the radius transfer also follows from the latter, and our reading of Mo and Murray's proof of their Theorem 2.\n\n[Largest radius equals half the largest diameter](lean/AdversarialRadius/Main.lean#L182 \"AdversarialRadius.main\") · [Radius transfer](lean/AdversarialRadius/Radius.lean#L144 \"AdversarialRadius.exists_center\") · [Mo and Murray's diameter formula](lean/AdversarialRadius/MoMurray.lean#L219 \"AdversarialRadius.moMurray_diameter\") · [Closed form of the worst-case error](lean/AdversarialRadius/MoMurray.lean#L231 \"AdversarialRadius.worstCase_closedForm\")\n\n[Guide](GUIDE.pdf) · [Research note](adversarial-estimation-radius.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `AdversarialRadius`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1428,
+      "text": "A state $`x\\in\\mathbb R^n`$ is observed through $`y=Hx+Gw+a`$ with $`H\\in\\mathbb R^{m\\times n}`$, $`G\\in\\mathbb R^{m\\times m}`$, noise $`\\|w\\|\\le\\delta`$ and an attack $`a`$ with at most $`l`$ nonzero entries. The compatible states of an output $`y`$ are\n\n```math\nX(y)=\\{x:\\ \\exists\\,w,a,\\ \\|w\\|\\le\\delta,\\ |\\mathop{\\mathrm{supp}}\\nolimits a|\\le l,\\ y=Hx+Gw+a\\}.\n```\n\nWith the Chebyshev radius $`r(S)=\\inf_c\\sup_{x\\in S}\\|x-c\\|`$ and the diameter $`d(S)`$, both in $`[0,\\infty]`$ and $`0`$ for the empty set, the best worst-case error of an estimator is $`e^*=\\sup_y r(X(y))`$.\n\n**Theorem.** For all $`m,n,l`$, all $`H`$, $`G`$ and every $`\\delta\\ge0`$,\n\n```math\n\\sup_{y} r(X(y))=\\tfrac12\\sup_{y} d(X(y))\\qquad\\text{in }[0,\\infty].\n```\n\nFor a single set only $`r\\ge d/2`$ holds, and it can be strict. The theorem says that the largest radius over all outputs never exceeds half the largest diameter. In particular $`e^*=\\infty`$ exactly when the compatible sets have unbounded diameters. If $`G`$ has full rank, $`2l\\le m`$ and every $`H_K`$ with $`|K|=m-2l`$ has full column rank, Mo and Murray's formula for the largest diameter gives the closed form $`e^*=\\delta\\max_{|K|=m-2l}\\sqrt{\\sigma(P_K)}`$, with $`P_K=(H_K^{\\mathsf T}(G_KG_K^{\\mathsf T})^{-1}H_K)^{-1}`$ and $`\\sigma`$ the spectral radius. The factor $`\\sqrt2`$ that Jung's theorem (cited, not read; as used by Mo and Murray) left in their upper bound is not needed."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 23,
+      "chars": 1626,
+      "text": "- **Lower half.** For every set, $`d(S)\\le 2\\sup_{x\\in S}\\|x-c\\|`$ by the triangle inequality, so $`d/2\\le r`$.\n- **Doubled displacements.** Let $`\\gamma`$ be the largest $`\\|z\\|`$ for which a noise $`v`$ with $`\\|v\\|\\le\\delta`$ makes $`Hz-Gv`$ vanish off $`2l`$ sensors. Splitting those $`2l`$ sensors into two attacks of size $`l`$ puts $`z`$ and $`-z`$ in one compatible set, so $`\\gamma\\le\\frac12\\sup_y d(X(y))`$.\n- **Witnesses control distances.** Two compatible states with witness noises $`w,w'`$ satisfy $`\\|x-x'\\|\\le(\\gamma/\\delta)\\|w-w'\\|`$, because their difference, scaled, is a displacement of the kind that defines $`\\gamma`$.\n- **Radius transfer.** If $`\\|x_i-x_j\\|\\le L\\|u_i-u_j\\|`$ and $`\\|u_i\\|\\le\\rho`$, the points $`x_i`$ lie in one ball of radius $`L\\rho`$. The proof maximizes the variance $`\\sum_ip_i\\|x_i\\|^2-\\|\\sum_ip_ix_i\\|^2`$ over probability vectors and takes the weighted mean as the center. Infinite families follow by compactness. Applied to the witnesses ($`L=\\gamma/\\delta`$, $`\\rho=\\delta`$), every $`X(y)`$ lies in a ball of radius $`\\gamma\\le\\frac12\\sup_yd`$.\n\nThe variance step replaces the Kirszbraun–Valentine extension theorem (cited, not read), from which, as the note argues, the radius transfer also follows; Lean avoids that theorem.\n\nFor example, take one scalar state observed by three sensors, $`H=(1,1,1)^{\\mathsf T}`$, $`G=I`$, $`\\delta=1`$ and $`l=1`$. Then $`\\gamma=1`$. For $`y=(0,1,-1)`$ the compatible set is $`[0,1]\\cup[-1,0]=[-1,1]`$, with diameter $`2`$ and radius $`1`$, so $`e^*=1`$. This agrees with the closed form, since every $`P_K`$ with $`|K|=1`$ equals $`1`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 34,
+      "chars": 1216,
+      "text": "Lean proves the theorem in $`[0,\\infty]`$ for all dimensions, matrices, attack sizes and $`\\delta\\ge0`$, together with the radius transfer, the two halves and the witness bound. It also proves Mo and Murray's formula for the largest diameter under their hypotheses and the resulting closed form for $`e^*`$. Outside Lean are the quotations from Mo and Murray (cited), Jung's theorem (cited, not read; as used by Mo and Murray) and the Kirszbraun–Valentine theorem (cited, not read), the note's own argued remark that the radius transfer also follows from the latter, and our reading of Mo and Murray's proof of their Theorem 2.\n\n[Largest radius equals half the largest diameter](lean/AdversarialRadius/Main.lean#L182 \"AdversarialRadius.main\") · [Radius transfer](lean/AdversarialRadius/Radius.lean#L144 \"AdversarialRadius.exists_center\") · [Mo and Murray's diameter formula](lean/AdversarialRadius/MoMurray.lean#L219 \"AdversarialRadius.moMurray_diameter\") · [Closed form of the worst-case error](lean/AdversarialRadius/MoMurray.lean#L231 \"AdversarialRadius.worstCase_closedForm\")\n\n[Guide](GUIDE.pdf) · [Research note](adversarial-estimation-radius.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 42,
+      "chars": 226,
+      "text": "The default Lake target is `AdversarialRadius`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Model and two-sided bound, Theorem 2 and (3)",
+      "target": "https://doi.org/10.1109/ChiCC.2015.7260376",
+      "kind": "doi",
+      "line": 3
+    },
+    {
+      "text": "Largest radius equals half the largest diameter",
+      "target": "lean/AdversarialRadius/Main.lean#L182",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Radius transfer",
+      "target": "lean/AdversarialRadius/Radius.lean#L144",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Mo and Murray's diameter formula",
+      "target": "lean/AdversarialRadius/MoMurray.lean#L219",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Closed form of the worst-case error",
+      "target": "lean/AdversarialRadius/MoMurray.lean#L231",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Research note",
+      "target": "adversarial-estimation-radius.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 40
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 40
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Largest radius equals half the largest diameter",
+      "path": "lean/AdversarialRadius/Main.lean",
+      "repo_path": "problems/adversarial-estimation-radius/lean/AdversarialRadius/Main.lean",
+      "line": 182,
+      "symbol": "AdversarialRadius.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Radius transfer",
+      "path": "lean/AdversarialRadius/Radius.lean",
+      "repo_path": "problems/adversarial-estimation-radius/lean/AdversarialRadius/Radius.lean",
+      "line": 144,
+      "symbol": "AdversarialRadius.exists_center",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Mo and Murray's diameter formula",
+      "path": "lean/AdversarialRadius/MoMurray.lean",
+      "repo_path": "problems/adversarial-estimation-radius/lean/AdversarialRadius/MoMurray.lean",
+      "line": 219,
+      "symbol": "AdversarialRadius.moMurray_diameter",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Closed form of the worst-case error",
+      "path": "lean/AdversarialRadius/MoMurray.lean",
+      "repo_path": "problems/adversarial-estimation-radius/lean/AdversarialRadius/MoMurray.lean",
+      "line": 231,
+      "symbol": "AdversarialRadius.worstCase_closedForm",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [
+      {
+        "value": "10.1109/ChiCC.2015.7260376",
+        "line": 3
+      }
+    ],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://doi.org/10.1109/ChiCC.2015.7260376",
+        "kind": "doi",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Mo and Murray",
+      "kind": "author",
+      "line": 3,
+      "link": "https://doi.org/10.1109/ChiCC.2015.7260376"
+    },
+    {
+      "text": "Theorem 2",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://doi.org/10.1109/ChiCC.2015.7260376"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of the exact worst-case error in Mo and Murray's model of state estimation with bounded noise and corrupted sensors: the largest Chebyshev radius of the sets of states compatible with an output equals half their largest diameter, for all dimensions, all matrices, every number of corrupted sensors and every noise level.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "We did not find the theorem or the closed form in the literature.",
+      "line": 3,
+      "triggers": [
+        "we did not find"
+      ]
+    },
+    {
+      "sentence": "The factor $`\\sqrt2`$ that Jung's theorem (cited, not read; as used by Mo and Murray) left in their upper bound is not needed.",
+      "line": 21,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "The variance step replaces the Kirszbraun–Valentine extension theorem (cited, not read), from which, as the note argues, the radius transfer also follows; Lean avoids that theorem.",
+      "line": 30,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Outside Lean are the quotations from Mo and Murray (cited), Jung's theorem (cited, not read; as used by Mo and Murray) and the Kirszbraun–Valentine theorem (cited, not read), the note's own argued remark that the radius transfer also follows from the latter, and our reading of Mo and Murray's proof of their Theorem 2.",
+      "line": 36,
+      "triggers": [
+        "outside Lean",
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean are the quotations from Mo and Murray (cited), Jung's theorem (cited, not read; as used by Mo and Murray) and the Kirszbraun–Valentine theorem (cited, not read), the note's own argued remark that the radius transfer also follows from the latter, and our reading of Mo and Murray's proof of their Theorem 2.",
+      "line": 36
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/adversarial-estimation-radius/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/adversarial-estimation-radius/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/adversarial-estimation-radius/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/adversarial-estimation-radius/lean/lakefile.toml",
+        "format": "toml",
+        "package": "AdversarialRadius",
+        "default_targets": [
+          "AdversarialRadius"
+        ],
+        "lean_libs": [
+          "AdversarialRadius"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "AdversarialRadius"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 7,
+    "lean_lines": 862,
+    "lean_bytes": 42922,
+    "statement_files": 5,
+    "statement_file_paths": [
+      "problems/adversarial-estimation-radius/lean/AdversarialRadius/Main.lean",
+      "problems/adversarial-estimation-radius/lean/AdversarialRadius/MoMurray.lean",
+      "problems/adversarial-estimation-radius/lean/AdversarialRadius/Quadratic.lean",
+      "problems/adversarial-estimation-radius/lean/AdversarialRadius/Radius.lean",
+      "problems/adversarial-estimation-radius/lean/AdversarialRadius/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5293,
+    "link_count": 1,
+    "links": [
+      "https://doi.org/10.1109/ChiCC.2015.7260376"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "AdversarialRadius.main",
+        "description": "Largest radius equals half the largest diameter",
+        "path": "lean/AdversarialRadius/Main.lean#L182",
+        "repo_path": "problems/adversarial-estimation-radius/lean/AdversarialRadius/Main.lean",
+        "line": 182,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "AdversarialRadius.exists_center",
+        "description": "Radius transfer for an arbitrary family in a proper space.",
+        "path": "lean/AdversarialRadius/Radius.lean#L144",
+        "repo_path": "problems/adversarial-estimation-radius/lean/AdversarialRadius/Radius.lean",
+        "line": 144,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "AdversarialRadius.moMurray_diameter",
+        "description": "Mo and Murray's diameter formula",
+        "path": "lean/AdversarialRadius/MoMurray.lean#L219",
+        "repo_path": "problems/adversarial-estimation-radius/lean/AdversarialRadius/MoMurray.lean",
+        "line": 219,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "AdversarialRadius.worstCase_closedForm",
+        "description": "Closed form of the worst-case error",
+        "path": "lean/AdversarialRadius/MoMurray.lean#L231",
+        "repo_path": "problems/adversarial-estimation-radius/lean/AdversarialRadius/MoMurray.lean",
+        "line": 231,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/adversarial-estimation-radius/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "If a cube replaces the Euclidean noise ball, does the largest radius still equal half the largest diameter for all $`H,G,l`$?"
+    ],
+    "open_sources": [
+      "problems/adversarial-estimation-radius/adversarial-estimation-radius.pdf#page=3"
+    ],
+    "question_source": "problems/adversarial-estimation-radius/README.md",
+    "idea_source": "problems/adversarial-estimation-radius/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

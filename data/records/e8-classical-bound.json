@@ -1,0 +1,549 @@
+{
+  "id": "e8-classical-bound",
+  "title": "The classical bound of the E8 Bell matrix",
+  "field_index": 6,
+  "field": "Quantum information and computation",
+  "summary": "For the Gram matrix $`P`$ of the $`120`$ lines of $`E_8`$, the classical bound of $`P-\\frac{13}6I`$ is $`3052/3`$, so the Bell matrix $`U_{120}=6P-13I`$ has $`L_1(U_{120})=6104`$, and its vector value $`1540`$ gives the ratio $`165/109`$ for $`K_G(8)`$, as asked in an open problem of Marton, Diviánszky, Bene and Vértesi. Signs are rewritten through sums of roots, a potential on functions with values $`-1,0,1`$ is maximized by labels on the Dynkin diagram and a parity argument in the even root lattice, and the kernel evaluates only fixed root tables, never a list of sign vectors.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/e8-classical-bound/",
+  "paths": {
+    "readme": "problems/e8-classical-bound/README.md",
+    "research_pdf": "problems/e8-classical-bound/e8-classical-bound.pdf",
+    "guide_pdf": "problems/e8-classical-bound/GUIDE.pdf",
+    "lean_dir": "problems/e8-classical-bound/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/e8-classical-bound/README.md",
+      "exists": true,
+      "bytes": 7648,
+      "sha256": "3e64562c807fda7706925e179176b808ade7f0a12ecae614d2ebded77a08ba37",
+      "git_blob_sha": "50288530b9aa4b3c9d05e35cc67d64ba62481191"
+    },
+    "research_pdf": {
+      "path": "problems/e8-classical-bound/e8-classical-bound.pdf",
+      "exists": true,
+      "bytes": 369710,
+      "sha256": "1c768d1fd1b923123d0fa4529917ec70b6d05dbf5096c3688a2643118d361e8e",
+      "git_blob_sha": "2694c71b22d148de403117146b639507d80df6b4"
+    },
+    "guide_pdf": {
+      "path": "problems/e8-classical-bound/GUIDE.pdf",
+      "exists": true,
+      "bytes": 99434,
+      "sha256": "f7c12763b17623102ac65f875686f4a02ed09e11b59dbae1672271124bdee5b2",
+      "git_blob_sha": "3792f514110e1bbac4f2043d564485a04c5bea43"
+    },
+    "lean_dir": {
+      "path": "problems/e8-classical-bound/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# The classical bound of the E8 Bell matrix\n\nWe determine the classical bound of the $`120\\times120`$ Bell matrix of the root system $`E_8`$ exactly as Marton, Diviánszky, Bene and Vértesi posed the question: for the Gram matrix $`P`$ of the $`120`$ lines of $`E_8`$, the largest value of $`\\sum_{l,m}(P-\\frac{13}6I)_{lm}a_lb_m`$ over signs is $`3052/3`$, so the integer matrix $`U_{120}=6P-13I`$ has $`L_1(U_{120})=6104`$. They write: \"A concrete open problem is to determine the exact classical bound $`L_1(U_{120})`$ of the $`120\\times120`$ Bell matrix based on the $`E_8`$ root system\", and \"An exact evaluation would determine whether this matrix certifies the conjectured lower bound above\", namely $`K_G(8)\\ge165/109`$ [Source paper, Section 5](https://arxiv.org/abs/2611.22893v1). The matrix and its heuristic ratio $`165/109`$ are from [Table I of Designolle, Vértesi and Pokutta](https://arxiv.org/abs/2409.03739v4). The ratio of the vector value to the classical bound is $`165/109`$, so the matrix certifies $`K_G(8)\\ge165/109`$; this is not a record, since a larger lower bound due to Davie and Reeds (cited, not read) is printed in [Table I of Bene and Vértesi](https://arxiv.org/abs/2609.35399v1).\n\n## Result\n\nThe $`120`$ unit vectors $`v_l`$ are $`(e_j\\pm e_i)/\\sqrt2`$ for $`i<j`$, and $`(\\varepsilon_1,\\dots,\\varepsilon_7,1)/\\sqrt8`$ with $`\\varepsilon_i=\\pm1`$ and an even number of minus signs; $`P_{lm}=\\langle v_l,v_m\\rangle`$. For a real square matrix $`M`$, $`L_1(M)`$ is the largest value of $`\\sum_{l,m}M_{lm}a_lb_m`$ over signs $`a_l,b_m\\in\\{1,-1\\}`$, and $`Q_d(M)`$ is the supremum of $`\\sum_{l,m}M_{lm}\\langle x_l,y_m\\rangle`$ over unit vectors of $`\\mathbb R^d`$.\n\n**Theorem 1.**\n\n```math\nL_1\\!\\left(P-\\tfrac{13}6I\\right)=\\frac{3052}3,\\qquad Q_8\\!\\left(P-\\tfrac{13}6I\\right)=1540,\n```\n\nthe latter attained by the vectors $`v_l`$, and unit vectors of $`\\mathbb R^d`$ give no larger value for any $`d`$. The ratio is $`165/109`$.\n\nBoth values are exact: the classical bound is attained by two explicit sign vectors, which differ at $`22`$ lines, and the vector bound holds in every dimension. Multiplying by six gives $`L_1(U_{120})=6104`$ for the matrix with diagonal $`-7`$ and other entries $`0,\\pm3`$.\n\n## How the proof works\n\n- **Roots and a potential.** With the roots $`r_l=\\sqrt2\\,v_l`$, positive in a fixed chamber with simple roots $`\\alpha_1,\\dots,\\alpha_8`$, six times the value of signs $`a,b`$ is $`3\\langle\\tau(a),\\tau(b)\\rangle-13\\sum_la_lb_l`$, where $`\\tau(a)=\\sum_la_lr_l`$ lies in twice the root lattice. With $`u=(a+b)/2`$ and $`w=(a-b)/2`$, both with values in $`\\{-1,0,1\\}`$, it equals $`g(u)-3|\\tau(w)|^2-1560`$ for $`g(u)=3|\\tau(u)|^2+26\\cdot\\#\\{l:u_l=0\\}`$.\n- **The potential is bounded.** Every $`u`$ has $`g(u)\\le7664`$, or is one of two special kinds with $`g=7676`$ or $`7670`$. The argument takes a counterexample with the largest $`g`$ and then the largest height of $`\\tau`$: no single change of a value increases $`g`$, and simple reflections, which permute the lines with signs and keep $`g`$, make all $`\\langle\\alpha_i,\\tau\\rangle\\ge0`$.\n- **Labels on the Dynkin diagram.** Then each label $`\\langle\\alpha_i,\\tau\\rangle`$ is $`0`$, $`3`$ or at least $`6`$. A node with label $`3`$ has no neighbour with label $`0`$, so it has three neighbours with label $`3`$; only one node of the $`E_8`$ diagram has three neighbours, and the same argument applies to them, so no label is $`3`$.\n- **The zero set.** So $`u`$ vanishes exactly on the positive roots spanned by the nodes $`J`$ of label $`0`$, and $`g(u)=7440+26s-6\\sum\\mathrm{ht}\\,r`$ over these $`s`$ roots. If $`|J|\\le6`$, a count of pairs of roots and a Cauchy–Schwarz inequality in the span of $`J`$ give $`g\\le7656`$; $`|J|=8`$ gives $`3120`$; and the eight subsystems with one node removed give eight numbers, two of them special and the others at most $`7664`$.\n- **Parity.** In the special cases $`|\\tau(w)|^2`$ has the residue of $`|\\tau(u)|^2`$ modulo four and is at least $`4`$, respectively $`2`$, because $`\\tau(a)\\in2Q`$ and the root lattice is even. In all cases six times the value is at most $`6104`$.\n- **Vectors.** The lines form a tight frame, $`\\sum_l\\langle v_l,x\\rangle^2=15|x|^2`$, which bounds the vector value by $`120\\cdot15-\\frac{13}6\\cdot120=1540`$ in every dimension, attained by the lines.\n\nFor equal signs $`a=b=\\mathbf 1`$ one has $`\\tau=2\\rho`$, the sum of the positive roots, with $`|2\\rho|^2=2480`$, and six times the value is $`3\\cdot2480-13\\cdot120=5880<6104`$. The two special cases are zeros on the positive roots of a subsystem $`A_4+A_3`$ ($`16`$ roots, heights summing to $`30`$, so $`g=7440+26\\cdot16-6\\cdot30=7676`$) and of $`A_6+A_1`$ ($`22`$ roots, heights summing to $`57`$, so $`g=7440+26\\cdot22-6\\cdot57=7670`$). The two optimal sign vectors differ exactly at the $`22`$ positive roots of an $`A_6+A_1`$, so $`u=(a+b)/2`$ is of the second kind and $`7670-3|\\tau(w)|^2-1560=6104`$ forces $`|\\tau(w)|^2=2`$. The types are from a remark of the note, checked there by a computer program; the arithmetic is a substitution into the formulas above.\n\n## Formal verification\n\nLean proves Theorem 1 with $`L_1`$ and $`Q_d`$ defined as suprema over signs and over unit vectors of every $`\\mathbb R^d`$, together with all lemmas and propositions of the note. The kernel evaluates (`decide +kernel`) fixed tables: the coefficients of the $`120`$ roots, the Cartan matrix and the reflections, sums over the $`120`$ roots, a sum over the roots for each of the eight subsystems with one node removed, the two exceptional functions and the two sign vectors that attain the bound; no labellings, sets of nodes, sign vectors or functions $`u`$ are enumerated, and the labels are found by the argument above. Part of the vector bound and of the definitions is adapted from the package on the root lines of $`D_k`$ in this collection. Argued in the note, outside Lean: that the theorem shows that this matrix certifies $`K_G(8)\\ge165/109`$, and the remark that the two special cases are the subsystems $`A_4+A_3`$ and $`A_6+A_1`$ and that the $`22`$ lines where the optimal signs differ are the positive roots of an $`A_6+A_1`$. Reading of the source: that the published file U120.txt agrees with $`6P-13I`$ up to the order and the signs of the lines, checked entry by entry with a computer program; and the dates set side by side, the first commit of J. Butler's repository with the claim below (26 November 2026) and the kernel check of this theorem (24 November 2026). Cited from the literature: the sentences of Marton, Diviánszky, Bene and Vértesi; Table I of Designolle, Vértesi and Pokutta with the heuristic ratio; Table I of Bene and Vértesi; and the public repository of J. Butler, which also claims $`L_1(U_{120})=6104`$ with a Lean 4 proof. Cited, not read: the lower bound of Davie and Reeds, as printed in Table I of Bene and Vértesi.\n\n[The classical bound of the E8 matrix and the ratio 165/109](lean/EightBound/Main.lean#L96 \"EightBound.main\") · [Every sign vector gives at most 6104/6](lean/EightBound/Parity.lean#L46 \"EightBound.signs_le\") · [The potential g is bounded](lean/EightBound/Upper.lean#L674 \"EightBound.good\") · [No node carries the label three](lean/EightBound/Upper.lean#L494 \"EightBound.no_three\")\n\n[Guide](GUIDE.pdf) · [Research note](e8-classical-bound.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `EightBound`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7631,
+  "readme_lines": 46,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The classical bound of the E8 Bell matrix",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 30
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 38
+    }
+  ],
+  "sections": {
+    "The classical bound of the E8 Bell matrix": {
+      "level": 1,
+      "line": 1,
+      "chars": 7585,
+      "text": "We determine the classical bound of the $`120\\times120`$ Bell matrix of the root system $`E_8`$ exactly as Marton, Diviánszky, Bene and Vértesi posed the question: for the Gram matrix $`P`$ of the $`120`$ lines of $`E_8`$, the largest value of $`\\sum_{l,m}(P-\\frac{13}6I)_{lm}a_lb_m`$ over signs is $`3052/3`$, so the integer matrix $`U_{120}=6P-13I`$ has $`L_1(U_{120})=6104`$. They write: \"A concrete open problem is to determine the exact classical bound $`L_1(U_{120})`$ of the $`120\\times120`$ Bell matrix based on the $`E_8`$ root system\", and \"An exact evaluation would determine whether this matrix certifies the conjectured lower bound above\", namely $`K_G(8)\\ge165/109`$ [Source paper, Section 5](https://arxiv.org/abs/2611.22893v1). The matrix and its heuristic ratio $`165/109`$ are from [Table I of Designolle, Vértesi and Pokutta](https://arxiv.org/abs/2409.03739v4). The ratio of the vector value to the classical bound is $`165/109`$, so the matrix certifies $`K_G(8)\\ge165/109`$; this is not a record, since a larger lower bound due to Davie and Reeds (cited, not read) is printed in [Table I of Bene and Vértesi](https://arxiv.org/abs/2609.35399v1).\n\n## Result\n\nThe $`120`$ unit vectors $`v_l`$ are $`(e_j\\pm e_i)/\\sqrt2`$ for $`i<j`$, and $`(\\varepsilon_1,\\dots,\\varepsilon_7,1)/\\sqrt8`$ with $`\\varepsilon_i=\\pm1`$ and an even number of minus signs; $`P_{lm}=\\langle v_l,v_m\\rangle`$. For a real square matrix $`M`$, $`L_1(M)`$ is the largest value of $`\\sum_{l,m}M_{lm}a_lb_m`$ over signs $`a_l,b_m\\in\\{1,-1\\}`$, and $`Q_d(M)`$ is the supremum of $`\\sum_{l,m}M_{lm}\\langle x_l,y_m\\rangle`$ over unit vectors of $`\\mathbb R^d`$.\n\n**Theorem 1.**\n\n```math\nL_1\\!\\left(P-\\tfrac{13}6I\\right)=\\frac{3052}3,\\qquad Q_8\\!\\left(P-\\tfrac{13}6I\\right)=1540,\n```\n\nthe latter attained by the vectors $`v_l`$, and unit vectors of $`\\mathbb R^d`$ give no larger value for any $`d`$. The ratio is $`165/109`$.\n\nBoth values are exact: the classical bound is attained by two explicit sign vectors, which differ at $`22`$ lines, and the vector bound holds in every dimension. Multiplying by six gives $`L_1(U_{120})=6104`$ for the matrix with diagonal $`-7`$ and other entries $`0,\\pm3`$.\n\n## How the proof works\n\n- **Roots and a potential.** With the roots $`r_l=\\sqrt2\\,v_l`$, positive in a fixed chamber with simple roots $`\\alpha_1,\\dots,\\alpha_8`$, six times the value of signs $`a,b`$ is $`3\\langle\\tau(a),\\tau(b)\\rangle-13\\sum_la_lb_l`$, where $`\\tau(a)=\\sum_la_lr_l`$ lies in twice the root lattice. With $`u=(a+b)/2`$ and $`w=(a-b)/2`$, both with values in $`\\{-1,0,1\\}`$, it equals $`g(u)-3|\\tau(w)|^2-1560`$ for $`g(u)=3|\\tau(u)|^2+26\\cdot\\#\\{l:u_l=0\\}`$.\n- **The potential is bounded.** Every $`u`$ has $`g(u)\\le7664`$, or is one of two special kinds with $`g=7676`$ or $`7670`$. The argument takes a counterexample with the largest $`g`$ and then the largest height of $`\\tau`$: no single change of a value increases $`g`$, and simple reflections, which permute the lines with signs and keep $`g`$, make all $`\\langle\\alpha_i,\\tau\\rangle\\ge0`$.\n- **Labels on the Dynkin diagram.** Then each label $`\\langle\\alpha_i,\\tau\\rangle`$ is $`0`$, $`3`$ or at least $`6`$. A node with label $`3`$ has no neighbour with label $`0`$, so it has three neighbours with label $`3`$; only one node of the $`E_8`$ diagram has three neighbours, and the same argument applies to them, so no label is $`3`$.\n- **The zero set.** So $`u`$ vanishes exactly on the positive roots spanned by the nodes $`J`$ of label $`0`$, and $`g(u)=7440+26s-6\\sum\\mathrm{ht}\\,r`$ over these $`s`$ roots. If $`|J|\\le6`$, a count of pairs of roots and a Cauchy–Schwarz inequality in the span of $`J`$ give $`g\\le7656`$; $`|J|=8`$ gives $`3120`$; and the eight subsystems with one node removed give eight numbers, two of them special and the others at most $`7664`$.\n- **Parity.** In the special cases $`|\\tau(w)|^2`$ has the residue of $`|\\tau(u)|^2`$ modulo four and is at least $`4`$, respectively $`2`$, because $`\\tau(a)\\in2Q`$ and the root lattice is even. In all cases six times the value is at most $`6104`$.\n- **Vectors.** The lines form a tight frame, $`\\sum_l\\langle v_l,x\\rangle^2=15|x|^2`$, which bounds the vector value by $`120\\cdot15-\\frac{13}6\\cdot120=1540`$ in every dimension, attained by the lines.\n\nFor equal signs $`a=b=\\mathbf 1`$ one has $`\\tau=2\\rho`$, the sum of the positive roots, with $`|2\\rho|^2=2480`$, and six times the value is $`3\\cdot2480-13\\cdot120=5880<6104`$. The two special cases are zeros on the positive roots of a subsystem $`A_4+A_3`$ ($`16`$ roots, heights summing to $`30`$, so $`g=7440+26\\cdot16-6\\cdot30=7676`$) and of $`A_6+A_1`$ ($`22`$ roots, heights summing to $`57`$, so $`g=7440+26\\cdot22-6\\cdot57=7670`$). The two optimal sign vectors differ exactly at the $`22`$ positive roots of an $`A_6+A_1`$, so $`u=(a+b)/2`$ is of the second kind and $`7670-3|\\tau(w)|^2-1560=6104`$ forces $`|\\tau(w)|^2=2`$. The types are from a remark of the note, checked there by a computer program; the arithmetic is a substitution into the formulas above.\n\n## Formal verification\n\nLean proves Theorem 1 with $`L_1`$ and $`Q_d`$ defined as suprema over signs and over unit vectors of every $`\\mathbb R^d`$, together with all lemmas and propositions of the note. The kernel evaluates (`decide +kernel`) fixed tables: the coefficients of the $`120`$ roots, the Cartan matrix and the reflections, sums over the $`120`$ roots, a sum over the roots for each of the eight subsystems with one node removed, the two exceptional functions and the two sign vectors that attain the bound; no labellings, sets of nodes, sign vectors or functions $`u`$ are enumerated, and the labels are found by the argument above. Part of the vector bound and of the definitions is adapted from the package on the root lines of $`D_k`$ in this collection. Argued in the note, outside Lean: that the theorem shows that this matrix certifies $`K_G(8)\\ge165/109`$, and the remark that the two special cases are the subsystems $`A_4+A_3`$ and $`A_6+A_1`$ and that the $`22`$ lines where the optimal signs differ are the positive roots of an $`A_6+A_1`$. Reading of the source: that the published file U120.txt agrees with $`6P-13I`$ up to the order and the signs of the lines, checked entry by entry with a computer program; and the dates set side by side, the first commit of J. Butler's repository with the claim below (26 November 2026) and the kernel check of this theorem (24 November 2026). Cited from the literature: the sentences of Marton, Diviánszky, Bene and Vértesi; Table I of Designolle, Vértesi and Pokutta with the heuristic ratio; Table I of Bene and Vértesi; and the public repository of J. Butler, which also claims $`L_1(U_{120})=6104`$ with a Lean 4 proof. Cited, not read: the lower bound of Davie and Reeds, as printed in Table I of Bene and Vértesi.\n\n[The classical bound of the E8 matrix and the ratio 165/109](lean/EightBound/Main.lean#L96 \"EightBound.main\") · [Every sign vector gives at most 6104/6](lean/EightBound/Parity.lean#L46 \"EightBound.signs_le\") · [The potential g is bounded](lean/EightBound/Upper.lean#L674 \"EightBound.good\") · [No node carries the label three](lean/EightBound/Upper.lean#L494 \"EightBound.no_three\")\n\n[Guide](GUIDE.pdf) · [Research note](e8-classical-bound.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `EightBound`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1008,
+      "text": "The $`120`$ unit vectors $`v_l`$ are $`(e_j\\pm e_i)/\\sqrt2`$ for $`i<j`$, and $`(\\varepsilon_1,\\dots,\\varepsilon_7,1)/\\sqrt8`$ with $`\\varepsilon_i=\\pm1`$ and an even number of minus signs; $`P_{lm}=\\langle v_l,v_m\\rangle`$. For a real square matrix $`M`$, $`L_1(M)`$ is the largest value of $`\\sum_{l,m}M_{lm}a_lb_m`$ over signs $`a_l,b_m\\in\\{1,-1\\}`$, and $`Q_d(M)`$ is the supremum of $`\\sum_{l,m}M_{lm}\\langle x_l,y_m\\rangle`$ over unit vectors of $`\\mathbb R^d`$.\n\n**Theorem 1.**\n\n```math\nL_1\\!\\left(P-\\tfrac{13}6I\\right)=\\frac{3052}3,\\qquad Q_8\\!\\left(P-\\tfrac{13}6I\\right)=1540,\n```\n\nthe latter attained by the vectors $`v_l`$, and unit vectors of $`\\mathbb R^d`$ give no larger value for any $`d`$. The ratio is $`165/109`$.\n\nBoth values are exact: the classical bound is attained by two explicit sign vectors, which differ at $`22`$ lines, and the vector bound holds in every dimension. Multiplying by six gives $`L_1(U_{120})=6104`$ for the matrix with diagonal $`-7`$ and other entries $`0,\\pm3`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 19,
+      "chars": 2846,
+      "text": "- **Roots and a potential.** With the roots $`r_l=\\sqrt2\\,v_l`$, positive in a fixed chamber with simple roots $`\\alpha_1,\\dots,\\alpha_8`$, six times the value of signs $`a,b`$ is $`3\\langle\\tau(a),\\tau(b)\\rangle-13\\sum_la_lb_l`$, where $`\\tau(a)=\\sum_la_lr_l`$ lies in twice the root lattice. With $`u=(a+b)/2`$ and $`w=(a-b)/2`$, both with values in $`\\{-1,0,1\\}`$, it equals $`g(u)-3|\\tau(w)|^2-1560`$ for $`g(u)=3|\\tau(u)|^2+26\\cdot\\#\\{l:u_l=0\\}`$.\n- **The potential is bounded.** Every $`u`$ has $`g(u)\\le7664`$, or is one of two special kinds with $`g=7676`$ or $`7670`$. The argument takes a counterexample with the largest $`g`$ and then the largest height of $`\\tau`$: no single change of a value increases $`g`$, and simple reflections, which permute the lines with signs and keep $`g`$, make all $`\\langle\\alpha_i,\\tau\\rangle\\ge0`$.\n- **Labels on the Dynkin diagram.** Then each label $`\\langle\\alpha_i,\\tau\\rangle`$ is $`0`$, $`3`$ or at least $`6`$. A node with label $`3`$ has no neighbour with label $`0`$, so it has three neighbours with label $`3`$; only one node of the $`E_8`$ diagram has three neighbours, and the same argument applies to them, so no label is $`3`$.\n- **The zero set.** So $`u`$ vanishes exactly on the positive roots spanned by the nodes $`J`$ of label $`0`$, and $`g(u)=7440+26s-6\\sum\\mathrm{ht}\\,r`$ over these $`s`$ roots. If $`|J|\\le6`$, a count of pairs of roots and a Cauchy–Schwarz inequality in the span of $`J`$ give $`g\\le7656`$; $`|J|=8`$ gives $`3120`$; and the eight subsystems with one node removed give eight numbers, two of them special and the others at most $`7664`$.\n- **Parity.** In the special cases $`|\\tau(w)|^2`$ has the residue of $`|\\tau(u)|^2`$ modulo four and is at least $`4`$, respectively $`2`$, because $`\\tau(a)\\in2Q`$ and the root lattice is even. In all cases six times the value is at most $`6104`$.\n- **Vectors.** The lines form a tight frame, $`\\sum_l\\langle v_l,x\\rangle^2=15|x|^2`$, which bounds the vector value by $`120\\cdot15-\\frac{13}6\\cdot120=1540`$ in every dimension, attained by the lines.\n\nFor equal signs $`a=b=\\mathbf 1`$ one has $`\\tau=2\\rho`$, the sum of the positive roots, with $`|2\\rho|^2=2480`$, and six times the value is $`3\\cdot2480-13\\cdot120=5880<6104`$. The two special cases are zeros on the positive roots of a subsystem $`A_4+A_3`$ ($`16`$ roots, heights summing to $`30`$, so $`g=7440+26\\cdot16-6\\cdot30=7676`$) and of $`A_6+A_1`$ ($`22`$ roots, heights summing to $`57`$, so $`g=7440+26\\cdot22-6\\cdot57=7670`$). The two optimal sign vectors differ exactly at the $`22`$ positive roots of an $`A_6+A_1`$, so $`u=(a+b)/2`$ is of the second kind and $`7670-3|\\tau(w)|^2-1560=6104`$ forces $`|\\tau(w)|^2=2`$. The types are from a remark of the note, checked there by a computer program; the arithmetic is a substitution into the formulas above."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 30,
+      "chars": 2268,
+      "text": "Lean proves Theorem 1 with $`L_1`$ and $`Q_d`$ defined as suprema over signs and over unit vectors of every $`\\mathbb R^d`$, together with all lemmas and propositions of the note. The kernel evaluates (`decide +kernel`) fixed tables: the coefficients of the $`120`$ roots, the Cartan matrix and the reflections, sums over the $`120`$ roots, a sum over the roots for each of the eight subsystems with one node removed, the two exceptional functions and the two sign vectors that attain the bound; no labellings, sets of nodes, sign vectors or functions $`u`$ are enumerated, and the labels are found by the argument above. Part of the vector bound and of the definitions is adapted from the package on the root lines of $`D_k`$ in this collection. Argued in the note, outside Lean: that the theorem shows that this matrix certifies $`K_G(8)\\ge165/109`$, and the remark that the two special cases are the subsystems $`A_4+A_3`$ and $`A_6+A_1`$ and that the $`22`$ lines where the optimal signs differ are the positive roots of an $`A_6+A_1`$. Reading of the source: that the published file U120.txt agrees with $`6P-13I`$ up to the order and the signs of the lines, checked entry by entry with a computer program; and the dates set side by side, the first commit of J. Butler's repository with the claim below (26 November 2026) and the kernel check of this theorem (24 November 2026). Cited from the literature: the sentences of Marton, Diviánszky, Bene and Vértesi; Table I of Designolle, Vértesi and Pokutta with the heuristic ratio; Table I of Bene and Vértesi; and the public repository of J. Butler, which also claims $`L_1(U_{120})=6104`$ with a Lean 4 proof. Cited, not read: the lower bound of Davie and Reeds, as printed in Table I of Bene and Vértesi.\n\n[The classical bound of the E8 matrix and the ratio 165/109](lean/EightBound/Main.lean#L96 \"EightBound.main\") · [Every sign vector gives at most 6104/6](lean/EightBound/Parity.lean#L46 \"EightBound.signs_le\") · [The potential g is bounded](lean/EightBound/Upper.lean#L674 \"EightBound.good\") · [No node carries the label three](lean/EightBound/Upper.lean#L494 \"EightBound.no_three\")\n\n[Guide](GUIDE.pdf) · [Research note](e8-classical-bound.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 38,
+      "chars": 219,
+      "text": "The default Lake target is `EightBound`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Section 5",
+      "target": "https://arxiv.org/abs/2611.22893v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Table I of Designolle, Vértesi and Pokutta",
+      "target": "https://arxiv.org/abs/2409.03739v4",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Table I of Bene and Vértesi",
+      "target": "https://arxiv.org/abs/2609.35399v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "The classical bound of the E8 matrix and the ratio 165/109",
+      "target": "lean/EightBound/Main.lean#L96",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Every sign vector gives at most 6104/6",
+      "target": "lean/EightBound/Parity.lean#L46",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "The potential g is bounded",
+      "target": "lean/EightBound/Upper.lean#L674",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "No node carries the label three",
+      "target": "lean/EightBound/Upper.lean#L494",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 36
+    },
+    {
+      "text": "Research note",
+      "target": "e8-classical-bound.pdf",
+      "kind": "pdf",
+      "line": 36
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 36
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 36
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "The classical bound of the E8 matrix and the ratio 165/109",
+      "path": "lean/EightBound/Main.lean",
+      "repo_path": "problems/e8-classical-bound/lean/EightBound/Main.lean",
+      "line": 96,
+      "symbol": "EightBound.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Every sign vector gives at most 6104/6",
+      "path": "lean/EightBound/Parity.lean",
+      "repo_path": "problems/e8-classical-bound/lean/EightBound/Parity.lean",
+      "line": 46,
+      "symbol": "EightBound.signs_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The potential g is bounded",
+      "path": "lean/EightBound/Upper.lean",
+      "repo_path": "problems/e8-classical-bound/lean/EightBound/Upper.lean",
+      "line": 674,
+      "symbol": "EightBound.good",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "No node carries the label three",
+      "path": "lean/EightBound/Upper.lean",
+      "repo_path": "problems/e8-classical-bound/lean/EightBound/Upper.lean",
+      "line": 494,
+      "symbol": "EightBound.no_three",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 3,
+      "url": 3
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2409.03739v4",
+        "base": "2409.03739",
+        "version": "v4",
+        "line": 3
+      },
+      {
+        "value": "2609.35399v1",
+        "base": "2609.35399",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2611.22893v1",
+        "base": "2611.22893",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2409.03739v4",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2609.35399v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2611.22893v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Bene and Vértesi",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2609.35399v1"
+    },
+    {
+      "text": "Davie and Reeds",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2609.35399v1"
+    },
+    {
+      "text": "Designolle, Vértesi and Pokutta",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2409.03739v4"
+    },
+    {
+      "text": "Section 5",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.22893v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "The ratio of the vector value to the classical bound is $`165/109`$, so the matrix certifies $`K_G(8)\\ge165/109`$; this is not a record, since a larger lower bound due to Davie and Reeds (cited, not read) is printed in [Table I of Bene and Vértesi](https://arxiv.org/abs/2609.35399v1).",
+      "line": 3,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "The argument takes a counterexample with the largest $`g`$ and then the largest height of $`\\tau`$: no single change of a value increases $`g`$, and simple reflections, which permute the lines with signs and keep $`g`$, make all $`\\langle\\alpha_i,\\tau\\rangle\\ge0`$.\n- **Labels on the Dynkin diagram.** Then each label $`\\langle\\alpha_i,\\tau\\rangle`$ is $`0`$, $`3`$ or at least $`6`$.",
+      "line": 22,
+      "triggers": [
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "Argued in the note, outside Lean: that the theorem shows that this matrix certifies $`K_G(8)\\ge165/109`$, and the remark that the two special cases are the subsystems $`A_4+A_3`$ and $`A_6+A_1`$ and that the $`22`$ lines where the optimal signs differ are the positive roots of an $`A_6+A_1`$.",
+      "line": 32,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Reading of the source: that the published file U120.txt agrees with $`6P-13I`$ up to the order and the signs of the lines, checked entry by entry with a computer program; and the dates set side by side, the first commit of J. Butler's repository with the claim below (26 November 2026) and the kernel check of this theorem (24 November 2026).",
+      "line": 32,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature: the sentences of Marton, Diviánszky, Bene and Vértesi; Table I of Designolle, Vértesi and Pokutta with the heuristic ratio; Table I of Bene and Vértesi; and the public repository of J. Butler, which also claims $`L_1(U_{120})=6104`$ with a Lean 4 proof.",
+      "line": 32,
+      "triggers": [
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: the lower bound of Davie and Reeds, as printed in Table I of Bene and Vértesi.",
+      "line": 32,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Argued in the note, outside Lean: that the theorem shows that this matrix certifies $`K_G(8)\\ge165/109`$, and the remark that the two special cases are the subsystems $`A_4+A_3`$ and $`A_6+A_1`$ and that the $`22`$ lines where the optimal signs differ are the positive roots of an $`A_6+A_1`$.",
+      "line": 32
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/e8-classical-bound/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/e8-classical-bound/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/e8-classical-bound/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/e8-classical-bound/lean/lakefile.toml",
+        "format": "toml",
+        "package": "EightBound",
+        "default_targets": [
+          "EightBound"
+        ],
+        "lean_libs": [
+          "EightBound"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "EightBound"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 2085,
+    "lean_bytes": 85828,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/e8-classical-bound/lean/EightBound/Checks.lean",
+      "problems/e8-classical-bound/lean/EightBound/Labels.lean",
+      "problems/e8-classical-bound/lean/EightBound/Lattice.lean",
+      "problems/e8-classical-bound/lean/EightBound/Main.lean",
+      "problems/e8-classical-bound/lean/EightBound/Parity.lean",
+      "problems/e8-classical-bound/lean/EightBound/Sanity.lean",
+      "problems/e8-classical-bound/lean/EightBound/Tables.lean",
+      "problems/e8-classical-bound/lean/EightBound/Upper.lean",
+      "problems/e8-classical-bound/lean/EightBound/Vectors.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7330,
+    "link_count": 3,
+    "links": [
+      "https://arxiv.org/abs/2611.22893v1",
+      "https://arxiv.org/abs/2409.03739v4",
+      "https://arxiv.org/abs/2609.35399v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "EightBound.main",
+        "description": "The classical bound of the E8 matrix and the ratio 165/109",
+        "path": "lean/EightBound/Main.lean#L96",
+        "repo_path": "problems/e8-classical-bound/lean/EightBound/Main.lean",
+        "line": 96,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "EightBound.signs_le",
+        "description": "Every sign vector gives at most 6104/6",
+        "path": "lean/EightBound/Parity.lean#L46",
+        "repo_path": "problems/e8-classical-bound/lean/EightBound/Parity.lean",
+        "line": 46,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "EightBound.good",
+        "description": "The potential g is bounded",
+        "path": "lean/EightBound/Upper.lean#L674",
+        "repo_path": "problems/e8-classical-bound/lean/EightBound/Upper.lean",
+        "line": 674,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "EightBound.no_three",
+        "description": "No node carries the label three",
+        "path": "lean/EightBound/Upper.lean#L494",
+        "repo_path": "problems/e8-classical-bound/lean/EightBound/Upper.lean",
+        "line": 494,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/e8-classical-bound/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/e8-classical-bound/README.md",
+    "idea_source": "problems/e8-classical-bound/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "E. Bene",
+        "label": "Classical bound question · §5",
+        "url": "https://arxiv.org/abs/2611.22893v1"
+      },
+      {
+        "author": "I. Marton",
+        "label": "Classical bound question · §5",
+        "url": "https://arxiv.org/abs/2611.22893v1"
+      },
+      {
+        "author": "P. Diviánszky",
+        "label": "Classical bound question · §5",
+        "url": "https://arxiv.org/abs/2611.22893v1"
+      },
+      {
+        "author": "S. Designolle",
+        "label": "Bell matrix · Table I",
+        "url": "https://arxiv.org/abs/2409.03739v4"
+      },
+      {
+        "author": "T. Vértesi",
+        "label": "Classical bound question · §5",
+        "url": "https://arxiv.org/abs/2611.22893v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "e8-classical-bound",
+        "b": "root-lines-grothendieck",
+        "other": "root-lines-grothendieck",
+        "reason": "Classical bounds for Bell matrices built from root systems",
+        "url": "https://arxiv.org/abs/2611.22893"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

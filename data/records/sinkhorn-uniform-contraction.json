@@ -1,0 +1,465 @@
+{
+  "id": "sinkhorn-uniform-contraction",
+  "title": "The sharp local contraction of Sinkhorn's algorithm for uniform marginals",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "Over all $`n\\times n`$ kernels with row and column sums one and cross ratios at most $`\\kappa`$, the largest local contraction factor in Hilbert's metric of a half-step of Sinkhorn's algorithm with uniform marginals is Birkhoff's constant $`(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)`$ for even $`n`$ and for odd $`n`$ with $`(n-1)^2\\le\\kappa(n-3)^2`$, and otherwise the root in $`[0,1/(n-2))`$ of an explicit quadratic equation; for even $`n`$ and $`n=3`$ it is also the largest second singular value. For odd $`n`$ the integer sum of the row sums over a column set is the obstruction, and block kernels attain the bound.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/sinkhorn-uniform-contraction/",
+  "paths": {
+    "readme": "problems/sinkhorn-uniform-contraction/README.md",
+    "research_pdf": "problems/sinkhorn-uniform-contraction/sinkhorn-uniform-contraction.pdf",
+    "guide_pdf": "problems/sinkhorn-uniform-contraction/GUIDE.pdf",
+    "lean_dir": "problems/sinkhorn-uniform-contraction/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/sinkhorn-uniform-contraction/README.md",
+      "exists": true,
+      "bytes": 6720,
+      "sha256": "26a748a7aa922022e165e0d25e7a7acab7d371e3284757bdf8c5cb2a75adc3c5",
+      "git_blob_sha": "010e0e301310dfff060eca4dc2a016c0cafd49b9"
+    },
+    "research_pdf": {
+      "path": "problems/sinkhorn-uniform-contraction/sinkhorn-uniform-contraction.pdf",
+      "exists": true,
+      "bytes": 341658,
+      "sha256": "4d51fa8e4e1ce48d716ac6a0addd6feeb511cd0bc1d08044a5343787dcffd0a3",
+      "git_blob_sha": "f8890f54c52314de9a09e565d9371f7607873e62"
+    },
+    "guide_pdf": {
+      "path": "problems/sinkhorn-uniform-contraction/GUIDE.pdf",
+      "exists": true,
+      "bytes": 103353,
+      "sha256": "84bbfcbe9a1c6b0c7bdcb571841b29873c7dd9f375eb55265af28cb5a6c6c4b9",
+      "git_blob_sha": "5d5c1a22f7ea5ea0974cbea6563d67a96b3c9a3b"
+    },
+    "lean_dir": {
+      "path": "problems/sinkhorn-uniform-contraction/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# The sharp local contraction of Sinkhorn's algorithm for uniform marginals\n\nWe determine, in a precise form that we state, the sharp local contraction of a half-step of Sinkhorn's algorithm with uniform marginals in Hilbert's projective metric: over all $`n\\times n`$ kernels with row and column sums one and cross ratios at most $`\\kappa`$, the largest local factor at the fixed point is Birkhoff's constant $`\\tanh(\\tfrac14\\log\\kappa)=(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)`$ (Birkhoff's paper cited, not read) for even $`n`$ and for odd $`n`$ with $`(n-1)^2\\le\\kappa(n-3)^2`$, and otherwise the root of an explicit quadratic equation, which is strictly smaller. The problem comes from a list of open problems drawn from the research literature; Birkhoff's theorem, in the form stated by Peyré and Cuturi, gives the factor $`(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)`$ for every $`n`$ and every pair of positive vectors, and the local linear rate of a full cycle is the second eigenvalue of the Jacobian [Related setting, Theorem 4.1 and Remark 4.15](https://arxiv.org/abs/1803.00567v4). For even $`n`$ and for $`n=3`$ the same number is the largest second singular value of such a kernel.\n\n## Result\n\nA kernel is an $`n\\times n`$ matrix $`P`$ with positive entries; its cross ratios are $`P_{ik}P_{jl}/(P_{il}P_{jk})`$. Consider kernels with row and column sums one and all cross ratios at most $`\\kappa\\ge1`$. For them the potentials $`0`$ are a fixed point of Sinkhorn's algorithm with uniform marginals, and a half-step in logarithmic variables is $`F(f)_i=-\\log\\sum_jP_{ij}e^{f_j}`$. Hilbert's metric between positive vectors is the oscillation $`\\mathop{\\mathrm{osc}}\\nolimits v=\\max v-\\min v`$ of their logarithms. The local factor of $`P`$ is the infimum of the $`c\\ge0`$ with $`\\mathop{\\mathrm{osc}}\\nolimits F(f)\\le c\\mathop{\\mathrm{osc}}\\nolimits f`$ for all $`f`$ near $`0`$, and the second singular value of $`P`$ is its norm on the vectors with sum zero. Put $`T=(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)`$.\n\n**Theorem.** Let $`n\\ge2`$ and $`\\kappa\\ge1`$. If $`n`$ is even or $`(n-1)^2\\le\\kappa(n-3)^2`$, let $`t=T`$; otherwise let $`t`$ be the number with $`0\\le t`$, $`t(n-2)\\lt 1`$ and\n\n```math\n\\kappa\\,(n-1-2t)\\,(n+1-2(n-1)t)=(n-1)(1+2t)(n+1+2t);\n```\n\nit exists and is unique. Then $`t`$ is the largest local factor of a kernel with row and column sums one and cross ratios at most $`\\kappa`$. If $`n`$ is even or $`n=3`$, $`t`$ is also the largest second singular value of such a kernel.\n\nLargest means attained: some kernel of the class has local factor exactly $`t`$, and none has more. For $`n=3`$ the equation is $`(1+2t)(2+t)=2\\kappa(1-t)^2`$, and there $`t\\lt T`$ for every $`\\kappa\\gt 1`$. The largest second singular value for odd $`n\\ge5`$, non-uniform marginals and global rates are outside the theorem.\n\n## How the proof works\n\n- **Ergodic coefficient.** If the rows of $`P`$ sum to one and $`\\sum_{k\\in S}(P_{ik}-P_{jk})\\le t`$ for all rows $`i,j`$ and column sets $`S`$, then $`\\mathop{\\mathrm{osc}}\\nolimits (Pv)\\le t\\mathop{\\mathrm{osc}}\\nolimits v`$.\n- **Odds of column sets.** For a column set $`S`$ the row sums $`g_r=\\sum_{k\\in S}P_{rk}`$ satisfy $`g_i(1-g_j)\\le\\kappa g_j(1-g_i)`$, obtained by summing the cross-ratio inequalities, lie in $`(0,1)`$, and add up to the integer $`|S|`$.\n- **The largest difference.** Under these conditions $`g_i-g_j\\le T`$ always. For odd $`n`$ the integer sum is the obstruction: with the sum at most $`(n-1)/2`$, the smallest value is at most $`(n-1-2d)/(2n)`$ when $`d=g_i-g_j`$, which bounds $`d`$ by the root of the quadratic, and the case $`d(n-2)\\gt 1`$ is excluded when $`(n-1)^2\\gt \\kappa(n-3)^2`$.\n- **Local factor and singular value.** For $`g=e^{f-\\min f}`$, $`\\mathop{\\mathrm{osc}}\\nolimits F(f)\\le t(e^{\\mathop{\\mathrm{osc}}\\nolimits f}-1)`$, so the local factor is at most $`t`$, with equality when some column set attains $`t`$. Applied to $`P`$ and $`P^{\\mathsf T}`$, the ergodic bound forces every eigenvalue of $`P^{\\mathsf T}P-\\frac1nJ`$ to be at most $`t^2`$.\n- **Extremal kernels.** For a vector $`g`$ with the odds condition and sum $`q`$, the kernel with $`P_{ij}=g_i/q`$ for $`j\\le q`$ and $`(1-g_i)/(n-q)`$ otherwise has row and column sums one and cross ratios at most $`\\kappa`$; choosing $`g`$ with two entries $`t`$ apart (and, for the singular value, $`Pv=tv`$) attains the bounds.\n\nFor $`n=3`$ and $`\\kappa=4`$: $`T=1/3`$, while the quadratic $`2t^2-7t+2=0`$ gives $`t=(7-\\sqrt{33})/4\\approx0.3139`$, attained by the kernel with rows $`(a,\\frac{1-a}2,\\frac{1-a}2)`$, $`(b,\\frac{1-b}2,\\frac{1-b}2)`$ twice, $`a=(1+2t)/3`$, $`b=(1-t)/3`$, which has $`Pv=tv`$ for $`v=(2,-1,-1)`$ (our substitution into the construction of the note).\n\n## Formal verification\n\nLean verifies the theorem as stated: for every $`n\\ge2`$ and $`\\kappa\\ge1`$, existence and uniqueness of $`t`$, that $`t`$ is the greatest local factor over the class, and, for even $`n`$ and $`n=3`$, the greatest second singular value; it verifies every lemma, the extremal kernels and $`t\\lt T`$ for $`n=3`$. Cited from the literature, not formalized: Birkhoff's factor for every $`n`$ and every pair of positive vectors in the form of Theorem 4.1 of Peyré and Cuturi (read; Birkhoff's paper cited, not read), and their Remark 4.15 on the local rate of a full cycle; and the description of the oscillation seminorm as the infinitesimal Hilbert metric with Dobrushin's coefficient as its operator norm (Gaubert and Qu, of whom only the abstract was read). Cited, not read: Sinkhorn's theorem that every positive kernel has a scaling with row and column sums one, as reported by Peyré and Cuturi (Section 4.2). Reading of the source: we did not find the sharp value in the literature (search of 26 November 2026). Argued in the note: for uniform marginals the second eigenvalue of the Jacobian of Remark 4.15 is the square of the second singular value of the scaled kernel.\n\n[Sharp local factor and second singular value](lean/SinkhornUniform/Final.lean#L185 \"SinkhornUniform.main\") · [Upper bound by the odds of column sets](lean/SinkhornUniform/Odds.lean#L80 \"SinkhornUniform.sub_le_factor\") · [Local factor from the ergodic coefficient](lean/SinkhornUniform/Local.lean#L83 \"SinkhornUniform.localFactor_le\") · [The extremal kernels](lean/SinkhornUniform/Final.lean#L14 \"SinkhornUniform.exists_kernel\")\n\n[Guide](GUIDE.pdf) · [Research note](sinkhorn-uniform-contraction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SinkhornUniform`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6711,
+  "readme_lines": 45,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The sharp local contraction of Sinkhorn's algorithm for uniform marginals",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 29
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 37
+    }
+  ],
+  "sections": {
+    "The sharp local contraction of Sinkhorn's algorithm for uniform marginals": {
+      "level": 1,
+      "line": 1,
+      "chars": 6633,
+      "text": "We determine, in a precise form that we state, the sharp local contraction of a half-step of Sinkhorn's algorithm with uniform marginals in Hilbert's projective metric: over all $`n\\times n`$ kernels with row and column sums one and cross ratios at most $`\\kappa`$, the largest local factor at the fixed point is Birkhoff's constant $`\\tanh(\\tfrac14\\log\\kappa)=(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)`$ (Birkhoff's paper cited, not read) for even $`n`$ and for odd $`n`$ with $`(n-1)^2\\le\\kappa(n-3)^2`$, and otherwise the root of an explicit quadratic equation, which is strictly smaller. The problem comes from a list of open problems drawn from the research literature; Birkhoff's theorem, in the form stated by Peyré and Cuturi, gives the factor $`(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)`$ for every $`n`$ and every pair of positive vectors, and the local linear rate of a full cycle is the second eigenvalue of the Jacobian [Related setting, Theorem 4.1 and Remark 4.15](https://arxiv.org/abs/1803.00567v4). For even $`n`$ and for $`n=3`$ the same number is the largest second singular value of such a kernel.\n\n## Result\n\nA kernel is an $`n\\times n`$ matrix $`P`$ with positive entries; its cross ratios are $`P_{ik}P_{jl}/(P_{il}P_{jk})`$. Consider kernels with row and column sums one and all cross ratios at most $`\\kappa\\ge1`$. For them the potentials $`0`$ are a fixed point of Sinkhorn's algorithm with uniform marginals, and a half-step in logarithmic variables is $`F(f)_i=-\\log\\sum_jP_{ij}e^{f_j}`$. Hilbert's metric between positive vectors is the oscillation $`\\mathop{\\mathrm{osc}}\\nolimits v=\\max v-\\min v`$ of their logarithms. The local factor of $`P`$ is the infimum of the $`c\\ge0`$ with $`\\mathop{\\mathrm{osc}}\\nolimits F(f)\\le c\\mathop{\\mathrm{osc}}\\nolimits f`$ for all $`f`$ near $`0`$, and the second singular value of $`P`$ is its norm on the vectors with sum zero. Put $`T=(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)`$.\n\n**Theorem.** Let $`n\\ge2`$ and $`\\kappa\\ge1`$. If $`n`$ is even or $`(n-1)^2\\le\\kappa(n-3)^2`$, let $`t=T`$; otherwise let $`t`$ be the number with $`0\\le t`$, $`t(n-2)\\lt 1`$ and\n\n```math\n\\kappa\\,(n-1-2t)\\,(n+1-2(n-1)t)=(n-1)(1+2t)(n+1+2t);\n```\n\nit exists and is unique. Then $`t`$ is the largest local factor of a kernel with row and column sums one and cross ratios at most $`\\kappa`$. If $`n`$ is even or $`n=3`$, $`t`$ is also the largest second singular value of such a kernel.\n\nLargest means attained: some kernel of the class has local factor exactly $`t`$, and none has more. For $`n=3`$ the equation is $`(1+2t)(2+t)=2\\kappa(1-t)^2`$, and there $`t\\lt T`$ for every $`\\kappa\\gt 1`$. The largest second singular value for odd $`n\\ge5`$, non-uniform marginals and global rates are outside the theorem.\n\n## How the proof works\n\n- **Ergodic coefficient.** If the rows of $`P`$ sum to one and $`\\sum_{k\\in S}(P_{ik}-P_{jk})\\le t`$ for all rows $`i,j`$ and column sets $`S`$, then $`\\mathop{\\mathrm{osc}}\\nolimits (Pv)\\le t\\mathop{\\mathrm{osc}}\\nolimits v`$.\n- **Odds of column sets.** For a column set $`S`$ the row sums $`g_r=\\sum_{k\\in S}P_{rk}`$ satisfy $`g_i(1-g_j)\\le\\kappa g_j(1-g_i)`$, obtained by summing the cross-ratio inequalities, lie in $`(0,1)`$, and add up to the integer $`|S|`$.\n- **The largest difference.** Under these conditions $`g_i-g_j\\le T`$ always. For odd $`n`$ the integer sum is the obstruction: with the sum at most $`(n-1)/2`$, the smallest value is at most $`(n-1-2d)/(2n)`$ when $`d=g_i-g_j`$, which bounds $`d`$ by the root of the quadratic, and the case $`d(n-2)\\gt 1`$ is excluded when $`(n-1)^2\\gt \\kappa(n-3)^2`$.\n- **Local factor and singular value.** For $`g=e^{f-\\min f}`$, $`\\mathop{\\mathrm{osc}}\\nolimits F(f)\\le t(e^{\\mathop{\\mathrm{osc}}\\nolimits f}-1)`$, so the local factor is at most $`t`$, with equality when some column set attains $`t`$. Applied to $`P`$ and $`P^{\\mathsf T}`$, the ergodic bound forces every eigenvalue of $`P^{\\mathsf T}P-\\frac1nJ`$ to be at most $`t^2`$.\n- **Extremal kernels.** For a vector $`g`$ with the odds condition and sum $`q`$, the kernel with $`P_{ij}=g_i/q`$ for $`j\\le q`$ and $`(1-g_i)/(n-q)`$ otherwise has row and column sums one and cross ratios at most $`\\kappa`$; choosing $`g`$ with two entries $`t`$ apart (and, for the singular value, $`Pv=tv`$) attains the bounds.\n\nFor $`n=3`$ and $`\\kappa=4`$: $`T=1/3`$, while the quadratic $`2t^2-7t+2=0`$ gives $`t=(7-\\sqrt{33})/4\\approx0.3139`$, attained by the kernel with rows $`(a,\\frac{1-a}2,\\frac{1-a}2)`$, $`(b,\\frac{1-b}2,\\frac{1-b}2)`$ twice, $`a=(1+2t)/3`$, $`b=(1-t)/3`$, which has $`Pv=tv`$ for $`v=(2,-1,-1)`$ (our substitution into the construction of the note).\n\n## Formal verification\n\nLean verifies the theorem as stated: for every $`n\\ge2`$ and $`\\kappa\\ge1`$, existence and uniqueness of $`t`$, that $`t`$ is the greatest local factor over the class, and, for even $`n`$ and $`n=3`$, the greatest second singular value; it verifies every lemma, the extremal kernels and $`t\\lt T`$ for $`n=3`$. Cited from the literature, not formalized: Birkhoff's factor for every $`n`$ and every pair of positive vectors in the form of Theorem 4.1 of Peyré and Cuturi (read; Birkhoff's paper cited, not read), and their Remark 4.15 on the local rate of a full cycle; and the description of the oscillation seminorm as the infinitesimal Hilbert metric with Dobrushin's coefficient as its operator norm (Gaubert and Qu, of whom only the abstract was read). Cited, not read: Sinkhorn's theorem that every positive kernel has a scaling with row and column sums one, as reported by Peyré and Cuturi (Section 4.2). Reading of the source: we did not find the sharp value in the literature (search of 26 November 2026). Argued in the note: for uniform marginals the second eigenvalue of the Jacobian of Remark 4.15 is the square of the second singular value of the scaled kernel.\n\n[Sharp local factor and second singular value](lean/SinkhornUniform/Final.lean#L185 \"SinkhornUniform.main\") · [Upper bound by the odds of column sets](lean/SinkhornUniform/Odds.lean#L80 \"SinkhornUniform.sub_le_factor\") · [Local factor from the ergodic coefficient](lean/SinkhornUniform/Local.lean#L83 \"SinkhornUniform.localFactor_le\") · [The extremal kernels](lean/SinkhornUniform/Final.lean#L14 \"SinkhornUniform.exists_kernel\")\n\n[Guide](GUIDE.pdf) · [Research note](sinkhorn-uniform-contraction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SinkhornUniform`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1620,
+      "text": "A kernel is an $`n\\times n`$ matrix $`P`$ with positive entries; its cross ratios are $`P_{ik}P_{jl}/(P_{il}P_{jk})`$. Consider kernels with row and column sums one and all cross ratios at most $`\\kappa\\ge1`$. For them the potentials $`0`$ are a fixed point of Sinkhorn's algorithm with uniform marginals, and a half-step in logarithmic variables is $`F(f)_i=-\\log\\sum_jP_{ij}e^{f_j}`$. Hilbert's metric between positive vectors is the oscillation $`\\mathop{\\mathrm{osc}}\\nolimits v=\\max v-\\min v`$ of their logarithms. The local factor of $`P`$ is the infimum of the $`c\\ge0`$ with $`\\mathop{\\mathrm{osc}}\\nolimits F(f)\\le c\\mathop{\\mathrm{osc}}\\nolimits f`$ for all $`f`$ near $`0`$, and the second singular value of $`P`$ is its norm on the vectors with sum zero. Put $`T=(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)`$.\n\n**Theorem.** Let $`n\\ge2`$ and $`\\kappa\\ge1`$. If $`n`$ is even or $`(n-1)^2\\le\\kappa(n-3)^2`$, let $`t=T`$; otherwise let $`t`$ be the number with $`0\\le t`$, $`t(n-2)\\lt 1`$ and\n\n```math\n\\kappa\\,(n-1-2t)\\,(n+1-2(n-1)t)=(n-1)(1+2t)(n+1+2t);\n```\n\nit exists and is unique. Then $`t`$ is the largest local factor of a kernel with row and column sums one and cross ratios at most $`\\kappa`$. If $`n`$ is even or $`n=3`$, $`t`$ is also the largest second singular value of such a kernel.\n\nLargest means attained: some kernel of the class has local factor exactly $`t`$, and none has more. For $`n=3`$ the equation is $`(1+2t)(2+t)=2\\kappa(1-t)^2`$, and there $`t\\lt T`$ for every $`\\kappa\\gt 1`$. The largest second singular value for odd $`n\\ge5`$, non-uniform marginals and global rates are outside the theorem."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 19,
+      "chars": 1875,
+      "text": "- **Ergodic coefficient.** If the rows of $`P`$ sum to one and $`\\sum_{k\\in S}(P_{ik}-P_{jk})\\le t`$ for all rows $`i,j`$ and column sets $`S`$, then $`\\mathop{\\mathrm{osc}}\\nolimits (Pv)\\le t\\mathop{\\mathrm{osc}}\\nolimits v`$.\n- **Odds of column sets.** For a column set $`S`$ the row sums $`g_r=\\sum_{k\\in S}P_{rk}`$ satisfy $`g_i(1-g_j)\\le\\kappa g_j(1-g_i)`$, obtained by summing the cross-ratio inequalities, lie in $`(0,1)`$, and add up to the integer $`|S|`$.\n- **The largest difference.** Under these conditions $`g_i-g_j\\le T`$ always. For odd $`n`$ the integer sum is the obstruction: with the sum at most $`(n-1)/2`$, the smallest value is at most $`(n-1-2d)/(2n)`$ when $`d=g_i-g_j`$, which bounds $`d`$ by the root of the quadratic, and the case $`d(n-2)\\gt 1`$ is excluded when $`(n-1)^2\\gt \\kappa(n-3)^2`$.\n- **Local factor and singular value.** For $`g=e^{f-\\min f}`$, $`\\mathop{\\mathrm{osc}}\\nolimits F(f)\\le t(e^{\\mathop{\\mathrm{osc}}\\nolimits f}-1)`$, so the local factor is at most $`t`$, with equality when some column set attains $`t`$. Applied to $`P`$ and $`P^{\\mathsf T}`$, the ergodic bound forces every eigenvalue of $`P^{\\mathsf T}P-\\frac1nJ`$ to be at most $`t^2`$.\n- **Extremal kernels.** For a vector $`g`$ with the odds condition and sum $`q`$, the kernel with $`P_{ij}=g_i/q`$ for $`j\\le q`$ and $`(1-g_i)/(n-q)`$ otherwise has row and column sums one and cross ratios at most $`\\kappa`$; choosing $`g`$ with two entries $`t`$ apart (and, for the singular value, $`Pv=tv`$) attains the bounds.\n\nFor $`n=3`$ and $`\\kappa=4`$: $`T=1/3`$, while the quadratic $`2t^2-7t+2=0`$ gives $`t=(7-\\sqrt{33})/4\\approx0.3139`$, attained by the kernel with rows $`(a,\\frac{1-a}2,\\frac{1-a}2)`$, $`(b,\\frac{1-b}2,\\frac{1-b}2)`$ twice, $`a=(1+2t)/3`$, $`b=(1-t)/3`$, which has $`Pv=tv`$ for $`v=(2,-1,-1)`$ (our substitution into the construction of the note)."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 29,
+      "chars": 1739,
+      "text": "Lean verifies the theorem as stated: for every $`n\\ge2`$ and $`\\kappa\\ge1`$, existence and uniqueness of $`t`$, that $`t`$ is the greatest local factor over the class, and, for even $`n`$ and $`n=3`$, the greatest second singular value; it verifies every lemma, the extremal kernels and $`t\\lt T`$ for $`n=3`$. Cited from the literature, not formalized: Birkhoff's factor for every $`n`$ and every pair of positive vectors in the form of Theorem 4.1 of Peyré and Cuturi (read; Birkhoff's paper cited, not read), and their Remark 4.15 on the local rate of a full cycle; and the description of the oscillation seminorm as the infinitesimal Hilbert metric with Dobrushin's coefficient as its operator norm (Gaubert and Qu, of whom only the abstract was read). Cited, not read: Sinkhorn's theorem that every positive kernel has a scaling with row and column sums one, as reported by Peyré and Cuturi (Section 4.2). Reading of the source: we did not find the sharp value in the literature (search of 26 November 2026). Argued in the note: for uniform marginals the second eigenvalue of the Jacobian of Remark 4.15 is the square of the second singular value of the scaled kernel.\n\n[Sharp local factor and second singular value](lean/SinkhornUniform/Final.lean#L185 \"SinkhornUniform.main\") · [Upper bound by the odds of column sets](lean/SinkhornUniform/Odds.lean#L80 \"SinkhornUniform.sub_le_factor\") · [Local factor from the ergodic coefficient](lean/SinkhornUniform/Local.lean#L83 \"SinkhornUniform.localFactor_le\") · [The extremal kernels](lean/SinkhornUniform/Final.lean#L14 \"SinkhornUniform.exists_kernel\")\n\n[Guide](GUIDE.pdf) · [Research note](sinkhorn-uniform-contraction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 37,
+      "chars": 224,
+      "text": "The default Lake target is `SinkhornUniform`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Related setting, Theorem 4.1 and Remark 4.15",
+      "target": "https://arxiv.org/abs/1803.00567v4",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Sharp local factor and second singular value",
+      "target": "lean/SinkhornUniform/Final.lean#L185",
+      "kind": "declaration",
+      "line": 33
+    },
+    {
+      "text": "Upper bound by the odds of column sets",
+      "target": "lean/SinkhornUniform/Odds.lean#L80",
+      "kind": "declaration",
+      "line": 33
+    },
+    {
+      "text": "Local factor from the ergodic coefficient",
+      "target": "lean/SinkhornUniform/Local.lean#L83",
+      "kind": "declaration",
+      "line": 33
+    },
+    {
+      "text": "The extremal kernels",
+      "target": "lean/SinkhornUniform/Final.lean#L14",
+      "kind": "declaration",
+      "line": 33
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 35
+    },
+    {
+      "text": "Research note",
+      "target": "sinkhorn-uniform-contraction.pdf",
+      "kind": "pdf",
+      "line": 35
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 35
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 35
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Sharp local factor and second singular value",
+      "path": "lean/SinkhornUniform/Final.lean",
+      "repo_path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Final.lean",
+      "line": 185,
+      "symbol": "SinkhornUniform.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Upper bound by the odds of column sets",
+      "path": "lean/SinkhornUniform/Odds.lean",
+      "repo_path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Odds.lean",
+      "line": 80,
+      "symbol": "SinkhornUniform.sub_le_factor",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Local factor from the ergodic coefficient",
+      "path": "lean/SinkhornUniform/Local.lean",
+      "repo_path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Local.lean",
+      "line": 83,
+      "symbol": "SinkhornUniform.localFactor_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The extremal kernels",
+      "path": "lean/SinkhornUniform/Final.lean",
+      "repo_path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Final.lean",
+      "line": 14,
+      "symbol": "SinkhornUniform.exists_kernel",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1803.00567v4",
+        "base": "1803.00567",
+        "version": "v4",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1803.00567v4",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Peyré and Cuturi",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1803.00567v4"
+    },
+    {
+      "text": "Remark 4.15",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1803.00567v4"
+    },
+    {
+      "text": "Theorem 4.1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1803.00567v4"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We determine, in a precise form that we state, the sharp local contraction of a half-step of Sinkhorn's algorithm with uniform marginals in Hilbert's projective metric: over all $`n\\times n`$ kernels with row and column sums one and cross ratios at most $`\\kappa`$, the largest local factor at the fixed point is Birkhoff's constant $`\\tanh(\\tfrac14\\log\\kappa)=(\\sqrt\\kappa-1)/(\\sqrt\\kappa+1)`$ (Birkhoff's paper cited, not read) for even $`n`$ and for odd $`n`$ with $`(n-1)^2\\le\\kappa(n-3)^2`$, and otherwise the root of an explicit quadratic equation, which is strictly smaller.",
+      "line": 3,
+      "triggers": [
+        "precise form",
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature, not formalized: Birkhoff's factor for every $`n`$ and every pair of positive vectors in the form of Theorem 4.1 of Peyré and Cuturi (read; Birkhoff's paper cited, not read), and their Remark 4.15 on the local rate of a full cycle; and the description of the oscillation seminorm as the infinitesimal Hilbert metric with Dobrushin's coefficient as its operator norm (Gaubert and Qu, of whom only the abstract was read).",
+      "line": 31,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: Sinkhorn's theorem that every positive kernel has a scaling with row and column sums one, as reported by Peyré and Cuturi (Section 4.2).",
+      "line": 31,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Reading of the source: we did not find the sharp value in the literature (search of 26 November 2026).",
+      "line": 31,
+      "triggers": [
+        "we did not find"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from the literature, not formalized: Birkhoff's factor for every $`n`$ and every pair of positive vectors in the form of Theorem 4.1 of Peyré and Cuturi (read; Birkhoff's paper cited, not read), and their Remark 4.15 on the local rate of a full cycle; and the description of the oscillation seminorm as the infinitesimal Hilbert metric with Dobrushin's coefficient as its operator norm (Gaubert and Qu, of whom only the abstract was read).",
+      "line": 31
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/sinkhorn-uniform-contraction/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/sinkhorn-uniform-contraction/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/sinkhorn-uniform-contraction/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/sinkhorn-uniform-contraction/lean/lakefile.toml",
+        "format": "toml",
+        "package": "SinkhornUniform",
+        "default_targets": [
+          "SinkhornUniform"
+        ],
+        "lean_libs": [
+          "SinkhornUniform"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SinkhornUniform"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 1172,
+    "lean_bytes": 54309,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Ergodic.lean",
+      "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Extremal.lean",
+      "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Final.lean",
+      "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Local.lean",
+      "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Main.lean",
+      "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Odds.lean",
+      "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Osc.lean",
+      "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Sanity.lean",
+      "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Spectral.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6530,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/1803.00567v4"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SinkhornUniform.main",
+        "description": "Sharp local factor and second singular value",
+        "path": "lean/SinkhornUniform/Final.lean#L185",
+        "repo_path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Final.lean",
+        "line": 185,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SinkhornUniform.sub_le_factor",
+        "description": "Upper bound by the odds of column sets",
+        "path": "lean/SinkhornUniform/Odds.lean#L80",
+        "repo_path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Odds.lean",
+        "line": 80,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SinkhornUniform.localFactor_le",
+        "description": "Local factor from the ergodic coefficient",
+        "path": "lean/SinkhornUniform/Local.lean#L83",
+        "repo_path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Local.lean",
+        "line": 83,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SinkhornUniform.exists_kernel",
+        "description": "The extremal kernels",
+        "path": "lean/SinkhornUniform/Final.lean#L14",
+        "repo_path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Final.lean",
+        "line": 14,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/sinkhorn-uniform-contraction/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "What is the largest second singular value for odd $`n\\ge5`$?"
+    ],
+    "open_sources": [
+      "problems/sinkhorn-uniform-contraction/sinkhorn-uniform-contraction.pdf#page=3"
+    ],
+    "question_source": "problems/sinkhorn-uniform-contraction/README.md",
+    "idea_source": "problems/sinkhorn-uniform-contraction/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

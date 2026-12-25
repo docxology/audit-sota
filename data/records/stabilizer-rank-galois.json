@@ -1,0 +1,499 @@
+{
+  "id": "stabilizer-rank-galois",
+  "title": "Stabilizer rank of two, three and four copies of the T state",
+  "field_index": 6,
+  "field": "Quantum information and computation",
+  "summary": "The stabilizer rank of two, three and four copies of the qubit T state is two, three and four, the known values of rows of a conjecture of Bravyi, Smith and Smolin, now with a proof of the lower bounds that uses a stabilizer state only through its coset support and the multiplicative action of translations on its amplitudes, instead of a run through all stabilizer states. Writing the state as $`E_m+e^{i\\pi/4}O_m`$ with parts over $`\\mathbb Q(i)`$, a descent puts both parts into the span of the same stabilizer states, and translation by the all-ones string shows that no two such vectors can carry both parts of four copies.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/stabilizer-rank-galois/",
+  "paths": {
+    "readme": "problems/stabilizer-rank-galois/README.md",
+    "research_pdf": "problems/stabilizer-rank-galois/stabilizer-rank-galois.pdf",
+    "guide_pdf": "problems/stabilizer-rank-galois/GUIDE.pdf",
+    "lean_dir": "problems/stabilizer-rank-galois/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/stabilizer-rank-galois/README.md",
+      "exists": true,
+      "bytes": 8971,
+      "sha256": "bf9b4832435d4b726c576ad0089b41353bfcade3f310659a1b7b4933f93ad9d9",
+      "git_blob_sha": "b45e2dd5d876967a2c2af13c2018acfd06671618"
+    },
+    "research_pdf": {
+      "path": "problems/stabilizer-rank-galois/stabilizer-rank-galois.pdf",
+      "exists": true,
+      "bytes": 451107,
+      "sha256": "d128907cc1d06c46a8dc51192a1e3fccc59e6c79e202fded3d0b70bc53ba7493",
+      "git_blob_sha": "0b911fcc2b9a510abf004583ebd6898737e6b659"
+    },
+    "guide_pdf": {
+      "path": "problems/stabilizer-rank-galois/GUIDE.pdf",
+      "exists": true,
+      "bytes": 102834,
+      "sha256": "7abce89b3434a99c8584ba8d721a8987ba6c0e0f8541b7306c9fe8a3a9150eee",
+      "git_blob_sha": "5c7722d0284b460c0a38872828e3b5767896ba8f"
+    },
+    "lean_dir": {
+      "path": "problems/stabilizer-rank-galois/lean",
+      "exists": true,
+      "entries": 14
+    }
+  },
+  "readme_text": "# Stabilizer rank of two, three and four copies of the T state\n\nWe prove, in a precise form that we state, that the stabilizer rank of two, three and four copies of the qubit T state is two, three and four, with a proof of the lower bounds that uses a stabilizer state only through its support and the action of translations on its amplitudes. Bravyi, Smith and Smolin define the stabilizer rank, give the upper bounds $`2,3,4,6,7`$ for two to six copies of the state $`|H\\rangle`$, which is the T state up to a Clifford operation and a phase, and write: \"We believe that these upper bounds are tight\" [Source paper, Section I and Appendix B](https://arxiv.org/abs/1506.01396v1). The theorem consists of the rows of two, three and four copies of this conjecture, and these three values were known before: two copies are elementary, and the lower bounds for three and four copies had been certified by running through all $`1{,}080`$ and $`36{,}720`$ stabilizer states. What is ours is the proof; in the sources read by 24 November 2026 we found no proof of the lower bounds for three or four copies without such a run.\n\n## Result\n\nLet $`V=\\mathbb F_2^m`$, write $`v\\cdot x=\\sum_jv_jx_j\\in\\mathbb F_2`$ and $`|x|`$ for the number of ones of $`x\\in V`$. A vector of $`m`$ qubits is a function $`f:V\\to\\mathbb C`$, its amplitudes in the computational basis, and the Pauli operators act by $`(Z^vX^uf)(x)=(-1)^{v\\cdot x}f(x+u)`$. A stabilizer state is a vector $`f\\ne0`$ that is an eigenvector of every $`Z^vX^u`$ with $`(u,v)`$ in some subspace $`L\\subseteq V\\times V`$ of dimension $`m`$; nothing is normalized. The stabilizer rank $`\\chi(f)`$ is the least $`r`$ with $`f=\\sum_{j=1}^rc_jf_j`$, $`c_j\\in\\mathbb C`$, $`f_j`$ stabilizer states. With $`\\zeta=e^{i\\pi/4}`$ let $`T_m(x)=\\zeta^{|x|}`$, the amplitudes of $`(|0\\rangle+\\zeta|1\\rangle)^{\\otimes m}`$.\n\n**Theorem 1.**\n\n```math\n\\chi(T_2)=2,\\qquad \\chi(T_3)=3,\\qquad \\chi(T_4)=4 .\n```\n\nEach value holds in both directions: $`T_m`$ is a combination of $`m`$ stabilizer states, and of no fewer. Every vector obtained from a basis vector by Hadamard, phase and CNOT gates and nonzero factors is a stabilizer state in this sense, so the lower bounds hold for the stabilizer states of the source; the vectors of the decompositions have the explicit form $`c\\,\\prod_ji^{l_jx_j}(-1)^{x\\cdot Bx}`$ on a coset $`x_0+U`$ and zero elsewhere, the form used for stabilizer states by Qassim, Pashayan and Gosset and by Peleg, Shpilka and Volk. The state is the edge orbit of the stabilizer octahedron; the face orbit, five or more copies and approximate rank are not treated. That the proof does not list stabilizer states is a property of the proof, not a part of the formula proved.\n\n## How the proof works\n\n- **Good vectors.** A stabilizer state $`f`$ is supported on a coset of a subspace $`U`$ (if $`f(x)f(y)\\ne0`$ then $`x+y\\in U`$), and for $`u\\in U`$ there are $`\\mu`$ with $`\\mu^4=1`$ and $`v`$ with $`f(x+u)=\\mu(-1)^{v\\cdot x}f(x)`$ for all $`x`$. The proof is a dimension count: the $`u`$-parts of $`L`$ and the annihilator of its pure $`Z`$-part are the same subspace. Call such vectors good. Two consequences: $`f(y+u)f(x)=\\pm f(x+u)f(y)`$ whenever $`f(x)`$ and $`f(x+u)`$ are nonzero, and up to a factor $`f`$ takes values in $`\\{0,\\pm1,\\pm i\\}\\subset K=\\mathbb Q(i)`$.\n- **Descent over $`\\mathbb Q(i)`$.** Write $`T_m=E_m+\\zeta O_m`$, where $`E_m(x)=i^{|x|/2}`$ on even weights and $`O_m(x)=i^{(|x|-1)/2}`$ on odd weights, both with values in $`K`$. Since $`\\zeta\\notin K`$, the numbers $`1,\\zeta`$ are independent over $`K`$, and a decomposition of $`T_m`$ into $`r`$ stabilizer states makes $`E_m`$ and $`O_m`$ combinations, with coefficients in $`K`$, of the same $`r`$ good vectors. This step, and the reductions to two and three vectors drawn from it, are stated in the description of a certificate script of the stabrank repository, which then runs through all stabilizer states; the next three steps replace that run.\n- **Two copies.** If $`T_2`$ were good, then $`10\\in U`$ and $`\\zeta=T_2(10)/T_2(00)=\\mu`$ with $`\\mu^4=1`$; but $`\\zeta^4=-1`$.\n- **Three copies.** No nonzero $`aE_3+bO_3`$ with $`a,b\\in K`$ is good. For $`a,b\\ne0`$ the strings $`x=000`$, $`x+u=100`$, $`y=010`$, $`y+u=110`$ give $`ai\\cdot a=\\pm b\\cdot b`$, so $`(b/a)^2=\\pm i`$, which no element of $`K`$ satisfies; the cases $`a=0`$ or $`b=0`$ are similar. If two stabilizer states sufficed, eliminating one good vector from $`E_3=\\alpha_1g_1+\\alpha_2g_2`$, $`O_3=\\beta_1g_1+\\beta_2g_2`$ would leave a good vector of this form.\n- **Four copies.** Translation by $`1111`$ multiplies $`E_4`$ by $`\\varepsilon`$ ($`1`$ at weight two, $`-1`$ otherwise) and $`O_4`$ by $`\\delta`$ ($`i`$ at weight one, $`-i`$ otherwise). In a sum $`f+g=aE_4+bO_4`$ of two good vectors with $`a,b\\ne0`$, each summand contains $`1111`$ in its subspace, so translation by $`1111`$ multiplies it by a function $`\\mu(-1)^{v\\cdot x}`$. Neither $`\\varepsilon`$ on the even strings nor $`\\delta`$ on the odd strings agrees with such a function up to sign: on four strings with sum zero the product of $`\\mu(-1)^{v\\cdot x}`$ is $`\\mu^4=1`$, while the product of $`\\varepsilon`$, respectively $`\\delta`$, is $`-1`$. A case split on the signs of $`\\mu^2`$ and $`\\nu^2`$ turns this into a contradiction. With three stabilizer states, eliminating each good vector in turn leaves a sum of two, so one of $`E_4`$, $`O_4`$ would be a single good vector, which a fixed set of four strings excludes.\n- **Upper bounds.** $`T_2=(|00\\rangle+i|11\\rangle)+\\zeta(|01\\rangle+|10\\rangle)`$; $`T_4`$ is the product of this decomposition with itself; for three copies see below.\n\nFor three copies let $`s(x)=i^{|x|}`$, $`t(x)=i^{|x|}(-1)^{x_1x_2+x_1x_3+x_2x_3}`$ and $`h=|000\\rangle+|111\\rangle`$. On the weights $`0,1,2,3`$ the vector $`s`$ is $`1,i,-1,-i`$, $`t`$ is $`1,i,1,i`$ and $`h`$ is $`1,0,0,1`$, and\n\n```math\nT_3=-\\tfrac i2(1+\\zeta)\\,s+\\tfrac i2(1-\\zeta)\\,t+(1+i\\zeta)\\,h\n```\n\ntakes the values $`1,\\zeta,i,i\\zeta`$ there.\n\n## Formal verification\n\nLean proves Theorem 1 for the stabilizer states defined above, with the stabilizer rank as the infimum of the lengths of decompositions, together with all propositions and lemmas of the note: the descent over $`\\mathbb Q(i)`$, the good-vector properties of stabilizer states, the three lower bounds, the three decompositions, and the checks of the definition (the explicit form and the Hadamard, phase and CNOT orbit of a basis vector are stabilizer states, and $`T_1`$ is not one). The finite case distinctions of the proof are the coordinate and bit in the lemma on four strings, the sixteen functionals on $`\\mathbb F_2^4`$, weights of given strings, the four values of $`\\mu`$, the signs of $`\\mu^2`$ and $`\\nu^2`$, which coefficients vanish, and the $`4`$, $`8`$ and $`16`$ values of the three decomposition identities; stabilizer states, their supports and their phase functions are not listed. Argued in the note, outside Lean: that the rank of copies of $`|H\\rangle`$ equals the rank of copies of the T state, because the two states are Clifford-equivalent up to a phase and Clifford operators permute stabilizer states. The note also mentions, without proof and without using it, the standard fact that every stabilizer state in the sense above spans the ray of a stabilizer state of the source. Cited from the literature: the definition, the upper bounds and the conjecture of Bravyi, Smith and Smolin; the values stated by Bravyi, Browne, Calpin, Campbell, Gosset and Howard and by Qassim, Pashayan and Gosset, and the latter's refutation of the row of six copies; the Clifford equivalence of $`|H\\rangle`$ and the T state from Peleg, Shpilka and Volk; Proposition 1 of Labib and Russo, a floating-point exhaustive search for four copies; the exact certificates of the stabrank repository and the description of its descent step; the request of the QIQC Open Problem Zoo for five, six and seven copies. Cited, not read: a further exhaustive search for four copies by Jardine (only the description of the record was read).\n\n[Stabilizer rank of two, three and four copies of the T state](lean/StabRankGalois/Main.lean#L17 \"StabRankGalois.main\") · [Descent over Q(i)](lean/StabRankGalois/Galois.lean#L121 \"StabRankGalois.descent\") · [Three copies need three stabilizer states](lean/StabRankGalois/Parts.lean#L170 \"StabRankGalois.three_le\") · [No sum of two good vectors on four qubits](lean/StabRankGalois/Four.lean#L297 \"StabRankGalois.not_two\") · [Four copies need four stabilizer states](lean/StabRankGalois/Four.lean#L426 \"StabRankGalois.four_le\")\n\n[Guide](GUIDE.pdf) · [Research note](stabilizer-rank-galois.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `StabRankGalois`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 8964,
+  "readme_lines": 50,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Stabilizer rank of two, three and four copies of the T state",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 17
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 34
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 42
+    }
+  ],
+  "sections": {
+    "Stabilizer rank of two, three and four copies of the T state": {
+      "level": 1,
+      "line": 1,
+      "chars": 8899,
+      "text": "We prove, in a precise form that we state, that the stabilizer rank of two, three and four copies of the qubit T state is two, three and four, with a proof of the lower bounds that uses a stabilizer state only through its support and the action of translations on its amplitudes. Bravyi, Smith and Smolin define the stabilizer rank, give the upper bounds $`2,3,4,6,7`$ for two to six copies of the state $`|H\\rangle`$, which is the T state up to a Clifford operation and a phase, and write: \"We believe that these upper bounds are tight\" [Source paper, Section I and Appendix B](https://arxiv.org/abs/1506.01396v1). The theorem consists of the rows of two, three and four copies of this conjecture, and these three values were known before: two copies are elementary, and the lower bounds for three and four copies had been certified by running through all $`1{,}080`$ and $`36{,}720`$ stabilizer states. What is ours is the proof; in the sources read by 24 November 2026 we found no proof of the lower bounds for three or four copies without such a run.\n\n## Result\n\nLet $`V=\\mathbb F_2^m`$, write $`v\\cdot x=\\sum_jv_jx_j\\in\\mathbb F_2`$ and $`|x|`$ for the number of ones of $`x\\in V`$. A vector of $`m`$ qubits is a function $`f:V\\to\\mathbb C`$, its amplitudes in the computational basis, and the Pauli operators act by $`(Z^vX^uf)(x)=(-1)^{v\\cdot x}f(x+u)`$. A stabilizer state is a vector $`f\\ne0`$ that is an eigenvector of every $`Z^vX^u`$ with $`(u,v)`$ in some subspace $`L\\subseteq V\\times V`$ of dimension $`m`$; nothing is normalized. The stabilizer rank $`\\chi(f)`$ is the least $`r`$ with $`f=\\sum_{j=1}^rc_jf_j`$, $`c_j\\in\\mathbb C`$, $`f_j`$ stabilizer states. With $`\\zeta=e^{i\\pi/4}`$ let $`T_m(x)=\\zeta^{|x|}`$, the amplitudes of $`(|0\\rangle+\\zeta|1\\rangle)^{\\otimes m}`$.\n\n**Theorem 1.**\n\n```math\n\\chi(T_2)=2,\\qquad \\chi(T_3)=3,\\qquad \\chi(T_4)=4 .\n```\n\nEach value holds in both directions: $`T_m`$ is a combination of $`m`$ stabilizer states, and of no fewer. Every vector obtained from a basis vector by Hadamard, phase and CNOT gates and nonzero factors is a stabilizer state in this sense, so the lower bounds hold for the stabilizer states of the source; the vectors of the decompositions have the explicit form $`c\\,\\prod_ji^{l_jx_j}(-1)^{x\\cdot Bx}`$ on a coset $`x_0+U`$ and zero elsewhere, the form used for stabilizer states by Qassim, Pashayan and Gosset and by Peleg, Shpilka and Volk. The state is the edge orbit of the stabilizer octahedron; the face orbit, five or more copies and approximate rank are not treated. That the proof does not list stabilizer states is a property of the proof, not a part of the formula proved.\n\n## How the proof works\n\n- **Good vectors.** A stabilizer state $`f`$ is supported on a coset of a subspace $`U`$ (if $`f(x)f(y)\\ne0`$ then $`x+y\\in U`$), and for $`u\\in U`$ there are $`\\mu`$ with $`\\mu^4=1`$ and $`v`$ with $`f(x+u)=\\mu(-1)^{v\\cdot x}f(x)`$ for all $`x`$. The proof is a dimension count: the $`u`$-parts of $`L`$ and the annihilator of its pure $`Z`$-part are the same subspace. Call such vectors good. Two consequences: $`f(y+u)f(x)=\\pm f(x+u)f(y)`$ whenever $`f(x)`$ and $`f(x+u)`$ are nonzero, and up to a factor $`f`$ takes values in $`\\{0,\\pm1,\\pm i\\}\\subset K=\\mathbb Q(i)`$.\n- **Descent over $`\\mathbb Q(i)`$.** Write $`T_m=E_m+\\zeta O_m`$, where $`E_m(x)=i^{|x|/2}`$ on even weights and $`O_m(x)=i^{(|x|-1)/2}`$ on odd weights, both with values in $`K`$. Since $`\\zeta\\notin K`$, the numbers $`1,\\zeta`$ are independent over $`K`$, and a decomposition of $`T_m`$ into $`r`$ stabilizer states makes $`E_m`$ and $`O_m`$ combinations, with coefficients in $`K`$, of the same $`r`$ good vectors. This step, and the reductions to two and three vectors drawn from it, are stated in the description of a certificate script of the stabrank repository, which then runs through all stabilizer states; the next three steps replace that run.\n- **Two copies.** If $`T_2`$ were good, then $`10\\in U`$ and $`\\zeta=T_2(10)/T_2(00)=\\mu`$ with $`\\mu^4=1`$; but $`\\zeta^4=-1`$.\n- **Three copies.** No nonzero $`aE_3+bO_3`$ with $`a,b\\in K`$ is good. For $`a,b\\ne0`$ the strings $`x=000`$, $`x+u=100`$, $`y=010`$, $`y+u=110`$ give $`ai\\cdot a=\\pm b\\cdot b`$, so $`(b/a)^2=\\pm i`$, which no element of $`K`$ satisfies; the cases $`a=0`$ or $`b=0`$ are similar. If two stabilizer states sufficed, eliminating one good vector from $`E_3=\\alpha_1g_1+\\alpha_2g_2`$, $`O_3=\\beta_1g_1+\\beta_2g_2`$ would leave a good vector of this form.\n- **Four copies.** Translation by $`1111`$ multiplies $`E_4`$ by $`\\varepsilon`$ ($`1`$ at weight two, $`-1`$ otherwise) and $`O_4`$ by $`\\delta`$ ($`i`$ at weight one, $`-i`$ otherwise). In a sum $`f+g=aE_4+bO_4`$ of two good vectors with $`a,b\\ne0`$, each summand contains $`1111`$ in its subspace, so translation by $`1111`$ multiplies it by a function $`\\mu(-1)^{v\\cdot x}`$. Neither $`\\varepsilon`$ on the even strings nor $`\\delta`$ on the odd strings agrees with such a function up to sign: on four strings with sum zero the product of $`\\mu(-1)^{v\\cdot x}`$ is $`\\mu^4=1`$, while the product of $`\\varepsilon`$, respectively $`\\delta`$, is $`-1`$. A case split on the signs of $`\\mu^2`$ and $`\\nu^2`$ turns this into a contradiction. With three stabilizer states, eliminating each good vector in turn leaves a sum of two, so one of $`E_4`$, $`O_4`$ would be a single good vector, which a fixed set of four strings excludes.\n- **Upper bounds.** $`T_2=(|00\\rangle+i|11\\rangle)+\\zeta(|01\\rangle+|10\\rangle)`$; $`T_4`$ is the product of this decomposition with itself; for three copies see below.\n\nFor three copies let $`s(x)=i^{|x|}`$, $`t(x)=i^{|x|}(-1)^{x_1x_2+x_1x_3+x_2x_3}`$ and $`h=|000\\rangle+|111\\rangle`$. On the weights $`0,1,2,3`$ the vector $`s`$ is $`1,i,-1,-i`$, $`t`$ is $`1,i,1,i`$ and $`h`$ is $`1,0,0,1`$, and\n\n```math\nT_3=-\\tfrac i2(1+\\zeta)\\,s+\\tfrac i2(1-\\zeta)\\,t+(1+i\\zeta)\\,h\n```\n\ntakes the values $`1,\\zeta,i,i\\zeta`$ there.\n\n## Formal verification\n\nLean proves Theorem 1 for the stabilizer states defined above, with the stabilizer rank as the infimum of the lengths of decompositions, together with all propositions and lemmas of the note: the descent over $`\\mathbb Q(i)`$, the good-vector properties of stabilizer states, the three lower bounds, the three decompositions, and the checks of the definition (the explicit form and the Hadamard, phase and CNOT orbit of a basis vector are stabilizer states, and $`T_1`$ is not one). The finite case distinctions of the proof are the coordinate and bit in the lemma on four strings, the sixteen functionals on $`\\mathbb F_2^4`$, weights of given strings, the four values of $`\\mu`$, the signs of $`\\mu^2`$ and $`\\nu^2`$, which coefficients vanish, and the $`4`$, $`8`$ and $`16`$ values of the three decomposition identities; stabilizer states, their supports and their phase functions are not listed. Argued in the note, outside Lean: that the rank of copies of $`|H\\rangle`$ equals the rank of copies of the T state, because the two states are Clifford-equivalent up to a phase and Clifford operators permute stabilizer states. The note also mentions, without proof and without using it, the standard fact that every stabilizer state in the sense above spans the ray of a stabilizer state of the source. Cited from the literature: the definition, the upper bounds and the conjecture of Bravyi, Smith and Smolin; the values stated by Bravyi, Browne, Calpin, Campbell, Gosset and Howard and by Qassim, Pashayan and Gosset, and the latter's refutation of the row of six copies; the Clifford equivalence of $`|H\\rangle`$ and the T state from Peleg, Shpilka and Volk; Proposition 1 of Labib and Russo, a floating-point exhaustive search for four copies; the exact certificates of the stabrank repository and the description of its descent step; the request of the QIQC Open Problem Zoo for five, six and seven copies. Cited, not read: a further exhaustive search for four copies by Jardine (only the description of the record was read).\n\n[Stabilizer rank of two, three and four copies of the T state](lean/StabRankGalois/Main.lean#L17 \"StabRankGalois.main\") · [Descent over Q(i)](lean/StabRankGalois/Galois.lean#L121 \"StabRankGalois.descent\") · [Three copies need three stabilizer states](lean/StabRankGalois/Parts.lean#L170 \"StabRankGalois.three_le\") · [No sum of two good vectors on four qubits](lean/StabRankGalois/Four.lean#L297 \"StabRankGalois.not_two\") · [Four copies need four stabilizer states](lean/StabRankGalois/Four.lean#L426 \"StabRankGalois.four_le\")\n\n[Guide](GUIDE.pdf) · [Research note](stabilizer-rank-galois.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `StabRankGalois`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1591,
+      "text": "Let $`V=\\mathbb F_2^m`$, write $`v\\cdot x=\\sum_jv_jx_j\\in\\mathbb F_2`$ and $`|x|`$ for the number of ones of $`x\\in V`$. A vector of $`m`$ qubits is a function $`f:V\\to\\mathbb C`$, its amplitudes in the computational basis, and the Pauli operators act by $`(Z^vX^uf)(x)=(-1)^{v\\cdot x}f(x+u)`$. A stabilizer state is a vector $`f\\ne0`$ that is an eigenvector of every $`Z^vX^u`$ with $`(u,v)`$ in some subspace $`L\\subseteq V\\times V`$ of dimension $`m`$; nothing is normalized. The stabilizer rank $`\\chi(f)`$ is the least $`r`$ with $`f=\\sum_{j=1}^rc_jf_j`$, $`c_j\\in\\mathbb C`$, $`f_j`$ stabilizer states. With $`\\zeta=e^{i\\pi/4}`$ let $`T_m(x)=\\zeta^{|x|}`$, the amplitudes of $`(|0\\rangle+\\zeta|1\\rangle)^{\\otimes m}`$.\n\n**Theorem 1.**\n\n```math\n\\chi(T_2)=2,\\qquad \\chi(T_3)=3,\\qquad \\chi(T_4)=4 .\n```\n\nEach value holds in both directions: $`T_m`$ is a combination of $`m`$ stabilizer states, and of no fewer. Every vector obtained from a basis vector by Hadamard, phase and CNOT gates and nonzero factors is a stabilizer state in this sense, so the lower bounds hold for the stabilizer states of the source; the vectors of the decompositions have the explicit form $`c\\,\\prod_ji^{l_jx_j}(-1)^{x\\cdot Bx}`$ on a coset $`x_0+U`$ and zero elsewhere, the form used for stabilizer states by Qassim, Pashayan and Gosset and by Peleg, Shpilka and Volk. The state is the edge orbit of the stabilizer octahedron; the face orbit, five or more copies and approximate rank are not treated. That the proof does not list stabilizer states is a property of the proof, not a part of the formula proved."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 17,
+      "chars": 3265,
+      "text": "- **Good vectors.** A stabilizer state $`f`$ is supported on a coset of a subspace $`U`$ (if $`f(x)f(y)\\ne0`$ then $`x+y\\in U`$), and for $`u\\in U`$ there are $`\\mu`$ with $`\\mu^4=1`$ and $`v`$ with $`f(x+u)=\\mu(-1)^{v\\cdot x}f(x)`$ for all $`x`$. The proof is a dimension count: the $`u`$-parts of $`L`$ and the annihilator of its pure $`Z`$-part are the same subspace. Call such vectors good. Two consequences: $`f(y+u)f(x)=\\pm f(x+u)f(y)`$ whenever $`f(x)`$ and $`f(x+u)`$ are nonzero, and up to a factor $`f`$ takes values in $`\\{0,\\pm1,\\pm i\\}\\subset K=\\mathbb Q(i)`$.\n- **Descent over $`\\mathbb Q(i)`$.** Write $`T_m=E_m+\\zeta O_m`$, where $`E_m(x)=i^{|x|/2}`$ on even weights and $`O_m(x)=i^{(|x|-1)/2}`$ on odd weights, both with values in $`K`$. Since $`\\zeta\\notin K`$, the numbers $`1,\\zeta`$ are independent over $`K`$, and a decomposition of $`T_m`$ into $`r`$ stabilizer states makes $`E_m`$ and $`O_m`$ combinations, with coefficients in $`K`$, of the same $`r`$ good vectors. This step, and the reductions to two and three vectors drawn from it, are stated in the description of a certificate script of the stabrank repository, which then runs through all stabilizer states; the next three steps replace that run.\n- **Two copies.** If $`T_2`$ were good, then $`10\\in U`$ and $`\\zeta=T_2(10)/T_2(00)=\\mu`$ with $`\\mu^4=1`$; but $`\\zeta^4=-1`$.\n- **Three copies.** No nonzero $`aE_3+bO_3`$ with $`a,b\\in K`$ is good. For $`a,b\\ne0`$ the strings $`x=000`$, $`x+u=100`$, $`y=010`$, $`y+u=110`$ give $`ai\\cdot a=\\pm b\\cdot b`$, so $`(b/a)^2=\\pm i`$, which no element of $`K`$ satisfies; the cases $`a=0`$ or $`b=0`$ are similar. If two stabilizer states sufficed, eliminating one good vector from $`E_3=\\alpha_1g_1+\\alpha_2g_2`$, $`O_3=\\beta_1g_1+\\beta_2g_2`$ would leave a good vector of this form.\n- **Four copies.** Translation by $`1111`$ multiplies $`E_4`$ by $`\\varepsilon`$ ($`1`$ at weight two, $`-1`$ otherwise) and $`O_4`$ by $`\\delta`$ ($`i`$ at weight one, $`-i`$ otherwise). In a sum $`f+g=aE_4+bO_4`$ of two good vectors with $`a,b\\ne0`$, each summand contains $`1111`$ in its subspace, so translation by $`1111`$ multiplies it by a function $`\\mu(-1)^{v\\cdot x}`$. Neither $`\\varepsilon`$ on the even strings nor $`\\delta`$ on the odd strings agrees with such a function up to sign: on four strings with sum zero the product of $`\\mu(-1)^{v\\cdot x}`$ is $`\\mu^4=1`$, while the product of $`\\varepsilon`$, respectively $`\\delta`$, is $`-1`$. A case split on the signs of $`\\mu^2`$ and $`\\nu^2`$ turns this into a contradiction. With three stabilizer states, eliminating each good vector in turn leaves a sum of two, so one of $`E_4`$, $`O_4`$ would be a single good vector, which a fixed set of four strings excludes.\n- **Upper bounds.** $`T_2=(|00\\rangle+i|11\\rangle)+\\zeta(|01\\rangle+|10\\rangle)`$; $`T_4`$ is the product of this decomposition with itself; for three copies see below.\n\nFor three copies let $`s(x)=i^{|x|}`$, $`t(x)=i^{|x|}(-1)^{x_1x_2+x_1x_3+x_2x_3}`$ and $`h=|000\\rangle+|111\\rangle`$. On the weights $`0,1,2,3`$ the vector $`s`$ is $`1,i,-1,-i`$, $`t`$ is $`1,i,1,i`$ and $`h`$ is $`1,0,0,1`$, and\n\n```math\nT_3=-\\tfrac i2(1+\\zeta)\\,s+\\tfrac i2(1-\\zeta)\\,t+(1+i\\zeta)\\,h\n```\n\ntakes the values $`1,\\zeta,i,i\\zeta`$ there."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 34,
+      "chars": 2689,
+      "text": "Lean proves Theorem 1 for the stabilizer states defined above, with the stabilizer rank as the infimum of the lengths of decompositions, together with all propositions and lemmas of the note: the descent over $`\\mathbb Q(i)`$, the good-vector properties of stabilizer states, the three lower bounds, the three decompositions, and the checks of the definition (the explicit form and the Hadamard, phase and CNOT orbit of a basis vector are stabilizer states, and $`T_1`$ is not one). The finite case distinctions of the proof are the coordinate and bit in the lemma on four strings, the sixteen functionals on $`\\mathbb F_2^4`$, weights of given strings, the four values of $`\\mu`$, the signs of $`\\mu^2`$ and $`\\nu^2`$, which coefficients vanish, and the $`4`$, $`8`$ and $`16`$ values of the three decomposition identities; stabilizer states, their supports and their phase functions are not listed. Argued in the note, outside Lean: that the rank of copies of $`|H\\rangle`$ equals the rank of copies of the T state, because the two states are Clifford-equivalent up to a phase and Clifford operators permute stabilizer states. The note also mentions, without proof and without using it, the standard fact that every stabilizer state in the sense above spans the ray of a stabilizer state of the source. Cited from the literature: the definition, the upper bounds and the conjecture of Bravyi, Smith and Smolin; the values stated by Bravyi, Browne, Calpin, Campbell, Gosset and Howard and by Qassim, Pashayan and Gosset, and the latter's refutation of the row of six copies; the Clifford equivalence of $`|H\\rangle`$ and the T state from Peleg, Shpilka and Volk; Proposition 1 of Labib and Russo, a floating-point exhaustive search for four copies; the exact certificates of the stabrank repository and the description of its descent step; the request of the QIQC Open Problem Zoo for five, six and seven copies. Cited, not read: a further exhaustive search for four copies by Jardine (only the description of the record was read).\n\n[Stabilizer rank of two, three and four copies of the T state](lean/StabRankGalois/Main.lean#L17 \"StabRankGalois.main\") · [Descent over Q(i)](lean/StabRankGalois/Galois.lean#L121 \"StabRankGalois.descent\") · [Three copies need three stabilizer states](lean/StabRankGalois/Parts.lean#L170 \"StabRankGalois.three_le\") · [No sum of two good vectors on four qubits](lean/StabRankGalois/Four.lean#L297 \"StabRankGalois.not_two\") · [Four copies need four stabilizer states](lean/StabRankGalois/Four.lean#L426 \"StabRankGalois.four_le\")\n\n[Guide](GUIDE.pdf) · [Research note](stabilizer-rank-galois.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 42,
+      "chars": 223,
+      "text": "The default Lake target is `StabRankGalois`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Section I and Appendix B",
+      "target": "https://arxiv.org/abs/1506.01396v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Stabilizer rank of two, three and four copies of the T state",
+      "target": "lean/StabRankGalois/Main.lean#L17",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Descent over Q(i)",
+      "target": "lean/StabRankGalois/Galois.lean#L121",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Three copies need three stabilizer states",
+      "target": "lean/StabRankGalois/Parts.lean#L170",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "No sum of two good vectors on four qubits",
+      "target": "lean/StabRankGalois/Four.lean#L297",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Four copies need four stabilizer states",
+      "target": "lean/StabRankGalois/Four.lean#L426",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Research note",
+      "target": "stabilizer-rank-galois.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 40
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 40
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Stabilizer rank of two, three and four copies of the T state",
+      "path": "lean/StabRankGalois/Main.lean",
+      "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Main.lean",
+      "line": 17,
+      "symbol": "StabRankGalois.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Descent over Q(i)",
+      "path": "lean/StabRankGalois/Galois.lean",
+      "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Galois.lean",
+      "line": 121,
+      "symbol": "StabRankGalois.descent",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Three copies need three stabilizer states",
+      "path": "lean/StabRankGalois/Parts.lean",
+      "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Parts.lean",
+      "line": 170,
+      "symbol": "StabRankGalois.three_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "No sum of two good vectors on four qubits",
+      "path": "lean/StabRankGalois/Four.lean",
+      "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Four.lean",
+      "line": 297,
+      "symbol": "StabRankGalois.not_two",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Four copies need four stabilizer states",
+      "path": "lean/StabRankGalois/Four.lean",
+      "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Four.lean",
+      "line": 426,
+      "symbol": "StabRankGalois.four_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1506.01396v1",
+        "base": "1506.01396",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1506.01396v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Bravyi, Smith and Smolin",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1506.01396v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form that we state, that the stabilizer rank of two, three and four copies of the qubit T state is two, three and four, with a proof of the lower bounds that uses a stabilizer state only through its support and the action of translations on its amplitudes.",
+      "line": 3,
+      "triggers": [
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "The theorem consists of the rows of two, three and four copies of this conjecture, and these three values were known before: two copies are elementary, and the lower bounds for three and four copies had been certified by running through all $`1{,}080`$ and $`36{,}720`$ stabilizer states.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Argued in the note, outside Lean: that the rank of copies of $`|H\\rangle`$ equals the rank of copies of the T state, because the two states are Clifford-equivalent up to a phase and Clifford operators permute stabilizer states.",
+      "line": 36,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature: the definition, the upper bounds and the conjecture of Bravyi, Smith and Smolin; the values stated by Bravyi, Browne, Calpin, Campbell, Gosset and Howard and by Qassim, Pashayan and Gosset, and the latter's refutation of the row of six copies; the Clifford equivalence of $`|H\\rangle`$ and the T state from Peleg, Shpilka and Volk; Proposition 1 of Labib and Russo, a floating-point exhaustive search for four copies; the exact certificates of the stabrank repository and the description of its descent step; the request of the QIQC Open Problem Zoo for five, six and seven copies.",
+      "line": 36,
+      "triggers": [
+        "conjecture",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: a further exhaustive search for four copies by Jardine (only the description of the record was read).",
+      "line": 36,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Argued in the note, outside Lean: that the rank of copies of $`|H\\rangle`$ equals the rank of copies of the T state, because the two states are Clifford-equivalent up to a phase and Clifford operators permute stabilizer states.",
+      "line": 36
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/stabilizer-rank-galois/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/stabilizer-rank-galois/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/stabilizer-rank-galois/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/stabilizer-rank-galois/lean/lakefile.toml",
+        "format": "toml",
+        "package": "StabRankGalois",
+        "default_targets": [
+          "StabRankGalois"
+        ],
+        "lean_libs": [
+          "StabRankGalois"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "StabRankGalois"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 10,
+    "lean_lines": 1662,
+    "lean_bytes": 72419,
+    "statement_files": 8,
+    "statement_file_paths": [
+      "problems/stabilizer-rank-galois/lean/StabRankGalois/Explicit.lean",
+      "problems/stabilizer-rank-galois/lean/StabRankGalois/Four.lean",
+      "problems/stabilizer-rank-galois/lean/StabRankGalois/Galois.lean",
+      "problems/stabilizer-rank-galois/lean/StabRankGalois/Good.lean",
+      "problems/stabilizer-rank-galois/lean/StabRankGalois/Main.lean",
+      "problems/stabilizer-rank-galois/lean/StabRankGalois/Parts.lean",
+      "problems/stabilizer-rank-galois/lean/StabRankGalois/Sanity.lean",
+      "problems/stabilizer-rank-galois/lean/StabRankGalois/Upper.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 8774,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/1506.01396v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "StabRankGalois.main",
+        "description": "Stabilizer rank of two, three and four copies of the T state",
+        "path": "lean/StabRankGalois/Main.lean#L17",
+        "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Main.lean",
+        "line": 17,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "StabRankGalois.descent",
+        "description": "Descent over Q(i)",
+        "path": "lean/StabRankGalois/Galois.lean#L121",
+        "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Galois.lean",
+        "line": 121,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "StabRankGalois.three_le",
+        "description": "Three copies need three stabilizer states",
+        "path": "lean/StabRankGalois/Parts.lean#L170",
+        "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Parts.lean",
+        "line": 170,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "StabRankGalois.not_two",
+        "description": "No sum of two good vectors on four qubits",
+        "path": "lean/StabRankGalois/Four.lean#L297",
+        "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Four.lean",
+        "line": 297,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "StabRankGalois.four_le",
+        "description": "Four copies need four stabilizer states",
+        "path": "lean/StabRankGalois/Four.lean#L426",
+        "repo_path": "problems/stabilizer-rank-galois/lean/StabRankGalois/Four.lean",
+        "line": 426,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/stabilizer-rank-galois/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "What is the exact stabilizer rank of five copies of the T state?"
+    ],
+    "open_sources": [
+      "problems/stabilizer-rank-galois/stabilizer-rank-galois.pdf#page=5"
+    ],
+    "question_source": "problems/stabilizer-rank-galois/README.md",
+    "idea_source": "problems/stabilizer-rank-galois/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "G. Smith",
+        "label": "Stabilizer rank · §I and Appendix B",
+        "url": "https://arxiv.org/abs/1506.01396v1"
+      },
+      {
+        "author": "J. A. Smolin",
+        "label": "Stabilizer rank · §I and Appendix B",
+        "url": "https://arxiv.org/abs/1506.01396v1"
+      },
+      {
+        "author": "S. Bravyi",
+        "label": "Stabilizer rank · §I and Appendix B",
+        "url": "https://arxiv.org/abs/1506.01396v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

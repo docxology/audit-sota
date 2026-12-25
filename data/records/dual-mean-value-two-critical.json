@@ -1,0 +1,665 @@
+{
+  "id": "dual-mean-value-two-critical",
+  "title": "Lean formalization: the dual mean value inequality for polynomials with exactly two distinct critical points",
+  "field_index": 9,
+  "field": "Polynomials, potential theory and Mahler measure",
+  "summary": "Every degree-$`n`$ complex polynomial with $`f(0)=0`$, $`f\\prime(0)=1`$, and exactly two distinct critical points has a critical point $`\\zeta`$ with $`|f(\\zeta)/\\zeta|\\ge 1/n`$. The independent Lean proof establishes the non-strict form of the inequality previously stated in strict form.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/dual-mean-value-two-critical/",
+  "paths": {
+    "readme": "problems/dual-mean-value-two-critical/README.md",
+    "research_pdf": "problems/dual-mean-value-two-critical/dual-mean-value-two-critical.pdf",
+    "guide_pdf": "problems/dual-mean-value-two-critical/GUIDE.pdf",
+    "lean_dir": "problems/dual-mean-value-two-critical/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/dual-mean-value-two-critical/README.md",
+      "exists": true,
+      "bytes": 13330,
+      "sha256": "30fb65bcd5175adf3acd659e26d3af1fad84d54b6868771ba4cac7506a8ecc62",
+      "git_blob_sha": "79f84b37c93348a200cc5383020cd60d1e181be9"
+    },
+    "research_pdf": {
+      "path": "problems/dual-mean-value-two-critical/dual-mean-value-two-critical.pdf",
+      "exists": true,
+      "bytes": 443812,
+      "sha256": "6ede28da3945fc9cf8fb9b0b1726b13a4aa006ac5275891f07b1bcd07e0b9601",
+      "git_blob_sha": "7cb932ecee955fb45bacc03e322c1ad22849ae20"
+    },
+    "guide_pdf": {
+      "path": "problems/dual-mean-value-two-critical/GUIDE.pdf",
+      "exists": true,
+      "bytes": 112926,
+      "sha256": "9d7394b9093f5854a9fe0347cf95b35224277b90d22abce92b5f7e6e0fdfade7",
+      "git_blob_sha": "35b424b851fc5611d50acbb6b99e89dd7fcd63cb"
+    },
+    "lean_dir": {
+      "path": "problems/dual-mean-value-two-critical/lean",
+      "exists": true,
+      "entries": 26
+    }
+  },
+  "readme_text": "# Lean formalization: the dual mean value inequality for polynomials with exactly two distinct critical points\n\nWe give an independent proof, checked by the Lean kernel, of the non-strict form of a theorem claimed earlier, in the strict form and with a Lean project, in the anonymous preprint [Visio-Vanitas, dual-smale-conjecture](https://github.com/Visio-Vanitas/dual-smale-conjecture) (commit 6bbd5c8c, 8 December 2026): every complex polynomial $`f`$ of degree $`n\\ge2`$ with $`f(0)=0`$, $`f'(0)=1`$ and exactly two distinct critical points has a critical point $`\\zeta`$ with $`|f(\\zeta)/\\zeta|\\ge1/n`$. The inequality is the dual Smale mean value conjecture, introduced by Dubinin and Sugawa [Dubinin and Sugawa, p. 2](https://arxiv.org/abs/0906.4605v1) and, as reported by Kayumov and Khammatova, independently by Ng (Ng's paper not read), here restricted to the polynomials whose derivative has exactly two distinct zeros; we take it in the words of [Kayumov and Khammatova, p. 2](https://arxiv.org/abs/2611.41097v1), with the class $`\\mathfrak P_n`$ of [Hinkkanen, Kayumov and Khammatova, p. 1](https://arxiv.org/abs/2303.17586v1). Polynomials with three or more distinct critical points, and so the conjecture on all of $`\\mathfrak P_n`$, are further questions.\n\n## Result\n\nFor $`n\\ge2`$ let $`\\mathfrak P_n`$ be the class of complex polynomials $`f`$ of degree $`n`$ with $`f(0)=0`$ and $`f'(0)=1`$; the critical points of $`f`$ are the zeros of $`f'`$. Kayumov and Khammatova quote the conjecture as \"For every $`f\\in\\mathfrak P_n`$, there exists a critical point $`\\zeta`$ of $`f`$ satisfying $`|f(\\zeta)/\\zeta|\\ge1/n`$\"; Hinkkanen, Kayumov and Khammatova write it as $`\\min_{f\\in\\mathfrak P_n}S(f)=1/n`$ with $`S(f)=\\max\\{|f(\\zeta)/\\zeta|:f'(\\zeta)=0\\}`$. The polynomial $`((z+1)^n-1)/n`$ lies in $`\\mathfrak P_n`$, has the single critical point $`-1`$ and the value $`|f(-1)/(-1)|=1/n`$, so the constant $`1/n`$ is the largest possible on all of $`\\mathfrak P_n`$; Dubinin and Sugawa note $`T(P^*,0)=1/d`$ for $`P^*(z)=(z+1)^d-1`$.\n\n**Theorem.** Let $`n\\ge2`$ and let $`f\\in\\mathfrak P_n`$ have exactly two distinct critical points, of arbitrary multiplicities. Then some critical point $`\\zeta`$ of $`f`$ satisfies\n\n```math\n\\left|\\frac{f(\\zeta)}{\\zeta}\\right|\\ge\\frac1n .\n```\n\nSince $`f'(0)=1`$, the point $`0`$ is never critical, so the quotient is defined at every critical point. The class is not empty and begins at degree $`3`$: $`z-z^3/3\\in\\mathfrak P_3`$ has the critical points $`1`$ and $`-1`$, and a polynomial of degree $`n`$ has at most $`n-1`$ distinct critical points. The inequality proved is non-strict. The strict inequality $`|f(\\zeta)/\\zeta|\\gt 1/n`$ on the same class is the claim of the preprint, and here it is a further question.\n\nOn this class the critical point has to be chosen. Jatar and Ng [Jatar and Ng, p. 3](https://arxiv.org/abs/2608.27047v2) consider $`P_9(z)=\\int_0^z a^{-7}(t-1)(t-a)^7\\,dt`$ with $`a=\\exp(18\\pi i/41)`$, which \"has exactly two critical points, one of multiplicity 7 at $`z=a`$ and a simple critical point at $`z=1`$\", with $`|P_9(1)|\\approx0.00169\\lt1/9`$; by the theorem the inequality holds at $`a`$.\n\nOther cases of the conjecture, as Kayumov and Khammatova report them (pp. 2–3): \"While the general case remains open, the exact inequality is known in several special cases\": Tischler's conservative polynomials, those for which $`f(\\zeta)/\\zeta`$ takes the same value at all critical points, and, from Tischler's work, the degrees $`n\\le4`$; the degrees $`n\\le7`$ by a critical point of least modulus (Theorem 1 of Hinkkanen, Kayumov and Khammatova is the degree $`7`$); and the polynomials whose critical points lie on one ray. The works behind these cases are known to us only through such reports (not read): Tischler's paper as reported by Kayumov and Khammatova and by Hinkkanen, Kayumov and Khammatova, the paper on the degrees $`5`$ and $`6`$ as reported by Hinkkanen, Kayumov and Khammatova, and the paper on one ray as reported by Kayumov and Khammatova. Jatar and Ng report an AI-assisted preprint steered by Goel in which \"the conjectured lower bound of $`1/d`$ was established for all sufficiently large degrees $`d\\gt d_0`$\"; the description of Goel's expanded version [Goel, Zenodo record 24792878](https://doi.org/10.5281/zenodo.24792878) says \"the degree threshold is not effective\" (the description read, the text of the record not read). Besevic claims the degree $`n=11`$ by a Lean reduction together with a branch-and-bound certificate checked outside Lean [Besevic, dual-smale-n11](https://github.com/ivan-fr/dual-smale-n11).\n\n## How the proof works\n\nFor $`a,b\\ge0`$ put $`S_{a,b}(\\zeta)=\\sum_{j=1}^{b}\\binom bj\\binom{a+b}j^{-1}\\zeta^j`$, and for $`D\\gt 0`$ let $`\\Delta(D)=\\{\\zeta:|\\zeta|^2\\le D\\,\\mathrm{Re}\\,\\zeta\\}`$ be the closed disk with diameter $`[0,D]`$.\n\n- **Reduction to two explicit values.** Let the critical points be $`u`$ and $`v`$, of multiplicities $`k`$ and $`m`$. Then $`k,m\\ge1`$, $`k+m+1=n`$, $`u\\ne0\\ne v`$ and $`f'(uz)=(1-z)^k(1-\\tfrac uv z)^m`$; with $`t=v/u`$,\n\n```math\nn\\,\\frac{f(u)}u=1+S_{k,m}(1-t^{-1}),\\qquad n\\,\\frac{f(v)}v=1+S_{m,k}(1-t).\n```\n\n  No integral enters: the Bernstein polynomials give primitives of $`z^j(1-z)^r`$, and polynomials with equal derivatives have equal increments on $`[0,1]`$. So it suffices that, for all $`k,m\\ge1`$ and $`t\\notin\\{0,1\\}`$, one of $`|1+S_{k,m}(1-t^{-1})|`$ and $`|1+S_{m,k}(1-t)|`$ is at least $`1`$. Exchanging $`(k,m,t)`$ with $`(m,k,t^{-1})`$ exchanges the two alternatives.\n- **Fejér kernels.** With $`K_b(\\zeta)=\\sum_{i\\lt b}(b-i)\\zeta^{i+1}`$, Pascal's rule writes $`S_{k,m}`$ for $`k\\ge1`$ as a positive combination of Fejér kernels. On the circle $`|\\zeta|^2=\\mathrm{Re}\\,\\zeta`$ one has $`\\mathrm{Re}\\,K_b(\\zeta)=q^2(1-\\mathrm{Re}\\,\\zeta^b)\\ge0`$ with $`q=\\mathrm{Im}(\\zeta/(1-\\zeta))`$, and the minimum principle for the real part gives $`\\mathrm{Re}\\,S_{k,m}\\ge0`$ on $`\\Delta(1)`$. If $`\\mathrm{Re}\\,t\\ge1`$, then $`1-t^{-1}\\in\\Delta(1)`$ and $`|1+S_{k,m}(1-t^{-1})|\\ge1`$. Fejér convexity of the coefficients $`\\binom mj/\\binom{k+m}j`$ and a Fejér disk bound for the two values are also stated in the preprint.\n- **Small multiplicities.** For $`k=1`$ the real part of $`1+S_{m,1}(1-t)=1+(1-t)/(m+1)`$ is at least $`1`$ when $`\\mathrm{Re}\\,t\\lt1`$. For $`k=2`$ the remaining $`t`$ lie in an explicit crescent, on which exact polynomial inequalities keep the real part of $`1+S_{2,m}(1-t^{-1})`$ at least $`1`$. For $`\\min(k,m)=3`$ the tilted coefficients $`\\binom mj\\binom{3+m}j^{-1}R^j`$ with $`R=m/(m-1)`$ have nonnegative second differences, double Abel summation against Fejér kernels gives $`\\mathrm{Re}\\,S_{3,m}\\ge0`$ on $`\\Delta(m/(m-1))`$, and a polynomial certificate with nonnegative coefficients gives $`|1+S_{m,3}|\\ge1`$ on $`\\Delta(m)`$.\n- **Close multiplicities.** For $`F_{a,b}(w)=1+S_{a,b}(1-w)`$ one has Pascal convexity $`(a+b+2)F_{a+1,b+1}=(a+1)F_{a,b+1}+(b+1)F_{a+1,b}`$ and $`F_{a,a+1}(w)+wF_{a+1,a}(w)=2`$, which gives $`2\\,\\mathrm{Re}\\,F_{a,a+1}(w)=2+|1-w|^{2a+2}/\\binom{2a+1}a`$ on $`|w|=1`$. Induction on $`a+b`$ and the minimum principle give $`\\mathrm{Re}\\,F_{a,b}\\ge1`$ on $`|w|\\le1`$ for $`b\\le a+1`$, which covers $`|k-m|\\le1`$ (applied at $`t`$ or at $`t^{-1}`$). The statement of this disk lemma and its method are read in Section 2 of [Besevic, dual-smale-pascal-hierarchy](https://github.com/ivan-fr/dual-smale-pascal-hierarchy) (commit e52ee9a1); the Lean proof here is ours.\n- **Multiplicities far apart: a tangent disk.** Let $`D=(k+m)/k`$. The points $`t`$ with $`1-t\\in\\Delta(D)`$ form the disk with diameter $`[1-D,1]`$, tangent to the line $`\\mathrm{Re}\\,t=1`$ at $`t=1`$, and outside it $`1-t^{-1}\\in\\Delta((k+m)/m)`$. So it suffices that $`|1+S_{M,K}|\\ge1`$ on $`\\Delta((K+M)/K)`$ for $`(K,M)=(k,m)`$ and for $`(K,M)=(m,k)`$.\n- **The side $`K\\le M`$.** The polynomial $`q=1+S_{M,K}`$ satisfies $`-(1-x)xq'(x)+(M+1+K(1-x))q(x)=M+K+1`$. At a boundary point $`x_0`$ where $`\\mathrm{Re}\\,S_{M,K}`$ is least on the disk, $`S_{M,K}'(x_0)(c-x_0)`$ is real and nonnegative ($`c`$ the centre), and a polynomial identity in the coordinates of $`x_0`$ gives $`\\mathrm{Re}\\,S_{M,K}\\ge0`$ on the whole disk.\n- **The side $`K\\ge M`$: one circle.** With $`z=x/D`$, $`1+S_{M,K}(x)=P(z)=\\sum_{j\\le K}e_jz^j`$, where $`e_0=e_1=1`$, $`e_{j+1}\\le e_j`$ and $`e_K\\gt 0`$. The Eneström–Kakeya identity shows that $`P`$ has no zero in $`|z|\\lt1`$, so by the maximum modulus principle for $`1/P`$ it suffices to prove $`|P|\\ge1`$ on the circle $`|z|^2=\\mathrm{Re}\\,z`$; this argument with the maximum modulus principle on a disk is used by Besevic in the proof of the \"Exact All-Degree Single-Outlier / Diagonal GWS Theorem\" of the repository, and Eneström–Kakeya telescoping on tangent disks by the preprint. On the circle, $`\\mathrm{Re}((1-z)P(z))`$ is a combination of the numbers $`1-\\mathrm{Re}\\,z^{i}`$ with nonnegative weights $`e_{i-1}-e_i`$ (and $`e_K`$ at $`i=K+1`$), and $`|1-z|\\le\\mathrm{Re}((1-z)P(z))`$ forces $`|P(z)|\\ge1`$. The arc $`\\mathrm{Re}\\,z\\le21/25`$ is covered by exact polynomial certificates for $`|1-z|\\le1-\\mathrm{Re}\\,z^i`$, the arc $`|\\arg z|\\le\\pi/K`$ by $`\\mathrm{Im}\\,z\\cdot\\mathrm{Im}\\,z^j\\ge0`$, and the band between them by two estimates uniform in $`K`$ and $`M`$: $`1-\\cos^i\\varphi\\cos(i\\varphi)\\ge\\tfrac75\\sin\\varphi`$ once $`i^2\\varphi\\ge4`$, and $`e_j\\ge5/7`$ once $`\\pi j^2\\le4K`$.\n- **Assembly.** If $`\\min(k,m)\\le3`$ or $`|k-m|\\le1`$, the steps above apply directly; otherwise, after the exchange, $`4\\le k`$ and $`m\\ge k+2`$, the side $`K\\le M`$ gives the pair $`(k,m)`$ and the circle gives the pair $`(m,k)`$.\n\nFor $`f=z-z^3/3`$ one has $`k=m=1`$, $`u=1`$, $`v=-1`$ and $`t=-1`$; then $`S_{1,1}(\\zeta)=\\zeta/2`$, and $`3f(1)/1=2=1+S_{1,1}(2)`$, so $`|f(1)/1|=2/3\\ge1/3`$.\n\n## Formal verification\n\nLean proves the theorem for every $`n\\ge2`$ and every $`f\\in\\mathbb C[X]`$ of degree $`n`$ with $`f(0)=0`$ and $`f'(0)=1`$ whose derivative has exactly two distinct roots (the set of roots of $`f'`$ has two elements; the multiplicities are not restricted): some root $`\\zeta`$ of $`f'`$ has $`1/n\\le|f(\\zeta)/\\zeta|`$. It also proves every step above: that $`z-z^3/3`$ lies in the class, that the class needs $`n\\ge3`$, and that $`((z+1)^d-1)/d`$ has the single critical point $`-1`$ with value $`1/d`$; the reduction with the two value formulas; the Fejér step; the small and the close multiplicities; the tangent-disk split; the side $`K\\le M`$; the Eneström–Kakeya step; and the circle with its two uniform estimates.\n\nCited from the literature and outside the Lean project: the quoted conjecture and the account of known cases of Kayumov and Khammatova (pp. 2–3), the class $`\\mathfrak P_n`$, $`S(f)`$ and Theorem 1 of Hinkkanen, Kayumov and Khammatova, and the dual problem with $`(z+1)^d-1`$ of Dubinin and Sugawa; the polynomial $`P_9`$ and the report of Goel's large-degree claim of Jatar and Ng; the description of Goel's Zenodo record; Besevic's claim for the degree $`11`$ (README of its repository). Cited, not read, as reported by Kayumov and Khammatova: Ng's introduction of the conjecture, Tischler's conservative polynomials and the degrees $`n\\le4`$, the degrees $`5`$ and $`6`$ and the paper on one ray; the text of Goel's record is not read. The anonymous preprint is read as text, and its Lean project is not built: its theorem \"For every $`k,m\\ge1`$ and every $`c_1\\in\\mathbb C^\\times\\setminus\\{1\\}`$, $`\\max(|v_{\\mathrm{in}}(k,m,c_1)|,|v_{\\mathrm{out}}(k,m,c_1)|)\\gt 1`$ holds unconditionally\", with the Lean theorems `twoCluster_max_norm_gt_one_all_degrees` and `dual_smale_of_twoCluster_partition`, and its method sentences on Fejér convexity and Eneström–Kakeya telescoping on tangent disks. Besevic's repository dual-smale-pascal-hierarchy is read as text and not built: the statement and the method of the disk lemma for close multiplicities, the Eneström–Kakeya argument with the maximum modulus principle, and the claim `two_cluster_dominant_dual_smale` of the bound $`1/(a+b+1)`$ for the two-cluster Beta integral when $`a,b\\ge1`$ and $`|w|\\le1`$ and $`b\\le a+1`$ or $`|w|\\ge1`$ and $`a\\le b+1`$. Reading of the source: with $`v_{\\mathrm{in}}=d\\int_0^1(1-t)^k(1-c_1t)^m\\,dt`$ and $`v_{\\mathrm{out}}=d\\int_0^1(1-t/c_1)^k(1-t)^m\\,dt`$, $`d=k+m+1`$, the theorem proved here is the non-strict form of that theorem of the preprint.\n\n[The dual mean value inequality for polynomials with exactly two distinct critical points](lean/DualMeanValueTwo/Main.lean#L19 \"DualMeanValueTwo.main\") · [Reduction to the two normalized critical values](lean/DualMeanValueTwo/Reduction.lean#L119 \"DualMeanValueTwo.statement_of_key\") · [Close multiplicities by Pascal convexity](lean/DualMeanValueTwo/UnitDisk.lean#L246 \"DualMeanValueTwo.key_of_close\") · [The circle bound for multiplicities far apart](lean/DualMeanValueTwo/Band.lean#L410 \"DualMeanValueTwo.hardZone_far\")\n\n[Guide](GUIDE.pdf) · [Research note](dual-mean-value-two-critical.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `DualMeanValueTwo`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 13298,
+  "readme_lines": 60,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Lean formalization: the dual mean value inequality for polynomials with exactly two distinct critical points",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 21
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 42
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 52
+    }
+  ],
+  "sections": {
+    "Lean formalization: the dual mean value inequality for polynomials with exactly two distinct critical points": {
+      "level": 1,
+      "line": 1,
+      "chars": 13185,
+      "text": "We give an independent proof, checked by the Lean kernel, of the non-strict form of a theorem claimed earlier, in the strict form and with a Lean project, in the anonymous preprint [Visio-Vanitas, dual-smale-conjecture](https://github.com/Visio-Vanitas/dual-smale-conjecture) (commit 6bbd5c8c, 8 December 2026): every complex polynomial $`f`$ of degree $`n\\ge2`$ with $`f(0)=0`$, $`f'(0)=1`$ and exactly two distinct critical points has a critical point $`\\zeta`$ with $`|f(\\zeta)/\\zeta|\\ge1/n`$. The inequality is the dual Smale mean value conjecture, introduced by Dubinin and Sugawa [Dubinin and Sugawa, p. 2](https://arxiv.org/abs/0906.4605v1) and, as reported by Kayumov and Khammatova, independently by Ng (Ng's paper not read), here restricted to the polynomials whose derivative has exactly two distinct zeros; we take it in the words of [Kayumov and Khammatova, p. 2](https://arxiv.org/abs/2611.41097v1), with the class $`\\mathfrak P_n`$ of [Hinkkanen, Kayumov and Khammatova, p. 1](https://arxiv.org/abs/2303.17586v1). Polynomials with three or more distinct critical points, and so the conjecture on all of $`\\mathfrak P_n`$, are further questions.\n\n## Result\n\nFor $`n\\ge2`$ let $`\\mathfrak P_n`$ be the class of complex polynomials $`f`$ of degree $`n`$ with $`f(0)=0`$ and $`f'(0)=1`$; the critical points of $`f`$ are the zeros of $`f'`$. Kayumov and Khammatova quote the conjecture as \"For every $`f\\in\\mathfrak P_n`$, there exists a critical point $`\\zeta`$ of $`f`$ satisfying $`|f(\\zeta)/\\zeta|\\ge1/n`$\"; Hinkkanen, Kayumov and Khammatova write it as $`\\min_{f\\in\\mathfrak P_n}S(f)=1/n`$ with $`S(f)=\\max\\{|f(\\zeta)/\\zeta|:f'(\\zeta)=0\\}`$. The polynomial $`((z+1)^n-1)/n`$ lies in $`\\mathfrak P_n`$, has the single critical point $`-1`$ and the value $`|f(-1)/(-1)|=1/n`$, so the constant $`1/n`$ is the largest possible on all of $`\\mathfrak P_n`$; Dubinin and Sugawa note $`T(P^*,0)=1/d`$ for $`P^*(z)=(z+1)^d-1`$.\n\n**Theorem.** Let $`n\\ge2`$ and let $`f\\in\\mathfrak P_n`$ have exactly two distinct critical points, of arbitrary multiplicities. Then some critical point $`\\zeta`$ of $`f`$ satisfies\n\n```math\n\\left|\\frac{f(\\zeta)}{\\zeta}\\right|\\ge\\frac1n .\n```\n\nSince $`f'(0)=1`$, the point $`0`$ is never critical, so the quotient is defined at every critical point. The class is not empty and begins at degree $`3`$: $`z-z^3/3\\in\\mathfrak P_3`$ has the critical points $`1`$ and $`-1`$, and a polynomial of degree $`n`$ has at most $`n-1`$ distinct critical points. The inequality proved is non-strict. The strict inequality $`|f(\\zeta)/\\zeta|\\gt 1/n`$ on the same class is the claim of the preprint, and here it is a further question.\n\nOn this class the critical point has to be chosen. Jatar and Ng [Jatar and Ng, p. 3](https://arxiv.org/abs/2608.27047v2) consider $`P_9(z)=\\int_0^z a^{-7}(t-1)(t-a)^7\\,dt`$ with $`a=\\exp(18\\pi i/41)`$, which \"has exactly two critical points, one of multiplicity 7 at $`z=a`$ and a simple critical point at $`z=1`$\", with $`|P_9(1)|\\approx0.00169\\lt1/9`$; by the theorem the inequality holds at $`a`$.\n\nOther cases of the conjecture, as Kayumov and Khammatova report them (pp. 2–3): \"While the general case remains open, the exact inequality is known in several special cases\": Tischler's conservative polynomials, those for which $`f(\\zeta)/\\zeta`$ takes the same value at all critical points, and, from Tischler's work, the degrees $`n\\le4`$; the degrees $`n\\le7`$ by a critical point of least modulus (Theorem 1 of Hinkkanen, Kayumov and Khammatova is the degree $`7`$); and the polynomials whose critical points lie on one ray. The works behind these cases are known to us only through such reports (not read): Tischler's paper as reported by Kayumov and Khammatova and by Hinkkanen, Kayumov and Khammatova, the paper on the degrees $`5`$ and $`6`$ as reported by Hinkkanen, Kayumov and Khammatova, and the paper on one ray as reported by Kayumov and Khammatova. Jatar and Ng report an AI-assisted preprint steered by Goel in which \"the conjectured lower bound of $`1/d`$ was established for all sufficiently large degrees $`d\\gt d_0`$\"; the description of Goel's expanded version [Goel, Zenodo record 24792878](https://doi.org/10.5281/zenodo.24792878) says \"the degree threshold is not effective\" (the description read, the text of the record not read). Besevic claims the degree $`n=11`$ by a Lean reduction together with a branch-and-bound certificate checked outside Lean [Besevic, dual-smale-n11](https://github.com/ivan-fr/dual-smale-n11).\n\n## How the proof works\n\nFor $`a,b\\ge0`$ put $`S_{a,b}(\\zeta)=\\sum_{j=1}^{b}\\binom bj\\binom{a+b}j^{-1}\\zeta^j`$, and for $`D\\gt 0`$ let $`\\Delta(D)=\\{\\zeta:|\\zeta|^2\\le D\\,\\mathrm{Re}\\,\\zeta\\}`$ be the closed disk with diameter $`[0,D]`$.\n\n- **Reduction to two explicit values.** Let the critical points be $`u`$ and $`v`$, of multiplicities $`k`$ and $`m`$. Then $`k,m\\ge1`$, $`k+m+1=n`$, $`u\\ne0\\ne v`$ and $`f'(uz)=(1-z)^k(1-\\tfrac uv z)^m`$; with $`t=v/u`$,\n\n```math\nn\\,\\frac{f(u)}u=1+S_{k,m}(1-t^{-1}),\\qquad n\\,\\frac{f(v)}v=1+S_{m,k}(1-t).\n```\n\n  No integral enters: the Bernstein polynomials give primitives of $`z^j(1-z)^r`$, and polynomials with equal derivatives have equal increments on $`[0,1]`$. So it suffices that, for all $`k,m\\ge1`$ and $`t\\notin\\{0,1\\}`$, one of $`|1+S_{k,m}(1-t^{-1})|`$ and $`|1+S_{m,k}(1-t)|`$ is at least $`1`$. Exchanging $`(k,m,t)`$ with $`(m,k,t^{-1})`$ exchanges the two alternatives.\n- **Fejér kernels.** With $`K_b(\\zeta)=\\sum_{i\\lt b}(b-i)\\zeta^{i+1}`$, Pascal's rule writes $`S_{k,m}`$ for $`k\\ge1`$ as a positive combination of Fejér kernels. On the circle $`|\\zeta|^2=\\mathrm{Re}\\,\\zeta`$ one has $`\\mathrm{Re}\\,K_b(\\zeta)=q^2(1-\\mathrm{Re}\\,\\zeta^b)\\ge0`$ with $`q=\\mathrm{Im}(\\zeta/(1-\\zeta))`$, and the minimum principle for the real part gives $`\\mathrm{Re}\\,S_{k,m}\\ge0`$ on $`\\Delta(1)`$. If $`\\mathrm{Re}\\,t\\ge1`$, then $`1-t^{-1}\\in\\Delta(1)`$ and $`|1+S_{k,m}(1-t^{-1})|\\ge1`$. Fejér convexity of the coefficients $`\\binom mj/\\binom{k+m}j`$ and a Fejér disk bound for the two values are also stated in the preprint.\n- **Small multiplicities.** For $`k=1`$ the real part of $`1+S_{m,1}(1-t)=1+(1-t)/(m+1)`$ is at least $`1`$ when $`\\mathrm{Re}\\,t\\lt1`$. For $`k=2`$ the remaining $`t`$ lie in an explicit crescent, on which exact polynomial inequalities keep the real part of $`1+S_{2,m}(1-t^{-1})`$ at least $`1`$. For $`\\min(k,m)=3`$ the tilted coefficients $`\\binom mj\\binom{3+m}j^{-1}R^j`$ with $`R=m/(m-1)`$ have nonnegative second differences, double Abel summation against Fejér kernels gives $`\\mathrm{Re}\\,S_{3,m}\\ge0`$ on $`\\Delta(m/(m-1))`$, and a polynomial certificate with nonnegative coefficients gives $`|1+S_{m,3}|\\ge1`$ on $`\\Delta(m)`$.\n- **Close multiplicities.** For $`F_{a,b}(w)=1+S_{a,b}(1-w)`$ one has Pascal convexity $`(a+b+2)F_{a+1,b+1}=(a+1)F_{a,b+1}+(b+1)F_{a+1,b}`$ and $`F_{a,a+1}(w)+wF_{a+1,a}(w)=2`$, which gives $`2\\,\\mathrm{Re}\\,F_{a,a+1}(w)=2+|1-w|^{2a+2}/\\binom{2a+1}a`$ on $`|w|=1`$. Induction on $`a+b`$ and the minimum principle give $`\\mathrm{Re}\\,F_{a,b}\\ge1`$ on $`|w|\\le1`$ for $`b\\le a+1`$, which covers $`|k-m|\\le1`$ (applied at $`t`$ or at $`t^{-1}`$). The statement of this disk lemma and its method are read in Section 2 of [Besevic, dual-smale-pascal-hierarchy](https://github.com/ivan-fr/dual-smale-pascal-hierarchy) (commit e52ee9a1); the Lean proof here is ours.\n- **Multiplicities far apart: a tangent disk.** Let $`D=(k+m)/k`$. The points $`t`$ with $`1-t\\in\\Delta(D)`$ form the disk with diameter $`[1-D,1]`$, tangent to the line $`\\mathrm{Re}\\,t=1`$ at $`t=1`$, and outside it $`1-t^{-1}\\in\\Delta((k+m)/m)`$. So it suffices that $`|1+S_{M,K}|\\ge1`$ on $`\\Delta((K+M)/K)`$ for $`(K,M)=(k,m)`$ and for $`(K,M)=(m,k)`$.\n- **The side $`K\\le M`$.** The polynomial $`q=1+S_{M,K}`$ satisfies $`-(1-x)xq'(x)+(M+1+K(1-x))q(x)=M+K+1`$. At a boundary point $`x_0`$ where $`\\mathrm{Re}\\,S_{M,K}`$ is least on the disk, $`S_{M,K}'(x_0)(c-x_0)`$ is real and nonnegative ($`c`$ the centre), and a polynomial identity in the coordinates of $`x_0`$ gives $`\\mathrm{Re}\\,S_{M,K}\\ge0`$ on the whole disk.\n- **The side $`K\\ge M`$: one circle.** With $`z=x/D`$, $`1+S_{M,K}(x)=P(z)=\\sum_{j\\le K}e_jz^j`$, where $`e_0=e_1=1`$, $`e_{j+1}\\le e_j`$ and $`e_K\\gt 0`$. The Eneström–Kakeya identity shows that $`P`$ has no zero in $`|z|\\lt1`$, so by the maximum modulus principle for $`1/P`$ it suffices to prove $`|P|\\ge1`$ on the circle $`|z|^2=\\mathrm{Re}\\,z`$; this argument with the maximum modulus principle on a disk is used by Besevic in the proof of the \"Exact All-Degree Single-Outlier / Diagonal GWS Theorem\" of the repository, and Eneström–Kakeya telescoping on tangent disks by the preprint. On the circle, $`\\mathrm{Re}((1-z)P(z))`$ is a combination of the numbers $`1-\\mathrm{Re}\\,z^{i}`$ with nonnegative weights $`e_{i-1}-e_i`$ (and $`e_K`$ at $`i=K+1`$), and $`|1-z|\\le\\mathrm{Re}((1-z)P(z))`$ forces $`|P(z)|\\ge1`$. The arc $`\\mathrm{Re}\\,z\\le21/25`$ is covered by exact polynomial certificates for $`|1-z|\\le1-\\mathrm{Re}\\,z^i`$, the arc $`|\\arg z|\\le\\pi/K`$ by $`\\mathrm{Im}\\,z\\cdot\\mathrm{Im}\\,z^j\\ge0`$, and the band between them by two estimates uniform in $`K`$ and $`M`$: $`1-\\cos^i\\varphi\\cos(i\\varphi)\\ge\\tfrac75\\sin\\varphi`$ once $`i^2\\varphi\\ge4`$, and $`e_j\\ge5/7`$ once $`\\pi j^2\\le4K`$.\n- **Assembly.** If $`\\min(k,m)\\le3`$ or $`|k-m|\\le1`$, the steps above apply directly; otherwise, after the exchange, $`4\\le k`$ and $`m\\ge k+2`$, the side $`K\\le M`$ gives the pair $`(k,m)`$ and the circle gives the pair $`(m,k)`$.\n\nFor $`f=z-z^3/3`$ one has $`k=m=1`$, $`u=1`$, $`v=-1`$ and $`t=-1`$; then $`S_{1,1}(\\zeta)=\\zeta/2`$, and $`3f(1)/1=2=1+S_{1,1}(2)`$, so $`|f(1)/1|=2/3\\ge1/3`$.\n\n## Formal verification\n\nLean proves the theorem for every $`n\\ge2`$ and every $`f\\in\\mathbb C[X]`$ of degree $`n`$ with $`f(0)=0`$ and $`f'(0)=1`$ whose derivative has exactly two distinct roots (the set of roots of $`f'`$ has two elements; the multiplicities are not restricted): some root $`\\zeta`$ of $`f'`$ has $`1/n\\le|f(\\zeta)/\\zeta|`$. It also proves every step above: that $`z-z^3/3`$ lies in the class, that the class needs $`n\\ge3`$, and that $`((z+1)^d-1)/d`$ has the single critical point $`-1`$ with value $`1/d`$; the reduction with the two value formulas; the Fejér step; the small and the close multiplicities; the tangent-disk split; the side $`K\\le M`$; the Eneström–Kakeya step; and the circle with its two uniform estimates.\n\nCited from the literature and outside the Lean project: the quoted conjecture and the account of known cases of Kayumov and Khammatova (pp. 2–3), the class $`\\mathfrak P_n`$, $`S(f)`$ and Theorem 1 of Hinkkanen, Kayumov and Khammatova, and the dual problem with $`(z+1)^d-1`$ of Dubinin and Sugawa; the polynomial $`P_9`$ and the report of Goel's large-degree claim of Jatar and Ng; the description of Goel's Zenodo record; Besevic's claim for the degree $`11`$ (README of its repository). Cited, not read, as reported by Kayumov and Khammatova: Ng's introduction of the conjecture, Tischler's conservative polynomials and the degrees $`n\\le4`$, the degrees $`5`$ and $`6`$ and the paper on one ray; the text of Goel's record is not read. The anonymous preprint is read as text, and its Lean project is not built: its theorem \"For every $`k,m\\ge1`$ and every $`c_1\\in\\mathbb C^\\times\\setminus\\{1\\}`$, $`\\max(|v_{\\mathrm{in}}(k,m,c_1)|,|v_{\\mathrm{out}}(k,m,c_1)|)\\gt 1`$ holds unconditionally\", with the Lean theorems `twoCluster_max_norm_gt_one_all_degrees` and `dual_smale_of_twoCluster_partition`, and its method sentences on Fejér convexity and Eneström–Kakeya telescoping on tangent disks. Besevic's repository dual-smale-pascal-hierarchy is read as text and not built: the statement and the method of the disk lemma for close multiplicities, the Eneström–Kakeya argument with the maximum modulus principle, and the claim `two_cluster_dominant_dual_smale` of the bound $`1/(a+b+1)`$ for the two-cluster Beta integral when $`a,b\\ge1`$ and $`|w|\\le1`$ and $`b\\le a+1`$ or $`|w|\\ge1`$ and $`a\\le b+1`$. Reading of the source: with $`v_{\\mathrm{in}}=d\\int_0^1(1-t)^k(1-c_1t)^m\\,dt`$ and $`v_{\\mathrm{out}}=d\\int_0^1(1-t/c_1)^k(1-t)^m\\,dt`$, $`d=k+m+1`$, the theorem proved here is the non-strict form of that theorem of the preprint.\n\n[The dual mean value inequality for polynomials with exactly two distinct critical points](lean/DualMeanValueTwo/Main.lean#L19 \"DualMeanValueTwo.main\") · [Reduction to the two normalized critical values](lean/DualMeanValueTwo/Reduction.lean#L119 \"DualMeanValueTwo.statement_of_key\") · [Close multiplicities by Pascal convexity](lean/DualMeanValueTwo/UnitDisk.lean#L246 \"DualMeanValueTwo.key_of_close\") · [The circle bound for multiplicities far apart](lean/DualMeanValueTwo/Band.lean#L410 \"DualMeanValueTwo.hardZone_far\")\n\n[Guide](GUIDE.pdf) · [Research note](dual-mean-value-two-critical.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `DualMeanValueTwo`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 3334,
+      "text": "For $`n\\ge2`$ let $`\\mathfrak P_n`$ be the class of complex polynomials $`f`$ of degree $`n`$ with $`f(0)=0`$ and $`f'(0)=1`$; the critical points of $`f`$ are the zeros of $`f'`$. Kayumov and Khammatova quote the conjecture as \"For every $`f\\in\\mathfrak P_n`$, there exists a critical point $`\\zeta`$ of $`f`$ satisfying $`|f(\\zeta)/\\zeta|\\ge1/n`$\"; Hinkkanen, Kayumov and Khammatova write it as $`\\min_{f\\in\\mathfrak P_n}S(f)=1/n`$ with $`S(f)=\\max\\{|f(\\zeta)/\\zeta|:f'(\\zeta)=0\\}`$. The polynomial $`((z+1)^n-1)/n`$ lies in $`\\mathfrak P_n`$, has the single critical point $`-1`$ and the value $`|f(-1)/(-1)|=1/n`$, so the constant $`1/n`$ is the largest possible on all of $`\\mathfrak P_n`$; Dubinin and Sugawa note $`T(P^*,0)=1/d`$ for $`P^*(z)=(z+1)^d-1`$.\n\n**Theorem.** Let $`n\\ge2`$ and let $`f\\in\\mathfrak P_n`$ have exactly two distinct critical points, of arbitrary multiplicities. Then some critical point $`\\zeta`$ of $`f`$ satisfies\n\n```math\n\\left|\\frac{f(\\zeta)}{\\zeta}\\right|\\ge\\frac1n .\n```\n\nSince $`f'(0)=1`$, the point $`0`$ is never critical, so the quotient is defined at every critical point. The class is not empty and begins at degree $`3`$: $`z-z^3/3\\in\\mathfrak P_3`$ has the critical points $`1`$ and $`-1`$, and a polynomial of degree $`n`$ has at most $`n-1`$ distinct critical points. The inequality proved is non-strict. The strict inequality $`|f(\\zeta)/\\zeta|\\gt 1/n`$ on the same class is the claim of the preprint, and here it is a further question.\n\nOn this class the critical point has to be chosen. Jatar and Ng [Jatar and Ng, p. 3](https://arxiv.org/abs/2608.27047v2) consider $`P_9(z)=\\int_0^z a^{-7}(t-1)(t-a)^7\\,dt`$ with $`a=\\exp(18\\pi i/41)`$, which \"has exactly two critical points, one of multiplicity 7 at $`z=a`$ and a simple critical point at $`z=1`$\", with $`|P_9(1)|\\approx0.00169\\lt1/9`$; by the theorem the inequality holds at $`a`$.\n\nOther cases of the conjecture, as Kayumov and Khammatova report them (pp. 2–3): \"While the general case remains open, the exact inequality is known in several special cases\": Tischler's conservative polynomials, those for which $`f(\\zeta)/\\zeta`$ takes the same value at all critical points, and, from Tischler's work, the degrees $`n\\le4`$; the degrees $`n\\le7`$ by a critical point of least modulus (Theorem 1 of Hinkkanen, Kayumov and Khammatova is the degree $`7`$); and the polynomials whose critical points lie on one ray. The works behind these cases are known to us only through such reports (not read): Tischler's paper as reported by Kayumov and Khammatova and by Hinkkanen, Kayumov and Khammatova, the paper on the degrees $`5`$ and $`6`$ as reported by Hinkkanen, Kayumov and Khammatova, and the paper on one ray as reported by Kayumov and Khammatova. Jatar and Ng report an AI-assisted preprint steered by Goel in which \"the conjectured lower bound of $`1/d`$ was established for all sufficiently large degrees $`d\\gt d_0`$\"; the description of Goel's expanded version [Goel, Zenodo record 24792878](https://doi.org/10.5281/zenodo.24792878) says \"the degree threshold is not effective\" (the description read, the text of the record not read). Besevic claims the degree $`n=11`$ by a Lean reduction together with a branch-and-bound certificate checked outside Lean [Besevic, dual-smale-n11](https://github.com/ivan-fr/dual-smale-n11)."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 21,
+      "chars": 5175,
+      "text": "For $`a,b\\ge0`$ put $`S_{a,b}(\\zeta)=\\sum_{j=1}^{b}\\binom bj\\binom{a+b}j^{-1}\\zeta^j`$, and for $`D\\gt 0`$ let $`\\Delta(D)=\\{\\zeta:|\\zeta|^2\\le D\\,\\mathrm{Re}\\,\\zeta\\}`$ be the closed disk with diameter $`[0,D]`$.\n\n- **Reduction to two explicit values.** Let the critical points be $`u`$ and $`v`$, of multiplicities $`k`$ and $`m`$. Then $`k,m\\ge1`$, $`k+m+1=n`$, $`u\\ne0\\ne v`$ and $`f'(uz)=(1-z)^k(1-\\tfrac uv z)^m`$; with $`t=v/u`$,\n\n```math\nn\\,\\frac{f(u)}u=1+S_{k,m}(1-t^{-1}),\\qquad n\\,\\frac{f(v)}v=1+S_{m,k}(1-t).\n```\n\n  No integral enters: the Bernstein polynomials give primitives of $`z^j(1-z)^r`$, and polynomials with equal derivatives have equal increments on $`[0,1]`$. So it suffices that, for all $`k,m\\ge1`$ and $`t\\notin\\{0,1\\}`$, one of $`|1+S_{k,m}(1-t^{-1})|`$ and $`|1+S_{m,k}(1-t)|`$ is at least $`1`$. Exchanging $`(k,m,t)`$ with $`(m,k,t^{-1})`$ exchanges the two alternatives.\n- **Fejér kernels.** With $`K_b(\\zeta)=\\sum_{i\\lt b}(b-i)\\zeta^{i+1}`$, Pascal's rule writes $`S_{k,m}`$ for $`k\\ge1`$ as a positive combination of Fejér kernels. On the circle $`|\\zeta|^2=\\mathrm{Re}\\,\\zeta`$ one has $`\\mathrm{Re}\\,K_b(\\zeta)=q^2(1-\\mathrm{Re}\\,\\zeta^b)\\ge0`$ with $`q=\\mathrm{Im}(\\zeta/(1-\\zeta))`$, and the minimum principle for the real part gives $`\\mathrm{Re}\\,S_{k,m}\\ge0`$ on $`\\Delta(1)`$. If $`\\mathrm{Re}\\,t\\ge1`$, then $`1-t^{-1}\\in\\Delta(1)`$ and $`|1+S_{k,m}(1-t^{-1})|\\ge1`$. Fejér convexity of the coefficients $`\\binom mj/\\binom{k+m}j`$ and a Fejér disk bound for the two values are also stated in the preprint.\n- **Small multiplicities.** For $`k=1`$ the real part of $`1+S_{m,1}(1-t)=1+(1-t)/(m+1)`$ is at least $`1`$ when $`\\mathrm{Re}\\,t\\lt1`$. For $`k=2`$ the remaining $`t`$ lie in an explicit crescent, on which exact polynomial inequalities keep the real part of $`1+S_{2,m}(1-t^{-1})`$ at least $`1`$. For $`\\min(k,m)=3`$ the tilted coefficients $`\\binom mj\\binom{3+m}j^{-1}R^j`$ with $`R=m/(m-1)`$ have nonnegative second differences, double Abel summation against Fejér kernels gives $`\\mathrm{Re}\\,S_{3,m}\\ge0`$ on $`\\Delta(m/(m-1))`$, and a polynomial certificate with nonnegative coefficients gives $`|1+S_{m,3}|\\ge1`$ on $`\\Delta(m)`$.\n- **Close multiplicities.** For $`F_{a,b}(w)=1+S_{a,b}(1-w)`$ one has Pascal convexity $`(a+b+2)F_{a+1,b+1}=(a+1)F_{a,b+1}+(b+1)F_{a+1,b}`$ and $`F_{a,a+1}(w)+wF_{a+1,a}(w)=2`$, which gives $`2\\,\\mathrm{Re}\\,F_{a,a+1}(w)=2+|1-w|^{2a+2}/\\binom{2a+1}a`$ on $`|w|=1`$. Induction on $`a+b`$ and the minimum principle give $`\\mathrm{Re}\\,F_{a,b}\\ge1`$ on $`|w|\\le1`$ for $`b\\le a+1`$, which covers $`|k-m|\\le1`$ (applied at $`t`$ or at $`t^{-1}`$). The statement of this disk lemma and its method are read in Section 2 of [Besevic, dual-smale-pascal-hierarchy](https://github.com/ivan-fr/dual-smale-pascal-hierarchy) (commit e52ee9a1); the Lean proof here is ours.\n- **Multiplicities far apart: a tangent disk.** Let $`D=(k+m)/k`$. The points $`t`$ with $`1-t\\in\\Delta(D)`$ form the disk with diameter $`[1-D,1]`$, tangent to the line $`\\mathrm{Re}\\,t=1`$ at $`t=1`$, and outside it $`1-t^{-1}\\in\\Delta((k+m)/m)`$. So it suffices that $`|1+S_{M,K}|\\ge1`$ on $`\\Delta((K+M)/K)`$ for $`(K,M)=(k,m)`$ and for $`(K,M)=(m,k)`$.\n- **The side $`K\\le M`$.** The polynomial $`q=1+S_{M,K}`$ satisfies $`-(1-x)xq'(x)+(M+1+K(1-x))q(x)=M+K+1`$. At a boundary point $`x_0`$ where $`\\mathrm{Re}\\,S_{M,K}`$ is least on the disk, $`S_{M,K}'(x_0)(c-x_0)`$ is real and nonnegative ($`c`$ the centre), and a polynomial identity in the coordinates of $`x_0`$ gives $`\\mathrm{Re}\\,S_{M,K}\\ge0`$ on the whole disk.\n- **The side $`K\\ge M`$: one circle.** With $`z=x/D`$, $`1+S_{M,K}(x)=P(z)=\\sum_{j\\le K}e_jz^j`$, where $`e_0=e_1=1`$, $`e_{j+1}\\le e_j`$ and $`e_K\\gt 0`$. The Eneström–Kakeya identity shows that $`P`$ has no zero in $`|z|\\lt1`$, so by the maximum modulus principle for $`1/P`$ it suffices to prove $`|P|\\ge1`$ on the circle $`|z|^2=\\mathrm{Re}\\,z`$; this argument with the maximum modulus principle on a disk is used by Besevic in the proof of the \"Exact All-Degree Single-Outlier / Diagonal GWS Theorem\" of the repository, and Eneström–Kakeya telescoping on tangent disks by the preprint. On the circle, $`\\mathrm{Re}((1-z)P(z))`$ is a combination of the numbers $`1-\\mathrm{Re}\\,z^{i}`$ with nonnegative weights $`e_{i-1}-e_i`$ (and $`e_K`$ at $`i=K+1`$), and $`|1-z|\\le\\mathrm{Re}((1-z)P(z))`$ forces $`|P(z)|\\ge1`$. The arc $`\\mathrm{Re}\\,z\\le21/25`$ is covered by exact polynomial certificates for $`|1-z|\\le1-\\mathrm{Re}\\,z^i`$, the arc $`|\\arg z|\\le\\pi/K`$ by $`\\mathrm{Im}\\,z\\cdot\\mathrm{Im}\\,z^j\\ge0`$, and the band between them by two estimates uniform in $`K`$ and $`M`$: $`1-\\cos^i\\varphi\\cos(i\\varphi)\\ge\\tfrac75\\sin\\varphi`$ once $`i^2\\varphi\\ge4`$, and $`e_j\\ge5/7`$ once $`\\pi j^2\\le4K`$.\n- **Assembly.** If $`\\min(k,m)\\le3`$ or $`|k-m|\\le1`$, the steps above apply directly; otherwise, after the exchange, $`4\\le k`$ and $`m\\ge k+2`$, the side $`K\\le M`$ gives the pair $`(k,m)`$ and the circle gives the pair $`(m,k)`$.\n\nFor $`f=z-z^3/3`$ one has $`k=m=1`$, $`u=1`$, $`v=-1`$ and $`t=-1`$; then $`S_{1,1}(\\zeta)=\\zeta/2`$, and $`3f(1)/1=2=1+S_{1,1}(2)`$, so $`|f(1)/1|=2/3\\ge1/3`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 42,
+      "chars": 3215,
+      "text": "Lean proves the theorem for every $`n\\ge2`$ and every $`f\\in\\mathbb C[X]`$ of degree $`n`$ with $`f(0)=0`$ and $`f'(0)=1`$ whose derivative has exactly two distinct roots (the set of roots of $`f'`$ has two elements; the multiplicities are not restricted): some root $`\\zeta`$ of $`f'`$ has $`1/n\\le|f(\\zeta)/\\zeta|`$. It also proves every step above: that $`z-z^3/3`$ lies in the class, that the class needs $`n\\ge3`$, and that $`((z+1)^d-1)/d`$ has the single critical point $`-1`$ with value $`1/d`$; the reduction with the two value formulas; the Fejér step; the small and the close multiplicities; the tangent-disk split; the side $`K\\le M`$; the Eneström–Kakeya step; and the circle with its two uniform estimates.\n\nCited from the literature and outside the Lean project: the quoted conjecture and the account of known cases of Kayumov and Khammatova (pp. 2–3), the class $`\\mathfrak P_n`$, $`S(f)`$ and Theorem 1 of Hinkkanen, Kayumov and Khammatova, and the dual problem with $`(z+1)^d-1`$ of Dubinin and Sugawa; the polynomial $`P_9`$ and the report of Goel's large-degree claim of Jatar and Ng; the description of Goel's Zenodo record; Besevic's claim for the degree $`11`$ (README of its repository). Cited, not read, as reported by Kayumov and Khammatova: Ng's introduction of the conjecture, Tischler's conservative polynomials and the degrees $`n\\le4`$, the degrees $`5`$ and $`6`$ and the paper on one ray; the text of Goel's record is not read. The anonymous preprint is read as text, and its Lean project is not built: its theorem \"For every $`k,m\\ge1`$ and every $`c_1\\in\\mathbb C^\\times\\setminus\\{1\\}`$, $`\\max(|v_{\\mathrm{in}}(k,m,c_1)|,|v_{\\mathrm{out}}(k,m,c_1)|)\\gt 1`$ holds unconditionally\", with the Lean theorems `twoCluster_max_norm_gt_one_all_degrees` and `dual_smale_of_twoCluster_partition`, and its method sentences on Fejér convexity and Eneström–Kakeya telescoping on tangent disks. Besevic's repository dual-smale-pascal-hierarchy is read as text and not built: the statement and the method of the disk lemma for close multiplicities, the Eneström–Kakeya argument with the maximum modulus principle, and the claim `two_cluster_dominant_dual_smale` of the bound $`1/(a+b+1)`$ for the two-cluster Beta integral when $`a,b\\ge1`$ and $`|w|\\le1`$ and $`b\\le a+1`$ or $`|w|\\ge1`$ and $`a\\le b+1`$. Reading of the source: with $`v_{\\mathrm{in}}=d\\int_0^1(1-t)^k(1-c_1t)^m\\,dt`$ and $`v_{\\mathrm{out}}=d\\int_0^1(1-t/c_1)^k(1-t)^m\\,dt`$, $`d=k+m+1`$, the theorem proved here is the non-strict form of that theorem of the preprint.\n\n[The dual mean value inequality for polynomials with exactly two distinct critical points](lean/DualMeanValueTwo/Main.lean#L19 \"DualMeanValueTwo.main\") · [Reduction to the two normalized critical values](lean/DualMeanValueTwo/Reduction.lean#L119 \"DualMeanValueTwo.statement_of_key\") · [Close multiplicities by Pascal convexity](lean/DualMeanValueTwo/UnitDisk.lean#L246 \"DualMeanValueTwo.key_of_close\") · [The circle bound for multiplicities far apart](lean/DualMeanValueTwo/Band.lean#L410 \"DualMeanValueTwo.hardZone_far\")\n\n[Guide](GUIDE.pdf) · [Research note](dual-mean-value-two-critical.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 52,
+      "chars": 225,
+      "text": "The default Lake target is `DualMeanValueTwo`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Visio-Vanitas, dual-smale-conjecture",
+      "target": "https://github.com/Visio-Vanitas/dual-smale-conjecture",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Dubinin and Sugawa, p. 2",
+      "target": "https://arxiv.org/abs/0906.4605v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Kayumov and Khammatova, p. 2",
+      "target": "https://arxiv.org/abs/2611.41097v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Hinkkanen, Kayumov and Khammatova, p. 1",
+      "target": "https://arxiv.org/abs/2303.17586v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Jatar and Ng, p. 3",
+      "target": "https://arxiv.org/abs/2608.27047v2",
+      "kind": "arxiv",
+      "line": 17
+    },
+    {
+      "text": "Goel, Zenodo record 24792878",
+      "target": "https://doi.org/10.5281/zenodo.24792878",
+      "kind": "doi",
+      "line": 19
+    },
+    {
+      "text": "Besevic, dual-smale-n11",
+      "target": "https://github.com/ivan-fr/dual-smale-n11",
+      "kind": "url",
+      "line": 19
+    },
+    {
+      "text": "Besevic, dual-smale-pascal-hierarchy",
+      "target": "https://github.com/ivan-fr/dual-smale-pascal-hierarchy",
+      "kind": "url",
+      "line": 34
+    },
+    {
+      "text": "The dual mean value inequality for polynomials with exactly two distinct critical points",
+      "target": "lean/DualMeanValueTwo/Main.lean#L19",
+      "kind": "declaration",
+      "line": 48
+    },
+    {
+      "text": "Reduction to the two normalized critical values",
+      "target": "lean/DualMeanValueTwo/Reduction.lean#L119",
+      "kind": "declaration",
+      "line": 48
+    },
+    {
+      "text": "Close multiplicities by Pascal convexity",
+      "target": "lean/DualMeanValueTwo/UnitDisk.lean#L246",
+      "kind": "declaration",
+      "line": 48
+    },
+    {
+      "text": "The circle bound for multiplicities far apart",
+      "target": "lean/DualMeanValueTwo/Band.lean#L410",
+      "kind": "declaration",
+      "line": 48
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 50
+    },
+    {
+      "text": "Research note",
+      "target": "dual-mean-value-two-critical.pdf",
+      "kind": "pdf",
+      "line": 50
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 50
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 50
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "The dual mean value inequality for polynomials with exactly two distinct critical points",
+      "path": "lean/DualMeanValueTwo/Main.lean",
+      "repo_path": "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Main.lean",
+      "line": 19,
+      "symbol": "DualMeanValueTwo.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Reduction to the two normalized critical values",
+      "path": "lean/DualMeanValueTwo/Reduction.lean",
+      "repo_path": "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Reduction.lean",
+      "line": 119,
+      "symbol": "DualMeanValueTwo.statement_of_key",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Close multiplicities by Pascal convexity",
+      "path": "lean/DualMeanValueTwo/UnitDisk.lean",
+      "repo_path": "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/UnitDisk.lean",
+      "line": 246,
+      "symbol": "DualMeanValueTwo.key_of_close",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The circle bound for multiplicities far apart",
+      "path": "lean/DualMeanValueTwo/Band.lean",
+      "repo_path": "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Band.lean",
+      "line": 410,
+      "symbol": "DualMeanValueTwo.hardZone_far",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 4,
+      "url": 8
+    },
+    "dois": [
+      {
+        "value": "10.5281/zenodo.24792878",
+        "line": 19
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "0906.4605v1",
+        "base": "0906.4605",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2303.17586v1",
+        "base": "2303.17586",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2611.41097v1",
+        "base": "2611.41097",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2608.27047v2",
+        "base": "2608.27047",
+        "version": "v2",
+        "line": 17
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/0906.4605v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2303.17586v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2611.41097v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://github.com/Visio-Vanitas/dual-smale-conjecture",
+        "kind": "url",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2608.27047v2",
+        "kind": "arxiv",
+        "line": 17
+      },
+      {
+        "value": "https://doi.org/10.5281/zenodo.24792878",
+        "kind": "doi",
+        "line": 19
+      },
+      {
+        "value": "https://github.com/ivan-fr/dual-smale-n11",
+        "kind": "url",
+        "line": 19
+      },
+      {
+        "value": "https://github.com/ivan-fr/dual-smale-pascal-hierarchy",
+        "kind": "url",
+        "line": 34
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Dubinin and Sugawa",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/0906.4605v1"
+    },
+    {
+      "text": "Hinkkanen, Kayumov and Khammatova",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/0906.4605v1"
+    },
+    {
+      "text": "Kayumov and Khammatova",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/0906.4605v1"
+    },
+    {
+      "text": "Jatar and Ng",
+      "kind": "author",
+      "line": 17,
+      "link": "https://arxiv.org/abs/2608.27047v2"
+    },
+    {
+      "text": "Goel, Zenodo",
+      "kind": "author",
+      "line": 19,
+      "link": "https://doi.org/10.5281/zenodo.24792878"
+    },
+    {
+      "text": "Jatar and Ng",
+      "kind": "author",
+      "line": 19,
+      "link": "https://doi.org/10.5281/zenodo.24792878"
+    },
+    {
+      "text": "Section 2",
+      "kind": "reference",
+      "line": 34,
+      "link": "https://github.com/ivan-fr/dual-smale-pascal-hierarchy"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We give an independent proof, checked by the Lean kernel, of the non-strict form of a theorem claimed earlier, in the strict form and with a Lean project, in the anonymous preprint [Visio-Vanitas, dual-smale-conjecture](https://github.com/Visio-Vanitas/dual-smale-conjecture) (commit 6bbd5c8c, 8 December 2026): every complex polynomial $`f`$ of degree $`n\\ge2`$ with $`f(0)=0`$, $`f'(0)=1`$ and exactly two distinct critical points has a critical point $`\\zeta`$ with $`|f(\\zeta)/\\zeta|\\ge1/n`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The inequality is the dual Smale mean value conjecture, introduced by Dubinin and Sugawa [Dubinin and Sugawa, p. 2](https://arxiv.org/abs/0906.4605v1) and, as reported by Kayumov and Khammatova, independently by Ng (Ng's paper not read), here restricted to the polynomials whose derivative has exactly two distinct zeros; we take it in the words of [Kayumov and Khammatova, p. 2](https://arxiv.org/abs/2611.41097v1), with the class $`\\mathfrak P_n`$ of [Hinkkanen, Kayumov and Khammatova, p. 1](https://arxiv.org/abs/2303.17586v1).",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Polynomials with three or more distinct critical points, and so the conjecture on all of $`\\mathfrak P_n`$, are further questions.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Kayumov and Khammatova quote the conjecture as \"For every $`f\\in\\mathfrak P_n`$, there exists a critical point $`\\zeta`$ of $`f`$ satisfying $`|f(\\zeta)/\\zeta|\\ge1/n`$\"; Hinkkanen, Kayumov and Khammatova write it as $`\\min_{f\\in\\mathfrak P_n}S(f)=1/n`$ with $`S(f)=\\max\\{|f(\\zeta)/\\zeta|:f'(\\zeta)=0\\}`$.",
+      "line": 7,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Other cases of the conjecture, as Kayumov and Khammatova report them (pp. 2–3): \"While the general case remains open, the exact inequality is known in several special cases\": Tischler's conservative polynomials, those for which $`f(\\zeta)/\\zeta`$ takes the same value at all critical points, and, from Tischler's work, the degrees $`n\\le4`$; the degrees $`n\\le7`$ by a critical point of least modulus (Theorem 1 of Hinkkanen, Kayumov and Khammatova is the degree $`7`$); and the polynomials whose critical points lie on one ray.",
+      "line": 19,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The works behind these cases are known to us only through such reports (not read): Tischler's paper as reported by Kayumov and Khammatova and by Hinkkanen, Kayumov and Khammatova, the paper on the degrees $`5`$ and $`6`$ as reported by Hinkkanen, Kayumov and Khammatova, and the paper on one ray as reported by Kayumov and Khammatova.",
+      "line": 19,
+      "triggers": [
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Jatar and Ng report an AI-assisted preprint steered by Goel in which \"the conjectured lower bound of $`1/d`$ was established for all sufficiently large degrees $`d\\gt d_0`$\"; the description of Goel's expanded version [Goel, Zenodo record 24792878](https://doi.org/10.5281/zenodo.24792878) says \"the degree threshold is not effective\" (the description read, the text of the record not read).",
+      "line": 19,
+      "triggers": [
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Besevic claims the degree $`n=11`$ by a Lean reduction together with a branch-and-bound certificate checked outside Lean [Besevic, dual-smale-n11](https://github.com/ivan-fr/dual-smale-n11).",
+      "line": 19,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature and outside the Lean project: the quoted conjecture and the account of known cases of Kayumov and Khammatova (pp. 2–3), the class $`\\mathfrak P_n`$, $`S(f)`$ and Theorem 1 of Hinkkanen, Kayumov and Khammatova, and the dual problem with $`(z+1)^d-1`$ of Dubinin and Sugawa; the polynomial $`P_9`$ and the report of Goel's large-degree claim of Jatar and Ng; the description of Goel's Zenodo record; Besevic's claim for the degree $`11`$ (README of its repository).",
+      "line": 46,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Cited, not read, as reported by Kayumov and Khammatova: Ng's introduction of the conjecture, Tischler's conservative polynomials and the degrees $`n\\le4`$, the degrees $`5`$ and $`6`$ and the paper on one ray; the text of Goel's record is not read.",
+      "line": 46,
+      "triggers": [
+        "conjecture",
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Besevic claims the degree $`n=11`$ by a Lean reduction together with a branch-and-bound certificate checked outside Lean [Besevic, dual-smale-n11](https://github.com/ivan-fr/dual-smale-n11).",
+      "line": 19
+    },
+    {
+      "sentence": "Cited from the literature and outside the Lean project: the quoted conjecture and the account of known cases of Kayumov and Khammatova (pp. 2–3), the class $`\\mathfrak P_n`$, $`S(f)`$ and Theorem 1 of Hinkkanen, Kayumov and Khammatova, and the dual problem with $`(z+1)^d-1`$ of Dubinin and Sugawa; the polynomial $`P_9`$ and the report of Goel's large-degree claim of Jatar and Ng; the description of Goel's Zenodo record; Besevic's claim for the degree $`11`$ (README of its repository).",
+      "line": 46
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/dual-mean-value-two-critical/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/dual-mean-value-two-critical/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/dual-mean-value-two-critical/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/dual-mean-value-two-critical/lean/lakefile.toml",
+        "format": "toml",
+        "package": "DualMeanValueTwo",
+        "default_targets": [
+          "DualMeanValueTwo"
+        ],
+        "lean_libs": [
+          "DualMeanValueTwo"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "DualMeanValueTwo"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 22,
+    "lean_lines": 4508,
+    "lean_bytes": 224435,
+    "statement_files": 20,
+    "statement_file_paths": [
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Band.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Beta.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Boundary.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Classes.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Far.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/FejerK.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Main.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/MinPrinciple.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Mode.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/ModeLe.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Ode.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Proj.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Reduction.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/RowThree.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/RowTwo.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/RowTwoSmall.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Sanity.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Shifted.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Split.lean",
+      "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/UnitDisk.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 13153,
+    "link_count": 8,
+    "links": [
+      "https://arxiv.org/abs/2608.27047v2",
+      "https://doi.org/10.5281/zenodo.24792878",
+      "https://github.com/ivan-fr/dual-smale-n11",
+      "https://github.com/Visio-Vanitas/dual-smale-conjecture",
+      "https://arxiv.org/abs/0906.4605v1",
+      "https://arxiv.org/abs/2611.41097v1",
+      "https://arxiv.org/abs/2303.17586v1",
+      "https://github.com/ivan-fr/dual-smale-pascal-hierarchy"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "DualMeanValueTwo.main",
+        "description": "The dual mean value inequality for polynomials with exactly two distinct critical points",
+        "path": "lean/DualMeanValueTwo/Main.lean#L19",
+        "repo_path": "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Main.lean",
+        "line": 19,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "DualMeanValueTwo.statement_of_key",
+        "description": "Reduction to the two normalized critical values",
+        "path": "lean/DualMeanValueTwo/Reduction.lean#L119",
+        "repo_path": "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Reduction.lean",
+        "line": 119,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "DualMeanValueTwo.key_of_close",
+        "description": "Close multiplicities by Pascal convexity",
+        "path": "lean/DualMeanValueTwo/UnitDisk.lean#L246",
+        "repo_path": "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/UnitDisk.lean",
+        "line": 246,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "DualMeanValueTwo.hardZone_far",
+        "description": "The circle bound for multiplicities far apart",
+        "path": "lean/DualMeanValueTwo/Band.lean#L410",
+        "repo_path": "problems/dual-mean-value-two-critical/lean/DualMeanValueTwo/Band.lean",
+        "line": 410,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/dual-mean-value-two-critical/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For $`f\\in P_n`$ with exactly three distinct critical points, must some critical point $`\\zeta`$ satisfy $`|f(\\zeta)/\\zeta|\\ge1/n`$?"
+    ],
+    "open_sources": [
+      "problems/dual-mean-value-two-critical/dual-mean-value-two-critical.pdf#page=5"
+    ],
+    "question_source": "problems/dual-mean-value-two-critical/README.md",
+    "idea_source": "problems/dual-mean-value-two-critical/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "T. Sugawa",
+        "label": "Dual mean value conjecture · p. 2",
+        "url": "https://arxiv.org/abs/0906.4605v1"
+      },
+      {
+        "author": "V. Dubinin",
+        "label": "Dual mean value conjecture · p. 2",
+        "url": "https://arxiv.org/abs/0906.4605v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

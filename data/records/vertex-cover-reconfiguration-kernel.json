@@ -1,0 +1,393 @@
+{
+  "id": "vertex-cover-reconfiguration-kernel",
+  "title": "A linear vertex kernel preserving vertex-cover reconfiguration distance",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "A matching reduces two size-$`k`$ vertex covers to an induced instance on at most $`2k`$ vertices while preserving exact token-jumping distance. The same reduction preserves token addition and removal distances after a computable capacity shift, including unequal-size endpoints for that move rule.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/vertex-cover-reconfiguration-kernel/",
+  "paths": {
+    "readme": "problems/vertex-cover-reconfiguration-kernel/README.md",
+    "research_pdf": "problems/vertex-cover-reconfiguration-kernel/vertex-cover-reconfiguration-kernel.pdf",
+    "guide_pdf": "problems/vertex-cover-reconfiguration-kernel/GUIDE.pdf",
+    "lean_dir": "problems/vertex-cover-reconfiguration-kernel/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/vertex-cover-reconfiguration-kernel/README.md",
+      "exists": true,
+      "bytes": 3947,
+      "sha256": "226dc80c49c3b8f23ce79174e74c2a8db1307d027acdc1b825413b6c441ba313",
+      "git_blob_sha": "2a2ef2eada00cf4b00089885a6540117d1341bda"
+    },
+    "research_pdf": {
+      "path": "problems/vertex-cover-reconfiguration-kernel/vertex-cover-reconfiguration-kernel.pdf",
+      "exists": true,
+      "bytes": 237568,
+      "sha256": "757e7a0407c5c594c2c8c0fcc17804b3f75a57d6d7654157747468547a6f70d3",
+      "git_blob_sha": "ae3233cbbe9949fa137b7dcaa8d1e21cf08e9564"
+    },
+    "guide_pdf": {
+      "path": "problems/vertex-cover-reconfiguration-kernel/GUIDE.pdf",
+      "exists": true,
+      "bytes": 103093,
+      "sha256": "9e13902d955add4ce201c8f3804440b32f088a920d7d9c2b30f75124fea40d6a",
+      "git_blob_sha": "bd81e36f3458ee697aee10a045a8373362df63a1"
+    },
+    "lean_dir": {
+      "path": "problems/vertex-cover-reconfiguration-kernel/lean",
+      "exists": true,
+      "entries": 31
+    }
+  },
+  "readme_text": "# A linear vertex kernel preserving vertex-cover reconfiguration distance\n\nBousquet and Cranston identify the existence of a linear vertex kernel for token-jumping vertex cover reconfiguration on arbitrary graphs as open, following a quadratic bound of Mouawad and coauthors. Here a kernel is a polynomial-time reduction to an equivalent instance with a bounded number of vertices. [Source paper, §1](https://doi.org/10.4230/LIPIcs.STACS.2026.19)\n\n## Result\n\nLet $`S,T`$ be vertex covers of size $`k`$ in a finite simple graph $`G`$. A polynomial-time matching construction selects an induced subgraph $`G[R]`$ such that $`S\\cap R,T\\cap R`$ have equal size $`k'\\le k`$, and $`|R|\\le 2k'`$. Their minimum number of token jumps in $`G[R]`$ equals that of $`S,T`$ in $`G`$, including infinite distance. A token jump exchanges one occupied vertex for another while preserving a cover.\n\nThe same subgraph works for token addition and removal, even when the endpoint covers have different sizes. If $`h`$ tokens are removed from each endpoint, then for every original capacity $`K\\ge\\max(|S|,|T|)`$ the reduced capacity is $`K-h`$. The construction is independent of the capacity and of the requested path-length bound.\n\n## Extracting the kernel from the two covers\n\n- **Locate the removable vertices.** Write $`D=S\\cap T`$ and $`U=V\\setminus(S\\cup T)`$. Every neighbor of a vertex in $`U`$ lies in $`D`$. Compute a maximum matching between $`U`$ and $`D`$, then follow alternating paths from unmatched vertices in $`U`$. Let $`W`$ and $`H`$ be the reached vertices on the two sides. The absence of an augmenting path gives $`H=N(W)`$ with $`H`$ matched into $`W`$. The unreached outside vertices $`U\\setminus W`$ are matched into $`D\\setminus H`$.\n- **Bound the remainder.** Remove $`W\\cup H`$ and put $`h=|H|`$. The second matching bounds the number of surviving outside vertices by $`|D|-h`$. Counting the surviving vertices of $`S\\cup T`$ gives $`|R|\\le |S|+|T|-2h`$, including when the original endpoints have different sizes.\n- **Project and lift paths.** Every cover contains at least $`h`$ vertices of the deleted part because the first matching has $`h`$ disjoint edges there. Projection to $`R`$ thus lowers the capacity by at least $`h`$. A reduced cover lifts by adjoining $`H`$, which covers every edge lost in the reduction. For addition and removal, deleting repeated states yields both path inequalities. For a jump path, projected states may have fewer than $`k'`$ tokens. Pad the current state to size $`k'`$ and exchange a redundant vertex whenever the next projection introduces a new vertex. Each original jump costs at most one reduced jump. The endpoint already has size $`k'`$, and the lift preserves each jump.\n\nClassical crown reductions for vertex cover supply the matching construction. The projection and fixed-size padding arguments explain why this particular crown preserves distances between the supplied endpoints. The kernel bound counts vertices. The reduction itself does not compute a shortest reconfiguration route.\n\n## Formal verification\n\nLean verifies the output graph of a residual-augmentation matching implementation, a polynomial operation bound, and both path equivalences for every length budget. The written direct proof of token-jumping preservation has its own formal counterpart, so it does not require the cited conversion from addition–removal distance.\n\n[Joint kernel for both reconfiguration rules](lean/VertexCoverKernel/Kernel.lean#L255) · [Correctness of the computed kernel](lean/VertexCoverKernel/ConstructKernel.lean#L24)\n\n[Guide](GUIDE.pdf) · [Research note](vertex-cover-reconfiguration-kernel.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `VertexCoverKernel`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3940,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A linear vertex kernel preserving vertex-cover reconfiguration distance",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Extracting the kernel from the two covers",
+      "line": 11
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 27
+    }
+  ],
+  "sections": {
+    "A linear vertex kernel preserving vertex-cover reconfiguration distance": {
+      "level": 1,
+      "line": 1,
+      "chars": 3864,
+      "text": "Bousquet and Cranston identify the existence of a linear vertex kernel for token-jumping vertex cover reconfiguration on arbitrary graphs as open, following a quadratic bound of Mouawad and coauthors. Here a kernel is a polynomial-time reduction to an equivalent instance with a bounded number of vertices. [Source paper, §1](https://doi.org/10.4230/LIPIcs.STACS.2026.19)\n\n## Result\n\nLet $`S,T`$ be vertex covers of size $`k`$ in a finite simple graph $`G`$. A polynomial-time matching construction selects an induced subgraph $`G[R]`$ such that $`S\\cap R,T\\cap R`$ have equal size $`k'\\le k`$, and $`|R|\\le 2k'`$. Their minimum number of token jumps in $`G[R]`$ equals that of $`S,T`$ in $`G`$, including infinite distance. A token jump exchanges one occupied vertex for another while preserving a cover.\n\nThe same subgraph works for token addition and removal, even when the endpoint covers have different sizes. If $`h`$ tokens are removed from each endpoint, then for every original capacity $`K\\ge\\max(|S|,|T|)`$ the reduced capacity is $`K-h`$. The construction is independent of the capacity and of the requested path-length bound.\n\n## Extracting the kernel from the two covers\n\n- **Locate the removable vertices.** Write $`D=S\\cap T`$ and $`U=V\\setminus(S\\cup T)`$. Every neighbor of a vertex in $`U`$ lies in $`D`$. Compute a maximum matching between $`U`$ and $`D`$, then follow alternating paths from unmatched vertices in $`U`$. Let $`W`$ and $`H`$ be the reached vertices on the two sides. The absence of an augmenting path gives $`H=N(W)`$ with $`H`$ matched into $`W`$. The unreached outside vertices $`U\\setminus W`$ are matched into $`D\\setminus H`$.\n- **Bound the remainder.** Remove $`W\\cup H`$ and put $`h=|H|`$. The second matching bounds the number of surviving outside vertices by $`|D|-h`$. Counting the surviving vertices of $`S\\cup T`$ gives $`|R|\\le |S|+|T|-2h`$, including when the original endpoints have different sizes.\n- **Project and lift paths.** Every cover contains at least $`h`$ vertices of the deleted part because the first matching has $`h`$ disjoint edges there. Projection to $`R`$ thus lowers the capacity by at least $`h`$. A reduced cover lifts by adjoining $`H`$, which covers every edge lost in the reduction. For addition and removal, deleting repeated states yields both path inequalities. For a jump path, projected states may have fewer than $`k'`$ tokens. Pad the current state to size $`k'`$ and exchange a redundant vertex whenever the next projection introduces a new vertex. Each original jump costs at most one reduced jump. The endpoint already has size $`k'`$, and the lift preserves each jump.\n\nClassical crown reductions for vertex cover supply the matching construction. The projection and fixed-size padding arguments explain why this particular crown preserves distances between the supplied endpoints. The kernel bound counts vertices. The reduction itself does not compute a shortest reconfiguration route.\n\n## Formal verification\n\nLean verifies the output graph of a residual-augmentation matching implementation, a polynomial operation bound, and both path equivalences for every length budget. The written direct proof of token-jumping preservation has its own formal counterpart, so it does not require the cited conversion from addition–removal distance.\n\n[Joint kernel for both reconfiguration rules](lean/VertexCoverKernel/Kernel.lean#L255) · [Correctness of the computed kernel](lean/VertexCoverKernel/ConstructKernel.lean#L24)\n\n[Guide](GUIDE.pdf) · [Research note](vertex-cover-reconfiguration-kernel.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `VertexCoverKernel`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 754,
+      "text": "Let $`S,T`$ be vertex covers of size $`k`$ in a finite simple graph $`G`$. A polynomial-time matching construction selects an induced subgraph $`G[R]`$ such that $`S\\cap R,T\\cap R`$ have equal size $`k'\\le k`$, and $`|R|\\le 2k'`$. Their minimum number of token jumps in $`G[R]`$ equals that of $`S,T`$ in $`G`$, including infinite distance. A token jump exchanges one occupied vertex for another while preserving a cover.\n\nThe same subgraph works for token addition and removal, even when the endpoint covers have different sizes. If $`h`$ tokens are removed from each endpoint, then for every original capacity $`K\\ge\\max(|S|,|T|)`$ the reduced capacity is $`K-h`$. The construction is independent of the capacity and of the requested path-length bound."
+    },
+    "Extracting the kernel from the two covers": {
+      "level": 2,
+      "line": 11,
+      "chars": 1787,
+      "text": "- **Locate the removable vertices.** Write $`D=S\\cap T`$ and $`U=V\\setminus(S\\cup T)`$. Every neighbor of a vertex in $`U`$ lies in $`D`$. Compute a maximum matching between $`U`$ and $`D`$, then follow alternating paths from unmatched vertices in $`U`$. Let $`W`$ and $`H`$ be the reached vertices on the two sides. The absence of an augmenting path gives $`H=N(W)`$ with $`H`$ matched into $`W`$. The unreached outside vertices $`U\\setminus W`$ are matched into $`D\\setminus H`$.\n- **Bound the remainder.** Remove $`W\\cup H`$ and put $`h=|H|`$. The second matching bounds the number of surviving outside vertices by $`|D|-h`$. Counting the surviving vertices of $`S\\cup T`$ gives $`|R|\\le |S|+|T|-2h`$, including when the original endpoints have different sizes.\n- **Project and lift paths.** Every cover contains at least $`h`$ vertices of the deleted part because the first matching has $`h`$ disjoint edges there. Projection to $`R`$ thus lowers the capacity by at least $`h`$. A reduced cover lifts by adjoining $`H`$, which covers every edge lost in the reduction. For addition and removal, deleting repeated states yields both path inequalities. For a jump path, projected states may have fewer than $`k'`$ tokens. Pad the current state to size $`k'`$ and exchange a redundant vertex whenever the next projection introduces a new vertex. Each original jump costs at most one reduced jump. The endpoint already has size $`k'`$, and the lift preserves each jump.\n\nClassical crown reductions for vertex cover supply the matching construction. The projection and fixed-size padding arguments explain why this particular crown preserves distances between the supplied endpoints. The kernel bound counts vertices. The reduction itself does not compute a shortest reconfiguration route."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 19,
+      "chars": 646,
+      "text": "Lean verifies the output graph of a residual-augmentation matching implementation, a polynomial operation bound, and both path equivalences for every length budget. The written direct proof of token-jumping preservation has its own formal counterpart, so it does not require the cited conversion from addition–removal distance.\n\n[Joint kernel for both reconfiguration rules](lean/VertexCoverKernel/Kernel.lean#L255) · [Correctness of the computed kernel](lean/VertexCoverKernel/ConstructKernel.lean#L24)\n\n[Guide](GUIDE.pdf) · [Research note](vertex-cover-reconfiguration-kernel.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 27,
+      "chars": 207,
+      "text": "The default Lake target is `VertexCoverKernel`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §1",
+      "target": "https://doi.org/10.4230/LIPIcs.STACS.2026.19",
+      "kind": "doi",
+      "line": 3
+    },
+    {
+      "text": "Joint kernel for both reconfiguration rules",
+      "target": "lean/VertexCoverKernel/Kernel.lean#L255",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Correctness of the computed kernel",
+      "target": "lean/VertexCoverKernel/ConstructKernel.lean#L24",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Research note",
+      "target": "vertex-cover-reconfiguration-kernel.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 25
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Joint kernel for both reconfiguration rules",
+      "path": "lean/VertexCoverKernel/Kernel.lean",
+      "repo_path": "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/Kernel.lean",
+      "line": 255,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Correctness of the computed kernel",
+      "path": "lean/VertexCoverKernel/ConstructKernel.lean",
+      "repo_path": "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/ConstructKernel.lean",
+      "line": 24,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [
+      {
+        "value": "10.4230/LIPIcs.STACS.2026.19",
+        "line": 3
+      }
+    ],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://doi.org/10.4230/LIPIcs.STACS.2026.19",
+        "kind": "doi",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Counting the surviving vertices of $`S\\cup T`$ gives $`|R|\\le |S|+|T|-2h`$, including when the original endpoints have different sizes.\n- **Project and lift paths.** Every cover contains at least $`h`$ vertices of the deleted part because the first matching has $`h`$ disjoint edges there.",
+      "line": 14,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Pad the current state to size $`k'`$ and exchange a redundant vertex whenever the next projection introduces a new vertex.",
+      "line": 15,
+      "triggers": [
+        "new"
+      ]
+    },
+    {
+      "sentence": "The written direct proof of token-jumping preservation has its own formal counterpart, so it does not require the cited conversion from addition–removal distance.",
+      "line": 21,
+      "triggers": [
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/vertex-cover-reconfiguration-kernel/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/vertex-cover-reconfiguration-kernel/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/vertex-cover-reconfiguration-kernel/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/vertex-cover-reconfiguration-kernel/lean/lakefile.toml",
+        "format": "toml",
+        "package": "VertexCoverKernel",
+        "default_targets": [
+          "VertexCoverKernel"
+        ],
+        "lean_libs": [
+          "VertexCoverKernel",
+          "ResidualFlow"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ResidualFlow",
+      "VertexCoverKernel"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 27,
+    "lean_lines": 2795,
+    "lean_bytes": 121327,
+    "statement_files": 26,
+    "statement_file_paths": [
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/AugmentFlow.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/BreadthSearch.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/BreadthTrace.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/CutFlow.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/CutGrowth.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/Distance.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/FlowCutTest.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/FlowWalk.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/ResidualCutCost.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/ResidualSearchCost.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/SearchCost.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/ResidualFlow/WalkModel.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/Alternating.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/CliqueCounts.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/CliqueCrown.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/CliqueExample.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/ConstructCrown.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/ConstructKernel.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/Crown.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/ExtractMatching.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/Kernel.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/MatchingNetwork.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/MaximumFlow.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/Model.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/ResidualReach.lean",
+      "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/SubdividedClique.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3752,
+    "link_count": 1,
+    "links": [
+      "https://doi.org/10.4230/LIPIcs.STACS.2026.19"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "VertexCoverKernel.joint_kernel",
+        "description": "Joint kernel for both reconfiguration rules",
+        "path": "lean/VertexCoverKernel/Kernel.lean#L255",
+        "repo_path": "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/Kernel.lean",
+        "line": 255,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "VertexCoverKernel.constructKernel_correct",
+        "description": "One computed kernel preserves both distances in the original graph.",
+        "path": "lean/VertexCoverKernel/ConstructKernel.lean#L24",
+        "repo_path": "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/ConstructKernel.lean",
+        "line": 24,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/vertex-cover-reconfiguration-kernel/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/vertex-cover-reconfiguration-kernel/README.md",
+    "idea_source": "problems/vertex-cover-reconfiguration-kernel/README.md#extracting-the-kernel-from-the-two-covers",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

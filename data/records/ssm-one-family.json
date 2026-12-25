@@ -1,0 +1,522 @@
+{
+  "id": "ssm-one-family",
+  "title": "One family of composition tasks for state space models of every depth",
+  "field_index": 8,
+  "field": "Learning theory and privacy",
+  "summary": "For a suitable number $`K(r)`$ of functions, the composition of $`K(r)`$ functions on $`[r]`$ is one family of tasks on which, at every depth $`L`$, every deterministic $`L`$-layer state space model with state dimension $`d`$ and precision $`p`$ has $`(r-1)^2\\le4L^2d^2p`$, while some $`L`$-layer model with $`d=2r`$ and one bit solves it, so $`d^2p`$ is of order $`r^2`$ and $`dp=o(r^2)`$. Below $`(d^2+d)p\\le r^2`$ the dimension alone decides: a solving model has $`r\\le L(d+1)+1`$, proved by eliminating one layer at a time with chunks of bounded rank and segments on which idempotent moves return the first layer to the same state.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/ssm-one-family/",
+  "paths": {
+    "readme": "problems/ssm-one-family/README.md",
+    "research_pdf": "problems/ssm-one-family/ssm-one-family.pdf",
+    "guide_pdf": "problems/ssm-one-family/GUIDE.pdf",
+    "lean_dir": "problems/ssm-one-family/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/ssm-one-family/README.md",
+      "exists": true,
+      "bytes": 9290,
+      "sha256": "adde4fcf659456d0f1091cd46e72f1c34d4048aabda7d80e7049b9f4f414b115",
+      "git_blob_sha": "cd695120cb72c94b8e1ebfae156d2abd27246374"
+    },
+    "research_pdf": {
+      "path": "problems/ssm-one-family/ssm-one-family.pdf",
+      "exists": true,
+      "bytes": 363967,
+      "sha256": "ecf8b11bc968534a5f4897058731ea78a5097c6a948ba5091289c0b76dbb3a55",
+      "git_blob_sha": "cbf4fd72c53a76194b88cd2227f45fcbd6d33d98"
+    },
+    "guide_pdf": {
+      "path": "problems/ssm-one-family/GUIDE.pdf",
+      "exists": true,
+      "bytes": 92864,
+      "sha256": "e185fade0f5b710fea11ba1775b163bcbbb98d1172d8c1df5b67c41a0a56c83b",
+      "git_blob_sha": "86df21f46300aa905c723f9425b14518809b1f91"
+    },
+    "lean_dir": {
+      "path": "problems/ssm-one-family/lean",
+      "exists": true,
+      "entries": 18
+    }
+  },
+  "readme_text": "# One family of composition tasks for state space models of every depth\n\nWe answer the second sentence of the first open problem of Zubić, Li, Wang and Scaramuzza exactly as they posed it, in the reading \"for every fixed depth\": for a suitable number $`K(r)`$ of functions, the composition tasks $`T_r`$ on $`[r]`$ are one family on which every $`L`$-layer state space model with state dimension $`d`$ and precision $`p`$ that solves $`T_r`$ has $`(r-1)^2\\le4L^2d^2p`$, while some $`L`$-layer model with $`d=2r`$ and one bit solves $`T_r`$, so $`d^2p`$ is of order $`r^2`$ and $`dp=2r=o(r^2)`$. The authors ask whether there is a family of tasks $`T_N`$ for which \"$`d^2p`$ is the correct complexity measure in the base model\", with $`d^2p=\\Omega(f(N))`$ for every solving model, $`d^2p=O(f(N))`$ for some solving model and $`dp=o(f(N))`$ [Source paper, Discussion, open problem Q1](https://arxiv.org/abs/2604.14501v3). The constant $`1/(4L^2)`$ depends on the depth, the models are deterministic, and the index $`r`$ of the family is the size of the alphabet; the input of $`T_r`$ has length $`1+rK(r)`$, and $`K(r)`$ is given by an existence proof.\n\n## Result\n\nAn $`L`$-layer model with state dimension $`d`$ is the one of Definition 1 of the source: $`y_{0,t}=\\mathrm{emb}(x_t,t)\\in\\mathbb R^m`$ and, for $`1\\le\\ell\\le L`$ and $`t\\ge1`$,\n\n```math\nh_{\\ell,t}=A_{\\ell,t}h_{\\ell,t-1}+B_{\\ell,t}\\,y_{\\ell-1,t},\\qquad y_{\\ell,t}=\\mathrm{out}_{\\ell,t}(h_{\\ell,t},y_{\\ell-1,t}),\n```\n\nwith $`h_{\\ell,t}\\in\\mathbb R^d`$, a fixed initial state $`h_{\\ell,0}`$, no bound on the width $`m`$, and matrices $`A_{\\ell,t},B_{\\ell,t}`$ that may depend on $`\\ell`$, $`t`$, the input length and $`y_{\\ell-1,t}`$. The composition task with $`K`$ functions on $`[r]=\\{0,\\dots,r-1\\}`$ has the token $`a`$ at time $`1`$, then the tables of $`f_1,\\dots,f_K`$, each in the order of its $`r`$ arguments, and the answer $`f_K(\\cdots f_1(a)\\cdots)`$. A model solves a task if one decoder, the same for all instances, recovers the answer from $`y_{L,t}`$ at the last time. A model has precision $`p`$ on a task if one set of at most $`2^p`$ reals contains all entries of the composed affine maps $`h\\mapsto Mh+b`$ of every layer over every nonempty time interval, on every instance (arithmetic is exact); it has full precision $`p`$ if that set also contains all entries of the matrices $`B_{\\ell,t}`$, all states and all layer outputs that occur.\n\n**Theorem 1.** There is $`K:\\mathbb N\\to\\mathbb N`$ such that the composition tasks $`T_r`$ with $`K(r)`$ functions on $`[r]`$ satisfy:\n\n- (a) for all $`L,d,p\\ge1`$, every $`L`$-layer model with state dimension $`d`$ and precision $`p`$ that solves $`T_r`$ has $`(r-1)^2\\le4L^2d^2p`$;\n- (b) for all $`L,r\\ge1`$, some $`L`$-layer model with state dimension $`2r`$ and full precision $`1`$ solves $`T_r`$.\n\nSo, at every fixed depth $`L`$, $`f(r)=r^2`$ is the order of $`d^2p`$ on the family, and the model of (b) has $`dp=2r`$. The lower bound is a bound on the dimension itself:\n\n**Theorem 2.** $`K`$ can be chosen so that, besides Theorem 1(b), for all $`L\\ge1`$ and all $`d,p\\ge0`$ every $`L`$-layer model with state dimension $`d`$ and precision $`p`$ that solves $`T_r`$ has\n\n```math\nr\\le L(d+1)+1\\qquad\\text{or}\\qquad r^2\\lt (d^2+d)\\,p .\n```\n\nBelow the threshold $`(d^2+d)p\\le r^2`$, which is our choice, extra precision does not help the model. Theorem 1(a) follows: the first alternative gives $`r-1\\le2Ld`$, the second $`(r-1)^2\\le r^2\\lt (d^2+d)p\\le2d^2p`$.\n\n## How the proof works\n\n- **From a model to a cascade (Lemma 3).** Write an affine map $`h\\mapsto Mh+b`$ of $`\\mathbb R^d`$ as the linear map $`(h,c)\\mapsto(Mh+cb,c)`$ of $`E=\\mathbb R^d\\times\\mathbb R`$, of dimension $`D=d+1`$. Fix the token $`a`$ and take the last table to be the identity; the remaining tables are letters, maps of $`[r]`$ to itself. Layer by layer, the composed map over a table depends only on the table and on the states of the lower layers before it. This is a cascade of $`L`$ layers whose products over intervals lie in a set of at most $`2^{(d^2+d)p}`$ linear maps, none of them $`0`$, and two words with the same final states of all layers get the same answer.\n- **Two confused words (Lemma 4).** If $`LD+2\\le r`$ and the products lie in a set of at most $`C`$ nonzero maps, then for all sufficiently long words there are two words that send $`a`$ to different points and end in the same states of all layers. The proof is an induction on $`L`$ that removes the first layer; for $`L=0`$ two constant letters serve.\n- **Chunks of bounded rank (Lemma 5).** A descent on the pair $`(q,R)`$, from $`q=r-D`$ and $`R=1`$, finds $`r-D\\lt q\\le r`$, a rank $`R`$ and $`n`$ consecutive chunks, each followed by a free position, such that every word with at least $`q-1`$ values on the interval has a first-layer product of rank at least $`R`$, and on each chunk some word with $`q`$ values has rank at most $`R`$. The descent stops because rank cannot exceed $`D`$.\n- **Segments that return (Lemma 6).** A *move* is a map of $`[q]`$ that sends one point to another and fixes the rest, or the identity; it is idempotent. Colour each free position by the products of the moves from it to the end of the block applied to the state reached so far; there are at most $`C^{q^2}`$ colours. Among $`N+1\\ge C^{q^2}+1`$ positions two share a colour, and the injectivity of the chunk products on the relevant range shows that every move, repeated between these two positions, takes the first layer to the same state as the identity.\n- **Moves generate (Lemma 7).** On a set $`X\\subset[q]`$ that misses a point, every map $`X\\to X`$ is the restriction of a product of moves of one fixed length: with the missing point as a buffer, three moves exchange two points, and moves onto representatives of classes produce any kernel.\n- **The step.** On $`r-D`$ labels, groups of segments spell every map of the labels, and the first layer is in the same state at the end of every group. Layers $`2,\\dots,L`$, read at the ends of the groups, form a cascade with $`L-1`$ layers over these maps, and $`(L-1)D+2\\le r-D`$ lets the induction hypothesis produce the two words.\n- **The choice of $`K`$.** $`K(r)`$ exceeds the lengths given by Lemma 4 plus one for all $`L,d\\le r`$ with $`L(d+1)+2\\le r`$ and all $`C\\le2^{r^2}`$. If $`(d^2+d)p\\le r^2`$ and $`r\\ge L(d+1)+2`$, two instances with different answers have equal final outputs, so no model solves $`T_r`$; this is Theorem 2.\n- **The construction (Theorem 1(b)).** One layer holds two registers $`u,v\\in\\mathbb R^r`$: $`u`$ is the indicator of the current pointer and $`v=0`$. At the entry $`y=f_i(x)`$ of a table the vector $`u_xe_y`$ is added to $`v`$; after the last entry of the table $`u`$ is replaced by $`v`$ and $`v`$ by $`0`$. The maps of all intervals send unit vectors to vectors with entries $`0`$ and $`1`$, so one bit suffices. The other layers copy their input.\n\nFor example, substituting $`r=3`$, $`a=0`$ and two tables, $`f_1=(2,0,1)`$ and $`f_2=(1,1,0)`$ (values at $`0,1,2`$), into the construction, which works for any number of functions, $`v`$ becomes $`e_2`$ at the first entry of $`f_1`$, $`u`$ becomes $`e_2`$ at its end, $`v`$ becomes $`e_0`$ at the last entry of $`f_2`$, and the final pointer $`f_2(f_1(0))=0`$ is read off $`u`$. For one layer, one dimension and one bit, Theorem 2 gives $`r\\le3`$, while the construction for $`r=3`$ uses dimension $`6`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 and Lemmas 3 to 7 for all parameters, with the model, the task, precision and full precision defined as above, and the main theorem has exactly the type of Theorem 1. The definitions of the model and the construction machine are copied from the package \"Function composition by multi-layer state space models\" of the same authors. Outside Lean, the note discusses the literature: the earlier answers of that package, whose tasks depend on the depth or whose upper bound uses a depth that grows with the size; the complexity $`r-1`$ of the full transformation semigroup on $`r`$ points in the theory of Krohn and Rhodes, cited from the survey of Margolis, Rhodes and Schilling (the proof uses no semigroup theory); and the neighbouring results of Kambites on triangular representations over finite fields and of Shakerinava, Khavari, Ravanbakhsh and Chandar on diagonal models that track groups. No bound of this kind for state space models was found in a search of 24 November 2026. Randomised models are not considered.\n\n[Main theorem: one family with both bounds at every depth](lean/SsmOneFamily/Main.lean#L22 \"SsmOneFamily.main\") · [Strong form: the dimension alone below the threshold](lean/SsmOneFamily/Main.lean#L14 \"SsmOneFamily.strong_form\") · [Two confused words in a cascade](lean/SsmOneFamily/Step.lean#L279 \"SsmOneFamily.confused\") · [The construction with dimension 2r and one bit](lean/SsmOneFamily/Upper.lean#L295 \"SsmOneFamily.upper\")\n\n[Guide](GUIDE.pdf) · [Research note](ssm-one-family.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SsmOneFamily`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 9283,
+  "readme_lines": 59,
+  "headings": [
+    {
+      "level": 1,
+      "text": "One family of composition tasks for state space models of every depth",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 30
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 43
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 51
+    }
+  ],
+  "sections": {
+    "One family of composition tasks for state space models of every depth": {
+      "level": 1,
+      "line": 1,
+      "chars": 9209,
+      "text": "We answer the second sentence of the first open problem of Zubić, Li, Wang and Scaramuzza exactly as they posed it, in the reading \"for every fixed depth\": for a suitable number $`K(r)`$ of functions, the composition tasks $`T_r`$ on $`[r]`$ are one family on which every $`L`$-layer state space model with state dimension $`d`$ and precision $`p`$ that solves $`T_r`$ has $`(r-1)^2\\le4L^2d^2p`$, while some $`L`$-layer model with $`d=2r`$ and one bit solves $`T_r`$, so $`d^2p`$ is of order $`r^2`$ and $`dp=2r=o(r^2)`$. The authors ask whether there is a family of tasks $`T_N`$ for which \"$`d^2p`$ is the correct complexity measure in the base model\", with $`d^2p=\\Omega(f(N))`$ for every solving model, $`d^2p=O(f(N))`$ for some solving model and $`dp=o(f(N))`$ [Source paper, Discussion, open problem Q1](https://arxiv.org/abs/2604.14501v3). The constant $`1/(4L^2)`$ depends on the depth, the models are deterministic, and the index $`r`$ of the family is the size of the alphabet; the input of $`T_r`$ has length $`1+rK(r)`$, and $`K(r)`$ is given by an existence proof.\n\n## Result\n\nAn $`L`$-layer model with state dimension $`d`$ is the one of Definition 1 of the source: $`y_{0,t}=\\mathrm{emb}(x_t,t)\\in\\mathbb R^m`$ and, for $`1\\le\\ell\\le L`$ and $`t\\ge1`$,\n\n```math\nh_{\\ell,t}=A_{\\ell,t}h_{\\ell,t-1}+B_{\\ell,t}\\,y_{\\ell-1,t},\\qquad y_{\\ell,t}=\\mathrm{out}_{\\ell,t}(h_{\\ell,t},y_{\\ell-1,t}),\n```\n\nwith $`h_{\\ell,t}\\in\\mathbb R^d`$, a fixed initial state $`h_{\\ell,0}`$, no bound on the width $`m`$, and matrices $`A_{\\ell,t},B_{\\ell,t}`$ that may depend on $`\\ell`$, $`t`$, the input length and $`y_{\\ell-1,t}`$. The composition task with $`K`$ functions on $`[r]=\\{0,\\dots,r-1\\}`$ has the token $`a`$ at time $`1`$, then the tables of $`f_1,\\dots,f_K`$, each in the order of its $`r`$ arguments, and the answer $`f_K(\\cdots f_1(a)\\cdots)`$. A model solves a task if one decoder, the same for all instances, recovers the answer from $`y_{L,t}`$ at the last time. A model has precision $`p`$ on a task if one set of at most $`2^p`$ reals contains all entries of the composed affine maps $`h\\mapsto Mh+b`$ of every layer over every nonempty time interval, on every instance (arithmetic is exact); it has full precision $`p`$ if that set also contains all entries of the matrices $`B_{\\ell,t}`$, all states and all layer outputs that occur.\n\n**Theorem 1.** There is $`K:\\mathbb N\\to\\mathbb N`$ such that the composition tasks $`T_r`$ with $`K(r)`$ functions on $`[r]`$ satisfy:\n\n- (a) for all $`L,d,p\\ge1`$, every $`L`$-layer model with state dimension $`d`$ and precision $`p`$ that solves $`T_r`$ has $`(r-1)^2\\le4L^2d^2p`$;\n- (b) for all $`L,r\\ge1`$, some $`L`$-layer model with state dimension $`2r`$ and full precision $`1`$ solves $`T_r`$.\n\nSo, at every fixed depth $`L`$, $`f(r)=r^2`$ is the order of $`d^2p`$ on the family, and the model of (b) has $`dp=2r`$. The lower bound is a bound on the dimension itself:\n\n**Theorem 2.** $`K`$ can be chosen so that, besides Theorem 1(b), for all $`L\\ge1`$ and all $`d,p\\ge0`$ every $`L`$-layer model with state dimension $`d`$ and precision $`p`$ that solves $`T_r`$ has\n\n```math\nr\\le L(d+1)+1\\qquad\\text{or}\\qquad r^2\\lt (d^2+d)\\,p .\n```\n\nBelow the threshold $`(d^2+d)p\\le r^2`$, which is our choice, extra precision does not help the model. Theorem 1(a) follows: the first alternative gives $`r-1\\le2Ld`$, the second $`(r-1)^2\\le r^2\\lt (d^2+d)p\\le2d^2p`$.\n\n## How the proof works\n\n- **From a model to a cascade (Lemma 3).** Write an affine map $`h\\mapsto Mh+b`$ of $`\\mathbb R^d`$ as the linear map $`(h,c)\\mapsto(Mh+cb,c)`$ of $`E=\\mathbb R^d\\times\\mathbb R`$, of dimension $`D=d+1`$. Fix the token $`a`$ and take the last table to be the identity; the remaining tables are letters, maps of $`[r]`$ to itself. Layer by layer, the composed map over a table depends only on the table and on the states of the lower layers before it. This is a cascade of $`L`$ layers whose products over intervals lie in a set of at most $`2^{(d^2+d)p}`$ linear maps, none of them $`0`$, and two words with the same final states of all layers get the same answer.\n- **Two confused words (Lemma 4).** If $`LD+2\\le r`$ and the products lie in a set of at most $`C`$ nonzero maps, then for all sufficiently long words there are two words that send $`a`$ to different points and end in the same states of all layers. The proof is an induction on $`L`$ that removes the first layer; for $`L=0`$ two constant letters serve.\n- **Chunks of bounded rank (Lemma 5).** A descent on the pair $`(q,R)`$, from $`q=r-D`$ and $`R=1`$, finds $`r-D\\lt q\\le r`$, a rank $`R`$ and $`n`$ consecutive chunks, each followed by a free position, such that every word with at least $`q-1`$ values on the interval has a first-layer product of rank at least $`R`$, and on each chunk some word with $`q`$ values has rank at most $`R`$. The descent stops because rank cannot exceed $`D`$.\n- **Segments that return (Lemma 6).** A *move* is a map of $`[q]`$ that sends one point to another and fixes the rest, or the identity; it is idempotent. Colour each free position by the products of the moves from it to the end of the block applied to the state reached so far; there are at most $`C^{q^2}`$ colours. Among $`N+1\\ge C^{q^2}+1`$ positions two share a colour, and the injectivity of the chunk products on the relevant range shows that every move, repeated between these two positions, takes the first layer to the same state as the identity.\n- **Moves generate (Lemma 7).** On a set $`X\\subset[q]`$ that misses a point, every map $`X\\to X`$ is the restriction of a product of moves of one fixed length: with the missing point as a buffer, three moves exchange two points, and moves onto representatives of classes produce any kernel.\n- **The step.** On $`r-D`$ labels, groups of segments spell every map of the labels, and the first layer is in the same state at the end of every group. Layers $`2,\\dots,L`$, read at the ends of the groups, form a cascade with $`L-1`$ layers over these maps, and $`(L-1)D+2\\le r-D`$ lets the induction hypothesis produce the two words.\n- **The choice of $`K`$.** $`K(r)`$ exceeds the lengths given by Lemma 4 plus one for all $`L,d\\le r`$ with $`L(d+1)+2\\le r`$ and all $`C\\le2^{r^2}`$. If $`(d^2+d)p\\le r^2`$ and $`r\\ge L(d+1)+2`$, two instances with different answers have equal final outputs, so no model solves $`T_r`$; this is Theorem 2.\n- **The construction (Theorem 1(b)).** One layer holds two registers $`u,v\\in\\mathbb R^r`$: $`u`$ is the indicator of the current pointer and $`v=0`$. At the entry $`y=f_i(x)`$ of a table the vector $`u_xe_y`$ is added to $`v`$; after the last entry of the table $`u`$ is replaced by $`v`$ and $`v`$ by $`0`$. The maps of all intervals send unit vectors to vectors with entries $`0`$ and $`1`$, so one bit suffices. The other layers copy their input.\n\nFor example, substituting $`r=3`$, $`a=0`$ and two tables, $`f_1=(2,0,1)`$ and $`f_2=(1,1,0)`$ (values at $`0,1,2`$), into the construction, which works for any number of functions, $`v`$ becomes $`e_2`$ at the first entry of $`f_1`$, $`u`$ becomes $`e_2`$ at its end, $`v`$ becomes $`e_0`$ at the last entry of $`f_2`$, and the final pointer $`f_2(f_1(0))=0`$ is read off $`u`$. For one layer, one dimension and one bit, Theorem 2 gives $`r\\le3`$, while the construction for $`r=3`$ uses dimension $`6`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 and Lemmas 3 to 7 for all parameters, with the model, the task, precision and full precision defined as above, and the main theorem has exactly the type of Theorem 1. The definitions of the model and the construction machine are copied from the package \"Function composition by multi-layer state space models\" of the same authors. Outside Lean, the note discusses the literature: the earlier answers of that package, whose tasks depend on the depth or whose upper bound uses a depth that grows with the size; the complexity $`r-1`$ of the full transformation semigroup on $`r`$ points in the theory of Krohn and Rhodes, cited from the survey of Margolis, Rhodes and Schilling (the proof uses no semigroup theory); and the neighbouring results of Kambites on triangular representations over finite fields and of Shakerinava, Khavari, Ravanbakhsh and Chandar on diagonal models that track groups. No bound of this kind for state space models was found in a search of 24 November 2026. Randomised models are not considered.\n\n[Main theorem: one family with both bounds at every depth](lean/SsmOneFamily/Main.lean#L22 \"SsmOneFamily.main\") · [Strong form: the dimension alone below the threshold](lean/SsmOneFamily/Main.lean#L14 \"SsmOneFamily.strong_form\") · [Two confused words in a cascade](lean/SsmOneFamily/Step.lean#L279 \"SsmOneFamily.confused\") · [The construction with dimension 2r and one bit](lean/SsmOneFamily/Upper.lean#L295 \"SsmOneFamily.upper\")\n\n[Guide](GUIDE.pdf) · [Research note](ssm-one-family.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SsmOneFamily`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2324,
+      "text": "An $`L`$-layer model with state dimension $`d`$ is the one of Definition 1 of the source: $`y_{0,t}=\\mathrm{emb}(x_t,t)\\in\\mathbb R^m`$ and, for $`1\\le\\ell\\le L`$ and $`t\\ge1`$,\n\n```math\nh_{\\ell,t}=A_{\\ell,t}h_{\\ell,t-1}+B_{\\ell,t}\\,y_{\\ell-1,t},\\qquad y_{\\ell,t}=\\mathrm{out}_{\\ell,t}(h_{\\ell,t},y_{\\ell-1,t}),\n```\n\nwith $`h_{\\ell,t}\\in\\mathbb R^d`$, a fixed initial state $`h_{\\ell,0}`$, no bound on the width $`m`$, and matrices $`A_{\\ell,t},B_{\\ell,t}`$ that may depend on $`\\ell`$, $`t`$, the input length and $`y_{\\ell-1,t}`$. The composition task with $`K`$ functions on $`[r]=\\{0,\\dots,r-1\\}`$ has the token $`a`$ at time $`1`$, then the tables of $`f_1,\\dots,f_K`$, each in the order of its $`r`$ arguments, and the answer $`f_K(\\cdots f_1(a)\\cdots)`$. A model solves a task if one decoder, the same for all instances, recovers the answer from $`y_{L,t}`$ at the last time. A model has precision $`p`$ on a task if one set of at most $`2^p`$ reals contains all entries of the composed affine maps $`h\\mapsto Mh+b`$ of every layer over every nonempty time interval, on every instance (arithmetic is exact); it has full precision $`p`$ if that set also contains all entries of the matrices $`B_{\\ell,t}`$, all states and all layer outputs that occur.\n\n**Theorem 1.** There is $`K:\\mathbb N\\to\\mathbb N`$ such that the composition tasks $`T_r`$ with $`K(r)`$ functions on $`[r]`$ satisfy:\n\n- (a) for all $`L,d,p\\ge1`$, every $`L`$-layer model with state dimension $`d`$ and precision $`p`$ that solves $`T_r`$ has $`(r-1)^2\\le4L^2d^2p`$;\n- (b) for all $`L,r\\ge1`$, some $`L`$-layer model with state dimension $`2r`$ and full precision $`1`$ solves $`T_r`$.\n\nSo, at every fixed depth $`L`$, $`f(r)=r^2`$ is the order of $`d^2p`$ on the family, and the model of (b) has $`dp=2r`$. The lower bound is a bound on the dimension itself:\n\n**Theorem 2.** $`K`$ can be chosen so that, besides Theorem 1(b), for all $`L\\ge1`$ and all $`d,p\\ge0`$ every $`L`$-layer model with state dimension $`d`$ and precision $`p`$ that solves $`T_r`$ has\n\n```math\nr\\le L(d+1)+1\\qquad\\text{or}\\qquad r^2\\lt (d^2+d)\\,p .\n```\n\nBelow the threshold $`(d^2+d)p\\le r^2`$, which is our choice, extra precision does not help the model. Theorem 1(a) follows: the first alternative gives $`r-1\\le2Ld`$, the second $`(r-1)^2\\le r^2\\lt (d^2+d)p\\le2d^2p`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 30,
+      "chars": 3908,
+      "text": "- **From a model to a cascade (Lemma 3).** Write an affine map $`h\\mapsto Mh+b`$ of $`\\mathbb R^d`$ as the linear map $`(h,c)\\mapsto(Mh+cb,c)`$ of $`E=\\mathbb R^d\\times\\mathbb R`$, of dimension $`D=d+1`$. Fix the token $`a`$ and take the last table to be the identity; the remaining tables are letters, maps of $`[r]`$ to itself. Layer by layer, the composed map over a table depends only on the table and on the states of the lower layers before it. This is a cascade of $`L`$ layers whose products over intervals lie in a set of at most $`2^{(d^2+d)p}`$ linear maps, none of them $`0`$, and two words with the same final states of all layers get the same answer.\n- **Two confused words (Lemma 4).** If $`LD+2\\le r`$ and the products lie in a set of at most $`C`$ nonzero maps, then for all sufficiently long words there are two words that send $`a`$ to different points and end in the same states of all layers. The proof is an induction on $`L`$ that removes the first layer; for $`L=0`$ two constant letters serve.\n- **Chunks of bounded rank (Lemma 5).** A descent on the pair $`(q,R)`$, from $`q=r-D`$ and $`R=1`$, finds $`r-D\\lt q\\le r`$, a rank $`R`$ and $`n`$ consecutive chunks, each followed by a free position, such that every word with at least $`q-1`$ values on the interval has a first-layer product of rank at least $`R`$, and on each chunk some word with $`q`$ values has rank at most $`R`$. The descent stops because rank cannot exceed $`D`$.\n- **Segments that return (Lemma 6).** A *move* is a map of $`[q]`$ that sends one point to another and fixes the rest, or the identity; it is idempotent. Colour each free position by the products of the moves from it to the end of the block applied to the state reached so far; there are at most $`C^{q^2}`$ colours. Among $`N+1\\ge C^{q^2}+1`$ positions two share a colour, and the injectivity of the chunk products on the relevant range shows that every move, repeated between these two positions, takes the first layer to the same state as the identity.\n- **Moves generate (Lemma 7).** On a set $`X\\subset[q]`$ that misses a point, every map $`X\\to X`$ is the restriction of a product of moves of one fixed length: with the missing point as a buffer, three moves exchange two points, and moves onto representatives of classes produce any kernel.\n- **The step.** On $`r-D`$ labels, groups of segments spell every map of the labels, and the first layer is in the same state at the end of every group. Layers $`2,\\dots,L`$, read at the ends of the groups, form a cascade with $`L-1`$ layers over these maps, and $`(L-1)D+2\\le r-D`$ lets the induction hypothesis produce the two words.\n- **The choice of $`K`$.** $`K(r)`$ exceeds the lengths given by Lemma 4 plus one for all $`L,d\\le r`$ with $`L(d+1)+2\\le r`$ and all $`C\\le2^{r^2}`$. If $`(d^2+d)p\\le r^2`$ and $`r\\ge L(d+1)+2`$, two instances with different answers have equal final outputs, so no model solves $`T_r`$; this is Theorem 2.\n- **The construction (Theorem 1(b)).** One layer holds two registers $`u,v\\in\\mathbb R^r`$: $`u`$ is the indicator of the current pointer and $`v=0`$. At the entry $`y=f_i(x)`$ of a table the vector $`u_xe_y`$ is added to $`v`$; after the last entry of the table $`u`$ is replaced by $`v`$ and $`v`$ by $`0`$. The maps of all intervals send unit vectors to vectors with entries $`0`$ and $`1`$, so one bit suffices. The other layers copy their input.\n\nFor example, substituting $`r=3`$, $`a=0`$ and two tables, $`f_1=(2,0,1)`$ and $`f_2=(1,1,0)`$ (values at $`0,1,2`$), into the construction, which works for any number of functions, $`v`$ becomes $`e_2`$ at the first entry of $`f_1`$, $`u`$ becomes $`e_2`$ at its end, $`v`$ becomes $`e_0`$ at the last entry of $`f_2`$, and the final pointer $`f_2(f_1(0))=0`$ is read off $`u`$. For one layer, one dimension and one bit, Theorem 2 gives $`r\\le3`$, while the construction for $`r=3`$ uses dimension $`6`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 43,
+      "chars": 1602,
+      "text": "Lean proves Theorems 1 and 2 and Lemmas 3 to 7 for all parameters, with the model, the task, precision and full precision defined as above, and the main theorem has exactly the type of Theorem 1. The definitions of the model and the construction machine are copied from the package \"Function composition by multi-layer state space models\" of the same authors. Outside Lean, the note discusses the literature: the earlier answers of that package, whose tasks depend on the depth or whose upper bound uses a depth that grows with the size; the complexity $`r-1`$ of the full transformation semigroup on $`r`$ points in the theory of Krohn and Rhodes, cited from the survey of Margolis, Rhodes and Schilling (the proof uses no semigroup theory); and the neighbouring results of Kambites on triangular representations over finite fields and of Shakerinava, Khavari, Ravanbakhsh and Chandar on diagonal models that track groups. No bound of this kind for state space models was found in a search of 24 November 2026. Randomised models are not considered.\n\n[Main theorem: one family with both bounds at every depth](lean/SsmOneFamily/Main.lean#L22 \"SsmOneFamily.main\") · [Strong form: the dimension alone below the threshold](lean/SsmOneFamily/Main.lean#L14 \"SsmOneFamily.strong_form\") · [Two confused words in a cascade](lean/SsmOneFamily/Step.lean#L279 \"SsmOneFamily.confused\") · [The construction with dimension 2r and one bit](lean/SsmOneFamily/Upper.lean#L295 \"SsmOneFamily.upper\")\n\n[Guide](GUIDE.pdf) · [Research note](ssm-one-family.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 51,
+      "chars": 221,
+      "text": "The default Lake target is `SsmOneFamily`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Discussion, open problem Q1",
+      "target": "https://arxiv.org/abs/2604.14501v3",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Main theorem: one family with both bounds at every depth",
+      "target": "lean/SsmOneFamily/Main.lean#L22",
+      "kind": "declaration",
+      "line": 47
+    },
+    {
+      "text": "Strong form: the dimension alone below the threshold",
+      "target": "lean/SsmOneFamily/Main.lean#L14",
+      "kind": "declaration",
+      "line": 47
+    },
+    {
+      "text": "Two confused words in a cascade",
+      "target": "lean/SsmOneFamily/Step.lean#L279",
+      "kind": "declaration",
+      "line": 47
+    },
+    {
+      "text": "The construction with dimension 2r and one bit",
+      "target": "lean/SsmOneFamily/Upper.lean#L295",
+      "kind": "declaration",
+      "line": 47
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 49
+    },
+    {
+      "text": "Research note",
+      "target": "ssm-one-family.pdf",
+      "kind": "pdf",
+      "line": 49
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 49
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 49
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Main theorem: one family with both bounds at every depth",
+      "path": "lean/SsmOneFamily/Main.lean",
+      "repo_path": "problems/ssm-one-family/lean/SsmOneFamily/Main.lean",
+      "line": 22,
+      "symbol": "SsmOneFamily.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Strong form: the dimension alone below the threshold",
+      "path": "lean/SsmOneFamily/Main.lean",
+      "repo_path": "problems/ssm-one-family/lean/SsmOneFamily/Main.lean",
+      "line": 14,
+      "symbol": "SsmOneFamily.strong_form",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Two confused words in a cascade",
+      "path": "lean/SsmOneFamily/Step.lean",
+      "repo_path": "problems/ssm-one-family/lean/SsmOneFamily/Step.lean",
+      "line": 279,
+      "symbol": "SsmOneFamily.confused",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The construction with dimension 2r and one bit",
+      "path": "lean/SsmOneFamily/Upper.lean",
+      "repo_path": "problems/ssm-one-family/lean/SsmOneFamily/Upper.lean",
+      "line": 295,
+      "symbol": "SsmOneFamily.upper",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2604.14501v3",
+        "base": "2604.14501",
+        "version": "v3",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2604.14501v3",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We answer the second sentence of the first open problem of Zubić, Li, Wang and Scaramuzza exactly as they posed it, in the reading \"for every fixed depth\": for a suitable number $`K(r)`$ of functions, the composition tasks $`T_r`$ on $`[r]`$ are one family on which every $`L`$-layer state space model with state dimension $`d`$ and precision $`p`$ that solves $`T_r`$ has $`(r-1)^2\\le4L^2d^2p`$, while some $`L`$-layer model with $`d=2r`$ and one bit solves $`T_r`$, so $`d^2p`$ is of order $`r^2`$ and $`dp=2r=o(r^2)`$.",
+      "line": 3,
+      "triggers": [
+        "answer(s)",
+        "first"
+      ]
+    },
+    {
+      "sentence": "The composition task with $`K`$ functions on $`[r]=\\{0,\\dots,r-1\\}`$ has the token $`a`$ at time $`1`$, then the tables of $`f_1,\\dots,f_K`$, each in the order of its $`r`$ arguments, and the answer $`f_K(\\cdots f_1(a)\\cdots)`$.",
+      "line": 13,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "A model solves a task if one decoder, the same for all instances, recovers the answer from $`y_{L,t}`$ at the last time.",
+      "line": 13,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Theorem 1(a) follows: the first alternative gives $`r-1\\le2Ld`$, the second $`(r-1)^2\\le r^2\\lt (d^2+d)p\\le2d^2p`$.",
+      "line": 28,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "This is a cascade of $`L`$ layers whose products over intervals lie in a set of at most $`2^{(d^2+d)p}`$ linear maps, none of them $`0`$, and two words with the same final states of all layers get the same answer.\n- **Two confused words (Lemma 4).** If $`LD+2\\le r`$ and the products lie in a set of at most $`C`$ nonzero maps, then for all sufficiently long words there are two words that send $`a`$ to different points and end in the same states of all layers.",
+      "line": 32,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "The proof is an induction on $`L`$ that removes the first layer; for $`L=0`$ two constant letters serve.\n- **Chunks of bounded rank (Lemma 5).** A descent on the pair $`(q,R)`$, from $`q=r-D`$ and $`R=1`$, finds $`r-D\\lt q\\le r`$, a rank $`R`$ and $`n`$ consecutive chunks, each followed by a free position, such that every word with at least $`q-1`$ values on the interval has a first-layer product of rank at least $`R`$, and on each chunk some word with $`q`$ values has rank at most $`R`$.",
+      "line": 33,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Among $`N+1\\ge C^{q^2}+1`$ positions two share a colour, and the injectivity of the chunk products on the relevant range shows that every move, repeated between these two positions, takes the first layer to the same state as the identity.\n- **Moves generate (Lemma 7).** On a set $`X\\subset[q]`$ that misses a point, every map $`X\\to X`$ is the restriction of a product of moves of one fixed length: with the missing point as a buffer, three moves exchange two points, and moves onto representatives of classes produce any kernel.\n- **The step.** On $`r-D`$ labels, groups of segments spell every map of the labels, and the first layer is in the same state at the end of every group. Layers $`2,\\dots,L`$, read at the ends of the groups, form a cascade with $`L-1`$ layers over these maps, and $`(L-1)D+2\\le r-D`$ lets the induction hypothesis produce the two words.\n- **The choice of $`K`$.** $`K(r)`$ exceeds the lengths given by Lemma 4 plus one for all $`L,d\\le r`$ with $`L(d+1)+2\\le r`$ and all $`C\\le2^{r^2}`$.",
+      "line": 35,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "If $`(d^2+d)p\\le r^2`$ and $`r\\ge L(d+1)+2`$, two instances with different answers have equal final outputs, so no model solves $`T_r`$; this is Theorem 2.\n- **The construction (Theorem 1(b)).** One layer holds two registers $`u,v\\in\\mathbb R^r`$: $`u`$ is the indicator of the current pointer and $`v=0`$.",
+      "line": 38,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "For example, substituting $`r=3`$, $`a=0`$ and two tables, $`f_1=(2,0,1)`$ and $`f_2=(1,1,0)`$ (values at $`0,1,2`$), into the construction, which works for any number of functions, $`v`$ becomes $`e_2`$ at the first entry of $`f_1`$, $`u`$ becomes $`e_2`$ at its end, $`v`$ becomes $`e_0`$ at the last entry of $`f_2`$, and the final pointer $`f_2(f_1(0))=0`$ is read off $`u`$.",
+      "line": 41,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Outside Lean, the note discusses the literature: the earlier answers of that package, whose tasks depend on the depth or whose upper bound uses a depth that grows with the size; the complexity $`r-1`$ of the full transformation semigroup on $`r`$ points in the theory of Krohn and Rhodes, cited from the survey of Margolis, Rhodes and Schilling (the proof uses no semigroup theory); and the neighbouring results of Kambites on triangular representations over finite fields and of Shakerinava, Khavari, Ravanbakhsh and Chandar on diagonal models that track groups.",
+      "line": 45,
+      "triggers": [
+        "answer(s)",
+        "outside Lean",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean, the note discusses the literature: the earlier answers of that package, whose tasks depend on the depth or whose upper bound uses a depth that grows with the size; the complexity $`r-1`$ of the full transformation semigroup on $`r`$ points in the theory of Krohn and Rhodes, cited from the survey of Margolis, Rhodes and Schilling (the proof uses no semigroup theory); and the neighbouring results of Kambites on triangular representations over finite fields and of Shakerinava, Khavari, Ravanbakhsh and Chandar on diagonal models that track groups.",
+      "line": 45
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/ssm-one-family/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/ssm-one-family/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/ssm-one-family/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/ssm-one-family/lean/lakefile.toml",
+        "format": "toml",
+        "package": "SsmOneFamily",
+        "default_targets": [
+          "SsmOneFamily"
+        ],
+        "lean_libs": [
+          "SsmOneFamily"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SsmOneFamily"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 14,
+    "lean_lines": 2304,
+    "lean_bytes": 101584,
+    "statement_files": 12,
+    "statement_file_paths": [
+      "problems/ssm-one-family/lean/SsmOneFamily/Bridge.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Cascade.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Machine.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Main.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Model.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Moves.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Rank.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Sanity.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Segment.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Step.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Upper.lean",
+      "problems/ssm-one-family/lean/SsmOneFamily/Witness.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 8944,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2604.14501v3"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SsmOneFamily.main",
+        "description": "Main theorem: one family with both bounds at every depth",
+        "path": "lean/SsmOneFamily/Main.lean#L22",
+        "repo_path": "problems/ssm-one-family/lean/SsmOneFamily/Main.lean",
+        "line": 22,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SsmOneFamily.strong_form",
+        "description": "Strong form: the dimension alone below the threshold",
+        "path": "lean/SsmOneFamily/Main.lean#L14",
+        "repo_path": "problems/ssm-one-family/lean/SsmOneFamily/Main.lean",
+        "line": 14,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SsmOneFamily.confused",
+        "description": "Two confused words in a cascade",
+        "path": "lean/SsmOneFamily/Step.lean#L279",
+        "repo_path": "problems/ssm-one-family/lean/SsmOneFamily/Step.lean",
+        "line": 279,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SsmOneFamily.upper",
+        "description": "The construction with dimension 2r and one bit",
+        "path": "lean/SsmOneFamily/Upper.lean#L295",
+        "repo_path": "problems/ssm-one-family/lean/SsmOneFamily/Upper.lean",
+        "line": 295,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/ssm-one-family/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/ssm-one-family/README.md",
+    "idea_source": "problems/ssm-one-family/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "D. Scaramuzza",
+        "label": "Discussion · Question 1",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      },
+      {
+        "author": "N. Zubić",
+        "label": "Discussion · Question 1",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      },
+      {
+        "author": "Q. Li",
+        "label": "Discussion · Question 1",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      },
+      {
+        "author": "Y. Wang",
+        "label": "Discussion · Question 1",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      }
+    ],
+    "edges": [
+      {
+        "a": "ssm-one-family",
+        "b": "ssm-one-family-explicit",
+        "other": "ssm-one-family-explicit",
+        "reason": "Function composition by state space models in Zubić et al., question 1",
+        "url": "https://arxiv.org/abs/2604.14501"
+      },
+      {
+        "a": "ssm-function-composition",
+        "b": "ssm-one-family",
+        "other": "ssm-function-composition",
+        "reason": "Function composition by state space models in Zubić et al., question 1",
+        "url": "https://arxiv.org/abs/2604.14501"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

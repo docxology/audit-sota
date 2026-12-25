@@ -1,0 +1,447 @@
+{
+  "id": "tree-path-covers",
+  "title": "A polynomial number of slides for k-path vertex covers of trees",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "For every $`k\\ge2`$, reachable pairs of $`k`$-path vertex covers in an $`n`$-vertex tree are connected by at most $`6n^4`$ token slides. Explicit configurations on paths give a quadratic lower bound. This note gives the canonical-cover construction and links to the subsequent cubic bounds.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/tree-path-covers/",
+  "paths": {
+    "readme": "problems/tree-path-covers/README.md",
+    "research_pdf": "problems/tree-path-covers/tree-path-covers.pdf",
+    "guide_pdf": "problems/tree-path-covers/GUIDE.pdf",
+    "lean_dir": "problems/tree-path-covers/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/tree-path-covers/README.md",
+      "exists": true,
+      "bytes": 7435,
+      "sha256": "7f95887bd7c5f86c6307ea77433a2216e523ab0f859eb9e125e6ad2a5fd64776",
+      "git_blob_sha": "4536292673c241fb28fec6a40fc171583db9f593"
+    },
+    "research_pdf": {
+      "path": "problems/tree-path-covers/tree-path-covers.pdf",
+      "exists": true,
+      "bytes": 398750,
+      "sha256": "db14a31de406f5674a6334bb3f5f57684f6e4514e3941def796db6504b49b5ef",
+      "git_blob_sha": "397caffb39b693f4e7f0ac0d18d7235614b36018"
+    },
+    "guide_pdf": {
+      "path": "problems/tree-path-covers/GUIDE.pdf",
+      "exists": true,
+      "bytes": 101413,
+      "sha256": "02910971fde07ca23d1b929d47179912ef5e2c1a83564434ff21a0c7cbc79a4c",
+      "git_blob_sha": "829123aa71e2cf98932acb9a7f417251e04c075e"
+    },
+    "lean_dir": {
+      "path": "problems/tree-path-covers/lean",
+      "exists": true,
+      "entries": 17
+    }
+  },
+  "readme_text": "# A polynomial number of slides for k-path vertex covers of trees\n\nWe settle the case of D. A. Hoang's first question in which only the length of the routes is asked: between any two reachable $`k`$-path vertex covers of a tree with $`n`$ vertices there is a route of at most $`6n^4`$ token slides, for every $`k\\ge2`$, with one constant and one exponent for all $`k`$. Hoang asks in Section 6 of his paper: \"It remains open whether TS-sequences of polynomial length between reachable $`k`$-PVCs of trees can be found in polynomial time for every fixed $`k\\geq 3`$.\" Our theorem gives the existence of such routes and no algorithm or running time; the problem comes from a list of open problems drawn from the research literature. [Source paper, §6](https://arxiv.org/abs/2610.31261v1)\n\n## Result\n\nLet $`k\\ge2`$. A $`k`$-path vertex cover ($`k`$-PVC) of a graph is a set of vertices that meets every path on $`k`$ vertices; its vertices carry tokens. A slide replaces a $`k`$-PVC $`S`$ by a $`k`$-PVC $`S-u+v`$ along an edge $`uv`$ with $`u\\in S`$, $`v\\notin S`$. A route (a TS-sequence) is a sequence of $`k`$-PVCs in which consecutive members differ by a slide, and $`Y`$ is reachable from $`X`$ if a route leads from $`X`$ to $`Y`$.\n\n**Theorem 1.** Let $`k\\ge2`$, let $`T`$ be a tree with $`n`$ vertices, and let $`X,Y`$ be $`k`$-PVCs of $`T`$ with $`Y`$ reachable from $`X`$. Then a route from $`X`$ to $`Y`$ of length at most $`6n^4`$ exists.\n\n**Theorem 2.** Let $`k\\ge2`$, $`m\\ge1`$ and $`n=2mk`$. The path with $`n`$ vertices has $`k`$-PVCs $`X,Y`$ with $`Y`$ reachable from $`X`$ such that every route from $`X`$ to $`Y`$ has length at least $`k(k-1)m^2\\ge n^2/8`$; hence no bound $`Cn^e`$ with $`e\\lt 2`$ holds on these paths.\n\n**Corollary.** For each fixed $`k\\ge2`$, the least natural $`d`$ such that some constant $`C`$ bounds by $`Cn^d`$ the length of a shortest route between any reachable pair of $`k`$-PVCs of any tree with $`n`$ vertices exists and is $`2`$, $`3`$ or $`4`$.\n\nReachability is a hypothesis: the characterization of reachable pairs in Hoang's paper is neither used nor proved. A companion note of the same authors, with its own Lean project, proves the bound $`18n^3`$ for every $`k\\ge2`$ and cubic lower bounds for every $`k\\ge3`$; from it the note concludes that the number of the corollary is $`3`$ for every fixed $`k\\ge3`$ and that the second sentence of Hoang's Section 6, on $`O(n^2)`$ slides, is answered in the negative.\n\n## How the proof works\n\n- **Covers of a rooted tree.** Root the tree. A set is a cover exactly when it covers every child subtree and, if the root is empty, the longest empty downward paths from the roots of the children have lengths that fit: each at most $`k-2`$ and any two together at most $`k-2`$. With the root occupied, the children can be reconfigured independently.\n- **Needs and canonical states.** A recursion over the children defines two numbers for every rooted subtree $`t`$: $`\\tau(t)`$, which bounds the empty downward path at its root in a canonical state, and the need of $`t`$, the sum of the needs of the children plus the number $`d`$ of children, taken in decreasing order of $`\\tau`$, that must be skipped before $`\\tau`$ fits on the rest. A fixed filling order of the children turns every number $`q`$ of tokens with $`\\mathrm{need}(t)\\le q\\le|t|`$ into a canonical cover $`K_q(t)`$ with $`q`$ tokens.\n- **Moves between canonical states.** A token is inserted into or removed from a canonical state at the root in at most $`|t|`$ slides, and a state whose children are canonical with a wrong but free vector is normalized by single exchanges of one token between two children, in at most $`|t|^2`$ slides. Moving the root along one edge costs at most $`2|t|^2`$ slides, and along a path at most $`2|t|^3`$.\n- **States in which every vertex can be vacated.** Such a state has at least the need of every subtree. Some token $`r`$ can stay in place while every other vertex is vacated; rooting at $`r`$, making the children canonical by induction, normalizing and moving the root back gives at most $`3|t|^4`$ slides to $`K_q(t)`$, because $`3s^4-3(s-1)^4-s^2-2s^3=(s-1)(10s^2-9s+3)\\ge0`$.\n- **Assembly.** If every vertex can be vacated, $`X`$ and $`Y`$ meet at $`K_q(t)`$ within $`6n^4`$ slides. Otherwise a vertex stays occupied on every route, and induction over the branches at it gives $`\\sum6|c|^4\\le6(n-1)^4`$.\n\nFor an example with $`k=3`$, take the tree with a vertex $`v`$, two leaves $`\\ell_1,\\ell_2`$ at $`v`$ and a path $`v\\,u\\,u'`$, rooted at $`v`$. The branch at $`u`$ has $`\\tau=2`$, the leaves have $`\\tau=1`$, no two of these values sum to at most $`1`$, so $`d=2`$ and the need of the tree is $`2`$. The filling order is $`u,\\ell_1,\\ell_2,u`$, and the canonical states are $`\\{v,u\\}`$, $`\\{v,u,\\ell_1\\}`$, $`\\{v,u,\\ell_1,\\ell_2\\}`$ and all five vertices. The cover $`\\{v,\\ell_1\\}`$ is normalized to $`\\{v,u\\}`$ by the two slides $`v\\to u`$ and $`\\ell_1\\to v`$.\n\n## Formal verification\n\nLean proves Theorem 1 for every finite tree, in the explicit form with $`6n^4`$ and in the form with a constant and an exponent chosen before $`k`$ and the tree, the lower bound of Theorem 2 on Mathlib's path graph with the statement that no exponent below $`2`$ works, the corollary, and every numbered lemma and proposition of the note. Cited from the literature, outside Lean: Theorems 1.1 and 1.2 of Hoang, with his reachability algorithm, the route length $`8n^2\\,3^{\\lceil n/2\\rceil}`$ and his characterization of reachable pairs by the rigid tokens; what the proof takes from his paper (the rigid tokens, the slide test of his Lemma 2.1, Sections 2.4, 3.2 and 4.1 to 4.4, and his attribution of the procedure of Section 4.4 to Demaine et al.); Theorem 2 and Section 3.4 of Demaine et al.; the distance formula on paths of Hoang, Suzuki and Yagita; the routes of Hoang (2023) on caterpillars; the bound $`3n^2`$ on spiders of an earlier note of the same authors; and the two companion notes, each with its own Lean project, on the bound $`18n^3`$ with cubic lower bounds and on a program that decides reachability and returns such routes. Reading of the source: that Hoang does not claim that his algorithm must use exponentially many slides; that Theorem 2 is the count of Hoang, Suzuki and Yagita for one explicit pair; that Theorem 1 does not contain the bound on spiders; and how the lemmas of the note relate to the sections of Hoang's paper named above. Argued in the note: that the number of the corollary is $`2`$ for $`k=2`$, from the bounds of Demaine et al.; and, with the companion note, that it is $`3`$ for every fixed $`k\\ge3`$ and that the second sentence of Hoang's Section 6 is answered in the negative. The proof claims no running time.\n\n[At most 6n⁴ slides on every tree](lean/TreePathCovers/Main.lean#L354 \"TreePathCovers.mainExplicit\") · [A polynomial bound with one constant and exponent](lean/TreePathCovers/Main.lean#L352 \"TreePathCovers.main\") · [The least exponent is 2, 3 or 4](lean/TreePathCovers/Fixed.lean#L45 \"TreePathCovers.least_exponent\")\n\n[Guide](GUIDE.pdf) · [Research note](tree-path-covers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TreePathCovers`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7427,
+  "readme_lines": 43,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A polynomial number of slides for k-path vertex covers of trees",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 17
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 27
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 35
+    }
+  ],
+  "sections": {
+    "A polynomial number of slides for k-path vertex covers of trees": {
+      "level": 1,
+      "line": 1,
+      "chars": 7359,
+      "text": "We settle the case of D. A. Hoang's first question in which only the length of the routes is asked: between any two reachable $`k`$-path vertex covers of a tree with $`n`$ vertices there is a route of at most $`6n^4`$ token slides, for every $`k\\ge2`$, with one constant and one exponent for all $`k`$. Hoang asks in Section 6 of his paper: \"It remains open whether TS-sequences of polynomial length between reachable $`k`$-PVCs of trees can be found in polynomial time for every fixed $`k\\geq 3`$.\" Our theorem gives the existence of such routes and no algorithm or running time; the problem comes from a list of open problems drawn from the research literature. [Source paper, §6](https://arxiv.org/abs/2610.31261v1)\n\n## Result\n\nLet $`k\\ge2`$. A $`k`$-path vertex cover ($`k`$-PVC) of a graph is a set of vertices that meets every path on $`k`$ vertices; its vertices carry tokens. A slide replaces a $`k`$-PVC $`S`$ by a $`k`$-PVC $`S-u+v`$ along an edge $`uv`$ with $`u\\in S`$, $`v\\notin S`$. A route (a TS-sequence) is a sequence of $`k`$-PVCs in which consecutive members differ by a slide, and $`Y`$ is reachable from $`X`$ if a route leads from $`X`$ to $`Y`$.\n\n**Theorem 1.** Let $`k\\ge2`$, let $`T`$ be a tree with $`n`$ vertices, and let $`X,Y`$ be $`k`$-PVCs of $`T`$ with $`Y`$ reachable from $`X`$. Then a route from $`X`$ to $`Y`$ of length at most $`6n^4`$ exists.\n\n**Theorem 2.** Let $`k\\ge2`$, $`m\\ge1`$ and $`n=2mk`$. The path with $`n`$ vertices has $`k`$-PVCs $`X,Y`$ with $`Y`$ reachable from $`X`$ such that every route from $`X`$ to $`Y`$ has length at least $`k(k-1)m^2\\ge n^2/8`$; hence no bound $`Cn^e`$ with $`e\\lt 2`$ holds on these paths.\n\n**Corollary.** For each fixed $`k\\ge2`$, the least natural $`d`$ such that some constant $`C`$ bounds by $`Cn^d`$ the length of a shortest route between any reachable pair of $`k`$-PVCs of any tree with $`n`$ vertices exists and is $`2`$, $`3`$ or $`4`$.\n\nReachability is a hypothesis: the characterization of reachable pairs in Hoang's paper is neither used nor proved. A companion note of the same authors, with its own Lean project, proves the bound $`18n^3`$ for every $`k\\ge2`$ and cubic lower bounds for every $`k\\ge3`$; from it the note concludes that the number of the corollary is $`3`$ for every fixed $`k\\ge3`$ and that the second sentence of Hoang's Section 6, on $`O(n^2)`$ slides, is answered in the negative.\n\n## How the proof works\n\n- **Covers of a rooted tree.** Root the tree. A set is a cover exactly when it covers every child subtree and, if the root is empty, the longest empty downward paths from the roots of the children have lengths that fit: each at most $`k-2`$ and any two together at most $`k-2`$. With the root occupied, the children can be reconfigured independently.\n- **Needs and canonical states.** A recursion over the children defines two numbers for every rooted subtree $`t`$: $`\\tau(t)`$, which bounds the empty downward path at its root in a canonical state, and the need of $`t`$, the sum of the needs of the children plus the number $`d`$ of children, taken in decreasing order of $`\\tau`$, that must be skipped before $`\\tau`$ fits on the rest. A fixed filling order of the children turns every number $`q`$ of tokens with $`\\mathrm{need}(t)\\le q\\le|t|`$ into a canonical cover $`K_q(t)`$ with $`q`$ tokens.\n- **Moves between canonical states.** A token is inserted into or removed from a canonical state at the root in at most $`|t|`$ slides, and a state whose children are canonical with a wrong but free vector is normalized by single exchanges of one token between two children, in at most $`|t|^2`$ slides. Moving the root along one edge costs at most $`2|t|^2`$ slides, and along a path at most $`2|t|^3`$.\n- **States in which every vertex can be vacated.** Such a state has at least the need of every subtree. Some token $`r`$ can stay in place while every other vertex is vacated; rooting at $`r`$, making the children canonical by induction, normalizing and moving the root back gives at most $`3|t|^4`$ slides to $`K_q(t)`$, because $`3s^4-3(s-1)^4-s^2-2s^3=(s-1)(10s^2-9s+3)\\ge0`$.\n- **Assembly.** If every vertex can be vacated, $`X`$ and $`Y`$ meet at $`K_q(t)`$ within $`6n^4`$ slides. Otherwise a vertex stays occupied on every route, and induction over the branches at it gives $`\\sum6|c|^4\\le6(n-1)^4`$.\n\nFor an example with $`k=3`$, take the tree with a vertex $`v`$, two leaves $`\\ell_1,\\ell_2`$ at $`v`$ and a path $`v\\,u\\,u'`$, rooted at $`v`$. The branch at $`u`$ has $`\\tau=2`$, the leaves have $`\\tau=1`$, no two of these values sum to at most $`1`$, so $`d=2`$ and the need of the tree is $`2`$. The filling order is $`u,\\ell_1,\\ell_2,u`$, and the canonical states are $`\\{v,u\\}`$, $`\\{v,u,\\ell_1\\}`$, $`\\{v,u,\\ell_1,\\ell_2\\}`$ and all five vertices. The cover $`\\{v,\\ell_1\\}`$ is normalized to $`\\{v,u\\}`$ by the two slides $`v\\to u`$ and $`\\ell_1\\to v`$.\n\n## Formal verification\n\nLean proves Theorem 1 for every finite tree, in the explicit form with $`6n^4`$ and in the form with a constant and an exponent chosen before $`k`$ and the tree, the lower bound of Theorem 2 on Mathlib's path graph with the statement that no exponent below $`2`$ works, the corollary, and every numbered lemma and proposition of the note. Cited from the literature, outside Lean: Theorems 1.1 and 1.2 of Hoang, with his reachability algorithm, the route length $`8n^2\\,3^{\\lceil n/2\\rceil}`$ and his characterization of reachable pairs by the rigid tokens; what the proof takes from his paper (the rigid tokens, the slide test of his Lemma 2.1, Sections 2.4, 3.2 and 4.1 to 4.4, and his attribution of the procedure of Section 4.4 to Demaine et al.); Theorem 2 and Section 3.4 of Demaine et al.; the distance formula on paths of Hoang, Suzuki and Yagita; the routes of Hoang (2023) on caterpillars; the bound $`3n^2`$ on spiders of an earlier note of the same authors; and the two companion notes, each with its own Lean project, on the bound $`18n^3`$ with cubic lower bounds and on a program that decides reachability and returns such routes. Reading of the source: that Hoang does not claim that his algorithm must use exponentially many slides; that Theorem 2 is the count of Hoang, Suzuki and Yagita for one explicit pair; that Theorem 1 does not contain the bound on spiders; and how the lemmas of the note relate to the sections of Hoang's paper named above. Argued in the note: that the number of the corollary is $`2`$ for $`k=2`$, from the bounds of Demaine et al.; and, with the companion note, that it is $`3`$ for every fixed $`k\\ge3`$ and that the second sentence of Hoang's Section 6 is answered in the negative. The proof claims no running time.\n\n[At most 6n⁴ slides on every tree](lean/TreePathCovers/Main.lean#L354 \"TreePathCovers.mainExplicit\") · [A polynomial bound with one constant and exponent](lean/TreePathCovers/Main.lean#L352 \"TreePathCovers.main\") · [The least exponent is 2, 3 or 4](lean/TreePathCovers/Fixed.lean#L45 \"TreePathCovers.least_exponent\")\n\n[Guide](GUIDE.pdf) · [Research note](tree-path-covers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TreePathCovers`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1662,
+      "text": "Let $`k\\ge2`$. A $`k`$-path vertex cover ($`k`$-PVC) of a graph is a set of vertices that meets every path on $`k`$ vertices; its vertices carry tokens. A slide replaces a $`k`$-PVC $`S`$ by a $`k`$-PVC $`S-u+v`$ along an edge $`uv`$ with $`u\\in S`$, $`v\\notin S`$. A route (a TS-sequence) is a sequence of $`k`$-PVCs in which consecutive members differ by a slide, and $`Y`$ is reachable from $`X`$ if a route leads from $`X`$ to $`Y`$.\n\n**Theorem 1.** Let $`k\\ge2`$, let $`T`$ be a tree with $`n`$ vertices, and let $`X,Y`$ be $`k`$-PVCs of $`T`$ with $`Y`$ reachable from $`X`$. Then a route from $`X`$ to $`Y`$ of length at most $`6n^4`$ exists.\n\n**Theorem 2.** Let $`k\\ge2`$, $`m\\ge1`$ and $`n=2mk`$. The path with $`n`$ vertices has $`k`$-PVCs $`X,Y`$ with $`Y`$ reachable from $`X`$ such that every route from $`X`$ to $`Y`$ has length at least $`k(k-1)m^2\\ge n^2/8`$; hence no bound $`Cn^e`$ with $`e\\lt 2`$ holds on these paths.\n\n**Corollary.** For each fixed $`k\\ge2`$, the least natural $`d`$ such that some constant $`C`$ bounds by $`Cn^d`$ the length of a shortest route between any reachable pair of $`k`$-PVCs of any tree with $`n`$ vertices exists and is $`2`$, $`3`$ or $`4`$.\n\nReachability is a hypothesis: the characterization of reachable pairs in Hoang's paper is neither used nor proved. A companion note of the same authors, with its own Lean project, proves the bound $`18n^3`$ for every $`k\\ge2`$ and cubic lower bounds for every $`k\\ge3`$; from it the note concludes that the number of the corollary is $`3`$ for every fixed $`k\\ge3`$ and that the second sentence of Hoang's Section 6, on $`O(n^2)`$ slides, is answered in the negative."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 17,
+      "chars": 2476,
+      "text": "- **Covers of a rooted tree.** Root the tree. A set is a cover exactly when it covers every child subtree and, if the root is empty, the longest empty downward paths from the roots of the children have lengths that fit: each at most $`k-2`$ and any two together at most $`k-2`$. With the root occupied, the children can be reconfigured independently.\n- **Needs and canonical states.** A recursion over the children defines two numbers for every rooted subtree $`t`$: $`\\tau(t)`$, which bounds the empty downward path at its root in a canonical state, and the need of $`t`$, the sum of the needs of the children plus the number $`d`$ of children, taken in decreasing order of $`\\tau`$, that must be skipped before $`\\tau`$ fits on the rest. A fixed filling order of the children turns every number $`q`$ of tokens with $`\\mathrm{need}(t)\\le q\\le|t|`$ into a canonical cover $`K_q(t)`$ with $`q`$ tokens.\n- **Moves between canonical states.** A token is inserted into or removed from a canonical state at the root in at most $`|t|`$ slides, and a state whose children are canonical with a wrong but free vector is normalized by single exchanges of one token between two children, in at most $`|t|^2`$ slides. Moving the root along one edge costs at most $`2|t|^2`$ slides, and along a path at most $`2|t|^3`$.\n- **States in which every vertex can be vacated.** Such a state has at least the need of every subtree. Some token $`r`$ can stay in place while every other vertex is vacated; rooting at $`r`$, making the children canonical by induction, normalizing and moving the root back gives at most $`3|t|^4`$ slides to $`K_q(t)`$, because $`3s^4-3(s-1)^4-s^2-2s^3=(s-1)(10s^2-9s+3)\\ge0`$.\n- **Assembly.** If every vertex can be vacated, $`X`$ and $`Y`$ meet at $`K_q(t)`$ within $`6n^4`$ slides. Otherwise a vertex stays occupied on every route, and induction over the branches at it gives $`\\sum6|c|^4\\le6(n-1)^4`$.\n\nFor an example with $`k=3`$, take the tree with a vertex $`v`$, two leaves $`\\ell_1,\\ell_2`$ at $`v`$ and a path $`v\\,u\\,u'`$, rooted at $`v`$. The branch at $`u`$ has $`\\tau=2`$, the leaves have $`\\tau=1`$, no two of these values sum to at most $`1`$, so $`d=2`$ and the need of the tree is $`2`$. The filling order is $`u,\\ell_1,\\ell_2,u`$, and the canonical states are $`\\{v,u\\}`$, $`\\{v,u,\\ell_1\\}`$, $`\\{v,u,\\ell_1,\\ell_2\\}`$ and all five vertices. The cover $`\\{v,\\ell_1\\}`$ is normalized to $`\\{v,u\\}`$ by the two slides $`v\\to u`$ and $`\\ell_1\\to v`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 27,
+      "chars": 2203,
+      "text": "Lean proves Theorem 1 for every finite tree, in the explicit form with $`6n^4`$ and in the form with a constant and an exponent chosen before $`k`$ and the tree, the lower bound of Theorem 2 on Mathlib's path graph with the statement that no exponent below $`2`$ works, the corollary, and every numbered lemma and proposition of the note. Cited from the literature, outside Lean: Theorems 1.1 and 1.2 of Hoang, with his reachability algorithm, the route length $`8n^2\\,3^{\\lceil n/2\\rceil}`$ and his characterization of reachable pairs by the rigid tokens; what the proof takes from his paper (the rigid tokens, the slide test of his Lemma 2.1, Sections 2.4, 3.2 and 4.1 to 4.4, and his attribution of the procedure of Section 4.4 to Demaine et al.); Theorem 2 and Section 3.4 of Demaine et al.; the distance formula on paths of Hoang, Suzuki and Yagita; the routes of Hoang (2023) on caterpillars; the bound $`3n^2`$ on spiders of an earlier note of the same authors; and the two companion notes, each with its own Lean project, on the bound $`18n^3`$ with cubic lower bounds and on a program that decides reachability and returns such routes. Reading of the source: that Hoang does not claim that his algorithm must use exponentially many slides; that Theorem 2 is the count of Hoang, Suzuki and Yagita for one explicit pair; that Theorem 1 does not contain the bound on spiders; and how the lemmas of the note relate to the sections of Hoang's paper named above. Argued in the note: that the number of the corollary is $`2`$ for $`k=2`$, from the bounds of Demaine et al.; and, with the companion note, that it is $`3`$ for every fixed $`k\\ge3`$ and that the second sentence of Hoang's Section 6 is answered in the negative. The proof claims no running time.\n\n[At most 6n⁴ slides on every tree](lean/TreePathCovers/Main.lean#L354 \"TreePathCovers.mainExplicit\") · [A polynomial bound with one constant and exponent](lean/TreePathCovers/Main.lean#L352 \"TreePathCovers.main\") · [The least exponent is 2, 3 or 4](lean/TreePathCovers/Fixed.lean#L45 \"TreePathCovers.least_exponent\")\n\n[Guide](GUIDE.pdf) · [Research note](tree-path-covers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 35,
+      "chars": 223,
+      "text": "The default Lake target is `TreePathCovers`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §6",
+      "target": "https://arxiv.org/abs/2610.31261v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "At most 6n⁴ slides on every tree",
+      "target": "lean/TreePathCovers/Main.lean#L354",
+      "kind": "declaration",
+      "line": 31
+    },
+    {
+      "text": "A polynomial bound with one constant and exponent",
+      "target": "lean/TreePathCovers/Main.lean#L352",
+      "kind": "declaration",
+      "line": 31
+    },
+    {
+      "text": "The least exponent is 2, 3 or 4",
+      "target": "lean/TreePathCovers/Fixed.lean#L45",
+      "kind": "declaration",
+      "line": 31
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 33
+    },
+    {
+      "text": "Research note",
+      "target": "tree-path-covers.pdf",
+      "kind": "pdf",
+      "line": 33
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 33
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 33
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "At most 6n⁴ slides on every tree",
+      "path": "lean/TreePathCovers/Main.lean",
+      "repo_path": "problems/tree-path-covers/lean/TreePathCovers/Main.lean",
+      "line": 354,
+      "symbol": "TreePathCovers.mainExplicit",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "A polynomial bound with one constant and exponent",
+      "path": "lean/TreePathCovers/Main.lean",
+      "repo_path": "problems/tree-path-covers/lean/TreePathCovers/Main.lean",
+      "line": 352,
+      "symbol": "TreePathCovers.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The least exponent is 2, 3 or 4",
+      "path": "lean/TreePathCovers/Fixed.lean",
+      "repo_path": "problems/tree-path-covers/lean/TreePathCovers/Fixed.lean",
+      "line": 45,
+      "symbol": "TreePathCovers.least_exponent",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2610.31261v1",
+        "base": "2610.31261",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2610.31261v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case of D. A. Hoang's first question in which only the length of the routes is asked: between any two reachable $`k`$-path vertex covers of a tree with $`n`$ vertices there is a route of at most $`6n^4`$ token slides, for every $`k\\ge2`$, with one constant and one exponent for all $`k`$.",
+      "line": 3,
+      "triggers": [
+        "first",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature, outside Lean: Theorems 1.1 and 1.2 of Hoang, with his reachability algorithm, the route length $`8n^2\\,3^{\\lceil n/2\\rceil}`$ and his characterization of reachable pairs by the rigid tokens; what the proof takes from his paper (the rigid tokens, the slide test of his Lemma 2.1, Sections 2.4, 3.2 and 4.1 to 4.4, and his attribution of the procedure of Section 4.4 to Demaine et al.); Theorem 2 and Section 3.4 of Demaine et al.; the distance formula on paths of Hoang, Suzuki and Yagita; the routes of Hoang (2023) on caterpillars; the bound $`3n^2`$ on spiders of an earlier note of the same authors; and the two companion notes, each with its own Lean project, on the bound $`18n^3`$ with cubic lower bounds and on a program that decides reachability and returns such routes.",
+      "line": 29,
+      "triggers": [
+        "outside Lean",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from the literature, outside Lean: Theorems 1.1 and 1.2 of Hoang, with his reachability algorithm, the route length $`8n^2\\,3^{\\lceil n/2\\rceil}`$ and his characterization of reachable pairs by the rigid tokens; what the proof takes from his paper (the rigid tokens, the slide test of his Lemma 2.1, Sections 2.4, 3.2 and 4.1 to 4.4, and his attribution of the procedure of Section 4.4 to Demaine et al.); Theorem 2 and Section 3.4 of Demaine et al.; the distance formula on paths of Hoang, Suzuki and Yagita; the routes of Hoang (2023) on caterpillars; the bound $`3n^2`$ on spiders of an earlier note of the same authors; and the two companion notes, each with its own Lean project, on the bound $`18n^3`$ with cubic lower bounds and on a program that decides reachability and returns such routes.",
+      "line": 29
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/tree-path-covers/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/tree-path-covers/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/tree-path-covers/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/tree-path-covers/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TreePathCovers",
+        "default_targets": [
+          "TreePathCovers"
+        ],
+        "lean_libs": [
+          "TreePathCovers"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "TreePathCovers"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 13,
+    "lean_lines": 4029,
+    "lean_bytes": 171144,
+    "statement_files": 11,
+    "statement_file_paths": [
+      "problems/tree-path-covers/lean/TreePathCovers/Basic.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Fixed.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Invariant.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Line.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Lower.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Main.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Packed.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Reroot.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Rooted.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Sanity.lean",
+      "problems/tree-path-covers/lean/TreePathCovers/Static.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7263,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2610.31261v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "TreePathCovers.mainExplicit",
+        "description": "At most 6n⁴ slides on every tree",
+        "path": "lean/TreePathCovers/Main.lean#L354",
+        "repo_path": "problems/tree-path-covers/lean/TreePathCovers/Main.lean",
+        "line": 354,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TreePathCovers.main",
+        "description": "A polynomial bound with one constant and exponent",
+        "path": "lean/TreePathCovers/Main.lean#L352",
+        "repo_path": "problems/tree-path-covers/lean/TreePathCovers/Main.lean",
+        "line": 352,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TreePathCovers.least_exponent",
+        "description": "The least exponent is 2, 3 or 4",
+        "path": "lean/TreePathCovers/Fixed.lean#L45",
+        "repo_path": "problems/tree-path-covers/lean/TreePathCovers/Fixed.lean",
+        "line": 45,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/tree-path-covers/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Can reachability between $`k`$-path vertex covers on trees be decided in linear time for every fixed $`k\\ge3`$?"
+    ],
+    "open_sources": [
+      "problems/tree-path-covers/tree-path-covers.pdf#page=6"
+    ],
+    "question_source": "problems/tree-path-covers/README.md",
+    "idea_source": "problems/tree-path-covers/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Suzuki",
+        "label": "Earlier result on paths",
+        "url": "https://arxiv.org/abs/1911.03026v2"
+      },
+      {
+        "author": "D. A. Hoang",
+        "label": "Polynomial route lengths · §6",
+        "url": "https://arxiv.org/abs/2610.31261v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "path-cover-route-search",
+        "b": "tree-path-covers",
+        "other": "path-cover-route-search",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "spider-path-covers",
+        "b": "tree-path-covers",
+        "other": "spider-path-covers",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "tree-path-covers",
+        "b": "tree-slides-not-quadratic",
+        "other": "tree-slides-not-quadratic",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "exact-detours",
+        "b": "tree-path-covers",
+        "other": "exact-detours",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

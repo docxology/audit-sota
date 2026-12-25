@@ -1,0 +1,2632 @@
+{
+  "id": "binary-rota-basis-ranks-four-five",
+  "title": "Rota's basis conjecture for binary matroids and a reduction in rank five",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "For every frame of four bases of $`\\mathbb F_2^5`$ containing a full flat, the rows can be arranged so that the column normals are independent. Two conditions on the occupancy of codimension-two flats suffice to settle the remaining frames and hence the binary rank-five case.",
+  "date": "2026-12-23",
+  "catalogue_release": {
+    "date": "2026-12-23",
+    "label": "23 December 2026",
+    "count": 18
+  },
+  "site_url": "https://sotaresearch.org/research/binary-rota-basis-ranks-four-five/",
+  "paths": {
+    "readme": "problems/binary-rota-basis-ranks-four-five/README.md",
+    "research_pdf": "problems/binary-rota-basis-ranks-four-five/binary-rota-basis-ranks-four-five.pdf",
+    "guide_pdf": "problems/binary-rota-basis-ranks-four-five/GUIDE.pdf",
+    "lean_dir": "problems/binary-rota-basis-ranks-four-five/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/binary-rota-basis-ranks-four-five/README.md",
+      "exists": true,
+      "bytes": 24944,
+      "sha256": "18daf7103ed120870898094ea9d0585fb03de9c0599ff8a6b52cdd5f963e68bc",
+      "git_blob_sha": "c427e0b4f5cff6534ea12d58ad3f801c719b8eaa"
+    },
+    "research_pdf": {
+      "path": "problems/binary-rota-basis-ranks-four-five/binary-rota-basis-ranks-four-five.pdf",
+      "exists": true,
+      "bytes": 423408,
+      "sha256": "326be8ab7ccfbd47ae50360b764d8bac134af75a3588a9fd8f7579a7cada5872",
+      "git_blob_sha": "068389d1eefbe6813eb2cc9501f85709a024accc"
+    },
+    "guide_pdf": {
+      "path": "problems/binary-rota-basis-ranks-four-five/GUIDE.pdf",
+      "exists": true,
+      "bytes": 99072,
+      "sha256": "2310f92e430f5cb8b9aef4d15078d46c5285736ad14de9a23d377974c623a8aa",
+      "git_blob_sha": "675dcf586d3c06883f56a49d8dc82411cda88f42"
+    },
+    "lean_dir": {
+      "path": "problems/binary-rota-basis-ranks-four-five/lean",
+      "exists": true,
+      "entries": 111
+    }
+  },
+  "readme_text": "# Rota's basis conjecture over the field with two elements: binary matroids, ranks up to four, and a reduction of rank five\n\nRota's basis conjecture (G.-C. Rota, 1989; R. Huang and G.-C. Rota, Discrete Math. 128 (1994) 225-236, Conjecture 4) reads, in the form of T. Y. Chow (SIAM J. Discrete Math. 23 (2009) 369-371, Conjecture 1): \"Let M be a matroid of rank n on n² elements that is a disjoint union of n bases B1, B2, ..., Bn. Then there exists an n × n grid G containing each element of M exactly once, such that for every i the elements of Bi appear in the ith row of G and such that every column of G is a basis of M.\" We prove in Lean the case of binary matroids of rank at most four, prove that the case of all binary matroids is equivalent to the vector form over $`\\mathbb F_2`$ in every dimension $`n\\ge5`$, and reduce binary rank five to two statements on the occupancy of codimension-two flats of a frame of four bases of $`\\mathbb F_2^5`$. The proof runs through column normals: $`n`$ bases of $`\\mathbb F_2^{n+1}`$ placed so that the hyperplanes of the $`n+1`$ columns have independent normals accept every last basis. Seven further theorems are obstructions: they show where three splittings of the rank-five step into two blocks of columns, the characteristic-two parity of the marked cofactor sum, Chow's width two, a lifting of the occupancy of flats, and the Hall and Rado conditions at a fixed coordinate map fall short. Ranks three and four were settled earlier for all matroids (W. Chan, 1995; M. Cheung, 2012; M. Kirchweger, M. Scheucher and S. Szeider, SAT 2022); here the binary case of these ranks has a proof checked by the Lean kernel. Binary rank five is claimed by T. Correia (Zenodo 10.5281/zenodo.24865975, 2026) and A. Uyar (Zenodo 10.5281/zenodo.25128724, 2026). We also prove that every frame of $`n\\ge5`$ bases of $`\\mathbb F_2^{n+1}`$ has an admissible occupied flat, and that the coupling law at such a flat (an invertible $`g`$ with two rows vanishing on the flat and zeros on the diagonal of a placement with independent columns) fails for every $`n\\ge4`$: admissibility is Hall's condition checked row by row, while a column needs Rado's condition on all sets of rows.\n\n## Our contribution\n\nTen theorems proved here, numbered as in the note:\n\n- Coordinate criterion (Proposition 3): the column normals of a placement of $`n`$ bases of $`\\mathbb F_2^{n+1}`$ are independent iff every column is independent and an invertible $`g`$ puts zeros on the diagonal of every row, iff no nonzero vector lies in the spans of all columns; the normal determinant splits along a flat (`linearIndependent_columnNormal_iff_coord`, `linearIndependent_columnNormal_iff`, `det_columnNormal_flat_general`).\n- $`R_2'(3)`$ (Theorem 4): every frame of three bases of $`\\mathbb F_2^4`$ has a placement with independent normals (`r2'_three`).\n- Light and admissible flats (Proposition 5): a pivot law in every dimension, light flats, and an admissible occupied flat in every frame of four bases of $`\\mathbb F_2^5`$ (`pivotN`, `exists_light`, `exists_admissible_flat`).\n- Rank-five reduction (Theorem 6): a frame with a full flat has a good placement; $`R_2'(4)`$, hence binary rank five, follows from the frames without a full flat, and these from `DoublyOccupiedStatement` and `SinglyOccupiedStatement` (`fullPXq_full`, `r2'_four_of_noFullFlat`, `vectorStatementAt_five_of_occupancy`).\n- Column laws (Proposition 7): Rado's condition for a column, the column law over any field, the weight-three criterion, the transvected pivot law, good placements of the frames Ψ and Ψ' (`columnRado`, `cons_single_indep_iff_restrict`, `twoZero_placement_iff`, `transvectCoord_all_one_iff`, `psiD_columnNormal_indep`, `jlaw_psi_good`).\n- Cofactor sums (Theorem 8(a)): the marked cofactor sum vanishes over $`\\mathbb F_2`$ in every even dimension $`\\ge4`$ for every tuple of marks, although good placements respecting the marks exist (`cofactorSum_blind`).\n- Obstruction frames (Theorem 8(c)-(g)): three splittings into two blocks of columns fail, no law lifts the occupancy of flats, and on the cycle frame RF the Hall and Rado conditions at g = 1 hold with no placement (`xiFrame_not_xpart`, `derYPhi_not_yStep`, `fullPX_phiAF_col_dep`, `jlaw_lift_no`, `cycleFrame_local_not_sufficient`).\n- Zero transversals and the pivot row (Proposition 7(i), (j), Theorem 8(g)): a vector held by s rows needs s zero coordinates under g; an independent row of weight-three vectors has at most two zero transversals; on RF the coordinate map of row 1, not that of row 0, gives a good placement (`card_le_card_zeros_of_placement`, `zeroTransversal_at_most_two`, `cycleFrame_pivot_choice`).\n- Admissible flats in every dimension (Proposition 5(e)): for $`3\\le m<N`$ every family of $`m`$ bases of $`\\mathbb F_2^N`$ has an admissible occupied flat, by counting ones functionals against the coordinate forms of one pivot row, with no case analysis; so every frame of $`n\\ge5`$ bases of $`\\mathbb F_2^{n+1}`$ has one (`admissibleOccupied_of_lt`, `admissibleOccupied_of_five_le`).\n- The coupling law fails (Lemma 9, Theorem 10): for every $`n\\ge4`$ the frame of the standard basis $`e`$ and $`n-1`$ copies of the basis $`B=\\tau e`$, $`\\tau v=v+(\\sum_{s\\notin\\{o,a,b\\}}v_s)(e_a+e_b)`$, has an admissible flat $`F_{ab}(e)`$ occupied by $`B_o=e_o`$ at which no invertible $`g`$ with two rows vanishing on the flat has a placement with zeros on the diagonal and independent columns: in an independent column equal rows take distinct vectors, and each coordinate form at $`a`$ or at $`b`$ vanishes on only two vectors of $`B`$ (`card_le_card_of_column`, `repeatedBasisFrame_no_coupling`, `not_couplingStatementAt`, `not_couplingStatement`).\n\nProved again, with credit: the binary case of ranks three and four, settled for all matroids by W. Chan (1995), M. Cheung (2012) and M. Kirchweger, M. Scheucher and S. Szeider (SAT 2022, LIPIcs 236); the passage between binary matroids and the vector form (Theorem 1), the standard reading of the binary case; Theorem 2, the conclusion of Theorem A of E. Ercan (arXiv:2612.11136v1); $`R_2'(2)`$, which follows from the online form in dimension three over $`\\mathbb F_2`$ (G. P. Bollen and J. Draisma, J. Algebraic Combin. 41 (2015), Remark 4.1); Chow's counterexample to his $`C(2)`$ at rank three, with a parity certificate. Binary rank five is claimed by T. Correia (Zenodo 10.5281/zenodo.24865975, 2026, the online form over $`\\mathbb F_2^5`$, which gives $`R_2'(4)`$) and by A. Uyar (Zenodo 10.5281/zenodo.25128724, 2026, every matroid of rank five); Theorem 6 is a reduction independent of both.\n\n## Result\n\nNotation: a frame is a family of $`n`$ bases $`A_0,\\dots,A_{n-1}`$ of $`\\mathbb F_2^{n+1}`$; a placement is a family of permutations $`\\sigma_i`$, column $`c`$ holding $`A_i(\\sigma_i c)`$; the normal $`h_c`$ of column $`c`$ has coordinates $`\\det(\\text{column }c, e_j)`$; $`R_2'(n)`$ says that every frame has a placement with linearly independent normals.\n\n**Theorem 1 (bridge).** Rota's basis conjecture holds for all binary matroids iff its vector form holds in every dimension: any $`n`$ bases of $`\\mathbb F_2^n`$, as rows of an $`n\\times n`$ array, can be permuted inside their rows so that every column is a basis.\n\n**Theorem 2 (last basis).** If the normals of a placement are independent, every basis $`b`$ of $`\\mathbb F_2^{n+1}`$ has a permutation $`\\tau`$ with column $`c`$ and $`b_{\\tau(c)}`$ a basis for every $`c`$; hence $`R_2'(n)`$ implies the vector form in dimension $`n+1`$.\n\n**Proposition 3 (criteria).** The normals are independent iff every column is independent and some invertible $`g`$ has $`(gA_i(\\sigma_i c))_c=0`$; iff every column is independent and no nonzero vector lies in the spans of all columns. The property survives invertible changes of coordinates and reordering of rows, and the normal determinant splits along a flat (block law).\n\n**Theorem 4 (ranks at most four).** $`R_2'(2)`$ and $`R_2'(3)`$ hold; the vector form holds in every dimension $`n\\le4`$; it holds in every dimension iff it holds in every dimension $`n\\ge5`$.\n\n**Proposition 5 (light and admissible flats).** For bases of $`\\mathbb F_2^N`$: a pivot law in every dimension, a light flat for odd $`N\\ge4`$ and two rows and for $`N\\ge3`$ and three rows, and every frame of four bases of $`\\mathbb F_2^5`$ is admissible occupied; for $`3\\le m<N`$ every family of $`m`$ bases of $`\\mathbb F_2^N`$ is admissible occupied, in particular every frame of $`n\\ge3`$ bases of $`\\mathbb F_2^{n+1}`$.\n\n**Theorem 6 (rank five, the reduction).** A frame of four bases of $`\\mathbb F_2^5`$ with a full flat (a subspace of dimension three holding three vectors of three rows and two of the fourth) has a good placement; if every frame without a full flat has one, then $`R_2'(4)`$ and the vector form in dimension five hold; and that hypothesis follows from the two hypotheses `DoublyOccupiedStatement` and `SinglyOccupiedStatement` on the occupancy of the flats $`F_{ab}(A_{i_0})`$.\n\n**Proposition 7 (column laws).** The column form of Rado's condition at rank three (any field), the class criteria of a column modulo a flat of dimension three, the column law: $`(e_d,x)`$ is independent iff the restrictions of $`x`$ off $`\\{c,d\\}`$ are, iff $`x`$ is independent and $`e_d\\notin\\mathop{\\mathrm{span}}\\nolimits x`$ (any field), the Hall form of zero transversals, the weight-three law, the transvected pivot law, the multiplicity law (any field: in a placement with zeros on the diagonal under a map $`f`$ and independent columns, a vector held by $`s`$ rows has at least $`s`$ zero coordinates under $`f`$), the orientation law (an independent family of five vectors of $`\\mathbb F_2^5`$ with exactly two zeros each has at most two zero transversals, differing on an odd set of columns), and good placements of the frames $`\\Psi`$ and $`\\Psi'`$ of Theorem 8.\n\n**Theorem 8 (obstructions).** The marked cofactor sum vanishes at the coordinate frame in every even dimension $`\\ge4`$ for every tuple of marks although a good placement respecting the marks exists; Chow's $`C(2)`$ fails at rank three (his $`M(K_4)`$) while his descent holds at every rank; the frames $`\\Xi`$, $`\\Phi`$ and $`\\Phi_{AF}`$ refute three splittings of a placement into two blocks of columns; the admissible occupied frames $`\\Psi`$ and $`\\Psi'`$ have at every flat at most one other row of occupancy at least two; and the frame $`RF`$ satisfies the Hall condition in every row and Rado's condition in every column at $`g=1`$ with no placement there nor at any of the twenty transvections $`t_{ab}`$, while the coordinate map of row $`1`$ gives it a good placement.\n\n**Lemma 9 (column multiplicity).** Over any field, if the column $`c`$ of a placement is linearly independent and the rows of a set $`S`$ are equal to one family, the indices $`\\sigma_i(c)`$, $`i\\in S`$, are pairwise distinct; if they lie in a set $`Z`$, then $`|S|\\le|Z|`$.\n\n**Theorem 10 (the coupling law fails).** Let $`m\\ge4`$, let $`o,a,b`$ be distinct indices in $`\\{0,\\dots,N-1\\}`$, and let $`\\tau v=v+(\\sum_{s\\notin\\{o,a,b\\}}v_s)(e_a+e_b)`$, an involution. The frame with row $`i_0`$ the standard basis $`e`$ and the other $`m-1`$ rows the basis $`B=\\tau e`$ has bases as rows, the vector $`B_o=e_o`$ of every other row on $`F_{ab}(e)=\\mathop{\\mathrm{span}}\\nolimits\\{e_c:c\\ne a,b\\}`$, and an admissible pair $`(x_a,x_b)`$ at this flat; and no invertible $`g`$ with two distinct rows vanishing on $`F_{ab}(e)`$ has a placement with $`(gA_i(\\sigma_i c))_c=0`$ for all $`i,c`$ and independent columns. Hence the coupling law (at every admissible flat $`F_{ab}(A_{i_0})`$ holding a vector of another row, of every frame of $`n`$ bases of $`\\mathbb F_2^{n+1}`$, such a $`g`$ and such a placement) fails at every $`n\\ge4`$.\n\n## How the proof works\n\nThe bridge labels the positions of the grid by vectors and reads coordinates in a basis. The rest works inside $`\\mathbb F_2^{n+1}`$: column $`c`$ with a vector $`x`$ is a basis iff $`\\langle h_c,x\\rangle\\ne0`$, and $`\\det(HB^{\\mathsf T})=\\det H\\det B\\ne0`$ gives a nonzero term of the Leibniz expansion, which is the matching of the last basis (the conclusion of Theorem A of E. Ercan, arXiv:2612.11136v1, read over $`\\mathbb F_2`$). Over $`\\mathbb F_2`$ the only nonzero functional vanishing on a hyperplane is its normal, so the question becomes: find an invertible $`g`$ and a placement with zeros on the diagonal of every row read through $`g`$, and independent columns. Dimension three closes by one zero coordinate and two placements whose normal determinants add up to $`1`$; dimension four by the split into shared plane, mixed plane and sparse edges. In dimension five a full flat is placed by a class law in $`\\mathbb F_2^5/P`$; the frames without one are cut by the occupancy of the flats $`F_{ab}(A_{i_0})`$ into the two hypotheses of Theorem 6, and the column laws of Proposition 7 state what a single map $`g`$ decides; among them, a vector held by $`s`$ rows needs $`s`$ zero coordinates under $`g`$, which excludes the coordinate map of row $`0`$ of $`RF`$ and leaves that of row $`1`$. The obstructions are rank counts or parity certificates on fixed frames, with no search over frames or placements. The coupling law is a sufficient condition for $`R_2'(n)`$ by the coordinate criterion, and it fails by a count: over $`\\mathbb F_2`$ the nonzero forms vanishing on $`F_{ab}(e)`$ are $`x_a`$, $`x_b`$ and $`x_a+x_b`$, so two distinct rows of $`g`$ include $`x_a`$ or $`x_b`$; the column of that row must hold $`n-1\\ge3`$ pairwise distinct vectors of $`B`$ (Lemma 9) in a kernel holding two of them. Admissibility checks, in each row of the frame separately, two distinct vectors for the two rows of $`g`$ (Hall's condition row by row); a column with form $`\\pi`$ needs an independent transversal of the zero sets $`Z_i(\\pi)`$, which by Rado's theorem is $`\\mathop{\\mathrm{rank}}\\nolimits\\bigcup_{i\\in S}Z_i(\\pi)\\ge|S|`$ for every set $`S`$ of rows, and the $`n-1`$ equal rows have a union of rank two.\n\n## Formal verification\n\nThe Lean project in `lean/` checks every numbered statement of the note. Each row names the declarations; the links point to the lines of the package.\n\n| Statement | What it says | Lean declarations |\n| --- | --- | --- |\n| Theorem 1 | the conjecture for all binary matroids is equivalent to its vector form over $`\\mathbb F_2`$ in every dimension | [`RotaBinary.main_bridge`](lean/RotaBinary/BridgeMain.lean#L18), [`RotaBinary.BridgeStatement`](lean/RotaBinary/Bridge.lean#L30), [`RotaBinary.Statement`](lean/RotaBinary/Statement.lean#L45), [`RotaBinary.IsBinary`](lean/RotaBinary/Statement.lean#L31), [`RotaBinary.IsRotaGrid`](lean/RotaBinary/Statement.lean#L38), [`RotaBinary.VectorStatement`](lean/RotaBinary/Bridge.lean#L24) |\n| Theorem 2 | independent column normals accept every last basis; $`R_2'(n)`$ gives the vector form in dimension $`n+1`$ | [`RotaBinary.exists_matching_of_normals`](lean/RotaBinary/RungTwo.lean#L82), [`RotaBinary.vectorStatementAt_of_r2'`](lean/RotaBinary/RungTwoPrime.lean#L31), [`RotaBinary.columnNormal`](lean/RotaBinary/RungTwo.lean#L75), [`RotaBinary.R2'`](lean/RotaBinary/RungTwoPrime.lean#L21), [`RotaBinary.VectorStatementAt`](lean/RotaBinary/RungTwo.lean#L28) |\n| Proposition 3 | coordinate and common-kernel criteria for independent normals; change of coordinates, order of rows, block law | [`RotaBinary.linearIndependent_columnNormal_iff_coord`](lean/RotaBinary/ColumnCoord.lean#L24), [`RotaBinary.linearIndependent_columnNormal_iff`](lean/RotaBinary/ColumnKernel.lean#L143), [`RotaBinary.linearIndependent_columnNormal_of_mulVec`](lean/RotaBinary/RankThree.lean#L115), [`RotaBinary.exists_columnNormal_of_perm_rows`](lean/RotaBinary/SplitFour.lean#L248), [`RotaBinary.det_columnNormal_flat_general`](lean/RotaBinary/FlatBlock.lean#L38), [`RotaBinary.flat_coord_good`](lean/RotaBinary/FlatBlock.lean#L60) |\n| Theorem 4 | $`R_2'(2)`$, $`R_2'(3)`$; the vector form in every dimension $`n\\le4`$; the binary case reduced to $`n\\ge5`$ | [`RotaBinary.r2'_two`](lean/RotaBinary/RankThree.lean#L150), [`RotaBinary.r2'_three`](lean/RotaBinary/EsLaw.lean#L72), [`RotaBinary.vectorStatementAt_of_le_two`](lean/RotaBinary/LowRank.lean#L26), [`RotaBinary.vectorStatementAt_three`](lean/RotaBinary/RankThree.lean#L188), [`RotaBinary.vectorStatementAt_four`](lean/RotaBinary/EsLaw.lean#L83), [`RotaBinary.vectorStatement_iff_five_le`](lean/RotaBinary/EsLaw.lean#L86) |\n| Proposition 5 | light flats in every dimension; every frame of four bases of $`\\mathbb F_2^5`$ is admissible occupied; admissible occupied flats for $`3\\le m<N`$ | [`RotaBinary.pivotN`](lean/RotaBinary/PivotN.lean#L122), [`RotaBinary.exists_light`](lean/RotaBinary/LightPivot.lean#L53), [`RotaBinary.exists_light_pair_of_three_rows`](lean/RotaBinary/LightPair.lean#L31), [`RotaBinary.AdmissibleAt`](lean/RotaBinary/LightRestAdm.lean#L123), [`RotaBinary.AdmissibleOccupied`](lean/RotaBinary/LightRestAdm.lean#L323), [`RotaBinary.exists_admissible_flat`](lean/RotaBinary/LightRestLaw.lean#L66), [`RotaBinary.admissibleOccupied_of_lt`](lean/RotaBinary/AdmissibleOccupiedCount.lean#L170), [`RotaBinary.admissibleOccupied_of_five_le`](lean/RotaBinary/AdmissibleOccupiedCount.lean#L276) |\n| Theorem 6 | full-flat frames are good; dimension five reduced to frames without a full flat, and these to `DoublyOccupiedStatement` and `SinglyOccupiedStatement` | [`RotaBinary.fullP_good`](lean/RotaBinary/FullP.lean#L232), [`RotaBinary.fullPXq_full`](lean/RotaBinary/FullPXQAsm.lean#L41), [`RotaBinary.NoFullFlatStatement`](lean/RotaBinary/FullFlat.lean#L43), [`RotaBinary.r2'_four_of_noFullFlat`](lean/RotaBinary/FullFlat.lean#L49), [`RotaBinary.vectorStatementAt_five_of_noFullFlat`](lean/RotaBinary/FullFlat.lean#L57), [`RotaBinary.DoublyOccupiedStatement`](lean/RotaBinary/OccupancySplit.lean#L41), [`RotaBinary.SinglyOccupiedStatement`](lean/RotaBinary/OccupancySplit.lean#L50), [`RotaBinary.noFullFlatStatement_of_occupancy`](lean/RotaBinary/OccupancySplit.lean#L60), [`RotaBinary.vectorStatementAt_five_of_occupancy`](lean/RotaBinary/OccupancySplit.lean#L79) |\n| Proposition 7 | Rado form of a column, class criteria, column law over any field, Hall form, weight-three law, transvected pivot law, multiplicity law, orientation law, good placements of $`\\Psi`$ and $`\\Psi'`$ | [`RotaBinary.columnRado`](lean/RotaBinary/ColumnRado.lean#L75), [`RotaBinary.jointXY_nu_ne_zero_iff`](lean/RotaBinary/JointXYClass.lean#L130), [`RotaBinary.derY_free_iff`](lean/RotaBinary/DerYCriterion.lean#L217), [`RotaBinary.cons_single_indep_iff_restrict`](lean/RotaBinary/ColumnLaw.lean#L25), [`RotaBinary.restrict_indep_iff_not_mem_span`](lean/RotaBinary/CycleFrameRado.lean#L30), [`RotaBinary.exists_zero_transversal_iff_hall`](lean/RotaBinary/ColumnLaw.lean#L70), [`RotaBinary.twoZero_placement_iff`](lean/RotaBinary/TwoZeroStratum.lean#L334), [`RotaBinary.twoZero_placement_or_obstruction`](lean/RotaBinary/TwoZeroStratum.lean#L352), [`RotaBinary.transvectCoord_all_one_iff`](lean/RotaBinary/TransvectedPivot.lean#L65), [`RotaBinary.coord_all_one_iff`](lean/RotaBinary/TransvectedPivot.lean#L80), [`RotaBinary.not_transvect_zero_placement_of_mem`](lean/RotaBinary/TransvectedPivot.lean#L91), [`RotaBinary.not_zero_placement_of_mem_sum`](lean/RotaBinary/TransvectedPivot.lean#L106), [`RotaBinary.psiD_columnNormal_indep`](lean/RotaBinary/PsiDPlacement.lean#L110), [`RotaBinary.jlaw_psi_good`](lean/RotaBinary/JointLawStPsi.lean#L72), [`RotaBinary.card_le_card_zeros_of_placement`](lean/RotaBinary/CycleFramePivot.lean#L37), [`RotaBinary.zeroTransversal_step`](lean/RotaBinary/ZeroTransversalOrientation.lean#L59), [`RotaBinary.zeroTransversal_sum_diff`](lean/RotaBinary/ZeroTransversalOrientation.lean#L91), [`RotaBinary.zeroTransversal_eq_or_odd_diff`](lean/RotaBinary/ZeroTransversalOrientation.lean#L117), [`RotaBinary.zeroTransversal_at_most_two`](lean/RotaBinary/ZeroTransversalOrientation.lean#L160) |\n| Theorem 8 | cofactor sums vanish in even dimension, Chow's $`C(2)`$ fails at rank three, the frames $`\\Xi`$, $`\\Phi`$, $`\\Phi_{AF}`$, $`\\Psi`$, $`\\Psi'`$, $`RF`$ and its good placement | [`RotaBinary.cofactorSum`](lean/RotaBinary/RungTwoParity.lean#L228), [`RotaBinary.cofactorSum_coord_eq_zero`](lean/RotaBinary/RungTwoParity.lean#L310), [`RotaBinary.cofactorSum_blind`](lean/RotaBinary/RungTwoParity.lean#L386), [`RotaBinary.ChowAt`](lean/RotaBinary/ChowDescent.lean#L30), [`RotaBinary.vectorStatementAt_of_chowAt`](lean/RotaBinary/ChowDescent.lean#L350), [`RotaBinary.chowAt_two_two`](lean/RotaBinary/ChowWitness.lean#L236), [`RotaBinary.not_chowAt_two_three`](lean/RotaBinary/ChowTwoThree.lean#L75), [`RotaBinary.xiFrame_not_xpart`](lean/RotaBinary/DerResidue.lean#L115), [`RotaBinary.derYPhi_not_yStep`](lean/RotaBinary/DerYFreePairNo.lean#L180), [`RotaBinary.fullPX_phiAF_col_dep`](lean/RotaBinary/FullPXNoAF.lean#L100), [`RotaBinary.jlaw_lift_no`](lean/RotaBinary/JointLawLift.lean#L173), [`RotaBinary.jlaw_lift_no_distinct`](lean/RotaBinary/JointLawLift.lean#L272), [`RotaBinary.cycleFrame_no_pivot_placement`](lean/RotaBinary/CycleFrameRado.lean#L141), [`RotaBinary.cycleFrame_local_not_sufficient`](lean/RotaBinary/CycleFrameRado.lean#L173), [`RotaBinary.cycleFrame_pivot_choice`](lean/RotaBinary/CycleFramePivot.lean#L230) |\n| Lemma 9 | in an independent column, rows equal to one family take pairwise distinct indices | [`RotaBinary.card_le_card_of_column`](lean/RotaBinary/RepeatedBasisFrame.lean#L41) |\n| Theorem 10 | the frame of one standard basis and $`m-1\\ge3`$ copies of $`\\tau e`$: rows are bases, $`F_{ab}(e)`$ is occupied and admissible, and no $`g`$ of the coupling law exists; the coupling law fails at every $`n\\ge4`$, and the checked implication `statement_of_coupling` from it has a false hypothesis | [`RotaBinary.repeatedBasisFrame_no_coupling`](lean/RotaBinary/RepeatedBasisFrame.lean#L208), [`RotaBinary.not_couplingStatementAt`](lean/RotaBinary/RepeatedBasisFrame.lean#L287), [`RotaBinary.not_couplingStatement`](lean/RotaBinary/RepeatedBasisFrame.lean#L299), [`RotaBinary.repeatedBasisFrame_indep`](lean/RotaBinary/RepeatedBasisFrame.lean#L156), [`RotaBinary.repeatedBasisFrame_occupied`](lean/RotaBinary/RepeatedBasisFrame.lean#L165), [`RotaBinary.repeatedBasisFrame_admissibleAt`](lean/RotaBinary/RepeatedBasisFrame.lean#L174), [`RotaBinary.repeatedBasisFrame`](lean/RotaBinary/RepeatedBasisFrame.lean#L145), [`RotaBinary.pairTransvectionBasis`](lean/RotaBinary/RepeatedBasisFrame.lean#L52), [`RotaBinary.CouplingStatementAt`](lean/RotaBinary/RepeatedBasisFrame.lean#L273), [`RotaBinary.CouplingStatement`](lean/RotaBinary/CouplingReduction.lean#L37), [`RotaBinary.statement_of_coupling`](lean/RotaBinary/CouplingReduction.lean#L61) |\n\nArgued outside Lean: the reading of Chow's Conjecture 1 as `Statement` (the ground set may hold further elements; the grid uses the elements of the bases); the rank-by-rank reading of Theorem 1, whose backward direction uses the vector form only in the rank of the matroid, so that Theorem 4 gives the binary case of ranks at most four; the attribution of ranks three and four to W. Chan (1995), M. Cheung (2012) and M. Kirchweger, M. Scheucher and S. Szeider (SAT 2022, LIPIcs 236, 4:1-4:18); the reading paragraphs after Theorems 8 and 10, among them the good placement of the frame of Theorem 10 at $`n=4`$ by Theorem 6(a) (the subspace $`\\mathop{\\mathrm{span}}\\nolimits\\{e_o,e_a,e_b\\}`$ holds three vectors of every row), and the further questions of the note.\n\nCredits. No third-party code is copied or adapted. Read and credited: M. Kuehn, arXiv:2612.13854v1, Section 1 (the vector form with repetitions); E. Ercan, arXiv:2612.11136v1, Theorem A and Section 2, polynomial (1) and identity (3), restated over $`\\mathbb F_2`$ in our names; T. Y. Chow, SIAM J. Discrete Math. 23 (2009) 369-371, Conjecture 1, Conjecture 2, $`C(k)`$, Theorems 3 and 4 and the counterexample $`M(K_4)`$ on p. 370 (the parity certificate is ours); A. Uyar, Rota's basis conjecture in rank five, Zenodo 10.5281/zenodo.25128724 (its grid shape compared with `IsRotaGrid`, nothing imported; it claims every matroid of rank five); cited, not read: R. Rado, Quart. J. Math. Oxford 13 (1942) 83-89 (independent transversals of a family of sets in a matroid); G. P. Bollen and J. Draisma, J. Algebraic Combin. 41 (2015) 1001-1012, Remark 4.1, and T. Correia, Zenodo 10.5281/zenodo.24865975 (2026), the online forms over $`\\mathbb F_2^3`$ and $`\\mathbb F_2^5`$; the lean4human statements RotaBasisConjectureForFiniteMatroids and RotaBasisConjectureOverInfiniteFields (Apache-2.0, compared for form only, nothing imported).\n\n[Guide](GUIDE.pdf) · [Research note](binary-rota-basis-ranks-four-five.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n\nThe note is `note.tex` with its PDF `binary-rota-basis-ranks-four-five.pdf`; the guide is `GUIDE.tex` with `GUIDE.pdf`.\n",
+  "readme_chars": 24937,
+  "readme_lines": 81,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Rota's basis conjecture over the field with two elements: binary matroids, ranks up to four, and a reduction of rank five",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Our contribution",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 22
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 46
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 50
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 73
+    }
+  ],
+  "sections": {
+    "Rota's basis conjecture over the field with two elements: binary matroids, ranks up to four, and a reduction of rank five": {
+      "level": 1,
+      "line": 1,
+      "chars": 24811,
+      "text": "Rota's basis conjecture (G.-C. Rota, 1989; R. Huang and G.-C. Rota, Discrete Math. 128 (1994) 225-236, Conjecture 4) reads, in the form of T. Y. Chow (SIAM J. Discrete Math. 23 (2009) 369-371, Conjecture 1): \"Let M be a matroid of rank n on n² elements that is a disjoint union of n bases B1, B2, ..., Bn. Then there exists an n × n grid G containing each element of M exactly once, such that for every i the elements of Bi appear in the ith row of G and such that every column of G is a basis of M.\" We prove in Lean the case of binary matroids of rank at most four, prove that the case of all binary matroids is equivalent to the vector form over $`\\mathbb F_2`$ in every dimension $`n\\ge5`$, and reduce binary rank five to two statements on the occupancy of codimension-two flats of a frame of four bases of $`\\mathbb F_2^5`$. The proof runs through column normals: $`n`$ bases of $`\\mathbb F_2^{n+1}`$ placed so that the hyperplanes of the $`n+1`$ columns have independent normals accept every last basis. Seven further theorems are obstructions: they show where three splittings of the rank-five step into two blocks of columns, the characteristic-two parity of the marked cofactor sum, Chow's width two, a lifting of the occupancy of flats, and the Hall and Rado conditions at a fixed coordinate map fall short. Ranks three and four were settled earlier for all matroids (W. Chan, 1995; M. Cheung, 2012; M. Kirchweger, M. Scheucher and S. Szeider, SAT 2022); here the binary case of these ranks has a proof checked by the Lean kernel. Binary rank five is claimed by T. Correia (Zenodo 10.5281/zenodo.24865975, 2026) and A. Uyar (Zenodo 10.5281/zenodo.25128724, 2026). We also prove that every frame of $`n\\ge5`$ bases of $`\\mathbb F_2^{n+1}`$ has an admissible occupied flat, and that the coupling law at such a flat (an invertible $`g`$ with two rows vanishing on the flat and zeros on the diagonal of a placement with independent columns) fails for every $`n\\ge4`$: admissibility is Hall's condition checked row by row, while a column needs Rado's condition on all sets of rows.\n\n## Our contribution\n\nTen theorems proved here, numbered as in the note:\n\n- Coordinate criterion (Proposition 3): the column normals of a placement of $`n`$ bases of $`\\mathbb F_2^{n+1}`$ are independent iff every column is independent and an invertible $`g`$ puts zeros on the diagonal of every row, iff no nonzero vector lies in the spans of all columns; the normal determinant splits along a flat (`linearIndependent_columnNormal_iff_coord`, `linearIndependent_columnNormal_iff`, `det_columnNormal_flat_general`).\n- $`R_2'(3)`$ (Theorem 4): every frame of three bases of $`\\mathbb F_2^4`$ has a placement with independent normals (`r2'_three`).\n- Light and admissible flats (Proposition 5): a pivot law in every dimension, light flats, and an admissible occupied flat in every frame of four bases of $`\\mathbb F_2^5`$ (`pivotN`, `exists_light`, `exists_admissible_flat`).\n- Rank-five reduction (Theorem 6): a frame with a full flat has a good placement; $`R_2'(4)`$, hence binary rank five, follows from the frames without a full flat, and these from `DoublyOccupiedStatement` and `SinglyOccupiedStatement` (`fullPXq_full`, `r2'_four_of_noFullFlat`, `vectorStatementAt_five_of_occupancy`).\n- Column laws (Proposition 7): Rado's condition for a column, the column law over any field, the weight-three criterion, the transvected pivot law, good placements of the frames Ψ and Ψ' (`columnRado`, `cons_single_indep_iff_restrict`, `twoZero_placement_iff`, `transvectCoord_all_one_iff`, `psiD_columnNormal_indep`, `jlaw_psi_good`).\n- Cofactor sums (Theorem 8(a)): the marked cofactor sum vanishes over $`\\mathbb F_2`$ in every even dimension $`\\ge4`$ for every tuple of marks, although good placements respecting the marks exist (`cofactorSum_blind`).\n- Obstruction frames (Theorem 8(c)-(g)): three splittings into two blocks of columns fail, no law lifts the occupancy of flats, and on the cycle frame RF the Hall and Rado conditions at g = 1 hold with no placement (`xiFrame_not_xpart`, `derYPhi_not_yStep`, `fullPX_phiAF_col_dep`, `jlaw_lift_no`, `cycleFrame_local_not_sufficient`).\n- Zero transversals and the pivot row (Proposition 7(i), (j), Theorem 8(g)): a vector held by s rows needs s zero coordinates under g; an independent row of weight-three vectors has at most two zero transversals; on RF the coordinate map of row 1, not that of row 0, gives a good placement (`card_le_card_zeros_of_placement`, `zeroTransversal_at_most_two`, `cycleFrame_pivot_choice`).\n- Admissible flats in every dimension (Proposition 5(e)): for $`3\\le m<N`$ every family of $`m`$ bases of $`\\mathbb F_2^N`$ has an admissible occupied flat, by counting ones functionals against the coordinate forms of one pivot row, with no case analysis; so every frame of $`n\\ge5`$ bases of $`\\mathbb F_2^{n+1}`$ has one (`admissibleOccupied_of_lt`, `admissibleOccupied_of_five_le`).\n- The coupling law fails (Lemma 9, Theorem 10): for every $`n\\ge4`$ the frame of the standard basis $`e`$ and $`n-1`$ copies of the basis $`B=\\tau e`$, $`\\tau v=v+(\\sum_{s\\notin\\{o,a,b\\}}v_s)(e_a+e_b)`$, has an admissible flat $`F_{ab}(e)`$ occupied by $`B_o=e_o`$ at which no invertible $`g`$ with two rows vanishing on the flat has a placement with zeros on the diagonal and independent columns: in an independent column equal rows take distinct vectors, and each coordinate form at $`a`$ or at $`b`$ vanishes on only two vectors of $`B`$ (`card_le_card_of_column`, `repeatedBasisFrame_no_coupling`, `not_couplingStatementAt`, `not_couplingStatement`).\n\nProved again, with credit: the binary case of ranks three and four, settled for all matroids by W. Chan (1995), M. Cheung (2012) and M. Kirchweger, M. Scheucher and S. Szeider (SAT 2022, LIPIcs 236); the passage between binary matroids and the vector form (Theorem 1), the standard reading of the binary case; Theorem 2, the conclusion of Theorem A of E. Ercan (arXiv:2612.11136v1); $`R_2'(2)`$, which follows from the online form in dimension three over $`\\mathbb F_2`$ (G. P. Bollen and J. Draisma, J. Algebraic Combin. 41 (2015), Remark 4.1); Chow's counterexample to his $`C(2)`$ at rank three, with a parity certificate. Binary rank five is claimed by T. Correia (Zenodo 10.5281/zenodo.24865975, 2026, the online form over $`\\mathbb F_2^5`$, which gives $`R_2'(4)`$) and by A. Uyar (Zenodo 10.5281/zenodo.25128724, 2026, every matroid of rank five); Theorem 6 is a reduction independent of both.\n\n## Result\n\nNotation: a frame is a family of $`n`$ bases $`A_0,\\dots,A_{n-1}`$ of $`\\mathbb F_2^{n+1}`$; a placement is a family of permutations $`\\sigma_i`$, column $`c`$ holding $`A_i(\\sigma_i c)`$; the normal $`h_c`$ of column $`c`$ has coordinates $`\\det(\\text{column }c, e_j)`$; $`R_2'(n)`$ says that every frame has a placement with linearly independent normals.\n\n**Theorem 1 (bridge).** Rota's basis conjecture holds for all binary matroids iff its vector form holds in every dimension: any $`n`$ bases of $`\\mathbb F_2^n`$, as rows of an $`n\\times n`$ array, can be permuted inside their rows so that every column is a basis.\n\n**Theorem 2 (last basis).** If the normals of a placement are independent, every basis $`b`$ of $`\\mathbb F_2^{n+1}`$ has a permutation $`\\tau`$ with column $`c`$ and $`b_{\\tau(c)}`$ a basis for every $`c`$; hence $`R_2'(n)`$ implies the vector form in dimension $`n+1`$.\n\n**Proposition 3 (criteria).** The normals are independent iff every column is independent and some invertible $`g`$ has $`(gA_i(\\sigma_i c))_c=0`$; iff every column is independent and no nonzero vector lies in the spans of all columns. The property survives invertible changes of coordinates and reordering of rows, and the normal determinant splits along a flat (block law).\n\n**Theorem 4 (ranks at most four).** $`R_2'(2)`$ and $`R_2'(3)`$ hold; the vector form holds in every dimension $`n\\le4`$; it holds in every dimension iff it holds in every dimension $`n\\ge5`$.\n\n**Proposition 5 (light and admissible flats).** For bases of $`\\mathbb F_2^N`$: a pivot law in every dimension, a light flat for odd $`N\\ge4`$ and two rows and for $`N\\ge3`$ and three rows, and every frame of four bases of $`\\mathbb F_2^5`$ is admissible occupied; for $`3\\le m<N`$ every family of $`m`$ bases of $`\\mathbb F_2^N`$ is admissible occupied, in particular every frame of $`n\\ge3`$ bases of $`\\mathbb F_2^{n+1}`$.\n\n**Theorem 6 (rank five, the reduction).** A frame of four bases of $`\\mathbb F_2^5`$ with a full flat (a subspace of dimension three holding three vectors of three rows and two of the fourth) has a good placement; if every frame without a full flat has one, then $`R_2'(4)`$ and the vector form in dimension five hold; and that hypothesis follows from the two hypotheses `DoublyOccupiedStatement` and `SinglyOccupiedStatement` on the occupancy of the flats $`F_{ab}(A_{i_0})`$.\n\n**Proposition 7 (column laws).** The column form of Rado's condition at rank three (any field), the class criteria of a column modulo a flat of dimension three, the column law: $`(e_d,x)`$ is independent iff the restrictions of $`x`$ off $`\\{c,d\\}`$ are, iff $`x`$ is independent and $`e_d\\notin\\mathop{\\mathrm{span}}\\nolimits x`$ (any field), the Hall form of zero transversals, the weight-three law, the transvected pivot law, the multiplicity law (any field: in a placement with zeros on the diagonal under a map $`f`$ and independent columns, a vector held by $`s`$ rows has at least $`s`$ zero coordinates under $`f`$), the orientation law (an independent family of five vectors of $`\\mathbb F_2^5`$ with exactly two zeros each has at most two zero transversals, differing on an odd set of columns), and good placements of the frames $`\\Psi`$ and $`\\Psi'`$ of Theorem 8.\n\n**Theorem 8 (obstructions).** The marked cofactor sum vanishes at the coordinate frame in every even dimension $`\\ge4`$ for every tuple of marks although a good placement respecting the marks exists; Chow's $`C(2)`$ fails at rank three (his $`M(K_4)`$) while his descent holds at every rank; the frames $`\\Xi`$, $`\\Phi`$ and $`\\Phi_{AF}`$ refute three splittings of a placement into two blocks of columns; the admissible occupied frames $`\\Psi`$ and $`\\Psi'`$ have at every flat at most one other row of occupancy at least two; and the frame $`RF`$ satisfies the Hall condition in every row and Rado's condition in every column at $`g=1`$ with no placement there nor at any of the twenty transvections $`t_{ab}`$, while the coordinate map of row $`1`$ gives it a good placement.\n\n**Lemma 9 (column multiplicity).** Over any field, if the column $`c`$ of a placement is linearly independent and the rows of a set $`S`$ are equal to one family, the indices $`\\sigma_i(c)`$, $`i\\in S`$, are pairwise distinct; if they lie in a set $`Z`$, then $`|S|\\le|Z|`$.\n\n**Theorem 10 (the coupling law fails).** Let $`m\\ge4`$, let $`o,a,b`$ be distinct indices in $`\\{0,\\dots,N-1\\}`$, and let $`\\tau v=v+(\\sum_{s\\notin\\{o,a,b\\}}v_s)(e_a+e_b)`$, an involution. The frame with row $`i_0`$ the standard basis $`e`$ and the other $`m-1`$ rows the basis $`B=\\tau e`$ has bases as rows, the vector $`B_o=e_o`$ of every other row on $`F_{ab}(e)=\\mathop{\\mathrm{span}}\\nolimits\\{e_c:c\\ne a,b\\}`$, and an admissible pair $`(x_a,x_b)`$ at this flat; and no invertible $`g`$ with two distinct rows vanishing on $`F_{ab}(e)`$ has a placement with $`(gA_i(\\sigma_i c))_c=0`$ for all $`i,c`$ and independent columns. Hence the coupling law (at every admissible flat $`F_{ab}(A_{i_0})`$ holding a vector of another row, of every frame of $`n`$ bases of $`\\mathbb F_2^{n+1}`$, such a $`g`$ and such a placement) fails at every $`n\\ge4`$.\n\n## How the proof works\n\nThe bridge labels the positions of the grid by vectors and reads coordinates in a basis. The rest works inside $`\\mathbb F_2^{n+1}`$: column $`c`$ with a vector $`x`$ is a basis iff $`\\langle h_c,x\\rangle\\ne0`$, and $`\\det(HB^{\\mathsf T})=\\det H\\det B\\ne0`$ gives a nonzero term of the Leibniz expansion, which is the matching of the last basis (the conclusion of Theorem A of E. Ercan, arXiv:2612.11136v1, read over $`\\mathbb F_2`$). Over $`\\mathbb F_2`$ the only nonzero functional vanishing on a hyperplane is its normal, so the question becomes: find an invertible $`g`$ and a placement with zeros on the diagonal of every row read through $`g`$, and independent columns. Dimension three closes by one zero coordinate and two placements whose normal determinants add up to $`1`$; dimension four by the split into shared plane, mixed plane and sparse edges. In dimension five a full flat is placed by a class law in $`\\mathbb F_2^5/P`$; the frames without one are cut by the occupancy of the flats $`F_{ab}(A_{i_0})`$ into the two hypotheses of Theorem 6, and the column laws of Proposition 7 state what a single map $`g`$ decides; among them, a vector held by $`s`$ rows needs $`s`$ zero coordinates under $`g`$, which excludes the coordinate map of row $`0`$ of $`RF`$ and leaves that of row $`1`$. The obstructions are rank counts or parity certificates on fixed frames, with no search over frames or placements. The coupling law is a sufficient condition for $`R_2'(n)`$ by the coordinate criterion, and it fails by a count: over $`\\mathbb F_2`$ the nonzero forms vanishing on $`F_{ab}(e)`$ are $`x_a`$, $`x_b`$ and $`x_a+x_b`$, so two distinct rows of $`g`$ include $`x_a`$ or $`x_b`$; the column of that row must hold $`n-1\\ge3`$ pairwise distinct vectors of $`B`$ (Lemma 9) in a kernel holding two of them. Admissibility checks, in each row of the frame separately, two distinct vectors for the two rows of $`g`$ (Hall's condition row by row); a column with form $`\\pi`$ needs an independent transversal of the zero sets $`Z_i(\\pi)`$, which by Rado's theorem is $`\\mathop{\\mathrm{rank}}\\nolimits\\bigcup_{i\\in S}Z_i(\\pi)\\ge|S|`$ for every set $`S`$ of rows, and the $`n-1`$ equal rows have a union of rank two.\n\n## Formal verification\n\nThe Lean project in `lean/` checks every numbered statement of the note. Each row names the declarations; the links point to the lines of the package.\n\n| Statement | What it says | Lean declarations |\n| --- | --- | --- |\n| Theorem 1 | the conjecture for all binary matroids is equivalent to its vector form over $`\\mathbb F_2`$ in every dimension | [`RotaBinary.main_bridge`](lean/RotaBinary/BridgeMain.lean#L18), [`RotaBinary.BridgeStatement`](lean/RotaBinary/Bridge.lean#L30), [`RotaBinary.Statement`](lean/RotaBinary/Statement.lean#L45), [`RotaBinary.IsBinary`](lean/RotaBinary/Statement.lean#L31), [`RotaBinary.IsRotaGrid`](lean/RotaBinary/Statement.lean#L38), [`RotaBinary.VectorStatement`](lean/RotaBinary/Bridge.lean#L24) |\n| Theorem 2 | independent column normals accept every last basis; $`R_2'(n)`$ gives the vector form in dimension $`n+1`$ | [`RotaBinary.exists_matching_of_normals`](lean/RotaBinary/RungTwo.lean#L82), [`RotaBinary.vectorStatementAt_of_r2'`](lean/RotaBinary/RungTwoPrime.lean#L31), [`RotaBinary.columnNormal`](lean/RotaBinary/RungTwo.lean#L75), [`RotaBinary.R2'`](lean/RotaBinary/RungTwoPrime.lean#L21), [`RotaBinary.VectorStatementAt`](lean/RotaBinary/RungTwo.lean#L28) |\n| Proposition 3 | coordinate and common-kernel criteria for independent normals; change of coordinates, order of rows, block law | [`RotaBinary.linearIndependent_columnNormal_iff_coord`](lean/RotaBinary/ColumnCoord.lean#L24), [`RotaBinary.linearIndependent_columnNormal_iff`](lean/RotaBinary/ColumnKernel.lean#L143), [`RotaBinary.linearIndependent_columnNormal_of_mulVec`](lean/RotaBinary/RankThree.lean#L115), [`RotaBinary.exists_columnNormal_of_perm_rows`](lean/RotaBinary/SplitFour.lean#L248), [`RotaBinary.det_columnNormal_flat_general`](lean/RotaBinary/FlatBlock.lean#L38), [`RotaBinary.flat_coord_good`](lean/RotaBinary/FlatBlock.lean#L60) |\n| Theorem 4 | $`R_2'(2)`$, $`R_2'(3)`$; the vector form in every dimension $`n\\le4`$; the binary case reduced to $`n\\ge5`$ | [`RotaBinary.r2'_two`](lean/RotaBinary/RankThree.lean#L150), [`RotaBinary.r2'_three`](lean/RotaBinary/EsLaw.lean#L72), [`RotaBinary.vectorStatementAt_of_le_two`](lean/RotaBinary/LowRank.lean#L26), [`RotaBinary.vectorStatementAt_three`](lean/RotaBinary/RankThree.lean#L188), [`RotaBinary.vectorStatementAt_four`](lean/RotaBinary/EsLaw.lean#L83), [`RotaBinary.vectorStatement_iff_five_le`](lean/RotaBinary/EsLaw.lean#L86) |\n| Proposition 5 | light flats in every dimension; every frame of four bases of $`\\mathbb F_2^5`$ is admissible occupied; admissible occupied flats for $`3\\le m<N`$ | [`RotaBinary.pivotN`](lean/RotaBinary/PivotN.lean#L122), [`RotaBinary.exists_light`](lean/RotaBinary/LightPivot.lean#L53), [`RotaBinary.exists_light_pair_of_three_rows`](lean/RotaBinary/LightPair.lean#L31), [`RotaBinary.AdmissibleAt`](lean/RotaBinary/LightRestAdm.lean#L123), [`RotaBinary.AdmissibleOccupied`](lean/RotaBinary/LightRestAdm.lean#L323), [`RotaBinary.exists_admissible_flat`](lean/RotaBinary/LightRestLaw.lean#L66), [`RotaBinary.admissibleOccupied_of_lt`](lean/RotaBinary/AdmissibleOccupiedCount.lean#L170), [`RotaBinary.admissibleOccupied_of_five_le`](lean/RotaBinary/AdmissibleOccupiedCount.lean#L276) |\n| Theorem 6 | full-flat frames are good; dimension five reduced to frames without a full flat, and these to `DoublyOccupiedStatement` and `SinglyOccupiedStatement` | [`RotaBinary.fullP_good`](lean/RotaBinary/FullP.lean#L232), [`RotaBinary.fullPXq_full`](lean/RotaBinary/FullPXQAsm.lean#L41), [`RotaBinary.NoFullFlatStatement`](lean/RotaBinary/FullFlat.lean#L43), [`RotaBinary.r2'_four_of_noFullFlat`](lean/RotaBinary/FullFlat.lean#L49), [`RotaBinary.vectorStatementAt_five_of_noFullFlat`](lean/RotaBinary/FullFlat.lean#L57), [`RotaBinary.DoublyOccupiedStatement`](lean/RotaBinary/OccupancySplit.lean#L41), [`RotaBinary.SinglyOccupiedStatement`](lean/RotaBinary/OccupancySplit.lean#L50), [`RotaBinary.noFullFlatStatement_of_occupancy`](lean/RotaBinary/OccupancySplit.lean#L60), [`RotaBinary.vectorStatementAt_five_of_occupancy`](lean/RotaBinary/OccupancySplit.lean#L79) |\n| Proposition 7 | Rado form of a column, class criteria, column law over any field, Hall form, weight-three law, transvected pivot law, multiplicity law, orientation law, good placements of $`\\Psi`$ and $`\\Psi'`$ | [`RotaBinary.columnRado`](lean/RotaBinary/ColumnRado.lean#L75), [`RotaBinary.jointXY_nu_ne_zero_iff`](lean/RotaBinary/JointXYClass.lean#L130), [`RotaBinary.derY_free_iff`](lean/RotaBinary/DerYCriterion.lean#L217), [`RotaBinary.cons_single_indep_iff_restrict`](lean/RotaBinary/ColumnLaw.lean#L25), [`RotaBinary.restrict_indep_iff_not_mem_span`](lean/RotaBinary/CycleFrameRado.lean#L30), [`RotaBinary.exists_zero_transversal_iff_hall`](lean/RotaBinary/ColumnLaw.lean#L70), [`RotaBinary.twoZero_placement_iff`](lean/RotaBinary/TwoZeroStratum.lean#L334), [`RotaBinary.twoZero_placement_or_obstruction`](lean/RotaBinary/TwoZeroStratum.lean#L352), [`RotaBinary.transvectCoord_all_one_iff`](lean/RotaBinary/TransvectedPivot.lean#L65), [`RotaBinary.coord_all_one_iff`](lean/RotaBinary/TransvectedPivot.lean#L80), [`RotaBinary.not_transvect_zero_placement_of_mem`](lean/RotaBinary/TransvectedPivot.lean#L91), [`RotaBinary.not_zero_placement_of_mem_sum`](lean/RotaBinary/TransvectedPivot.lean#L106), [`RotaBinary.psiD_columnNormal_indep`](lean/RotaBinary/PsiDPlacement.lean#L110), [`RotaBinary.jlaw_psi_good`](lean/RotaBinary/JointLawStPsi.lean#L72), [`RotaBinary.card_le_card_zeros_of_placement`](lean/RotaBinary/CycleFramePivot.lean#L37), [`RotaBinary.zeroTransversal_step`](lean/RotaBinary/ZeroTransversalOrientation.lean#L59), [`RotaBinary.zeroTransversal_sum_diff`](lean/RotaBinary/ZeroTransversalOrientation.lean#L91), [`RotaBinary.zeroTransversal_eq_or_odd_diff`](lean/RotaBinary/ZeroTransversalOrientation.lean#L117), [`RotaBinary.zeroTransversal_at_most_two`](lean/RotaBinary/ZeroTransversalOrientation.lean#L160) |\n| Theorem 8 | cofactor sums vanish in even dimension, Chow's $`C(2)`$ fails at rank three, the frames $`\\Xi`$, $`\\Phi`$, $`\\Phi_{AF}`$, $`\\Psi`$, $`\\Psi'`$, $`RF`$ and its good placement | [`RotaBinary.cofactorSum`](lean/RotaBinary/RungTwoParity.lean#L228), [`RotaBinary.cofactorSum_coord_eq_zero`](lean/RotaBinary/RungTwoParity.lean#L310), [`RotaBinary.cofactorSum_blind`](lean/RotaBinary/RungTwoParity.lean#L386), [`RotaBinary.ChowAt`](lean/RotaBinary/ChowDescent.lean#L30), [`RotaBinary.vectorStatementAt_of_chowAt`](lean/RotaBinary/ChowDescent.lean#L350), [`RotaBinary.chowAt_two_two`](lean/RotaBinary/ChowWitness.lean#L236), [`RotaBinary.not_chowAt_two_three`](lean/RotaBinary/ChowTwoThree.lean#L75), [`RotaBinary.xiFrame_not_xpart`](lean/RotaBinary/DerResidue.lean#L115), [`RotaBinary.derYPhi_not_yStep`](lean/RotaBinary/DerYFreePairNo.lean#L180), [`RotaBinary.fullPX_phiAF_col_dep`](lean/RotaBinary/FullPXNoAF.lean#L100), [`RotaBinary.jlaw_lift_no`](lean/RotaBinary/JointLawLift.lean#L173), [`RotaBinary.jlaw_lift_no_distinct`](lean/RotaBinary/JointLawLift.lean#L272), [`RotaBinary.cycleFrame_no_pivot_placement`](lean/RotaBinary/CycleFrameRado.lean#L141), [`RotaBinary.cycleFrame_local_not_sufficient`](lean/RotaBinary/CycleFrameRado.lean#L173), [`RotaBinary.cycleFrame_pivot_choice`](lean/RotaBinary/CycleFramePivot.lean#L230) |\n| Lemma 9 | in an independent column, rows equal to one family take pairwise distinct indices | [`RotaBinary.card_le_card_of_column`](lean/RotaBinary/RepeatedBasisFrame.lean#L41) |\n| Theorem 10 | the frame of one standard basis and $`m-1\\ge3`$ copies of $`\\tau e`$: rows are bases, $`F_{ab}(e)`$ is occupied and admissible, and no $`g`$ of the coupling law exists; the coupling law fails at every $`n\\ge4`$, and the checked implication `statement_of_coupling` from it has a false hypothesis | [`RotaBinary.repeatedBasisFrame_no_coupling`](lean/RotaBinary/RepeatedBasisFrame.lean#L208), [`RotaBinary.not_couplingStatementAt`](lean/RotaBinary/RepeatedBasisFrame.lean#L287), [`RotaBinary.not_couplingStatement`](lean/RotaBinary/RepeatedBasisFrame.lean#L299), [`RotaBinary.repeatedBasisFrame_indep`](lean/RotaBinary/RepeatedBasisFrame.lean#L156), [`RotaBinary.repeatedBasisFrame_occupied`](lean/RotaBinary/RepeatedBasisFrame.lean#L165), [`RotaBinary.repeatedBasisFrame_admissibleAt`](lean/RotaBinary/RepeatedBasisFrame.lean#L174), [`RotaBinary.repeatedBasisFrame`](lean/RotaBinary/RepeatedBasisFrame.lean#L145), [`RotaBinary.pairTransvectionBasis`](lean/RotaBinary/RepeatedBasisFrame.lean#L52), [`RotaBinary.CouplingStatementAt`](lean/RotaBinary/RepeatedBasisFrame.lean#L273), [`RotaBinary.CouplingStatement`](lean/RotaBinary/CouplingReduction.lean#L37), [`RotaBinary.statement_of_coupling`](lean/RotaBinary/CouplingReduction.lean#L61) |\n\nArgued outside Lean: the reading of Chow's Conjecture 1 as `Statement` (the ground set may hold further elements; the grid uses the elements of the bases); the rank-by-rank reading of Theorem 1, whose backward direction uses the vector form only in the rank of the matroid, so that Theorem 4 gives the binary case of ranks at most four; the attribution of ranks three and four to W. Chan (1995), M. Cheung (2012) and M. Kirchweger, M. Scheucher and S. Szeider (SAT 2022, LIPIcs 236, 4:1-4:18); the reading paragraphs after Theorems 8 and 10, among them the good placement of the frame of Theorem 10 at $`n=4`$ by Theorem 6(a) (the subspace $`\\mathop{\\mathrm{span}}\\nolimits\\{e_o,e_a,e_b\\}`$ holds three vectors of every row), and the further questions of the note.\n\nCredits. No third-party code is copied or adapted. Read and credited: M. Kuehn, arXiv:2612.13854v1, Section 1 (the vector form with repetitions); E. Ercan, arXiv:2612.11136v1, Theorem A and Section 2, polynomial (1) and identity (3), restated over $`\\mathbb F_2`$ in our names; T. Y. Chow, SIAM J. Discrete Math. 23 (2009) 369-371, Conjecture 1, Conjecture 2, $`C(k)`$, Theorems 3 and 4 and the counterexample $`M(K_4)`$ on p. 370 (the parity certificate is ours); A. Uyar, Rota's basis conjecture in rank five, Zenodo 10.5281/zenodo.25128724 (its grid shape compared with `IsRotaGrid`, nothing imported; it claims every matroid of rank five); cited, not read: R. Rado, Quart. J. Math. Oxford 13 (1942) 83-89 (independent transversals of a family of sets in a matroid); G. P. Bollen and J. Draisma, J. Algebraic Combin. 41 (2015) 1001-1012, Remark 4.1, and T. Correia, Zenodo 10.5281/zenodo.24865975 (2026), the online forms over $`\\mathbb F_2^3`$ and $`\\mathbb F_2^5`$; the lean4human statements RotaBasisConjectureForFiniteMatroids and RotaBasisConjectureOverInfiniteFields (Apache-2.0, compared for form only, nothing imported).\n\n[Guide](GUIDE.pdf) · [Research note](binary-rota-basis-ranks-four-five.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n\nThe note is `note.tex` with its PDF `binary-rota-basis-ranks-four-five.pdf`; the guide is `GUIDE.tex` with `GUIDE.pdf`."
+    },
+    "Our contribution": {
+      "level": 2,
+      "line": 5,
+      "chars": 4388,
+      "text": "Ten theorems proved here, numbered as in the note:\n\n- Coordinate criterion (Proposition 3): the column normals of a placement of $`n`$ bases of $`\\mathbb F_2^{n+1}`$ are independent iff every column is independent and an invertible $`g`$ puts zeros on the diagonal of every row, iff no nonzero vector lies in the spans of all columns; the normal determinant splits along a flat (`linearIndependent_columnNormal_iff_coord`, `linearIndependent_columnNormal_iff`, `det_columnNormal_flat_general`).\n- $`R_2'(3)`$ (Theorem 4): every frame of three bases of $`\\mathbb F_2^4`$ has a placement with independent normals (`r2'_three`).\n- Light and admissible flats (Proposition 5): a pivot law in every dimension, light flats, and an admissible occupied flat in every frame of four bases of $`\\mathbb F_2^5`$ (`pivotN`, `exists_light`, `exists_admissible_flat`).\n- Rank-five reduction (Theorem 6): a frame with a full flat has a good placement; $`R_2'(4)`$, hence binary rank five, follows from the frames without a full flat, and these from `DoublyOccupiedStatement` and `SinglyOccupiedStatement` (`fullPXq_full`, `r2'_four_of_noFullFlat`, `vectorStatementAt_five_of_occupancy`).\n- Column laws (Proposition 7): Rado's condition for a column, the column law over any field, the weight-three criterion, the transvected pivot law, good placements of the frames Ψ and Ψ' (`columnRado`, `cons_single_indep_iff_restrict`, `twoZero_placement_iff`, `transvectCoord_all_one_iff`, `psiD_columnNormal_indep`, `jlaw_psi_good`).\n- Cofactor sums (Theorem 8(a)): the marked cofactor sum vanishes over $`\\mathbb F_2`$ in every even dimension $`\\ge4`$ for every tuple of marks, although good placements respecting the marks exist (`cofactorSum_blind`).\n- Obstruction frames (Theorem 8(c)-(g)): three splittings into two blocks of columns fail, no law lifts the occupancy of flats, and on the cycle frame RF the Hall and Rado conditions at g = 1 hold with no placement (`xiFrame_not_xpart`, `derYPhi_not_yStep`, `fullPX_phiAF_col_dep`, `jlaw_lift_no`, `cycleFrame_local_not_sufficient`).\n- Zero transversals and the pivot row (Proposition 7(i), (j), Theorem 8(g)): a vector held by s rows needs s zero coordinates under g; an independent row of weight-three vectors has at most two zero transversals; on RF the coordinate map of row 1, not that of row 0, gives a good placement (`card_le_card_zeros_of_placement`, `zeroTransversal_at_most_two`, `cycleFrame_pivot_choice`).\n- Admissible flats in every dimension (Proposition 5(e)): for $`3\\le m<N`$ every family of $`m`$ bases of $`\\mathbb F_2^N`$ has an admissible occupied flat, by counting ones functionals against the coordinate forms of one pivot row, with no case analysis; so every frame of $`n\\ge5`$ bases of $`\\mathbb F_2^{n+1}`$ has one (`admissibleOccupied_of_lt`, `admissibleOccupied_of_five_le`).\n- The coupling law fails (Lemma 9, Theorem 10): for every $`n\\ge4`$ the frame of the standard basis $`e`$ and $`n-1`$ copies of the basis $`B=\\tau e`$, $`\\tau v=v+(\\sum_{s\\notin\\{o,a,b\\}}v_s)(e_a+e_b)`$, has an admissible flat $`F_{ab}(e)`$ occupied by $`B_o=e_o`$ at which no invertible $`g`$ with two rows vanishing on the flat has a placement with zeros on the diagonal and independent columns: in an independent column equal rows take distinct vectors, and each coordinate form at $`a`$ or at $`b`$ vanishes on only two vectors of $`B`$ (`card_le_card_of_column`, `repeatedBasisFrame_no_coupling`, `not_couplingStatementAt`, `not_couplingStatement`).\n\nProved again, with credit: the binary case of ranks three and four, settled for all matroids by W. Chan (1995), M. Cheung (2012) and M. Kirchweger, M. Scheucher and S. Szeider (SAT 2022, LIPIcs 236); the passage between binary matroids and the vector form (Theorem 1), the standard reading of the binary case; Theorem 2, the conclusion of Theorem A of E. Ercan (arXiv:2612.11136v1); $`R_2'(2)`$, which follows from the online form in dimension three over $`\\mathbb F_2`$ (G. P. Bollen and J. Draisma, J. Algebraic Combin. 41 (2015), Remark 4.1); Chow's counterexample to his $`C(2)`$ at rank three, with a parity certificate. Binary rank five is claimed by T. Correia (Zenodo 10.5281/zenodo.24865975, 2026, the online form over $`\\mathbb F_2^5`$, which gives $`R_2'(4)`$) and by A. Uyar (Zenodo 10.5281/zenodo.25128724, 2026, every matroid of rank five); Theorem 6 is a reduction independent of both."
+    },
+    "Result": {
+      "level": 2,
+      "line": 22,
+      "chars": 5156,
+      "text": "Notation: a frame is a family of $`n`$ bases $`A_0,\\dots,A_{n-1}`$ of $`\\mathbb F_2^{n+1}`$; a placement is a family of permutations $`\\sigma_i`$, column $`c`$ holding $`A_i(\\sigma_i c)`$; the normal $`h_c`$ of column $`c`$ has coordinates $`\\det(\\text{column }c, e_j)`$; $`R_2'(n)`$ says that every frame has a placement with linearly independent normals.\n\n**Theorem 1 (bridge).** Rota's basis conjecture holds for all binary matroids iff its vector form holds in every dimension: any $`n`$ bases of $`\\mathbb F_2^n`$, as rows of an $`n\\times n`$ array, can be permuted inside their rows so that every column is a basis.\n\n**Theorem 2 (last basis).** If the normals of a placement are independent, every basis $`b`$ of $`\\mathbb F_2^{n+1}`$ has a permutation $`\\tau`$ with column $`c`$ and $`b_{\\tau(c)}`$ a basis for every $`c`$; hence $`R_2'(n)`$ implies the vector form in dimension $`n+1`$.\n\n**Proposition 3 (criteria).** The normals are independent iff every column is independent and some invertible $`g`$ has $`(gA_i(\\sigma_i c))_c=0`$; iff every column is independent and no nonzero vector lies in the spans of all columns. The property survives invertible changes of coordinates and reordering of rows, and the normal determinant splits along a flat (block law).\n\n**Theorem 4 (ranks at most four).** $`R_2'(2)`$ and $`R_2'(3)`$ hold; the vector form holds in every dimension $`n\\le4`$; it holds in every dimension iff it holds in every dimension $`n\\ge5`$.\n\n**Proposition 5 (light and admissible flats).** For bases of $`\\mathbb F_2^N`$: a pivot law in every dimension, a light flat for odd $`N\\ge4`$ and two rows and for $`N\\ge3`$ and three rows, and every frame of four bases of $`\\mathbb F_2^5`$ is admissible occupied; for $`3\\le m<N`$ every family of $`m`$ bases of $`\\mathbb F_2^N`$ is admissible occupied, in particular every frame of $`n\\ge3`$ bases of $`\\mathbb F_2^{n+1}`$.\n\n**Theorem 6 (rank five, the reduction).** A frame of four bases of $`\\mathbb F_2^5`$ with a full flat (a subspace of dimension three holding three vectors of three rows and two of the fourth) has a good placement; if every frame without a full flat has one, then $`R_2'(4)`$ and the vector form in dimension five hold; and that hypothesis follows from the two hypotheses `DoublyOccupiedStatement` and `SinglyOccupiedStatement` on the occupancy of the flats $`F_{ab}(A_{i_0})`$.\n\n**Proposition 7 (column laws).** The column form of Rado's condition at rank three (any field), the class criteria of a column modulo a flat of dimension three, the column law: $`(e_d,x)`$ is independent iff the restrictions of $`x`$ off $`\\{c,d\\}`$ are, iff $`x`$ is independent and $`e_d\\notin\\mathop{\\mathrm{span}}\\nolimits x`$ (any field), the Hall form of zero transversals, the weight-three law, the transvected pivot law, the multiplicity law (any field: in a placement with zeros on the diagonal under a map $`f`$ and independent columns, a vector held by $`s`$ rows has at least $`s`$ zero coordinates under $`f`$), the orientation law (an independent family of five vectors of $`\\mathbb F_2^5`$ with exactly two zeros each has at most two zero transversals, differing on an odd set of columns), and good placements of the frames $`\\Psi`$ and $`\\Psi'`$ of Theorem 8.\n\n**Theorem 8 (obstructions).** The marked cofactor sum vanishes at the coordinate frame in every even dimension $`\\ge4`$ for every tuple of marks although a good placement respecting the marks exists; Chow's $`C(2)`$ fails at rank three (his $`M(K_4)`$) while his descent holds at every rank; the frames $`\\Xi`$, $`\\Phi`$ and $`\\Phi_{AF}`$ refute three splittings of a placement into two blocks of columns; the admissible occupied frames $`\\Psi`$ and $`\\Psi'`$ have at every flat at most one other row of occupancy at least two; and the frame $`RF`$ satisfies the Hall condition in every row and Rado's condition in every column at $`g=1`$ with no placement there nor at any of the twenty transvections $`t_{ab}`$, while the coordinate map of row $`1`$ gives it a good placement.\n\n**Lemma 9 (column multiplicity).** Over any field, if the column $`c`$ of a placement is linearly independent and the rows of a set $`S`$ are equal to one family, the indices $`\\sigma_i(c)`$, $`i\\in S`$, are pairwise distinct; if they lie in a set $`Z`$, then $`|S|\\le|Z|`$.\n\n**Theorem 10 (the coupling law fails).** Let $`m\\ge4`$, let $`o,a,b`$ be distinct indices in $`\\{0,\\dots,N-1\\}`$, and let $`\\tau v=v+(\\sum_{s\\notin\\{o,a,b\\}}v_s)(e_a+e_b)`$, an involution. The frame with row $`i_0`$ the standard basis $`e`$ and the other $`m-1`$ rows the basis $`B=\\tau e`$ has bases as rows, the vector $`B_o=e_o`$ of every other row on $`F_{ab}(e)=\\mathop{\\mathrm{span}}\\nolimits\\{e_c:c\\ne a,b\\}`$, and an admissible pair $`(x_a,x_b)`$ at this flat; and no invertible $`g`$ with two distinct rows vanishing on $`F_{ab}(e)`$ has a placement with $`(gA_i(\\sigma_i c))_c=0`$ for all $`i,c`$ and independent columns. Hence the coupling law (at every admissible flat $`F_{ab}(A_{i_0})`$ holding a vector of another row, of every frame of $`n`$ bases of $`\\mathbb F_2^{n+1}`$, such a $`g`$ and such a placement) fails at every $`n\\ge4`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 46,
+      "chars": 2219,
+      "text": "The bridge labels the positions of the grid by vectors and reads coordinates in a basis. The rest works inside $`\\mathbb F_2^{n+1}`$: column $`c`$ with a vector $`x`$ is a basis iff $`\\langle h_c,x\\rangle\\ne0`$, and $`\\det(HB^{\\mathsf T})=\\det H\\det B\\ne0`$ gives a nonzero term of the Leibniz expansion, which is the matching of the last basis (the conclusion of Theorem A of E. Ercan, arXiv:2612.11136v1, read over $`\\mathbb F_2`$). Over $`\\mathbb F_2`$ the only nonzero functional vanishing on a hyperplane is its normal, so the question becomes: find an invertible $`g`$ and a placement with zeros on the diagonal of every row read through $`g`$, and independent columns. Dimension three closes by one zero coordinate and two placements whose normal determinants add up to $`1`$; dimension four by the split into shared plane, mixed plane and sparse edges. In dimension five a full flat is placed by a class law in $`\\mathbb F_2^5/P`$; the frames without one are cut by the occupancy of the flats $`F_{ab}(A_{i_0})`$ into the two hypotheses of Theorem 6, and the column laws of Proposition 7 state what a single map $`g`$ decides; among them, a vector held by $`s`$ rows needs $`s`$ zero coordinates under $`g`$, which excludes the coordinate map of row $`0`$ of $`RF`$ and leaves that of row $`1`$. The obstructions are rank counts or parity certificates on fixed frames, with no search over frames or placements. The coupling law is a sufficient condition for $`R_2'(n)`$ by the coordinate criterion, and it fails by a count: over $`\\mathbb F_2`$ the nonzero forms vanishing on $`F_{ab}(e)`$ are $`x_a`$, $`x_b`$ and $`x_a+x_b`$, so two distinct rows of $`g`$ include $`x_a`$ or $`x_b`$; the column of that row must hold $`n-1\\ge3`$ pairwise distinct vectors of $`B`$ (Lemma 9) in a kernel holding two of them. Admissibility checks, in each row of the frame separately, two distinct vectors for the two rows of $`g`$ (Hall's condition row by row); a column with form $`\\pi`$ needs an independent transversal of the zero sets $`Z_i(\\pi)`$, which by Rado's theorem is $`\\mathop{\\mathrm{rank}}\\nolimits\\bigcup_{i\\in S}Z_i(\\pi)\\ge|S|`$ for every set $`S`$ of rows, and the $`n-1`$ equal rows have a union of rank two."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 50,
+      "chars": 10694,
+      "text": "The Lean project in `lean/` checks every numbered statement of the note. Each row names the declarations; the links point to the lines of the package.\n\n| Statement | What it says | Lean declarations |\n| --- | --- | --- |\n| Theorem 1 | the conjecture for all binary matroids is equivalent to its vector form over $`\\mathbb F_2`$ in every dimension | [`RotaBinary.main_bridge`](lean/RotaBinary/BridgeMain.lean#L18), [`RotaBinary.BridgeStatement`](lean/RotaBinary/Bridge.lean#L30), [`RotaBinary.Statement`](lean/RotaBinary/Statement.lean#L45), [`RotaBinary.IsBinary`](lean/RotaBinary/Statement.lean#L31), [`RotaBinary.IsRotaGrid`](lean/RotaBinary/Statement.lean#L38), [`RotaBinary.VectorStatement`](lean/RotaBinary/Bridge.lean#L24) |\n| Theorem 2 | independent column normals accept every last basis; $`R_2'(n)`$ gives the vector form in dimension $`n+1`$ | [`RotaBinary.exists_matching_of_normals`](lean/RotaBinary/RungTwo.lean#L82), [`RotaBinary.vectorStatementAt_of_r2'`](lean/RotaBinary/RungTwoPrime.lean#L31), [`RotaBinary.columnNormal`](lean/RotaBinary/RungTwo.lean#L75), [`RotaBinary.R2'`](lean/RotaBinary/RungTwoPrime.lean#L21), [`RotaBinary.VectorStatementAt`](lean/RotaBinary/RungTwo.lean#L28) |\n| Proposition 3 | coordinate and common-kernel criteria for independent normals; change of coordinates, order of rows, block law | [`RotaBinary.linearIndependent_columnNormal_iff_coord`](lean/RotaBinary/ColumnCoord.lean#L24), [`RotaBinary.linearIndependent_columnNormal_iff`](lean/RotaBinary/ColumnKernel.lean#L143), [`RotaBinary.linearIndependent_columnNormal_of_mulVec`](lean/RotaBinary/RankThree.lean#L115), [`RotaBinary.exists_columnNormal_of_perm_rows`](lean/RotaBinary/SplitFour.lean#L248), [`RotaBinary.det_columnNormal_flat_general`](lean/RotaBinary/FlatBlock.lean#L38), [`RotaBinary.flat_coord_good`](lean/RotaBinary/FlatBlock.lean#L60) |\n| Theorem 4 | $`R_2'(2)`$, $`R_2'(3)`$; the vector form in every dimension $`n\\le4`$; the binary case reduced to $`n\\ge5`$ | [`RotaBinary.r2'_two`](lean/RotaBinary/RankThree.lean#L150), [`RotaBinary.r2'_three`](lean/RotaBinary/EsLaw.lean#L72), [`RotaBinary.vectorStatementAt_of_le_two`](lean/RotaBinary/LowRank.lean#L26), [`RotaBinary.vectorStatementAt_three`](lean/RotaBinary/RankThree.lean#L188), [`RotaBinary.vectorStatementAt_four`](lean/RotaBinary/EsLaw.lean#L83), [`RotaBinary.vectorStatement_iff_five_le`](lean/RotaBinary/EsLaw.lean#L86) |\n| Proposition 5 | light flats in every dimension; every frame of four bases of $`\\mathbb F_2^5`$ is admissible occupied; admissible occupied flats for $`3\\le m<N`$ | [`RotaBinary.pivotN`](lean/RotaBinary/PivotN.lean#L122), [`RotaBinary.exists_light`](lean/RotaBinary/LightPivot.lean#L53), [`RotaBinary.exists_light_pair_of_three_rows`](lean/RotaBinary/LightPair.lean#L31), [`RotaBinary.AdmissibleAt`](lean/RotaBinary/LightRestAdm.lean#L123), [`RotaBinary.AdmissibleOccupied`](lean/RotaBinary/LightRestAdm.lean#L323), [`RotaBinary.exists_admissible_flat`](lean/RotaBinary/LightRestLaw.lean#L66), [`RotaBinary.admissibleOccupied_of_lt`](lean/RotaBinary/AdmissibleOccupiedCount.lean#L170), [`RotaBinary.admissibleOccupied_of_five_le`](lean/RotaBinary/AdmissibleOccupiedCount.lean#L276) |\n| Theorem 6 | full-flat frames are good; dimension five reduced to frames without a full flat, and these to `DoublyOccupiedStatement` and `SinglyOccupiedStatement` | [`RotaBinary.fullP_good`](lean/RotaBinary/FullP.lean#L232), [`RotaBinary.fullPXq_full`](lean/RotaBinary/FullPXQAsm.lean#L41), [`RotaBinary.NoFullFlatStatement`](lean/RotaBinary/FullFlat.lean#L43), [`RotaBinary.r2'_four_of_noFullFlat`](lean/RotaBinary/FullFlat.lean#L49), [`RotaBinary.vectorStatementAt_five_of_noFullFlat`](lean/RotaBinary/FullFlat.lean#L57), [`RotaBinary.DoublyOccupiedStatement`](lean/RotaBinary/OccupancySplit.lean#L41), [`RotaBinary.SinglyOccupiedStatement`](lean/RotaBinary/OccupancySplit.lean#L50), [`RotaBinary.noFullFlatStatement_of_occupancy`](lean/RotaBinary/OccupancySplit.lean#L60), [`RotaBinary.vectorStatementAt_five_of_occupancy`](lean/RotaBinary/OccupancySplit.lean#L79) |\n| Proposition 7 | Rado form of a column, class criteria, column law over any field, Hall form, weight-three law, transvected pivot law, multiplicity law, orientation law, good placements of $`\\Psi`$ and $`\\Psi'`$ | [`RotaBinary.columnRado`](lean/RotaBinary/ColumnRado.lean#L75), [`RotaBinary.jointXY_nu_ne_zero_iff`](lean/RotaBinary/JointXYClass.lean#L130), [`RotaBinary.derY_free_iff`](lean/RotaBinary/DerYCriterion.lean#L217), [`RotaBinary.cons_single_indep_iff_restrict`](lean/RotaBinary/ColumnLaw.lean#L25), [`RotaBinary.restrict_indep_iff_not_mem_span`](lean/RotaBinary/CycleFrameRado.lean#L30), [`RotaBinary.exists_zero_transversal_iff_hall`](lean/RotaBinary/ColumnLaw.lean#L70), [`RotaBinary.twoZero_placement_iff`](lean/RotaBinary/TwoZeroStratum.lean#L334), [`RotaBinary.twoZero_placement_or_obstruction`](lean/RotaBinary/TwoZeroStratum.lean#L352), [`RotaBinary.transvectCoord_all_one_iff`](lean/RotaBinary/TransvectedPivot.lean#L65), [`RotaBinary.coord_all_one_iff`](lean/RotaBinary/TransvectedPivot.lean#L80), [`RotaBinary.not_transvect_zero_placement_of_mem`](lean/RotaBinary/TransvectedPivot.lean#L91), [`RotaBinary.not_zero_placement_of_mem_sum`](lean/RotaBinary/TransvectedPivot.lean#L106), [`RotaBinary.psiD_columnNormal_indep`](lean/RotaBinary/PsiDPlacement.lean#L110), [`RotaBinary.jlaw_psi_good`](lean/RotaBinary/JointLawStPsi.lean#L72), [`RotaBinary.card_le_card_zeros_of_placement`](lean/RotaBinary/CycleFramePivot.lean#L37), [`RotaBinary.zeroTransversal_step`](lean/RotaBinary/ZeroTransversalOrientation.lean#L59), [`RotaBinary.zeroTransversal_sum_diff`](lean/RotaBinary/ZeroTransversalOrientation.lean#L91), [`RotaBinary.zeroTransversal_eq_or_odd_diff`](lean/RotaBinary/ZeroTransversalOrientation.lean#L117), [`RotaBinary.zeroTransversal_at_most_two`](lean/RotaBinary/ZeroTransversalOrientation.lean#L160) |\n| Theorem 8 | cofactor sums vanish in even dimension, Chow's $`C(2)`$ fails at rank three, the frames $`\\Xi`$, $`\\Phi`$, $`\\Phi_{AF}`$, $`\\Psi`$, $`\\Psi'`$, $`RF`$ and its good placement | [`RotaBinary.cofactorSum`](lean/RotaBinary/RungTwoParity.lean#L228), [`RotaBinary.cofactorSum_coord_eq_zero`](lean/RotaBinary/RungTwoParity.lean#L310), [`RotaBinary.cofactorSum_blind`](lean/RotaBinary/RungTwoParity.lean#L386), [`RotaBinary.ChowAt`](lean/RotaBinary/ChowDescent.lean#L30), [`RotaBinary.vectorStatementAt_of_chowAt`](lean/RotaBinary/ChowDescent.lean#L350), [`RotaBinary.chowAt_two_two`](lean/RotaBinary/ChowWitness.lean#L236), [`RotaBinary.not_chowAt_two_three`](lean/RotaBinary/ChowTwoThree.lean#L75), [`RotaBinary.xiFrame_not_xpart`](lean/RotaBinary/DerResidue.lean#L115), [`RotaBinary.derYPhi_not_yStep`](lean/RotaBinary/DerYFreePairNo.lean#L180), [`RotaBinary.fullPX_phiAF_col_dep`](lean/RotaBinary/FullPXNoAF.lean#L100), [`RotaBinary.jlaw_lift_no`](lean/RotaBinary/JointLawLift.lean#L173), [`RotaBinary.jlaw_lift_no_distinct`](lean/RotaBinary/JointLawLift.lean#L272), [`RotaBinary.cycleFrame_no_pivot_placement`](lean/RotaBinary/CycleFrameRado.lean#L141), [`RotaBinary.cycleFrame_local_not_sufficient`](lean/RotaBinary/CycleFrameRado.lean#L173), [`RotaBinary.cycleFrame_pivot_choice`](lean/RotaBinary/CycleFramePivot.lean#L230) |\n| Lemma 9 | in an independent column, rows equal to one family take pairwise distinct indices | [`RotaBinary.card_le_card_of_column`](lean/RotaBinary/RepeatedBasisFrame.lean#L41) |\n| Theorem 10 | the frame of one standard basis and $`m-1\\ge3`$ copies of $`\\tau e`$: rows are bases, $`F_{ab}(e)`$ is occupied and admissible, and no $`g`$ of the coupling law exists; the coupling law fails at every $`n\\ge4`$, and the checked implication `statement_of_coupling` from it has a false hypothesis | [`RotaBinary.repeatedBasisFrame_no_coupling`](lean/RotaBinary/RepeatedBasisFrame.lean#L208), [`RotaBinary.not_couplingStatementAt`](lean/RotaBinary/RepeatedBasisFrame.lean#L287), [`RotaBinary.not_couplingStatement`](lean/RotaBinary/RepeatedBasisFrame.lean#L299), [`RotaBinary.repeatedBasisFrame_indep`](lean/RotaBinary/RepeatedBasisFrame.lean#L156), [`RotaBinary.repeatedBasisFrame_occupied`](lean/RotaBinary/RepeatedBasisFrame.lean#L165), [`RotaBinary.repeatedBasisFrame_admissibleAt`](lean/RotaBinary/RepeatedBasisFrame.lean#L174), [`RotaBinary.repeatedBasisFrame`](lean/RotaBinary/RepeatedBasisFrame.lean#L145), [`RotaBinary.pairTransvectionBasis`](lean/RotaBinary/RepeatedBasisFrame.lean#L52), [`RotaBinary.CouplingStatementAt`](lean/RotaBinary/RepeatedBasisFrame.lean#L273), [`RotaBinary.CouplingStatement`](lean/RotaBinary/CouplingReduction.lean#L37), [`RotaBinary.statement_of_coupling`](lean/RotaBinary/CouplingReduction.lean#L61) |\n\nArgued outside Lean: the reading of Chow's Conjecture 1 as `Statement` (the ground set may hold further elements; the grid uses the elements of the bases); the rank-by-rank reading of Theorem 1, whose backward direction uses the vector form only in the rank of the matroid, so that Theorem 4 gives the binary case of ranks at most four; the attribution of ranks three and four to W. Chan (1995), M. Cheung (2012) and M. Kirchweger, M. Scheucher and S. Szeider (SAT 2022, LIPIcs 236, 4:1-4:18); the reading paragraphs after Theorems 8 and 10, among them the good placement of the frame of Theorem 10 at $`n=4`$ by Theorem 6(a) (the subspace $`\\mathop{\\mathrm{span}}\\nolimits\\{e_o,e_a,e_b\\}`$ holds three vectors of every row), and the further questions of the note.\n\nCredits. No third-party code is copied or adapted. Read and credited: M. Kuehn, arXiv:2612.13854v1, Section 1 (the vector form with repetitions); E. Ercan, arXiv:2612.11136v1, Theorem A and Section 2, polynomial (1) and identity (3), restated over $`\\mathbb F_2`$ in our names; T. Y. Chow, SIAM J. Discrete Math. 23 (2009) 369-371, Conjecture 1, Conjecture 2, $`C(k)`$, Theorems 3 and 4 and the counterexample $`M(K_4)`$ on p. 370 (the parity certificate is ours); A. Uyar, Rota's basis conjecture in rank five, Zenodo 10.5281/zenodo.25128724 (its grid shape compared with `IsRotaGrid`, nothing imported; it claims every matroid of rank five); cited, not read: R. Rado, Quart. J. Math. Oxford 13 (1942) 83-89 (independent transversals of a family of sets in a matroid); G. P. Bollen and J. Draisma, J. Algebraic Combin. 41 (2015) 1001-1012, Remark 4.1, and T. Correia, Zenodo 10.5281/zenodo.24865975 (2026), the online forms over $`\\mathbb F_2^3`$ and $`\\mathbb F_2^5`$; the lean4human statements RotaBasisConjectureForFiniteMatroids and RotaBasisConjectureOverInfiniteFields (Apache-2.0, compared for form only, nothing imported).\n\n[Guide](GUIDE.pdf) · [Research note](binary-rota-basis-ranks-four-five.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 73,
+      "chars": 168,
+      "text": "```sh\ncd lean\nlake exe cache get\nlake build\n```\n\nThe note is `note.tex` with its PDF `binary-rota-basis-ranks-four-five.pdf`; the guide is `GUIDE.tex` with `GUIDE.pdf`."
+    }
+  },
+  "links": [
+    {
+      "text": "`RotaBinary.main_bridge`",
+      "target": "lean/RotaBinary/BridgeMain.lean#L18",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`RotaBinary.BridgeStatement`",
+      "target": "lean/RotaBinary/Bridge.lean#L30",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`RotaBinary.Statement`",
+      "target": "lean/RotaBinary/Statement.lean#L45",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`RotaBinary.IsBinary`",
+      "target": "lean/RotaBinary/Statement.lean#L31",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`RotaBinary.IsRotaGrid`",
+      "target": "lean/RotaBinary/Statement.lean#L38",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`RotaBinary.VectorStatement`",
+      "target": "lean/RotaBinary/Bridge.lean#L24",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`RotaBinary.exists_matching_of_normals`",
+      "target": "lean/RotaBinary/RungTwo.lean#L82",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`RotaBinary.vectorStatementAt_of_r2'`",
+      "target": "lean/RotaBinary/RungTwoPrime.lean#L31",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`RotaBinary.columnNormal`",
+      "target": "lean/RotaBinary/RungTwo.lean#L75",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`RotaBinary.R2'`",
+      "target": "lean/RotaBinary/RungTwoPrime.lean#L21",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`RotaBinary.VectorStatementAt`",
+      "target": "lean/RotaBinary/RungTwo.lean#L28",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`RotaBinary.linearIndependent_columnNormal_iff_coord`",
+      "target": "lean/RotaBinary/ColumnCoord.lean#L24",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`RotaBinary.linearIndependent_columnNormal_iff`",
+      "target": "lean/RotaBinary/ColumnKernel.lean#L143",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`RotaBinary.linearIndependent_columnNormal_of_mulVec`",
+      "target": "lean/RotaBinary/RankThree.lean#L115",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`RotaBinary.exists_columnNormal_of_perm_rows`",
+      "target": "lean/RotaBinary/SplitFour.lean#L248",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`RotaBinary.det_columnNormal_flat_general`",
+      "target": "lean/RotaBinary/FlatBlock.lean#L38",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`RotaBinary.flat_coord_good`",
+      "target": "lean/RotaBinary/FlatBlock.lean#L60",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`RotaBinary.r2'_two`",
+      "target": "lean/RotaBinary/RankThree.lean#L150",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`RotaBinary.r2'_three`",
+      "target": "lean/RotaBinary/EsLaw.lean#L72",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`RotaBinary.vectorStatementAt_of_le_two`",
+      "target": "lean/RotaBinary/LowRank.lean#L26",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`RotaBinary.vectorStatementAt_three`",
+      "target": "lean/RotaBinary/RankThree.lean#L188",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`RotaBinary.vectorStatementAt_four`",
+      "target": "lean/RotaBinary/EsLaw.lean#L83",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`RotaBinary.vectorStatement_iff_five_le`",
+      "target": "lean/RotaBinary/EsLaw.lean#L86",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`RotaBinary.pivotN`",
+      "target": "lean/RotaBinary/PivotN.lean#L122",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`RotaBinary.exists_light`",
+      "target": "lean/RotaBinary/LightPivot.lean#L53",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`RotaBinary.exists_light_pair_of_three_rows`",
+      "target": "lean/RotaBinary/LightPair.lean#L31",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`RotaBinary.AdmissibleAt`",
+      "target": "lean/RotaBinary/LightRestAdm.lean#L123",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`RotaBinary.AdmissibleOccupied`",
+      "target": "lean/RotaBinary/LightRestAdm.lean#L323",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`RotaBinary.exists_admissible_flat`",
+      "target": "lean/RotaBinary/LightRestLaw.lean#L66",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`RotaBinary.admissibleOccupied_of_lt`",
+      "target": "lean/RotaBinary/AdmissibleOccupiedCount.lean#L170",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`RotaBinary.admissibleOccupied_of_five_le`",
+      "target": "lean/RotaBinary/AdmissibleOccupiedCount.lean#L276",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`RotaBinary.fullP_good`",
+      "target": "lean/RotaBinary/FullP.lean#L232",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RotaBinary.fullPXq_full`",
+      "target": "lean/RotaBinary/FullPXQAsm.lean#L41",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RotaBinary.NoFullFlatStatement`",
+      "target": "lean/RotaBinary/FullFlat.lean#L43",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RotaBinary.r2'_four_of_noFullFlat`",
+      "target": "lean/RotaBinary/FullFlat.lean#L49",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RotaBinary.vectorStatementAt_five_of_noFullFlat`",
+      "target": "lean/RotaBinary/FullFlat.lean#L57",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RotaBinary.DoublyOccupiedStatement`",
+      "target": "lean/RotaBinary/OccupancySplit.lean#L41",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RotaBinary.SinglyOccupiedStatement`",
+      "target": "lean/RotaBinary/OccupancySplit.lean#L50",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RotaBinary.noFullFlatStatement_of_occupancy`",
+      "target": "lean/RotaBinary/OccupancySplit.lean#L60",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RotaBinary.vectorStatementAt_five_of_occupancy`",
+      "target": "lean/RotaBinary/OccupancySplit.lean#L79",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RotaBinary.columnRado`",
+      "target": "lean/RotaBinary/ColumnRado.lean#L75",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.jointXY_nu_ne_zero_iff`",
+      "target": "lean/RotaBinary/JointXYClass.lean#L130",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.derY_free_iff`",
+      "target": "lean/RotaBinary/DerYCriterion.lean#L217",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.cons_single_indep_iff_restrict`",
+      "target": "lean/RotaBinary/ColumnLaw.lean#L25",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.restrict_indep_iff_not_mem_span`",
+      "target": "lean/RotaBinary/CycleFrameRado.lean#L30",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.exists_zero_transversal_iff_hall`",
+      "target": "lean/RotaBinary/ColumnLaw.lean#L70",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.twoZero_placement_iff`",
+      "target": "lean/RotaBinary/TwoZeroStratum.lean#L334",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.twoZero_placement_or_obstruction`",
+      "target": "lean/RotaBinary/TwoZeroStratum.lean#L352",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.transvectCoord_all_one_iff`",
+      "target": "lean/RotaBinary/TransvectedPivot.lean#L65",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.coord_all_one_iff`",
+      "target": "lean/RotaBinary/TransvectedPivot.lean#L80",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.not_transvect_zero_placement_of_mem`",
+      "target": "lean/RotaBinary/TransvectedPivot.lean#L91",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.not_zero_placement_of_mem_sum`",
+      "target": "lean/RotaBinary/TransvectedPivot.lean#L106",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.psiD_columnNormal_indep`",
+      "target": "lean/RotaBinary/PsiDPlacement.lean#L110",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.jlaw_psi_good`",
+      "target": "lean/RotaBinary/JointLawStPsi.lean#L72",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.card_le_card_zeros_of_placement`",
+      "target": "lean/RotaBinary/CycleFramePivot.lean#L37",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.zeroTransversal_step`",
+      "target": "lean/RotaBinary/ZeroTransversalOrientation.lean#L59",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.zeroTransversal_sum_diff`",
+      "target": "lean/RotaBinary/ZeroTransversalOrientation.lean#L91",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.zeroTransversal_eq_or_odd_diff`",
+      "target": "lean/RotaBinary/ZeroTransversalOrientation.lean#L117",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.zeroTransversal_at_most_two`",
+      "target": "lean/RotaBinary/ZeroTransversalOrientation.lean#L160",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RotaBinary.cofactorSum`",
+      "target": "lean/RotaBinary/RungTwoParity.lean#L228",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.cofactorSum_coord_eq_zero`",
+      "target": "lean/RotaBinary/RungTwoParity.lean#L310",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.cofactorSum_blind`",
+      "target": "lean/RotaBinary/RungTwoParity.lean#L386",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.ChowAt`",
+      "target": "lean/RotaBinary/ChowDescent.lean#L30",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.vectorStatementAt_of_chowAt`",
+      "target": "lean/RotaBinary/ChowDescent.lean#L350",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.chowAt_two_two`",
+      "target": "lean/RotaBinary/ChowWitness.lean#L236",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.not_chowAt_two_three`",
+      "target": "lean/RotaBinary/ChowTwoThree.lean#L75",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.xiFrame_not_xpart`",
+      "target": "lean/RotaBinary/DerResidue.lean#L115",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.derYPhi_not_yStep`",
+      "target": "lean/RotaBinary/DerYFreePairNo.lean#L180",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.fullPX_phiAF_col_dep`",
+      "target": "lean/RotaBinary/FullPXNoAF.lean#L100",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.jlaw_lift_no`",
+      "target": "lean/RotaBinary/JointLawLift.lean#L173",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.jlaw_lift_no_distinct`",
+      "target": "lean/RotaBinary/JointLawLift.lean#L272",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.cycleFrame_no_pivot_placement`",
+      "target": "lean/RotaBinary/CycleFrameRado.lean#L141",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.cycleFrame_local_not_sufficient`",
+      "target": "lean/RotaBinary/CycleFrameRado.lean#L173",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.cycleFrame_pivot_choice`",
+      "target": "lean/RotaBinary/CycleFramePivot.lean#L230",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`RotaBinary.card_le_card_of_column`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L41",
+      "kind": "declaration",
+      "line": 64
+    },
+    {
+      "text": "`RotaBinary.repeatedBasisFrame_no_coupling`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L208",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.not_couplingStatementAt`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L287",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.not_couplingStatement`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L299",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.repeatedBasisFrame_indep`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L156",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.repeatedBasisFrame_occupied`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L165",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.repeatedBasisFrame_admissibleAt`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L174",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.repeatedBasisFrame`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L145",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.pairTransvectionBasis`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L52",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.CouplingStatementAt`",
+      "target": "lean/RotaBinary/RepeatedBasisFrame.lean#L273",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.CouplingStatement`",
+      "target": "lean/RotaBinary/CouplingReduction.lean#L37",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RotaBinary.statement_of_coupling`",
+      "target": "lean/RotaBinary/CouplingReduction.lean#L61",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 71
+    },
+    {
+      "text": "Research note",
+      "target": "binary-rota-basis-ranks-four-five.pdf",
+      "kind": "pdf",
+      "line": 71
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 71
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 71
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "`RotaBinary.main_bridge`",
+      "path": "lean/RotaBinary/BridgeMain.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeMain.lean",
+      "line": 18,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.BridgeStatement`",
+      "path": "lean/RotaBinary/Bridge.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Bridge.lean",
+      "line": 30,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.Statement`",
+      "path": "lean/RotaBinary/Statement.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Statement.lean",
+      "line": 45,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.IsBinary`",
+      "path": "lean/RotaBinary/Statement.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Statement.lean",
+      "line": 31,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.IsRotaGrid`",
+      "path": "lean/RotaBinary/Statement.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Statement.lean",
+      "line": 38,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.VectorStatement`",
+      "path": "lean/RotaBinary/Bridge.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Bridge.lean",
+      "line": 24,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.exists_matching_of_normals`",
+      "path": "lean/RotaBinary/RungTwo.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwo.lean",
+      "line": 82,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.vectorStatementAt_of_r2'`",
+      "path": "lean/RotaBinary/RungTwoPrime.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoPrime.lean",
+      "line": 31,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.columnNormal`",
+      "path": "lean/RotaBinary/RungTwo.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwo.lean",
+      "line": 75,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.R2'`",
+      "path": "lean/RotaBinary/RungTwoPrime.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoPrime.lean",
+      "line": 21,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.VectorStatementAt`",
+      "path": "lean/RotaBinary/RungTwo.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwo.lean",
+      "line": 28,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.linearIndependent_columnNormal_iff_coord`",
+      "path": "lean/RotaBinary/ColumnCoord.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnCoord.lean",
+      "line": 24,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.linearIndependent_columnNormal_iff`",
+      "path": "lean/RotaBinary/ColumnKernel.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnKernel.lean",
+      "line": 143,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.linearIndependent_columnNormal_of_mulVec`",
+      "path": "lean/RotaBinary/RankThree.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RankThree.lean",
+      "line": 115,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.exists_columnNormal_of_perm_rows`",
+      "path": "lean/RotaBinary/SplitFour.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SplitFour.lean",
+      "line": 248,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.det_columnNormal_flat_general`",
+      "path": "lean/RotaBinary/FlatBlock.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FlatBlock.lean",
+      "line": 38,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.flat_coord_good`",
+      "path": "lean/RotaBinary/FlatBlock.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FlatBlock.lean",
+      "line": 60,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.r2'_two`",
+      "path": "lean/RotaBinary/RankThree.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RankThree.lean",
+      "line": 150,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.r2'_three`",
+      "path": "lean/RotaBinary/EsLaw.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsLaw.lean",
+      "line": 72,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.vectorStatementAt_of_le_two`",
+      "path": "lean/RotaBinary/LowRank.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LowRank.lean",
+      "line": 26,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.vectorStatementAt_three`",
+      "path": "lean/RotaBinary/RankThree.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RankThree.lean",
+      "line": 188,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.vectorStatementAt_four`",
+      "path": "lean/RotaBinary/EsLaw.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsLaw.lean",
+      "line": 83,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.vectorStatement_iff_five_le`",
+      "path": "lean/RotaBinary/EsLaw.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsLaw.lean",
+      "line": 86,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.pivotN`",
+      "path": "lean/RotaBinary/PivotN.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/PivotN.lean",
+      "line": 122,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.exists_light`",
+      "path": "lean/RotaBinary/LightPivot.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightPivot.lean",
+      "line": 53,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.exists_light_pair_of_three_rows`",
+      "path": "lean/RotaBinary/LightPair.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightPair.lean",
+      "line": 31,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.AdmissibleAt`",
+      "path": "lean/RotaBinary/LightRestAdm.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightRestAdm.lean",
+      "line": 123,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.AdmissibleOccupied`",
+      "path": "lean/RotaBinary/LightRestAdm.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightRestAdm.lean",
+      "line": 323,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.exists_admissible_flat`",
+      "path": "lean/RotaBinary/LightRestLaw.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightRestLaw.lean",
+      "line": 66,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.admissibleOccupied_of_lt`",
+      "path": "lean/RotaBinary/AdmissibleOccupiedCount.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/AdmissibleOccupiedCount.lean",
+      "line": 170,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.admissibleOccupied_of_five_le`",
+      "path": "lean/RotaBinary/AdmissibleOccupiedCount.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/AdmissibleOccupiedCount.lean",
+      "line": 276,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.fullP_good`",
+      "path": "lean/RotaBinary/FullP.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullP.lean",
+      "line": 232,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.fullPXq_full`",
+      "path": "lean/RotaBinary/FullPXQAsm.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQAsm.lean",
+      "line": 41,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.NoFullFlatStatement`",
+      "path": "lean/RotaBinary/FullFlat.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean",
+      "line": 43,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.r2'_four_of_noFullFlat`",
+      "path": "lean/RotaBinary/FullFlat.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean",
+      "line": 49,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.vectorStatementAt_five_of_noFullFlat`",
+      "path": "lean/RotaBinary/FullFlat.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean",
+      "line": 57,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.DoublyOccupiedStatement`",
+      "path": "lean/RotaBinary/OccupancySplit.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean",
+      "line": 41,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.SinglyOccupiedStatement`",
+      "path": "lean/RotaBinary/OccupancySplit.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean",
+      "line": 50,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.noFullFlatStatement_of_occupancy`",
+      "path": "lean/RotaBinary/OccupancySplit.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean",
+      "line": 60,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.vectorStatementAt_five_of_occupancy`",
+      "path": "lean/RotaBinary/OccupancySplit.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean",
+      "line": 79,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.columnRado`",
+      "path": "lean/RotaBinary/ColumnRado.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnRado.lean",
+      "line": 75,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.jointXY_nu_ne_zero_iff`",
+      "path": "lean/RotaBinary/JointXYClass.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointXYClass.lean",
+      "line": 130,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.derY_free_iff`",
+      "path": "lean/RotaBinary/DerYCriterion.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/DerYCriterion.lean",
+      "line": 217,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.cons_single_indep_iff_restrict`",
+      "path": "lean/RotaBinary/ColumnLaw.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnLaw.lean",
+      "line": 25,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.restrict_indep_iff_not_mem_span`",
+      "path": "lean/RotaBinary/CycleFrameRado.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFrameRado.lean",
+      "line": 30,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.exists_zero_transversal_iff_hall`",
+      "path": "lean/RotaBinary/ColumnLaw.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnLaw.lean",
+      "line": 70,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.twoZero_placement_iff`",
+      "path": "lean/RotaBinary/TwoZeroStratum.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TwoZeroStratum.lean",
+      "line": 334,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.twoZero_placement_or_obstruction`",
+      "path": "lean/RotaBinary/TwoZeroStratum.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TwoZeroStratum.lean",
+      "line": 352,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.transvectCoord_all_one_iff`",
+      "path": "lean/RotaBinary/TransvectedPivot.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TransvectedPivot.lean",
+      "line": 65,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.coord_all_one_iff`",
+      "path": "lean/RotaBinary/TransvectedPivot.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TransvectedPivot.lean",
+      "line": 80,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.not_transvect_zero_placement_of_mem`",
+      "path": "lean/RotaBinary/TransvectedPivot.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TransvectedPivot.lean",
+      "line": 91,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.not_zero_placement_of_mem_sum`",
+      "path": "lean/RotaBinary/TransvectedPivot.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TransvectedPivot.lean",
+      "line": 106,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.psiD_columnNormal_indep`",
+      "path": "lean/RotaBinary/PsiDPlacement.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/PsiDPlacement.lean",
+      "line": 110,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.jlaw_psi_good`",
+      "path": "lean/RotaBinary/JointLawStPsi.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointLawStPsi.lean",
+      "line": 72,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.card_le_card_zeros_of_placement`",
+      "path": "lean/RotaBinary/CycleFramePivot.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFramePivot.lean",
+      "line": 37,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.zeroTransversal_step`",
+      "path": "lean/RotaBinary/ZeroTransversalOrientation.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ZeroTransversalOrientation.lean",
+      "line": 59,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.zeroTransversal_sum_diff`",
+      "path": "lean/RotaBinary/ZeroTransversalOrientation.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ZeroTransversalOrientation.lean",
+      "line": 91,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.zeroTransversal_eq_or_odd_diff`",
+      "path": "lean/RotaBinary/ZeroTransversalOrientation.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ZeroTransversalOrientation.lean",
+      "line": 117,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.zeroTransversal_at_most_two`",
+      "path": "lean/RotaBinary/ZeroTransversalOrientation.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ZeroTransversalOrientation.lean",
+      "line": 160,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.cofactorSum`",
+      "path": "lean/RotaBinary/RungTwoParity.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoParity.lean",
+      "line": 228,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.cofactorSum_coord_eq_zero`",
+      "path": "lean/RotaBinary/RungTwoParity.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoParity.lean",
+      "line": 310,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.cofactorSum_blind`",
+      "path": "lean/RotaBinary/RungTwoParity.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoParity.lean",
+      "line": 386,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.ChowAt`",
+      "path": "lean/RotaBinary/ChowDescent.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowDescent.lean",
+      "line": 30,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.vectorStatementAt_of_chowAt`",
+      "path": "lean/RotaBinary/ChowDescent.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowDescent.lean",
+      "line": 350,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.chowAt_two_two`",
+      "path": "lean/RotaBinary/ChowWitness.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowWitness.lean",
+      "line": 236,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.not_chowAt_two_three`",
+      "path": "lean/RotaBinary/ChowTwoThree.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowTwoThree.lean",
+      "line": 75,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.xiFrame_not_xpart`",
+      "path": "lean/RotaBinary/DerResidue.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/DerResidue.lean",
+      "line": 115,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.derYPhi_not_yStep`",
+      "path": "lean/RotaBinary/DerYFreePairNo.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/DerYFreePairNo.lean",
+      "line": 180,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.fullPX_phiAF_col_dep`",
+      "path": "lean/RotaBinary/FullPXNoAF.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXNoAF.lean",
+      "line": 100,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.jlaw_lift_no`",
+      "path": "lean/RotaBinary/JointLawLift.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointLawLift.lean",
+      "line": 173,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.jlaw_lift_no_distinct`",
+      "path": "lean/RotaBinary/JointLawLift.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointLawLift.lean",
+      "line": 272,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.cycleFrame_no_pivot_placement`",
+      "path": "lean/RotaBinary/CycleFrameRado.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFrameRado.lean",
+      "line": 141,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.cycleFrame_local_not_sufficient`",
+      "path": "lean/RotaBinary/CycleFrameRado.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFrameRado.lean",
+      "line": 173,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.cycleFrame_pivot_choice`",
+      "path": "lean/RotaBinary/CycleFramePivot.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFramePivot.lean",
+      "line": 230,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.card_le_card_of_column`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 41,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.repeatedBasisFrame_no_coupling`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 208,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.not_couplingStatementAt`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 287,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.not_couplingStatement`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 299,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.repeatedBasisFrame_indep`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 156,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.repeatedBasisFrame_occupied`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 165,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.repeatedBasisFrame_admissibleAt`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 174,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.repeatedBasisFrame`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 145,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.pairTransvectionBasis`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 52,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.CouplingStatementAt`",
+      "path": "lean/RotaBinary/RepeatedBasisFrame.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "line": 273,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.CouplingStatement`",
+      "path": "lean/RotaBinary/CouplingReduction.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CouplingReduction.lean",
+      "line": 37,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RotaBinary.statement_of_coupling`",
+      "path": "lean/RotaBinary/CouplingReduction.lean",
+      "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CouplingReduction.lean",
+      "line": 61,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 2,
+      "arxiv_id": 2,
+      "url": 0
+    },
+    "dois": [
+      {
+        "value": "10.5281/zenodo.24865975",
+        "line": 3
+      },
+      {
+        "value": "10.5281/zenodo.25128724",
+        "line": 3
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "2612.11136v1",
+        "base": "2612.11136",
+        "version": "v1",
+        "line": 20
+      },
+      {
+        "value": "2612.13854v1",
+        "base": "2612.13854",
+        "version": "v1",
+        "line": 69
+      }
+    ],
+    "urls": []
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "# Rota's basis conjecture over the field with two elements: binary matroids, ranks up to four, and a reduction of rank five",
+      "line": 1,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Rota's basis conjecture (G.-C. Rota, 1989; R. Huang and G.-C. Rota, Discrete Math. 128 (1994) 225-236, Conjecture 4) reads, in the form of T. Y. Chow (SIAM J. Discrete Math. 23 (2009) 369-371, Conjecture 1): \"Let M be a matroid of rank n on n² elements that is a disjoint union of n bases B1, B2, ..., Bn.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Then there exists an n × n grid G containing each element of M exactly once, such that for every i the elements of Bi appear in the ith row of G and such that every column of G is a basis of M.\" We prove in Lean the case of binary matroids of rank at most four, prove that the case of all binary matroids is equivalent to the vector form over $`\\mathbb F_2`$ in every dimension $`n\\ge5`$, and reduce binary rank five to two statements on the occupancy of codimension-two flats of a frame of four bases of $`\\mathbb F_2^5`$.",
+      "line": 3,
+      "triggers": [
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "41 (2015), Remark 4.1); Chow's counterexample to his $`C(2)`$ at rank three, with a parity certificate.",
+      "line": 20,
+      "triggers": [
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "**Theorem 1 (bridge).** Rota's basis conjecture holds for all binary matroids iff its vector form holds in every dimension: any $`n`$ bases of $`\\mathbb F_2^n`$, as rows of an $`n\\times n`$ array, can be permuted inside their rows so that every column is a basis.",
+      "line": 26,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "| Theorem 1 | the conjecture for all binary matroids is equivalent to its vector form over $`\\mathbb F_2`$ in every dimension | [`RotaBinary.main_bridge`](lean/RotaBinary/BridgeMain.lean#L18), [`RotaBinary.BridgeStatement`](lean/RotaBinary/Bridge.lean#L30), [`RotaBinary.Statement`](lean/RotaBinary/Statement.lean#L45), [`RotaBinary.IsBinary`](lean/RotaBinary/Statement.lean#L31), [`RotaBinary.IsRotaGrid`](lean/RotaBinary/Statement.lean#L38), [`RotaBinary.VectorStatement`](lean/RotaBinary/Bridge.lean#L24) |",
+      "line": 56,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Argued outside Lean: the reading of Chow's Conjecture 1 as `Statement` (the ground set may hold further elements; the grid uses the elements of the bases); the rank-by-rank reading of Theorem 1, whose backward direction uses the vector form only in the rank of the matroid, so that Theorem 4 gives the binary case of ranks at most four; the attribution of ranks three and four to W. Chan (1995), M. Cheung (2012) and M. Kirchweger, M. Scheucher and S. Szeider (SAT 2022, LIPIcs 236, 4:1-4:18); the reading paragraphs after Theorems 8 and 10, among them the good placement of the frame of Theorem 10 at $`n=4`$ by Theorem 6(a) (the subspace $`\\mathop{\\mathrm{span}}\\nolimits\\{e_o,e_a,e_b\\}`$ holds three vectors of every row), and the further questions of the note.",
+      "line": 67,
+      "triggers": [
+        "conjecture",
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Read and credited: M. Kuehn, arXiv:2612.13854v1, Section 1 (the vector form with repetitions); E. Ercan, arXiv:2612.11136v1, Theorem A and Section 2, polynomial (1) and identity (3), restated over $`\\mathbb F_2`$ in our names; T. Y. Chow, SIAM J. Discrete Math. 23 (2009) 369-371, Conjecture 1, Conjecture 2, $`C(k)`$, Theorems 3 and 4 and the counterexample $`M(K_4)`$ on p. 370 (the parity certificate is ours); A. Uyar, Rota's basis conjecture in rank five, Zenodo 10.5281/zenodo.25128724 (its grid shape compared with `IsRotaGrid`, nothing imported; it claims every matroid of rank five); cited, not read: R. Rado, Quart.",
+      "line": 69,
+      "triggers": [
+        "conjecture",
+        "counterexample",
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Argued outside Lean: the reading of Chow's Conjecture 1 as `Statement` (the ground set may hold further elements; the grid uses the elements of the bases); the rank-by-rank reading of Theorem 1, whose backward direction uses the vector form only in the rank of the matroid, so that Theorem 4 gives the binary case of ranks at most four; the attribution of ranks three and four to W. Chan (1995), M. Cheung (2012) and M. Kirchweger, M. Scheucher and S. Szeider (SAT 2022, LIPIcs 236, 4:1-4:18); the reading paragraphs after Theorems 8 and 10, among them the good placement of the frame of Theorem 10 at $`n=4`$ by Theorem 6(a) (the subspace $`\\mathop{\\mathrm{span}}\\nolimits\\{e_o,e_a,e_b\\}`$ holds three vectors of every row), and the further questions of the note.",
+      "line": 67
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/binary-rota-basis-ranks-four-five/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/binary-rota-basis-ranks-four-five/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/binary-rota-basis-ranks-four-five/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/binary-rota-basis-ranks-four-five/lean/lakefile.toml",
+        "format": "toml",
+        "package": "RotaBinary",
+        "default_targets": [
+          "RotaBinary"
+        ],
+        "lean_libs": [
+          "RotaBinary"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "RotaBinary"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 107,
+    "lean_lines": 36421,
+    "lean_bytes": 1638944,
+    "statement_files": 104,
+    "statement_file_paths": [
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/AdmissibleOccupiedCount.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BlockLaw.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeBackward.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeForward.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeMain.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowDescent.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowTwoThree.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowWitness.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ClassShadow.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnCoord.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnKernel.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnLaw.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnRado.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CouplingReduction.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Cut211.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Cut211Base.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Cut211T1.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Cut211T4.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Cut22.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Cut22Base.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Cut22Types.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Cut31.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Cut31Risk.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFramePivot.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFrameRado.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/DerResidue.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/DerYCriterion.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/DerYFreePairNo.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsAssembly.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsGoodReduce.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsLaw.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsPivot.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsTransport.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FlatBlock.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FlatChoice.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FlatColumn.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FreeFlatSum.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullP.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPCore.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPTransfer.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXFit.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXNoAF.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQAsm.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQCh.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQChB.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQChC.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQChN.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQCoreB.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQFormA.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQFormB.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQPhiAF.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQReindex.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQYcol.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXWitness.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/GreedyX.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/HalfChoice.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/HalfTransport.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointLawLift.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointLawStPsi.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointXYClass.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightPair.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightPivot.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightRestAdm.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightRestLaw.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LineCollapse.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LowRank.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/MixedAllClasses.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/MixedGeneral.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/MixedPatternCases.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/MixedPatterns.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/MixedTransport.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Occupation.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OffPlane.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/PFrame.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/PivotN.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/PlaneChoice.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/PsiDPlacement.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RadoThree.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RankThree.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwo.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoParity.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoPrime.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Sanity.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SharedPlane.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SparseF3.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SparseF4.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SparseF7.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SparseForced.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SparsePatterns.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SparseQuadPattern.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SparseTransport.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SparseTriple.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SplitFour.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TransvectedPivot.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TwoCommon.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TwoEqualFour.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TwoZeroStratum.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/UFrame.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/VectorMatroid.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/XRadoAdmRisk.lean",
+      "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ZeroTransversalOrientation.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources",
+      "contribution"
+    ],
+    "text_chars": 33931,
+    "link_count": 0,
+    "links": [],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.main_bridge",
+        "description": "Bridge. Statement ↔ VectorStatement.",
+        "path": "lean/RotaBinary/BridgeMain.lean#L18",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeMain.lean",
+        "line": 18,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.BridgeStatement",
+        "description": "Bridge. Rota's basis conjecture holds for all binary matroids (with disjoint bases, the form of Chow's Conjecture 1) exactly when it holds for 𝔽₂ⁿ in every dimension.",
+        "path": "lean/RotaBinary/Bridge.lean#L30",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Bridge.lean",
+        "line": 30,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.Statement",
+        "description": "Rota's basis conjecture for all binary matroids. For every binary matroid M of rank n and every n pairwise disjoint bases B 0, …, B (n - 1) of M, their n² elements can be arranged into an n × n grid whose rows are the B i and whose columns are bases of M.",
+        "path": "lean/RotaBinary/Statement.lean#L45",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Statement.lean",
+        "line": 45,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.IsBinary",
+        "description": "A binary matroid admits a labelling by vectors over 𝔽₂ that represents independence on the ground set.",
+        "path": "lean/RotaBinary/Statement.lean#L31",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Statement.lean",
+        "line": 31,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.IsRotaGrid",
+        "description": "An n × n grid g with rows B 0, …, B (n - 1) whose columns are bases of M: row i lists every element of B i exactly once (g i maps Fin n bijectively onto B i), and for every j the set {g 0 j, …, g (n - 1) j} of the entries of column j is a basis of M.",
+        "path": "lean/RotaBinary/Statement.lean#L38",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Statement.lean",
+        "line": 38,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.VectorStatement",
+        "description": "Rota's basis conjecture for 𝔽₂ⁿ, every dimension. For every n and every family of n bases B 0, …, B (n - 1) of Fin n → ZMod 2 (row i is the linearly independent family B i 0, …, B i (n - 1) of n vectors), there are permutations σ i of the rows such that for every j the column B 0 (σ 0 j), …, B (n - 1) (σ (n - 1) j) is linearly independent, hence a basis.",
+        "path": "lean/RotaBinary/Bridge.lean#L24",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Bridge.lean",
+        "line": 24,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.exists_matching_of_normals",
+        "description": "Universal last basis (the conclusion of Theorem A of Ercan, arXiv:2612.11136v1, p. 1, read over ZMod 2): when the column normals of a placement are linearly independent, every last basis b can be matched to the columns, b (τ c) completing column c to a basis.",
+        "path": "lean/RotaBinary/RungTwo.lean#L82",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwo.lean",
+        "line": 82,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.vectorStatementAt_of_r2'",
+        "description": "The reduction needs only the empty prescription.",
+        "path": "lean/RotaBinary/RungTwoPrime.lean#L31",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoPrime.lean",
+        "line": 31,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.columnNormal",
+        "description": "The column normals of a placement σ of the rows A 0, …, A (n - 1) of a square of order n + 1: the normal of column c is the normal of the hyperplane spanned by its n entries.",
+        "path": "lean/RotaBinary/RungTwo.lean#L75",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwo.lean",
+        "line": 75,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.R2'",
+        "description": "Property R2 with the empty prescription: n bases of 𝔽₂ⁿ⁺¹ admit a placement whose column normals are linearly independent.",
+        "path": "lean/RotaBinary/RungTwoPrime.lean#L21",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoPrime.lean",
+        "line": 21,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.VectorStatementAt",
+        "description": "One dimension of VectorStatement.",
+        "path": "lean/RotaBinary/RungTwo.lean#L28",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwo.lean",
+        "line": 28,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.linearIndependent_columnNormal_iff_coord",
+        "description": "Coordinate criterion.",
+        "path": "lean/RotaBinary/ColumnCoord.lean#L24",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnCoord.lean",
+        "line": 24,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.linearIndependent_columnNormal_iff",
+        "description": "Common kernel vector criterion. The column normals of a placement σ are linearly independent iff every column is linearly independent and the only vector lying in the spans of all columns is zero.",
+        "path": "lean/RotaBinary/ColumnKernel.lean#L143",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnKernel.lean",
+        "line": 143,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.linearIndependent_columnNormal_of_mulVec",
+        "description": "Change of coordinates. If the frame moved by an invertible P has independent column normals for σ, so has the original frame (the normal matrix of the original frame is g * P).",
+        "path": "lean/RotaBinary/RankThree.lean#L115",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RankThree.lean",
+        "line": 115,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.exists_columnNormal_of_perm_rows",
+        "description": "Order of the rows. The conclusion of R2' for a frame does not depend on the order of its rows: a placement of the permuted frame, composed with the inverse permutation, places the frame with the same columns.",
+        "path": "lean/RotaBinary/SplitFour.lean#L248",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/SplitFour.lean",
+        "line": 248,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.det_columnNormal_flat_general",
+        "description": "The block law of the flat recursion. If the normals of the columns c with ¬ p c vanish on the coordinates j with p j, the normal determinant is the product of the two diagonal blocks.",
+        "path": "lean/RotaBinary/FlatBlock.lean#L38",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FlatBlock.lean",
+        "line": 38,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.flat_coord_good",
+        "description": "The flat recursion through the coordinate criterion. Independent columns and an invertible g whose row c vanishes on the entries of column c, block triangular for p with both diagonal blocks invertible, give independent column normals.",
+        "path": "lean/RotaBinary/FlatBlock.lean#L60",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FlatBlock.lean",
+        "line": 60,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.r2'_two",
+        "description": "Property R2 in dimension three (R2' 2): two bases of 𝔽₂³ admit a placement with linearly independent column normals.",
+        "path": "lean/RotaBinary/RankThree.lean#L150",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RankThree.lean",
+        "line": 150,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.r2'_three",
+        "description": "R2' 3: every three bases of 𝔽₂⁴ have a placement with independent column normals.",
+        "path": "lean/RotaBinary/EsLaw.lean#L72",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsLaw.lean",
+        "line": 72,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.vectorStatementAt_of_le_two",
+        "description": "The vector form of the binary basis conjecture in dimensions at most two.",
+        "path": "lean/RotaBinary/LowRank.lean#L26",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LowRank.lean",
+        "line": 26,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.vectorStatementAt_three",
+        "description": "Binary Rota at rank three: every three bases of 𝔽₂³ form a grid with independent columns. Rank three is known (Chan); this proof is the argument through R2'.",
+        "path": "lean/RotaBinary/RankThree.lean#L188",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RankThree.lean",
+        "line": 188,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.vectorStatementAt_four",
+        "description": "Binary Rota at rank four: every four bases of 𝔽₂⁴ form a grid with independent columns. Rank four is known (by a computer search); this proof is the argument through R2'.",
+        "path": "lean/RotaBinary/EsLaw.lean#L83",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsLaw.lean",
+        "line": 83,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.vectorStatement_iff_five_le",
+        "description": "The target reduces to ranks at least five.",
+        "path": "lean/RotaBinary/EsLaw.lean#L86",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsLaw.lean",
+        "line": 86,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.pivotN",
+        "description": "The pivot law in every dimension. For bases A i of 𝔽₂ᴺ and a row i0: either a vector of another row lies on a codimension-two flat of the row i0 (the span of N - 2 of its vectors), or every two other rows share at least N - 1 vectors.",
+        "path": "lean/RotaBinary/PivotN.lean#L122",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/PivotN.lean",
+        "line": 122,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.exists_light",
+        "description": "The light pivot. For odd N ≥ 4 and two distinct rows, some row has a codimension-two flat holding a vector of another row.",
+        "path": "lean/RotaBinary/LightPivot.lean#L53",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightPivot.lean",
+        "line": 53,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.exists_light_pair_of_three_rows",
+        "description": "The light pair law. In a frame of bases of 𝔽₂ᴺ, N >= 3, with three distinct rows, some row i has a codimension-two flat holding a vector of another row j.",
+        "path": "lean/RotaBinary/LightPair.lean#L31",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightPair.lean",
+        "line": 31,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.AdmissibleAt",
+        "description": "Two distinct nonzero forms vanishing on F_ab (A i0), and every row has two distinct vectors, one in each kernel.",
+        "path": "lean/RotaBinary/LightRestAdm.lean#L123",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightRestAdm.lean",
+        "line": 123,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.AdmissibleOccupied",
+        "description": "An occupied flat with an admissible pair.",
+        "path": "lean/RotaBinary/LightRestAdm.lean#L323",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightRestAdm.lean",
+        "line": 323,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.exists_admissible_flat",
+        "description": "The admissible-flat law. Every frame of four bases of 𝔽₂⁵ has an occupied flat with an admissible pair.",
+        "path": "lean/RotaBinary/LightRestLaw.lean#L66",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LightRestLaw.lean",
+        "line": 66,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.admissibleOccupied_of_lt",
+        "description": "Admissible occupied flats for fewer bases than the dimension. Every frame of m bases of 𝔽₂ᴺ with 3 ≤ m < N has an occupied flat with an admissible pair.",
+        "path": "lean/RotaBinary/AdmissibleOccupiedCount.lean#L170",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/AdmissibleOccupiedCount.lean",
+        "line": 170,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.admissibleOccupied_of_five_le",
+        "description": "The admissible occupied flat for every n ≥ 5, the dimensions above exists_admissible_flat.",
+        "path": "lean/RotaBinary/AdmissibleOccupiedCount.lean#L276",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/AdmissibleOccupiedCount.lean",
+        "line": 276,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.fullP_good",
+        "description": "The full-flat law. Four bases of 𝔽₂⁵ and a subspace P of finrank three holding three vectors of every row (the vectors π i 2, π i 3, π i 4 of row i) admit a placement with independent column normals.",
+        "path": "lean/RotaBinary/FullP.lean#L232",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullP.lean",
+        "line": 232,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.fullPXq_full",
+        "description": "(The full-flat law with a short row) Three full rows and a short row with two vectors in a flat of dimension three have a placement with independent column normals.",
+        "path": "lean/RotaBinary/FullPXQAsm.lean#L41",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXQAsm.lean",
+        "line": 41,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.NoFullFlatStatement",
+        "description": "NoFullFlatStatement: frames of four bases of 𝔽₂⁵ without a full flat have a placement with independent column normals.",
+        "path": "lean/RotaBinary/FullFlat.lean#L43",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean",
+        "line": 43,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.r2'_four_of_noFullFlat",
+        "description": "The rank-five step from NoFullFlatStatement.",
+        "path": "lean/RotaBinary/FullFlat.lean#L49",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean",
+        "line": 49,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.vectorStatementAt_five_of_noFullFlat",
+        "description": "Rota's basis conjecture for 𝔽₂⁵ from NoFullFlatStatement.",
+        "path": "lean/RotaBinary/FullFlat.lean#L57",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean",
+        "line": 57,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.DoublyOccupiedStatement",
+        "description": "The case DoublyOccupiedStatement: frames without a full flat and with a flat holding at least two vectors of each of two other rows.",
+        "path": "lean/RotaBinary/OccupancySplit.lean#L41",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean",
+        "line": 41,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.SinglyOccupiedStatement",
+        "description": "The case SinglyOccupiedStatement: admissible occupied frames whose flats hold at least two vectors of at most one other row, in the coordinate form.",
+        "path": "lean/RotaBinary/OccupancySplit.lean#L50",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean",
+        "line": 50,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.noFullFlatStatement_of_occupancy",
+        "description": "DoublyOccupiedStatement and SinglyOccupiedStatement give NoFullFlatStatement.",
+        "path": "lean/RotaBinary/OccupancySplit.lean#L60",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean",
+        "line": 60,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.vectorStatementAt_five_of_occupancy",
+        "description": "Rota's basis conjecture for 𝔽₂⁵ from the cases DoublyOccupiedStatement and SinglyOccupiedStatement.",
+        "path": "lean/RotaBinary/OccupancySplit.lean#L79",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean",
+        "line": 79,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.columnRado",
+        "description": "Column form of Rado's condition at rank three. For h ≠ 0, three candidate sets complete h to an independent column iff their images modulo the line of h satisfy Rado's rank condition.",
+        "path": "lean/RotaBinary/ColumnRado.lean#L75",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnRado.lean",
+        "line": 75,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.jointXY_nu_ne_zero_iff",
+        "description": "(J3) At N = 5: for an independent column c and a flat P of dimension three, the restricted normal is nonzero iff the column holds two entries of distinct nonzero classes.",
+        "path": "lean/RotaBinary/JointXYClass.lean#L130",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointXYClass.lean",
+        "line": 130,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.derY_free_iff",
+        "description": "(Y1) over 𝔽₂. Under the hypotheses of derY_nu, the placement is good iff the restricted normals ν₂, ν₃, ν₄ are nonzero, pairwise distinct, and ν₂ + ν₃ + ν₄ ≠ 0 (linearIndependent_three_iff_sum_ne).",
+        "path": "lean/RotaBinary/DerYCriterion.lean#L217",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/DerYCriterion.lean",
+        "line": 217,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.cons_single_indep_iff_restrict",
+        "description": "The general column law.",
+        "path": "lean/RotaBinary/ColumnLaw.lean#L25",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnLaw.lean",
+        "line": 25,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.restrict_indep_iff_not_mem_span",
+        "description": "Avoidance form of the column law.",
+        "path": "lean/RotaBinary/CycleFrameRado.lean#L30",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFrameRado.lean",
+        "line": 30,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.exists_zero_transversal_iff_hall",
+        "description": "Zero transversals, Hall form.",
+        "path": "lean/RotaBinary/ColumnLaw.lean#L70",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnLaw.lean",
+        "line": 70,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.twoZero_placement_iff",
+        "description": "The weight-three law.",
+        "path": "lean/RotaBinary/TwoZeroStratum.lean#L334",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TwoZeroStratum.lean",
+        "line": 334,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.twoZero_placement_or_obstruction",
+        "description": "The weight-three law as an alternative. Either a placement with g = 1 exists, or there is none and every zero transversal triple has a collision at a column or a vertex that is a zero nowhere (a common leaf).",
+        "path": "lean/RotaBinary/TwoZeroStratum.lean#L352",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TwoZeroStratum.lean",
+        "line": 352,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.transvectCoord_all_one_iff",
+        "description": "The transvected pivot law.",
+        "path": "lean/RotaBinary/TransvectedPivot.lean#L65",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TransvectedPivot.lean",
+        "line": 65,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.coord_all_one_iff",
+        "description": "In the pivot basis, all five coordinates are one exactly for the sum of the basis vectors.",
+        "path": "lean/RotaBinary/TransvectedPivot.lean#L80",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TransvectedPivot.lean",
+        "line": 80,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.not_transvect_zero_placement_of_mem",
+        "description": "Blocking by the transvected pivot.",
+        "path": "lean/RotaBinary/TransvectedPivot.lean#L91",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TransvectedPivot.lean",
+        "line": 91,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.not_zero_placement_of_mem_sum",
+        "description": "Blocking by the sum (pivot).",
+        "path": "lean/RotaBinary/TransvectedPivot.lean#L106",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/TransvectedPivot.lean",
+        "line": 106,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.psiD_columnNormal_indep",
+        "description": "Witness on Ψ'. The frame jlaw_psiD has a placement with linearly independent column normals, by the coordinate criterion with g = transvection04.",
+        "path": "lean/RotaBinary/PsiDPlacement.lean#L110",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/PsiDPlacement.lean",
+        "line": 110,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.jlaw_psi_good",
+        "description": "A good placement of jlaw_psi. The shift placement σ i c = c + t i has linearly independent column normals, by the coordinate criterion with g = 1.",
+        "path": "lean/RotaBinary/JointLawStPsi.lean#L72",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointLawStPsi.lean",
+        "line": 72,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.card_le_card_zeros_of_placement",
+        "description": "A vector occurring in s rows of a placement with independent columns and zero diagonal needs at least s zero coordinates under the coordinate map.",
+        "path": "lean/RotaBinary/CycleFramePivot.lean#L37",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFramePivot.lean",
+        "line": 37,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.zeroTransversal_step",
+        "description": "Step. On D the edge τ' gives to c is the edge τ gives to its other end.",
+        "path": "lean/RotaBinary/ZeroTransversalOrientation.lean#L59",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ZeroTransversalOrientation.lean",
+        "line": 59,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.zeroTransversal_sum_diff",
+        "description": "For binary vectors of length five and weight three, the vectors on the positions where two zero transversals differ sum to the constant vector given by the parity of the number of differences.",
+        "path": "lean/RotaBinary/ZeroTransversalOrientation.lean#L91",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ZeroTransversalOrientation.lean",
+        "line": 91,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.zeroTransversal_eq_or_odd_diff",
+        "description": "Two distinct zero transversals of an independent family of five binary vectors of weight three in dimension five differ in an odd number of places.",
+        "path": "lean/RotaBinary/ZeroTransversalOrientation.lean#L117",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ZeroTransversalOrientation.lean",
+        "line": 117,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.zeroTransversal_at_most_two",
+        "description": "At most two orientations. An independent weight-three row has at most two zero transversals.",
+        "path": "lean/RotaBinary/ZeroTransversalOrientation.lean#L160",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ZeroTransversalOrientation.lean",
+        "line": 160,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.cofactorSum",
+        "description": "Ercan's cofactor sum (the left side of his identity (3) over ZMod 2): the sum over the placements of the n known rows respecting the marks of (∏ i, sgn σ_i) det H_σ, where the rows of H_σ are the column normals.",
+        "path": "lean/RotaBinary/RungTwoParity.lean#L228",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoParity.lean",
+        "line": 228,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.cofactorSum_coord_eq_zero",
+        "description": "The cofactor sum is blind at the coordinate frame in every even dimension n + 1 ≥ 4, for every tuple of marks.",
+        "path": "lean/RotaBinary/RungTwoParity.lean#L310",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoParity.lean",
+        "line": 310,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.cofactorSum_blind",
+        "description": "The method is blind, the instance is not. In every even dimension n + 1 ≥ 4, with n coordinate rows and the marks a i = 2 i of the cyclic placement, a placement respecting the marks with linearly independent column normals exists (so R2's conclusion holds at this instance for these prescriptions), while the cofactor sum vanishes.",
+        "path": "lean/RotaBinary/RungTwoParity.lean#L386",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RungTwoParity.lean",
+        "line": 386,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.ChowAt",
+        "description": "Chow's C(k) at rank n over ZMod 2, vector form.",
+        "path": "lean/RotaBinary/ChowDescent.lean#L30",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowDescent.lean",
+        "line": 30,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.vectorStatementAt_of_chowAt",
+        "description": "Chow's descent (Theorems 3 and 4 of Chow, SIAM J. Discrete Math. 23 (2009) 369-371, at one rank, over ZMod 2): C(k) at rank n gives Rota's basis conjecture for 𝔽₂ⁿ, 2 ≤ k ≤ n.",
+        "path": "lean/RotaBinary/ChowDescent.lean#L350",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowDescent.lean",
+        "line": 350,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.chowAt_two_two",
+        "description": "Satisfiability witness of the subject ChowAt: Chow's C(2) holds at rank 2 over 𝔽₂ (two bases of 𝔽₂², two disjoint independent prescribed rows of size at most two).",
+        "path": "lean/RotaBinary/ChowWitness.lean#L236",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowWitness.lean",
+        "line": 236,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.not_chowAt_two_three",
+        "description": "Chow's counterexample: C(2) fails for M(K₄), a binary matroid of rank three.",
+        "path": "lean/RotaBinary/ChowTwoThree.lean#L75",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ChowTwoThree.lean",
+        "line": 75,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.xiFrame_not_xpart",
+        "description": "The X-part of the derived-row reduction fails at Ξ. No vectors y i of the rows 1, 2, 3 with class in {0, cls (e 0)} make the X-column (e 0, y 0, y 1, y 2) independent.",
+        "path": "lean/RotaBinary/DerResidue.lean#L115",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/DerResidue.lean",
+        "line": 115,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.derYPhi_not_yStep",
+        "description": "The derived Y-criterion with a free pair fails at Φ. Every placement with the pair y i = 0, w i = 1 in the X-columns 0, 1 has dependent column normals.",
+        "path": "lean/RotaBinary/DerYFreePairNo.lean#L180",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/DerYFreePairNo.lean",
+        "line": 180,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.fullPX_phiAF_col_dep",
+        "description": "In every placement, a column holding an off-P vector of a full row and a vector of row 3 of the same class is dependent.",
+        "path": "lean/RotaBinary/FullPXNoAF.lean#L100",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullPXNoAF.lean",
+        "line": 100,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.jlaw_lift_no",
+        "description": "No lifting law. A frame of four bases of 𝔽₂⁵, admissible occupied, in which at every flat F_ab(i0) at most one row other than i0 has two vectors in the flat; in particular no flat has the occupancy profile (3, 3, 3) or (3, 3, 2).",
+        "path": "lean/RotaBinary/JointLawLift.lean#L173",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointLawLift.lean",
+        "line": 173,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.jlaw_lift_no_distinct",
+        "description": "No lifting law for four pairwise distinct rows. A frame of four bases of 𝔽₂⁵, pairwise distinct as sets and admissible occupied, in which at every flat F_ab(i0) at most one row other than i0 has two vectors in the flat; no flat has the profile (3, 3, 3) or (3, 3, 2).",
+        "path": "lean/RotaBinary/JointLawLift.lean#L272",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/JointLawLift.lean",
+        "line": 272,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.cycleFrame_no_pivot_placement",
+        "description": "No placement with g = 1 on RF.",
+        "path": "lean/RotaBinary/CycleFrameRado.lean#L141",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFrameRado.lean",
+        "line": 141,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.cycleFrame_local_not_sufficient",
+        "description": "The Rado form fails at a fixed map.",
+        "path": "lean/RotaBinary/CycleFrameRado.lean#L173",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFrameRado.lean",
+        "line": 173,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.cycleFrame_pivot_choice",
+        "description": "The pivot row of the cycle frame. On RF the pivot of row 0 (the identity, row 0 being the standard basis) and its twenty transvections fail; the pivot (colMat (cycleFrame 1))⁻¹ of row 1 has a placement with zeros on the diagonal and independent columns; RF has independent column normals.",
+        "path": "lean/RotaBinary/CycleFramePivot.lean#L230",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFramePivot.lean",
+        "line": 230,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.card_le_card_of_column",
+        "description": "Column multiplicity. In an independent column, the rows of S equal to one family take pairwise distinct indices; if these lie in Z, then #S ≤ #Z.",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L41",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 41,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.repeatedBasisFrame_no_coupling",
+        "description": "No coupling at the repeated basis. With at least four rows there is no invertible g with two rows vanishing on F_ab (A i0) and a placement with zero diagonal and independent columns.",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L208",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 208,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.not_couplingStatementAt",
+        "description": "The coupling law fails at every n ≥ 4, at the repeated basis frame.",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L287",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 287,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.not_couplingStatement",
+        "description": "The coupling law is false.",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L299",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 299,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.repeatedBasisFrame_indep",
+        "description": "Each row of the repeated-basis frame is linearly independent.",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L156",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 156,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.repeatedBasisFrame_occupied",
+        "description": "The vector o of a row j ≠ i0 lies on F_ab (A i0).",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L165",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 165,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.repeatedBasisFrame_admissibleAt",
+        "description": "F_ab (A i0) is admissible, with the coordinate forms at a and b and the vectors at b and a of every row.",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L174",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 174,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.repeatedBasisFrame",
+        "description": "Row i0 the standard basis, every other row pairTransvectionBasis o a b.",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L145",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 145,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.pairTransvectionBasis",
+        "description": "The basis e_t + [t ∉ {o, a, b}] (e_a + e_b) of 𝔽₂ᴺ.",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L52",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 52,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.CouplingStatementAt",
+        "description": "The coupling law at one n.",
+        "path": "lean/RotaBinary/RepeatedBasisFrame.lean#L273",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RepeatedBasisFrame.lean",
+        "line": 273,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "RotaBinary.CouplingStatement",
+        "description": "The coupling law: at every admissible occupied flat F_ab (A i0) of n ≥ 4 bases of 𝔽₂ⁿ⁺¹, an invertible g with two distinct rows vanishing on the flat and a placement whose column c lies in the kernel of row c of g, with independent columns.",
+        "path": "lean/RotaBinary/CouplingReduction.lean#L37",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CouplingReduction.lean",
+        "line": 37,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RotaBinary.statement_of_coupling",
+        "description": "The coupling law gives Rota's basis conjecture for every binary matroid.",
+        "path": "lean/RotaBinary/CouplingReduction.lean#L61",
+        "repo_path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CouplingReduction.lean",
+        "line": 61,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/binary-rota-basis-ranks-four-five/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For every $`n\\ge4`$, can each of $`n`$ bases of $`\\mathbb F_2^{n+1}`$ be ordered so that the $`n+1`$ columns span hyperplanes with linearly independent normals?"
+    ],
+    "open_sources": [
+      "problems/binary-rota-basis-ranks-four-five/GUIDE.pdf#page=5"
+    ],
+    "question_source": "problems/binary-rota-basis-ranks-four-five/README.md",
+    "idea_source": "problems/binary-rota-basis-ranks-four-five/README.md#how-the-proof-works",
+    "contribution_present": true,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "first_added_date": "2026-12-23",
+    "first_added_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "last_touched_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "last_touched_date": "2026-12-23",
+    "last_touched_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+        "date": "2026-12-23",
+        "subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects"
+      }
+    ],
+    "present_at": {
+      "b520eda": false,
+      "e18ec6c": false,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-23",
+      "label": "23 December 2026",
+      "count": 18
+    },
+    "release_consistency": true,
+    "last_add_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

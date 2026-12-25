@@ -1,0 +1,464 @@
+{
+  "id": "triangular-two-paving",
+  "title": "Two-paving of triangular matrices with zero diagonal: no matrix has parameter one",
+  "field_index": 0,
+  "field": "Operator theory, evolution equations and quantum dynamics",
+  "summary": "No nonzero strictly triangular complex matrix of any order has two-paving parameter $`\\beta_2=1`$: the indices split into two sets on which both principal submatrices have smaller operator norm than the matrix, which answers the attainment question in item 3 of Remark 1.4.6 of Weiss and Zarikian, and for every order $`\\beta_2`$ is bounded by a constant below one. The partition comes from a colouring theorem for subspaces, proved by a mean over sign vectors of a determinant built from pivots.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/triangular-two-paving/",
+  "paths": {
+    "readme": "problems/triangular-two-paving/README.md",
+    "research_pdf": "problems/triangular-two-paving/triangular-two-paving.pdf",
+    "guide_pdf": "problems/triangular-two-paving/GUIDE.pdf",
+    "lean_dir": "problems/triangular-two-paving/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/triangular-two-paving/README.md",
+      "exists": true,
+      "bytes": 6244,
+      "sha256": "ad76cb397389351fb586b9e5c9bed08f2ac2ec4c0f4c1f2ba379a5bf1c66e6d8",
+      "git_blob_sha": "a49ef817eb76f874bc82ffd4478f873aa5253ef2"
+    },
+    "research_pdf": {
+      "path": "problems/triangular-two-paving/triangular-two-paving.pdf",
+      "exists": true,
+      "bytes": 339298,
+      "sha256": "e44e868b67bb8f615a0602d4fbaa0a7fd500e5fc9bb28acd15947265762a5ea9",
+      "git_blob_sha": "9c436f32f0f12225b0db8a82d0238854075669ea"
+    },
+    "guide_pdf": {
+      "path": "problems/triangular-two-paving/GUIDE.pdf",
+      "exists": true,
+      "bytes": 97882,
+      "sha256": "6c15916e783b90496bd24edc57610d3255b75a4516d1e1bcf947c6b7e3a74523",
+      "git_blob_sha": "6f67d886a89eccecd5bcf4942d564171a5eda804"
+    },
+    "lean_dir": {
+      "path": "problems/triangular-two-paving/lean",
+      "exists": true,
+      "entries": 10
+    }
+  },
+  "readme_text": "# Two-paving of triangular matrices with zero diagonal: no matrix has parameter one\n\nOur theorem answers the attainment question in item 3 of Remark 1.4.6 of Weiss and Zarikian exactly as they posed it: there are no $`n`$ and no nonzero strictly triangular complex matrix $`A`$ of order $`n`$ with two-paving parameter $`\\beta_2(A)=1`$, because for every such matrix the indices split into two sets on which both principal submatrices have smaller operator norm than $`A`$. Weiss and Zarikian ask \"Is $`\\lim_{n\\to\\infty}\\beta_2(M^0_n(\\mathbb C)_\\triangle)=1`$? … In that case, is there an $`n\\in\\mathbb N`$ and $`A\\in M^0_n(\\mathbb C)_\\triangle`$ such that $`\\beta_2(A)=1`$?\" [Source paper, Remark 1.4.6](https://doi.org/10.7153/oam-04-17), where $`M^0_n(\\mathbb C)_\\triangle`$ is the set of strictly upper-triangular matrices. The answer to the second sentence is no whatever the answer to the first, and this theorem concerns the second sentence only. In addition, for every order the parameters are bounded by a constant below one. The second sentence was not found answered in the sources read (search of 24 November 2026); the sequel of Schmidt, Weiss and Zarikian (2011) was not read.\n\n## Result\n\nMatrices are complex, of order $`n`$, with operator norms on Euclidean spaces. For a set $`S`$ of indices, $`A_S`$ is the principal submatrix with rows and columns in $`S`$, and $`S^c`$ is the complement. For $`A\\ne0`$,\n\n```math\n\\beta_2(A)=\\min_S\\frac{\\max(\\|A_S\\|,\\|A_{S^c}\\|)}{\\|A\\|},\n```\n\nthe minimum over all sets $`S`$ of indices. This is the parameter of Weiss and Zarikian for partitions into two blocks. A matrix is of the class if it is strictly upper triangular or strictly lower triangular.\n\n**Theorem.** (a) For every nonzero matrix $`A`$ of the class there is a set $`S`$ of indices with $`\\|A_S\\|\\lt \\|A\\|`$ and $`\\|A_{S^c}\\|\\lt \\|A\\|`$. (b) There are no $`n`$ and nonzero matrix $`A`$ of the class of order $`n`$ with $`\\beta_2(A)=1`$. (c) For every $`n`$ there is $`c_n\\lt 1`$ with $`\\beta_2(A)\\le c_n`$ for all nonzero matrices $`A`$ of the class of order $`n`$.\n\nThe constant $`c_n`$ in (c) is not explicit. A zero diagonal alone is not enough: the cyclic shift of order three, with ones at the places $`(2,1)`$, $`(3,2)`$, $`(1,3)`$, has $`\\beta_2=1`$, since any two-set partition puts two of its three indices together and the compression to them contains an entry one. More generally, (a) holds whenever the indices carry a height $`h`$ with $`h(j)\\lt h(i)`$ for every nonzero entry $`A_{ij}`$.\n\n## How the proof works\n\n- **Where the norm is attained.** If $`\\|A_S\\|=\\|A\\|`$, then some unit vector $`x`$ supported in $`S`$ has $`Ax`$ supported in $`S`$ and $`\\|Ax\\|=\\|A\\|`$, and then $`A^*Ax=\\|A\\|^2x`$. So it suffices to find $`S`$ such that no nonzero $`x`$ in the top eigenspace $`V`$ of $`A^*A`$ has $`x`$ and $`Ax`$ both supported in $`S`$, or both in $`S^c`$.\n- **A colouring theorem for subspaces.** Over any field with $`2\\ne0`$: if $`A`$ is strictly lower triangular and $`V`$ is a subspace on which $`Ax=0`$ forces $`x=0`$, then such a set $`S`$ exists. The top eigenspace satisfies this, because $`Ax=0`$ there gives $`\\|A\\|^2x=0`$.\n- **Pivots.** Reduce $`V`$ to echelon form with pivots $`p(1)\\lt \\dots\\lt p(m)`$. The vectors $`Ay_i`$ of the echelon basis are independent, so some rows $`\\rho(1),\\dots,\\rho(m)`$ give a matrix $`G`$ with $`\\det G\\ne0`$, and triangularity forces $`G_{ri}=0`$ whenever $`\\rho(r)\\le p(i)`$.\n- **A mean over signs.** For signs $`\\varepsilon_i=\\pm1`$, the average over all $`2^n`$ sign vectors of $`\\prod_i\\varepsilon_{p(i)}\\det\\bigl(G_{ri}(\\varepsilon_{p(i)}-\\varepsilon_{\\rho(r)})\\bigr)`$ equals $`\\det G\\ne0`$, because each product $`\\prod_i(1-\\varepsilon_{p(i)}\\varepsilon_{\\tau(i)})`$ with $`\\tau(i)\\gt p(i)`$ averages to one. So some sign vector gives a nonzero determinant; put $`S=\\{i:\\varepsilon_i=1\\}`$.\n- **Why the colouring works.** If $`x\\in V`$ and $`Ax`$ are both supported in $`S`$ (or both in $`S^c`$), the coefficients $`c_i=x_{p(i)}`$ solve the system with that nonzero determinant, so $`x=0`$.\n- **The bound below one.** The class of order $`n`$ and norm one is compact, $`\\beta_2`$ is continuous there as a minimum of finitely many continuous functions and below one by (a), so it has a maximum $`c_n\\lt 1`$; $`\\beta_2`$ is unchanged by scaling.\n\nFor the strictly lower-triangular shift of order three, with $`A_{21}=A_{32}=1`$ (an example chosen here), the top eigenspace of $`A^*A=\\mathrm{diag}(1,1,0)`$ is spanned by $`e_1,e_2`$, the pivots are $`1,2`$, the rows $`2,3`$ give $`G=1`$, and the determinant $`(\\varepsilon_1-\\varepsilon_2)(\\varepsilon_2-\\varepsilon_3)`$ is nonzero for $`\\varepsilon=(1,-1,1)`$. Then $`S=\\{1,3\\}`$, and both compressions are zero, so $`\\beta_2(A)=0`$.\n\n## Formal verification\n\nLean proves the theorem in all three parts, with the colouring theorem over every field with $`2\\ne0`$, the mean over signs, the sign lemma, the echelon and row lemmas, the lemma on where the norm is attained, the cyclic shift with $`\\beta_2=1`$, the version with a height function, and the basic properties of $`\\beta_2`$; indices start from zero in Lean. The quotation of Weiss and Zarikian, their values of $`\\beta_2`$ for orders three and four, and the equivalence of paving for all and for triangular matrices of Casazza and Tremain and of Paulsen and Raghupathi are quoted from these papers and are not formalized.\n\n[No nonzero triangular matrix has parameter one](lean/TriangularPaving/Main.lean#L251 \"TriangularPaving.main\") · [A paving that lowers both norms](lean/TriangularPaving/Main.lean#L162 \"TriangularPaving.exists_paving\") · [The colouring theorem for subspaces](lean/TriangularPaving/Coloring.lean#L109 \"TriangularPaving.exists_coloring\") · [The cyclic shift has parameter one](lean/TriangularPaving/Sanity.lean#L220 \"TriangularPaving.beta₂_cyclicShift\")\n\n[Guide](GUIDE.pdf) · [Research note](triangular-two-paving.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TriangularPaving`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6234,
+  "readme_lines": 46,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Two-paving of triangular matrices with zero diagonal: no matrix has parameter one",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 30
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 38
+    }
+  ],
+  "sections": {
+    "Two-paving of triangular matrices with zero diagonal: no matrix has parameter one": {
+      "level": 1,
+      "line": 1,
+      "chars": 6148,
+      "text": "Our theorem answers the attainment question in item 3 of Remark 1.4.6 of Weiss and Zarikian exactly as they posed it: there are no $`n`$ and no nonzero strictly triangular complex matrix $`A`$ of order $`n`$ with two-paving parameter $`\\beta_2(A)=1`$, because for every such matrix the indices split into two sets on which both principal submatrices have smaller operator norm than $`A`$. Weiss and Zarikian ask \"Is $`\\lim_{n\\to\\infty}\\beta_2(M^0_n(\\mathbb C)_\\triangle)=1`$? … In that case, is there an $`n\\in\\mathbb N`$ and $`A\\in M^0_n(\\mathbb C)_\\triangle`$ such that $`\\beta_2(A)=1`$?\" [Source paper, Remark 1.4.6](https://doi.org/10.7153/oam-04-17), where $`M^0_n(\\mathbb C)_\\triangle`$ is the set of strictly upper-triangular matrices. The answer to the second sentence is no whatever the answer to the first, and this theorem concerns the second sentence only. In addition, for every order the parameters are bounded by a constant below one. The second sentence was not found answered in the sources read (search of 24 November 2026); the sequel of Schmidt, Weiss and Zarikian (2011) was not read.\n\n## Result\n\nMatrices are complex, of order $`n`$, with operator norms on Euclidean spaces. For a set $`S`$ of indices, $`A_S`$ is the principal submatrix with rows and columns in $`S`$, and $`S^c`$ is the complement. For $`A\\ne0`$,\n\n```math\n\\beta_2(A)=\\min_S\\frac{\\max(\\|A_S\\|,\\|A_{S^c}\\|)}{\\|A\\|},\n```\n\nthe minimum over all sets $`S`$ of indices. This is the parameter of Weiss and Zarikian for partitions into two blocks. A matrix is of the class if it is strictly upper triangular or strictly lower triangular.\n\n**Theorem.** (a) For every nonzero matrix $`A`$ of the class there is a set $`S`$ of indices with $`\\|A_S\\|\\lt \\|A\\|`$ and $`\\|A_{S^c}\\|\\lt \\|A\\|`$. (b) There are no $`n`$ and nonzero matrix $`A`$ of the class of order $`n`$ with $`\\beta_2(A)=1`$. (c) For every $`n`$ there is $`c_n\\lt 1`$ with $`\\beta_2(A)\\le c_n`$ for all nonzero matrices $`A`$ of the class of order $`n`$.\n\nThe constant $`c_n`$ in (c) is not explicit. A zero diagonal alone is not enough: the cyclic shift of order three, with ones at the places $`(2,1)`$, $`(3,2)`$, $`(1,3)`$, has $`\\beta_2=1`$, since any two-set partition puts two of its three indices together and the compression to them contains an entry one. More generally, (a) holds whenever the indices carry a height $`h`$ with $`h(j)\\lt h(i)`$ for every nonzero entry $`A_{ij}`$.\n\n## How the proof works\n\n- **Where the norm is attained.** If $`\\|A_S\\|=\\|A\\|`$, then some unit vector $`x`$ supported in $`S`$ has $`Ax`$ supported in $`S`$ and $`\\|Ax\\|=\\|A\\|`$, and then $`A^*Ax=\\|A\\|^2x`$. So it suffices to find $`S`$ such that no nonzero $`x`$ in the top eigenspace $`V`$ of $`A^*A`$ has $`x`$ and $`Ax`$ both supported in $`S`$, or both in $`S^c`$.\n- **A colouring theorem for subspaces.** Over any field with $`2\\ne0`$: if $`A`$ is strictly lower triangular and $`V`$ is a subspace on which $`Ax=0`$ forces $`x=0`$, then such a set $`S`$ exists. The top eigenspace satisfies this, because $`Ax=0`$ there gives $`\\|A\\|^2x=0`$.\n- **Pivots.** Reduce $`V`$ to echelon form with pivots $`p(1)\\lt \\dots\\lt p(m)`$. The vectors $`Ay_i`$ of the echelon basis are independent, so some rows $`\\rho(1),\\dots,\\rho(m)`$ give a matrix $`G`$ with $`\\det G\\ne0`$, and triangularity forces $`G_{ri}=0`$ whenever $`\\rho(r)\\le p(i)`$.\n- **A mean over signs.** For signs $`\\varepsilon_i=\\pm1`$, the average over all $`2^n`$ sign vectors of $`\\prod_i\\varepsilon_{p(i)}\\det\\bigl(G_{ri}(\\varepsilon_{p(i)}-\\varepsilon_{\\rho(r)})\\bigr)`$ equals $`\\det G\\ne0`$, because each product $`\\prod_i(1-\\varepsilon_{p(i)}\\varepsilon_{\\tau(i)})`$ with $`\\tau(i)\\gt p(i)`$ averages to one. So some sign vector gives a nonzero determinant; put $`S=\\{i:\\varepsilon_i=1\\}`$.\n- **Why the colouring works.** If $`x\\in V`$ and $`Ax`$ are both supported in $`S`$ (or both in $`S^c`$), the coefficients $`c_i=x_{p(i)}`$ solve the system with that nonzero determinant, so $`x=0`$.\n- **The bound below one.** The class of order $`n`$ and norm one is compact, $`\\beta_2`$ is continuous there as a minimum of finitely many continuous functions and below one by (a), so it has a maximum $`c_n\\lt 1`$; $`\\beta_2`$ is unchanged by scaling.\n\nFor the strictly lower-triangular shift of order three, with $`A_{21}=A_{32}=1`$ (an example chosen here), the top eigenspace of $`A^*A=\\mathrm{diag}(1,1,0)`$ is spanned by $`e_1,e_2`$, the pivots are $`1,2`$, the rows $`2,3`$ give $`G=1`$, and the determinant $`(\\varepsilon_1-\\varepsilon_2)(\\varepsilon_2-\\varepsilon_3)`$ is nonzero for $`\\varepsilon=(1,-1,1)`$. Then $`S=\\{1,3\\}`$, and both compressions are zero, so $`\\beta_2(A)=0`$.\n\n## Formal verification\n\nLean proves the theorem in all three parts, with the colouring theorem over every field with $`2\\ne0`$, the mean over signs, the sign lemma, the echelon and row lemmas, the lemma on where the norm is attained, the cyclic shift with $`\\beta_2=1`$, the version with a height function, and the basic properties of $`\\beta_2`$; indices start from zero in Lean. The quotation of Weiss and Zarikian, their values of $`\\beta_2`$ for orders three and four, and the equivalence of paving for all and for triangular matrices of Casazza and Tremain and of Paulsen and Raghupathi are quoted from these papers and are not formalized.\n\n[No nonzero triangular matrix has parameter one](lean/TriangularPaving/Main.lean#L251 \"TriangularPaving.main\") · [A paving that lowers both norms](lean/TriangularPaving/Main.lean#L162 \"TriangularPaving.exists_paving\") · [The colouring theorem for subspaces](lean/TriangularPaving/Coloring.lean#L109 \"TriangularPaving.exists_coloring\") · [The cyclic shift has parameter one](lean/TriangularPaving/Sanity.lean#L220 \"TriangularPaving.beta₂_cyclicShift\")\n\n[Guide](GUIDE.pdf) · [Research note](triangular-two-paving.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TriangularPaving`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1315,
+      "text": "Matrices are complex, of order $`n`$, with operator norms on Euclidean spaces. For a set $`S`$ of indices, $`A_S`$ is the principal submatrix with rows and columns in $`S`$, and $`S^c`$ is the complement. For $`A\\ne0`$,\n\n```math\n\\beta_2(A)=\\min_S\\frac{\\max(\\|A_S\\|,\\|A_{S^c}\\|)}{\\|A\\|},\n```\n\nthe minimum over all sets $`S`$ of indices. This is the parameter of Weiss and Zarikian for partitions into two blocks. A matrix is of the class if it is strictly upper triangular or strictly lower triangular.\n\n**Theorem.** (a) For every nonzero matrix $`A`$ of the class there is a set $`S`$ of indices with $`\\|A_S\\|\\lt \\|A\\|`$ and $`\\|A_{S^c}\\|\\lt \\|A\\|`$. (b) There are no $`n`$ and nonzero matrix $`A`$ of the class of order $`n`$ with $`\\beta_2(A)=1`$. (c) For every $`n`$ there is $`c_n\\lt 1`$ with $`\\beta_2(A)\\le c_n`$ for all nonzero matrices $`A`$ of the class of order $`n`$.\n\nThe constant $`c_n`$ in (c) is not explicit. A zero diagonal alone is not enough: the cyclic shift of order three, with ones at the places $`(2,1)`$, $`(3,2)`$, $`(1,3)`$, has $`\\beta_2=1`$, since any two-set partition puts two of its three indices together and the compression to them contains an entry one. More generally, (a) holds whenever the indices carry a height $`h`$ with $`h(j)\\lt h(i)`$ for every nonzero entry $`A_{ij}`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 19,
+      "chars": 2225,
+      "text": "- **Where the norm is attained.** If $`\\|A_S\\|=\\|A\\|`$, then some unit vector $`x`$ supported in $`S`$ has $`Ax`$ supported in $`S`$ and $`\\|Ax\\|=\\|A\\|`$, and then $`A^*Ax=\\|A\\|^2x`$. So it suffices to find $`S`$ such that no nonzero $`x`$ in the top eigenspace $`V`$ of $`A^*A`$ has $`x`$ and $`Ax`$ both supported in $`S`$, or both in $`S^c`$.\n- **A colouring theorem for subspaces.** Over any field with $`2\\ne0`$: if $`A`$ is strictly lower triangular and $`V`$ is a subspace on which $`Ax=0`$ forces $`x=0`$, then such a set $`S`$ exists. The top eigenspace satisfies this, because $`Ax=0`$ there gives $`\\|A\\|^2x=0`$.\n- **Pivots.** Reduce $`V`$ to echelon form with pivots $`p(1)\\lt \\dots\\lt p(m)`$. The vectors $`Ay_i`$ of the echelon basis are independent, so some rows $`\\rho(1),\\dots,\\rho(m)`$ give a matrix $`G`$ with $`\\det G\\ne0`$, and triangularity forces $`G_{ri}=0`$ whenever $`\\rho(r)\\le p(i)`$.\n- **A mean over signs.** For signs $`\\varepsilon_i=\\pm1`$, the average over all $`2^n`$ sign vectors of $`\\prod_i\\varepsilon_{p(i)}\\det\\bigl(G_{ri}(\\varepsilon_{p(i)}-\\varepsilon_{\\rho(r)})\\bigr)`$ equals $`\\det G\\ne0`$, because each product $`\\prod_i(1-\\varepsilon_{p(i)}\\varepsilon_{\\tau(i)})`$ with $`\\tau(i)\\gt p(i)`$ averages to one. So some sign vector gives a nonzero determinant; put $`S=\\{i:\\varepsilon_i=1\\}`$.\n- **Why the colouring works.** If $`x\\in V`$ and $`Ax`$ are both supported in $`S`$ (or both in $`S^c`$), the coefficients $`c_i=x_{p(i)}`$ solve the system with that nonzero determinant, so $`x=0`$.\n- **The bound below one.** The class of order $`n`$ and norm one is compact, $`\\beta_2`$ is continuous there as a minimum of finitely many continuous functions and below one by (a), so it has a maximum $`c_n\\lt 1`$; $`\\beta_2`$ is unchanged by scaling.\n\nFor the strictly lower-triangular shift of order three, with $`A_{21}=A_{32}=1`$ (an example chosen here), the top eigenspace of $`A^*A=\\mathrm{diag}(1,1,0)`$ is spanned by $`e_1,e_2`$, the pivots are $`1,2`$, the rows $`2,3`$ give $`G=1`$, and the determinant $`(\\varepsilon_1-\\varepsilon_2)(\\varepsilon_2-\\varepsilon_3)`$ is nonzero for $`\\varepsilon=(1,-1,1)`$. Then $`S=\\{1,3\\}`$, and both compressions are zero, so $`\\beta_2(A)=0`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 30,
+      "chars": 1201,
+      "text": "Lean proves the theorem in all three parts, with the colouring theorem over every field with $`2\\ne0`$, the mean over signs, the sign lemma, the echelon and row lemmas, the lemma on where the norm is attained, the cyclic shift with $`\\beta_2=1`$, the version with a height function, and the basic properties of $`\\beta_2`$; indices start from zero in Lean. The quotation of Weiss and Zarikian, their values of $`\\beta_2`$ for orders three and four, and the equivalence of paving for all and for triangular matrices of Casazza and Tremain and of Paulsen and Raghupathi are quoted from these papers and are not formalized.\n\n[No nonzero triangular matrix has parameter one](lean/TriangularPaving/Main.lean#L251 \"TriangularPaving.main\") · [A paving that lowers both norms](lean/TriangularPaving/Main.lean#L162 \"TriangularPaving.exists_paving\") · [The colouring theorem for subspaces](lean/TriangularPaving/Coloring.lean#L109 \"TriangularPaving.exists_coloring\") · [The cyclic shift has parameter one](lean/TriangularPaving/Sanity.lean#L220 \"TriangularPaving.beta₂_cyclicShift\")\n\n[Guide](GUIDE.pdf) · [Research note](triangular-two-paving.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 38,
+      "chars": 225,
+      "text": "The default Lake target is `TriangularPaving`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Remark 1.4.6",
+      "target": "https://doi.org/10.7153/oam-04-17",
+      "kind": "doi",
+      "line": 3
+    },
+    {
+      "text": "No nonzero triangular matrix has parameter one",
+      "target": "lean/TriangularPaving/Main.lean#L251",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "A paving that lowers both norms",
+      "target": "lean/TriangularPaving/Main.lean#L162",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "The colouring theorem for subspaces",
+      "target": "lean/TriangularPaving/Coloring.lean#L109",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "The cyclic shift has parameter one",
+      "target": "lean/TriangularPaving/Sanity.lean#L220",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 36
+    },
+    {
+      "text": "Research note",
+      "target": "triangular-two-paving.pdf",
+      "kind": "pdf",
+      "line": 36
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 36
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 36
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "No nonzero triangular matrix has parameter one",
+      "path": "lean/TriangularPaving/Main.lean",
+      "repo_path": "problems/triangular-two-paving/lean/TriangularPaving/Main.lean",
+      "line": 251,
+      "symbol": "TriangularPaving.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "A paving that lowers both norms",
+      "path": "lean/TriangularPaving/Main.lean",
+      "repo_path": "problems/triangular-two-paving/lean/TriangularPaving/Main.lean",
+      "line": 162,
+      "symbol": "TriangularPaving.exists_paving",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The colouring theorem for subspaces",
+      "path": "lean/TriangularPaving/Coloring.lean",
+      "repo_path": "problems/triangular-two-paving/lean/TriangularPaving/Coloring.lean",
+      "line": 109,
+      "symbol": "TriangularPaving.exists_coloring",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The cyclic shift has parameter one",
+      "path": "lean/TriangularPaving/Sanity.lean",
+      "repo_path": "problems/triangular-two-paving/lean/TriangularPaving/Sanity.lean",
+      "line": 220,
+      "symbol": "TriangularPaving.beta₂_cyclicShift",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [
+      {
+        "value": "10.7153/oam-04-17",
+        "line": 3
+      }
+    ],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://doi.org/10.7153/oam-04-17",
+        "kind": "doi",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Weiss and Zarikian",
+      "kind": "author",
+      "line": 3,
+      "link": "https://doi.org/10.7153/oam-04-17"
+    },
+    {
+      "text": "Remark 1.4.6",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://doi.org/10.7153/oam-04-17"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Our theorem answers the attainment question in item 3 of Remark 1.4.6 of Weiss and Zarikian exactly as they posed it: there are no $`n`$ and no nonzero strictly triangular complex matrix $`A`$ of order $`n`$ with two-paving parameter $`\\beta_2(A)=1`$, because for every such matrix the indices split into two sets on which both principal submatrices have smaller operator norm than $`A`$.",
+      "line": 3,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "The answer to the second sentence is no whatever the answer to the first, and this theorem concerns the second sentence only.",
+      "line": 3,
+      "triggers": [
+        "answer(s)",
+        "first"
+      ]
+    },
+    {
+      "sentence": "The second sentence was not found answered in the sources read (search of 24 November 2026); the sequel of Schmidt, Weiss and Zarikian (2011) was not read.",
+      "line": 3,
+      "triggers": [
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The quotation of Weiss and Zarikian, their values of $`\\beta_2`$ for orders three and four, and the equivalence of paving for all and for triangular matrices of Casazza and Tremain and of Paulsen and Raghupathi are quoted from these papers and are not formalized.",
+      "line": 32
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/triangular-two-paving/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/triangular-two-paving/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/triangular-two-paving/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/triangular-two-paving/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TriangularPaving",
+        "default_targets": [
+          "TriangularPaving"
+        ],
+        "lean_libs": [
+          "TriangularPaving"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "TriangularPaving"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 6,
+    "lean_lines": 883,
+    "lean_bytes": 42277,
+    "statement_files": 4,
+    "statement_file_paths": [
+      "problems/triangular-two-paving/lean/TriangularPaving/Coloring.lean",
+      "problems/triangular-two-paving/lean/TriangularPaving/Main.lean",
+      "problems/triangular-two-paving/lean/TriangularPaving/Sanity.lean",
+      "problems/triangular-two-paving/lean/TriangularPaving/Signs.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5893,
+    "link_count": 1,
+    "links": [
+      "https://doi.org/10.7153/oam-04-17"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "TriangularPaving.main",
+        "description": "No nonzero triangular matrix has parameter one",
+        "path": "lean/TriangularPaving/Main.lean#L251",
+        "repo_path": "problems/triangular-two-paving/lean/TriangularPaving/Main.lean",
+        "line": 251,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TriangularPaving.exists_paving",
+        "description": "A paving that lowers both norms",
+        "path": "lean/TriangularPaving/Main.lean#L162",
+        "repo_path": "problems/triangular-two-paving/lean/TriangularPaving/Main.lean",
+        "line": 162,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TriangularPaving.exists_coloring",
+        "description": "The colouring theorem for subspaces",
+        "path": "lean/TriangularPaving/Coloring.lean#L109",
+        "repo_path": "problems/triangular-two-paving/lean/TriangularPaving/Coloring.lean",
+        "line": 109,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TriangularPaving.beta₂_cyclicShift",
+        "description": "The cyclic shift has parameter one",
+        "path": "lean/TriangularPaving/Sanity.lean#L220",
+        "repo_path": "problems/triangular-two-paving/lean/TriangularPaving/Sanity.lean",
+        "line": 220,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/triangular-two-paving/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/triangular-two-paving/README.md",
+    "idea_source": "problems/triangular-two-paving/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "G. Weiss",
+        "label": "Attainment · Remark 1.4.6, item 3",
+        "url": "https://doi.org/10.7153/oam-04-17"
+      },
+      {
+        "author": "V. Zarikian",
+        "label": "Attainment · Remark 1.4.6, item 3",
+        "url": "https://doi.org/10.7153/oam-04-17"
+      }
+    ],
+    "edges": [
+      {
+        "a": "triangular-two-paving",
+        "b": "triangular-two-paving-limit",
+        "other": "triangular-two-paving-limit",
+        "reason": "Weiss and Zarikian’s two-paving questions",
+        "url": "https://doi.org/10.7153/oam-04-17"
+      },
+      {
+        "a": "triangular-two-paving",
+        "b": "zero-diagonal-two-paving",
+        "other": "zero-diagonal-two-paving",
+        "reason": "Weiss and Zarikian’s two-paving questions",
+        "url": "https://doi.org/10.7153/oam-04-17"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

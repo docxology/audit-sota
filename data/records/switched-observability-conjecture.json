@@ -1,0 +1,503 @@
+{
+  "id": "switched-observability-conjecture",
+  "title": "Minimality and observability of switched linear systems with a fixed switching signal",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "Both directions of Engelaar's conjecture fail for fixed switched linear systems: a system with two switches and dimensions $`(0,2,1)`$ is a minimal realization of itself although the system without its first mode is not observable, and a system with one switch and all tails observable is not minimal. In the first example every realization reproduces the kernel $`1-s`$ of a double integrator, which no scalar exponential can match.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/switched-observability-conjecture/",
+  "paths": {
+    "readme": "problems/switched-observability-conjecture/README.md",
+    "research_pdf": "problems/switched-observability-conjecture/switched-observability-conjecture.pdf",
+    "guide_pdf": "problems/switched-observability-conjecture/GUIDE.pdf",
+    "lean_dir": "problems/switched-observability-conjecture/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/switched-observability-conjecture/README.md",
+      "exists": true,
+      "bytes": 5338,
+      "sha256": "09a9ec3979536affb948ea7d0c85c30263431428f154f039e232e5c74c5dd115",
+      "git_blob_sha": "928be28b46ba3313c392d3e250084f258d9db12b"
+    },
+    "research_pdf": {
+      "path": "problems/switched-observability-conjecture/switched-observability-conjecture.pdf",
+      "exists": true,
+      "bytes": 320571,
+      "sha256": "680efb2785aecfb4933c56c2c98272ba4ea6beec8b1f3000033aaf012a94bb24",
+      "git_blob_sha": "c38667cd26ad040063b1e843fc6daf375ab78584"
+    },
+    "guide_pdf": {
+      "path": "problems/switched-observability-conjecture/GUIDE.pdf",
+      "exists": true,
+      "bytes": 91301,
+      "sha256": "e805aa6203037e7aadaae60899060e955d149b11220badb85693eed70ad80608",
+      "git_blob_sha": "dcd426bf297e2f8f30e0e69ad18ae84fefbadfd4"
+    },
+    "lean_dir": {
+      "path": "problems/switched-observability-conjecture/lean",
+      "exists": true,
+      "entries": 9
+    }
+  },
+  "readme_text": "# Minimality and observability of switched linear systems with a fixed switching signal\n\nWe answer Conjecture 5.4.9 of Engelaar's thesis on fixed switched linear systems exactly as it was posed: both directions are false, because a minimal realization can have an unobservable tail, and a realization all of whose tails are observable need not be minimal. The conjecture states that a realization with $`l`$ switching times has minimal dimensions if and only if the systems obtained by removing the first $`i`$ modes are observable for $`0\\le i\\le l-1`$; the thesis records that neither a proof nor a counterexample had been found. [Source thesis, Conjecture 5.4.9](https://fse.studenttheses.ub.rug.nl/25519/)\n\n## Result\n\nA fixed switched linear system $`\\Sigma`$ consists of linear systems $`(A_k,B_k,C_k,D_k)`$ with $`n_k\\ge0`$ states, $`0\\le k\\le l`$, jump maps $`J_k:\\mathbb R^{n_{k-1}}\\to\\mathbb R^{n_k}`$ and switching times $`t_1<\\dots<t_l`$. Mode $`k`$ is active on $`[t_k,t_{k+1})`$, with $`t_0=-\\infty`$ and $`t_{l+1}=\\infty`$; there $`\\dot x_k=A_kx_k+B_ku`$, $`y=C_kx_k+D_ku`$, and $`x_k(t_k)=J_kx_{k-1}(t_k^-)`$. The input is piecewise continuous and the state in the first mode is arbitrary. A realization has the same switching times and the same set of input-output pairs; it is minimal if each $`n_k`$ is the least one among all realizations. $`\\Sigma`$ is observable if solutions with the same input and output have the same states, and $`\\Sigma^i`$ is the system without its first $`i`$ modes.\n\n**Theorem.** (a) There is a system with $`l=2`$ that is a minimal realization of itself while $`\\Sigma^1`$ is not observable. (b) There is a system with $`l=1`$ that is not a minimal realization of itself while $`\\Sigma^0`$ and $`\\Sigma^1`$ are observable.\n\nPart (a) refutes the \"only if\" direction. Part (b) refutes the \"if\" direction even when the range of $`i`$ is extended to $`0\\le i\\le l`$. Both systems have one input and one output, and $`t_k=k-1`$.\n\n## The two counterexamples\n\n- **System (a).** The dimensions are $`(0,2,1)`$. Mode 0 has no states and $`y=0`$. Mode 1 is the double integrator $`\\dot\\xi_0=\\xi_1`$, $`\\dot\\xi_1=u`$ with $`y=0`$. Mode 2 is $`\\dot x=0`$, $`y=x`$, and the jump into it is $`x=\\xi_0`$. Since mode 0 has no states, every solution has $`y(1)=\\int_0^1(1-s)\\,u(s)\\,ds`$.\n- **The kernel is forced.** In any realization, the free response from the first mode gives output $`0`$ at time $`1`$. Inputs equal to $`1`$ on $`[a,b)\\subset(0,1)`$ then show that $`\\kappa(s)=C_2J_2e^{(1-s)A_1}B_1`$ equals $`1-s`$ on $`(0,1)`$.\n- **Minimal dimensions.** If $`n_2=0`$, then $`\\kappa=0`$. If $`n_1\\le1`$, then $`A_1`$ is a scalar, $`\\kappa(s)=\\kappa_0e^{c(1-s)}`$ and $`\\kappa(\\tfrac14)\\kappa(\\tfrac34)=\\kappa(\\tfrac12)^2`$. But $`\\tfrac34\\cdot\\tfrac14=\\tfrac3{16}\\ne\\tfrac14`$. So every realization has $`n_1\\ge2`$ and $`n_2\\ge1`$, and $`(0,2,1)`$ is minimal.\n- **An unobservable tail.** In $`\\Sigma^1`$ the double integrator is active on $`(-\\infty,1)`$ with a free initial state. For $`u=0`$ the solution $`\\xi(r)=(r-1,1)`$ reaches $`\\xi_0(1^-)=0`$, so mode 2 starts at $`0`$. Its output is $`0`$ at all times, as for the zero solution, with different states.\n- **System (b).** Two scalar modes with $`A_k=B_k=D_k=0`$, $`C_k=1`$ and $`J_1=0`$. Each mode outputs its state, so $`\\Sigma^0`$ and $`\\Sigma^1`$ are observable. The second state is always $`0`$, and dropping it leaves the same input-output pairs. So the dimensions $`(1,0)`$ suffice.\n\nThe note adds attributions. The thesis refutes Conjectures 5.4.1 and 5.4.4 by examples, and for $`l=1`$ its Example 5.4.3 already contradicts the \"if\" part with the printed range. It has no example against the \"only if\" part, and none against the \"if\" part with the range $`0\\le i\\le l`$. Modes without states, used in (a), are allowed by Remark 2.4.6 (iii) of the thesis.\n\n## Formal verification\n\nLean defines fixed switched systems with finitely many switching times, the integrated solution formula of the thesis (Lemma 2.4.12), realizations, minimality, observability and tails. It proves both parts of the theorem, the dimension lower bounds $`n_1\\ge2`$ and $`n_2\\ge1`$ for every realization of system (a), and the realization of system (b) with dimensions $`(1,0)`$. In Lean the inputs may also have discontinuities accumulating at $`-\\infty`$. The remark of the note that quotes the thesis and the neighbouring example of Hossain and Trenn for the zero initial state are not part of the formal proof.\n\n[Both directions of the conjecture fail](lean/SwitchedObservability/Main.lean#L600 \"SwitchedObservability.main\") · [System (a) is minimal](lean/SwitchedObservability/Main.lean#L437 \"SwitchedObservability.sysA_minimal\") · [Its tail is not observable](lean/SwitchedObservability/Main.lean#L449 \"SwitchedObservability.sysA_tail_not_observable\") · [System (b) is not minimal](lean/SwitchedObservability/Main.lean#L594 \"SwitchedObservability.sysB_not_minimal\")\n\n[Guide](GUIDE.pdf) · [Research note](switched-observability-conjecture.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SwitchedObservability`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 5332,
+  "readme_lines": 39,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Minimality and observability of switched linear systems with a fixed switching signal",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "The two counterexamples",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 31
+    }
+  ],
+  "sections": {
+    "Minimality and observability of switched linear systems with a fixed switching signal": {
+      "level": 1,
+      "line": 1,
+      "chars": 5242,
+      "text": "We answer Conjecture 5.4.9 of Engelaar's thesis on fixed switched linear systems exactly as it was posed: both directions are false, because a minimal realization can have an unobservable tail, and a realization all of whose tails are observable need not be minimal. The conjecture states that a realization with $`l`$ switching times has minimal dimensions if and only if the systems obtained by removing the first $`i`$ modes are observable for $`0\\le i\\le l-1`$; the thesis records that neither a proof nor a counterexample had been found. [Source thesis, Conjecture 5.4.9](https://fse.studenttheses.ub.rug.nl/25519/)\n\n## Result\n\nA fixed switched linear system $`\\Sigma`$ consists of linear systems $`(A_k,B_k,C_k,D_k)`$ with $`n_k\\ge0`$ states, $`0\\le k\\le l`$, jump maps $`J_k:\\mathbb R^{n_{k-1}}\\to\\mathbb R^{n_k}`$ and switching times $`t_1<\\dots<t_l`$. Mode $`k`$ is active on $`[t_k,t_{k+1})`$, with $`t_0=-\\infty`$ and $`t_{l+1}=\\infty`$; there $`\\dot x_k=A_kx_k+B_ku`$, $`y=C_kx_k+D_ku`$, and $`x_k(t_k)=J_kx_{k-1}(t_k^-)`$. The input is piecewise continuous and the state in the first mode is arbitrary. A realization has the same switching times and the same set of input-output pairs; it is minimal if each $`n_k`$ is the least one among all realizations. $`\\Sigma`$ is observable if solutions with the same input and output have the same states, and $`\\Sigma^i`$ is the system without its first $`i`$ modes.\n\n**Theorem.** (a) There is a system with $`l=2`$ that is a minimal realization of itself while $`\\Sigma^1`$ is not observable. (b) There is a system with $`l=1`$ that is not a minimal realization of itself while $`\\Sigma^0`$ and $`\\Sigma^1`$ are observable.\n\nPart (a) refutes the \"only if\" direction. Part (b) refutes the \"if\" direction even when the range of $`i`$ is extended to $`0\\le i\\le l`$. Both systems have one input and one output, and $`t_k=k-1`$.\n\n## The two counterexamples\n\n- **System (a).** The dimensions are $`(0,2,1)`$. Mode 0 has no states and $`y=0`$. Mode 1 is the double integrator $`\\dot\\xi_0=\\xi_1`$, $`\\dot\\xi_1=u`$ with $`y=0`$. Mode 2 is $`\\dot x=0`$, $`y=x`$, and the jump into it is $`x=\\xi_0`$. Since mode 0 has no states, every solution has $`y(1)=\\int_0^1(1-s)\\,u(s)\\,ds`$.\n- **The kernel is forced.** In any realization, the free response from the first mode gives output $`0`$ at time $`1`$. Inputs equal to $`1`$ on $`[a,b)\\subset(0,1)`$ then show that $`\\kappa(s)=C_2J_2e^{(1-s)A_1}B_1`$ equals $`1-s`$ on $`(0,1)`$.\n- **Minimal dimensions.** If $`n_2=0`$, then $`\\kappa=0`$. If $`n_1\\le1`$, then $`A_1`$ is a scalar, $`\\kappa(s)=\\kappa_0e^{c(1-s)}`$ and $`\\kappa(\\tfrac14)\\kappa(\\tfrac34)=\\kappa(\\tfrac12)^2`$. But $`\\tfrac34\\cdot\\tfrac14=\\tfrac3{16}\\ne\\tfrac14`$. So every realization has $`n_1\\ge2`$ and $`n_2\\ge1`$, and $`(0,2,1)`$ is minimal.\n- **An unobservable tail.** In $`\\Sigma^1`$ the double integrator is active on $`(-\\infty,1)`$ with a free initial state. For $`u=0`$ the solution $`\\xi(r)=(r-1,1)`$ reaches $`\\xi_0(1^-)=0`$, so mode 2 starts at $`0`$. Its output is $`0`$ at all times, as for the zero solution, with different states.\n- **System (b).** Two scalar modes with $`A_k=B_k=D_k=0`$, $`C_k=1`$ and $`J_1=0`$. Each mode outputs its state, so $`\\Sigma^0`$ and $`\\Sigma^1`$ are observable. The second state is always $`0`$, and dropping it leaves the same input-output pairs. So the dimensions $`(1,0)`$ suffice.\n\nThe note adds attributions. The thesis refutes Conjectures 5.4.1 and 5.4.4 by examples, and for $`l=1`$ its Example 5.4.3 already contradicts the \"if\" part with the printed range. It has no example against the \"only if\" part, and none against the \"if\" part with the range $`0\\le i\\le l`$. Modes without states, used in (a), are allowed by Remark 2.4.6 (iii) of the thesis.\n\n## Formal verification\n\nLean defines fixed switched systems with finitely many switching times, the integrated solution formula of the thesis (Lemma 2.4.12), realizations, minimality, observability and tails. It proves both parts of the theorem, the dimension lower bounds $`n_1\\ge2`$ and $`n_2\\ge1`$ for every realization of system (a), and the realization of system (b) with dimensions $`(1,0)`$. In Lean the inputs may also have discontinuities accumulating at $`-\\infty`$. The remark of the note that quotes the thesis and the neighbouring example of Hossain and Trenn for the zero initial state are not part of the formal proof.\n\n[Both directions of the conjecture fail](lean/SwitchedObservability/Main.lean#L600 \"SwitchedObservability.main\") · [System (a) is minimal](lean/SwitchedObservability/Main.lean#L437 \"SwitchedObservability.sysA_minimal\") · [Its tail is not observable](lean/SwitchedObservability/Main.lean#L449 \"SwitchedObservability.sysA_tail_not_observable\") · [System (b) is not minimal](lean/SwitchedObservability/Main.lean#L594 \"SwitchedObservability.sysB_not_minimal\")\n\n[Guide](GUIDE.pdf) · [Research note](switched-observability-conjecture.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SwitchedObservability`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1248,
+      "text": "A fixed switched linear system $`\\Sigma`$ consists of linear systems $`(A_k,B_k,C_k,D_k)`$ with $`n_k\\ge0`$ states, $`0\\le k\\le l`$, jump maps $`J_k:\\mathbb R^{n_{k-1}}\\to\\mathbb R^{n_k}`$ and switching times $`t_1<\\dots<t_l`$. Mode $`k`$ is active on $`[t_k,t_{k+1})`$, with $`t_0=-\\infty`$ and $`t_{l+1}=\\infty`$; there $`\\dot x_k=A_kx_k+B_ku`$, $`y=C_kx_k+D_ku`$, and $`x_k(t_k)=J_kx_{k-1}(t_k^-)`$. The input is piecewise continuous and the state in the first mode is arbitrary. A realization has the same switching times and the same set of input-output pairs; it is minimal if each $`n_k`$ is the least one among all realizations. $`\\Sigma`$ is observable if solutions with the same input and output have the same states, and $`\\Sigma^i`$ is the system without its first $`i`$ modes.\n\n**Theorem.** (a) There is a system with $`l=2`$ that is a minimal realization of itself while $`\\Sigma^1`$ is not observable. (b) There is a system with $`l=1`$ that is not a minimal realization of itself while $`\\Sigma^0`$ and $`\\Sigma^1`$ are observable.\n\nPart (a) refutes the \"only if\" direction. Part (b) refutes the \"if\" direction even when the range of $`i`$ is extended to $`0\\le i\\le l`$. Both systems have one input and one output, and $`t_k=k-1`$."
+    },
+    "The two counterexamples": {
+      "level": 2,
+      "line": 13,
+      "chars": 1856,
+      "text": "- **System (a).** The dimensions are $`(0,2,1)`$. Mode 0 has no states and $`y=0`$. Mode 1 is the double integrator $`\\dot\\xi_0=\\xi_1`$, $`\\dot\\xi_1=u`$ with $`y=0`$. Mode 2 is $`\\dot x=0`$, $`y=x`$, and the jump into it is $`x=\\xi_0`$. Since mode 0 has no states, every solution has $`y(1)=\\int_0^1(1-s)\\,u(s)\\,ds`$.\n- **The kernel is forced.** In any realization, the free response from the first mode gives output $`0`$ at time $`1`$. Inputs equal to $`1`$ on $`[a,b)\\subset(0,1)`$ then show that $`\\kappa(s)=C_2J_2e^{(1-s)A_1}B_1`$ equals $`1-s`$ on $`(0,1)`$.\n- **Minimal dimensions.** If $`n_2=0`$, then $`\\kappa=0`$. If $`n_1\\le1`$, then $`A_1`$ is a scalar, $`\\kappa(s)=\\kappa_0e^{c(1-s)}`$ and $`\\kappa(\\tfrac14)\\kappa(\\tfrac34)=\\kappa(\\tfrac12)^2`$. But $`\\tfrac34\\cdot\\tfrac14=\\tfrac3{16}\\ne\\tfrac14`$. So every realization has $`n_1\\ge2`$ and $`n_2\\ge1`$, and $`(0,2,1)`$ is minimal.\n- **An unobservable tail.** In $`\\Sigma^1`$ the double integrator is active on $`(-\\infty,1)`$ with a free initial state. For $`u=0`$ the solution $`\\xi(r)=(r-1,1)`$ reaches $`\\xi_0(1^-)=0`$, so mode 2 starts at $`0`$. Its output is $`0`$ at all times, as for the zero solution, with different states.\n- **System (b).** Two scalar modes with $`A_k=B_k=D_k=0`$, $`C_k=1`$ and $`J_1=0`$. Each mode outputs its state, so $`\\Sigma^0`$ and $`\\Sigma^1`$ are observable. The second state is always $`0`$, and dropping it leaves the same input-output pairs. So the dimensions $`(1,0)`$ suffice.\n\nThe note adds attributions. The thesis refutes Conjectures 5.4.1 and 5.4.4 by examples, and for $`l=1`$ its Example 5.4.3 already contradicts the \"if\" part with the printed range. It has no example against the \"only if\" part, and none against the \"if\" part with the range $`0\\le i\\le l`$. Modes without states, used in (a), are allowed by Remark 2.4.6 (iii) of the thesis."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 23,
+      "chars": 1207,
+      "text": "Lean defines fixed switched systems with finitely many switching times, the integrated solution formula of the thesis (Lemma 2.4.12), realizations, minimality, observability and tails. It proves both parts of the theorem, the dimension lower bounds $`n_1\\ge2`$ and $`n_2\\ge1`$ for every realization of system (a), and the realization of system (b) with dimensions $`(1,0)`$. In Lean the inputs may also have discontinuities accumulating at $`-\\infty`$. The remark of the note that quotes the thesis and the neighbouring example of Hossain and Trenn for the zero initial state are not part of the formal proof.\n\n[Both directions of the conjecture fail](lean/SwitchedObservability/Main.lean#L600 \"SwitchedObservability.main\") · [System (a) is minimal](lean/SwitchedObservability/Main.lean#L437 \"SwitchedObservability.sysA_minimal\") · [Its tail is not observable](lean/SwitchedObservability/Main.lean#L449 \"SwitchedObservability.sysA_tail_not_observable\") · [System (b) is not minimal](lean/SwitchedObservability/Main.lean#L594 \"SwitchedObservability.sysB_not_minimal\")\n\n[Guide](GUIDE.pdf) · [Research note](switched-observability-conjecture.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 31,
+      "chars": 230,
+      "text": "The default Lake target is `SwitchedObservability`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source thesis, Conjecture 5.4.9",
+      "target": "https://fse.studenttheses.ub.rug.nl/25519/",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Both directions of the conjecture fail",
+      "target": "lean/SwitchedObservability/Main.lean#L600",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "System (a) is minimal",
+      "target": "lean/SwitchedObservability/Main.lean#L437",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Its tail is not observable",
+      "target": "lean/SwitchedObservability/Main.lean#L449",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "System (b) is not minimal",
+      "target": "lean/SwitchedObservability/Main.lean#L594",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Research note",
+      "target": "switched-observability-conjecture.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 29
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 29
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Both directions of the conjecture fail",
+      "path": "lean/SwitchedObservability/Main.lean",
+      "repo_path": "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean",
+      "line": 600,
+      "symbol": "SwitchedObservability.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "System (a) is minimal",
+      "path": "lean/SwitchedObservability/Main.lean",
+      "repo_path": "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean",
+      "line": 437,
+      "symbol": "SwitchedObservability.sysA_minimal",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Its tail is not observable",
+      "path": "lean/SwitchedObservability/Main.lean",
+      "repo_path": "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean",
+      "line": 449,
+      "symbol": "SwitchedObservability.sysA_tail_not_observable",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "System (b) is not minimal",
+      "path": "lean/SwitchedObservability/Main.lean",
+      "repo_path": "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean",
+      "line": 594,
+      "symbol": "SwitchedObservability.sysB_not_minimal",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://fse.studenttheses.ub.rug.nl/25519/",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Conjecture 5.4.9",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://fse.studenttheses.ub.rug.nl/25519/"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We answer Conjecture 5.4.9 of Engelaar's thesis on fixed switched linear systems exactly as it was posed: both directions are false, because a minimal realization can have an unobservable tail, and a realization all of whose tails are observable need not be minimal. The conjecture states that a realization with $`l`$ switching times has minimal dimensions if and only if the systems obtained by removing the first $`i`$ modes are observable for $`0\\le i\\le l-1`$; the thesis records that neither a proof nor a counterexample had been found.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "answer(s)",
+        "first",
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "[Source thesis, Conjecture 5.4.9](https://fse.studenttheses.ub.rug.nl/25519/)",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The input is piecewise continuous and the state in the first mode is arbitrary.",
+      "line": 7,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "$`\\Sigma`$ is observable if solutions with the same input and output have the same states, and $`\\Sigma^i`$ is the system without its first $`i`$ modes.",
+      "line": 7,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "## The two counterexamples",
+      "line": 13,
+      "triggers": [
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "Since mode 0 has no states, every solution has $`y(1)=\\int_0^1(1-s)\\,u(s)\\,ds`$.\n- **The kernel is forced.** In any realization, the free response from the first mode gives output $`0`$ at time $`1`$.",
+      "line": 15,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The thesis refutes Conjectures 5.4.1 and 5.4.4 by examples, and for $`l=1`$ its Example 5.4.3 already contradicts the \"if\" part with the printed range.",
+      "line": 21,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "[Both directions of the conjecture fail](lean/SwitchedObservability/Main.lean#L600 \"SwitchedObservability.main\") · [System (a) is minimal](lean/SwitchedObservability/Main.lean#L437 \"SwitchedObservability.sysA_minimal\") · [Its tail is not observable](lean/SwitchedObservability/Main.lean#L449 \"SwitchedObservability.sysA_tail_not_observable\") · [System (b) is not minimal](lean/SwitchedObservability/Main.lean#L594 \"SwitchedObservability.sysB_not_minimal\")",
+      "line": 27,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "[Guide](GUIDE.pdf) · [Research note](switched-observability-conjecture.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)",
+      "line": 29,
+      "triggers": [
+        "conjecture"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/switched-observability-conjecture/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/switched-observability-conjecture/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/switched-observability-conjecture/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/switched-observability-conjecture/lean/lakefile.toml",
+        "format": "toml",
+        "package": "SwitchedObservability",
+        "default_targets": [
+          "SwitchedObservability"
+        ],
+        "lean_libs": [
+          "SwitchedObservability"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SwitchedObservability"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 5,
+    "lean_lines": 923,
+    "lean_bytes": 39641,
+    "statement_files": 3,
+    "statement_file_paths": [
+      "problems/switched-observability-conjecture/lean/SwitchedObservability/Basic.lean",
+      "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean",
+      "problems/switched-observability-conjecture/lean/SwitchedObservability/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5006,
+    "link_count": 1,
+    "links": [
+      "https://fse.studenttheses.ub.rug.nl/25519/"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SwitchedObservability.main",
+        "description": "Both directions of the conjecture fail",
+        "path": "lean/SwitchedObservability/Main.lean#L600",
+        "repo_path": "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean",
+        "line": 600,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SwitchedObservability.sysA_minimal",
+        "description": "System (a) is minimal",
+        "path": "lean/SwitchedObservability/Main.lean#L437",
+        "repo_path": "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean",
+        "line": 437,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SwitchedObservability.sysA_tail_not_observable",
+        "description": "Its tail is not observable",
+        "path": "lean/SwitchedObservability/Main.lean#L449",
+        "repo_path": "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean",
+        "line": 449,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SwitchedObservability.sysB_not_minimal",
+        "description": "System (b) is not minimal",
+        "path": "lean/SwitchedObservability/Main.lean#L594",
+        "repo_path": "problems/switched-observability-conjecture/lean/SwitchedObservability/Main.lean",
+        "line": 594,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/switched-observability-conjecture/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/switched-observability-conjecture/README.md",
+    "idea_source": "problems/switched-observability-conjecture/README.md#the-two-counterexamples",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "M. Engelaar",
+        "label": "Thesis · Conjecture 5.4.9",
+        "url": "https://fse.studenttheses.ub.rug.nl/25519/"
+      },
+      {
+        "author": "Md. S. Hossain",
+        "label": "Zero initial state · Example 2",
+        "url": "https://doi.org/10.1016/j.automatica.2023.111065"
+      },
+      {
+        "author": "S. Trenn",
+        "label": "Zero initial state · Example 2",
+        "url": "https://doi.org/10.1016/j.automatica.2023.111065"
+      }
+    ],
+    "edges": [
+      {
+        "a": "fixed-signal-realization",
+        "b": "switched-observability-conjecture",
+        "other": "fixed-signal-realization",
+        "reason": "Minimal state dimensions of switched systems with a known switching signal",
+        "url": null
+      },
+      {
+        "a": "switched-minimal-realization",
+        "b": "switched-observability-conjecture",
+        "other": "switched-minimal-realization",
+        "reason": "Minimal state dimensions of switched systems with a known switching signal",
+        "url": null
+      },
+      {
+        "a": "switched-minimal-generic",
+        "b": "switched-observability-conjecture",
+        "other": "switched-minimal-generic",
+        "reason": "Minimal state dimensions of switched systems with a known switching signal",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "id": "two-column-equality",
+  "title": "Volume sampling and the worst matrix with a given spectrum: equality for two columns",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "For every $`n\\ge5`$ there are $`n`$ distinct positive numbers $`\\lambda`$ at which the trace error $`x_2(\\lambda)`$ of the best two columns of the worst real symmetric matrix with spectrum $`\\lambda`$ equals the mean error $`y_2(\\lambda)`$ of volume sampling. The matrix is a second-order perturbation $`I+\\varepsilon B+\\varepsilon^2\\mathop{\\mathrm{diag}}\\nolimits(s)`$ of the identity whose two-column errors are made equal by the inverse function theorem, starting from a Seidel matrix with entries $`(-1)^{\\max(i,j)}`$.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/two-column-equality/",
+  "paths": {
+    "readme": "problems/two-column-equality/README.md",
+    "research_pdf": "problems/two-column-equality/two-column-equality.pdf",
+    "guide_pdf": "problems/two-column-equality/GUIDE.pdf",
+    "lean_dir": "problems/two-column-equality/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/two-column-equality/README.md",
+      "exists": true,
+      "bytes": 5274,
+      "sha256": "c1aa5e5fe3148656378de4576cdb7f6ea0d3fea2df99ef0497998252dc6c2f61",
+      "git_blob_sha": "8da217b779f3ec1a67af765e4371d62ad6cff6bf"
+    },
+    "research_pdf": {
+      "path": "problems/two-column-equality/two-column-equality.pdf",
+      "exists": true,
+      "bytes": 376963,
+      "sha256": "ae81e65908d7ebd7d5756e6129fadfb0355821f0a0de1ed64af41dd3d73a637a",
+      "git_blob_sha": "e8b788ec4d20ba57783cfa2a9b610393a542a9df"
+    },
+    "guide_pdf": {
+      "path": "problems/two-column-equality/GUIDE.pdf",
+      "exists": true,
+      "bytes": 110785,
+      "sha256": "4e0d4bceb6537c5271ca88cc3cc46fa3fe7f2cb4b3a1441e53ed7309407a8e17",
+      "git_blob_sha": "9c8e18b4ce43ad3a8053633d51e0693612341ec4"
+    },
+    "lean_dir": {
+      "path": "problems/two-column-equality/lean",
+      "exists": true,
+      "entries": 19
+    }
+  },
+  "readme_text": "# Volume sampling and the worst matrix with a given spectrum: equality for two columns\n\nWe prove a precise form, stated by us, of a question about two columns in Problem 4.7 of the Simons workshop report: for every $`n\\ge5`$ there are $`n`$ distinct positive numbers $`\\lambda`$ at which the error $`x_2(\\lambda)`$ of the best two columns of the worst matrix with spectrum $`\\lambda`$ equals the mean error $`y_2(\\lambda)`$ of volume sampling. The report defines both quantities and asks for tightness bounds between them [Source paper, §4.2, Problem 4.7](https://arxiv.org/abs/2602.05394v3). Neither the report nor the entry TR-03 of OpenProblemsInNLA asks whether equality can occur at a spectrum of distinct numbers. We did not find the theorem in the sources we read.\n\n## Result\n\nFor a real symmetric $`n\\times n`$ matrix $`K`$ and a set $`I`$ of columns with $`K_{I,I}`$ invertible, the trace error is $`\\mathop{\\mathrm{err}}\\nolimits _I(K)=\\mathop{\\mathrm{tr}}\\nolimits [K-K_{:,I}K_{I,I}^{-1}K_{I,:}]`$. For $`\\lambda\\in(0,\\infty)^n`$, $`x_k(\\lambda)`$ is the largest value over real orthogonal $`V`$ of $`\\min_{|I|=k}\\mathop{\\mathrm{err}}\\nolimits _I(V^{\\mathsf T}\\mathop{\\mathrm{diag}}\\nolimits (\\lambda)V)`$. The mean error of volume sampling at $`\\mathop{\\mathrm{diag}}\\nolimits (\\lambda)`$ is $`y_k(\\lambda)`$, with $`I`$ drawn with probability proportional to $`\\det K_{I,I}`$.\n\n**Theorem.** For every $`n\\ge5`$ there are $`n`$ distinct positive numbers $`\\lambda_0,\\ldots,\\lambda_{n-1}`$ with $`x_2(\\lambda)=y_2(\\lambda)`$. So the strict inequality $`x_2\\lt y_2`$ fails at some spectrum of $`n`$ distinct positive numbers.\n\nAlways $`y_2=3e_3/e_2`$ and $`x_2\\le y_2`$, and equality holds exactly when some matrix with the spectrum has all $`\\binom n2`$ errors of two columns equal. The diagonal matrix does not: for $`\\lambda=(1,2,3,4,5)`$ the errors of $`\\{0,1\\}`$ and $`\\{3,4\\}`$ are $`12`$ and $`6`$.\n\n## How the proof works\n\n- **Equality means equal errors.** Since $`\\det K_{I,I}\\mathop{\\mathrm{err}}\\nolimits _I(K)=\\sum_{j\\notin I}\\det K_{I\\cup j,I\\cup j}`$, the determinant-weighted mean of the errors of every $`V^{\\mathsf T}\\mathop{\\mathrm{diag}}\\nolimits (\\lambda)V`$ is $`3e_3(\\lambda)/e_2(\\lambda)`$. The least error equals the mean exactly when all errors are equal.\n- **A second-order perturbation of the identity.** For a symmetric $`B`$ with zero diagonal and $`s_a=c_a-\\sum_jB_{aj}^2`$, the matrix $`K=I+\\varepsilon B+\\varepsilon^2\\mathop{\\mathrm{diag}}\\nolimits (s)`$ has $`\\mathop{\\mathrm{err}}\\nolimits _{\\{a,b\\}}(K)=(n-2)+\\varepsilon^2g_{ab}`$. Here $`g_{ab}`$ is smooth, and at $`\\varepsilon=0`$ it equals $`\\sum_js_j-c_a-c_b+2B_{ab}^2`$.\n- **Inverse function theorem.** If $`2B_{ab}^2-c_a-c_b`$ is the same for all pairs and no off-diagonal entry vanishes, the map $`(\\varepsilon,B)\\mapsto(\\varepsilon,\\,B_{01},\\,(g_{ab}-g_{01})_{ab\\ne01})`$ has an invertible derivative at $`\\varepsilon=0`$. So there are $`\\varepsilon\\ne0`$ and a nearby $`B`$ with all $`g_{ab}`$ equal: all errors of $`K`$ are equal.\n- **Distinct eigenvalues.** A nonzero Krylov determinant, $`\\det[v,Mv,\\ldots,M^{n-1}v]\\ne0`$, certifies distinct eigenvalues, and it stays nonzero under small perturbations. So $`K=I+\\varepsilon M`$ keeps a spectrum of $`n`$ distinct positive numbers.\n- **Seidel base matrices.** For even $`m`$, the matrix $`S_m`$ with entries $`(-1)^{\\max(i,j)}`$ off the diagonal has distinct eigenvalues, proved by differences of rows, and an odd determinant. It serves as base for $`n=m`$. For $`n=m+1`$ the base is $`S_m`$ with an extra row and column of entries $`\\gamma\\ne0`$, and $`c_m=2\\gamma^2-2`$.\n\nFor $`n=5`$ the base is $`S_4`$ bordered by $`\\gamma`$. Every pair has $`2B_{ab}^2-c_a-c_b=2`$, so at $`\\varepsilon=0`$ all $`g_{ab}`$ equal $`\\sum_js_j+2`$, and the inverse function theorem keeps them equal for some $`\\varepsilon\\ne0`$.\n\n## Formal verification\n\nLean proves the theorem for every $`n\\ge5`$, the equality criterion, the error formula, the inverse-function step, the Krylov criterion, the Seidel lemmas and both parity cases. It also proves that the supremum defining $`x_k`$ is attained and that the errors of $`\\mathop{\\mathrm{diag}}\\nolimits (1,\\ldots,5)`$ differ. The quotation of the question, the relation to earlier work and the literature search are outside Lean. The earlier work includes Holden's $`x_1=y_1`$, the report's $`x_{n-1}=y_{n-1}`$, the case $`k=n-2`$ of a companion note in this collection and Mandal–Mehatari on Seidel spectra of threshold graphs.\n\n[Equality for two columns, every n ≥ 5](lean/TwoColumnEquality/Main.lean#L222 \"TwoColumnEquality.main\") · [From a base matrix to a spectrum](lean/TwoColumnEquality/Base.lean#L66 \"TwoColumnEquality.exists_of_base\") · [Even sizes](lean/TwoColumnEquality/Main.lean#L76 \"TwoColumnEquality.even_case\") · [Odd sizes](lean/TwoColumnEquality/Main.lean#L188 \"TwoColumnEquality.odd_case\")\n\n[Guide](GUIDE.pdf) · [Research note](two-column-equality.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TwoColumnEquality`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 5263,
+  "readme_lines": 39,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Volume sampling and the worst matrix with a given spectrum: equality for two columns",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 31
+    }
+  ],
+  "sections": {
+    "Volume sampling and the worst matrix with a given spectrum: equality for two columns": {
+      "level": 1,
+      "line": 1,
+      "chars": 5174,
+      "text": "We prove a precise form, stated by us, of a question about two columns in Problem 4.7 of the Simons workshop report: for every $`n\\ge5`$ there are $`n`$ distinct positive numbers $`\\lambda`$ at which the error $`x_2(\\lambda)`$ of the best two columns of the worst matrix with spectrum $`\\lambda`$ equals the mean error $`y_2(\\lambda)`$ of volume sampling. The report defines both quantities and asks for tightness bounds between them [Source paper, §4.2, Problem 4.7](https://arxiv.org/abs/2602.05394v3). Neither the report nor the entry TR-03 of OpenProblemsInNLA asks whether equality can occur at a spectrum of distinct numbers. We did not find the theorem in the sources we read.\n\n## Result\n\nFor a real symmetric $`n\\times n`$ matrix $`K`$ and a set $`I`$ of columns with $`K_{I,I}`$ invertible, the trace error is $`\\mathop{\\mathrm{err}}\\nolimits _I(K)=\\mathop{\\mathrm{tr}}\\nolimits [K-K_{:,I}K_{I,I}^{-1}K_{I,:}]`$. For $`\\lambda\\in(0,\\infty)^n`$, $`x_k(\\lambda)`$ is the largest value over real orthogonal $`V`$ of $`\\min_{|I|=k}\\mathop{\\mathrm{err}}\\nolimits _I(V^{\\mathsf T}\\mathop{\\mathrm{diag}}\\nolimits (\\lambda)V)`$. The mean error of volume sampling at $`\\mathop{\\mathrm{diag}}\\nolimits (\\lambda)`$ is $`y_k(\\lambda)`$, with $`I`$ drawn with probability proportional to $`\\det K_{I,I}`$.\n\n**Theorem.** For every $`n\\ge5`$ there are $`n`$ distinct positive numbers $`\\lambda_0,\\ldots,\\lambda_{n-1}`$ with $`x_2(\\lambda)=y_2(\\lambda)`$. So the strict inequality $`x_2\\lt y_2`$ fails at some spectrum of $`n`$ distinct positive numbers.\n\nAlways $`y_2=3e_3/e_2`$ and $`x_2\\le y_2`$, and equality holds exactly when some matrix with the spectrum has all $`\\binom n2`$ errors of two columns equal. The diagonal matrix does not: for $`\\lambda=(1,2,3,4,5)`$ the errors of $`\\{0,1\\}`$ and $`\\{3,4\\}`$ are $`12`$ and $`6`$.\n\n## How the proof works\n\n- **Equality means equal errors.** Since $`\\det K_{I,I}\\mathop{\\mathrm{err}}\\nolimits _I(K)=\\sum_{j\\notin I}\\det K_{I\\cup j,I\\cup j}`$, the determinant-weighted mean of the errors of every $`V^{\\mathsf T}\\mathop{\\mathrm{diag}}\\nolimits (\\lambda)V`$ is $`3e_3(\\lambda)/e_2(\\lambda)`$. The least error equals the mean exactly when all errors are equal.\n- **A second-order perturbation of the identity.** For a symmetric $`B`$ with zero diagonal and $`s_a=c_a-\\sum_jB_{aj}^2`$, the matrix $`K=I+\\varepsilon B+\\varepsilon^2\\mathop{\\mathrm{diag}}\\nolimits (s)`$ has $`\\mathop{\\mathrm{err}}\\nolimits _{\\{a,b\\}}(K)=(n-2)+\\varepsilon^2g_{ab}`$. Here $`g_{ab}`$ is smooth, and at $`\\varepsilon=0`$ it equals $`\\sum_js_j-c_a-c_b+2B_{ab}^2`$.\n- **Inverse function theorem.** If $`2B_{ab}^2-c_a-c_b`$ is the same for all pairs and no off-diagonal entry vanishes, the map $`(\\varepsilon,B)\\mapsto(\\varepsilon,\\,B_{01},\\,(g_{ab}-g_{01})_{ab\\ne01})`$ has an invertible derivative at $`\\varepsilon=0`$. So there are $`\\varepsilon\\ne0`$ and a nearby $`B`$ with all $`g_{ab}`$ equal: all errors of $`K`$ are equal.\n- **Distinct eigenvalues.** A nonzero Krylov determinant, $`\\det[v,Mv,\\ldots,M^{n-1}v]\\ne0`$, certifies distinct eigenvalues, and it stays nonzero under small perturbations. So $`K=I+\\varepsilon M`$ keeps a spectrum of $`n`$ distinct positive numbers.\n- **Seidel base matrices.** For even $`m`$, the matrix $`S_m`$ with entries $`(-1)^{\\max(i,j)}`$ off the diagonal has distinct eigenvalues, proved by differences of rows, and an odd determinant. It serves as base for $`n=m`$. For $`n=m+1`$ the base is $`S_m`$ with an extra row and column of entries $`\\gamma\\ne0`$, and $`c_m=2\\gamma^2-2`$.\n\nFor $`n=5`$ the base is $`S_4`$ bordered by $`\\gamma`$. Every pair has $`2B_{ab}^2-c_a-c_b=2`$, so at $`\\varepsilon=0`$ all $`g_{ab}`$ equal $`\\sum_js_j+2`$, and the inverse function theorem keeps them equal for some $`\\varepsilon\\ne0`$.\n\n## Formal verification\n\nLean proves the theorem for every $`n\\ge5`$, the equality criterion, the error formula, the inverse-function step, the Krylov criterion, the Seidel lemmas and both parity cases. It also proves that the supremum defining $`x_k`$ is attained and that the errors of $`\\mathop{\\mathrm{diag}}\\nolimits (1,\\ldots,5)`$ differ. The quotation of the question, the relation to earlier work and the literature search are outside Lean. The earlier work includes Holden's $`x_1=y_1`$, the report's $`x_{n-1}=y_{n-1}`$, the case $`k=n-2`$ of a companion note in this collection and Mandal–Mehatari on Seidel spectra of threshold graphs.\n\n[Equality for two columns, every n ≥ 5](lean/TwoColumnEquality/Main.lean#L222 \"TwoColumnEquality.main\") · [From a base matrix to a spectrum](lean/TwoColumnEquality/Base.lean#L66 \"TwoColumnEquality.exists_of_base\") · [Even sizes](lean/TwoColumnEquality/Main.lean#L76 \"TwoColumnEquality.even_case\") · [Odd sizes](lean/TwoColumnEquality/Main.lean#L188 \"TwoColumnEquality.odd_case\")\n\n[Guide](GUIDE.pdf) · [Research note](two-column-equality.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TwoColumnEquality`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1131,
+      "text": "For a real symmetric $`n\\times n`$ matrix $`K`$ and a set $`I`$ of columns with $`K_{I,I}`$ invertible, the trace error is $`\\mathop{\\mathrm{err}}\\nolimits _I(K)=\\mathop{\\mathrm{tr}}\\nolimits [K-K_{:,I}K_{I,I}^{-1}K_{I,:}]`$. For $`\\lambda\\in(0,\\infty)^n`$, $`x_k(\\lambda)`$ is the largest value over real orthogonal $`V`$ of $`\\min_{|I|=k}\\mathop{\\mathrm{err}}\\nolimits _I(V^{\\mathsf T}\\mathop{\\mathrm{diag}}\\nolimits (\\lambda)V)`$. The mean error of volume sampling at $`\\mathop{\\mathrm{diag}}\\nolimits (\\lambda)`$ is $`y_k(\\lambda)`$, with $`I`$ drawn with probability proportional to $`\\det K_{I,I}`$.\n\n**Theorem.** For every $`n\\ge5`$ there are $`n`$ distinct positive numbers $`\\lambda_0,\\ldots,\\lambda_{n-1}`$ with $`x_2(\\lambda)=y_2(\\lambda)`$. So the strict inequality $`x_2\\lt y_2`$ fails at some spectrum of $`n`$ distinct positive numbers.\n\nAlways $`y_2=3e_3/e_2`$ and $`x_2\\le y_2`$, and equality holds exactly when some matrix with the spectrum has all $`\\binom n2`$ errors of two columns equal. The diagonal matrix does not: for $`\\lambda=(1,2,3,4,5)`$ the errors of $`\\{0,1\\}`$ and $`\\{3,4\\}`$ are $`12`$ and $`6`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 13,
+      "chars": 1928,
+      "text": "- **Equality means equal errors.** Since $`\\det K_{I,I}\\mathop{\\mathrm{err}}\\nolimits _I(K)=\\sum_{j\\notin I}\\det K_{I\\cup j,I\\cup j}`$, the determinant-weighted mean of the errors of every $`V^{\\mathsf T}\\mathop{\\mathrm{diag}}\\nolimits (\\lambda)V`$ is $`3e_3(\\lambda)/e_2(\\lambda)`$. The least error equals the mean exactly when all errors are equal.\n- **A second-order perturbation of the identity.** For a symmetric $`B`$ with zero diagonal and $`s_a=c_a-\\sum_jB_{aj}^2`$, the matrix $`K=I+\\varepsilon B+\\varepsilon^2\\mathop{\\mathrm{diag}}\\nolimits (s)`$ has $`\\mathop{\\mathrm{err}}\\nolimits _{\\{a,b\\}}(K)=(n-2)+\\varepsilon^2g_{ab}`$. Here $`g_{ab}`$ is smooth, and at $`\\varepsilon=0`$ it equals $`\\sum_js_j-c_a-c_b+2B_{ab}^2`$.\n- **Inverse function theorem.** If $`2B_{ab}^2-c_a-c_b`$ is the same for all pairs and no off-diagonal entry vanishes, the map $`(\\varepsilon,B)\\mapsto(\\varepsilon,\\,B_{01},\\,(g_{ab}-g_{01})_{ab\\ne01})`$ has an invertible derivative at $`\\varepsilon=0`$. So there are $`\\varepsilon\\ne0`$ and a nearby $`B`$ with all $`g_{ab}`$ equal: all errors of $`K`$ are equal.\n- **Distinct eigenvalues.** A nonzero Krylov determinant, $`\\det[v,Mv,\\ldots,M^{n-1}v]\\ne0`$, certifies distinct eigenvalues, and it stays nonzero under small perturbations. So $`K=I+\\varepsilon M`$ keeps a spectrum of $`n`$ distinct positive numbers.\n- **Seidel base matrices.** For even $`m`$, the matrix $`S_m`$ with entries $`(-1)^{\\max(i,j)}`$ off the diagonal has distinct eigenvalues, proved by differences of rows, and an odd determinant. It serves as base for $`n=m`$. For $`n=m+1`$ the base is $`S_m`$ with an extra row and column of entries $`\\gamma\\ne0`$, and $`c_m=2\\gamma^2-2`$.\n\nFor $`n=5`$ the base is $`S_4`$ bordered by $`\\gamma`$. Every pair has $`2B_{ab}^2-c_a-c_b=2`$, so at $`\\varepsilon=0`$ all $`g_{ab}`$ equal $`\\sum_js_j+2`$, and the inverse function theorem keeps them equal for some $`\\varepsilon\\ne0`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 23,
+      "chars": 1129,
+      "text": "Lean proves the theorem for every $`n\\ge5`$, the equality criterion, the error formula, the inverse-function step, the Krylov criterion, the Seidel lemmas and both parity cases. It also proves that the supremum defining $`x_k`$ is attained and that the errors of $`\\mathop{\\mathrm{diag}}\\nolimits (1,\\ldots,5)`$ differ. The quotation of the question, the relation to earlier work and the literature search are outside Lean. The earlier work includes Holden's $`x_1=y_1`$, the report's $`x_{n-1}=y_{n-1}`$, the case $`k=n-2`$ of a companion note in this collection and Mandal–Mehatari on Seidel spectra of threshold graphs.\n\n[Equality for two columns, every n ≥ 5](lean/TwoColumnEquality/Main.lean#L222 \"TwoColumnEquality.main\") · [From a base matrix to a spectrum](lean/TwoColumnEquality/Base.lean#L66 \"TwoColumnEquality.exists_of_base\") · [Even sizes](lean/TwoColumnEquality/Main.lean#L76 \"TwoColumnEquality.even_case\") · [Odd sizes](lean/TwoColumnEquality/Main.lean#L188 \"TwoColumnEquality.odd_case\")\n\n[Guide](GUIDE.pdf) · [Research note](two-column-equality.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 31,
+      "chars": 226,
+      "text": "The default Lake target is `TwoColumnEquality`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §4.2, Problem 4.7",
+      "target": "https://arxiv.org/abs/2602.05394v3",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Equality for two columns, every n ≥ 5",
+      "target": "lean/TwoColumnEquality/Main.lean#L222",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "From a base matrix to a spectrum",
+      "target": "lean/TwoColumnEquality/Base.lean#L66",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Even sizes",
+      "target": "lean/TwoColumnEquality/Main.lean#L76",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Odd sizes",
+      "target": "lean/TwoColumnEquality/Main.lean#L188",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Research note",
+      "target": "two-column-equality.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 29
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 29
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Equality for two columns, every n ≥ 5",
+      "path": "lean/TwoColumnEquality/Main.lean",
+      "repo_path": "problems/two-column-equality/lean/TwoColumnEquality/Main.lean",
+      "line": 222,
+      "symbol": "TwoColumnEquality.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "From a base matrix to a spectrum",
+      "path": "lean/TwoColumnEquality/Base.lean",
+      "repo_path": "problems/two-column-equality/lean/TwoColumnEquality/Base.lean",
+      "line": 66,
+      "symbol": "TwoColumnEquality.exists_of_base",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Even sizes",
+      "path": "lean/TwoColumnEquality/Main.lean",
+      "repo_path": "problems/two-column-equality/lean/TwoColumnEquality/Main.lean",
+      "line": 76,
+      "symbol": "TwoColumnEquality.even_case",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Odd sizes",
+      "path": "lean/TwoColumnEquality/Main.lean",
+      "repo_path": "problems/two-column-equality/lean/TwoColumnEquality/Main.lean",
+      "line": 188,
+      "symbol": "TwoColumnEquality.odd_case",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2602.05394v3",
+        "base": "2602.05394",
+        "version": "v3",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2602.05394v3",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Problem 4.7",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2602.05394v3"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of a question about two columns in Problem 4.7 of the Simons workshop report: for every $`n\\ge5`$ there are $`n`$ distinct positive numbers $`\\lambda`$ at which the error $`x_2(\\lambda)`$ of the best two columns of the worst matrix with spectrum $`\\lambda`$ equals the mean error $`y_2(\\lambda)`$ of volume sampling.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "We did not find the theorem in the sources we read.",
+      "line": 3,
+      "triggers": [
+        "we did not find"
+      ]
+    },
+    {
+      "sentence": "The quotation of the question, the relation to earlier work and the literature search are outside Lean.",
+      "line": 25,
+      "triggers": [
+        "outside Lean"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The quotation of the question, the relation to earlier work and the literature search are outside Lean.",
+      "line": 25
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/two-column-equality/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/two-column-equality/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/two-column-equality/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/two-column-equality/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TwoColumnEquality",
+        "default_targets": [
+          "TwoColumnEquality"
+        ],
+        "lean_libs": [
+          "TwoColumnEquality",
+          "SeidelVolumeSampling"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SeidelVolumeSampling",
+      "TwoColumnEquality"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 15,
+    "lean_lines": 2370,
+    "lean_bytes": 106041,
+    "statement_files": 12,
+    "statement_file_paths": [
+      "problems/two-column-equality/lean/SeidelVolumeSampling/Chain.lean",
+      "problems/two-column-equality/lean/SeidelVolumeSampling/Equality.lean",
+      "problems/two-column-equality/lean/SeidelVolumeSampling/Main.lean",
+      "problems/two-column-equality/lean/SeidelVolumeSampling/Mean.lean",
+      "problems/two-column-equality/lean/SeidelVolumeSampling/Sanity.lean",
+      "problems/two-column-equality/lean/SeidelVolumeSampling/Spectra.lean",
+      "problems/two-column-equality/lean/TwoColumnEquality/Base.lean",
+      "problems/two-column-equality/lean/TwoColumnEquality/Inverse.lean",
+      "problems/two-column-equality/lean/TwoColumnEquality/Krylov.lean",
+      "problems/two-column-equality/lean/TwoColumnEquality/Main.lean",
+      "problems/two-column-equality/lean/TwoColumnEquality/Pairs.lean",
+      "problems/two-column-equality/lean/TwoColumnEquality/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5121,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2602.05394v3"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "TwoColumnEquality.main",
+        "description": "Equality for two columns, every n ≥ 5",
+        "path": "lean/TwoColumnEquality/Main.lean#L222",
+        "repo_path": "problems/two-column-equality/lean/TwoColumnEquality/Main.lean",
+        "line": 222,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TwoColumnEquality.exists_of_base",
+        "description": "From a base matrix to a spectrum",
+        "path": "lean/TwoColumnEquality/Base.lean#L66",
+        "repo_path": "problems/two-column-equality/lean/TwoColumnEquality/Base.lean",
+        "line": 66,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TwoColumnEquality.even_case",
+        "description": "Even sizes",
+        "path": "lean/TwoColumnEquality/Main.lean#L76",
+        "repo_path": "problems/two-column-equality/lean/TwoColumnEquality/Main.lean",
+        "line": 76,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TwoColumnEquality.odd_case",
+        "description": "Odd sizes",
+        "path": "lean/TwoColumnEquality/Main.lean#L188",
+        "repo_path": "problems/two-column-equality/lean/TwoColumnEquality/Main.lean",
+        "line": 188,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/two-column-equality/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For $`3\\le k\\le n-3`$, do there exist $`n`$ distinct positive numbers $`\\lambda`$ with $`x_k(\\lambda)=y_k(\\lambda)`$, starting with $`(n,k)=(6,3)`$?"
+    ],
+    "open_sources": [
+      "problems/two-column-equality/two-column-equality.pdf#page=5"
+    ],
+    "question_source": "problems/two-column-equality/README.md",
+    "idea_source": "problems/two-column-equality/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "two-column-equality",
+        "b": "volume-sampling-gap",
+        "other": "volume-sampling-gap",
+        "reason": "Volume sampling at a prescribed spectrum in the Simons workshop report",
+        "url": "https://arxiv.org/abs/2602.05394"
+      },
+      {
+        "a": "seidel-volume-sampling",
+        "b": "two-column-equality",
+        "other": "seidel-volume-sampling",
+        "reason": "Volume sampling at a prescribed spectrum in the Simons workshop report",
+        "url": "https://arxiv.org/abs/2602.05394"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

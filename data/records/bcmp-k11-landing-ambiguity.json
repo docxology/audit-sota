@@ -1,0 +1,613 @@
+{
+  "id": "bcmp-k11-landing-ambiguity",
+  "title": "Eve's memory bounded by the number of last landings in three-priority games with W_1 full and W_2 empty",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "In every prioritized game with three priorities on a tree with finitely many directions and states, $`W_1`$ full, $`W_2`$ empty and any $`W_3`$, Eve wins with at most $`c`$ memory states as soon as one of her winning strategies has at most $`c`$ distinct last landings (targets of the last priority-$`3`$ edge, or the initial position) over its histories at every position; if priority $`3`$ along histories is read off the node produced, Eve wins, whenever she wins, with at most $`|Q|`$ memory states. The proof replays the winning strategy with the last landing as memory, the priority-$`3`$ component of the memory of Proposition 3.4.8 of Manthe's thesis, and counts the residuals of the replay.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/bcmp-k11-landing-ambiguity/",
+  "paths": {
+    "readme": "problems/bcmp-k11-landing-ambiguity/README.md",
+    "research_pdf": "problems/bcmp-k11-landing-ambiguity/bcmp-k11-landing-ambiguity.pdf",
+    "guide_pdf": "problems/bcmp-k11-landing-ambiguity/GUIDE.pdf",
+    "lean_dir": "problems/bcmp-k11-landing-ambiguity/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/bcmp-k11-landing-ambiguity/README.md",
+      "exists": true,
+      "bytes": 10832,
+      "sha256": "fe4c73c9f1f6b3b681a0ee6591ce806a9f93af8140efc292780e27762215ab83",
+      "git_blob_sha": "e93d12f8670263cf76ca668bf402f25beab8d27c"
+    },
+    "research_pdf": {
+      "path": "problems/bcmp-k11-landing-ambiguity/bcmp-k11-landing-ambiguity.pdf",
+      "exists": true,
+      "bytes": 382816,
+      "sha256": "3427183cf6bd498862123aac824783f8686797dc3e5f25c72bd7cc03998cf98f",
+      "git_blob_sha": "ac248a50c6fd34d1577e1a3cafef54f1fee56da8"
+    },
+    "guide_pdf": {
+      "path": "problems/bcmp-k11-landing-ambiguity/GUIDE.pdf",
+      "exists": true,
+      "bytes": 104424,
+      "sha256": "cf796da758a3231102c9a9d84c6ded5cd66250490bbd1fee44c94373510f8245",
+      "git_blob_sha": "d0d1d2e1c88cd85b77afdc558d410eaabe4512b6"
+    },
+    "lean_dir": {
+      "path": "problems/bcmp-k11-landing-ambiguity/lean",
+      "exists": true,
+      "entries": 23
+    }
+  },
+  "readme_text": "# Eve's memory bounded by the number of last landings in three-priority games with W_1 full and W_2 empty\n\nWe prove, in a precise form stated by us, that in every prioritized game with three priorities on a tree with finitely many directions and states, $`W_1`$ the set of all branches, $`W_2=\\emptyset`$ and any $`W_3`$, Eve wins with at most $`c`$ memory states as soon as one of her winning strategies $`\\sigma`$ has, at every position $`u`$, at most $`c`$ distinct last landings over the $`\\sigma`$-histories ending at $`u`$, and that every such game that is 3-public and that Eve wins, she wins with at most $`|Q|`$ memory states. A landing is the target of an edge of priority $`3`$, and the last landing of a history is the target of its last such edge, or the initial position. Bojańczyk, Casares, Manthe and Parys ask in their Conjecture 19 whether in every prioritized Borel game one of the players wins with finite memory, with a bound computable from the numbers of states and priorities, and note in Remark 20 that finite memory for all such games would give a uniform bound $`c_{n,k}`$. The class $`\\mathcal G_{\\mathrm{alt}}(n)`$ below and the question of a computable memory bound on it are ours; on its 3-public games the theorem gives the bound $`n`$. [Source paper: Definition 18, Section 4.1, Conjecture 19 and Remark 20](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nA prioritized game with three priorities is played on positions $`(v,q)`$ of a node $`v\\in D^*`$ of a tree with a finite set $`D`$ of directions and a state $`q`$ of a finite set $`Q`$; every edge goes from $`(v,q)`$ to a position $`(vd,p)`$ at a child of $`v`$ and carries a priority $`1`$, $`2`$ or $`3`$; play starts at an initial position $`v_0`$, which need not be at the root. Eve wins a play when its branch lies in $`W_i`$ for the largest priority $`i`$ occurring infinitely often. Here $`W_1=D^\\omega`$, $`W_2=\\emptyset`$ and $`W_3`$ is arbitrary, Borel or not. Memory is that of Section 4.1 of the source: a strategy with memory $`M`$ is $`(m_0,\\delta,s)`$ with an update $`\\delta`$ that reads the edges of both players, and Eve wins with at most $`c`$ memory states if such a strategy with a finite $`M`$, $`|M|\\le c`$, is winning. A $`\\sigma`$-history is a history each of whose edges from a position of Eve is the edge that $`\\sigma`$ chooses after the edges before it.\n\n- **Last landings.** $`L(h)`$ is the target of the last edge of priority $`3`$ of $`h`$, and $`v_0`$ if there is none. For a strategy $`\\sigma`$ of Eve and a position $`u`$, $`\\Lambda_\\sigma(u)=\\{L(h): h\\text{ a }\\sigma\\text{-history with }\\mathrm{end}(h)=u\\}`$, and $`\\Lambda(u)`$ is the same set over all histories ending at $`u`$.\n- **3-public.** The game is 3-public for a set $`P`$ of nodes if an edge of a history has priority $`3`$ exactly when the node of its target lies in $`P`$; then the priority $`3`$ of an edge along histories is read off the node produced.\n\n**Theorem 3 (memory bounded by the number of last landings).** For every such game, every winning strategy $`\\sigma`$ of Eve and every $`c\\in\\mathbb N`$: if $`|\\Lambda_\\sigma(u)|\\le c`$ at every position $`u`$, then Eve wins with at most $`c`$ memory states.\n\n**Theorem 4 (3-public games).** For every such game that is 3-public for some set of nodes: if Eve wins it, she wins it with at most $`|Q|`$ memory states.\n\n**Corollaries 5 and 6.** If Eve wins and $`|\\Lambda(u)|\\le c`$ at every position, she wins with at most $`c`$ memory states. Let $`\\mathcal G_{\\mathrm{alt}}(n)`$ be the class, stated by us, of prioritized Borel games of Definition 18 of the source on the binary tree with $`|Q|\\le n`$, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$: every 3-public game of $`\\mathcal G_{\\mathrm{alt}}(n)`$ that Eve wins, she wins with at most $`n`$ memory states.\n\nEvery last landing is $`v_0`$ or lies strictly below the node of $`v_0`$ (Proposition 7), and $`v_0\\in\\Lambda_\\sigma(v_0)`$, so the hypothesis of Theorem 3 fails at $`c=0`$ (Proposition 8). In the game with one direction and one state in which Adam owns every position, every position has an edge of priority $`1`$ to its child and the root also an edge of priority $`3`$, with $`W_3`$ all branches, Eve wins with a strategy that has two last landings at the child of the root and at most two everywhere; this game is not 3-public, since both edges from the root enter the same node. This game and a 3-public game with one state that Eve wins witness only that the hypotheses of the theorems can be met.\n\n## How the proof works\n\n- **The landing transducer.** $`T_{\\mathrm L}`$ has the positions as memory, starts at $`v_0`$, and on an edge of priority $`3`$ moves to its target, otherwise stays (Lemma 11); its state after $`h`$ is $`L(h)`$. It keeps the component for priority $`3`$ of the memory of Proposition 3.4.8 of S. Manthe, *Decidability in Borel Monadic Logic* (Bonn, 2026), read in the original: \"Each prioritized Borel game is determined with memory for each priority $`p`$ the position of the last occurrence of $`p`$.\"\n- **The strategy $`\\sigma_{T_{\\mathrm L}}`$.** For a transducer $`T`$, $`\\sigma_T`$ has the memory of $`T`$ and at memory $`m`$ and a position $`v`$ of Eve plays what $`\\sigma`$ plays after a $`\\sigma`$-history ending at $`v`$ with $`T`$-state $`m`$ and lexicographically greatest key (priority-$`3`$ profile, then priority-$`2`$ profile). By Theorem 5 (Lemma Y.1) of the companion result *Phantom drift: a reduction of Eve's memory in three-priority games with $`W_1`$ full and $`W_2`$ empty*, a play of $`\\sigma_T`$ that Eve loses is a phantom-drift play: priority $`2`$ infinitely often, priority $`3`$ finitely often, and the priority-$`3`$ profile of the chosen histories rising strictly infinitely often.\n- **No phantom drift (Lemmas 12, 13).** After the last priority-$`3`$ edge of a play of $`\\sigma_{T_{\\mathrm L}}`$ the state is a fixed landing $`y`$, and every chosen history has $`L=y`$. In a history, every edge of priority $`3`$ has an index below the depth of $`L(h)`$ under the node of $`v_0`$, so the priority-$`3`$ profiles of the chosen histories lie in a finite set and cannot rise strictly infinitely often. So $`\\sigma_{T_{\\mathrm L}}`$ wins whenever $`\\sigma`$ wins (Lemma 16).\n- **Counting residuals (Lemmas 14, 15).** Every history of $`\\sigma_{T_{\\mathrm L}}`$ ending at $`u`$ has state $`L(g)`$ for a $`\\sigma`$-history $`g`$ ending at $`u`$, so its state lies in $`\\Lambda_\\sigma(u)`$. The residual of a strategy with memory after a history is determined by the position and the memory, so the residual index of $`\\sigma_{T_{\\mathrm L}}`$ at $`u`$ is at most $`|\\Lambda_\\sigma(u)|`$. Proposition 14 of the companion result *Winning with $`k`$ memory states and the residual index of a winning strategy* turns a winning strategy with residual index at most $`c`$ everywhere into a winning strategy with at most $`c`$ memory states; the memory set of $`\\sigma_{T_{\\mathrm L}}`$ itself is the set of all positions.\n- **3-public games (Lemmas 17, 18).** Two histories ending at the same position have the same length and directions; in a 3-public game their edges have priority $`3`$ at the same indices, so their last landings are both $`v_0`$ or lie at one node. Hence $`\\Lambda_\\sigma(u)`$ lies in $`\\{v_0\\}`$ or among the $`|Q|`$ positions at one node, and Theorem 3 with $`c=|Q|`$ gives Theorem 4.\n\nOurs: Theorem 3, which bounds Eve's memory by the number of values of that component over the $`\\sigma`$-histories at a position, for an arbitrary winning strategy, through Lemma Y.1, with memory counted in the sense of Section 4.1 of the source; and the bound $`|Q|`$ of Theorem 4, which assumes nothing about the external or internal games of the thesis. The thesis notes on p. 69 that combining finite-memory strategies \"might require infinite memory to remember when the last internal game started\", and its Remark 3.4.18 reads \"There is no analogous approach to three priorities.\" Its witnesses for the highest priority (Definition 3.4.12) are the notion of the thesis closest to the condition of Theorem 4 that we found.\n\n## Formal verification\n\nLean proves Theorems 3 and 4 for every finite set of directions, every initial position and every set $`W_3`$, Corollaries 5 and 6, Propositions 7 and 8, every lemma of the proof, and the unnumbered sentences of the note that are ours: 3-public follows from the same condition on all edges of the arena, the game above is 3-public for no set of nodes and has two last landings at the child of the root, a 3-public model exists, and if Eve needs more than $`c`$ memory states then every winning strategy of hers has more than $`c`$ last landings at some position. The question of a computable bound on $`\\mathcal G_{\\mathrm{alt}}(n)`$ is stated as a proposition and not asserted. Theorem 5 (Lemma Y.1) of the companion result on phantom drift and Proposition 14 of the companion result on the residual index are proved in the Lean modules copied from those results. Cited and outside Lean, read in the originals: Definition 18, the paragraph after it, Conjecture 19 and Remark 20, and the sentence on strategies with memory of Section 4.1 of Bojańczyk, Casares, Manthe and Parys (arXiv:2611.10136v1); Definitions 3.2.1, 3.4.3(c) and 3.4.12 with the paragraph after it, the opening sentence of Section 3.4.3, Lemma 3.4.14, the three sentences before Proposition 3.4.8, Proposition 3.4.8 and Remark 3.4.18 of Manthe's thesis. Reading of the source, outside Lean: the class $`\\mathcal G_{\\mathrm{alt}}(n)`$ and its question are ours; the theorems are proved for every finite set of directions, and $`\\mathcal G_{\\mathrm{alt}}(n)`$ is the binary case; Borelness of $`W_3`$ is not used; any initial position is allowed and landings are read along histories from it; \"uses at most $`c_{n,k}`$ memory states\" is read as winning with a finite memory set of at most that size, with updates that read the edges of both players. Argued in the note: nothing outside Lean.\n\n[Theorems 3 and 4: the landing bound and the bound |Q| on 3-public games](lean/BCMPK11/Main.lean#L188 \"BCMPK11.main\") · [Theorem 3: memory at most the number of last landings](lean/BCMPK11/Main.lean#L102 \"BCMPK11.landingBound\") · [Theorem 4: at most |Q| memory states on 3-public games](lean/BCMPK11/Main.lean#L182 \"BCMPK11.publicBound\") · [Corollary 6: at most n memory states on 3-public games of G_alt(n)](lean/BCMPK11/Consequences.lean#L162 \"BCMPK11.publicGalt\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k11-landing-ambiguity.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK11`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 10824,
+  "readme_lines": 46,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Eve's memory bounded by the number of last landings in three-priority games with W_1 full and W_2 empty",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 20
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 30
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 38
+    }
+  ],
+  "sections": {
+    "Eve's memory bounded by the number of last landings in three-priority games with W_1 full and W_2 empty": {
+      "level": 1,
+      "line": 1,
+      "chars": 10716,
+      "text": "We prove, in a precise form stated by us, that in every prioritized game with three priorities on a tree with finitely many directions and states, $`W_1`$ the set of all branches, $`W_2=\\emptyset`$ and any $`W_3`$, Eve wins with at most $`c`$ memory states as soon as one of her winning strategies $`\\sigma`$ has, at every position $`u`$, at most $`c`$ distinct last landings over the $`\\sigma`$-histories ending at $`u`$, and that every such game that is 3-public and that Eve wins, she wins with at most $`|Q|`$ memory states. A landing is the target of an edge of priority $`3`$, and the last landing of a history is the target of its last such edge, or the initial position. Bojańczyk, Casares, Manthe and Parys ask in their Conjecture 19 whether in every prioritized Borel game one of the players wins with finite memory, with a bound computable from the numbers of states and priorities, and note in Remark 20 that finite memory for all such games would give a uniform bound $`c_{n,k}`$. The class $`\\mathcal G_{\\mathrm{alt}}(n)`$ below and the question of a computable memory bound on it are ours; on its 3-public games the theorem gives the bound $`n`$. [Source paper: Definition 18, Section 4.1, Conjecture 19 and Remark 20](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nA prioritized game with three priorities is played on positions $`(v,q)`$ of a node $`v\\in D^*`$ of a tree with a finite set $`D`$ of directions and a state $`q`$ of a finite set $`Q`$; every edge goes from $`(v,q)`$ to a position $`(vd,p)`$ at a child of $`v`$ and carries a priority $`1`$, $`2`$ or $`3`$; play starts at an initial position $`v_0`$, which need not be at the root. Eve wins a play when its branch lies in $`W_i`$ for the largest priority $`i`$ occurring infinitely often. Here $`W_1=D^\\omega`$, $`W_2=\\emptyset`$ and $`W_3`$ is arbitrary, Borel or not. Memory is that of Section 4.1 of the source: a strategy with memory $`M`$ is $`(m_0,\\delta,s)`$ with an update $`\\delta`$ that reads the edges of both players, and Eve wins with at most $`c`$ memory states if such a strategy with a finite $`M`$, $`|M|\\le c`$, is winning. A $`\\sigma`$-history is a history each of whose edges from a position of Eve is the edge that $`\\sigma`$ chooses after the edges before it.\n\n- **Last landings.** $`L(h)`$ is the target of the last edge of priority $`3`$ of $`h`$, and $`v_0`$ if there is none. For a strategy $`\\sigma`$ of Eve and a position $`u`$, $`\\Lambda_\\sigma(u)=\\{L(h): h\\text{ a }\\sigma\\text{-history with }\\mathrm{end}(h)=u\\}`$, and $`\\Lambda(u)`$ is the same set over all histories ending at $`u`$.\n- **3-public.** The game is 3-public for a set $`P`$ of nodes if an edge of a history has priority $`3`$ exactly when the node of its target lies in $`P`$; then the priority $`3`$ of an edge along histories is read off the node produced.\n\n**Theorem 3 (memory bounded by the number of last landings).** For every such game, every winning strategy $`\\sigma`$ of Eve and every $`c\\in\\mathbb N`$: if $`|\\Lambda_\\sigma(u)|\\le c`$ at every position $`u`$, then Eve wins with at most $`c`$ memory states.\n\n**Theorem 4 (3-public games).** For every such game that is 3-public for some set of nodes: if Eve wins it, she wins it with at most $`|Q|`$ memory states.\n\n**Corollaries 5 and 6.** If Eve wins and $`|\\Lambda(u)|\\le c`$ at every position, she wins with at most $`c`$ memory states. Let $`\\mathcal G_{\\mathrm{alt}}(n)`$ be the class, stated by us, of prioritized Borel games of Definition 18 of the source on the binary tree with $`|Q|\\le n`$, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$: every 3-public game of $`\\mathcal G_{\\mathrm{alt}}(n)`$ that Eve wins, she wins with at most $`n`$ memory states.\n\nEvery last landing is $`v_0`$ or lies strictly below the node of $`v_0`$ (Proposition 7), and $`v_0\\in\\Lambda_\\sigma(v_0)`$, so the hypothesis of Theorem 3 fails at $`c=0`$ (Proposition 8). In the game with one direction and one state in which Adam owns every position, every position has an edge of priority $`1`$ to its child and the root also an edge of priority $`3`$, with $`W_3`$ all branches, Eve wins with a strategy that has two last landings at the child of the root and at most two everywhere; this game is not 3-public, since both edges from the root enter the same node. This game and a 3-public game with one state that Eve wins witness only that the hypotheses of the theorems can be met.\n\n## How the proof works\n\n- **The landing transducer.** $`T_{\\mathrm L}`$ has the positions as memory, starts at $`v_0`$, and on an edge of priority $`3`$ moves to its target, otherwise stays (Lemma 11); its state after $`h`$ is $`L(h)`$. It keeps the component for priority $`3`$ of the memory of Proposition 3.4.8 of S. Manthe, *Decidability in Borel Monadic Logic* (Bonn, 2026), read in the original: \"Each prioritized Borel game is determined with memory for each priority $`p`$ the position of the last occurrence of $`p`$.\"\n- **The strategy $`\\sigma_{T_{\\mathrm L}}`$.** For a transducer $`T`$, $`\\sigma_T`$ has the memory of $`T`$ and at memory $`m`$ and a position $`v`$ of Eve plays what $`\\sigma`$ plays after a $`\\sigma`$-history ending at $`v`$ with $`T`$-state $`m`$ and lexicographically greatest key (priority-$`3`$ profile, then priority-$`2`$ profile). By Theorem 5 (Lemma Y.1) of the companion result *Phantom drift: a reduction of Eve's memory in three-priority games with $`W_1`$ full and $`W_2`$ empty*, a play of $`\\sigma_T`$ that Eve loses is a phantom-drift play: priority $`2`$ infinitely often, priority $`3`$ finitely often, and the priority-$`3`$ profile of the chosen histories rising strictly infinitely often.\n- **No phantom drift (Lemmas 12, 13).** After the last priority-$`3`$ edge of a play of $`\\sigma_{T_{\\mathrm L}}`$ the state is a fixed landing $`y`$, and every chosen history has $`L=y`$. In a history, every edge of priority $`3`$ has an index below the depth of $`L(h)`$ under the node of $`v_0`$, so the priority-$`3`$ profiles of the chosen histories lie in a finite set and cannot rise strictly infinitely often. So $`\\sigma_{T_{\\mathrm L}}`$ wins whenever $`\\sigma`$ wins (Lemma 16).\n- **Counting residuals (Lemmas 14, 15).** Every history of $`\\sigma_{T_{\\mathrm L}}`$ ending at $`u`$ has state $`L(g)`$ for a $`\\sigma`$-history $`g`$ ending at $`u`$, so its state lies in $`\\Lambda_\\sigma(u)`$. The residual of a strategy with memory after a history is determined by the position and the memory, so the residual index of $`\\sigma_{T_{\\mathrm L}}`$ at $`u`$ is at most $`|\\Lambda_\\sigma(u)|`$. Proposition 14 of the companion result *Winning with $`k`$ memory states and the residual index of a winning strategy* turns a winning strategy with residual index at most $`c`$ everywhere into a winning strategy with at most $`c`$ memory states; the memory set of $`\\sigma_{T_{\\mathrm L}}`$ itself is the set of all positions.\n- **3-public games (Lemmas 17, 18).** Two histories ending at the same position have the same length and directions; in a 3-public game their edges have priority $`3`$ at the same indices, so their last landings are both $`v_0`$ or lie at one node. Hence $`\\Lambda_\\sigma(u)`$ lies in $`\\{v_0\\}`$ or among the $`|Q|`$ positions at one node, and Theorem 3 with $`c=|Q|`$ gives Theorem 4.\n\nOurs: Theorem 3, which bounds Eve's memory by the number of values of that component over the $`\\sigma`$-histories at a position, for an arbitrary winning strategy, through Lemma Y.1, with memory counted in the sense of Section 4.1 of the source; and the bound $`|Q|`$ of Theorem 4, which assumes nothing about the external or internal games of the thesis. The thesis notes on p. 69 that combining finite-memory strategies \"might require infinite memory to remember when the last internal game started\", and its Remark 3.4.18 reads \"There is no analogous approach to three priorities.\" Its witnesses for the highest priority (Definition 3.4.12) are the notion of the thesis closest to the condition of Theorem 4 that we found.\n\n## Formal verification\n\nLean proves Theorems 3 and 4 for every finite set of directions, every initial position and every set $`W_3`$, Corollaries 5 and 6, Propositions 7 and 8, every lemma of the proof, and the unnumbered sentences of the note that are ours: 3-public follows from the same condition on all edges of the arena, the game above is 3-public for no set of nodes and has two last landings at the child of the root, a 3-public model exists, and if Eve needs more than $`c`$ memory states then every winning strategy of hers has more than $`c`$ last landings at some position. The question of a computable bound on $`\\mathcal G_{\\mathrm{alt}}(n)`$ is stated as a proposition and not asserted. Theorem 5 (Lemma Y.1) of the companion result on phantom drift and Proposition 14 of the companion result on the residual index are proved in the Lean modules copied from those results. Cited and outside Lean, read in the originals: Definition 18, the paragraph after it, Conjecture 19 and Remark 20, and the sentence on strategies with memory of Section 4.1 of Bojańczyk, Casares, Manthe and Parys (arXiv:2611.10136v1); Definitions 3.2.1, 3.4.3(c) and 3.4.12 with the paragraph after it, the opening sentence of Section 3.4.3, Lemma 3.4.14, the three sentences before Proposition 3.4.8, Proposition 3.4.8 and Remark 3.4.18 of Manthe's thesis. Reading of the source, outside Lean: the class $`\\mathcal G_{\\mathrm{alt}}(n)`$ and its question are ours; the theorems are proved for every finite set of directions, and $`\\mathcal G_{\\mathrm{alt}}(n)`$ is the binary case; Borelness of $`W_3`$ is not used; any initial position is allowed and landings are read along histories from it; \"uses at most $`c_{n,k}`$ memory states\" is read as winning with a finite memory set of at most that size, with updates that read the edges of both players. Argued in the note: nothing outside Lean.\n\n[Theorems 3 and 4: the landing bound and the bound |Q| on 3-public games](lean/BCMPK11/Main.lean#L188 \"BCMPK11.main\") · [Theorem 3: memory at most the number of last landings](lean/BCMPK11/Main.lean#L102 \"BCMPK11.landingBound\") · [Theorem 4: at most |Q| memory states on 3-public games](lean/BCMPK11/Main.lean#L182 \"BCMPK11.publicBound\") · [Corollary 6: at most n memory states on 3-public games of G_alt(n)](lean/BCMPK11/Consequences.lean#L162 \"BCMPK11.publicGalt\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k11-landing-ambiguity.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK11`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 3136,
+      "text": "A prioritized game with three priorities is played on positions $`(v,q)`$ of a node $`v\\in D^*`$ of a tree with a finite set $`D`$ of directions and a state $`q`$ of a finite set $`Q`$; every edge goes from $`(v,q)`$ to a position $`(vd,p)`$ at a child of $`v`$ and carries a priority $`1`$, $`2`$ or $`3`$; play starts at an initial position $`v_0`$, which need not be at the root. Eve wins a play when its branch lies in $`W_i`$ for the largest priority $`i`$ occurring infinitely often. Here $`W_1=D^\\omega`$, $`W_2=\\emptyset`$ and $`W_3`$ is arbitrary, Borel or not. Memory is that of Section 4.1 of the source: a strategy with memory $`M`$ is $`(m_0,\\delta,s)`$ with an update $`\\delta`$ that reads the edges of both players, and Eve wins with at most $`c`$ memory states if such a strategy with a finite $`M`$, $`|M|\\le c`$, is winning. A $`\\sigma`$-history is a history each of whose edges from a position of Eve is the edge that $`\\sigma`$ chooses after the edges before it.\n\n- **Last landings.** $`L(h)`$ is the target of the last edge of priority $`3`$ of $`h`$, and $`v_0`$ if there is none. For a strategy $`\\sigma`$ of Eve and a position $`u`$, $`\\Lambda_\\sigma(u)=\\{L(h): h\\text{ a }\\sigma\\text{-history with }\\mathrm{end}(h)=u\\}`$, and $`\\Lambda(u)`$ is the same set over all histories ending at $`u`$.\n- **3-public.** The game is 3-public for a set $`P`$ of nodes if an edge of a history has priority $`3`$ exactly when the node of its target lies in $`P`$; then the priority $`3`$ of an edge along histories is read off the node produced.\n\n**Theorem 3 (memory bounded by the number of last landings).** For every such game, every winning strategy $`\\sigma`$ of Eve and every $`c\\in\\mathbb N`$: if $`|\\Lambda_\\sigma(u)|\\le c`$ at every position $`u`$, then Eve wins with at most $`c`$ memory states.\n\n**Theorem 4 (3-public games).** For every such game that is 3-public for some set of nodes: if Eve wins it, she wins it with at most $`|Q|`$ memory states.\n\n**Corollaries 5 and 6.** If Eve wins and $`|\\Lambda(u)|\\le c`$ at every position, she wins with at most $`c`$ memory states. Let $`\\mathcal G_{\\mathrm{alt}}(n)`$ be the class, stated by us, of prioritized Borel games of Definition 18 of the source on the binary tree with $`|Q|\\le n`$, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$: every 3-public game of $`\\mathcal G_{\\mathrm{alt}}(n)`$ that Eve wins, she wins with at most $`n`$ memory states.\n\nEvery last landing is $`v_0`$ or lies strictly below the node of $`v_0`$ (Proposition 7), and $`v_0\\in\\Lambda_\\sigma(v_0)`$, so the hypothesis of Theorem 3 fails at $`c=0`$ (Proposition 8). In the game with one direction and one state in which Adam owns every position, every position has an edge of priority $`1`$ to its child and the root also an edge of priority $`3`$, with $`W_3`$ all branches, Eve wins with a strategy that has two last landings at the child of the root and at most two everywhere; this game is not 3-public, since both edges from the root enter the same node. This game and a 3-public game with one state that Eve wins witness only that the hypotheses of the theorems can be met."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 20,
+      "chars": 3558,
+      "text": "- **The landing transducer.** $`T_{\\mathrm L}`$ has the positions as memory, starts at $`v_0`$, and on an edge of priority $`3`$ moves to its target, otherwise stays (Lemma 11); its state after $`h`$ is $`L(h)`$. It keeps the component for priority $`3`$ of the memory of Proposition 3.4.8 of S. Manthe, *Decidability in Borel Monadic Logic* (Bonn, 2026), read in the original: \"Each prioritized Borel game is determined with memory for each priority $`p`$ the position of the last occurrence of $`p`$.\"\n- **The strategy $`\\sigma_{T_{\\mathrm L}}`$.** For a transducer $`T`$, $`\\sigma_T`$ has the memory of $`T`$ and at memory $`m`$ and a position $`v`$ of Eve plays what $`\\sigma`$ plays after a $`\\sigma`$-history ending at $`v`$ with $`T`$-state $`m`$ and lexicographically greatest key (priority-$`3`$ profile, then priority-$`2`$ profile). By Theorem 5 (Lemma Y.1) of the companion result *Phantom drift: a reduction of Eve's memory in three-priority games with $`W_1`$ full and $`W_2`$ empty*, a play of $`\\sigma_T`$ that Eve loses is a phantom-drift play: priority $`2`$ infinitely often, priority $`3`$ finitely often, and the priority-$`3`$ profile of the chosen histories rising strictly infinitely often.\n- **No phantom drift (Lemmas 12, 13).** After the last priority-$`3`$ edge of a play of $`\\sigma_{T_{\\mathrm L}}`$ the state is a fixed landing $`y`$, and every chosen history has $`L=y`$. In a history, every edge of priority $`3`$ has an index below the depth of $`L(h)`$ under the node of $`v_0`$, so the priority-$`3`$ profiles of the chosen histories lie in a finite set and cannot rise strictly infinitely often. So $`\\sigma_{T_{\\mathrm L}}`$ wins whenever $`\\sigma`$ wins (Lemma 16).\n- **Counting residuals (Lemmas 14, 15).** Every history of $`\\sigma_{T_{\\mathrm L}}`$ ending at $`u`$ has state $`L(g)`$ for a $`\\sigma`$-history $`g`$ ending at $`u`$, so its state lies in $`\\Lambda_\\sigma(u)`$. The residual of a strategy with memory after a history is determined by the position and the memory, so the residual index of $`\\sigma_{T_{\\mathrm L}}`$ at $`u`$ is at most $`|\\Lambda_\\sigma(u)|`$. Proposition 14 of the companion result *Winning with $`k`$ memory states and the residual index of a winning strategy* turns a winning strategy with residual index at most $`c`$ everywhere into a winning strategy with at most $`c`$ memory states; the memory set of $`\\sigma_{T_{\\mathrm L}}`$ itself is the set of all positions.\n- **3-public games (Lemmas 17, 18).** Two histories ending at the same position have the same length and directions; in a 3-public game their edges have priority $`3`$ at the same indices, so their last landings are both $`v_0`$ or lie at one node. Hence $`\\Lambda_\\sigma(u)`$ lies in $`\\{v_0\\}`$ or among the $`|Q|`$ positions at one node, and Theorem 3 with $`c=|Q|`$ gives Theorem 4.\n\nOurs: Theorem 3, which bounds Eve's memory by the number of values of that component over the $`\\sigma`$-histories at a position, for an arbitrary winning strategy, through Lemma Y.1, with memory counted in the sense of Section 4.1 of the source; and the bound $`|Q|`$ of Theorem 4, which assumes nothing about the external or internal games of the thesis. The thesis notes on p. 69 that combining finite-memory strategies \"might require infinite memory to remember when the last internal game started\", and its Remark 3.4.18 reads \"There is no analogous approach to three priorities.\" Its witnesses for the highest priority (Definition 3.4.12) are the notion of the thesis closest to the condition of Theorem 4 that we found."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 30,
+      "chars": 2460,
+      "text": "Lean proves Theorems 3 and 4 for every finite set of directions, every initial position and every set $`W_3`$, Corollaries 5 and 6, Propositions 7 and 8, every lemma of the proof, and the unnumbered sentences of the note that are ours: 3-public follows from the same condition on all edges of the arena, the game above is 3-public for no set of nodes and has two last landings at the child of the root, a 3-public model exists, and if Eve needs more than $`c`$ memory states then every winning strategy of hers has more than $`c`$ last landings at some position. The question of a computable bound on $`\\mathcal G_{\\mathrm{alt}}(n)`$ is stated as a proposition and not asserted. Theorem 5 (Lemma Y.1) of the companion result on phantom drift and Proposition 14 of the companion result on the residual index are proved in the Lean modules copied from those results. Cited and outside Lean, read in the originals: Definition 18, the paragraph after it, Conjecture 19 and Remark 20, and the sentence on strategies with memory of Section 4.1 of Bojańczyk, Casares, Manthe and Parys (arXiv:2611.10136v1); Definitions 3.2.1, 3.4.3(c) and 3.4.12 with the paragraph after it, the opening sentence of Section 3.4.3, Lemma 3.4.14, the three sentences before Proposition 3.4.8, Proposition 3.4.8 and Remark 3.4.18 of Manthe's thesis. Reading of the source, outside Lean: the class $`\\mathcal G_{\\mathrm{alt}}(n)`$ and its question are ours; the theorems are proved for every finite set of directions, and $`\\mathcal G_{\\mathrm{alt}}(n)`$ is the binary case; Borelness of $`W_3`$ is not used; any initial position is allowed and landings are read along histories from it; \"uses at most $`c_{n,k}`$ memory states\" is read as winning with a finite memory set of at most that size, with updates that read the edges of both players. Argued in the note: nothing outside Lean.\n\n[Theorems 3 and 4: the landing bound and the bound |Q| on 3-public games](lean/BCMPK11/Main.lean#L188 \"BCMPK11.main\") · [Theorem 3: memory at most the number of last landings](lean/BCMPK11/Main.lean#L102 \"BCMPK11.landingBound\") · [Theorem 4: at most |Q| memory states on 3-public games](lean/BCMPK11/Main.lean#L182 \"BCMPK11.publicBound\") · [Corollary 6: at most n memory states on 3-public games of G_alt(n)](lean/BCMPK11/Consequences.lean#L162 \"BCMPK11.publicGalt\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k11-landing-ambiguity.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 38,
+      "chars": 216,
+      "text": "The default Lake target is `BCMPK11`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper: Definition 18, Section 4.1, Conjecture 19 and Remark 20",
+      "target": "https://arxiv.org/abs/2611.10136v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Theorems 3 and 4: the landing bound and the bound |Q| on 3-public games",
+      "target": "lean/BCMPK11/Main.lean#L188",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Theorem 3: memory at most the number of last landings",
+      "target": "lean/BCMPK11/Main.lean#L102",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Theorem 4: at most |Q| memory states on 3-public games",
+      "target": "lean/BCMPK11/Main.lean#L182",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Corollary 6: at most n memory states on 3-public games of G_alt(n)",
+      "target": "lean/BCMPK11/Consequences.lean#L162",
+      "kind": "declaration",
+      "line": 34
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 36
+    },
+    {
+      "text": "Research note",
+      "target": "bcmp-k11-landing-ambiguity.pdf",
+      "kind": "pdf",
+      "line": 36
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 36
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 36
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Theorems 3 and 4: the landing bound and the bound |Q| on 3-public games",
+      "path": "lean/BCMPK11/Main.lean",
+      "repo_path": "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Main.lean",
+      "line": 188,
+      "symbol": "BCMPK11.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 3: memory at most the number of last landings",
+      "path": "lean/BCMPK11/Main.lean",
+      "repo_path": "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Main.lean",
+      "line": 102,
+      "symbol": "BCMPK11.landingBound",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 4: at most |Q| memory states on 3-public games",
+      "path": "lean/BCMPK11/Main.lean",
+      "repo_path": "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Main.lean",
+      "line": 182,
+      "symbol": "BCMPK11.publicBound",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Corollary 6: at most n memory states on 3-public games of G_alt(n)",
+      "path": "lean/BCMPK11/Consequences.lean",
+      "repo_path": "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Consequences.lean",
+      "line": 162,
+      "symbol": "BCMPK11.publicGalt",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2611.10136v1",
+        "base": "2611.10136",
+        "version": "v1",
+        "line": 32
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2611.10136v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Conjecture 19",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    },
+    {
+      "text": "Definition 18",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    },
+    {
+      "text": "Remark 20",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    },
+    {
+      "text": "Section 4.1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form stated by us, that in every prioritized game with three priorities on a tree with finitely many directions and states, $`W_1`$ the set of all branches, $`W_2=\\emptyset`$ and any $`W_3`$, Eve wins with at most $`c`$ memory states as soon as one of her winning strategies $`\\sigma`$ has, at every position $`u`$, at most $`c`$ distinct last landings over the $`\\sigma`$-histories ending at $`u`$, and that every such game that is 3-public and that Eve wins, she wins with at most $`|Q|`$ memory states.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "Bojańczyk, Casares, Manthe and Parys ask in their Conjecture 19 whether in every prioritized Borel game one of the players wins with finite memory, with a bound computable from the numbers of states and priorities, and note in Remark 20 that finite memory for all such games would give a uniform bound $`c_{n,k}`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "[Source paper: Definition 18, Section 4.1, Conjecture 19 and Remark 20](https://arxiv.org/abs/2611.10136v1)",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Let $`\\mathcal G_{\\mathrm{alt}}(n)`$ be the class, stated by us, of prioritized Borel games of Definition 18 of the source on the binary tree with $`|Q|\\le n`$, three priorities, $`W_1=2^\\omega`$ and $`W_2=\\emptyset`$: every 3-public game of $`\\mathcal G_{\\mathrm{alt}}(n)`$ that Eve wins, she wins with at most $`n`$ memory states.",
+      "line": 16,
+      "triggers": [
+        "stated by us"
+      ]
+    },
+    {
+      "sentence": "Cited and outside Lean, read in the originals: Definition 18, the paragraph after it, Conjecture 19 and Remark 20, and the sentence on strategies with memory of Section 4.1 of Bojańczyk, Casares, Manthe and Parys (arXiv:2611.10136v1); Definitions 3.2.1, 3.4.3(c) and 3.4.12 with the paragraph after it, the opening sentence of Section 3.4.3, Lemma 3.4.14, the three sentences before Proposition 3.4.8, Proposition 3.4.8 and Remark 3.4.18 of Manthe's thesis.",
+      "line": 32,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Reading of the source, outside Lean: the class $`\\mathcal G_{\\mathrm{alt}}(n)`$ and its question are ours; the theorems are proved for every finite set of directions, and $`\\mathcal G_{\\mathrm{alt}}(n)`$ is the binary case; Borelness of $`W_3`$ is not used; any initial position is allowed and landings are read along histories from it; \"uses at most $`c_{n,k}`$ memory states\" is read as winning with a finite memory set of at most that size, with updates that read the edges of both players.",
+      "line": 32,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Argued in the note: nothing outside Lean.",
+      "line": 32,
+      "triggers": [
+        "outside Lean"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited and outside Lean, read in the originals: Definition 18, the paragraph after it, Conjecture 19 and Remark 20, and the sentence on strategies with memory of Section 4.1 of Bojańczyk, Casares, Manthe and Parys (arXiv:2611.10136v1); Definitions 3.2.1, 3.4.3(c) and 3.4.12 with the paragraph after it, the opening sentence of Section 3.4.3, Lemma 3.4.14, the three sentences before Proposition 3.4.8, Proposition 3.4.8 and Remark 3.4.18 of Manthe's thesis.",
+      "line": 32
+    },
+    {
+      "sentence": "Reading of the source, outside Lean: the class $`\\mathcal G_{\\mathrm{alt}}(n)`$ and its question are ours; the theorems are proved for every finite set of directions, and $`\\mathcal G_{\\mathrm{alt}}(n)`$ is the binary case; Borelness of $`W_3`$ is not used; any initial position is allowed and landings are read along histories from it; \"uses at most $`c_{n,k}`$ memory states\" is read as winning with a finite memory set of at most that size, with updates that read the edges of both players.",
+      "line": 32
+    },
+    {
+      "sentence": "Argued in the note: nothing outside Lean.",
+      "line": 32
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/bcmp-k11-landing-ambiguity/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/bcmp-k11-landing-ambiguity/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/bcmp-k11-landing-ambiguity/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/bcmp-k11-landing-ambiguity/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BCMPK11",
+        "default_targets": [
+          "BCMPK11"
+        ],
+        "lean_libs": [
+          "BCMPK11"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BCMPK11"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 19,
+    "lean_lines": 3413,
+    "lean_bytes": 156674,
+    "statement_files": 16,
+    "statement_file_paths": [
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Consequences.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K3/Basic.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K3/Drift.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K3/Konig.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K3/LexLimit.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K3/Main.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K3/Plays.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K3/Sanity.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K3/Statement.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K8/Backward.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K8/Sanity.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K8/Shift.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/K8/Statement.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Landing.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Main.lean",
+      "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 10689,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2611.10136v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BCMPK11.main",
+        "description": "Theorems 3 and 4: the landing bound and the bound |Q| on 3-public games",
+        "path": "lean/BCMPK11/Main.lean#L188",
+        "repo_path": "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Main.lean",
+        "line": 188,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK11.landingBound",
+        "description": "Theorem 3: memory at most the number of last landings",
+        "path": "lean/BCMPK11/Main.lean#L102",
+        "repo_path": "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Main.lean",
+        "line": 102,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK11.publicBound",
+        "description": "Theorem 4: at most |Q| memory states on 3-public games",
+        "path": "lean/BCMPK11/Main.lean#L182",
+        "repo_path": "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Main.lean",
+        "line": 182,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK11.publicGalt",
+        "description": "Corollary 6: at most n memory states on 3-public games of G_alt(n)",
+        "path": "lean/BCMPK11/Consequences.lean#L162",
+        "repo_path": "problems/bcmp-k11-landing-ambiguity/lean/BCMPK11/Consequences.lean",
+        "line": 162,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/bcmp-k11-landing-ambiguity/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For every $`n`$, is there a 3-public game in $`G_{\\mathrm{alt}}(n)`$ that Eve wins with $`n`$ memory states but cannot win with $`n-1`$?"
+    ],
+    "open_sources": [
+      "problems/bcmp-k11-landing-ambiguity/bcmp-k11-landing-ambiguity.pdf#page=5"
+    ],
+    "question_source": "problems/bcmp-k11-landing-ambiguity/README.md",
+    "idea_source": "problems/bcmp-k11-landing-ambiguity/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Casares",
+        "label": "Definition 18 · Remark 20",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "M. Bojańczyk",
+        "label": "Definition 18 · Remark 20",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "P. Parys",
+        "label": "Definition 18 · Remark 20",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "S. Manthe",
+        "label": "Definition 18 · Remark 20",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k7-hs-memory",
+        "other": "bcmp-k7-hs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k4-compressed-gs",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k11-landing-ambiguity",
+        "other": "bcmp-k1-h1",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "chromatic-memory-borel-games",
+        "other": "chromatic-memory-borel-games",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k2-gs-memory",
+        "other": "bcmp-k2-gs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k5-binary-simulation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k3-theorem-r",
+        "other": "bcmp-k3-theorem-r",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k10-reset-uniformisation",
+        "b": "bcmp-k11-landing-ambiguity",
+        "other": "bcmp-k10-reset-uniformisation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k12-segment-coherence",
+        "other": "bcmp-k12-segment-coherence",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k6-profile-tower",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k14-public-bound",
+        "other": "bcmp-k14-public-bound",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k8-residual-index",
+        "other": "bcmp-k8-residual-index",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

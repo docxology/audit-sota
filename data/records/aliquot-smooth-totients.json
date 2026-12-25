@@ -1,0 +1,526 @@
+{
+  "id": "aliquot-smooth-totients",
+  "title": "Sums of proper divisors that are smooth totients",
+  "field_index": 7,
+  "field": "Number theory and additive combinatorics",
+  "summary": "If $`\\mathcal A_\\eta`$ is the set of totients $`\\varphi(M)`$ whose prime factors are at most $`\\varphi(M)^\\eta`$, the upper density of the $`n`$ with $`s(n)=\\sigma(n)-n\\in\\mathcal A_\\eta`$ tends to $`0`$ as $`\\eta\\to0`$; this is a form, stated by us, related to the conjecture of Erdős, Granville, Pomerance and Spiro (Erdős Problem 955), which it does not decide, and it also follows, by our derivation, from a theorem of Pollack, Pomerance and Thompson. The elementary proof combines a parity constraint, $`2^{j+1}\\mid\\sigma(m)`$ forcing $`s(2^jm)=\\varphi(M)`$ to have few odd prime factors in $`M`$, with the injectivity of $`n\\mapsto(n/P(n),s(n))`$ when the largest prime divides $`n`$ once.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/aliquot-smooth-totients/",
+  "paths": {
+    "readme": "problems/aliquot-smooth-totients/README.md",
+    "research_pdf": "problems/aliquot-smooth-totients/aliquot-smooth-totients.pdf",
+    "guide_pdf": "problems/aliquot-smooth-totients/GUIDE.pdf",
+    "lean_dir": "problems/aliquot-smooth-totients/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/aliquot-smooth-totients/README.md",
+      "exists": true,
+      "bytes": 5187,
+      "sha256": "0b8d5765b9d1f65cbcd0f342f9d439acdd53af66c60ae2773a21d74ccefcebb8",
+      "git_blob_sha": "213fd62274285313f0d903acf2ccfa36e3d5ae63"
+    },
+    "research_pdf": {
+      "path": "problems/aliquot-smooth-totients/aliquot-smooth-totients.pdf",
+      "exists": true,
+      "bytes": 366343,
+      "sha256": "2fc4125db56ae5f3c558f22d7ede209e354cce91093cc455329d569f91dcc2d5",
+      "git_blob_sha": "0f9b37579d1b73c6df7784162f75381dcc8c4fbb"
+    },
+    "guide_pdf": {
+      "path": "problems/aliquot-smooth-totients/GUIDE.pdf",
+      "exists": true,
+      "bytes": 91906,
+      "sha256": "2b0a009d9bb8a15c80c7ebc0b5656c0453b5c65eb65253d2bb3e11c99236f4ec",
+      "git_blob_sha": "287c956ae56087fc82cb301d08d354464172ff4e"
+    },
+    "lean_dir": {
+      "path": "problems/aliquot-smooth-totients/lean",
+      "exists": true,
+      "entries": 16
+    }
+  },
+  "readme_text": "# Sums of proper divisors that are smooth totients\n\nWe prove a precise form, stated by us, of a density bound for the sum-of-proper-divisors function $`s(n)=\\sigma(n)-n`$ on a special set of values: if $`\\mathcal A_\\eta`$ is the set of the values $`\\varphi(M)`$ for which every prime factor of $`M`$ is at most $`\\varphi(M)^\\eta`$, then the upper density of $`\\{n: s(n)\\in\\mathcal A_\\eta\\}`$ tends to $`0`$ as $`\\eta\\to0`$. The problem comes from a list of open problems drawn from the research literature: Erdős, Granville, Pomerance and Spiro conjectured that $`s^{-1}(\\mathcal A)`$ has density $`0`$ whenever $`\\mathcal A`$ has density $`0`$ (their paper cited, not read; as stated in Conjecture 1.1 of Pollack, Pomerance and Thompson, \"Divisor-sum fibers\"; [Erdős Problem 955](https://www.erdosproblems.com/955)); our theorem concerns only the sets $`\\mathcal A_\\eta`$ and does not decide that conjecture. The statement also follows from Theorem 1.2 of [Pollack, Pomerance and Thompson](https://arxiv.org/abs/1706.03120v1) together with lemmas of this note, by a derivation of ours outside Lean; the proof given here is elementary, uses no sieve bounds, and is checked in Lean.\n\n## Result\n\nLet $`P(n)`$ be the largest prime factor of $`n\\ge2`$, $`\\omega_1(m)`$ the number of primes $`p`$ with $`p\\,\\|\\,m`$, and $`\\omega_{\\mathrm{odd}}(M)`$ the number of odd primes dividing $`M`$.\n\n**Theorem 1.** For every $`\\kappa>0`$ there is $`\\eta>0`$ such that for all large $`N`$\n\n```math\n\\#\\{0\\le n<N:\\ s(n)\\in\\mathcal A_\\eta\\}\\le\\kappa N .\n```\n\nSo the upper density of $`s^{-1}(\\mathcal A_\\eta)`$ is at most $`\\kappa`$ for $`\\eta\\le\\eta(\\kappa)`$; density $`0`$ for a fixed $`\\eta`$ is the next question.\n\n## How the proof works\n\n- **Parity of $`\\sigma`$ and $`\\varphi`$.** For odd $`m`$, $`2^{\\omega_1(m)}\\mid\\sigma(m)`$, and $`2^{\\omega_{\\mathrm{odd}}(M)}\\mid\\varphi(M)`$. If $`2^{j+1}\\mid\\sigma(m)`$, then $`s(2^jm)\\equiv2^jm\\pmod{2^{j+1}}`$, so $`s(2^jm)=\\varphi(M)`$ forces $`\\omega_{\\mathrm{odd}}(M)\\le j`$: the totient $`M`$ has few odd prime factors.\n- **Few odd primes to the first power is rare.** By the Chinese remainder theorem the integers with $`p\\,\\|\\,x`$ for no $`p`$ in a finite set $`B`$ have density $`\\prod_{p\\in B}(1-(p-1)/p^2)\\le\\exp(-\\sum_{p\\in B}1/(2p))`$; divergence of $`\\sum1/p`$ makes $`\\omega_1(m)\\le j`$ rare.\n- **Discarding exceptional $`n`$.** Integers divisible by $`2^J`$, integers whose prime factors are all at most $`N^\\delta`$ (counted with Chebyshev's bound $`\\prod_{p\\le y}p\\le4^y`$ and Legendre's formula), integers with a large square factor, those with few simple odd primes, and primes are each at most a small multiple of $`N`$.\n- **A fibre count for the rest.** For the remaining $`n`$ the largest prime $`q=P(n)>N^\\delta`$ divides $`n`$ once, and $`s(n)=q\\,s(n/q)+\\sigma(n/q)`$, so the pair $`(n/q,s(n))`$ determines $`n`$. The values $`s(n)=\\varphi(M)`$ come from $`M\\le2^JN^2`$ with fewer than $`J`$ odd prime factors, all at most $`N^{2\\eta}`$, and there are only $`N^{O(\\eta J)}`$ of those; so the rest number at most $`N^{1-\\delta/2}`$ up to constants.\n\nFor example $`m=15`$ has $`\\omega_1(15)=2`$ and $`\\sigma(15)=24`$, divisible by $`4`$; then $`s(30)=42\\equiv2\\pmod4`$, so any $`M`$ with $`\\varphi(M)=42`$, such as $`43`$, $`49`$, $`86`$ or $`98`$, has at most one odd prime factor.\n\n## Formal verification\n\nLean proves Theorem 1 with $`s`$ as the sum over proper divisors and $`\\mathcal A_\\eta`$ as the set of totients $`\\varphi(M)`$, $`M>0`$, whose prime factors are at most $`\\varphi(M)^\\eta`$ as real numbers; the count over $`[0,N)`$ includes $`n=0`$. It also proves every lemma: the arithmetic of $`\\sigma`$, $`\\varphi`$ and $`s`$, the bound for smooth numbers, the bound for primes, the density of integers with few simple primes, and the count of totients with few odd prime factors, as well as the fact that $`2^{j+1}\\mid\\sigma(m)`$ for odd $`m`$ outside a set of density $`0`$. The theorem of Pollack, Pomerance and Thompson and the lemma of Pollack and Pomerance on divisibility of $`\\sigma(n)`$ are cited; the conjecture of Erdős, Granville, Pomerance and Spiro is cited, not read, as stated by Pollack, Pomerance and Thompson; our description of the proof as the easy range of their fibre argument is a reading of their paper; the derivation of Theorem 1 from the theorem of Pollack, Pomerance and Thompson is ours and lies outside Lean.\n\n[Small upper density for smooth totient values](lean/AliquotSmooth/Main.lean#L311 \"AliquotSmooth.main\") · [The parity constraint](lean/AliquotSmooth/Arith.lean#L73 \"AliquotSmooth.not_dvd_aliquot\") · [Few simple primes are rare](lean/AliquotSmooth/Density.lean#L128 \"AliquotSmooth.density_few_simple\") · [Counting totients with few odd primes](lean/AliquotSmooth/MCount.lean#L60 \"AliquotSmooth.card_built_le\")\n\n[Guide](GUIDE.pdf) · [Research note](aliquot-smooth-totients.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `AliquotSmooth`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 5178,
+  "readme_lines": 42,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Sums of proper divisors that are smooth totients",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 17
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 26
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 34
+    }
+  ],
+  "sections": {
+    "Sums of proper divisors that are smooth totients": {
+      "level": 1,
+      "line": 1,
+      "chars": 5125,
+      "text": "We prove a precise form, stated by us, of a density bound for the sum-of-proper-divisors function $`s(n)=\\sigma(n)-n`$ on a special set of values: if $`\\mathcal A_\\eta`$ is the set of the values $`\\varphi(M)`$ for which every prime factor of $`M`$ is at most $`\\varphi(M)^\\eta`$, then the upper density of $`\\{n: s(n)\\in\\mathcal A_\\eta\\}`$ tends to $`0`$ as $`\\eta\\to0`$. The problem comes from a list of open problems drawn from the research literature: Erdős, Granville, Pomerance and Spiro conjectured that $`s^{-1}(\\mathcal A)`$ has density $`0`$ whenever $`\\mathcal A`$ has density $`0`$ (their paper cited, not read; as stated in Conjecture 1.1 of Pollack, Pomerance and Thompson, \"Divisor-sum fibers\"; [Erdős Problem 955](https://www.erdosproblems.com/955)); our theorem concerns only the sets $`\\mathcal A_\\eta`$ and does not decide that conjecture. The statement also follows from Theorem 1.2 of [Pollack, Pomerance and Thompson](https://arxiv.org/abs/1706.03120v1) together with lemmas of this note, by a derivation of ours outside Lean; the proof given here is elementary, uses no sieve bounds, and is checked in Lean.\n\n## Result\n\nLet $`P(n)`$ be the largest prime factor of $`n\\ge2`$, $`\\omega_1(m)`$ the number of primes $`p`$ with $`p\\,\\|\\,m`$, and $`\\omega_{\\mathrm{odd}}(M)`$ the number of odd primes dividing $`M`$.\n\n**Theorem 1.** For every $`\\kappa>0`$ there is $`\\eta>0`$ such that for all large $`N`$\n\n```math\n\\#\\{0\\le n<N:\\ s(n)\\in\\mathcal A_\\eta\\}\\le\\kappa N .\n```\n\nSo the upper density of $`s^{-1}(\\mathcal A_\\eta)`$ is at most $`\\kappa`$ for $`\\eta\\le\\eta(\\kappa)`$; density $`0`$ for a fixed $`\\eta`$ is the next question.\n\n## How the proof works\n\n- **Parity of $`\\sigma`$ and $`\\varphi`$.** For odd $`m`$, $`2^{\\omega_1(m)}\\mid\\sigma(m)`$, and $`2^{\\omega_{\\mathrm{odd}}(M)}\\mid\\varphi(M)`$. If $`2^{j+1}\\mid\\sigma(m)`$, then $`s(2^jm)\\equiv2^jm\\pmod{2^{j+1}}`$, so $`s(2^jm)=\\varphi(M)`$ forces $`\\omega_{\\mathrm{odd}}(M)\\le j`$: the totient $`M`$ has few odd prime factors.\n- **Few odd primes to the first power is rare.** By the Chinese remainder theorem the integers with $`p\\,\\|\\,x`$ for no $`p`$ in a finite set $`B`$ have density $`\\prod_{p\\in B}(1-(p-1)/p^2)\\le\\exp(-\\sum_{p\\in B}1/(2p))`$; divergence of $`\\sum1/p`$ makes $`\\omega_1(m)\\le j`$ rare.\n- **Discarding exceptional $`n`$.** Integers divisible by $`2^J`$, integers whose prime factors are all at most $`N^\\delta`$ (counted with Chebyshev's bound $`\\prod_{p\\le y}p\\le4^y`$ and Legendre's formula), integers with a large square factor, those with few simple odd primes, and primes are each at most a small multiple of $`N`$.\n- **A fibre count for the rest.** For the remaining $`n`$ the largest prime $`q=P(n)>N^\\delta`$ divides $`n`$ once, and $`s(n)=q\\,s(n/q)+\\sigma(n/q)`$, so the pair $`(n/q,s(n))`$ determines $`n`$. The values $`s(n)=\\varphi(M)`$ come from $`M\\le2^JN^2`$ with fewer than $`J`$ odd prime factors, all at most $`N^{2\\eta}`$, and there are only $`N^{O(\\eta J)}`$ of those; so the rest number at most $`N^{1-\\delta/2}`$ up to constants.\n\nFor example $`m=15`$ has $`\\omega_1(15)=2`$ and $`\\sigma(15)=24`$, divisible by $`4`$; then $`s(30)=42\\equiv2\\pmod4`$, so any $`M`$ with $`\\varphi(M)=42`$, such as $`43`$, $`49`$, $`86`$ or $`98`$, has at most one odd prime factor.\n\n## Formal verification\n\nLean proves Theorem 1 with $`s`$ as the sum over proper divisors and $`\\mathcal A_\\eta`$ as the set of totients $`\\varphi(M)`$, $`M>0`$, whose prime factors are at most $`\\varphi(M)^\\eta`$ as real numbers; the count over $`[0,N)`$ includes $`n=0`$. It also proves every lemma: the arithmetic of $`\\sigma`$, $`\\varphi`$ and $`s`$, the bound for smooth numbers, the bound for primes, the density of integers with few simple primes, and the count of totients with few odd prime factors, as well as the fact that $`2^{j+1}\\mid\\sigma(m)`$ for odd $`m`$ outside a set of density $`0`$. The theorem of Pollack, Pomerance and Thompson and the lemma of Pollack and Pomerance on divisibility of $`\\sigma(n)`$ are cited; the conjecture of Erdős, Granville, Pomerance and Spiro is cited, not read, as stated by Pollack, Pomerance and Thompson; our description of the proof as the easy range of their fibre argument is a reading of their paper; the derivation of Theorem 1 from the theorem of Pollack, Pomerance and Thompson is ours and lies outside Lean.\n\n[Small upper density for smooth totient values](lean/AliquotSmooth/Main.lean#L311 \"AliquotSmooth.main\") · [The parity constraint](lean/AliquotSmooth/Arith.lean#L73 \"AliquotSmooth.not_dvd_aliquot\") · [Few simple primes are rare](lean/AliquotSmooth/Density.lean#L128 \"AliquotSmooth.density_few_simple\") · [Counting totients with few odd primes](lean/AliquotSmooth/MCount.lean#L60 \"AliquotSmooth.card_built_le\")\n\n[Guide](GUIDE.pdf) · [Research note](aliquot-smooth-totients.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `AliquotSmooth`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 506,
+      "text": "Let $`P(n)`$ be the largest prime factor of $`n\\ge2`$, $`\\omega_1(m)`$ the number of primes $`p`$ with $`p\\,\\|\\,m`$, and $`\\omega_{\\mathrm{odd}}(M)`$ the number of odd primes dividing $`M`$.\n\n**Theorem 1.** For every $`\\kappa>0`$ there is $`\\eta>0`$ such that for all large $`N`$\n\n```math\n\\#\\{0\\le n<N:\\ s(n)\\in\\mathcal A_\\eta\\}\\le\\kappa N .\n```\n\nSo the upper density of $`s^{-1}(\\mathcal A_\\eta)`$ is at most $`\\kappa`$ for $`\\eta\\le\\eta(\\kappa)`$; density $`0`$ for a fixed $`\\eta`$ is the next question."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 17,
+      "chars": 1608,
+      "text": "- **Parity of $`\\sigma`$ and $`\\varphi`$.** For odd $`m`$, $`2^{\\omega_1(m)}\\mid\\sigma(m)`$, and $`2^{\\omega_{\\mathrm{odd}}(M)}\\mid\\varphi(M)`$. If $`2^{j+1}\\mid\\sigma(m)`$, then $`s(2^jm)\\equiv2^jm\\pmod{2^{j+1}}`$, so $`s(2^jm)=\\varphi(M)`$ forces $`\\omega_{\\mathrm{odd}}(M)\\le j`$: the totient $`M`$ has few odd prime factors.\n- **Few odd primes to the first power is rare.** By the Chinese remainder theorem the integers with $`p\\,\\|\\,x`$ for no $`p`$ in a finite set $`B`$ have density $`\\prod_{p\\in B}(1-(p-1)/p^2)\\le\\exp(-\\sum_{p\\in B}1/(2p))`$; divergence of $`\\sum1/p`$ makes $`\\omega_1(m)\\le j`$ rare.\n- **Discarding exceptional $`n`$.** Integers divisible by $`2^J`$, integers whose prime factors are all at most $`N^\\delta`$ (counted with Chebyshev's bound $`\\prod_{p\\le y}p\\le4^y`$ and Legendre's formula), integers with a large square factor, those with few simple odd primes, and primes are each at most a small multiple of $`N`$.\n- **A fibre count for the rest.** For the remaining $`n`$ the largest prime $`q=P(n)>N^\\delta`$ divides $`n`$ once, and $`s(n)=q\\,s(n/q)+\\sigma(n/q)`$, so the pair $`(n/q,s(n))`$ determines $`n`$. The values $`s(n)=\\varphi(M)`$ come from $`M\\le2^JN^2`$ with fewer than $`J`$ odd prime factors, all at most $`N^{2\\eta}`$, and there are only $`N^{O(\\eta J)}`$ of those; so the rest number at most $`N^{1-\\delta/2}`$ up to constants.\n\nFor example $`m=15`$ has $`\\omega_1(15)=2`$ and $`\\sigma(15)=24`$, divisible by $`4`$; then $`s(30)=42\\equiv2\\pmod4`$, so any $`M`$ with $`\\varphi(M)=42`$, such as $`43`$, $`49`$, $`86`$ or $`98`$, has at most one odd prime factor."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 26,
+      "chars": 1583,
+      "text": "Lean proves Theorem 1 with $`s`$ as the sum over proper divisors and $`\\mathcal A_\\eta`$ as the set of totients $`\\varphi(M)`$, $`M>0`$, whose prime factors are at most $`\\varphi(M)^\\eta`$ as real numbers; the count over $`[0,N)`$ includes $`n=0`$. It also proves every lemma: the arithmetic of $`\\sigma`$, $`\\varphi`$ and $`s`$, the bound for smooth numbers, the bound for primes, the density of integers with few simple primes, and the count of totients with few odd prime factors, as well as the fact that $`2^{j+1}\\mid\\sigma(m)`$ for odd $`m`$ outside a set of density $`0`$. The theorem of Pollack, Pomerance and Thompson and the lemma of Pollack and Pomerance on divisibility of $`\\sigma(n)`$ are cited; the conjecture of Erdős, Granville, Pomerance and Spiro is cited, not read, as stated by Pollack, Pomerance and Thompson; our description of the proof as the easy range of their fibre argument is a reading of their paper; the derivation of Theorem 1 from the theorem of Pollack, Pomerance and Thompson is ours and lies outside Lean.\n\n[Small upper density for smooth totient values](lean/AliquotSmooth/Main.lean#L311 \"AliquotSmooth.main\") · [The parity constraint](lean/AliquotSmooth/Arith.lean#L73 \"AliquotSmooth.not_dvd_aliquot\") · [Few simple primes are rare](lean/AliquotSmooth/Density.lean#L128 \"AliquotSmooth.density_few_simple\") · [Counting totients with few odd primes](lean/AliquotSmooth/MCount.lean#L60 \"AliquotSmooth.card_built_le\")\n\n[Guide](GUIDE.pdf) · [Research note](aliquot-smooth-totients.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 34,
+      "chars": 222,
+      "text": "The default Lake target is `AliquotSmooth`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Erdős Problem 955",
+      "target": "https://www.erdosproblems.com/955",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Pollack, Pomerance and Thompson",
+      "target": "https://arxiv.org/abs/1706.03120v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Small upper density for smooth totient values",
+      "target": "lean/AliquotSmooth/Main.lean#L311",
+      "kind": "declaration",
+      "line": 30
+    },
+    {
+      "text": "The parity constraint",
+      "target": "lean/AliquotSmooth/Arith.lean#L73",
+      "kind": "declaration",
+      "line": 30
+    },
+    {
+      "text": "Few simple primes are rare",
+      "target": "lean/AliquotSmooth/Density.lean#L128",
+      "kind": "declaration",
+      "line": 30
+    },
+    {
+      "text": "Counting totients with few odd primes",
+      "target": "lean/AliquotSmooth/MCount.lean#L60",
+      "kind": "declaration",
+      "line": 30
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 32
+    },
+    {
+      "text": "Research note",
+      "target": "aliquot-smooth-totients.pdf",
+      "kind": "pdf",
+      "line": 32
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 32
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 32
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Small upper density for smooth totient values",
+      "path": "lean/AliquotSmooth/Main.lean",
+      "repo_path": "problems/aliquot-smooth-totients/lean/AliquotSmooth/Main.lean",
+      "line": 311,
+      "symbol": "AliquotSmooth.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The parity constraint",
+      "path": "lean/AliquotSmooth/Arith.lean",
+      "repo_path": "problems/aliquot-smooth-totients/lean/AliquotSmooth/Arith.lean",
+      "line": 73,
+      "symbol": "AliquotSmooth.not_dvd_aliquot",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Few simple primes are rare",
+      "path": "lean/AliquotSmooth/Density.lean",
+      "repo_path": "problems/aliquot-smooth-totients/lean/AliquotSmooth/Density.lean",
+      "line": 128,
+      "symbol": "AliquotSmooth.density_few_simple",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Counting totients with few odd primes",
+      "path": "lean/AliquotSmooth/MCount.lean",
+      "repo_path": "problems/aliquot-smooth-totients/lean/AliquotSmooth/MCount.lean",
+      "line": 60,
+      "symbol": "AliquotSmooth.card_built_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1706.03120v1",
+        "base": "1706.03120",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1706.03120v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://www.erdosproblems.com/955",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Erdős, Granville, Pomerance and Spiro",
+      "kind": "author",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/955"
+    },
+    {
+      "text": "Pollack, Pomerance and Thompson",
+      "kind": "author",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/955"
+    },
+    {
+      "text": "Conjecture 1.1 of Pollack",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/955"
+    },
+    {
+      "text": "Problem 955",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/955"
+    },
+    {
+      "text": "Theorem 1.2",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1706.03120v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of a density bound for the sum-of-proper-divisors function $`s(n)=\\sigma(n)-n`$ on a special set of values: if $`\\mathcal A_\\eta`$ is the set of the values $`\\varphi(M)`$ for which every prime factor of $`M`$ is at most $`\\varphi(M)^\\eta`$, then the upper density of $`\\{n: s(n)\\in\\mathcal A_\\eta\\}`$ tends to $`0`$ as $`\\eta\\to0`$.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "The problem comes from a list of open problems drawn from the research literature: Erdős, Granville, Pomerance and Spiro conjectured that $`s^{-1}(\\mathcal A)`$ has density $`0`$ whenever $`\\mathcal A`$ has density $`0`$ (their paper cited, not read; as stated in Conjecture 1.1 of Pollack, Pomerance and Thompson, \"Divisor-sum fibers\"; [Erdős Problem 955](https://www.erdosproblems.com/955)); our theorem concerns only the sets $`\\mathcal A_\\eta`$ and does not decide that conjecture.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "The statement also follows from Theorem 1.2 of [Pollack, Pomerance and Thompson](https://arxiv.org/abs/1706.03120v1) together with lemmas of this note, by a derivation of ours outside Lean; the proof given here is elementary, uses no sieve bounds, and is checked in Lean.",
+      "line": 3,
+      "triggers": [
+        "checked in Lean",
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "If $`2^{j+1}\\mid\\sigma(m)`$, then $`s(2^jm)\\equiv2^jm\\pmod{2^{j+1}}`$, so $`s(2^jm)=\\varphi(M)`$ forces $`\\omega_{\\mathrm{odd}}(M)\\le j`$: the totient $`M`$ has few odd prime factors.\n- **Few odd primes to the first power is rare.** By the Chinese remainder theorem the integers with $`p\\,\\|\\,x`$ for no $`p`$ in a finite set $`B`$ have density $`\\prod_{p\\in B}(1-(p-1)/p^2)\\le\\exp(-\\sum_{p\\in B}1/(2p))`$; divergence of $`\\sum1/p`$ makes $`\\omega_1(m)\\le j`$ rare.\n- **Discarding exceptional $`n`$.** Integers divisible by $`2^J`$, integers whose prime factors are all at most $`N^\\delta`$ (counted with Chebyshev's bound $`\\prod_{p\\le y}p\\le4^y`$ and Legendre's formula), integers with a large square factor, those with few simple odd primes, and primes are each at most a small multiple of $`N`$.\n- **A fibre count for the rest.** For the remaining $`n`$ the largest prime $`q=P(n)>N^\\delta`$ divides $`n`$ once, and $`s(n)=q\\,s(n/q)+\\sigma(n/q)`$, so the pair $`(n/q,s(n))`$ determines $`n`$.",
+      "line": 19,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The theorem of Pollack, Pomerance and Thompson and the lemma of Pollack and Pomerance on divisibility of $`\\sigma(n)`$ are cited; the conjecture of Erdős, Granville, Pomerance and Spiro is cited, not read, as stated by Pollack, Pomerance and Thompson; our description of the proof as the easy range of their fibre argument is a reading of their paper; the derivation of Theorem 1 from the theorem of Pollack, Pomerance and Thompson is ours and lies outside Lean.",
+      "line": 28,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The statement also follows from Theorem 1.2 of [Pollack, Pomerance and Thompson](https://arxiv.org/abs/1706.03120v1) together with lemmas of this note, by a derivation of ours outside Lean; the proof given here is elementary, uses no sieve bounds, and is checked in Lean.",
+      "line": 3
+    },
+    {
+      "sentence": "The theorem of Pollack, Pomerance and Thompson and the lemma of Pollack and Pomerance on divisibility of $`\\sigma(n)`$ are cited; the conjecture of Erdős, Granville, Pomerance and Spiro is cited, not read, as stated by Pollack, Pomerance and Thompson; our description of the proof as the easy range of their fibre argument is a reading of their paper; the derivation of Theorem 1 from the theorem of Pollack, Pomerance and Thompson is ours and lies outside Lean.",
+      "line": 28
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/aliquot-smooth-totients/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/aliquot-smooth-totients/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/aliquot-smooth-totients/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/aliquot-smooth-totients/lean/lakefile.toml",
+        "format": "toml",
+        "package": "AliquotSmooth",
+        "default_targets": [
+          "AliquotSmooth"
+        ],
+        "lean_libs": [
+          "AliquotSmooth"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "AliquotSmooth"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 12,
+    "lean_lines": 1684,
+    "lean_bytes": 78856,
+    "statement_files": 10,
+    "statement_file_paths": [
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/Arith.lean",
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/Blocks.lean",
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/Decomp.lean",
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/Density.lean",
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/MCount.lean",
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/Main.lean",
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/Pieces.lean",
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/Primes.lean",
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/SigmaDensity.lean",
+      "problems/aliquot-smooth-totients/lean/AliquotSmooth/Smooth.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5016,
+    "link_count": 2,
+    "links": [
+      "https://www.erdosproblems.com/955",
+      "https://arxiv.org/abs/1706.03120v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "AliquotSmooth.main",
+        "description": "Small upper density for smooth totient values",
+        "path": "lean/AliquotSmooth/Main.lean#L311",
+        "repo_path": "problems/aliquot-smooth-totients/lean/AliquotSmooth/Main.lean",
+        "line": 311,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "AliquotSmooth.not_dvd_aliquot",
+        "description": "The parity constraint",
+        "path": "lean/AliquotSmooth/Arith.lean#L73",
+        "repo_path": "problems/aliquot-smooth-totients/lean/AliquotSmooth/Arith.lean",
+        "line": 73,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "AliquotSmooth.density_few_simple",
+        "description": "Few simple primes are rare",
+        "path": "lean/AliquotSmooth/Density.lean#L128",
+        "repo_path": "problems/aliquot-smooth-totients/lean/AliquotSmooth/Density.lean",
+        "line": 128,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "AliquotSmooth.card_built_le",
+        "description": "Counting totients with few odd primes",
+        "path": "lean/AliquotSmooth/MCount.lean#L60",
+        "repo_path": "problems/aliquot-smooth-totients/lean/AliquotSmooth/MCount.lean",
+        "line": 60,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/aliquot-smooth-totients/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does $`s^{-1}(\\mathcal A_\\eta)`$ have density zero for a fixed $`\\eta`$?"
+    ],
+    "open_sources": [
+      "problems/aliquot-smooth-totients/aliquot-smooth-totients.pdf#page=1"
+    ],
+    "question_source": "problems/aliquot-smooth-totients/README.md",
+    "idea_source": "problems/aliquot-smooth-totients/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Granville",
+        "label": "Earlier conjecture · Conjecture 1.1",
+        "url": "https://arxiv.org/abs/1706.03120v1"
+      },
+      {
+        "author": "C. Pomerance",
+        "label": "Divisor-sum fibers · Theorem 1.2",
+        "url": "https://arxiv.org/abs/1706.03120v1"
+      },
+      {
+        "author": "L. Thompson",
+        "label": "Divisor-sum fibers · Theorem 1.2",
+        "url": "https://arxiv.org/abs/1706.03120v1"
+      },
+      {
+        "author": "P. Pollack",
+        "label": "Divisor-sum fibers · Theorem 1.2",
+        "url": "https://arxiv.org/abs/1706.03120v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

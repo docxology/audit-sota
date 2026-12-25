@@ -1,0 +1,521 @@
+{
+  "id": "harmonic-valence-column-two",
+  "title": "At least 3n zeros when the conjugate polynomial is quadratic",
+  "field_index": 9,
+  "field": "Polynomials, potential theory and Mahler measure",
+  "summary": "For every $`n\\ge3`$, explicit polynomials $`p,q`$ of degrees $`n,2`$ give a finite zero set of $`p+\\overline q`$ with at least $`3n`$ distinct points. The construction counts zeros on $`n`$ lines and uses a majority sign choice when $`n`$ is even.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/harmonic-valence-column-two/",
+  "paths": {
+    "readme": "problems/harmonic-valence-column-two/README.md",
+    "research_pdf": "problems/harmonic-valence-column-two/harmonic-valence-column-two.pdf",
+    "guide_pdf": "problems/harmonic-valence-column-two/GUIDE.pdf",
+    "lean_dir": "problems/harmonic-valence-column-two/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/harmonic-valence-column-two/README.md",
+      "exists": true,
+      "bytes": 9109,
+      "sha256": "d6fe10a648388b2da8c9504aa884009c0da2eecaa28006b634032c94f9f9347d",
+      "git_blob_sha": "6b19c507670df7e16d9454ab7ebe5dea95747f1a"
+    },
+    "research_pdf": {
+      "path": "problems/harmonic-valence-column-two/harmonic-valence-column-two.pdf",
+      "exists": true,
+      "bytes": 408735,
+      "sha256": "fa8f518236341e2318c9377b6a2c5fae1501326e03b586d374495bd25eab9e48",
+      "git_blob_sha": "db74fc5eee139b62696a11e3cabe538e41fe230a"
+    },
+    "guide_pdf": {
+      "path": "problems/harmonic-valence-column-two/GUIDE.pdf",
+      "exists": true,
+      "bytes": 105665,
+      "sha256": "0c1304b008f0e2e387592e5f848ae2b6b910db975e8167b886e8999acec3a741",
+      "git_blob_sha": "317a8d03877189d37681989251af9e39da1e2675"
+    },
+    "lean_dir": {
+      "path": "problems/harmonic-valence-column-two/lean",
+      "exists": true,
+      "entries": 10
+    }
+  },
+  "readme_text": "# Harmonic polynomials p + conj(q) of degrees n and 2 with at least 3n zeros\n\nWe settle the case $`m=2`$ of the lower half of Wilmshurst's conjecture on the maximum valence of harmonic polynomials, in the form stated by Lundberg: for every $`n\\ge3`$ there are complex polynomials $`p`$ of degree $`n`$ and $`q`$ of degree $`2`$ such that the zero set of $`p+\\overline q`$ is finite and has at least $`3n`$ points, so $`N(n,2)\\ge3n`$. Lundberg defines the maximum valence $`N(n,m)`$ and quotes Wilmshurst's conjecture $`N(n,m)=3n-2+m(m-1)`$ [Lundberg, Section 1](https://arxiv.org/abs/2201.00788v2), and Lee, Lerario and Lundberg write it as the bound $`N\\le3n-2+m(m-1)`$ [Section 1](https://arxiv.org/abs/1308.6474v1); Wilmshurst's own paper is known to us through these statements and was not read. The polynomials are $`p=\\varepsilon z^n+q`$ and $`q=\\tfrac{w^2}{4}z^2+wz+\\tfrac12`$ with $`w=e^{i\\pi/(8n)}`$ and a small real $`\\varepsilon`$ of a suitable sign, members of Lundberg's family $`\\varepsilon z^n+q+\\overline q`$.\n\n## Result\n\nFor polynomials $`p,q\\in\\mathbb C[z]`$ write $`Z(p,q)=\\{z\\in\\mathbb C:p(z)+\\overline{q(z)}=0\\}`$; points are counted without multiplicity. Lundberg's maximum valence is\n\n```math\nN(n,m)=\\max\\bigl|\\{z\\in\\mathbb C:\\ p(z)+\\overline{q(z)}=0\\}\\bigr|\\qquad(n\\gt m\\ge1),\n```\n\nthe maximum over polynomials $`p`$ of degree $`n`$ and $`q`$ of degree $`m`$. In the column $`m=2`$ Wilmshurst's value $`3n-2+m(m-1)`$ is $`3n`$.\n\n**Theorem 1.** For every integer $`n\\ge3`$ there are polynomials $`p,q\\in\\mathbb C[z]`$ with $`\\deg p=n`$ and $`\\deg q=2`$ such that $`Z(p,q)`$ is finite and has at least $`3n`$ points. Hence $`N(n,2)\\ge3n`$ for every $`n\\ge3`$.\n\nFiniteness is part of the statement, so a count of points is never the count of an infinite set; it is a real condition, since $`Z(z,-z)`$ contains the real line. The theorem is the lower half of Wilmshurst's equality in the column $`m=2`$: it shows that the value $`3n`$ is reached for every $`n\\ge3`$. At $`n=3`$ the value is $`3n=9=n^2`$, the case $`m=n-1`$ of the conjecture, whose value $`n^2`$ is attained by Wilmshurst's examples, so the case $`n=3`$ is known. For $`m=2`$, Khavinson, Lee and Saez report in the caption of their Figure 3 parameters that produce $`12`$ roots at $`n=4`$ and $`15`$ at $`n=5`$, read from a picture of two curves [arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2); we found no proof of these counts in that paper. Lee and Saez write that for $`(n,m)=(4,2)`$ the maximal valence achieved so far is $`12`$. A proof of $`N(n,2)\\ge3n`$ for every $`n\\ge4`$ was not found by the recorded search of 10 December 2026.\n\n## How the proof works\n\nFix $`n\\ge3`$, put $`w=e^{i\\pi/(8n)}`$, $`q(z)=\\tfrac{w^2}{4}z^2+wz+\\tfrac12`$ and $`p_\\varepsilon=\\varepsilon z^n+q`$ with $`\\varepsilon`$ real. For $`0\\le j\\lt n`$ let\n\n```math\n\\theta_j=\\frac{\\pi(8j+1)}{8n},\\qquad a_j=\\tfrac12\\cos2\\theta_j,\\qquad b_j=2\\cos\\theta_j,\\qquad g_{j,\\varepsilon}(u)=\\varepsilon(-1)^ju^n+a_ju^2+b_ju+1 .\n```\n\n- **The zeros lie on $`n`$ lines.** On the line $`z=ue^{i\\pi j/n}`$, $`u\\in\\mathbb R`$, one has $`wz=ue^{i\\theta_j}`$ and $`z^n=(-1)^ju^n`$, so $`p_\\varepsilon(z)+\\overline{q(z)}=\\varepsilon z^n+2\\mathop{\\mathrm{Re}}\\nolimits q(z)=g_{j,\\varepsilon}(u)`$. Conversely, the imaginary part of $`p_\\varepsilon+\\overline q`$ is $`\\varepsilon\\mathop{\\mathrm{Im}}\\nolimits z^n`$, so for $`\\varepsilon\\ne0`$ every zero lies on one of the $`n`$ lines $`\\mathop{\\mathrm{Im}}\\nolimits z^n=0`$, and none is $`0`$ because $`g_{j,\\varepsilon}(0)=1`$. Distinct lines meet only at $`0`$, so $`Z(p_\\varepsilon,q)`$ is finite and $`|Z(p_\\varepsilon,q)|`$ is the sum over $`j\\lt n`$ of the numbers of real roots of $`g_{j,\\varepsilon}`$. This family and its reduction to the lines are Lundberg's (Section 3, (3.1)–(3.6), there with $`\\varepsilon\\gt 0`$).\n- **The quadratic parts.** From $`\\cos2\\theta=2\\cos^2\\theta-1`$, $`b_j^2-4a_j=2\\gt 0`$, so each quadratic part $`a_ju^2+b_ju+1`$ has two real roots; and $`a_j\\ne0`$, since $`\\cos2\\theta_j=0`$ would force the odd number $`8j+1`$ to equal $`2n(2k+1)`$.\n- **One line.** Let $`a\\ne0`$, $`c\\gt 0`$, $`4ac\\lt b^2`$ and $`\\sigma\\ne0`$. For all $`\\varepsilon\\ne0`$ close to $`0`$, $`\\varepsilon\\sigma u^n+au^2+bu+c`$ has at least $`2`$ distinct real roots, at least $`3`$ if $`n`$ is odd, and at least $`4`$ if $`n`$ is even and $`\\varepsilon\\sigma a\\lt 0`$. Reason: three points where the quadratic part has the signs $`+,-,+`$ relative to $`a`$ keep them for small $`\\varepsilon`$, which gives two roots; far out the term $`\\varepsilon\\sigma u^n`$ dominates and adds one sign change for odd $`n`$, and two for even $`n`$ when its sign is opposite to that of $`a`$.\n- **All lines.** For small $`\\varepsilon\\ne0`$, every line carries at least $`2`$ zeros, at least $`3`$ if $`n`$ is odd, and at least $`4`$ on a good line, one with $`\\varepsilon(-1)^ja_j\\lt 0`$, when $`n`$ is even.\n- **The sign of $`\\varepsilon`$.** For odd $`n`$ the count is at least $`3n`$. For even $`n`$ the numbers $`c_j=(-1)^ja_j`$ are nonzero; if at least half of them are positive take $`\\varepsilon\\lt 0`$, otherwise more than half are negative and take $`\\varepsilon\\gt 0`$. Then at least $`n/2`$ lines are good, and $`|Z(p_\\varepsilon,q)|\\ge2n+2\\cdot\\tfrac n2=3n`$.\n\nFor $`n=4`$: $`c_0=\\tfrac12\\cos\\tfrac\\pi{16}\\approx0.490`$, $`c_1=\\tfrac12\\sin\\tfrac\\pi{16}\\approx0.098`$, $`c_2=-c_0`$, $`c_3=-c_1`$. Two of the four are positive, so $`\\varepsilon\\lt 0`$ makes the lines $`j=0,1`$ good, and the count is at least $`2\\cdot4+2\\cdot2=12`$ zeros, the number that Lee and Saez give as the maximal valence achieved so far at $`(4,2)`$.\n\n## Formal verification\n\nLean proves Theorem 1 in the form \"for every $`n\\ge3`$ there are $`p,q\\in\\mathbb C[X]`$ with $`\\deg p=n`$ and $`\\deg q=2`$ whose zero set $`\\{z:p(z)+\\overline{q(z)}=0\\}`$ is finite and has at least $`3n-2+2\\cdot1`$ points\", with the explicit witnesses $`p_\\varepsilon`$ and $`q`$ above. Every lemma of the note is proved in Lean: the reduction to the $`n`$ lines with the zero set as a disjoint union of line roots, the identity $`b_j^2-4a_j=2`$ and $`a_j\\ne0`$, the root counts on one line for small $`\\varepsilon`$, the count over all lines, and the choice of the sign of $`\\varepsilon`$ by majority. The checks of the definitions are proved as well: Wilmshurst's value is $`3n`$ at $`m=2`$, $`3n-2`$ at $`m=1`$ and $`n^2`$ at $`m=n-1`$; $`Z(z,0)=\\{0\\}`$; no $`p`$ of degree $`1`$ with constant $`q`$ gives a finite zero set with two points; and $`Z(z,-z)`$ is infinite. The axioms are Lean's standard three.\n\nCited from the literature and outside the Lean project: the definition of $`N(n,m)`$, Wilmshurst's conjecture, the family $`\\varepsilon z^n+q+\\overline q`$ with its restriction to the lines, the Descartes bound $`n(m+2)`$ for that family, the problem of choosing $`q`$ deterministically and the bound $`N(n,m)\\ge\\lceil n\\sqrt m\\rceil`$ (Lundberg); the bound form of the conjecture and the conjecture $`N_-\\le m(n-1)`$ for the orientation-reversing zeros, which they show implies $`N_F\\le2m(n-1)+n`$ for $`F=p+\\overline q`$ without singular zeros (Lee, Lerario and Lundberg), and that conjecture in the form $`N(n,m)\\le2m(n-1)+n`$ (Lundberg, Section 4.1); the lower bounds $`3n-2`$ and $`m^2+m+n`$ and the caption of Figure 3, with $`12`$ roots at $`(4,2)`$ and $`15`$ at $`(5,2)`$ for parameters chosen by hand in pictures of two curves (Khavinson, Lee and Saez); the footnote on $`(4,2)`$ (Lee and Saez); the earlier counterexamples for $`m=n-3`$, for $`m=n-2`$ and in certified finite cases (Lee, Lerario and Lundberg; Lee and Saez; Hauenstein, Lerario, Lundberg and Mehta, as Lundberg cites them); the bound $`(4m+1)n-5m`$ for polynomials in $`z`$ and $`\\overline z`$ of bidegree $`(n,m)`$ (Lundberg, Rosen and Zhang); and, from the abstract of Gao and Liu, a condition for exactly $`9`$ zeros of $`z^3+a\\overline z^2+bz+1`$. Wilmshurst's finiteness and $`n^2`$ bound, the sharp case $`m=n-1`$ (Wilmshurst; Bshouty, Hengartner and Suez) and the case $`m=1`$ (Khavinson and Świątek; Geyer's proof of the Crofoot–Sarason conjecture) are cited, not read, as Lundberg reports them. Our reading of the source: we found no proof of the counts of Figure 3 of Khavinson, Lee and Saez in that paper.\n\n[Theorem 1: N(n, 2) ≥ 3n for every n ≥ 3](lean/HarmonicValenceTwo/Main.lean#L23 \"HarmonicValenceTwo.main\") · [The count over the n lines](lean/HarmonicValenceTwo/Lines.lean#L291 \"HarmonicValenceTwo.valence_lower\") · [Real roots on one line for small ε](lean/HarmonicValenceTwo/RealLine.lean#L225 \"HarmonicValenceTwo.line_count\") · [The zero set is the union of the line roots](lean/HarmonicValenceTwo/Lines.lean#L207 \"HarmonicValenceTwo.zeroSet_eq\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-valence-column-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `HarmonicValenceTwo`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 9092,
+  "readme_lines": 53,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Harmonic polynomials p + conj(q) of degrees n and 2 with at least 3n zeros",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 35
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 45
+    }
+  ],
+  "sections": {
+    "Harmonic polynomials p + conj(q) of degrees n and 2 with at least 3n zeros": {
+      "level": 1,
+      "line": 1,
+      "chars": 9013,
+      "text": "We settle the case $`m=2`$ of the lower half of Wilmshurst's conjecture on the maximum valence of harmonic polynomials, in the form stated by Lundberg: for every $`n\\ge3`$ there are complex polynomials $`p`$ of degree $`n`$ and $`q`$ of degree $`2`$ such that the zero set of $`p+\\overline q`$ is finite and has at least $`3n`$ points, so $`N(n,2)\\ge3n`$. Lundberg defines the maximum valence $`N(n,m)`$ and quotes Wilmshurst's conjecture $`N(n,m)=3n-2+m(m-1)`$ [Lundberg, Section 1](https://arxiv.org/abs/2201.00788v2), and Lee, Lerario and Lundberg write it as the bound $`N\\le3n-2+m(m-1)`$ [Section 1](https://arxiv.org/abs/1308.6474v1); Wilmshurst's own paper is known to us through these statements and was not read. The polynomials are $`p=\\varepsilon z^n+q`$ and $`q=\\tfrac{w^2}{4}z^2+wz+\\tfrac12`$ with $`w=e^{i\\pi/(8n)}`$ and a small real $`\\varepsilon`$ of a suitable sign, members of Lundberg's family $`\\varepsilon z^n+q+\\overline q`$.\n\n## Result\n\nFor polynomials $`p,q\\in\\mathbb C[z]`$ write $`Z(p,q)=\\{z\\in\\mathbb C:p(z)+\\overline{q(z)}=0\\}`$; points are counted without multiplicity. Lundberg's maximum valence is\n\n```math\nN(n,m)=\\max\\bigl|\\{z\\in\\mathbb C:\\ p(z)+\\overline{q(z)}=0\\}\\bigr|\\qquad(n\\gt m\\ge1),\n```\n\nthe maximum over polynomials $`p`$ of degree $`n`$ and $`q`$ of degree $`m`$. In the column $`m=2`$ Wilmshurst's value $`3n-2+m(m-1)`$ is $`3n`$.\n\n**Theorem 1.** For every integer $`n\\ge3`$ there are polynomials $`p,q\\in\\mathbb C[z]`$ with $`\\deg p=n`$ and $`\\deg q=2`$ such that $`Z(p,q)`$ is finite and has at least $`3n`$ points. Hence $`N(n,2)\\ge3n`$ for every $`n\\ge3`$.\n\nFiniteness is part of the statement, so a count of points is never the count of an infinite set; it is a real condition, since $`Z(z,-z)`$ contains the real line. The theorem is the lower half of Wilmshurst's equality in the column $`m=2`$: it shows that the value $`3n`$ is reached for every $`n\\ge3`$. At $`n=3`$ the value is $`3n=9=n^2`$, the case $`m=n-1`$ of the conjecture, whose value $`n^2`$ is attained by Wilmshurst's examples, so the case $`n=3`$ is known. For $`m=2`$, Khavinson, Lee and Saez report in the caption of their Figure 3 parameters that produce $`12`$ roots at $`n=4`$ and $`15`$ at $`n=5`$, read from a picture of two curves [arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2); we found no proof of these counts in that paper. Lee and Saez write that for $`(n,m)=(4,2)`$ the maximal valence achieved so far is $`12`$. A proof of $`N(n,2)\\ge3n`$ for every $`n\\ge4`$ was not found by the recorded search of 10 December 2026.\n\n## How the proof works\n\nFix $`n\\ge3`$, put $`w=e^{i\\pi/(8n)}`$, $`q(z)=\\tfrac{w^2}{4}z^2+wz+\\tfrac12`$ and $`p_\\varepsilon=\\varepsilon z^n+q`$ with $`\\varepsilon`$ real. For $`0\\le j\\lt n`$ let\n\n```math\n\\theta_j=\\frac{\\pi(8j+1)}{8n},\\qquad a_j=\\tfrac12\\cos2\\theta_j,\\qquad b_j=2\\cos\\theta_j,\\qquad g_{j,\\varepsilon}(u)=\\varepsilon(-1)^ju^n+a_ju^2+b_ju+1 .\n```\n\n- **The zeros lie on $`n`$ lines.** On the line $`z=ue^{i\\pi j/n}`$, $`u\\in\\mathbb R`$, one has $`wz=ue^{i\\theta_j}`$ and $`z^n=(-1)^ju^n`$, so $`p_\\varepsilon(z)+\\overline{q(z)}=\\varepsilon z^n+2\\mathop{\\mathrm{Re}}\\nolimits q(z)=g_{j,\\varepsilon}(u)`$. Conversely, the imaginary part of $`p_\\varepsilon+\\overline q`$ is $`\\varepsilon\\mathop{\\mathrm{Im}}\\nolimits z^n`$, so for $`\\varepsilon\\ne0`$ every zero lies on one of the $`n`$ lines $`\\mathop{\\mathrm{Im}}\\nolimits z^n=0`$, and none is $`0`$ because $`g_{j,\\varepsilon}(0)=1`$. Distinct lines meet only at $`0`$, so $`Z(p_\\varepsilon,q)`$ is finite and $`|Z(p_\\varepsilon,q)|`$ is the sum over $`j\\lt n`$ of the numbers of real roots of $`g_{j,\\varepsilon}`$. This family and its reduction to the lines are Lundberg's (Section 3, (3.1)–(3.6), there with $`\\varepsilon\\gt 0`$).\n- **The quadratic parts.** From $`\\cos2\\theta=2\\cos^2\\theta-1`$, $`b_j^2-4a_j=2\\gt 0`$, so each quadratic part $`a_ju^2+b_ju+1`$ has two real roots; and $`a_j\\ne0`$, since $`\\cos2\\theta_j=0`$ would force the odd number $`8j+1`$ to equal $`2n(2k+1)`$.\n- **One line.** Let $`a\\ne0`$, $`c\\gt 0`$, $`4ac\\lt b^2`$ and $`\\sigma\\ne0`$. For all $`\\varepsilon\\ne0`$ close to $`0`$, $`\\varepsilon\\sigma u^n+au^2+bu+c`$ has at least $`2`$ distinct real roots, at least $`3`$ if $`n`$ is odd, and at least $`4`$ if $`n`$ is even and $`\\varepsilon\\sigma a\\lt 0`$. Reason: three points where the quadratic part has the signs $`+,-,+`$ relative to $`a`$ keep them for small $`\\varepsilon`$, which gives two roots; far out the term $`\\varepsilon\\sigma u^n`$ dominates and adds one sign change for odd $`n`$, and two for even $`n`$ when its sign is opposite to that of $`a`$.\n- **All lines.** For small $`\\varepsilon\\ne0`$, every line carries at least $`2`$ zeros, at least $`3`$ if $`n`$ is odd, and at least $`4`$ on a good line, one with $`\\varepsilon(-1)^ja_j\\lt 0`$, when $`n`$ is even.\n- **The sign of $`\\varepsilon`$.** For odd $`n`$ the count is at least $`3n`$. For even $`n`$ the numbers $`c_j=(-1)^ja_j`$ are nonzero; if at least half of them are positive take $`\\varepsilon\\lt 0`$, otherwise more than half are negative and take $`\\varepsilon\\gt 0`$. Then at least $`n/2`$ lines are good, and $`|Z(p_\\varepsilon,q)|\\ge2n+2\\cdot\\tfrac n2=3n`$.\n\nFor $`n=4`$: $`c_0=\\tfrac12\\cos\\tfrac\\pi{16}\\approx0.490`$, $`c_1=\\tfrac12\\sin\\tfrac\\pi{16}\\approx0.098`$, $`c_2=-c_0`$, $`c_3=-c_1`$. Two of the four are positive, so $`\\varepsilon\\lt 0`$ makes the lines $`j=0,1`$ good, and the count is at least $`2\\cdot4+2\\cdot2=12`$ zeros, the number that Lee and Saez give as the maximal valence achieved so far at $`(4,2)`$.\n\n## Formal verification\n\nLean proves Theorem 1 in the form \"for every $`n\\ge3`$ there are $`p,q\\in\\mathbb C[X]`$ with $`\\deg p=n`$ and $`\\deg q=2`$ whose zero set $`\\{z:p(z)+\\overline{q(z)}=0\\}`$ is finite and has at least $`3n-2+2\\cdot1`$ points\", with the explicit witnesses $`p_\\varepsilon`$ and $`q`$ above. Every lemma of the note is proved in Lean: the reduction to the $`n`$ lines with the zero set as a disjoint union of line roots, the identity $`b_j^2-4a_j=2`$ and $`a_j\\ne0`$, the root counts on one line for small $`\\varepsilon`$, the count over all lines, and the choice of the sign of $`\\varepsilon`$ by majority. The checks of the definitions are proved as well: Wilmshurst's value is $`3n`$ at $`m=2`$, $`3n-2`$ at $`m=1`$ and $`n^2`$ at $`m=n-1`$; $`Z(z,0)=\\{0\\}`$; no $`p`$ of degree $`1`$ with constant $`q`$ gives a finite zero set with two points; and $`Z(z,-z)`$ is infinite. The axioms are Lean's standard three.\n\nCited from the literature and outside the Lean project: the definition of $`N(n,m)`$, Wilmshurst's conjecture, the family $`\\varepsilon z^n+q+\\overline q`$ with its restriction to the lines, the Descartes bound $`n(m+2)`$ for that family, the problem of choosing $`q`$ deterministically and the bound $`N(n,m)\\ge\\lceil n\\sqrt m\\rceil`$ (Lundberg); the bound form of the conjecture and the conjecture $`N_-\\le m(n-1)`$ for the orientation-reversing zeros, which they show implies $`N_F\\le2m(n-1)+n`$ for $`F=p+\\overline q`$ without singular zeros (Lee, Lerario and Lundberg), and that conjecture in the form $`N(n,m)\\le2m(n-1)+n`$ (Lundberg, Section 4.1); the lower bounds $`3n-2`$ and $`m^2+m+n`$ and the caption of Figure 3, with $`12`$ roots at $`(4,2)`$ and $`15`$ at $`(5,2)`$ for parameters chosen by hand in pictures of two curves (Khavinson, Lee and Saez); the footnote on $`(4,2)`$ (Lee and Saez); the earlier counterexamples for $`m=n-3`$, for $`m=n-2`$ and in certified finite cases (Lee, Lerario and Lundberg; Lee and Saez; Hauenstein, Lerario, Lundberg and Mehta, as Lundberg cites them); the bound $`(4m+1)n-5m`$ for polynomials in $`z`$ and $`\\overline z`$ of bidegree $`(n,m)`$ (Lundberg, Rosen and Zhang); and, from the abstract of Gao and Liu, a condition for exactly $`9`$ zeros of $`z^3+a\\overline z^2+bz+1`$. Wilmshurst's finiteness and $`n^2`$ bound, the sharp case $`m=n-1`$ (Wilmshurst; Bshouty, Hengartner and Suez) and the case $`m=1`$ (Khavinson and Świątek; Geyer's proof of the Crofoot–Sarason conjecture) are cited, not read, as Lundberg reports them. Our reading of the source: we found no proof of the counts of Figure 3 of Khavinson, Lee and Saez in that paper.\n\n[Theorem 1: N(n, 2) ≥ 3n for every n ≥ 3](lean/HarmonicValenceTwo/Main.lean#L23 \"HarmonicValenceTwo.main\") · [The count over the n lines](lean/HarmonicValenceTwo/Lines.lean#L291 \"HarmonicValenceTwo.valence_lower\") · [Real roots on one line for small ε](lean/HarmonicValenceTwo/RealLine.lean#L225 \"HarmonicValenceTwo.line_count\") · [The zero set is the union of the line roots](lean/HarmonicValenceTwo/Lines.lean#L207 \"HarmonicValenceTwo.zeroSet_eq\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-valence-column-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `HarmonicValenceTwo`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1597,
+      "text": "For polynomials $`p,q\\in\\mathbb C[z]`$ write $`Z(p,q)=\\{z\\in\\mathbb C:p(z)+\\overline{q(z)}=0\\}`$; points are counted without multiplicity. Lundberg's maximum valence is\n\n```math\nN(n,m)=\\max\\bigl|\\{z\\in\\mathbb C:\\ p(z)+\\overline{q(z)}=0\\}\\bigr|\\qquad(n\\gt m\\ge1),\n```\n\nthe maximum over polynomials $`p`$ of degree $`n`$ and $`q`$ of degree $`m`$. In the column $`m=2`$ Wilmshurst's value $`3n-2+m(m-1)`$ is $`3n`$.\n\n**Theorem 1.** For every integer $`n\\ge3`$ there are polynomials $`p,q\\in\\mathbb C[z]`$ with $`\\deg p=n`$ and $`\\deg q=2`$ such that $`Z(p,q)`$ is finite and has at least $`3n`$ points. Hence $`N(n,2)\\ge3n`$ for every $`n\\ge3`$.\n\nFiniteness is part of the statement, so a count of points is never the count of an infinite set; it is a real condition, since $`Z(z,-z)`$ contains the real line. The theorem is the lower half of Wilmshurst's equality in the column $`m=2`$: it shows that the value $`3n`$ is reached for every $`n\\ge3`$. At $`n=3`$ the value is $`3n=9=n^2`$, the case $`m=n-1`$ of the conjecture, whose value $`n^2`$ is attained by Wilmshurst's examples, so the case $`n=3`$ is known. For $`m=2`$, Khavinson, Lee and Saez report in the caption of their Figure 3 parameters that produce $`12`$ roots at $`n=4`$ and $`15`$ at $`n=5`$, read from a picture of two curves [arXiv:1508.04439v2](https://arxiv.org/abs/1508.04439v2); we found no proof of these counts in that paper. Lee and Saez write that for $`(n,m)=(4,2)`$ the maximal valence achieved so far is $`12`$. A proof of $`N(n,2)\\ge3n`$ for every $`n\\ge4`$ was not found by the recorded search of 10 December 2026."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 19,
+      "chars": 2974,
+      "text": "Fix $`n\\ge3`$, put $`w=e^{i\\pi/(8n)}`$, $`q(z)=\\tfrac{w^2}{4}z^2+wz+\\tfrac12`$ and $`p_\\varepsilon=\\varepsilon z^n+q`$ with $`\\varepsilon`$ real. For $`0\\le j\\lt n`$ let\n\n```math\n\\theta_j=\\frac{\\pi(8j+1)}{8n},\\qquad a_j=\\tfrac12\\cos2\\theta_j,\\qquad b_j=2\\cos\\theta_j,\\qquad g_{j,\\varepsilon}(u)=\\varepsilon(-1)^ju^n+a_ju^2+b_ju+1 .\n```\n\n- **The zeros lie on $`n`$ lines.** On the line $`z=ue^{i\\pi j/n}`$, $`u\\in\\mathbb R`$, one has $`wz=ue^{i\\theta_j}`$ and $`z^n=(-1)^ju^n`$, so $`p_\\varepsilon(z)+\\overline{q(z)}=\\varepsilon z^n+2\\mathop{\\mathrm{Re}}\\nolimits q(z)=g_{j,\\varepsilon}(u)`$. Conversely, the imaginary part of $`p_\\varepsilon+\\overline q`$ is $`\\varepsilon\\mathop{\\mathrm{Im}}\\nolimits z^n`$, so for $`\\varepsilon\\ne0`$ every zero lies on one of the $`n`$ lines $`\\mathop{\\mathrm{Im}}\\nolimits z^n=0`$, and none is $`0`$ because $`g_{j,\\varepsilon}(0)=1`$. Distinct lines meet only at $`0`$, so $`Z(p_\\varepsilon,q)`$ is finite and $`|Z(p_\\varepsilon,q)|`$ is the sum over $`j\\lt n`$ of the numbers of real roots of $`g_{j,\\varepsilon}`$. This family and its reduction to the lines are Lundberg's (Section 3, (3.1)–(3.6), there with $`\\varepsilon\\gt 0`$).\n- **The quadratic parts.** From $`\\cos2\\theta=2\\cos^2\\theta-1`$, $`b_j^2-4a_j=2\\gt 0`$, so each quadratic part $`a_ju^2+b_ju+1`$ has two real roots; and $`a_j\\ne0`$, since $`\\cos2\\theta_j=0`$ would force the odd number $`8j+1`$ to equal $`2n(2k+1)`$.\n- **One line.** Let $`a\\ne0`$, $`c\\gt 0`$, $`4ac\\lt b^2`$ and $`\\sigma\\ne0`$. For all $`\\varepsilon\\ne0`$ close to $`0`$, $`\\varepsilon\\sigma u^n+au^2+bu+c`$ has at least $`2`$ distinct real roots, at least $`3`$ if $`n`$ is odd, and at least $`4`$ if $`n`$ is even and $`\\varepsilon\\sigma a\\lt 0`$. Reason: three points where the quadratic part has the signs $`+,-,+`$ relative to $`a`$ keep them for small $`\\varepsilon`$, which gives two roots; far out the term $`\\varepsilon\\sigma u^n`$ dominates and adds one sign change for odd $`n`$, and two for even $`n`$ when its sign is opposite to that of $`a`$.\n- **All lines.** For small $`\\varepsilon\\ne0`$, every line carries at least $`2`$ zeros, at least $`3`$ if $`n`$ is odd, and at least $`4`$ on a good line, one with $`\\varepsilon(-1)^ja_j\\lt 0`$, when $`n`$ is even.\n- **The sign of $`\\varepsilon`$.** For odd $`n`$ the count is at least $`3n`$. For even $`n`$ the numbers $`c_j=(-1)^ja_j`$ are nonzero; if at least half of them are positive take $`\\varepsilon\\lt 0`$, otherwise more than half are negative and take $`\\varepsilon\\gt 0`$. Then at least $`n/2`$ lines are good, and $`|Z(p_\\varepsilon,q)|\\ge2n+2\\cdot\\tfrac n2=3n`$.\n\nFor $`n=4`$: $`c_0=\\tfrac12\\cos\\tfrac\\pi{16}\\approx0.490`$, $`c_1=\\tfrac12\\sin\\tfrac\\pi{16}\\approx0.098`$, $`c_2=-c_0`$, $`c_3=-c_1`$. Two of the four are positive, so $`\\varepsilon\\lt 0`$ makes the lines $`j=0,1`$ good, and the count is at least $`2\\cdot4+2\\cdot2=12`$ zeros, the number that Lee and Saez give as the maximal valence achieved so far at $`(4,2)`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 35,
+      "chars": 3191,
+      "text": "Lean proves Theorem 1 in the form \"for every $`n\\ge3`$ there are $`p,q\\in\\mathbb C[X]`$ with $`\\deg p=n`$ and $`\\deg q=2`$ whose zero set $`\\{z:p(z)+\\overline{q(z)}=0\\}`$ is finite and has at least $`3n-2+2\\cdot1`$ points\", with the explicit witnesses $`p_\\varepsilon`$ and $`q`$ above. Every lemma of the note is proved in Lean: the reduction to the $`n`$ lines with the zero set as a disjoint union of line roots, the identity $`b_j^2-4a_j=2`$ and $`a_j\\ne0`$, the root counts on one line for small $`\\varepsilon`$, the count over all lines, and the choice of the sign of $`\\varepsilon`$ by majority. The checks of the definitions are proved as well: Wilmshurst's value is $`3n`$ at $`m=2`$, $`3n-2`$ at $`m=1`$ and $`n^2`$ at $`m=n-1`$; $`Z(z,0)=\\{0\\}`$; no $`p`$ of degree $`1`$ with constant $`q`$ gives a finite zero set with two points; and $`Z(z,-z)`$ is infinite. The axioms are Lean's standard three.\n\nCited from the literature and outside the Lean project: the definition of $`N(n,m)`$, Wilmshurst's conjecture, the family $`\\varepsilon z^n+q+\\overline q`$ with its restriction to the lines, the Descartes bound $`n(m+2)`$ for that family, the problem of choosing $`q`$ deterministically and the bound $`N(n,m)\\ge\\lceil n\\sqrt m\\rceil`$ (Lundberg); the bound form of the conjecture and the conjecture $`N_-\\le m(n-1)`$ for the orientation-reversing zeros, which they show implies $`N_F\\le2m(n-1)+n`$ for $`F=p+\\overline q`$ without singular zeros (Lee, Lerario and Lundberg), and that conjecture in the form $`N(n,m)\\le2m(n-1)+n`$ (Lundberg, Section 4.1); the lower bounds $`3n-2`$ and $`m^2+m+n`$ and the caption of Figure 3, with $`12`$ roots at $`(4,2)`$ and $`15`$ at $`(5,2)`$ for parameters chosen by hand in pictures of two curves (Khavinson, Lee and Saez); the footnote on $`(4,2)`$ (Lee and Saez); the earlier counterexamples for $`m=n-3`$, for $`m=n-2`$ and in certified finite cases (Lee, Lerario and Lundberg; Lee and Saez; Hauenstein, Lerario, Lundberg and Mehta, as Lundberg cites them); the bound $`(4m+1)n-5m`$ for polynomials in $`z`$ and $`\\overline z`$ of bidegree $`(n,m)`$ (Lundberg, Rosen and Zhang); and, from the abstract of Gao and Liu, a condition for exactly $`9`$ zeros of $`z^3+a\\overline z^2+bz+1`$. Wilmshurst's finiteness and $`n^2`$ bound, the sharp case $`m=n-1`$ (Wilmshurst; Bshouty, Hengartner and Suez) and the case $`m=1`$ (Khavinson and Świątek; Geyer's proof of the Crofoot–Sarason conjecture) are cited, not read, as Lundberg reports them. Our reading of the source: we found no proof of the counts of Figure 3 of Khavinson, Lee and Saez in that paper.\n\n[Theorem 1: N(n, 2) ≥ 3n for every n ≥ 3](lean/HarmonicValenceTwo/Main.lean#L23 \"HarmonicValenceTwo.main\") · [The count over the n lines](lean/HarmonicValenceTwo/Lines.lean#L291 \"HarmonicValenceTwo.valence_lower\") · [Real roots on one line for small ε](lean/HarmonicValenceTwo/RealLine.lean#L225 \"HarmonicValenceTwo.line_count\") · [The zero set is the union of the line roots](lean/HarmonicValenceTwo/Lines.lean#L207 \"HarmonicValenceTwo.zeroSet_eq\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-valence-column-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 45,
+      "chars": 227,
+      "text": "The default Lake target is `HarmonicValenceTwo`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Lundberg, Section 1",
+      "target": "https://arxiv.org/abs/2201.00788v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Section 1",
+      "target": "https://arxiv.org/abs/1308.6474v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "arXiv:1508.04439v2",
+      "target": "https://arxiv.org/abs/1508.04439v2",
+      "kind": "arxiv",
+      "line": 17
+    },
+    {
+      "text": "Theorem 1: N(n, 2) ≥ 3n for every n ≥ 3",
+      "target": "lean/HarmonicValenceTwo/Main.lean#L23",
+      "kind": "declaration",
+      "line": 41
+    },
+    {
+      "text": "The count over the n lines",
+      "target": "lean/HarmonicValenceTwo/Lines.lean#L291",
+      "kind": "declaration",
+      "line": 41
+    },
+    {
+      "text": "Real roots on one line for small ε",
+      "target": "lean/HarmonicValenceTwo/RealLine.lean#L225",
+      "kind": "declaration",
+      "line": 41
+    },
+    {
+      "text": "The zero set is the union of the line roots",
+      "target": "lean/HarmonicValenceTwo/Lines.lean#L207",
+      "kind": "declaration",
+      "line": 41
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 43
+    },
+    {
+      "text": "Research note",
+      "target": "harmonic-valence-column-two.pdf",
+      "kind": "pdf",
+      "line": 43
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 43
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 43
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Theorem 1: N(n, 2) ≥ 3n for every n ≥ 3",
+      "path": "lean/HarmonicValenceTwo/Main.lean",
+      "repo_path": "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Main.lean",
+      "line": 23,
+      "symbol": "HarmonicValenceTwo.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The count over the n lines",
+      "path": "lean/HarmonicValenceTwo/Lines.lean",
+      "repo_path": "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Lines.lean",
+      "line": 291,
+      "symbol": "HarmonicValenceTwo.valence_lower",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Real roots on one line for small ε",
+      "path": "lean/HarmonicValenceTwo/RealLine.lean",
+      "repo_path": "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/RealLine.lean",
+      "line": 225,
+      "symbol": "HarmonicValenceTwo.line_count",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The zero set is the union of the line roots",
+      "path": "lean/HarmonicValenceTwo/Lines.lean",
+      "repo_path": "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Lines.lean",
+      "line": 207,
+      "symbol": "HarmonicValenceTwo.zeroSet_eq",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 3,
+      "url": 3
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1308.6474v1",
+        "base": "1308.6474",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2201.00788v2",
+        "base": "2201.00788",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "1508.04439v2",
+        "base": "1508.04439",
+        "version": "v2",
+        "line": 17
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1308.6474v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2201.00788v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/1508.04439v2",
+        "kind": "arxiv",
+        "line": 17
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Lee, Lerario and Lundberg",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2201.00788v2"
+    },
+    {
+      "text": "Section 1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2201.00788v2"
+    },
+    {
+      "text": "Khavinson, Lee and Saez",
+      "kind": "author",
+      "line": 17,
+      "link": "https://arxiv.org/abs/1508.04439v2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case $`m=2`$ of the lower half of Wilmshurst's conjecture on the maximum valence of harmonic polynomials, in the form stated by Lundberg: for every $`n\\ge3`$ there are complex polynomials $`p`$ of degree $`n`$ and $`q`$ of degree $`2`$ such that the zero set of $`p+\\overline q`$ is finite and has at least $`3n`$ points, so $`N(n,2)\\ge3n`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "Lundberg defines the maximum valence $`N(n,m)`$ and quotes Wilmshurst's conjecture $`N(n,m)=3n-2+m(m-1)`$ [Lundberg, Section 1](https://arxiv.org/abs/2201.00788v2), and Lee, Lerario and Lundberg write it as the bound $`N\\le3n-2+m(m-1)`$ [Section 1](https://arxiv.org/abs/1308.6474v1); Wilmshurst's own paper is known to us through these statements and was not read.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "At $`n=3`$ the value is $`3n=9=n^2`$, the case $`m=n-1`$ of the conjecture, whose value $`n^2`$ is attained by Wilmshurst's examples, so the case $`n=3`$ is known.",
+      "line": 17,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature and outside the Lean project: the definition of $`N(n,m)`$, Wilmshurst's conjecture, the family $`\\varepsilon z^n+q+\\overline q`$ with its restriction to the lines, the Descartes bound $`n(m+2)`$ for that family, the problem of choosing $`q`$ deterministically and the bound $`N(n,m)\\ge\\lceil n\\sqrt m\\rceil`$ (Lundberg); the bound form of the conjecture and the conjecture $`N_-\\le m(n-1)`$ for the orientation-reversing zeros, which they show implies $`N_F\\le2m(n-1)+n`$ for $`F=p+\\overline q`$ without singular zeros (Lee, Lerario and Lundberg), and that conjecture in the form $`N(n,m)\\le2m(n-1)+n`$ (Lundberg, Section 4.1); the lower bounds $`3n-2`$ and $`m^2+m+n`$ and the caption of Figure 3, with $`12`$ roots at $`(4,2)`$ and $`15`$ at $`(5,2)`$ for parameters chosen by hand in pictures of two curves (Khavinson, Lee and Saez); the footnote on $`(4,2)`$ (Lee and Saez); the earlier counterexamples for $`m=n-3`$, for $`m=n-2`$ and in certified finite cases (Lee, Lerario and Lundberg; Lee and Saez; Hauenstein, Lerario, Lundberg and Mehta, as Lundberg cites them); the bound $`(4m+1)n-5m`$ for polynomials in $`z`$ and $`\\overline z`$ of bidegree $`(n,m)`$ (Lundberg, Rosen and Zhang); and, from the abstract of Gao and Liu, a condition for exactly $`9`$ zeros of $`z^3+a\\overline z^2+bz+1`$.",
+      "line": 39,
+      "triggers": [
+        "conjecture",
+        "counterexample",
+        "outside Lean",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Wilmshurst's finiteness and $`n^2`$ bound, the sharp case $`m=n-1`$ (Wilmshurst; Bshouty, Hengartner and Suez) and the case $`m=1`$ (Khavinson and Świątek; Geyer's proof of the Crofoot–Sarason conjecture) are cited, not read, as Lundberg reports them.",
+      "line": 39,
+      "triggers": [
+        "conjecture",
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from the literature and outside the Lean project: the definition of $`N(n,m)`$, Wilmshurst's conjecture, the family $`\\varepsilon z^n+q+\\overline q`$ with its restriction to the lines, the Descartes bound $`n(m+2)`$ for that family, the problem of choosing $`q`$ deterministically and the bound $`N(n,m)\\ge\\lceil n\\sqrt m\\rceil`$ (Lundberg); the bound form of the conjecture and the conjecture $`N_-\\le m(n-1)`$ for the orientation-reversing zeros, which they show implies $`N_F\\le2m(n-1)+n`$ for $`F=p+\\overline q`$ without singular zeros (Lee, Lerario and Lundberg), and that conjecture in the form $`N(n,m)\\le2m(n-1)+n`$ (Lundberg, Section 4.1); the lower bounds $`3n-2`$ and $`m^2+m+n`$ and the caption of Figure 3, with $`12`$ roots at $`(4,2)`$ and $`15`$ at $`(5,2)`$ for parameters chosen by hand in pictures of two curves (Khavinson, Lee and Saez); the footnote on $`(4,2)`$ (Lee and Saez); the earlier counterexamples for $`m=n-3`$, for $`m=n-2`$ and in certified finite cases (Lee, Lerario and Lundberg; Lee and Saez; Hauenstein, Lerario, Lundberg and Mehta, as Lundberg cites them); the bound $`(4m+1)n-5m`$ for polynomials in $`z`$ and $`\\overline z`$ of bidegree $`(n,m)`$ (Lundberg, Rosen and Zhang); and, from the abstract of Gao and Liu, a condition for exactly $`9`$ zeros of $`z^3+a\\overline z^2+bz+1`$.",
+      "line": 39
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/harmonic-valence-column-two/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/harmonic-valence-column-two/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/harmonic-valence-column-two/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/harmonic-valence-column-two/lean/lakefile.toml",
+        "format": "toml",
+        "package": "HarmonicValenceTwo",
+        "default_targets": [
+          "HarmonicValenceTwo"
+        ],
+        "lean_libs": [
+          "HarmonicValenceTwo"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "HarmonicValenceTwo"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 6,
+    "lean_lines": 826,
+    "lean_bytes": 38157,
+    "statement_files": 4,
+    "statement_file_paths": [
+      "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Lines.lean",
+      "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Main.lean",
+      "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/RealLine.lean",
+      "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 8891,
+    "link_count": 3,
+    "links": [
+      "https://arxiv.org/abs/1508.04439v2",
+      "https://arxiv.org/abs/2201.00788v2",
+      "https://arxiv.org/abs/1308.6474v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "HarmonicValenceTwo.main",
+        "description": "Theorem 1: N(n, 2) ≥ 3n for every n ≥ 3",
+        "path": "lean/HarmonicValenceTwo/Main.lean#L23",
+        "repo_path": "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Main.lean",
+        "line": 23,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicValenceTwo.valence_lower",
+        "description": "The count over the n lines",
+        "path": "lean/HarmonicValenceTwo/Lines.lean#L291",
+        "repo_path": "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Lines.lean",
+        "line": 291,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicValenceTwo.line_count",
+        "description": "Real roots on one line for small ε",
+        "path": "lean/HarmonicValenceTwo/RealLine.lean#L225",
+        "repo_path": "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/RealLine.lean",
+        "line": 225,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicValenceTwo.zeroSet_eq",
+        "description": "The zero set is the union of the line roots",
+        "path": "lean/HarmonicValenceTwo/Lines.lean#L207",
+        "repo_path": "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Lines.lean",
+        "line": 207,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/harmonic-valence-column-two/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does $`N(n,2)\\le5n-4`$ hold for every $`n\\ge4`$?"
+    ],
+    "open_sources": [
+      "problems/harmonic-valence-column-two/harmonic-valence-column-two.pdf#page=3"
+    ],
+    "question_source": "problems/harmonic-valence-column-two/README.md",
+    "idea_source": "problems/harmonic-valence-column-two/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "harmonic-valence-column-two",
+        "b": "harmonic-valence-quadratic-pencils",
+        "other": "harmonic-valence-quadratic-pencils",
+        "reason": "Wilmshurst’s conjecture with a quadratic conjugate polynomial",
+        "url": "https://arxiv.org/abs/2201.00788"
+      },
+      {
+        "a": "harmonic-valence-column-two",
+        "b": "wilmshurst-column-two-excess",
+        "other": "wilmshurst-column-two-excess",
+        "reason": "Wilmshurst’s conjecture with a quadratic conjugate polynomial",
+        "url": "https://arxiv.org/abs/2201.00788"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "id": "big-match-two-horizons",
+  "title": "A common clock policy for two horizons in the Big Match",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "The optimal common clock policy for two Big Match horizons has iterated limiting loss $`(3-\\sqrt5)/2`$ when the longer horizon tends to infinity first. For horizons one and $`M`$, the exact common guarantee is $`-(M-1)/(3M+1)`$ even among full-history policies, and a clock policy attains it.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/big-match-two-horizons/",
+  "paths": {
+    "readme": "problems/big-match-two-horizons/README.md",
+    "research_pdf": "problems/big-match-two-horizons/big-match-two-horizons.pdf",
+    "guide_pdf": "problems/big-match-two-horizons/GUIDE.pdf",
+    "lean_dir": "problems/big-match-two-horizons/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/big-match-two-horizons/README.md",
+      "exists": true,
+      "bytes": 3336,
+      "sha256": "10723fa73c2fffcdf19ccec89c5084c9441b28ce4572692adcc3e108a5a3b4e8",
+      "git_blob_sha": "b44fec5a3627e7ea12f7a0508637f1430a80de77"
+    },
+    "research_pdf": {
+      "path": "problems/big-match-two-horizons/big-match-two-horizons.pdf",
+      "exists": true,
+      "bytes": 224860,
+      "sha256": "c1548125a1fe27499cca1a205d33b1cb07f043dde6f94fd31aea477b335906a3",
+      "git_blob_sha": "a915b946db9f49770375744d531772502ca44eac"
+    },
+    "guide_pdf": {
+      "path": "problems/big-match-two-horizons/GUIDE.pdf",
+      "exists": true,
+      "bytes": 110078,
+      "sha256": "54353a62bfc1408d0df6e644149c11c9c6d80a30d41ac981ec697652a2fa2d57",
+      "git_blob_sha": "51e918a4057f9a20dfd622acbf780e6cfb555944"
+    },
+    "lean_dir": {
+      "path": "problems/big-match-two-horizons/lean",
+      "exists": true,
+      "entries": 11
+    }
+  },
+  "readme_text": "# A common clock policy for two horizons in the Big Match\n\nIn the signed Big Match, a player may stop once and freeze the payoff. A clock policy can condition its stopping decision on the round and on play still being active. Inspired by the recall question in Hansen, Ibsen-Jensen and Neyman’s *The Big Match with a Clock and a Bit of Memory* (Mathematics of Operations Research, 2023, §5.2), the note asks what one policy can guarantee at two evaluation horizons. [Source paper](https://pure.au.dk/ws/files/421718402/The_Big_Match_with_a_Clock_and_a_Bit_of_Memory.pdf).\n\nFor $`1\\le n\\le m`$, write $`V_{n,m}`$ for the least worst-case average-payoff loss that one clock policy can guarantee at both horizons. The exact fixed-horizon loss profile at prescribed stopping mass gives\n\n```math\n\\lim_{n\\to\\infty}\\lim_{m\\to\\infty}V_{n,m}=\\frac{3-\\sqrt5}{2}.\n```\n\nFor horizons $`1`$ and $`M\\ge1`$, the optimal common guaranteed average payoff is $`-(M-1)/(3M+1)`$ even when the player can use the full history. One clock policy attains this value.\n\n## Proof outline\n\n1. Against a fixed clock policy, a pure opponent specifies a word of signs along the unabsorbed path. An unconditional stopping mass $`p_i`$ at round $`i`$ multiplies that sign’s contribution to later absorbed payoffs. Summing over stopping times makes expected total payoff linear in the signs. The opponent minimizes it by opposing each coefficient, so the worst loss is the sum of the absolute coefficients divided by the horizon.\n2. Fix the total stopping mass $`q`$ through horizon $`n`$ and let $`F_n(q)`$ be the least possible loss. Place equal masses $`1/(n+1)`$ in successive early rounds, then a residual mass in one round. A weighted sum of the payoff coefficients supplies a matching lower bound on each linear segment of $`F_n`$. Extending a fixed prefix with equal later masses cancels the remaining coefficients at horizon $`m`$. This gives $`|V_{n,m}-B_n|\\le 2n/m`$ for $`B_n=\\min_{0\\le q\\le1}\\max\\{F_n(q),q\\}`$.\n3. The limiting comparison is between $`(1-q)^2`$ and $`q`$. Their intersection in $`[0,1]`$ gives the stated constant, with $`|B_n-(3-\\sqrt5)/2|\\le2/(n+1)`$. The full-history theorem for horizons $`1,M`$ separately bounds what any first-round hazard can guarantee and constructs a clock policy attaining the bound.\n\n## Formal scope\n\nLean checks the reduction to sign words, the stopping-mass profile, both limits, attainment and the full-history value. The source’s countdown policy supplies the fixed-horizon starting point. The two-horizon result permits the opposing player to best-respond at each horizon and the common policy to depend on the pair. The original growing-suffix recall question concerns a different class of policies.\n\n[Optimal guarantee over full-history policies in Lean](lean/BigMatchHorizons/History.lean#L202) · [Finite two-horizon error bound](lean/BigMatchHorizons/TwoHorizons.lean#L247) · [Outer limit of the loss](lean/BigMatchHorizons/TwoHorizons.lean#L414)\n\n[Guide](GUIDE.pdf) · [Research note](big-match-two-horizons.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3322,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A common clock policy for two horizons in the Big Match",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Proof outline",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 27
+    }
+  ],
+  "sections": {
+    "A common clock policy for two horizons in the Big Match": {
+      "level": 1,
+      "line": 1,
+      "chars": 3262,
+      "text": "In the signed Big Match, a player may stop once and freeze the payoff. A clock policy can condition its stopping decision on the round and on play still being active. Inspired by the recall question in Hansen, Ibsen-Jensen and Neyman’s *The Big Match with a Clock and a Bit of Memory* (Mathematics of Operations Research, 2023, §5.2), the note asks what one policy can guarantee at two evaluation horizons. [Source paper](https://pure.au.dk/ws/files/421718402/The_Big_Match_with_a_Clock_and_a_Bit_of_Memory.pdf).\n\nFor $`1\\le n\\le m`$, write $`V_{n,m}`$ for the least worst-case average-payoff loss that one clock policy can guarantee at both horizons. The exact fixed-horizon loss profile at prescribed stopping mass gives\n\n```math\n\\lim_{n\\to\\infty}\\lim_{m\\to\\infty}V_{n,m}=\\frac{3-\\sqrt5}{2}.\n```\n\nFor horizons $`1`$ and $`M\\ge1`$, the optimal common guaranteed average payoff is $`-(M-1)/(3M+1)`$ even when the player can use the full history. One clock policy attains this value.\n\n## Proof outline\n\n1. Against a fixed clock policy, a pure opponent specifies a word of signs along the unabsorbed path. An unconditional stopping mass $`p_i`$ at round $`i`$ multiplies that sign’s contribution to later absorbed payoffs. Summing over stopping times makes expected total payoff linear in the signs. The opponent minimizes it by opposing each coefficient, so the worst loss is the sum of the absolute coefficients divided by the horizon.\n2. Fix the total stopping mass $`q`$ through horizon $`n`$ and let $`F_n(q)`$ be the least possible loss. Place equal masses $`1/(n+1)`$ in successive early rounds, then a residual mass in one round. A weighted sum of the payoff coefficients supplies a matching lower bound on each linear segment of $`F_n`$. Extending a fixed prefix with equal later masses cancels the remaining coefficients at horizon $`m`$. This gives $`|V_{n,m}-B_n|\\le 2n/m`$ for $`B_n=\\min_{0\\le q\\le1}\\max\\{F_n(q),q\\}`$.\n3. The limiting comparison is between $`(1-q)^2`$ and $`q`$. Their intersection in $`[0,1]`$ gives the stated constant, with $`|B_n-(3-\\sqrt5)/2|\\le2/(n+1)`$. The full-history theorem for horizons $`1,M`$ separately bounds what any first-round hazard can guarantee and constructs a clock policy attaining the bound.\n\n## Formal scope\n\nLean checks the reduction to sign words, the stopping-mass profile, both limits, attainment and the full-history value. The source’s countdown policy supplies the fixed-horizon starting point. The two-horizon result permits the opposing player to best-respond at each horizon and the common policy to depend on the pair. The original growing-suffix recall question concerns a different class of policies.\n\n[Optimal guarantee over full-history policies in Lean](lean/BigMatchHorizons/History.lean#L202) · [Finite two-horizon error bound](lean/BigMatchHorizons/TwoHorizons.lean#L247) · [Outer limit of the loss](lean/BigMatchHorizons/TwoHorizons.lean#L414)\n\n[Guide](GUIDE.pdf) · [Research note](big-match-two-horizons.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Proof outline": {
+      "level": 2,
+      "line": 13,
+      "chars": 1244,
+      "text": "1. Against a fixed clock policy, a pure opponent specifies a word of signs along the unabsorbed path. An unconditional stopping mass $`p_i`$ at round $`i`$ multiplies that sign’s contribution to later absorbed payoffs. Summing over stopping times makes expected total payoff linear in the signs. The opponent minimizes it by opposing each coefficient, so the worst loss is the sum of the absolute coefficients divided by the horizon.\n2. Fix the total stopping mass $`q`$ through horizon $`n`$ and let $`F_n(q)`$ be the least possible loss. Place equal masses $`1/(n+1)`$ in successive early rounds, then a residual mass in one round. A weighted sum of the payoff coefficients supplies a matching lower bound on each linear segment of $`F_n`$. Extending a fixed prefix with equal later masses cancels the remaining coefficients at horizon $`m`$. This gives $`|V_{n,m}-B_n|\\le 2n/m`$ for $`B_n=\\min_{0\\le q\\le1}\\max\\{F_n(q),q\\}`$.\n3. The limiting comparison is between $`(1-q)^2`$ and $`q`$. Their intersection in $`[0,1]`$ gives the stated constant, with $`|B_n-(3-\\sqrt5)/2|\\le2/(n+1)`$. The full-history theorem for horizons $`1,M`$ separately bounds what any first-round hazard can guarantee and constructs a clock policy attaining the bound."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 19,
+      "chars": 784,
+      "text": "Lean checks the reduction to sign words, the stopping-mass profile, both limits, attainment and the full-history value. The source’s countdown policy supplies the fixed-horizon starting point. The two-horizon result permits the opposing player to best-respond at each horizon and the common policy to depend on the pair. The original growing-suffix recall question concerns a different class of policies.\n\n[Optimal guarantee over full-history policies in Lean](lean/BigMatchHorizons/History.lean#L202) · [Finite two-horizon error bound](lean/BigMatchHorizons/TwoHorizons.lean#L247) · [Outer limit of the loss](lean/BigMatchHorizons/TwoHorizons.lean#L414)\n\n[Guide](GUIDE.pdf) · [Research note](big-match-two-horizons.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 27,
+      "chars": 191,
+      "text": "With Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://pure.au.dk/ws/files/421718402/The_Big_Match_with_a_Clock_and_a_Bit_of_Memory.pdf",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Optimal guarantee over full-history policies in Lean",
+      "target": "lean/BigMatchHorizons/History.lean#L202",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Finite two-horizon error bound",
+      "target": "lean/BigMatchHorizons/TwoHorizons.lean#L247",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Outer limit of the loss",
+      "target": "lean/BigMatchHorizons/TwoHorizons.lean#L414",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Research note",
+      "target": "big-match-two-horizons.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 25
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Optimal guarantee over full-history policies in Lean",
+      "path": "lean/BigMatchHorizons/History.lean",
+      "repo_path": "problems/big-match-two-horizons/lean/BigMatchHorizons/History.lean",
+      "line": 202,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Finite two-horizon error bound",
+      "path": "lean/BigMatchHorizons/TwoHorizons.lean",
+      "repo_path": "problems/big-match-two-horizons/lean/BigMatchHorizons/TwoHorizons.lean",
+      "line": 247,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Outer limit of the loss",
+      "path": "lean/BigMatchHorizons/TwoHorizons.lean",
+      "repo_path": "problems/big-match-two-horizons/lean/BigMatchHorizons/TwoHorizons.lean",
+      "line": 414,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://pure.au.dk/ws/files/421718402/The_Big_Match_with_a_Clock_and_a_Bit_of_Memory.pdf",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Ibsen-Jensen and Neyman",
+      "kind": "author",
+      "line": 3,
+      "link": "https://pure.au.dk/ws/files/421718402/The_Big_Match_with_a_Clock_and_a_Bit_of_Memory.pdf"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "The full-history theorem for horizons $`1,M`$ separately bounds what any first-round hazard can guarantee and constructs a clock policy attaining the bound.",
+      "line": 17,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/big-match-two-horizons/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/big-match-two-horizons/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/big-match-two-horizons/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/big-match-two-horizons/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BigMatchHorizons",
+        "default_targets": [
+          "BigMatchHorizons"
+        ],
+        "lean_libs": [
+          "BigMatchHorizons"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BigMatchHorizons"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 7,
+    "lean_lines": 1462,
+    "lean_bytes": 60895,
+    "statement_files": 6,
+    "statement_file_paths": [
+      "problems/big-match-two-horizons/lean/BigMatchHorizons/Attainment.lean",
+      "problems/big-match-two-horizons/lean/BigMatchHorizons/History.lean",
+      "problems/big-match-two-horizons/lean/BigMatchHorizons/Model.lean",
+      "problems/big-match-two-horizons/lean/BigMatchHorizons/Opponents.lean",
+      "problems/big-match-two-horizons/lean/BigMatchHorizons/Profile.lean",
+      "problems/big-match-two-horizons/lean/BigMatchHorizons/TwoHorizons.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3374,
+    "link_count": 1,
+    "links": [
+      "https://pure.au.dk/ws/files/421718402/The_Big_Match_with_a_Clock_and_a_Bit_of_Memory.pdf"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BigMatchHorizons.exact_two_horizon_history",
+        "description": "Optimal guarantee over full-history policies",
+        "path": "lean/BigMatchHorizons/History.lean#L202",
+        "repo_path": "problems/big-match-two-horizons/lean/BigMatchHorizons/History.lean",
+        "line": 202,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BigMatchHorizons.sharedLoss_limit_bound",
+        "description": "Finite two-horizon error bound",
+        "path": "lean/BigMatchHorizons/TwoHorizons.lean#L247",
+        "repo_path": "problems/big-match-two-horizons/lean/BigMatchHorizons/TwoHorizons.lean",
+        "line": 247,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BigMatchHorizons.prefixLimit_tendsto_golden",
+        "description": "Outer limit of the loss",
+        "path": "lean/BigMatchHorizons/TwoHorizons.lean#L414",
+        "repo_path": "problems/big-match-two-horizons/lean/BigMatchHorizons/TwoHorizons.lean",
+        "line": 414,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/big-match-two-horizons/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/big-match-two-horizons/README.md",
+    "idea_source": "problems/big-match-two-horizons/README.md#proof-outline",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

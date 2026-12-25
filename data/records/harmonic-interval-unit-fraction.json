@@ -1,0 +1,481 @@
+{
+  "id": "harmonic-interval-unit-fraction",
+  "title": "Intervals whose harmonic sum and a unit fraction add up to one",
+  "field_index": 7,
+  "field": "Number theory and additive combinatorics",
+  "summary": "For harmonic intervals whose sum plus one reciprocal equals one, a bound on $`\\gcd(2a-1,2b+1)`$ gives finiteness. Without the gcd restriction, the number with $`b\\le X`$ is $`O(\\sqrt{\\log X/\\log\\log X})`$.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/harmonic-interval-unit-fraction/",
+  "paths": {
+    "readme": "problems/harmonic-interval-unit-fraction/README.md",
+    "research_pdf": "problems/harmonic-interval-unit-fraction/harmonic-interval-unit-fraction.pdf",
+    "guide_pdf": "problems/harmonic-interval-unit-fraction/GUIDE.pdf",
+    "lean_dir": "problems/harmonic-interval-unit-fraction/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/harmonic-interval-unit-fraction/README.md",
+      "exists": true,
+      "bytes": 5066,
+      "sha256": "65b2b43499619388447bc9f53b2e1ccf52ebf81d6d88cc4e51494766f0a51bdc",
+      "git_blob_sha": "68f943b450436fa25d03502800363fae37132725"
+    },
+    "research_pdf": {
+      "path": "problems/harmonic-interval-unit-fraction/harmonic-interval-unit-fraction.pdf",
+      "exists": true,
+      "bytes": 343179,
+      "sha256": "b51bd13a6bb136206920b458396ffe775ac870db85fee68b990961413d8c387a",
+      "git_blob_sha": "4e8f12766c8de47e1b62bede3741b0893d104245"
+    },
+    "guide_pdf": {
+      "path": "problems/harmonic-interval-unit-fraction/GUIDE.pdf",
+      "exists": true,
+      "bytes": 89092,
+      "sha256": "c1bca16f5e5e98223eaf2a90a6f04a955b553b1ee67d5ad28b2ab1e922ddc532",
+      "git_blob_sha": "7d245e02610e352f85fe23ef9ae1f86ae185a761"
+    },
+    "lean_dir": {
+      "path": "problems/harmonic-interval-unit-fraction/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# Intervals whose harmonic sum and a unit fraction add up to one\n\nWe prove a precise form, stated by us, of the value-one case of a finiteness question of Erdős and Graham: among the intervals $`[a,b]`$ of positive integers with $`1/a+\\dots+1/b+1/k=1`$ for some integer $`k\\ge1`$, only finitely many have $`\\gcd(2a-1,2b+1)\\le G`$, for every $`G`$, and the number of all of them with $`b\\le X`$ is $`O\\bigl(\\sqrt{\\log X/\\log\\log X}\\bigr)`$. The problem comes from a list of open problems drawn from the research literature. Erdős and Graham (1980, p. 34) wrote that they could not even show that $`\\sum_{m=a}^b 1/m+1/n`$ is an integer only finitely often; this is the case of [Erdős Problem 288](https://www.erdosproblems.com/288) in which one interval has a single element. The bound on the greatest common divisor and the counting form are ours; whether there are finitely many such intervals in all is the next question, and the theorems do not decide it.\n\n## Result\n\nLet $`\\mathcal S`$ be the set of pairs $`(a,b)`$ with $`1\\le a\\le b`$ such that\n\n```math\n\\sum_{m=a}^{b}\\frac1m+\\frac1k=1\\qquad\\text{for some integer }k\\ge1 .\n```\n\nFor example $`(3,6)\\in\\mathcal S`$ with $`k=20`$.\n\n**Theorem 1.** For every $`G`$ there are only finitely many $`(a,b)\\in\\mathcal S`$ with $`\\gcd(2a-1,2b+1)\\le G`$.\n\n**Theorem 2.** There is a constant $`C`$ such that for every integer $`X\\ge3`$ the number of $`(a,b)\\in\\mathcal S`$ with $`b\\le X`$ is at most $`C\\sqrt{\\log X/\\log\\log X}`$.\n\nThe quantities behind both theorems are\n\n```math\nM=a+b,\\quad N=b-a+1,\\quad p=2b+1,\\quad q=2a-1,\\quad z=\\coth\\tfrac12=\\frac{e+1}{e-1},\\quad \\varepsilon(a,b)=N(Nz-M),\n```\n\nwith $`(e-1)\\,\\varepsilon(a,b)=N(p-qe)`$ and $`d=\\gcd(M,N)=\\gcd(p,q)`$.\n\n## Why the greatest common divisor controls the solutions\n\n- **The continued fraction of $`\\coth\\frac12`$.** Its partial quotients are $`2,6,10,14,\\dots`$, that is $`4n+2`$; the integrals $`I_n=\\frac1{n!}\\int_0^1(x(1-x))^ne^x\\,dx`$ satisfy $`I_{n-1}=(4n+2)I_n+I_{n+1}`$. Hence the convergent $`r`$ of index $`n`$ has $`4^nn!\\le\\mathop{\\mathrm{den}}\\nolimits (r)`$ and $`1/(4n+8)\\le\\mathop{\\mathrm{den}}\\nolimits (r)^2|z-r|\\le1/(4n+6)`$, and by Legendre's theorem only convergents come closer than $`1/(2\\mathop{\\mathrm{den}}\\nolimits (r)^2)`$.\n- **$`k`$ is huge.** A prime $`P\\le N`$ with $`P\\gt c\\cdot c!`$ and $`b\\lt (c+1)P`$ divides $`k`$, because the multiples of $`P`$ in the interval leave a $`P`$-adic unit over $`P`$ that only $`1/k`$ can cancel. Bertrand primes then give, for $`a`$ beyond an explicit constant, $`N\\lt 2k`$, $`2a\\le b\\le4a`$ and $`b^3\\lt 512k`$.\n- **The error tends to $`\\frac16\\sinh1`$.** Comparing the harmonic sum with $`\\log(p/q)`$ shows that $`p/q`$ is very close to $`e`$, and then $`\\frac1{64}\\le\\varepsilon(a,b)\\lt \\frac12`$ and $`|\\varepsilon(a,b)-\\frac16\\sinh1|\\le4000/a`$.\n- **The error is $`d^2`$ times the quality of a convergent.** With $`r=M/N`$ one has $`\\varepsilon(a,b)=d^2\\mathop{\\mathrm{den}}\\nolimits (r)^2|z-r|`$. If $`d\\le G`$, the quality lies between $`1/(64G^2)`$ and $`\\frac12`$, so $`r`$ is a convergent of bounded index and the solution is bounded: Theorem 1. In general $`(4n+6)\\varepsilon\\le d^2\\le(4n+8)\\varepsilon`$, two large solutions with the same $`d`$ coincide, and $`n!\\le X`$ leaves $`O(\\sqrt n)`$ values of $`d`$: Theorem 2.\n\nFor the convergent $`132/61`$ of $`z`$ (index $`n=2`$) the quality $`61^2\\,|z-132/61|`$ is about $`0.0707`$, inside $`[1/16,1/14]`$; a large solution attached to it would need $`d^2`$ between $`14\\varepsilon`$ and $`16\\varepsilon`$ with $`\\varepsilon`$ near $`\\frac16\\sinh1\\approx0.196`$.\n\n## Formal verification\n\nLean proves both theorems as stated, with the sum over the interval taken in the rationals and $`X`$ an integer, and all the lemmas: the continued fraction of $`\\coth\\frac12`$, the quality bounds, the divisibility of $`k`$, the size bounds, the error bounds with explicit constants, and the counting argument. It also checks the pair $`(3,6)`$. The quotations of Erdős and Graham and of the problem page, Lemma 1 and Theorem 1 of Lim and Steinerberger, and the lower bound claimed in the first version of their paper are cited and lie outside Lean, as does our reading that its argument treats the case of greatest common divisor one.\n\n[Finiteness for a bounded greatest common divisor](lean/HarmonicInterval/Main.lean#L90 \"HarmonicInterval.main\") · [The counting bound](lean/HarmonicInterval/Extras.lean#L249 \"HarmonicInterval.count_main\") · [Quality of the convergents of coth(1/2)](lean/HarmonicInterval/Sharp.lean#L304 \"HarmonicInterval.quality_bounds\") · [Bounds on the error](lean/HarmonicInterval/Asymptotic.lean#L349 \"HarmonicInterval.err_bounds\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-interval-unit-fraction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `HarmonicInterval`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 5056,
+  "readme_lines": 52,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Intervals whose harmonic sum and a unit fraction add up to one",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Why the greatest common divisor controls the solutions",
+      "line": 27
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 36
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 44
+    }
+  ],
+  "sections": {
+    "Intervals whose harmonic sum and a unit fraction add up to one": {
+      "level": 1,
+      "line": 1,
+      "chars": 4989,
+      "text": "We prove a precise form, stated by us, of the value-one case of a finiteness question of Erdős and Graham: among the intervals $`[a,b]`$ of positive integers with $`1/a+\\dots+1/b+1/k=1`$ for some integer $`k\\ge1`$, only finitely many have $`\\gcd(2a-1,2b+1)\\le G`$, for every $`G`$, and the number of all of them with $`b\\le X`$ is $`O\\bigl(\\sqrt{\\log X/\\log\\log X}\\bigr)`$. The problem comes from a list of open problems drawn from the research literature. Erdős and Graham (1980, p. 34) wrote that they could not even show that $`\\sum_{m=a}^b 1/m+1/n`$ is an integer only finitely often; this is the case of [Erdős Problem 288](https://www.erdosproblems.com/288) in which one interval has a single element. The bound on the greatest common divisor and the counting form are ours; whether there are finitely many such intervals in all is the next question, and the theorems do not decide it.\n\n## Result\n\nLet $`\\mathcal S`$ be the set of pairs $`(a,b)`$ with $`1\\le a\\le b`$ such that\n\n```math\n\\sum_{m=a}^{b}\\frac1m+\\frac1k=1\\qquad\\text{for some integer }k\\ge1 .\n```\n\nFor example $`(3,6)\\in\\mathcal S`$ with $`k=20`$.\n\n**Theorem 1.** For every $`G`$ there are only finitely many $`(a,b)\\in\\mathcal S`$ with $`\\gcd(2a-1,2b+1)\\le G`$.\n\n**Theorem 2.** There is a constant $`C`$ such that for every integer $`X\\ge3`$ the number of $`(a,b)\\in\\mathcal S`$ with $`b\\le X`$ is at most $`C\\sqrt{\\log X/\\log\\log X}`$.\n\nThe quantities behind both theorems are\n\n```math\nM=a+b,\\quad N=b-a+1,\\quad p=2b+1,\\quad q=2a-1,\\quad z=\\coth\\tfrac12=\\frac{e+1}{e-1},\\quad \\varepsilon(a,b)=N(Nz-M),\n```\n\nwith $`(e-1)\\,\\varepsilon(a,b)=N(p-qe)`$ and $`d=\\gcd(M,N)=\\gcd(p,q)`$.\n\n## Why the greatest common divisor controls the solutions\n\n- **The continued fraction of $`\\coth\\frac12`$.** Its partial quotients are $`2,6,10,14,\\dots`$, that is $`4n+2`$; the integrals $`I_n=\\frac1{n!}\\int_0^1(x(1-x))^ne^x\\,dx`$ satisfy $`I_{n-1}=(4n+2)I_n+I_{n+1}`$. Hence the convergent $`r`$ of index $`n`$ has $`4^nn!\\le\\mathop{\\mathrm{den}}\\nolimits (r)`$ and $`1/(4n+8)\\le\\mathop{\\mathrm{den}}\\nolimits (r)^2|z-r|\\le1/(4n+6)`$, and by Legendre's theorem only convergents come closer than $`1/(2\\mathop{\\mathrm{den}}\\nolimits (r)^2)`$.\n- **$`k`$ is huge.** A prime $`P\\le N`$ with $`P\\gt c\\cdot c!`$ and $`b\\lt (c+1)P`$ divides $`k`$, because the multiples of $`P`$ in the interval leave a $`P`$-adic unit over $`P`$ that only $`1/k`$ can cancel. Bertrand primes then give, for $`a`$ beyond an explicit constant, $`N\\lt 2k`$, $`2a\\le b\\le4a`$ and $`b^3\\lt 512k`$.\n- **The error tends to $`\\frac16\\sinh1`$.** Comparing the harmonic sum with $`\\log(p/q)`$ shows that $`p/q`$ is very close to $`e`$, and then $`\\frac1{64}\\le\\varepsilon(a,b)\\lt \\frac12`$ and $`|\\varepsilon(a,b)-\\frac16\\sinh1|\\le4000/a`$.\n- **The error is $`d^2`$ times the quality of a convergent.** With $`r=M/N`$ one has $`\\varepsilon(a,b)=d^2\\mathop{\\mathrm{den}}\\nolimits (r)^2|z-r|`$. If $`d\\le G`$, the quality lies between $`1/(64G^2)`$ and $`\\frac12`$, so $`r`$ is a convergent of bounded index and the solution is bounded: Theorem 1. In general $`(4n+6)\\varepsilon\\le d^2\\le(4n+8)\\varepsilon`$, two large solutions with the same $`d`$ coincide, and $`n!\\le X`$ leaves $`O(\\sqrt n)`$ values of $`d`$: Theorem 2.\n\nFor the convergent $`132/61`$ of $`z`$ (index $`n=2`$) the quality $`61^2\\,|z-132/61|`$ is about $`0.0707`$, inside $`[1/16,1/14]`$; a large solution attached to it would need $`d^2`$ between $`14\\varepsilon`$ and $`16\\varepsilon`$ with $`\\varepsilon`$ near $`\\frac16\\sinh1\\approx0.196`$.\n\n## Formal verification\n\nLean proves both theorems as stated, with the sum over the interval taken in the rationals and $`X`$ an integer, and all the lemmas: the continued fraction of $`\\coth\\frac12`$, the quality bounds, the divisibility of $`k`$, the size bounds, the error bounds with explicit constants, and the counting argument. It also checks the pair $`(3,6)`$. The quotations of Erdős and Graham and of the problem page, Lemma 1 and Theorem 1 of Lim and Steinerberger, and the lower bound claimed in the first version of their paper are cited and lie outside Lean, as does our reading that its argument treats the case of greatest common divisor one.\n\n[Finiteness for a bounded greatest common divisor](lean/HarmonicInterval/Main.lean#L90 \"HarmonicInterval.main\") · [The counting bound](lean/HarmonicInterval/Extras.lean#L249 \"HarmonicInterval.count_main\") · [Quality of the convergents of coth(1/2)](lean/HarmonicInterval/Sharp.lean#L304 \"HarmonicInterval.quality_bounds\") · [Bounds on the error](lean/HarmonicInterval/Asymptotic.lean#L349 \"HarmonicInterval.err_bounds\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-interval-unit-fraction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `HarmonicInterval`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 745,
+      "text": "Let $`\\mathcal S`$ be the set of pairs $`(a,b)`$ with $`1\\le a\\le b`$ such that\n\n```math\n\\sum_{m=a}^{b}\\frac1m+\\frac1k=1\\qquad\\text{for some integer }k\\ge1 .\n```\n\nFor example $`(3,6)\\in\\mathcal S`$ with $`k=20`$.\n\n**Theorem 1.** For every $`G`$ there are only finitely many $`(a,b)\\in\\mathcal S`$ with $`\\gcd(2a-1,2b+1)\\le G`$.\n\n**Theorem 2.** There is a constant $`C`$ such that for every integer $`X\\ge3`$ the number of $`(a,b)\\in\\mathcal S`$ with $`b\\le X`$ is at most $`C\\sqrt{\\log X/\\log\\log X}`$.\n\nThe quantities behind both theorems are\n\n```math\nM=a+b,\\quad N=b-a+1,\\quad p=2b+1,\\quad q=2a-1,\\quad z=\\coth\\tfrac12=\\frac{e+1}{e-1},\\quad \\varepsilon(a,b)=N(Nz-M),\n```\n\nwith $`(e-1)\\,\\varepsilon(a,b)=N(p-qe)`$ and $`d=\\gcd(M,N)=\\gcd(p,q)`$."
+    },
+    "Why the greatest common divisor controls the solutions": {
+      "level": 2,
+      "line": 27,
+      "chars": 1822,
+      "text": "- **The continued fraction of $`\\coth\\frac12`$.** Its partial quotients are $`2,6,10,14,\\dots`$, that is $`4n+2`$; the integrals $`I_n=\\frac1{n!}\\int_0^1(x(1-x))^ne^x\\,dx`$ satisfy $`I_{n-1}=(4n+2)I_n+I_{n+1}`$. Hence the convergent $`r`$ of index $`n`$ has $`4^nn!\\le\\mathop{\\mathrm{den}}\\nolimits (r)`$ and $`1/(4n+8)\\le\\mathop{\\mathrm{den}}\\nolimits (r)^2|z-r|\\le1/(4n+6)`$, and by Legendre's theorem only convergents come closer than $`1/(2\\mathop{\\mathrm{den}}\\nolimits (r)^2)`$.\n- **$`k`$ is huge.** A prime $`P\\le N`$ with $`P\\gt c\\cdot c!`$ and $`b\\lt (c+1)P`$ divides $`k`$, because the multiples of $`P`$ in the interval leave a $`P`$-adic unit over $`P`$ that only $`1/k`$ can cancel. Bertrand primes then give, for $`a`$ beyond an explicit constant, $`N\\lt 2k`$, $`2a\\le b\\le4a`$ and $`b^3\\lt 512k`$.\n- **The error tends to $`\\frac16\\sinh1`$.** Comparing the harmonic sum with $`\\log(p/q)`$ shows that $`p/q`$ is very close to $`e`$, and then $`\\frac1{64}\\le\\varepsilon(a,b)\\lt \\frac12`$ and $`|\\varepsilon(a,b)-\\frac16\\sinh1|\\le4000/a`$.\n- **The error is $`d^2`$ times the quality of a convergent.** With $`r=M/N`$ one has $`\\varepsilon(a,b)=d^2\\mathop{\\mathrm{den}}\\nolimits (r)^2|z-r|`$. If $`d\\le G`$, the quality lies between $`1/(64G^2)`$ and $`\\frac12`$, so $`r`$ is a convergent of bounded index and the solution is bounded: Theorem 1. In general $`(4n+6)\\varepsilon\\le d^2\\le(4n+8)\\varepsilon`$, two large solutions with the same $`d`$ coincide, and $`n!\\le X`$ leaves $`O(\\sqrt n)`$ values of $`d`$: Theorem 2.\n\nFor the convergent $`132/61`$ of $`z`$ (index $`n=2`$) the quality $`61^2\\,|z-132/61|`$ is about $`0.0707`$, inside $`[1/16,1/14]`$; a large solution attached to it would need $`d^2`$ between $`14\\varepsilon`$ and $`16\\varepsilon`$ with $`\\varepsilon`$ near $`\\frac16\\sinh1\\approx0.196`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 36,
+      "chars": 1194,
+      "text": "Lean proves both theorems as stated, with the sum over the interval taken in the rationals and $`X`$ an integer, and all the lemmas: the continued fraction of $`\\coth\\frac12`$, the quality bounds, the divisibility of $`k`$, the size bounds, the error bounds with explicit constants, and the counting argument. It also checks the pair $`(3,6)`$. The quotations of Erdős and Graham and of the problem page, Lemma 1 and Theorem 1 of Lim and Steinerberger, and the lower bound claimed in the first version of their paper are cited and lie outside Lean, as does our reading that its argument treats the case of greatest common divisor one.\n\n[Finiteness for a bounded greatest common divisor](lean/HarmonicInterval/Main.lean#L90 \"HarmonicInterval.main\") · [The counting bound](lean/HarmonicInterval/Extras.lean#L249 \"HarmonicInterval.count_main\") · [Quality of the convergents of coth(1/2)](lean/HarmonicInterval/Sharp.lean#L304 \"HarmonicInterval.quality_bounds\") · [Bounds on the error](lean/HarmonicInterval/Asymptotic.lean#L349 \"HarmonicInterval.err_bounds\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-interval-unit-fraction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 44,
+      "chars": 225,
+      "text": "The default Lake target is `HarmonicInterval`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Erdős Problem 288",
+      "target": "https://www.erdosproblems.com/288",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Finiteness for a bounded greatest common divisor",
+      "target": "lean/HarmonicInterval/Main.lean#L90",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "The counting bound",
+      "target": "lean/HarmonicInterval/Extras.lean#L249",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Quality of the convergents of coth(1/2)",
+      "target": "lean/HarmonicInterval/Sharp.lean#L304",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Bounds on the error",
+      "target": "lean/HarmonicInterval/Asymptotic.lean#L349",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Research note",
+      "target": "harmonic-interval-unit-fraction.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 42
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 42
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Finiteness for a bounded greatest common divisor",
+      "path": "lean/HarmonicInterval/Main.lean",
+      "repo_path": "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Main.lean",
+      "line": 90,
+      "symbol": "HarmonicInterval.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The counting bound",
+      "path": "lean/HarmonicInterval/Extras.lean",
+      "repo_path": "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Extras.lean",
+      "line": 249,
+      "symbol": "HarmonicInterval.count_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Quality of the convergents of coth(1/2)",
+      "path": "lean/HarmonicInterval/Sharp.lean",
+      "repo_path": "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Sharp.lean",
+      "line": 304,
+      "symbol": "HarmonicInterval.quality_bounds",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Bounds on the error",
+      "path": "lean/HarmonicInterval/Asymptotic.lean",
+      "repo_path": "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Asymptotic.lean",
+      "line": 349,
+      "symbol": "HarmonicInterval.err_bounds",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://www.erdosproblems.com/288",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Erdős and Graham",
+      "kind": "author",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/288"
+    },
+    {
+      "text": "Problem 288",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/288"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of the value-one case of a finiteness question of Erdős and Graham: among the intervals $`[a,b]`$ of positive integers with $`1/a+\\dots+1/b+1/k=1`$ for some integer $`k\\ge1`$, only finitely many have $`\\gcd(2a-1,2b+1)\\le G`$, for every $`G`$, and the number of all of them with $`b\\le X`$ is $`O\\bigl(\\sqrt{\\log X/\\log\\log X}\\bigr)`$.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "The quotations of Erdős and Graham and of the problem page, Lemma 1 and Theorem 1 of Lim and Steinerberger, and the lower bound claimed in the first version of their paper are cited and lie outside Lean, as does our reading that its argument treats the case of greatest common divisor one.",
+      "line": 38,
+      "triggers": [
+        "first",
+        "outside Lean",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The quotations of Erdős and Graham and of the problem page, Lemma 1 and Theorem 1 of Lim and Steinerberger, and the lower bound claimed in the first version of their paper are cited and lie outside Lean, as does our reading that its argument treats the case of greatest common divisor one.",
+      "line": 38
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/harmonic-interval-unit-fraction/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/harmonic-interval-unit-fraction/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/harmonic-interval-unit-fraction/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/harmonic-interval-unit-fraction/lean/lakefile.toml",
+        "format": "toml",
+        "package": "HarmonicInterval",
+        "default_targets": [
+          "HarmonicInterval"
+        ],
+        "lean_libs": [
+          "HarmonicInterval"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "HarmonicInterval"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 1833,
+    "lean_bytes": 77139,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Asymptotic.lean",
+      "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Coth.lean",
+      "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Extras.lean",
+      "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Identities.lean",
+      "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Integrals.lean",
+      "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Main.lean",
+      "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Sanity.lean",
+      "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Sharp.lean",
+      "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Valuation.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5059,
+    "link_count": 1,
+    "links": [
+      "https://www.erdosproblems.com/288"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "HarmonicInterval.main",
+        "description": "Finiteness for a bounded greatest common divisor",
+        "path": "lean/HarmonicInterval/Main.lean#L90",
+        "repo_path": "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Main.lean",
+        "line": 90,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicInterval.count_main",
+        "description": "The counting bound",
+        "path": "lean/HarmonicInterval/Extras.lean#L249",
+        "repo_path": "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Extras.lean",
+        "line": 249,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicInterval.quality_bounds",
+        "description": "Quality of the convergents of coth(1/2)",
+        "path": "lean/HarmonicInterval/Sharp.lean#L304",
+        "repo_path": "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Sharp.lean",
+        "line": 304,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicInterval.err_bounds",
+        "description": "For large a the scaled error of a solution lies between two positive constants, the upper one below 1 / 2.",
+        "path": "lean/HarmonicInterval/Asymptotic.lean#L349",
+        "repo_path": "problems/harmonic-interval-unit-fraction/lean/HarmonicInterval/Asymptotic.lean",
+        "line": 349,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/harmonic-interval-unit-fraction/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Are there only finitely many intervals $`[a,b]`$ of positive integers with $`\\sum_{m=a}^{b}1/m+1/k=1`$ for some positive integer $`k`$?"
+    ],
+    "open_sources": [
+      "problems/harmonic-interval-unit-fraction/harmonic-interval-unit-fraction.pdf#page=1"
+    ],
+    "question_source": "problems/harmonic-interval-unit-fraction/README.md",
+    "idea_source": "problems/harmonic-interval-unit-fraction/README.md#why-the-greatest-common-divisor-controls-the-solutions",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "harmonic-interval-unit-fraction",
+        "b": "harmonic-interval-value-two-count",
+        "other": "harmonic-interval-value-two-count",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-unit-fraction",
+        "b": "harmonic-interval-value-two",
+        "other": "harmonic-interval-value-two",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-second-floor",
+        "b": "harmonic-interval-unit-fraction",
+        "other": "harmonic-interval-second-floor",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-region",
+        "b": "harmonic-interval-unit-fraction",
+        "other": "harmonic-interval-region",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-comparable",
+        "b": "harmonic-interval-unit-fraction",
+        "other": "harmonic-interval-comparable",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-connected",
+        "b": "harmonic-interval-unit-fraction",
+        "other": "harmonic-interval-connected",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

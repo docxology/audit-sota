@@ -1,0 +1,479 @@
+{
+  "id": "ssm-one-family-explicit",
+  "title": "An explicit number of functions for the family of composition tasks",
+  "field_index": 8,
+  "field": "Learning theory and privacy",
+  "summary": "For an explicitly defined number $`K(r)\\le2^{(r+2)^{r+5}}`$ of functions, the composition of $`K(r)`$ functions on $`[r]`$ forces $`(r-1)^2\\le4L^2d^2p`$ on every $`L`$-layer state space model with state dimension $`d`$ and precision $`p`$ that solves it, while some $`L`$-layer model with $`d=2r`$ and one bit solves it. The recursion for $`K`$ follows the elimination of one layer at a time, with every map of $`n`$ labels spelled by exactly $`4n+1`$ moves.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/ssm-one-family-explicit/",
+  "paths": {
+    "readme": "problems/ssm-one-family-explicit/README.md",
+    "research_pdf": "problems/ssm-one-family-explicit/ssm-one-family-explicit.pdf",
+    "guide_pdf": "problems/ssm-one-family-explicit/GUIDE.pdf",
+    "lean_dir": "problems/ssm-one-family-explicit/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/ssm-one-family-explicit/README.md",
+      "exists": true,
+      "bytes": 6392,
+      "sha256": "7c94826cb1e3edf390a555573cb230a2a841ad4db28a5498b5caf3d3c0234010",
+      "git_blob_sha": "f340c8b1c2d4fe3e7b127b3dff6b8afa9a3c7e45"
+    },
+    "research_pdf": {
+      "path": "problems/ssm-one-family-explicit/ssm-one-family-explicit.pdf",
+      "exists": true,
+      "bytes": 332051,
+      "sha256": "7e89986b296b1228f3d2e65c24ca8617001c02512128e83039ee262ef5b0abae",
+      "git_blob_sha": "5165ff369c65e558ccdb6e6433c404d3ee31e21d"
+    },
+    "guide_pdf": {
+      "path": "problems/ssm-one-family-explicit/GUIDE.pdf",
+      "exists": true,
+      "bytes": 87698,
+      "sha256": "310b24fa3cb2a572aa67556e7dee20979f8446db52d579dc9a4854facc4cd9f6",
+      "git_blob_sha": "5eec9f1419990ac4c79f2e76ae181f375469f1f0"
+    },
+    "lean_dir": {
+      "path": "problems/ssm-one-family-explicit/lean",
+      "exists": true,
+      "entries": 19
+    }
+  },
+  "readme_text": "# An explicit number of functions for the family of composition tasks\n\nWe answer the second sentence of the first open problem of Zubić, Li, Wang and Scaramuzza exactly as they posed it, in the reading \"for every fixed depth\", with a family whose size parameter is written down: for the number $`K(r)`$ of functions defined below by a recursion, the composition of $`K(r)`$ functions on $`[r]`$ forces $`(r-1)^2\\le4L^2d^2p`$ on every $`L`$-layer state space model with state dimension $`d`$ and precision $`p`$ that solves it, some $`L`$-layer model with $`d=2r`$ and one bit solves it, and $`K(r)\\le2^{(r+2)^{r+5}}`$. The question asks for tasks $`T_N`$ on which every solving model has $`d^2p=\\Omega(f(N))`$ while some solving model has $`d^2p=O(f(N))`$ and $`dp=o(f(N))`$ [Source paper, Discussion, open problem Q1](https://arxiv.org/abs/2604.14501v3). An earlier note of the same authors proves the two bounds for some number $`K(r)`$ obtained by an existence argument; here the numbers of that argument are carried through, so the input length $`1+rK(r)`$ of each task is known.\n\n## Result\n\nThe model is that of Definition 1 of the source: $`L`$ layers with states in $`\\mathbb R^d`$, updated by $`h_{\\ell,t}=A_{\\ell,t}h_{\\ell,t-1}+B_{\\ell,t}y_{\\ell-1,t}`$, where the matrices may depend on the layer, the time, the input length and the layer input, and the outputs $`y_{\\ell,t}`$ are arbitrary functions of the state and the input. Precision $`p`$ means that the entries of the composed affine maps of all layers over all nonempty time intervals, on all instances, lie in one set of at most $`2^p`$ reals; full precision $`p`$ adds the entries of the input matrices, the states and the outputs. The composition task with $`K`$ functions on $`[r]=\\{0,\\dots,r-1\\}`$ streams a point $`a`$ and then the tables of $`f_1,\\dots,f_K`$; the answer is $`f_K(\\cdots f_1(a)\\cdots)`$, and solving means that one decoder reads it from the last output.\n\nThe numbers are defined with truncated subtraction. Put $`c_n(0)=0`$ and $`c_n(j+1)=n\\,(c_n(j)+1)`$, and for $`D,C\\ge1`$\n\n```math\n\\ell_{D,C}(0,r)=1,\\qquad \\ell_{D,C}(L+1,r)=c_n(D)+1,\\quad n=\\ell_{D,C}(L,r-D)\\,\\bigl(4(r-D)+1\\bigr)\\max\\bigl(1,C^{r^2}\\bigr)+1,\n```\n\n```math\nK(r)=1+\\max\\bigl\\{\\ell_{d+1,\\,2^c}(L,r)\\;:\\;L\\le r,\\ d\\le r,\\ c\\le r^2\\bigr\\}.\n```\n\n**Theorem 1.** (a) For all $`r`$ and all $`L,d,p\\ge1`$, every $`L`$-layer model with state dimension $`d`$ and precision $`p`$ that solves the composition task with $`K(r)`$ functions on $`[r]`$ satisfies $`(r-1)^2\\le4L^2d^2p`$. (b) For all $`L,r\\ge1`$ some $`L`$-layer model with state dimension $`2r`$ and full precision $`1`$ solves it.\n\n**Theorem 2.** $`K(r)\\le2^{(r+2)^{r+5}}`$ for all $`r`$.\n\nThe bound is doubly exponential in $`r`$; the note makes no claim that $`K(r)`$ is small or optimal.\n\n## How the numbers arise\n\n- **Moves (Lemma 3).** A move of $`[q]`$ sends one point to another and fixes the rest, or is the identity. If $`X\\subset[q]`$ has $`n`$ points and misses a point of $`[q]`$, every map $`X\\to X`$ is the restriction of a product of exactly $`4n+1`$ moves: with the missing point as a buffer a transposition costs three moves, so a permutation that moves $`k`$ points costs at most $`3k\\le3n`$; moving points onto the representatives of their classes costs at most $`n`$; identities fill the rest.\n- **One layer removed.** The proof of the earlier note eliminates the first layer of a cascade of linear maps on $`\\mathbb R^d\\times\\mathbb R`$, of dimension $`D=d+1`$. The interval of chunks it needs has length $`c_n(D)`$ with $`n`$ chunks. The remaining layers work on an alphabet smaller by $`D`$ and need $`\\ell_{D,C}(L,r-D)`$ letters; each letter is spelled by $`4(r-D)+1`$ moves, and each move by a block of $`\\max(1,C^{r^2})`$ free positions, where $`C\\le2^{(d^2+d)p}`$ bounds the number of interval summaries. This is the recursion for $`\\ell_{D,C}`$.\n- **The choice of $`K`$.** The maximum over $`L\\le r`$, $`d\\le r`$ and $`c\\le r^2`$ covers every case with $`(d^2+d)p\\le r^2`$ and $`r\\ge L(d+1)+2`$, and the added one is the last table, taken to be the identity. In the other cases the inequality (a) holds by the arithmetic of the earlier note. Part (b) is the two-register construction of the earlier note.\n- **The closed bound.** By induction, $`c_n(j)+1\\le(n+1)^j`$. Fix $`R`$; by induction on $`L`$, simultaneously for all $`r\\le R`$, $`D\\le R+1`$ and $`C\\le2^{R^2}`$, one has $`\\ell_{D,C}(L,r)\\le2^{(R^4+R+4)(R+2)^{L+1}}`$. With $`r=R`$ and $`L\\le R`$ this gives Theorem 2.\n\nFor $`r=1`$, substituting into the definition: $`r-D=0`$, so $`n=C^{1}+1\\le3`$ for $`c\\le1`$, and $`\\ell_{D,C}(1,1)=c_n(D)+1`$ is largest at $`D=2`$, $`n=3`$, where $`c_3(2)=3\\cdot(3+1)=12`$; hence $`K(1)=1+13=14`$, far below $`2^{3^6}`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 and Lemma 3; the number $`K`$ of the main theorem is the explicitly defined function of the note, not an existential witness. The elimination with explicit numbers, the recursion of the step and the closed bound are separate Lean theorems. The project contains copies of the modules of the package \"One family of composition tasks for state space models of every depth\" of the same authors, adapted to the explicit numbers; their model definitions come in turn from the package \"Function composition by multi-layer state space models\". The remark of the note, including that $`K(r)`$ is probably far from optimal, is outside Lean, and no lower bound on the number of functions that the elimination needs is claimed.\n\n[Main theorem: both bounds with the explicit number of functions](lean/SsmOneFamilyExplicit/Main.lean#L19 \"SsmOneFamilyExplicit.main\") · [The closed bound on K(r)](lean/SsmOneFamilyExplicit/Bound.lean#L74 \"SsmOneFamilyExplicit.main_bound\") · [Every map of the labels in exactly 4n + 1 moves](lean/SsmOneFamilyExplicit/Moves.lean#L247 \"SsmOneFamilyExplicit.Moves.exists_length\") · [The bound on the recursion](lean/SsmOneFamilyExplicit/Bound.lean#L28 \"SsmOneFamilyExplicit.depthLength_le\")\n\n[Guide](GUIDE.pdf) · [Research note](ssm-one-family-explicit.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SsmOneFamilyExplicit`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6385,
+  "readme_lines": 50,
+  "headings": [
+    {
+      "level": 1,
+      "text": "An explicit number of functions for the family of composition tasks",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the numbers arise",
+      "line": 25
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 34
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 42
+    }
+  ],
+  "sections": {
+    "An explicit number of functions for the family of composition tasks": {
+      "level": 1,
+      "line": 1,
+      "chars": 6313,
+      "text": "We answer the second sentence of the first open problem of Zubić, Li, Wang and Scaramuzza exactly as they posed it, in the reading \"for every fixed depth\", with a family whose size parameter is written down: for the number $`K(r)`$ of functions defined below by a recursion, the composition of $`K(r)`$ functions on $`[r]`$ forces $`(r-1)^2\\le4L^2d^2p`$ on every $`L`$-layer state space model with state dimension $`d`$ and precision $`p`$ that solves it, some $`L`$-layer model with $`d=2r`$ and one bit solves it, and $`K(r)\\le2^{(r+2)^{r+5}}`$. The question asks for tasks $`T_N`$ on which every solving model has $`d^2p=\\Omega(f(N))`$ while some solving model has $`d^2p=O(f(N))`$ and $`dp=o(f(N))`$ [Source paper, Discussion, open problem Q1](https://arxiv.org/abs/2604.14501v3). An earlier note of the same authors proves the two bounds for some number $`K(r)`$ obtained by an existence argument; here the numbers of that argument are carried through, so the input length $`1+rK(r)`$ of each task is known.\n\n## Result\n\nThe model is that of Definition 1 of the source: $`L`$ layers with states in $`\\mathbb R^d`$, updated by $`h_{\\ell,t}=A_{\\ell,t}h_{\\ell,t-1}+B_{\\ell,t}y_{\\ell-1,t}`$, where the matrices may depend on the layer, the time, the input length and the layer input, and the outputs $`y_{\\ell,t}`$ are arbitrary functions of the state and the input. Precision $`p`$ means that the entries of the composed affine maps of all layers over all nonempty time intervals, on all instances, lie in one set of at most $`2^p`$ reals; full precision $`p`$ adds the entries of the input matrices, the states and the outputs. The composition task with $`K`$ functions on $`[r]=\\{0,\\dots,r-1\\}`$ streams a point $`a`$ and then the tables of $`f_1,\\dots,f_K`$; the answer is $`f_K(\\cdots f_1(a)\\cdots)`$, and solving means that one decoder reads it from the last output.\n\nThe numbers are defined with truncated subtraction. Put $`c_n(0)=0`$ and $`c_n(j+1)=n\\,(c_n(j)+1)`$, and for $`D,C\\ge1`$\n\n```math\n\\ell_{D,C}(0,r)=1,\\qquad \\ell_{D,C}(L+1,r)=c_n(D)+1,\\quad n=\\ell_{D,C}(L,r-D)\\,\\bigl(4(r-D)+1\\bigr)\\max\\bigl(1,C^{r^2}\\bigr)+1,\n```\n\n```math\nK(r)=1+\\max\\bigl\\{\\ell_{d+1,\\,2^c}(L,r)\\;:\\;L\\le r,\\ d\\le r,\\ c\\le r^2\\bigr\\}.\n```\n\n**Theorem 1.** (a) For all $`r`$ and all $`L,d,p\\ge1`$, every $`L`$-layer model with state dimension $`d`$ and precision $`p`$ that solves the composition task with $`K(r)`$ functions on $`[r]`$ satisfies $`(r-1)^2\\le4L^2d^2p`$. (b) For all $`L,r\\ge1`$ some $`L`$-layer model with state dimension $`2r`$ and full precision $`1`$ solves it.\n\n**Theorem 2.** $`K(r)\\le2^{(r+2)^{r+5}}`$ for all $`r`$.\n\nThe bound is doubly exponential in $`r`$; the note makes no claim that $`K(r)`$ is small or optimal.\n\n## How the numbers arise\n\n- **Moves (Lemma 3).** A move of $`[q]`$ sends one point to another and fixes the rest, or is the identity. If $`X\\subset[q]`$ has $`n`$ points and misses a point of $`[q]`$, every map $`X\\to X`$ is the restriction of a product of exactly $`4n+1`$ moves: with the missing point as a buffer a transposition costs three moves, so a permutation that moves $`k`$ points costs at most $`3k\\le3n`$; moving points onto the representatives of their classes costs at most $`n`$; identities fill the rest.\n- **One layer removed.** The proof of the earlier note eliminates the first layer of a cascade of linear maps on $`\\mathbb R^d\\times\\mathbb R`$, of dimension $`D=d+1`$. The interval of chunks it needs has length $`c_n(D)`$ with $`n`$ chunks. The remaining layers work on an alphabet smaller by $`D`$ and need $`\\ell_{D,C}(L,r-D)`$ letters; each letter is spelled by $`4(r-D)+1`$ moves, and each move by a block of $`\\max(1,C^{r^2})`$ free positions, where $`C\\le2^{(d^2+d)p}`$ bounds the number of interval summaries. This is the recursion for $`\\ell_{D,C}`$.\n- **The choice of $`K`$.** The maximum over $`L\\le r`$, $`d\\le r`$ and $`c\\le r^2`$ covers every case with $`(d^2+d)p\\le r^2`$ and $`r\\ge L(d+1)+2`$, and the added one is the last table, taken to be the identity. In the other cases the inequality (a) holds by the arithmetic of the earlier note. Part (b) is the two-register construction of the earlier note.\n- **The closed bound.** By induction, $`c_n(j)+1\\le(n+1)^j`$. Fix $`R`$; by induction on $`L`$, simultaneously for all $`r\\le R`$, $`D\\le R+1`$ and $`C\\le2^{R^2}`$, one has $`\\ell_{D,C}(L,r)\\le2^{(R^4+R+4)(R+2)^{L+1}}`$. With $`r=R`$ and $`L\\le R`$ this gives Theorem 2.\n\nFor $`r=1`$, substituting into the definition: $`r-D=0`$, so $`n=C^{1}+1\\le3`$ for $`c\\le1`$, and $`\\ell_{D,C}(1,1)=c_n(D)+1`$ is largest at $`D=2`$, $`n=3`$, where $`c_3(2)=3\\cdot(3+1)=12`$; hence $`K(1)=1+13=14`$, far below $`2^{3^6}`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 and Lemma 3; the number $`K`$ of the main theorem is the explicitly defined function of the note, not an existential witness. The elimination with explicit numbers, the recursion of the step and the closed bound are separate Lean theorems. The project contains copies of the modules of the package \"One family of composition tasks for state space models of every depth\" of the same authors, adapted to the explicit numbers; their model definitions come in turn from the package \"Function composition by multi-layer state space models\". The remark of the note, including that $`K(r)`$ is probably far from optimal, is outside Lean, and no lower bound on the number of functions that the elimination needs is claimed.\n\n[Main theorem: both bounds with the explicit number of functions](lean/SsmOneFamilyExplicit/Main.lean#L19 \"SsmOneFamilyExplicit.main\") · [The closed bound on K(r)](lean/SsmOneFamilyExplicit/Bound.lean#L74 \"SsmOneFamilyExplicit.main_bound\") · [Every map of the labels in exactly 4n + 1 moves](lean/SsmOneFamilyExplicit/Moves.lean#L247 \"SsmOneFamilyExplicit.Moves.exists_length\") · [The bound on the recursion](lean/SsmOneFamilyExplicit/Bound.lean#L28 \"SsmOneFamilyExplicit.depthLength_le\")\n\n[Guide](GUIDE.pdf) · [Research note](ssm-one-family-explicit.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SsmOneFamilyExplicit`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1703,
+      "text": "The model is that of Definition 1 of the source: $`L`$ layers with states in $`\\mathbb R^d`$, updated by $`h_{\\ell,t}=A_{\\ell,t}h_{\\ell,t-1}+B_{\\ell,t}y_{\\ell-1,t}`$, where the matrices may depend on the layer, the time, the input length and the layer input, and the outputs $`y_{\\ell,t}`$ are arbitrary functions of the state and the input. Precision $`p`$ means that the entries of the composed affine maps of all layers over all nonempty time intervals, on all instances, lie in one set of at most $`2^p`$ reals; full precision $`p`$ adds the entries of the input matrices, the states and the outputs. The composition task with $`K`$ functions on $`[r]=\\{0,\\dots,r-1\\}`$ streams a point $`a`$ and then the tables of $`f_1,\\dots,f_K`$; the answer is $`f_K(\\cdots f_1(a)\\cdots)`$, and solving means that one decoder reads it from the last output.\n\nThe numbers are defined with truncated subtraction. Put $`c_n(0)=0`$ and $`c_n(j+1)=n\\,(c_n(j)+1)`$, and for $`D,C\\ge1`$\n\n```math\n\\ell_{D,C}(0,r)=1,\\qquad \\ell_{D,C}(L+1,r)=c_n(D)+1,\\quad n=\\ell_{D,C}(L,r-D)\\,\\bigl(4(r-D)+1\\bigr)\\max\\bigl(1,C^{r^2}\\bigr)+1,\n```\n\n```math\nK(r)=1+\\max\\bigl\\{\\ell_{d+1,\\,2^c}(L,r)\\;:\\;L\\le r,\\ d\\le r,\\ c\\le r^2\\bigr\\}.\n```\n\n**Theorem 1.** (a) For all $`r`$ and all $`L,d,p\\ge1`$, every $`L`$-layer model with state dimension $`d`$ and precision $`p`$ that solves the composition task with $`K(r)`$ functions on $`[r]`$ satisfies $`(r-1)^2\\le4L^2d^2p`$. (b) For all $`L,r\\ge1`$ some $`L`$-layer model with state dimension $`2r`$ and full precision $`1`$ solves it.\n\n**Theorem 2.** $`K(r)\\le2^{(r+2)^{r+5}}`$ for all $`r`$.\n\nThe bound is doubly exponential in $`r`$; the note makes no claim that $`K(r)`$ is small or optimal."
+    },
+    "How the numbers arise": {
+      "level": 2,
+      "line": 25,
+      "chars": 1925,
+      "text": "- **Moves (Lemma 3).** A move of $`[q]`$ sends one point to another and fixes the rest, or is the identity. If $`X\\subset[q]`$ has $`n`$ points and misses a point of $`[q]`$, every map $`X\\to X`$ is the restriction of a product of exactly $`4n+1`$ moves: with the missing point as a buffer a transposition costs three moves, so a permutation that moves $`k`$ points costs at most $`3k\\le3n`$; moving points onto the representatives of their classes costs at most $`n`$; identities fill the rest.\n- **One layer removed.** The proof of the earlier note eliminates the first layer of a cascade of linear maps on $`\\mathbb R^d\\times\\mathbb R`$, of dimension $`D=d+1`$. The interval of chunks it needs has length $`c_n(D)`$ with $`n`$ chunks. The remaining layers work on an alphabet smaller by $`D`$ and need $`\\ell_{D,C}(L,r-D)`$ letters; each letter is spelled by $`4(r-D)+1`$ moves, and each move by a block of $`\\max(1,C^{r^2})`$ free positions, where $`C\\le2^{(d^2+d)p}`$ bounds the number of interval summaries. This is the recursion for $`\\ell_{D,C}`$.\n- **The choice of $`K`$.** The maximum over $`L\\le r`$, $`d\\le r`$ and $`c\\le r^2`$ covers every case with $`(d^2+d)p\\le r^2`$ and $`r\\ge L(d+1)+2`$, and the added one is the last table, taken to be the identity. In the other cases the inequality (a) holds by the arithmetic of the earlier note. Part (b) is the two-register construction of the earlier note.\n- **The closed bound.** By induction, $`c_n(j)+1\\le(n+1)^j`$. Fix $`R`$; by induction on $`L`$, simultaneously for all $`r\\le R`$, $`D\\le R+1`$ and $`C\\le2^{R^2}`$, one has $`\\ell_{D,C}(L,r)\\le2^{(R^4+R+4)(R+2)^{L+1}}`$. With $`r=R`$ and $`L\\le R`$ this gives Theorem 2.\n\nFor $`r=1`$, substituting into the definition: $`r-D=0`$, so $`n=C^{1}+1\\le3`$ for $`c\\le1`$, and $`\\ell_{D,C}(1,1)=c_n(D)+1`$ is largest at $`D=2`$, $`n=3`$, where $`c_3(2)=3\\cdot(3+1)=12`$; hence $`K(1)=1+13=14`$, far below $`2^{3^6}`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 34,
+      "chars": 1365,
+      "text": "Lean proves Theorems 1 and 2 and Lemma 3; the number $`K`$ of the main theorem is the explicitly defined function of the note, not an existential witness. The elimination with explicit numbers, the recursion of the step and the closed bound are separate Lean theorems. The project contains copies of the modules of the package \"One family of composition tasks for state space models of every depth\" of the same authors, adapted to the explicit numbers; their model definitions come in turn from the package \"Function composition by multi-layer state space models\". The remark of the note, including that $`K(r)`$ is probably far from optimal, is outside Lean, and no lower bound on the number of functions that the elimination needs is claimed.\n\n[Main theorem: both bounds with the explicit number of functions](lean/SsmOneFamilyExplicit/Main.lean#L19 \"SsmOneFamilyExplicit.main\") · [The closed bound on K(r)](lean/SsmOneFamilyExplicit/Bound.lean#L74 \"SsmOneFamilyExplicit.main_bound\") · [Every map of the labels in exactly 4n + 1 moves](lean/SsmOneFamilyExplicit/Moves.lean#L247 \"SsmOneFamilyExplicit.Moves.exists_length\") · [The bound on the recursion](lean/SsmOneFamilyExplicit/Bound.lean#L28 \"SsmOneFamilyExplicit.depthLength_le\")\n\n[Guide](GUIDE.pdf) · [Research note](ssm-one-family-explicit.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 42,
+      "chars": 229,
+      "text": "The default Lake target is `SsmOneFamilyExplicit`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Discussion, open problem Q1",
+      "target": "https://arxiv.org/abs/2604.14501v3",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Main theorem: both bounds with the explicit number of functions",
+      "target": "lean/SsmOneFamilyExplicit/Main.lean#L19",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "The closed bound on K(r)",
+      "target": "lean/SsmOneFamilyExplicit/Bound.lean#L74",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Every map of the labels in exactly 4n + 1 moves",
+      "target": "lean/SsmOneFamilyExplicit/Moves.lean#L247",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "The bound on the recursion",
+      "target": "lean/SsmOneFamilyExplicit/Bound.lean#L28",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Research note",
+      "target": "ssm-one-family-explicit.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 40
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 40
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Main theorem: both bounds with the explicit number of functions",
+      "path": "lean/SsmOneFamilyExplicit/Main.lean",
+      "repo_path": "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Main.lean",
+      "line": 19,
+      "symbol": "SsmOneFamilyExplicit.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The closed bound on K(r)",
+      "path": "lean/SsmOneFamilyExplicit/Bound.lean",
+      "repo_path": "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Bound.lean",
+      "line": 74,
+      "symbol": "SsmOneFamilyExplicit.main_bound",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Every map of the labels in exactly 4n + 1 moves",
+      "path": "lean/SsmOneFamilyExplicit/Moves.lean",
+      "repo_path": "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Moves.lean",
+      "line": 247,
+      "symbol": "SsmOneFamilyExplicit.Moves.exists_length",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The bound on the recursion",
+      "path": "lean/SsmOneFamilyExplicit/Bound.lean",
+      "repo_path": "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Bound.lean",
+      "line": 28,
+      "symbol": "SsmOneFamilyExplicit.depthLength_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2604.14501v3",
+        "base": "2604.14501",
+        "version": "v3",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2604.14501v3",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We answer the second sentence of the first open problem of Zubić, Li, Wang and Scaramuzza exactly as they posed it, in the reading \"for every fixed depth\", with a family whose size parameter is written down: for the number $`K(r)`$ of functions defined below by a recursion, the composition of $`K(r)`$ functions on $`[r]`$ forces $`(r-1)^2\\le4L^2d^2p`$ on every $`L`$-layer state space model with state dimension $`d`$ and precision $`p`$ that solves it, some $`L`$-layer model with $`d=2r`$ and one bit solves it, and $`K(r)\\le2^{(r+2)^{r+5}}`$.",
+      "line": 3,
+      "triggers": [
+        "answer(s)",
+        "first"
+      ]
+    },
+    {
+      "sentence": "The composition task with $`K`$ functions on $`[r]=\\{0,\\dots,r-1\\}`$ streams a point $`a`$ and then the tables of $`f_1,\\dots,f_K`$; the answer is $`f_K(\\cdots f_1(a)\\cdots)`$, and solving means that one decoder reads it from the last output.",
+      "line": 7,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "If $`X\\subset[q]`$ has $`n`$ points and misses a point of $`[q]`$, every map $`X\\to X`$ is the restriction of a product of exactly $`4n+1`$ moves: with the missing point as a buffer a transposition costs three moves, so a permutation that moves $`k`$ points costs at most $`3k\\le3n`$; moving points onto the representatives of their classes costs at most $`n`$; identities fill the rest.\n- **One layer removed.** The proof of the earlier note eliminates the first layer of a cascade of linear maps on $`\\mathbb R^d\\times\\mathbb R`$, of dimension $`D=d+1`$.",
+      "line": 27,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The remark of the note, including that $`K(r)`$ is probably far from optimal, is outside Lean, and no lower bound on the number of functions that the elimination needs is claimed.",
+      "line": 36,
+      "triggers": [
+        "outside Lean"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The remark of the note, including that $`K(r)`$ is probably far from optimal, is outside Lean, and no lower bound on the number of functions that the elimination needs is claimed.",
+      "line": 36
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/ssm-one-family-explicit/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/ssm-one-family-explicit/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/ssm-one-family-explicit/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/ssm-one-family-explicit/lean/lakefile.toml",
+        "format": "toml",
+        "package": "SsmOneFamilyExplicit",
+        "default_targets": [
+          "SsmOneFamilyExplicit"
+        ],
+        "lean_libs": [
+          "SsmOneFamilyExplicit"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SsmOneFamilyExplicit"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 15,
+    "lean_lines": 2511,
+    "lean_bytes": 111610,
+    "statement_files": 13,
+    "statement_file_paths": [
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Bound.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Bridge.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Cascade.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Machine.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Main.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Model.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Moves.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Rank.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Sanity.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Segment.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Step.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Upper.lean",
+      "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Witness.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6058,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2604.14501v3"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SsmOneFamilyExplicit.main",
+        "description": "Main theorem: both bounds with the explicit number of functions",
+        "path": "lean/SsmOneFamilyExplicit/Main.lean#L19",
+        "repo_path": "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Main.lean",
+        "line": 19,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SsmOneFamilyExplicit.main_bound",
+        "description": "The closed bound on K(r)",
+        "path": "lean/SsmOneFamilyExplicit/Bound.lean#L74",
+        "repo_path": "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Bound.lean",
+        "line": 74,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SsmOneFamilyExplicit.Moves.exists_length",
+        "description": "Every map of the labels in exactly 4n + 1 moves",
+        "path": "lean/SsmOneFamilyExplicit/Moves.lean#L247",
+        "repo_path": "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Moves.lean",
+        "line": 247,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SsmOneFamilyExplicit.depthLength_le",
+        "description": "The bound on the recursion",
+        "path": "lean/SsmOneFamilyExplicit/Bound.lean#L28",
+        "repo_path": "problems/ssm-one-family-explicit/lean/SsmOneFamilyExplicit/Bound.lean",
+        "line": 28,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/ssm-one-family-explicit/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/ssm-one-family-explicit/README.md",
+    "idea_source": "problems/ssm-one-family-explicit/README.md#how-the-numbers-arise",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "D. Scaramuzza",
+        "label": "Discussion · Question 1",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      },
+      {
+        "author": "N. Zubić",
+        "label": "Discussion · Question 1",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      },
+      {
+        "author": "Q. Li",
+        "label": "Discussion · Question 1",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      },
+      {
+        "author": "Y. Wang",
+        "label": "Discussion · Question 1",
+        "url": "https://arxiv.org/abs/2604.14501v3"
+      }
+    ],
+    "edges": [
+      {
+        "a": "ssm-function-composition",
+        "b": "ssm-one-family-explicit",
+        "other": "ssm-function-composition",
+        "reason": "Function composition by state space models in Zubić et al., question 1",
+        "url": "https://arxiv.org/abs/2604.14501"
+      },
+      {
+        "a": "ssm-one-family",
+        "b": "ssm-one-family-explicit",
+        "other": "ssm-one-family",
+        "reason": "Function composition by state space models in Zubić et al., question 1",
+        "url": "https://arxiv.org/abs/2604.14501"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

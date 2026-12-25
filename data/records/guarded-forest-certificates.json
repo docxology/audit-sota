@@ -1,0 +1,330 @@
+{
+  "id": "guarded-forest-certificates",
+  "title": "Guarded forest certificates for limit-sure reachability",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "For a fixed memory update and action support, the forest coefficients yield an explicit failure bound $`C\\varepsilon^\\Delta`$ when the forest-cost gap is at least $`\\Delta`$. A guarded Farkas certificate transfers rejection of a branch when the changed graph still supplies the required forest witnesses for its weighted rows.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/guarded-forest-certificates/",
+  "paths": {
+    "readme": "problems/guarded-forest-certificates/README.md",
+    "research_pdf": "problems/guarded-forest-certificates/guarded-forest-certificates.pdf",
+    "guide_pdf": "problems/guarded-forest-certificates/GUIDE.pdf",
+    "lean_dir": "problems/guarded-forest-certificates/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/guarded-forest-certificates/README.md",
+      "exists": true,
+      "bytes": 4052,
+      "sha256": "d7790ca4f35a10fbc7fe835b0769e1c6a73a64e097c5573906dc945f531ccd5d",
+      "git_blob_sha": "c555423fdcdfc6f57745919ef9f1fcb1056b4a27"
+    },
+    "research_pdf": {
+      "path": "problems/guarded-forest-certificates/guarded-forest-certificates.pdf",
+      "exists": true,
+      "bytes": 241065,
+      "sha256": "469f285df6f627cedc1389924b691b0506f0d127ebba321f73e6a86fc5eda355",
+      "git_blob_sha": "41b0496f0fdba7e83efb529e15941a589b073f9c"
+    },
+    "guide_pdf": {
+      "path": "problems/guarded-forest-certificates/GUIDE.pdf",
+      "exists": true,
+      "bytes": 101445,
+      "sha256": "32dc22d8fa92eaeaee2cf4655649c9aefef1c16af5a2a54e02e831a8765362b0",
+      "git_blob_sha": "5f26ac1b0ef37761f26bc2d587fdc6fcabe8cadc"
+    },
+    "lean_dir": {
+      "path": "problems/guarded-forest-certificates/lean",
+      "exists": true,
+      "entries": 17
+    }
+  },
+  "readme_text": "# Guarded forest certificates for limit-sure reachability\n\nFix a memory update and an action support for a finite partially observable Markov decision process. On the resulting effective graph assume a valid labelled forest exists. For a forest $`F`$, let $`n_F`$ count its labels and $`\\alpha_F\\gt 0`$ be its coefficient. At nonnegative integer action ranks $`r`$, its weight is $`\\alpha_F\\varepsilon^{n_F\\cdot r}`$. The ratio of total bad-forest weight to total forest weight tends to zero exactly when some good forest $`G`$ satisfies\n\n```math\n(n_B-n_G)\\cdot r\\ge1\\qquad\\text{for every bad forest }B.\n```\n\nA cost gap of at least $`\\Delta`$ above any fixed valid forest $`G`$ bounds this ratio by $`(\\sum_B\\alpha_B/\\alpha_G)\\varepsilon^\\Delta`$ for $`0\\lt \\varepsilon\\le1`$, with the sum over bad forests. The note also gives conditions for reusing a Farkas infeasibility certificate after the effective graph changes.\n\nThis fixed-support result develops the forest formulation in the small-memory reachability setting of Asadi, Chatterjee, Saona and Shafiee (UAI 2025), using labelled forests as in Brice et al. Lean checks the forest-ratio statements. The note uses the Markov-chain tree formula to identify the ratio with the blind chain’s failure probability and compares it to failure in the original controller.\n\n## Proof and the two guards\n\n1. Contract absorbing classes to good and bad roots. Every nonroot has a positive path to a root, so choosing an edge that decreases root distance constructs a valid forest. Expanding its edge weights over action labels gives a monomial with positive coefficient $`\\alpha_F`$. The normalizing power for the action probabilities is the same in every forest and cancels from the ratio.\n2. If bad forests exist, let $`b`$ be their least cost and $`d`$ the least cost of any forest. Factoring out the lowest powers from numerator and denominator shows that the ratio divided by $`\\varepsilon^{b-d}`$ tends to a strictly positive constant. Thus the ratio vanishes exactly when a good forest beats every bad one by at least one integer cost unit. With no bad forests the numerator is zero. Any feasible nonnegative real rank vector can also be scaled and rounded up to integer ranks while preserving the unit gap.\n3. For an infeasible branch, take a nontrivial nonnegative rational combination of its rows whose weighted sum is componentwise nonpositive. Feasible ranks would force the same combination of left sides to be strictly positive. With the root map fixed, keep the same selected good forest and verify that it still qualifies. Then check that every positive-multiplier row still comes from a valid bad forest with the same label counts. More generally, if the rows change, recompute them using valid witnesses and check that the weighted sum is still componentwise nonpositive. A three-state example shows how enabling an action can remove a bad root or admit a different good forest.\n\n## Formal scope\n\nLean verifies the quotient criterion, finite-parameter bound and certificate transfer on the effective graph. The note invokes the harmonic tree formula for the probability interpretation and the published rank-witness theorem when ranging over action supports. Almost-sure absorption and coupling to the original controller are argued in the note. Searching across memory updates, supports and good-forest choices involves additional discrete decisions.\n\n[Small-memory reachability](https://proceedings.mlr.press/v286/asadi25b.html) · [Labelled forest formulation](https://arxiv.org/html/2610.13569v1)\n\n## Files and verification\n\n[Guide](GUIDE.pdf) · [Research note](guarded-forest-certificates.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Forest-ratio limit criterion in Lean](lean/GuardedReachability/Policy.lean#L139)\n\nWith Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 4043,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Guarded forest certificates for limit-sure reachability",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Proof and the two guards",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Files and verification",
+      "line": 25
+    }
+  ],
+  "sections": {
+    "Guarded forest certificates for limit-sure reachability": {
+      "level": 1,
+      "line": 1,
+      "chars": 3983,
+      "text": "Fix a memory update and an action support for a finite partially observable Markov decision process. On the resulting effective graph assume a valid labelled forest exists. For a forest $`F`$, let $`n_F`$ count its labels and $`\\alpha_F\\gt 0`$ be its coefficient. At nonnegative integer action ranks $`r`$, its weight is $`\\alpha_F\\varepsilon^{n_F\\cdot r}`$. The ratio of total bad-forest weight to total forest weight tends to zero exactly when some good forest $`G`$ satisfies\n\n```math\n(n_B-n_G)\\cdot r\\ge1\\qquad\\text{for every bad forest }B.\n```\n\nA cost gap of at least $`\\Delta`$ above any fixed valid forest $`G`$ bounds this ratio by $`(\\sum_B\\alpha_B/\\alpha_G)\\varepsilon^\\Delta`$ for $`0\\lt \\varepsilon\\le1`$, with the sum over bad forests. The note also gives conditions for reusing a Farkas infeasibility certificate after the effective graph changes.\n\nThis fixed-support result develops the forest formulation in the small-memory reachability setting of Asadi, Chatterjee, Saona and Shafiee (UAI 2025), using labelled forests as in Brice et al. Lean checks the forest-ratio statements. The note uses the Markov-chain tree formula to identify the ratio with the blind chain’s failure probability and compares it to failure in the original controller.\n\n## Proof and the two guards\n\n1. Contract absorbing classes to good and bad roots. Every nonroot has a positive path to a root, so choosing an edge that decreases root distance constructs a valid forest. Expanding its edge weights over action labels gives a monomial with positive coefficient $`\\alpha_F`$. The normalizing power for the action probabilities is the same in every forest and cancels from the ratio.\n2. If bad forests exist, let $`b`$ be their least cost and $`d`$ the least cost of any forest. Factoring out the lowest powers from numerator and denominator shows that the ratio divided by $`\\varepsilon^{b-d}`$ tends to a strictly positive constant. Thus the ratio vanishes exactly when a good forest beats every bad one by at least one integer cost unit. With no bad forests the numerator is zero. Any feasible nonnegative real rank vector can also be scaled and rounded up to integer ranks while preserving the unit gap.\n3. For an infeasible branch, take a nontrivial nonnegative rational combination of its rows whose weighted sum is componentwise nonpositive. Feasible ranks would force the same combination of left sides to be strictly positive. With the root map fixed, keep the same selected good forest and verify that it still qualifies. Then check that every positive-multiplier row still comes from a valid bad forest with the same label counts. More generally, if the rows change, recompute them using valid witnesses and check that the weighted sum is still componentwise nonpositive. A three-state example shows how enabling an action can remove a bad root or admit a different good forest.\n\n## Formal scope\n\nLean verifies the quotient criterion, finite-parameter bound and certificate transfer on the effective graph. The note invokes the harmonic tree formula for the probability interpretation and the published rank-witness theorem when ranging over action supports. Almost-sure absorption and coupling to the original controller are argued in the note. Searching across memory updates, supports and good-forest choices involves additional discrete decisions.\n\n[Small-memory reachability](https://proceedings.mlr.press/v286/asadi25b.html) · [Labelled forest formulation](https://arxiv.org/html/2610.13569v1)\n\n## Files and verification\n\n[Guide](GUIDE.pdf) · [Research note](guarded-forest-certificates.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Forest-ratio limit criterion in Lean](lean/GuardedReachability/Policy.lean#L139)\n\nWith Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Proof and the two guards": {
+      "level": 2,
+      "line": 13,
+      "chars": 1589,
+      "text": "1. Contract absorbing classes to good and bad roots. Every nonroot has a positive path to a root, so choosing an edge that decreases root distance constructs a valid forest. Expanding its edge weights over action labels gives a monomial with positive coefficient $`\\alpha_F`$. The normalizing power for the action probabilities is the same in every forest and cancels from the ratio.\n2. If bad forests exist, let $`b`$ be their least cost and $`d`$ the least cost of any forest. Factoring out the lowest powers from numerator and denominator shows that the ratio divided by $`\\varepsilon^{b-d}`$ tends to a strictly positive constant. Thus the ratio vanishes exactly when a good forest beats every bad one by at least one integer cost unit. With no bad forests the numerator is zero. Any feasible nonnegative real rank vector can also be scaled and rounded up to integer ranks while preserving the unit gap.\n3. For an infeasible branch, take a nontrivial nonnegative rational combination of its rows whose weighted sum is componentwise nonpositive. Feasible ranks would force the same combination of left sides to be strictly positive. With the root map fixed, keep the same selected good forest and verify that it still qualifies. Then check that every positive-multiplier row still comes from a valid bad forest with the same label counts. More generally, if the rows change, recompute them using valid witnesses and check that the weighted sum is still componentwise nonpositive. A three-state example shows how enabling an action can remove a bad root or admit a different good forest."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 19,
+      "chars": 602,
+      "text": "Lean verifies the quotient criterion, finite-parameter bound and certificate transfer on the effective graph. The note invokes the harmonic tree formula for the probability interpretation and the published rank-witness theorem when ranging over action supports. Almost-sure absorption and coupling to the original controller are argued in the note. Searching across memory updates, supports and good-forest choices involves additional discrete decisions.\n\n[Small-memory reachability](https://proceedings.mlr.press/v286/asadi25b.html) · [Labelled forest formulation](https://arxiv.org/html/2610.13569v1)"
+    },
+    "Files and verification": {
+      "level": 2,
+      "line": 25,
+      "chars": 453,
+      "text": "[Guide](GUIDE.pdf) · [Research note](guarded-forest-certificates.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md) · [Forest-ratio limit criterion in Lean](lean/GuardedReachability/Policy.lean#L139)\n\nWith Git and Elan installed, run the following commands from this directory. Elan selects Lean 4.33.1 from the project’s toolchain file. Lake uses the Mathlib revision recorded in the dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Small-memory reachability",
+      "target": "https://proceedings.mlr.press/v286/asadi25b.html",
+      "kind": "url",
+      "line": 23
+    },
+    {
+      "text": "Labelled forest formulation",
+      "target": "https://arxiv.org/html/2610.13569v1",
+      "kind": "arxiv",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Research note",
+      "target": "guarded-forest-certificates.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Forest-ratio limit criterion in Lean",
+      "target": "lean/GuardedReachability/Policy.lean#L139",
+      "kind": "declaration",
+      "line": 27
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Forest-ratio limit criterion in Lean",
+      "path": "lean/GuardedReachability/Policy.lean",
+      "repo_path": "problems/guarded-forest-certificates/lean/GuardedReachability/Policy.lean",
+      "line": 139,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 0,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://arxiv.org/html/2610.13569v1",
+        "kind": "arxiv",
+        "line": 23
+      },
+      {
+        "value": "https://proceedings.mlr.press/v286/asadi25b.html",
+        "kind": "url",
+        "line": 23
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/guarded-forest-certificates/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/guarded-forest-certificates/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/guarded-forest-certificates/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/guarded-forest-certificates/lean/lakefile.toml",
+        "format": "toml",
+        "package": "GuardedReachability",
+        "default_targets": [
+          "GuardedReachability"
+        ],
+        "lean_libs": [
+          "GuardedReachability"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "GuardedReachability"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 13,
+    "lean_lines": 1401,
+    "lean_bytes": 59453,
+    "statement_files": 12,
+    "statement_file_paths": [
+      "problems/guarded-forest-certificates/lean/GuardedReachability/Arborescence.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/Certificates.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/DirectRatio.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/ForestExistence.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/Forests.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/GuardExample.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/LocalBound.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/OracleCertificate.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/Policy.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/RankLimits.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/Rounding.lean",
+      "problems/guarded-forest-certificates/lean/GuardedReachability/Weights.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 4020,
+    "link_count": 2,
+    "links": [
+      "https://proceedings.mlr.press/v286/asadi25b.html",
+      "https://arxiv.org/html/2610.13569v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "GuardedReachability.tendsto_failureRatio_iff",
+        "description": "Forest-ratio limit criterion",
+        "path": "lean/GuardedReachability/Policy.lean#L139",
+        "repo_path": "problems/guarded-forest-certificates/lean/GuardedReachability/Policy.lean",
+        "line": 139,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/guarded-forest-certificates/lean\nlake build",
+    "open_questions": [
+      "What is the complexity of finding a feasible branch across memory updates, action supports and good forests?"
+    ],
+    "open_sources": [
+      "problems/guarded-forest-certificates/guarded-forest-certificates.pdf#page=3"
+    ],
+    "question_source": "problems/guarded-forest-certificates/README.md",
+    "idea_source": "problems/guarded-forest-certificates/README.md#proof-and-the-two-guards",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

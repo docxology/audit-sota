@@ -1,0 +1,1819 @@
+{
+  "id": "hamiltonian-cayley-p-times-two",
+  "title": "Hamiltonian cycles on products of odd p-groups with the group of order two",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "Let $`P`$ be a finite $`p`$-group for an odd prime $`p`$. If its commutator subgroup has exponent $`p`$ and order at most $`p^2`$, every connected Cayley graph on $`P\\times\\mathbb Z_2`$ with at least three vertices has a Hamiltonian cycle. This includes the noncyclic commutator subgroup $`C_p\\times C_p`$.",
+  "date": "2026-12-23",
+  "catalogue_release": {
+    "date": "2026-12-23",
+    "label": "23 December 2026",
+    "count": 18
+  },
+  "site_url": "https://sotaresearch.org/research/hamiltonian-cayley-p-times-two/",
+  "paths": {
+    "readme": "problems/hamiltonian-cayley-p-times-two/README.md",
+    "research_pdf": "problems/hamiltonian-cayley-p-times-two/hamiltonian-cayley-p-times-two.pdf",
+    "guide_pdf": "problems/hamiltonian-cayley-p-times-two/GUIDE.pdf",
+    "lean_dir": "problems/hamiltonian-cayley-p-times-two/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/hamiltonian-cayley-p-times-two/README.md",
+      "exists": true,
+      "bytes": 19033,
+      "sha256": "89a1dd0fcfcc535bdb7abb7c2bcf54d74a651bc4774346915d6c1677fa5769bc",
+      "git_blob_sha": "81c20886d71623025e1dadf48dc724101942ac93"
+    },
+    "research_pdf": {
+      "path": "problems/hamiltonian-cayley-p-times-two/hamiltonian-cayley-p-times-two.pdf",
+      "exists": true,
+      "bytes": 425608,
+      "sha256": "a2cb38c9b85fd531b64b41841df9271ffcce7ecd0de6882d8a53dc5051b07370",
+      "git_blob_sha": "0e971e1c6ed5ded7bdcd9d2df38b0ff0a56ad12b"
+    },
+    "guide_pdf": {
+      "path": "problems/hamiltonian-cayley-p-times-two/GUIDE.pdf",
+      "exists": true,
+      "bytes": 102947,
+      "sha256": "c5ea9be17a0cc0fce79603e075d2eecb951e07f38c4fc586811077284b65fbe4",
+      "git_blob_sha": "168039a3bfce9ef67c45879f64bb4fc6a489d9c9"
+    },
+    "lean_dir": {
+      "path": "problems/hamiltonian-cayley-p-times-two/lean",
+      "exists": true,
+      "entries": 128
+    }
+  },
+  "readme_text": "# Hamiltonian cycles in Cayley graphs on P × Z₂ for odd p-groups: commutator subgroups of exponent p and order at most p², and an exact reduction of the general case\n\nIn his talk *Hamiltonian cycles in some easy Cayley graphs* (UCLA, February 2015, slide 6), D. W. Morris writes a finite\nnilpotent group as G = P₁ × ⋯ × P_r with |P_i| a prime power, recalls that a Hamiltonian cycle exists when r = 1 (Witte,\n1986), and states: \"Open Problem. Find ham cycle when r = 2 (and |P₂| = Z₂).\" So the question is: for every odd prime p,\nevery finite p-group P and every generating set S of P × Z₂, does the Cayley graph Cay(P × Z₂; S) have a Hamiltonian cycle?\nWhen the commutator subgroup P' is cyclic, the answer is yes by Ghaderpour and Morris (arXiv:1111.6216, Theorem 1.2). This\npackage answers a case of the authors' question: the answer is yes when P' has exponent p and order at most p², which beyond\nthe cyclic case is the case P' ≅ C_p × C_p. For all other P it proves that the full assertion is equivalent to its\nrestriction to irredundant generating sets without a *central lift* (a Hamiltonian cycle of a quotient by a central subgroup\nof prime order that lifts through the Factor Group Lemma), and it proves structure theorems for that remainder: switches\nalong translate cycles of any length that produce central lifts, and a theorem that the commutator form of the square switch\nhas no input on the wreath product C₃ ≀ C₃. Everything is checked in Lean 4 with mathlib.\n\n## Our contribution\n\nThe theorems proved here, numbered as in the note (`hamiltonian-cayley-p-times-two.pdf`):\n\n* **Theorem 5** (`allCayleyHamiltonian_of_small_commutator`): for every odd prime p and every finite p-group P whose commutator subgroup P' has order at most p² and exponent p, every connected Cayley graph on P × Z₂ with at least three vertices has a Hamiltonian cycle; beyond P' cyclic this is the case P' ≅ C_p × C_p.\n* **Theorems 4 and 7** (`statement_iff_residual`, `statement_iff_noLiftRemainderMin`, `pow_three_le_card_commutator`): the full assertion is equivalent to its restriction to irredundant generating sets that admit no central lift, outside the class of Theorem 5; in that remainder P' is cyclic or |P'| ≥ p³.\n* **Theorem 9** (`forall_eq_inv_of_sameFibre`): for K ≤ Φ(P) normal and S an irredundant generating set, two distinct labels of S ∪ S⁻¹ in one coset of K × 1 are an odd label and its inverse.\n* **Propositions 10 to 13** (`ec2_flat_of_invariant_stratum`, `centralLift_of_pairing`, `not_faithful_of_fibrePotential_level`, `exists_factorVolt_ne_of_label`): labellings invariant under a stratum translation carry voltage 1; a one-cycle labelling pairing nonzero with the voltage cochain gives a central lift; the voltage cochain is never a potential; labellings with bijective successor map and voltage ≠ c exist.\n* **Theorem 14** (`exchange_eq_one_of_not_centralLift`): without a central lift every one-cycle labelling has voltage 1 and every switch along a T-closed set that stays one cycle has exchange product 1; a switch is one cycle when its return map is.\n* **Theorems 15 and 16** (`centralLift_of_square_relator`, `centralLift_of_translateRungs`): a switch along a cycle C of the exchange permutation and its translate zC, of any length, with relator R_C ≠ 1 at a central level of order p carries the holonomy R_C² ≠ 1 and gives a central lift; the return law makes such a switch one cycle for every rotation σ(j) = j + k mod M with gcd(k + 1, M) = 1; the square switch is the case M = 4.\n* **Proposition 17** (`wreathC3_no_commutator_relator`, `wreathC3_allCayleyHamiltonian`): on the wreath product C₃ ≀ C₃ with S = {(a, ζ), (b, 1)} no commutator [s, t⁻¹] of two labels lies in a central kernel minus 1, so the commutator form of the square switch has no input there; every connected Cayley graph on (C₃ ≀ C₃) × Z₂ is Hamiltonian (an instance of Theorem 5).\n* **Propositions 18 to 20** (`jointCoverAt_iff`, `eq_or_inv_of_fibre_step`, `not_coboundary_of_connected`): joint covers by one-cycle switches exist exactly when one labelling of voltage ≠ 1 exists; steps of a switch inside one fibre are trivial or inversions; three certificate forms (coboundaries on all arcs, switch elements in a subgroup, Hamiltonian words that open with a closed walk of a central quotient) are excluded.\n\nProved again on the way, with credit: the Factor Group Lemma (Lemma 1; Kutnar, Marušič, Morris, Morris and Šparl,\narXiv:1009.5795, Corollary 2.8; Ghaderpour and Morris, arXiv:1111.6216, (2.4)), Witte's theorem for p-groups (Theorem 2;\nD. Witte, J. Combin. Theory Ser. B 40 (1986), with the proof of Maghsoudi, Marušič and Miraftab, arXiv:2611.13415), the\nstandard closed cases (Lemma 3), the Factor Group Lemma in voltage form (Proposition 6) and the classical lemma that a\nnoncyclic normal subgroup of a p-group, p odd, contains a normal subgroup C_p × C_p (Theorem 8; D. Gorenstein, *Finite\nGroups*, Theorem 5.4.10).\n\n## Result\n\nThroughout, p is an odd prime, P a finite p-group, G = P × C₂ with C₂ = {1, ζ}, π : G → P the projection, z = (1, ζ), and a\nlabel x ∈ S is odd when x₂ = ζ.\n\n1. **Lemma 1 (Factor Group Lemma).** If φ : G → Q is onto, t is a |Q|-periodic word in S ∪ S⁻¹ whose prefixes are distinct\n   modulo φ before |Q| and close modulo φ, and the period product has order |ker φ|, then t is a Hamiltonian cycle of\n   Cay(G; S) when |G| ≥ 3.\n2. **Theorem 2 (Witte).** For every prime p, every connected Cayley graph on a finite p-group with at least three elements\n   has a Hamiltonian cycle.\n3. **Lemma 3.** Cay(G; S) is Hamiltonian if z ∈ S, or if the odd labels generate P, or if a label (t, ζ) has t ∈ Z(P), or\n   (with the assertion for smaller p-groups) if a label (t, 1) has 1 ≠ t ∈ Z(P).\n4. **Theorem 4.** The assertion holds iff it holds in the residual case: induction hypothesis on smaller p-groups, z ∉ S,\n   the odd labels not generating P, and no label x ≠ 1 with π(x) central.\n5. **Theorem 5.** If |P'| ≤ p² and e^p = 1 for every e ∈ P', every connected Cayley graph on P × Z₂ with at least three\n   vertices has a Hamiltonian cycle.\n6. **Proposition 6.** A lift word at a surjection with kernel of prime order gives a Hamiltonian cycle; a one-cycle labelling\n   with voltage ≠ 1 gives a lift word; having a central lift is monotone in S.\n7. **Theorem 7.** The assertion is equivalent to its restriction to the triples of Theorem 4 with P outside the class of\n   Theorem 5, no central lift, and S irredundant (every S \\ {x} disconnects); in every such triple P' is cyclic or\n   |P'| ≥ p³.\n8. **Theorem 8.** Every noncyclic normal subgroup M of P contains N ≤ K with N ≤ Z(P), |N| = p, |K| = p², [K, P] ≤ N and K of\n   exponent p; if P' is noncyclic the pair lies in P' ≤ Φ(P).\n9. **Theorem 9.** If K ≤ Φ(P) is normal and S is an irredundant generating set, two distinct elements x, y of S ∪ S⁻¹ with\n   x⁻¹y ∈ K × 1 satisfy y = x⁻¹, x₁ ∈ K and x₂ = ζ.\n10. **Proposition 10.** For a stratum (N, K) and k ∈ K \\ N, a section equivariant under c = (k, 1)N exists, and every\n    c-invariant labelling of (P/N) × C₂ has voltage 1.\n11. **Proposition 11.** A one-cycle labelling with labels in S ∪ S⁻¹ whose voltage cochain sums to a nonzero value gives a\n    central lift.\n12. **Proposition 12.** The voltage cochain is never a potential: a potential form forces a character to vanish on a\n    nontrivial central element of the kernel.\n13. **Proposition 13.** For a central kernel of odd order > 1, a symmetric generating set T and c central, some labelling in T\n    with bijective successor map has voltage ≠ c.\n14. **Theorem 14.** Without a central lift, every one-cycle labelling ℓ has voltage 1 and every switch of ℓ along a T-closed\n    set U that stays one cycle has exchange product 1; conversely a nontrivial product gives a central lift; a switch is one\n    cycle when its return map is.\n15. **Theorem 15.** Four points x₀, zx₀, x₂, zx₂ in cyclic order on a one-cycle ℓ invariant under z, with labels σ, τ closing\n    squares, and R = σ(ℓx₂)⁻¹τ(ℓx₀)⁻¹ ≠ 1 give a central lift; for σ = s, τ = s⁻¹, ℓx₂ = t, ℓx₀ = t⁻¹ the relator is\n    [s, t⁻¹].\n16. **Theorem 16.** Let C = (w₀, …, w_{m−1}) be a cycle of the exchange permutation T with zw₀ ∉ C, along which T, κ, ℓ\n    commute with the translation by z, and R_C = ∏ κ(w_i) ℓ(w_{i+1})⁻¹. The exchange product over C ∪ zC is R_C²; if the\n    switch along C ∪ zC is one cycle and R_C ≠ 1, there is a central lift; the switch is one cycle when the return map\n    j ↦ σ(j) + 1 mod M on the M points reaches every index, in particular for σ(j) = j + k mod M with gcd(k + 1, M) = 1.\n17. **Proposition 17.** On W = C₃ ≀ C₃ (order 81, generated by a and b, W' noncyclic) with S = {(a, ζ), (b, 1)}, no\n    s, t ∈ S ∪ S⁻¹ have [s, t⁻¹] ∈ ker φ_N \\ {1} for any central N; |W'| ≤ 9 with exponent 3, and every connected Cayley\n    graph on W × Z₂ is Hamiltonian.\n18. **Proposition 18.** At a central kernel of prime order, a joint cover of a target of voltage ≠ 1 by one-cycle switches\n    exists iff some one-cycle labelling has voltage ≠ 1.\n19. **Proposition 19.** For K ≤ Φ(P) normal, a step of a switch inside one coset of K × 1 is trivial or an inversion of an\n    odd label in K × ζ; the rotation through two fibres has an explicit value.\n20. **Proposition 20.** Three certificate forms are excluded: coboundaries on all arcs, switches with all switch elements in\n    H, and Hamiltonian words that begin with a closed Hamiltonian walk of a central quotient when no central lift exists.\n\n## How the proof works\n\n* **Lifting through a central quotient.** For φ : G → Q with central kernel and a section s, a labelling ℓ of Q with one\n  cycle has voltage V(ℓ) = ∏_q s(q) ℓ(q) s(q φ(ℓ q))⁻¹; its orbit word has period product V(ℓ), so V(ℓ) ≠ 1 at a kernel of\n  prime order is a Hamiltonian cycle of Cay(G; S) by the Factor Group Lemma.\n* **The class of Theorem 5.** It is closed under subquotients, so a strong induction on |P| runs inside it. After the closed\n  cases of Lemma 3 a prism over a cycle of a subgroup of P^{ab} × C₂ has rotations whose voltages are commutators\n  [c, t]^{±1}; not all vanish unless c is central. For |P'| = p² the commutator snake on a 2k × (r + 2) grid has voltage\n  d^{1 - k(r+2)}, and Burnside's basis theorem chooses minimal generating subsets.\n* **Exchange identity.** Switching ℓ to κ on a T-closed set U multiplies the voltage by ∏_{w∈U} v(w, κw) v(Tw, ℓ(Tw))⁻¹, the\n  product over the T-cycles in U of their relators. A switch is one cycle when its return map on U is one cycle.\n* **Translate holonomy.** Under a translation z preserving T, κ and ℓ along a T-cycle C, the relators of C and zC are equal, so\n  the exchange product is R_C², which is ≠ 1 because p is odd.\n\n## Formal verification\n\n| Statement | What it says | Lean declaration |\n|---|---|---|\n| Lemma 1 | Factor Group Lemma: a periodic word that is a Hamiltonian cycle of a quotient and whose period product generates the kernel gives a Hamiltonian cycle | [`factor_group_lemma`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L70), [`factor_group_lemma_hasHamiltonianCycle`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L112) |\n| Theorem 2 | Witte's theorem: every connected Cayley graph on a p-group with at least three elements is Hamiltonian | [`main_pgroup`](lean/CayleyPGroupTimesTwo/Witte.lean#L475), [`layer_hamiltonian`](lean/CayleyPGroupTimesTwo/Witte.lean#L465) |\n| Lemma 3 | Closed cases: spanning subgraphs, z = (1, ζ) ∈ S, odd labels generating P, central labels | [`hasHamiltonianCycle_mono`](lean/CayleyPGroupTimesTwo/Reduction.lean#L26), [`hasHamiltonianCycle_of_mem_z`](lean/CayleyPGroupTimesTwo/Parity.lean#L266), [`hasHamiltonianCycle_of_odd_part`](lean/CayleyPGroupTimesTwo/Reduction.lean#L33), [`hasHamiltonianCycle_of_central_odd`](lean/CayleyPGroupTimesTwo/Central.lean#L218), [`hasHamiltonianCycle_of_central_even`](lean/CayleyPGroupTimesTwo/CentralEven.lean#L236) |\n| Theorem 4 | The assertion is equivalent to its residual form | [`statement_iff_residual`](lean/CayleyPGroupTimesTwo/Residual.lean#L99), [`statement_of_residual`](lean/CayleyPGroupTimesTwo/Residual.lean#L57) |\n| Theorem 5 | P' of order at most p² and exponent p: every connected Cayley graph on P × Z₂ is Hamiltonian | [`allCayleyHamiltonian_of_small_commutator`](lean/CayleyPGroupTimesTwo/SmallCommutator.lean#L32), [`hasHamiltonianCycle_of_card_commutator`](lean/CayleyPGroupTimesTwo/PrimeCommutator.lean#L99), [`hasHamiltonianCycle_of_commutator_snake`](lean/CayleyPGroupTimesTwo/CommutatorSnake.lean#L495) |\n| Proposition 6 | Lift words and central lifts give Hamiltonian cycles; one-cycle labellings of voltage ≠ 1 give lift words; monotonicity in S | [`hasHamiltonianCycle_of_liftWordAt`](lean/CayleyPGroupTimesTwo/RemainderLift.lean#L42), [`liftWordAt_of_oneCycle`](lean/CayleyPGroupTimesTwo/RemainderLift.lean#L50), [`hasHamiltonianCycle_of_centralLift`](lean/CayleyPGroupTimesTwo/RemainderLift.lean#L157), [`centralLift_mono`](lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L29) |\n| Theorem 7 | Exact reduction to irredundant label sets without a central lift, outside the class of Theorem 5; there P' is cyclic or has order at least p³ | [`statement_iff_noLiftRemainder`](lean/CayleyPGroupTimesTwo/RemainderLiftConfig.lean#L374), [`statement_iff_noLiftRemainderMin`](lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L83), [`pow_three_le_card_commutator`](lean/CayleyPGroupTimesTwo/CommutatorLocus.lean#L19) |\n| Theorem 8 | Every noncyclic normal subgroup contains a central C_p × C_p stratum (classical) | [`forall_exists_stratum`](lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L472), [`stratumCp2_of_not_isCyclic`](lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L480), [`exists_stratum_le_commutator`](lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L491) |\n| Theorem 9 | Same-fibre law for irredundant generating sets and K ≤ Φ(P) | [`forall_eq_inv_of_sameFibre`](lean/CayleyPGroupTimesTwo/SameFibre.lean#L161), [`closure_irredundant_of_connected`](lean/CayleyPGroupTimesTwo/SameFibre.lean#L170) |\n| Proposition 10 | Labellings invariant under a stratum translation carry voltage 1 | [`ec2_flat_of_invariant_stratum`](lean/CayleyPGroupTimesTwo/EmptyCp2.lean#L217) |\n| Proposition 11 | A one-cycle labelling pairing nonzero with the voltage cochain gives a central lift | [`centralLift_of_pairing`](lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L123) |\n| Proposition 12 | The voltage cochain is never a potential | [`not_faithful_of_fibrePotential_level`](lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L138) |\n| Proposition 13 | Labellings with bijective successor map and voltage ≠ c exist | [`exists_factorVolt_ne_of_label`](lean/CayleyPGroupTimesTwo/ExchangeBaseRef.lean#L138) |\n| Theorem 14 | Exchange alternative at a central level, with the return-map law | [`exchange_eq_one_of_not_centralLift`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L64), [`centralLift_of_exchange_ne_one`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L40), [`isOneCycle_switchLabel_of_return`](lean/CayleyPGroupTimesTwo/ExchangeReturn.lean#L124) |\n| Theorem 15 | Square switch: a nontrivial relator R gives holonomy R² and a central lift | [`centralLift_of_square_relator`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L215), [`centralLift_of_commutator_relator`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L315), [`isOneCycle_doubleSwap`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L50), [`prod_exchangeFactor_doubleSwap`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L171) |\n| Theorem 16 | Translate cycles of any length: holonomy R_C², a central lift, and the return law for rotations | [`centralLift_of_translateRungs`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L272), [`centralLift_of_translateCycle`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L227), [`prod_exchangeFactor_translate`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L181), [`isOneCycle_switchLabel_of_rungOrder`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L57), [`backReturn_reach`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L173) |\n| Proposition 17 | On C₃ ≀ C₃ with S = {(a, ζ), (b, 1)} the commutator form of Theorem 15 has no input at any central level; all Cayley graphs on (C₃ ≀ C₃) × Z₂ are Hamiltonian | [`wreathC3_no_commutator_relator`](lean/CayleyPGroupTimesTwo/WreathC3.lean#L247), [`commutatorElement_eq_one_of_letters`](lean/CayleyPGroupTimesTwo/WreathC3.lean#L193), [`wreathC3_not_isCyclic_commutator`](lean/CayleyPGroupTimesTwo/WreathC3.lean#L161), [`wreathC3_smallCommutator`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L327), [`wreathC3_allCayleyHamiltonian`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L340) |\n| Proposition 18 | Joint covers exist exactly when some one-cycle labelling has voltage ≠ 1 | [`jointCoverAt_iff`](lean/CayleyPGroupTimesTwo/ExchangeJoint.lean#L160) |\n| Proposition 19 | Steps inside one fibre are trivial or inversions; the rotation through two fibres | [`eq_or_inv_of_fibre_step`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L89), [`exchangeValue_of_two_fibres`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L123) |\n| Proposition 20 | Three certificate forms excluded | [`not_coboundary_of_connected`](lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean#L96), [`not_dist_of_switch_mem`](lean/CayleyPGroupTimesTwo/SchreierSwitch.lean#L116), [`lf_passes_void`](lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean#L149) |\n\nAll declarations depend only on the axioms propext, Classical.choice and Quot.sound. Argued outside Lean: the identification\nof the quoted question with `Statement` (the reading in `Statement.lean`), the worked example's hand computation, and the\nnext statements of the note's last section. Credits (read sources, no third-party code is copied or adapted): D. W. Morris,\ntalk slides, UCLA, February 2015 (the question); E. Ghaderpour and D. W. Morris, arXiv:1111.6216 (Theorem 1.2, (2.4), Lemma\n3.3, Definition 5.1 and Lemma 5.2, the commutator snake and connected sums); K. Kutnar, D. Marušič, D. W. Morris, J. Morris\nand P. Šparl, arXiv:1009.5795 (Definition 1.1, Corollary 2.8, the Factor Group Lemma; Theorem 1.2 for the orders 2p, 2p²,\n2p³); F. Lehner, F. Maghsoudi and B. Miraftab, arXiv:2607.14440 (Theorem 1.1, the same orders); F. Maghsoudi, D. Marušič\nand B. Miraftab, arXiv:2611.13415 (Lemma 2.4, Corollary 2.6, the proof of Witte's theorem); D. Gorenstein, *Finite Groups*,\nTheorem 5.4.10. Witte's theorem (D. Witte, J. Combin. Theory Ser. B 40 (1986) 107–112) is cited through Maghsoudi, Marušič\nand Miraftab.\n\n[Guide](GUIDE.pdf) · [Research note](hamiltonian-cayley-p-times-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 18630,
+  "readme_lines": 146,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Hamiltonian cycles in Cayley graphs on P × Z₂ for odd p-groups: commutator subgroups of exponent p and order at most p², and an exact reduction of the general case",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Our contribution",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 35
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 88
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 102
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 140
+    }
+  ],
+  "sections": {
+    "Hamiltonian cycles in Cayley graphs on P × Z₂ for odd p-groups: commutator subgroups of exponent p and order at most p², and an exact reduction of the general case": {
+      "level": 1,
+      "line": 1,
+      "chars": 18462,
+      "text": "In his talk *Hamiltonian cycles in some easy Cayley graphs* (UCLA, February 2015, slide 6), D. W. Morris writes a finite\nnilpotent group as G = P₁ × ⋯ × P_r with |P_i| a prime power, recalls that a Hamiltonian cycle exists when r = 1 (Witte,\n1986), and states: \"Open Problem. Find ham cycle when r = 2 (and |P₂| = Z₂).\" So the question is: for every odd prime p,\nevery finite p-group P and every generating set S of P × Z₂, does the Cayley graph Cay(P × Z₂; S) have a Hamiltonian cycle?\nWhen the commutator subgroup P' is cyclic, the answer is yes by Ghaderpour and Morris (arXiv:1111.6216, Theorem 1.2). This\npackage answers a case of the authors' question: the answer is yes when P' has exponent p and order at most p², which beyond\nthe cyclic case is the case P' ≅ C_p × C_p. For all other P it proves that the full assertion is equivalent to its\nrestriction to irredundant generating sets without a *central lift* (a Hamiltonian cycle of a quotient by a central subgroup\nof prime order that lifts through the Factor Group Lemma), and it proves structure theorems for that remainder: switches\nalong translate cycles of any length that produce central lifts, and a theorem that the commutator form of the square switch\nhas no input on the wreath product C₃ ≀ C₃. Everything is checked in Lean 4 with mathlib.\n\n## Our contribution\n\nThe theorems proved here, numbered as in the note (`hamiltonian-cayley-p-times-two.pdf`):\n\n* **Theorem 5** (`allCayleyHamiltonian_of_small_commutator`): for every odd prime p and every finite p-group P whose commutator subgroup P' has order at most p² and exponent p, every connected Cayley graph on P × Z₂ with at least three vertices has a Hamiltonian cycle; beyond P' cyclic this is the case P' ≅ C_p × C_p.\n* **Theorems 4 and 7** (`statement_iff_residual`, `statement_iff_noLiftRemainderMin`, `pow_three_le_card_commutator`): the full assertion is equivalent to its restriction to irredundant generating sets that admit no central lift, outside the class of Theorem 5; in that remainder P' is cyclic or |P'| ≥ p³.\n* **Theorem 9** (`forall_eq_inv_of_sameFibre`): for K ≤ Φ(P) normal and S an irredundant generating set, two distinct labels of S ∪ S⁻¹ in one coset of K × 1 are an odd label and its inverse.\n* **Propositions 10 to 13** (`ec2_flat_of_invariant_stratum`, `centralLift_of_pairing`, `not_faithful_of_fibrePotential_level`, `exists_factorVolt_ne_of_label`): labellings invariant under a stratum translation carry voltage 1; a one-cycle labelling pairing nonzero with the voltage cochain gives a central lift; the voltage cochain is never a potential; labellings with bijective successor map and voltage ≠ c exist.\n* **Theorem 14** (`exchange_eq_one_of_not_centralLift`): without a central lift every one-cycle labelling has voltage 1 and every switch along a T-closed set that stays one cycle has exchange product 1; a switch is one cycle when its return map is.\n* **Theorems 15 and 16** (`centralLift_of_square_relator`, `centralLift_of_translateRungs`): a switch along a cycle C of the exchange permutation and its translate zC, of any length, with relator R_C ≠ 1 at a central level of order p carries the holonomy R_C² ≠ 1 and gives a central lift; the return law makes such a switch one cycle for every rotation σ(j) = j + k mod M with gcd(k + 1, M) = 1; the square switch is the case M = 4.\n* **Proposition 17** (`wreathC3_no_commutator_relator`, `wreathC3_allCayleyHamiltonian`): on the wreath product C₃ ≀ C₃ with S = {(a, ζ), (b, 1)} no commutator [s, t⁻¹] of two labels lies in a central kernel minus 1, so the commutator form of the square switch has no input there; every connected Cayley graph on (C₃ ≀ C₃) × Z₂ is Hamiltonian (an instance of Theorem 5).\n* **Propositions 18 to 20** (`jointCoverAt_iff`, `eq_or_inv_of_fibre_step`, `not_coboundary_of_connected`): joint covers by one-cycle switches exist exactly when one labelling of voltage ≠ 1 exists; steps of a switch inside one fibre are trivial or inversions; three certificate forms (coboundaries on all arcs, switch elements in a subgroup, Hamiltonian words that open with a closed walk of a central quotient) are excluded.\n\nProved again on the way, with credit: the Factor Group Lemma (Lemma 1; Kutnar, Marušič, Morris, Morris and Šparl,\narXiv:1009.5795, Corollary 2.8; Ghaderpour and Morris, arXiv:1111.6216, (2.4)), Witte's theorem for p-groups (Theorem 2;\nD. Witte, J. Combin. Theory Ser. B 40 (1986), with the proof of Maghsoudi, Marušič and Miraftab, arXiv:2611.13415), the\nstandard closed cases (Lemma 3), the Factor Group Lemma in voltage form (Proposition 6) and the classical lemma that a\nnoncyclic normal subgroup of a p-group, p odd, contains a normal subgroup C_p × C_p (Theorem 8; D. Gorenstein, *Finite\nGroups*, Theorem 5.4.10).\n\n## Result\n\nThroughout, p is an odd prime, P a finite p-group, G = P × C₂ with C₂ = {1, ζ}, π : G → P the projection, z = (1, ζ), and a\nlabel x ∈ S is odd when x₂ = ζ.\n\n1. **Lemma 1 (Factor Group Lemma).** If φ : G → Q is onto, t is a |Q|-periodic word in S ∪ S⁻¹ whose prefixes are distinct\n   modulo φ before |Q| and close modulo φ, and the period product has order |ker φ|, then t is a Hamiltonian cycle of\n   Cay(G; S) when |G| ≥ 3.\n2. **Theorem 2 (Witte).** For every prime p, every connected Cayley graph on a finite p-group with at least three elements\n   has a Hamiltonian cycle.\n3. **Lemma 3.** Cay(G; S) is Hamiltonian if z ∈ S, or if the odd labels generate P, or if a label (t, ζ) has t ∈ Z(P), or\n   (with the assertion for smaller p-groups) if a label (t, 1) has 1 ≠ t ∈ Z(P).\n4. **Theorem 4.** The assertion holds iff it holds in the residual case: induction hypothesis on smaller p-groups, z ∉ S,\n   the odd labels not generating P, and no label x ≠ 1 with π(x) central.\n5. **Theorem 5.** If |P'| ≤ p² and e^p = 1 for every e ∈ P', every connected Cayley graph on P × Z₂ with at least three\n   vertices has a Hamiltonian cycle.\n6. **Proposition 6.** A lift word at a surjection with kernel of prime order gives a Hamiltonian cycle; a one-cycle labelling\n   with voltage ≠ 1 gives a lift word; having a central lift is monotone in S.\n7. **Theorem 7.** The assertion is equivalent to its restriction to the triples of Theorem 4 with P outside the class of\n   Theorem 5, no central lift, and S irredundant (every S \\ {x} disconnects); in every such triple P' is cyclic or\n   |P'| ≥ p³.\n8. **Theorem 8.** Every noncyclic normal subgroup M of P contains N ≤ K with N ≤ Z(P), |N| = p, |K| = p², [K, P] ≤ N and K of\n   exponent p; if P' is noncyclic the pair lies in P' ≤ Φ(P).\n9. **Theorem 9.** If K ≤ Φ(P) is normal and S is an irredundant generating set, two distinct elements x, y of S ∪ S⁻¹ with\n   x⁻¹y ∈ K × 1 satisfy y = x⁻¹, x₁ ∈ K and x₂ = ζ.\n10. **Proposition 10.** For a stratum (N, K) and k ∈ K \\ N, a section equivariant under c = (k, 1)N exists, and every\n    c-invariant labelling of (P/N) × C₂ has voltage 1.\n11. **Proposition 11.** A one-cycle labelling with labels in S ∪ S⁻¹ whose voltage cochain sums to a nonzero value gives a\n    central lift.\n12. **Proposition 12.** The voltage cochain is never a potential: a potential form forces a character to vanish on a\n    nontrivial central element of the kernel.\n13. **Proposition 13.** For a central kernel of odd order > 1, a symmetric generating set T and c central, some labelling in T\n    with bijective successor map has voltage ≠ c.\n14. **Theorem 14.** Without a central lift, every one-cycle labelling ℓ has voltage 1 and every switch of ℓ along a T-closed\n    set U that stays one cycle has exchange product 1; conversely a nontrivial product gives a central lift; a switch is one\n    cycle when its return map is.\n15. **Theorem 15.** Four points x₀, zx₀, x₂, zx₂ in cyclic order on a one-cycle ℓ invariant under z, with labels σ, τ closing\n    squares, and R = σ(ℓx₂)⁻¹τ(ℓx₀)⁻¹ ≠ 1 give a central lift; for σ = s, τ = s⁻¹, ℓx₂ = t, ℓx₀ = t⁻¹ the relator is\n    [s, t⁻¹].\n16. **Theorem 16.** Let C = (w₀, …, w_{m−1}) be a cycle of the exchange permutation T with zw₀ ∉ C, along which T, κ, ℓ\n    commute with the translation by z, and R_C = ∏ κ(w_i) ℓ(w_{i+1})⁻¹. The exchange product over C ∪ zC is R_C²; if the\n    switch along C ∪ zC is one cycle and R_C ≠ 1, there is a central lift; the switch is one cycle when the return map\n    j ↦ σ(j) + 1 mod M on the M points reaches every index, in particular for σ(j) = j + k mod M with gcd(k + 1, M) = 1.\n17. **Proposition 17.** On W = C₃ ≀ C₃ (order 81, generated by a and b, W' noncyclic) with S = {(a, ζ), (b, 1)}, no\n    s, t ∈ S ∪ S⁻¹ have [s, t⁻¹] ∈ ker φ_N \\ {1} for any central N; |W'| ≤ 9 with exponent 3, and every connected Cayley\n    graph on W × Z₂ is Hamiltonian.\n18. **Proposition 18.** At a central kernel of prime order, a joint cover of a target of voltage ≠ 1 by one-cycle switches\n    exists iff some one-cycle labelling has voltage ≠ 1.\n19. **Proposition 19.** For K ≤ Φ(P) normal, a step of a switch inside one coset of K × 1 is trivial or an inversion of an\n    odd label in K × ζ; the rotation through two fibres has an explicit value.\n20. **Proposition 20.** Three certificate forms are excluded: coboundaries on all arcs, switches with all switch elements in\n    H, and Hamiltonian words that begin with a closed Hamiltonian walk of a central quotient when no central lift exists.\n\n## How the proof works\n\n* **Lifting through a central quotient.** For φ : G → Q with central kernel and a section s, a labelling ℓ of Q with one\n  cycle has voltage V(ℓ) = ∏_q s(q) ℓ(q) s(q φ(ℓ q))⁻¹; its orbit word has period product V(ℓ), so V(ℓ) ≠ 1 at a kernel of\n  prime order is a Hamiltonian cycle of Cay(G; S) by the Factor Group Lemma.\n* **The class of Theorem 5.** It is closed under subquotients, so a strong induction on |P| runs inside it. After the closed\n  cases of Lemma 3 a prism over a cycle of a subgroup of P^{ab} × C₂ has rotations whose voltages are commutators\n  [c, t]^{±1}; not all vanish unless c is central. For |P'| = p² the commutator snake on a 2k × (r + 2) grid has voltage\n  d^{1 - k(r+2)}, and Burnside's basis theorem chooses minimal generating subsets.\n* **Exchange identity.** Switching ℓ to κ on a T-closed set U multiplies the voltage by ∏_{w∈U} v(w, κw) v(Tw, ℓ(Tw))⁻¹, the\n  product over the T-cycles in U of their relators. A switch is one cycle when its return map on U is one cycle.\n* **Translate holonomy.** Under a translation z preserving T, κ and ℓ along a T-cycle C, the relators of C and zC are equal, so\n  the exchange product is R_C², which is ≠ 1 because p is odd.\n\n## Formal verification\n\n| Statement | What it says | Lean declaration |\n|---|---|---|\n| Lemma 1 | Factor Group Lemma: a periodic word that is a Hamiltonian cycle of a quotient and whose period product generates the kernel gives a Hamiltonian cycle | [`factor_group_lemma`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L70), [`factor_group_lemma_hasHamiltonianCycle`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L112) |\n| Theorem 2 | Witte's theorem: every connected Cayley graph on a p-group with at least three elements is Hamiltonian | [`main_pgroup`](lean/CayleyPGroupTimesTwo/Witte.lean#L475), [`layer_hamiltonian`](lean/CayleyPGroupTimesTwo/Witte.lean#L465) |\n| Lemma 3 | Closed cases: spanning subgraphs, z = (1, ζ) ∈ S, odd labels generating P, central labels | [`hasHamiltonianCycle_mono`](lean/CayleyPGroupTimesTwo/Reduction.lean#L26), [`hasHamiltonianCycle_of_mem_z`](lean/CayleyPGroupTimesTwo/Parity.lean#L266), [`hasHamiltonianCycle_of_odd_part`](lean/CayleyPGroupTimesTwo/Reduction.lean#L33), [`hasHamiltonianCycle_of_central_odd`](lean/CayleyPGroupTimesTwo/Central.lean#L218), [`hasHamiltonianCycle_of_central_even`](lean/CayleyPGroupTimesTwo/CentralEven.lean#L236) |\n| Theorem 4 | The assertion is equivalent to its residual form | [`statement_iff_residual`](lean/CayleyPGroupTimesTwo/Residual.lean#L99), [`statement_of_residual`](lean/CayleyPGroupTimesTwo/Residual.lean#L57) |\n| Theorem 5 | P' of order at most p² and exponent p: every connected Cayley graph on P × Z₂ is Hamiltonian | [`allCayleyHamiltonian_of_small_commutator`](lean/CayleyPGroupTimesTwo/SmallCommutator.lean#L32), [`hasHamiltonianCycle_of_card_commutator`](lean/CayleyPGroupTimesTwo/PrimeCommutator.lean#L99), [`hasHamiltonianCycle_of_commutator_snake`](lean/CayleyPGroupTimesTwo/CommutatorSnake.lean#L495) |\n| Proposition 6 | Lift words and central lifts give Hamiltonian cycles; one-cycle labellings of voltage ≠ 1 give lift words; monotonicity in S | [`hasHamiltonianCycle_of_liftWordAt`](lean/CayleyPGroupTimesTwo/RemainderLift.lean#L42), [`liftWordAt_of_oneCycle`](lean/CayleyPGroupTimesTwo/RemainderLift.lean#L50), [`hasHamiltonianCycle_of_centralLift`](lean/CayleyPGroupTimesTwo/RemainderLift.lean#L157), [`centralLift_mono`](lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L29) |\n| Theorem 7 | Exact reduction to irredundant label sets without a central lift, outside the class of Theorem 5; there P' is cyclic or has order at least p³ | [`statement_iff_noLiftRemainder`](lean/CayleyPGroupTimesTwo/RemainderLiftConfig.lean#L374), [`statement_iff_noLiftRemainderMin`](lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L83), [`pow_three_le_card_commutator`](lean/CayleyPGroupTimesTwo/CommutatorLocus.lean#L19) |\n| Theorem 8 | Every noncyclic normal subgroup contains a central C_p × C_p stratum (classical) | [`forall_exists_stratum`](lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L472), [`stratumCp2_of_not_isCyclic`](lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L480), [`exists_stratum_le_commutator`](lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L491) |\n| Theorem 9 | Same-fibre law for irredundant generating sets and K ≤ Φ(P) | [`forall_eq_inv_of_sameFibre`](lean/CayleyPGroupTimesTwo/SameFibre.lean#L161), [`closure_irredundant_of_connected`](lean/CayleyPGroupTimesTwo/SameFibre.lean#L170) |\n| Proposition 10 | Labellings invariant under a stratum translation carry voltage 1 | [`ec2_flat_of_invariant_stratum`](lean/CayleyPGroupTimesTwo/EmptyCp2.lean#L217) |\n| Proposition 11 | A one-cycle labelling pairing nonzero with the voltage cochain gives a central lift | [`centralLift_of_pairing`](lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L123) |\n| Proposition 12 | The voltage cochain is never a potential | [`not_faithful_of_fibrePotential_level`](lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L138) |\n| Proposition 13 | Labellings with bijective successor map and voltage ≠ c exist | [`exists_factorVolt_ne_of_label`](lean/CayleyPGroupTimesTwo/ExchangeBaseRef.lean#L138) |\n| Theorem 14 | Exchange alternative at a central level, with the return-map law | [`exchange_eq_one_of_not_centralLift`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L64), [`centralLift_of_exchange_ne_one`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L40), [`isOneCycle_switchLabel_of_return`](lean/CayleyPGroupTimesTwo/ExchangeReturn.lean#L124) |\n| Theorem 15 | Square switch: a nontrivial relator R gives holonomy R² and a central lift | [`centralLift_of_square_relator`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L215), [`centralLift_of_commutator_relator`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L315), [`isOneCycle_doubleSwap`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L50), [`prod_exchangeFactor_doubleSwap`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L171) |\n| Theorem 16 | Translate cycles of any length: holonomy R_C², a central lift, and the return law for rotations | [`centralLift_of_translateRungs`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L272), [`centralLift_of_translateCycle`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L227), [`prod_exchangeFactor_translate`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L181), [`isOneCycle_switchLabel_of_rungOrder`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L57), [`backReturn_reach`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L173) |\n| Proposition 17 | On C₃ ≀ C₃ with S = {(a, ζ), (b, 1)} the commutator form of Theorem 15 has no input at any central level; all Cayley graphs on (C₃ ≀ C₃) × Z₂ are Hamiltonian | [`wreathC3_no_commutator_relator`](lean/CayleyPGroupTimesTwo/WreathC3.lean#L247), [`commutatorElement_eq_one_of_letters`](lean/CayleyPGroupTimesTwo/WreathC3.lean#L193), [`wreathC3_not_isCyclic_commutator`](lean/CayleyPGroupTimesTwo/WreathC3.lean#L161), [`wreathC3_smallCommutator`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L327), [`wreathC3_allCayleyHamiltonian`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L340) |\n| Proposition 18 | Joint covers exist exactly when some one-cycle labelling has voltage ≠ 1 | [`jointCoverAt_iff`](lean/CayleyPGroupTimesTwo/ExchangeJoint.lean#L160) |\n| Proposition 19 | Steps inside one fibre are trivial or inversions; the rotation through two fibres | [`eq_or_inv_of_fibre_step`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L89), [`exchangeValue_of_two_fibres`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L123) |\n| Proposition 20 | Three certificate forms excluded | [`not_coboundary_of_connected`](lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean#L96), [`not_dist_of_switch_mem`](lean/CayleyPGroupTimesTwo/SchreierSwitch.lean#L116), [`lf_passes_void`](lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean#L149) |\n\nAll declarations depend only on the axioms propext, Classical.choice and Quot.sound. Argued outside Lean: the identification\nof the quoted question with `Statement` (the reading in `Statement.lean`), the worked example's hand computation, and the\nnext statements of the note's last section. Credits (read sources, no third-party code is copied or adapted): D. W. Morris,\ntalk slides, UCLA, February 2015 (the question); E. Ghaderpour and D. W. Morris, arXiv:1111.6216 (Theorem 1.2, (2.4), Lemma\n3.3, Definition 5.1 and Lemma 5.2, the commutator snake and connected sums); K. Kutnar, D. Marušič, D. W. Morris, J. Morris\nand P. Šparl, arXiv:1009.5795 (Definition 1.1, Corollary 2.8, the Factor Group Lemma; Theorem 1.2 for the orders 2p, 2p²,\n2p³); F. Lehner, F. Maghsoudi and B. Miraftab, arXiv:2607.14440 (Theorem 1.1, the same orders); F. Maghsoudi, D. Marušič\nand B. Miraftab, arXiv:2611.13415 (Lemma 2.4, Corollary 2.6, the proof of Witte's theorem); D. Gorenstein, *Finite Groups*,\nTheorem 5.4.10. Witte's theorem (D. Witte, J. Combin. Theory Ser. B 40 (1986) 107–112) is cited through Maghsoudi, Marušič\nand Miraftab.\n\n[Guide](GUIDE.pdf) · [Research note](hamiltonian-cayley-p-times-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Our contribution": {
+      "level": 2,
+      "line": 15,
+      "chars": 3428,
+      "text": "The theorems proved here, numbered as in the note (`hamiltonian-cayley-p-times-two.pdf`):\n\n* **Theorem 5** (`allCayleyHamiltonian_of_small_commutator`): for every odd prime p and every finite p-group P whose commutator subgroup P' has order at most p² and exponent p, every connected Cayley graph on P × Z₂ with at least three vertices has a Hamiltonian cycle; beyond P' cyclic this is the case P' ≅ C_p × C_p.\n* **Theorems 4 and 7** (`statement_iff_residual`, `statement_iff_noLiftRemainderMin`, `pow_three_le_card_commutator`): the full assertion is equivalent to its restriction to irredundant generating sets that admit no central lift, outside the class of Theorem 5; in that remainder P' is cyclic or |P'| ≥ p³.\n* **Theorem 9** (`forall_eq_inv_of_sameFibre`): for K ≤ Φ(P) normal and S an irredundant generating set, two distinct labels of S ∪ S⁻¹ in one coset of K × 1 are an odd label and its inverse.\n* **Propositions 10 to 13** (`ec2_flat_of_invariant_stratum`, `centralLift_of_pairing`, `not_faithful_of_fibrePotential_level`, `exists_factorVolt_ne_of_label`): labellings invariant under a stratum translation carry voltage 1; a one-cycle labelling pairing nonzero with the voltage cochain gives a central lift; the voltage cochain is never a potential; labellings with bijective successor map and voltage ≠ c exist.\n* **Theorem 14** (`exchange_eq_one_of_not_centralLift`): without a central lift every one-cycle labelling has voltage 1 and every switch along a T-closed set that stays one cycle has exchange product 1; a switch is one cycle when its return map is.\n* **Theorems 15 and 16** (`centralLift_of_square_relator`, `centralLift_of_translateRungs`): a switch along a cycle C of the exchange permutation and its translate zC, of any length, with relator R_C ≠ 1 at a central level of order p carries the holonomy R_C² ≠ 1 and gives a central lift; the return law makes such a switch one cycle for every rotation σ(j) = j + k mod M with gcd(k + 1, M) = 1; the square switch is the case M = 4.\n* **Proposition 17** (`wreathC3_no_commutator_relator`, `wreathC3_allCayleyHamiltonian`): on the wreath product C₃ ≀ C₃ with S = {(a, ζ), (b, 1)} no commutator [s, t⁻¹] of two labels lies in a central kernel minus 1, so the commutator form of the square switch has no input there; every connected Cayley graph on (C₃ ≀ C₃) × Z₂ is Hamiltonian (an instance of Theorem 5).\n* **Propositions 18 to 20** (`jointCoverAt_iff`, `eq_or_inv_of_fibre_step`, `not_coboundary_of_connected`): joint covers by one-cycle switches exist exactly when one labelling of voltage ≠ 1 exists; steps of a switch inside one fibre are trivial or inversions; three certificate forms (coboundaries on all arcs, switch elements in a subgroup, Hamiltonian words that open with a closed walk of a central quotient) are excluded.\n\nProved again on the way, with credit: the Factor Group Lemma (Lemma 1; Kutnar, Marušič, Morris, Morris and Šparl,\narXiv:1009.5795, Corollary 2.8; Ghaderpour and Morris, arXiv:1111.6216, (2.4)), Witte's theorem for p-groups (Theorem 2;\nD. Witte, J. Combin. Theory Ser. B 40 (1986), with the proof of Maghsoudi, Marušič and Miraftab, arXiv:2611.13415), the\nstandard closed cases (Lemma 3), the Factor Group Lemma in voltage form (Proposition 6) and the classical lemma that a\nnoncyclic normal subgroup of a p-group, p odd, contains a normal subgroup C_p × C_p (Theorem 8; D. Gorenstein, *Finite\nGroups*, Theorem 5.4.10)."
+    },
+    "Result": {
+      "level": 2,
+      "line": 35,
+      "chars": 4527,
+      "text": "Throughout, p is an odd prime, P a finite p-group, G = P × C₂ with C₂ = {1, ζ}, π : G → P the projection, z = (1, ζ), and a\nlabel x ∈ S is odd when x₂ = ζ.\n\n1. **Lemma 1 (Factor Group Lemma).** If φ : G → Q is onto, t is a |Q|-periodic word in S ∪ S⁻¹ whose prefixes are distinct\n   modulo φ before |Q| and close modulo φ, and the period product has order |ker φ|, then t is a Hamiltonian cycle of\n   Cay(G; S) when |G| ≥ 3.\n2. **Theorem 2 (Witte).** For every prime p, every connected Cayley graph on a finite p-group with at least three elements\n   has a Hamiltonian cycle.\n3. **Lemma 3.** Cay(G; S) is Hamiltonian if z ∈ S, or if the odd labels generate P, or if a label (t, ζ) has t ∈ Z(P), or\n   (with the assertion for smaller p-groups) if a label (t, 1) has 1 ≠ t ∈ Z(P).\n4. **Theorem 4.** The assertion holds iff it holds in the residual case: induction hypothesis on smaller p-groups, z ∉ S,\n   the odd labels not generating P, and no label x ≠ 1 with π(x) central.\n5. **Theorem 5.** If |P'| ≤ p² and e^p = 1 for every e ∈ P', every connected Cayley graph on P × Z₂ with at least three\n   vertices has a Hamiltonian cycle.\n6. **Proposition 6.** A lift word at a surjection with kernel of prime order gives a Hamiltonian cycle; a one-cycle labelling\n   with voltage ≠ 1 gives a lift word; having a central lift is monotone in S.\n7. **Theorem 7.** The assertion is equivalent to its restriction to the triples of Theorem 4 with P outside the class of\n   Theorem 5, no central lift, and S irredundant (every S \\ {x} disconnects); in every such triple P' is cyclic or\n   |P'| ≥ p³.\n8. **Theorem 8.** Every noncyclic normal subgroup M of P contains N ≤ K with N ≤ Z(P), |N| = p, |K| = p², [K, P] ≤ N and K of\n   exponent p; if P' is noncyclic the pair lies in P' ≤ Φ(P).\n9. **Theorem 9.** If K ≤ Φ(P) is normal and S is an irredundant generating set, two distinct elements x, y of S ∪ S⁻¹ with\n   x⁻¹y ∈ K × 1 satisfy y = x⁻¹, x₁ ∈ K and x₂ = ζ.\n10. **Proposition 10.** For a stratum (N, K) and k ∈ K \\ N, a section equivariant under c = (k, 1)N exists, and every\n    c-invariant labelling of (P/N) × C₂ has voltage 1.\n11. **Proposition 11.** A one-cycle labelling with labels in S ∪ S⁻¹ whose voltage cochain sums to a nonzero value gives a\n    central lift.\n12. **Proposition 12.** The voltage cochain is never a potential: a potential form forces a character to vanish on a\n    nontrivial central element of the kernel.\n13. **Proposition 13.** For a central kernel of odd order > 1, a symmetric generating set T and c central, some labelling in T\n    with bijective successor map has voltage ≠ c.\n14. **Theorem 14.** Without a central lift, every one-cycle labelling ℓ has voltage 1 and every switch of ℓ along a T-closed\n    set U that stays one cycle has exchange product 1; conversely a nontrivial product gives a central lift; a switch is one\n    cycle when its return map is.\n15. **Theorem 15.** Four points x₀, zx₀, x₂, zx₂ in cyclic order on a one-cycle ℓ invariant under z, with labels σ, τ closing\n    squares, and R = σ(ℓx₂)⁻¹τ(ℓx₀)⁻¹ ≠ 1 give a central lift; for σ = s, τ = s⁻¹, ℓx₂ = t, ℓx₀ = t⁻¹ the relator is\n    [s, t⁻¹].\n16. **Theorem 16.** Let C = (w₀, …, w_{m−1}) be a cycle of the exchange permutation T with zw₀ ∉ C, along which T, κ, ℓ\n    commute with the translation by z, and R_C = ∏ κ(w_i) ℓ(w_{i+1})⁻¹. The exchange product over C ∪ zC is R_C²; if the\n    switch along C ∪ zC is one cycle and R_C ≠ 1, there is a central lift; the switch is one cycle when the return map\n    j ↦ σ(j) + 1 mod M on the M points reaches every index, in particular for σ(j) = j + k mod M with gcd(k + 1, M) = 1.\n17. **Proposition 17.** On W = C₃ ≀ C₃ (order 81, generated by a and b, W' noncyclic) with S = {(a, ζ), (b, 1)}, no\n    s, t ∈ S ∪ S⁻¹ have [s, t⁻¹] ∈ ker φ_N \\ {1} for any central N; |W'| ≤ 9 with exponent 3, and every connected Cayley\n    graph on W × Z₂ is Hamiltonian.\n18. **Proposition 18.** At a central kernel of prime order, a joint cover of a target of voltage ≠ 1 by one-cycle switches\n    exists iff some one-cycle labelling has voltage ≠ 1.\n19. **Proposition 19.** For K ≤ Φ(P) normal, a step of a switch inside one coset of K × 1 is trivial or an inversion of an\n    odd label in K × ζ; the rotation through two fibres has an explicit value.\n20. **Proposition 20.** Three certificate forms are excluded: coboundaries on all arcs, switches with all switch elements in\n    H, and Hamiltonian words that begin with a closed Hamiltonian walk of a central quotient when no central lift exists."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 88,
+      "chars": 1192,
+      "text": "* **Lifting through a central quotient.** For φ : G → Q with central kernel and a section s, a labelling ℓ of Q with one\n  cycle has voltage V(ℓ) = ∏_q s(q) ℓ(q) s(q φ(ℓ q))⁻¹; its orbit word has period product V(ℓ), so V(ℓ) ≠ 1 at a kernel of\n  prime order is a Hamiltonian cycle of Cay(G; S) by the Factor Group Lemma.\n* **The class of Theorem 5.** It is closed under subquotients, so a strong induction on |P| runs inside it. After the closed\n  cases of Lemma 3 a prism over a cycle of a subgroup of P^{ab} × C₂ has rotations whose voltages are commutators\n  [c, t]^{±1}; not all vanish unless c is central. For |P'| = p² the commutator snake on a 2k × (r + 2) grid has voltage\n  d^{1 - k(r+2)}, and Burnside's basis theorem chooses minimal generating subsets.\n* **Exchange identity.** Switching ℓ to κ on a T-closed set U multiplies the voltage by ∏_{w∈U} v(w, κw) v(Tw, ℓ(Tw))⁻¹, the\n  product over the T-cycles in U of their relators. A switch is one cycle when its return map on U is one cycle.\n* **Translate holonomy.** Under a translation z preserving T, κ and ℓ along a T-cycle C, the relators of C and zC are equal, so\n  the exchange product is R_C², which is ≠ 1 because p is odd."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 102,
+      "chars": 7858,
+      "text": "| Statement | What it says | Lean declaration |\n|---|---|---|\n| Lemma 1 | Factor Group Lemma: a periodic word that is a Hamiltonian cycle of a quotient and whose period product generates the kernel gives a Hamiltonian cycle | [`factor_group_lemma`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L70), [`factor_group_lemma_hasHamiltonianCycle`](lean/CayleyPGroupTimesTwo/FactorGroup.lean#L112) |\n| Theorem 2 | Witte's theorem: every connected Cayley graph on a p-group with at least three elements is Hamiltonian | [`main_pgroup`](lean/CayleyPGroupTimesTwo/Witte.lean#L475), [`layer_hamiltonian`](lean/CayleyPGroupTimesTwo/Witte.lean#L465) |\n| Lemma 3 | Closed cases: spanning subgraphs, z = (1, ζ) ∈ S, odd labels generating P, central labels | [`hasHamiltonianCycle_mono`](lean/CayleyPGroupTimesTwo/Reduction.lean#L26), [`hasHamiltonianCycle_of_mem_z`](lean/CayleyPGroupTimesTwo/Parity.lean#L266), [`hasHamiltonianCycle_of_odd_part`](lean/CayleyPGroupTimesTwo/Reduction.lean#L33), [`hasHamiltonianCycle_of_central_odd`](lean/CayleyPGroupTimesTwo/Central.lean#L218), [`hasHamiltonianCycle_of_central_even`](lean/CayleyPGroupTimesTwo/CentralEven.lean#L236) |\n| Theorem 4 | The assertion is equivalent to its residual form | [`statement_iff_residual`](lean/CayleyPGroupTimesTwo/Residual.lean#L99), [`statement_of_residual`](lean/CayleyPGroupTimesTwo/Residual.lean#L57) |\n| Theorem 5 | P' of order at most p² and exponent p: every connected Cayley graph on P × Z₂ is Hamiltonian | [`allCayleyHamiltonian_of_small_commutator`](lean/CayleyPGroupTimesTwo/SmallCommutator.lean#L32), [`hasHamiltonianCycle_of_card_commutator`](lean/CayleyPGroupTimesTwo/PrimeCommutator.lean#L99), [`hasHamiltonianCycle_of_commutator_snake`](lean/CayleyPGroupTimesTwo/CommutatorSnake.lean#L495) |\n| Proposition 6 | Lift words and central lifts give Hamiltonian cycles; one-cycle labellings of voltage ≠ 1 give lift words; monotonicity in S | [`hasHamiltonianCycle_of_liftWordAt`](lean/CayleyPGroupTimesTwo/RemainderLift.lean#L42), [`liftWordAt_of_oneCycle`](lean/CayleyPGroupTimesTwo/RemainderLift.lean#L50), [`hasHamiltonianCycle_of_centralLift`](lean/CayleyPGroupTimesTwo/RemainderLift.lean#L157), [`centralLift_mono`](lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L29) |\n| Theorem 7 | Exact reduction to irredundant label sets without a central lift, outside the class of Theorem 5; there P' is cyclic or has order at least p³ | [`statement_iff_noLiftRemainder`](lean/CayleyPGroupTimesTwo/RemainderLiftConfig.lean#L374), [`statement_iff_noLiftRemainderMin`](lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L83), [`pow_three_le_card_commutator`](lean/CayleyPGroupTimesTwo/CommutatorLocus.lean#L19) |\n| Theorem 8 | Every noncyclic normal subgroup contains a central C_p × C_p stratum (classical) | [`forall_exists_stratum`](lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L472), [`stratumCp2_of_not_isCyclic`](lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L480), [`exists_stratum_le_commutator`](lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L491) |\n| Theorem 9 | Same-fibre law for irredundant generating sets and K ≤ Φ(P) | [`forall_eq_inv_of_sameFibre`](lean/CayleyPGroupTimesTwo/SameFibre.lean#L161), [`closure_irredundant_of_connected`](lean/CayleyPGroupTimesTwo/SameFibre.lean#L170) |\n| Proposition 10 | Labellings invariant under a stratum translation carry voltage 1 | [`ec2_flat_of_invariant_stratum`](lean/CayleyPGroupTimesTwo/EmptyCp2.lean#L217) |\n| Proposition 11 | A one-cycle labelling pairing nonzero with the voltage cochain gives a central lift | [`centralLift_of_pairing`](lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L123) |\n| Proposition 12 | The voltage cochain is never a potential | [`not_faithful_of_fibrePotential_level`](lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L138) |\n| Proposition 13 | Labellings with bijective successor map and voltage ≠ c exist | [`exists_factorVolt_ne_of_label`](lean/CayleyPGroupTimesTwo/ExchangeBaseRef.lean#L138) |\n| Theorem 14 | Exchange alternative at a central level, with the return-map law | [`exchange_eq_one_of_not_centralLift`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L64), [`centralLift_of_exchange_ne_one`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L40), [`isOneCycle_switchLabel_of_return`](lean/CayleyPGroupTimesTwo/ExchangeReturn.lean#L124) |\n| Theorem 15 | Square switch: a nontrivial relator R gives holonomy R² and a central lift | [`centralLift_of_square_relator`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L215), [`centralLift_of_commutator_relator`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L315), [`isOneCycle_doubleSwap`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L50), [`prod_exchangeFactor_doubleSwap`](lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L171) |\n| Theorem 16 | Translate cycles of any length: holonomy R_C², a central lift, and the return law for rotations | [`centralLift_of_translateRungs`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L272), [`centralLift_of_translateCycle`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L227), [`prod_exchangeFactor_translate`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L181), [`isOneCycle_switchLabel_of_rungOrder`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L57), [`backReturn_reach`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L173) |\n| Proposition 17 | On C₃ ≀ C₃ with S = {(a, ζ), (b, 1)} the commutator form of Theorem 15 has no input at any central level; all Cayley graphs on (C₃ ≀ C₃) × Z₂ are Hamiltonian | [`wreathC3_no_commutator_relator`](lean/CayleyPGroupTimesTwo/WreathC3.lean#L247), [`commutatorElement_eq_one_of_letters`](lean/CayleyPGroupTimesTwo/WreathC3.lean#L193), [`wreathC3_not_isCyclic_commutator`](lean/CayleyPGroupTimesTwo/WreathC3.lean#L161), [`wreathC3_smallCommutator`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L327), [`wreathC3_allCayleyHamiltonian`](lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L340) |\n| Proposition 18 | Joint covers exist exactly when some one-cycle labelling has voltage ≠ 1 | [`jointCoverAt_iff`](lean/CayleyPGroupTimesTwo/ExchangeJoint.lean#L160) |\n| Proposition 19 | Steps inside one fibre are trivial or inversions; the rotation through two fibres | [`eq_or_inv_of_fibre_step`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L89), [`exchangeValue_of_two_fibres`](lean/CayleyPGroupTimesTwo/CrossFibre.lean#L123) |\n| Proposition 20 | Three certificate forms excluded | [`not_coboundary_of_connected`](lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean#L96), [`not_dist_of_switch_mem`](lean/CayleyPGroupTimesTwo/SchreierSwitch.lean#L116), [`lf_passes_void`](lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean#L149) |\n\nAll declarations depend only on the axioms propext, Classical.choice and Quot.sound. Argued outside Lean: the identification\nof the quoted question with `Statement` (the reading in `Statement.lean`), the worked example's hand computation, and the\nnext statements of the note's last section. Credits (read sources, no third-party code is copied or adapted): D. W. Morris,\ntalk slides, UCLA, February 2015 (the question); E. Ghaderpour and D. W. Morris, arXiv:1111.6216 (Theorem 1.2, (2.4), Lemma\n3.3, Definition 5.1 and Lemma 5.2, the commutator snake and connected sums); K. Kutnar, D. Marušič, D. W. Morris, J. Morris\nand P. Šparl, arXiv:1009.5795 (Definition 1.1, Corollary 2.8, the Factor Group Lemma; Theorem 1.2 for the orders 2p, 2p²,\n2p³); F. Lehner, F. Maghsoudi and B. Miraftab, arXiv:2607.14440 (Theorem 1.1, the same orders); F. Maghsoudi, D. Marušič\nand B. Miraftab, arXiv:2611.13415 (Lemma 2.4, Corollary 2.6, the proof of Witte's theorem); D. Gorenstein, *Finite Groups*,\nTheorem 5.4.10. Witte's theorem (D. Witte, J. Combin. Theory Ser. B 40 (1986) 107–112) is cited through Maghsoudi, Marušič\nand Miraftab.\n\n[Guide](GUIDE.pdf) · [Research note](hamiltonian-cayley-p-times-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 140,
+      "chars": 47,
+      "text": "```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "`factor_group_lemma`",
+      "target": "lean/CayleyPGroupTimesTwo/FactorGroup.lean#L70",
+      "kind": "declaration",
+      "line": 106
+    },
+    {
+      "text": "`factor_group_lemma_hasHamiltonianCycle`",
+      "target": "lean/CayleyPGroupTimesTwo/FactorGroup.lean#L112",
+      "kind": "declaration",
+      "line": 106
+    },
+    {
+      "text": "`main_pgroup`",
+      "target": "lean/CayleyPGroupTimesTwo/Witte.lean#L475",
+      "kind": "declaration",
+      "line": 107
+    },
+    {
+      "text": "`layer_hamiltonian`",
+      "target": "lean/CayleyPGroupTimesTwo/Witte.lean#L465",
+      "kind": "declaration",
+      "line": 107
+    },
+    {
+      "text": "`hasHamiltonianCycle_mono`",
+      "target": "lean/CayleyPGroupTimesTwo/Reduction.lean#L26",
+      "kind": "declaration",
+      "line": 108
+    },
+    {
+      "text": "`hasHamiltonianCycle_of_mem_z`",
+      "target": "lean/CayleyPGroupTimesTwo/Parity.lean#L266",
+      "kind": "declaration",
+      "line": 108
+    },
+    {
+      "text": "`hasHamiltonianCycle_of_odd_part`",
+      "target": "lean/CayleyPGroupTimesTwo/Reduction.lean#L33",
+      "kind": "declaration",
+      "line": 108
+    },
+    {
+      "text": "`hasHamiltonianCycle_of_central_odd`",
+      "target": "lean/CayleyPGroupTimesTwo/Central.lean#L218",
+      "kind": "declaration",
+      "line": 108
+    },
+    {
+      "text": "`hasHamiltonianCycle_of_central_even`",
+      "target": "lean/CayleyPGroupTimesTwo/CentralEven.lean#L236",
+      "kind": "declaration",
+      "line": 108
+    },
+    {
+      "text": "`statement_iff_residual`",
+      "target": "lean/CayleyPGroupTimesTwo/Residual.lean#L99",
+      "kind": "declaration",
+      "line": 109
+    },
+    {
+      "text": "`statement_of_residual`",
+      "target": "lean/CayleyPGroupTimesTwo/Residual.lean#L57",
+      "kind": "declaration",
+      "line": 109
+    },
+    {
+      "text": "`allCayleyHamiltonian_of_small_commutator`",
+      "target": "lean/CayleyPGroupTimesTwo/SmallCommutator.lean#L32",
+      "kind": "declaration",
+      "line": 110
+    },
+    {
+      "text": "`hasHamiltonianCycle_of_card_commutator`",
+      "target": "lean/CayleyPGroupTimesTwo/PrimeCommutator.lean#L99",
+      "kind": "declaration",
+      "line": 110
+    },
+    {
+      "text": "`hasHamiltonianCycle_of_commutator_snake`",
+      "target": "lean/CayleyPGroupTimesTwo/CommutatorSnake.lean#L495",
+      "kind": "declaration",
+      "line": 110
+    },
+    {
+      "text": "`hasHamiltonianCycle_of_liftWordAt`",
+      "target": "lean/CayleyPGroupTimesTwo/RemainderLift.lean#L42",
+      "kind": "declaration",
+      "line": 111
+    },
+    {
+      "text": "`liftWordAt_of_oneCycle`",
+      "target": "lean/CayleyPGroupTimesTwo/RemainderLift.lean#L50",
+      "kind": "declaration",
+      "line": 111
+    },
+    {
+      "text": "`hasHamiltonianCycle_of_centralLift`",
+      "target": "lean/CayleyPGroupTimesTwo/RemainderLift.lean#L157",
+      "kind": "declaration",
+      "line": 111
+    },
+    {
+      "text": "`centralLift_mono`",
+      "target": "lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L29",
+      "kind": "declaration",
+      "line": 111
+    },
+    {
+      "text": "`statement_iff_noLiftRemainder`",
+      "target": "lean/CayleyPGroupTimesTwo/RemainderLiftConfig.lean#L374",
+      "kind": "declaration",
+      "line": 112
+    },
+    {
+      "text": "`statement_iff_noLiftRemainderMin`",
+      "target": "lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L83",
+      "kind": "declaration",
+      "line": 112
+    },
+    {
+      "text": "`pow_three_le_card_commutator`",
+      "target": "lean/CayleyPGroupTimesTwo/CommutatorLocus.lean#L19",
+      "kind": "declaration",
+      "line": 112
+    },
+    {
+      "text": "`forall_exists_stratum`",
+      "target": "lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L472",
+      "kind": "declaration",
+      "line": 113
+    },
+    {
+      "text": "`stratumCp2_of_not_isCyclic`",
+      "target": "lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L480",
+      "kind": "declaration",
+      "line": 113
+    },
+    {
+      "text": "`exists_stratum_le_commutator`",
+      "target": "lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L491",
+      "kind": "declaration",
+      "line": 113
+    },
+    {
+      "text": "`forall_eq_inv_of_sameFibre`",
+      "target": "lean/CayleyPGroupTimesTwo/SameFibre.lean#L161",
+      "kind": "declaration",
+      "line": 114
+    },
+    {
+      "text": "`closure_irredundant_of_connected`",
+      "target": "lean/CayleyPGroupTimesTwo/SameFibre.lean#L170",
+      "kind": "declaration",
+      "line": 114
+    },
+    {
+      "text": "`ec2_flat_of_invariant_stratum`",
+      "target": "lean/CayleyPGroupTimesTwo/EmptyCp2.lean#L217",
+      "kind": "declaration",
+      "line": 115
+    },
+    {
+      "text": "`centralLift_of_pairing`",
+      "target": "lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L123",
+      "kind": "declaration",
+      "line": 116
+    },
+    {
+      "text": "`not_faithful_of_fibrePotential_level`",
+      "target": "lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L138",
+      "kind": "declaration",
+      "line": 117
+    },
+    {
+      "text": "`exists_factorVolt_ne_of_label`",
+      "target": "lean/CayleyPGroupTimesTwo/ExchangeBaseRef.lean#L138",
+      "kind": "declaration",
+      "line": 118
+    },
+    {
+      "text": "`exchange_eq_one_of_not_centralLift`",
+      "target": "lean/CayleyPGroupTimesTwo/CrossFibre.lean#L64",
+      "kind": "declaration",
+      "line": 119
+    },
+    {
+      "text": "`centralLift_of_exchange_ne_one`",
+      "target": "lean/CayleyPGroupTimesTwo/CrossFibre.lean#L40",
+      "kind": "declaration",
+      "line": 119
+    },
+    {
+      "text": "`isOneCycle_switchLabel_of_return`",
+      "target": "lean/CayleyPGroupTimesTwo/ExchangeReturn.lean#L124",
+      "kind": "declaration",
+      "line": 119
+    },
+    {
+      "text": "`centralLift_of_square_relator`",
+      "target": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L215",
+      "kind": "declaration",
+      "line": 120
+    },
+    {
+      "text": "`centralLift_of_commutator_relator`",
+      "target": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L315",
+      "kind": "declaration",
+      "line": 120
+    },
+    {
+      "text": "`isOneCycle_doubleSwap`",
+      "target": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L50",
+      "kind": "declaration",
+      "line": 120
+    },
+    {
+      "text": "`prod_exchangeFactor_doubleSwap`",
+      "target": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L171",
+      "kind": "declaration",
+      "line": 120
+    },
+    {
+      "text": "`centralLift_of_translateRungs`",
+      "target": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L272",
+      "kind": "declaration",
+      "line": 121
+    },
+    {
+      "text": "`centralLift_of_translateCycle`",
+      "target": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L227",
+      "kind": "declaration",
+      "line": 121
+    },
+    {
+      "text": "`prod_exchangeFactor_translate`",
+      "target": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L181",
+      "kind": "declaration",
+      "line": 121
+    },
+    {
+      "text": "`isOneCycle_switchLabel_of_rungOrder`",
+      "target": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L57",
+      "kind": "declaration",
+      "line": 121
+    },
+    {
+      "text": "`backReturn_reach`",
+      "target": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L173",
+      "kind": "declaration",
+      "line": 121
+    },
+    {
+      "text": "`wreathC3_no_commutator_relator`",
+      "target": "lean/CayleyPGroupTimesTwo/WreathC3.lean#L247",
+      "kind": "declaration",
+      "line": 122
+    },
+    {
+      "text": "`commutatorElement_eq_one_of_letters`",
+      "target": "lean/CayleyPGroupTimesTwo/WreathC3.lean#L193",
+      "kind": "declaration",
+      "line": 122
+    },
+    {
+      "text": "`wreathC3_not_isCyclic_commutator`",
+      "target": "lean/CayleyPGroupTimesTwo/WreathC3.lean#L161",
+      "kind": "declaration",
+      "line": 122
+    },
+    {
+      "text": "`wreathC3_smallCommutator`",
+      "target": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L327",
+      "kind": "declaration",
+      "line": 122
+    },
+    {
+      "text": "`wreathC3_allCayleyHamiltonian`",
+      "target": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L340",
+      "kind": "declaration",
+      "line": 122
+    },
+    {
+      "text": "`jointCoverAt_iff`",
+      "target": "lean/CayleyPGroupTimesTwo/ExchangeJoint.lean#L160",
+      "kind": "declaration",
+      "line": 123
+    },
+    {
+      "text": "`eq_or_inv_of_fibre_step`",
+      "target": "lean/CayleyPGroupTimesTwo/CrossFibre.lean#L89",
+      "kind": "declaration",
+      "line": 124
+    },
+    {
+      "text": "`exchangeValue_of_two_fibres`",
+      "target": "lean/CayleyPGroupTimesTwo/CrossFibre.lean#L123",
+      "kind": "declaration",
+      "line": 124
+    },
+    {
+      "text": "`not_coboundary_of_connected`",
+      "target": "lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean#L96",
+      "kind": "declaration",
+      "line": 125
+    },
+    {
+      "text": "`not_dist_of_switch_mem`",
+      "target": "lean/CayleyPGroupTimesTwo/SchreierSwitch.lean#L116",
+      "kind": "declaration",
+      "line": 125
+    },
+    {
+      "text": "`lf_passes_void`",
+      "target": "lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean#L149",
+      "kind": "declaration",
+      "line": 125
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 138
+    },
+    {
+      "text": "Research note",
+      "target": "hamiltonian-cayley-p-times-two.pdf",
+      "kind": "pdf",
+      "line": 138
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 138
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 138
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "`factor_group_lemma`",
+      "path": "lean/CayleyPGroupTimesTwo/FactorGroup.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/FactorGroup.lean",
+      "line": 70,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`factor_group_lemma_hasHamiltonianCycle`",
+      "path": "lean/CayleyPGroupTimesTwo/FactorGroup.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/FactorGroup.lean",
+      "line": 112,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`main_pgroup`",
+      "path": "lean/CayleyPGroupTimesTwo/Witte.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Witte.lean",
+      "line": 475,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`layer_hamiltonian`",
+      "path": "lean/CayleyPGroupTimesTwo/Witte.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Witte.lean",
+      "line": 465,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`hasHamiltonianCycle_mono`",
+      "path": "lean/CayleyPGroupTimesTwo/Reduction.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Reduction.lean",
+      "line": 26,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`hasHamiltonianCycle_of_mem_z`",
+      "path": "lean/CayleyPGroupTimesTwo/Parity.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Parity.lean",
+      "line": 266,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`hasHamiltonianCycle_of_odd_part`",
+      "path": "lean/CayleyPGroupTimesTwo/Reduction.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Reduction.lean",
+      "line": 33,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`hasHamiltonianCycle_of_central_odd`",
+      "path": "lean/CayleyPGroupTimesTwo/Central.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Central.lean",
+      "line": 218,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`hasHamiltonianCycle_of_central_even`",
+      "path": "lean/CayleyPGroupTimesTwo/CentralEven.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CentralEven.lean",
+      "line": 236,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`statement_iff_residual`",
+      "path": "lean/CayleyPGroupTimesTwo/Residual.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Residual.lean",
+      "line": 99,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`statement_of_residual`",
+      "path": "lean/CayleyPGroupTimesTwo/Residual.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Residual.lean",
+      "line": 57,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`allCayleyHamiltonian_of_small_commutator`",
+      "path": "lean/CayleyPGroupTimesTwo/SmallCommutator.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SmallCommutator.lean",
+      "line": 32,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`hasHamiltonianCycle_of_card_commutator`",
+      "path": "lean/CayleyPGroupTimesTwo/PrimeCommutator.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/PrimeCommutator.lean",
+      "line": 99,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`hasHamiltonianCycle_of_commutator_snake`",
+      "path": "lean/CayleyPGroupTimesTwo/CommutatorSnake.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CommutatorSnake.lean",
+      "line": 495,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`hasHamiltonianCycle_of_liftWordAt`",
+      "path": "lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+      "line": 42,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`liftWordAt_of_oneCycle`",
+      "path": "lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+      "line": 50,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`hasHamiltonianCycle_of_centralLift`",
+      "path": "lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+      "line": 157,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`centralLift_mono`",
+      "path": "lean/CayleyPGroupTimesTwo/IrredundantLabels.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/IrredundantLabels.lean",
+      "line": 29,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`statement_iff_noLiftRemainder`",
+      "path": "lean/CayleyPGroupTimesTwo/RemainderLiftConfig.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLiftConfig.lean",
+      "line": 374,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`statement_iff_noLiftRemainderMin`",
+      "path": "lean/CayleyPGroupTimesTwo/IrredundantLabels.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/IrredundantLabels.lean",
+      "line": 83,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`pow_three_le_card_commutator`",
+      "path": "lean/CayleyPGroupTimesTwo/CommutatorLocus.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CommutatorLocus.lean",
+      "line": 19,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`forall_exists_stratum`",
+      "path": "lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+      "line": 472,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`stratumCp2_of_not_isCyclic`",
+      "path": "lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+      "line": 480,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`exists_stratum_le_commutator`",
+      "path": "lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+      "line": 491,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`forall_eq_inv_of_sameFibre`",
+      "path": "lean/CayleyPGroupTimesTwo/SameFibre.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SameFibre.lean",
+      "line": 161,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`closure_irredundant_of_connected`",
+      "path": "lean/CayleyPGroupTimesTwo/SameFibre.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SameFibre.lean",
+      "line": 170,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ec2_flat_of_invariant_stratum`",
+      "path": "lean/CayleyPGroupTimesTwo/EmptyCp2.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/EmptyCp2.lean",
+      "line": 217,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`centralLift_of_pairing`",
+      "path": "lean/CayleyPGroupTimesTwo/VoltagePotential.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/VoltagePotential.lean",
+      "line": 123,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`not_faithful_of_fibrePotential_level`",
+      "path": "lean/CayleyPGroupTimesTwo/VoltagePotential.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/VoltagePotential.lean",
+      "line": 138,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`exists_factorVolt_ne_of_label`",
+      "path": "lean/CayleyPGroupTimesTwo/ExchangeBaseRef.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeBaseRef.lean",
+      "line": 138,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`exchange_eq_one_of_not_centralLift`",
+      "path": "lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+      "line": 64,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`centralLift_of_exchange_ne_one`",
+      "path": "lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+      "line": 40,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`isOneCycle_switchLabel_of_return`",
+      "path": "lean/CayleyPGroupTimesTwo/ExchangeReturn.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeReturn.lean",
+      "line": 124,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`centralLift_of_square_relator`",
+      "path": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+      "line": 215,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`centralLift_of_commutator_relator`",
+      "path": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+      "line": 315,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`isOneCycle_doubleSwap`",
+      "path": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+      "line": 50,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`prod_exchangeFactor_doubleSwap`",
+      "path": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+      "line": 171,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`centralLift_of_translateRungs`",
+      "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "line": 272,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`centralLift_of_translateCycle`",
+      "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "line": 227,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`prod_exchangeFactor_translate`",
+      "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "line": 181,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`isOneCycle_switchLabel_of_rungOrder`",
+      "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "line": 57,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`backReturn_reach`",
+      "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "line": 173,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`wreathC3_no_commutator_relator`",
+      "path": "lean/CayleyPGroupTimesTwo/WreathC3.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/WreathC3.lean",
+      "line": 247,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`commutatorElement_eq_one_of_letters`",
+      "path": "lean/CayleyPGroupTimesTwo/WreathC3.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/WreathC3.lean",
+      "line": 193,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`wreathC3_not_isCyclic_commutator`",
+      "path": "lean/CayleyPGroupTimesTwo/WreathC3.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/WreathC3.lean",
+      "line": 161,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`wreathC3_smallCommutator`",
+      "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "line": 327,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`wreathC3_allCayleyHamiltonian`",
+      "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "line": 340,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`jointCoverAt_iff`",
+      "path": "lean/CayleyPGroupTimesTwo/ExchangeJoint.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeJoint.lean",
+      "line": 160,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`eq_or_inv_of_fibre_step`",
+      "path": "lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+      "line": 89,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`exchangeValue_of_two_fibres`",
+      "path": "lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+      "line": 123,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`not_coboundary_of_connected`",
+      "path": "lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean",
+      "line": 96,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`not_dist_of_switch_mem`",
+      "path": "lean/CayleyPGroupTimesTwo/SchreierSwitch.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierSwitch.lean",
+      "line": 116,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`lf_passes_void`",
+      "path": "lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean",
+      "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean",
+      "line": 149,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 4,
+      "url": 0
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1111.6216",
+        "base": "1111.6216",
+        "version": null,
+        "line": 7
+      },
+      {
+        "value": "1009.5795",
+        "base": "1009.5795",
+        "version": null,
+        "line": 29
+      },
+      {
+        "value": "2611.13415",
+        "base": "2611.13415",
+        "version": null,
+        "line": 30
+      },
+      {
+        "value": "2607.14440",
+        "base": "2607.14440",
+        "version": null,
+        "line": 133
+      }
+    ],
+    "urls": []
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Find ham cycle when r = 2 (and |P₂| = Z₂).\" So the question is: for every odd prime p,\nevery finite p-group P and every generating set S of P × Z₂, does the Cayley graph Cay(P × Z₂; S) have a Hamiltonian cycle?\nWhen the commutator subgroup P' is cyclic, the answer is yes by Ghaderpour and Morris (arXiv:1111.6216, Theorem 1.2).",
+      "line": 5,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "This\npackage answers a case of the authors' question: the answer is yes when P' has exponent p and order at most p², which beyond\nthe cyclic case is the case P' ≅ C_p × C_p. For all other P it proves that the full assertion is equivalent to its\nrestriction to irredundant generating sets without a *central lift* (a Hamiltonian cycle of a quotient by a central subgroup\nof prime order that lifts through the Factor Group Lemma), and it proves structure theorems for that remainder: switches\nalong translate cycles of any length that produce central lifts, and a theorem that the commutator form of the square switch\nhas no input on the wreath product C₃ ≀ C₃.",
+      "line": 7,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Everything is checked in Lean 4 with mathlib.",
+      "line": 13,
+      "triggers": [
+        "checked in Lean"
+      ]
+    },
+    {
+      "sentence": "Argued outside Lean: the identification\nof the quoted question with `Statement` (the reading in `Statement.lean`), the worked example's hand computation, and the\nnext statements of the note's last section.",
+      "line": 127,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Theory Ser. B 40 (1986) 107–112) is cited through Maghsoudi, Marušič\nand Miraftab.",
+      "line": 135,
+      "triggers": [
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Argued outside Lean: the identification\nof the quoted question with `Statement` (the reading in `Statement.lean`), the worked example's hand computation, and the\nnext statements of the note's last section.",
+      "line": 127
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/hamiltonian-cayley-p-times-two/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/hamiltonian-cayley-p-times-two/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/hamiltonian-cayley-p-times-two/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/hamiltonian-cayley-p-times-two/lean/lakefile.toml",
+        "format": "toml",
+        "package": "CayleyPGroupTimesTwo",
+        "default_targets": [
+          "CayleyPGroupTimesTwo"
+        ],
+        "lean_libs": [
+          "CayleyPGroupTimesTwo",
+          "BurnsideBasis"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BurnsideBasis",
+      "CayleyPGroupTimesTwo"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 124,
+    "lean_lines": 28508,
+    "lean_bytes": 1437379,
+    "statement_files": 122,
+    "statement_file_paths": [
+      "problems/hamiltonian-cayley-p-times-two/lean/BurnsideBasis/Frattini.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/BurnsideBasis/Maximal.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/AltSnake.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/BandLayer.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/BlockSnake.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Central.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CentralEven.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Centralizing.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ClassThree.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ClassTwo.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CoherentLadder.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Collision.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CommutatorLocus.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CommutatorSnake.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ConjugatePrism.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CosetFactor.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleBand.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/EmptyCp2.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Exchange.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeAssembly.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeBaseRef.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeBaseWord.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeConfig.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeCover.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeCoverOrder.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeEdgeCover.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeFredholm.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeFunctional.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeHamSpan.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeHamSpanCov.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeHamSpanCovOne.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeHamSpanEdge.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeJoint.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeJointRigid.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeJump.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeMultiRev.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeOrbit.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeReturn.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeRigid.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeSet.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeSign.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeSquare.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeSquareN.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeSquareRef.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeTranslation.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeTransversal.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeTransversalCover.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/FactorGroup.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/FiberSnake.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/FrattiniCentral.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/IrredundantLabels.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/LadderPair.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/LadderRemainder.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/LargeCommutator.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Merge.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/MixedClass.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/MixedPrism.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/MixedRotation.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/NormalOdd.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/OddChords.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/OddFrattini.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/OddLayer.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ParallelLadder.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Parity.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/PathRung.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/PathRungAll.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/PeriodicConj.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/PrimeCommutator.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Prism.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/PrismComm.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/PrismRung.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/PrismStep.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/QuotientPath.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Reduction.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLiftConfig.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RepetitionVoltage.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Residual.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungAllRanks.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungOddLabel.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungRankTwo.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungSnake.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungSnakeJunction.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungSnakeLabel.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungTwoLabels.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungUTurn.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungValues.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RungWord.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SameFibre.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Sanity.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierCentralLevel.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierFibre.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierLift.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierLoopRun.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierSwitch.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierWord.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SingleLadder.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SmallCommutator.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SnakeAt.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SnakeOffCentral.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SnakeTwoLabels.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SubquotientIH.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SwitchedFactorGroup.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Transfer.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TwistedPrism.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TwoCosetPlusRemainder.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TwoCosetRemainder.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TwoCosets.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TwoCosetsPlus.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Unfolding.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/VoltageCochain.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/VoltagePotential.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Witte.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Words.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/WreathC3.lean",
+      "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/WreathCheck.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources",
+      "contribution"
+    ],
+    "text_chars": 25269,
+    "link_count": 0,
+    "links": [],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.factor_group_lemma",
+        "description": "Factor Group Lemma, with the quotient G/N read through a surjective homomorphism φ with kernel N: a |Q|-periodic word whose image is a Hamiltonian cycle of the quotient and whose period product has order |ker φ| is a Hamiltonian label word of mulCayley S on G.",
+        "path": "lean/CayleyPGroupTimesTwo/FactorGroup.lean#L70",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/FactorGroup.lean",
+        "line": 70,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.factor_group_lemma_hasHamiltonianCycle",
+        "description": "The Factor Group Lemma, conclusion as a Hamiltonian cycle of mulCayley S on G.",
+        "path": "lean/CayleyPGroupTimesTwo/FactorGroup.lean#L112",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/FactorGroup.lean",
+        "line": 112,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.main_pgroup",
+        "description": "Witte's theorem (D. Witte, J. Combin. Theory Ser. B 40 (1986); arXiv:2611.13415v1, Corollary 2.6; our proof through layer_hamiltonian with m = 1, S_0 = T ∪ T⁻¹): every connected Cayley graph on a finite p-group with at least three vertices has a Hamiltonian cycle.",
+        "path": "lean/CayleyPGroupTimesTwo/Witte.lean#L475",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Witte.lean",
+        "line": 475,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.layer_hamiltonian",
+        "description": "Cyclic-layer lemma. For a prime p, a finite p-group A, m ≥ 1 and an m-periodic family of nonempty sets S j ⊆ A such that every vertex (g, 0) of the layered digraph D(A; m; S_0..., S_{m-1}) is reachable from (1, 0), the digraph has a directed Hamiltonian cycle through (1, 0): a word s with s j ∈ S j of length m |A| whose walk closes and visits every vertex once.",
+        "path": "lean/CayleyPGroupTimesTwo/Witte.lean#L465",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Witte.lean",
+        "line": 465,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.hasHamiltonianCycle_mono",
+        "description": "A Hamiltonian cycle of a subgraph on the same vertex set is a Hamiltonian cycle of the graph.",
+        "path": "lean/CayleyPGroupTimesTwo/Reduction.lean#L26",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Reduction.lean",
+        "line": 26,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.hasHamiltonianCycle_of_mem_z",
+        "description": "(z ∈ S). If z = (1, ζ) ∈ S, |P × ℤ₂| ≥ 3 and Cay(P; π(S)) has a Hamiltonian cycle, then mulCayley S on P × ℤ₂ has one.",
+        "path": "lean/CayleyPGroupTimesTwo/Parity.lean#L266",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Parity.lean",
+        "line": 266,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.hasHamiltonianCycle_of_odd_part",
+        "description": "K, easy case. If |P| is odd and the Cayley graph of P on the projections of the odd elements of S has a Hamiltonian cycle, then mulCayley S on P × ℤ₂ has one.",
+        "path": "lean/CayleyPGroupTimesTwo/Reduction.lean#L33",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Reduction.lean",
+        "line": 33,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.hasHamiltonianCycle_of_central_odd",
+        "description": "For a finite p-group P with p odd, a connected Cayley graph on P × ℤ₂ has a Hamiltonian cycle if its generating set contains a central element with nontrivial second coordinate.",
+        "path": "lean/CayleyPGroupTimesTwo/Central.lean#L218",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Central.lean",
+        "line": 218,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.hasHamiltonianCycle_of_central_even",
+        "description": "The induction step for a generating set containing a nonidentity central element with trivial second coordinate, assuming the assertion for smaller p-groups.",
+        "path": "lean/CayleyPGroupTimesTwo/CentralEven.lean#L236",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CentralEven.lean",
+        "line": 236,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.statement_iff_residual",
+        "description": "Statement is equivalent to its residual case.",
+        "path": "lean/CayleyPGroupTimesTwo/Residual.lean#L99",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Residual.lean",
+        "line": 99,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.statement_of_residual",
+        "description": "Reduction of Statement to its residual case (strong induction on |P|; the cases z ∈ S, ⟨π(S_odd)⟩ = P, central odd label, central even label are closed with Witte's theorem main_pgroup).",
+        "path": "lean/CayleyPGroupTimesTwo/Residual.lean#L57",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/Residual.lean",
+        "line": 57,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.allCayleyHamiltonian_of_small_commutator",
+        "description": "Statement on the class |P'| ≤ p², P' of exponent p. For every odd prime p and every finite p-group P whose commutator subgroup has order at most p² and satisfies e ^ p = 1, every connected Cayley graph on P × ℤ₂ with at least three vertices has a Hamiltonian cycle.",
+        "path": "lean/CayleyPGroupTimesTwo/SmallCommutator.lean#L32",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SmallCommutator.lean",
+        "line": 32,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.hasHamiltonianCycle_of_card_commutator",
+        "description": "Commutator subgroup of prime order. For an odd prime p and a finite p-group P with |P'| = p, every connected Cayley graph mulCayley S on P × ℤ₂ in which no element x ≠ 1 of S has central projection has a Hamiltonian cycle.",
+        "path": "lean/CayleyPGroupTimesTwo/PrimeCommutator.lean#L99",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/PrimeCommutator.lean",
+        "line": 99,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.hasHamiltonianCycle_of_commutator_snake",
+        "description": "Commutator snake lemma (Keating-Witte, through Ghaderpour-Morris arXiv:1111.6216v1, Lemma 3.3; our form and proof). In a finite group G generated by a, b ∈ S, if d = a⁻¹ b⁻¹ a b is central of odd order, d ≠ 1, and χ a ≠ 1 for some χ : G →* ℤ₂, then mulCayley S has a Hamiltonian cycle: the snake on the grid of G / ⟨d⟩ has voltage d, and the Factor Group Lemma lifts it.",
+        "path": "lean/CayleyPGroupTimesTwo/CommutatorSnake.lean#L495",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CommutatorSnake.lean",
+        "line": 495,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.hasHamiltonianCycle_of_liftWordAt",
+        "description": "A lift word over a kernel of prime order gives a Hamiltonian cycle (Factor Group Lemma).",
+        "path": "lean/CayleyPGroupTimesTwo/RemainderLift.lean#L42",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+        "line": 42,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.liftWordAt_of_oneCycle",
+        "description": "A one-cycle labelling with voltage ≠ 1 gives a lift word (its orbit word from 1).",
+        "path": "lean/CayleyPGroupTimesTwo/RemainderLift.lean#L50",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+        "line": 50,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.hasHamiltonianCycle_of_centralLift",
+        "description": "A central lift gives a Hamiltonian cycle.",
+        "path": "lean/CayleyPGroupTimesTwo/RemainderLift.lean#L157",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLift.lean",
+        "line": 157,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.centralLift_mono",
+        "description": "CentralLift is monotone in the label set.",
+        "path": "lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L29",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/IrredundantLabels.lean",
+        "line": 29,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.statement_iff_noLiftRemainder",
+        "description": "Statement is equivalent to its remainder without a central lift.",
+        "path": "lean/CayleyPGroupTimesTwo/RemainderLiftConfig.lean#L374",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/RemainderLiftConfig.lean",
+        "line": 374,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.statement_iff_noLiftRemainderMin",
+        "description": "Statement is equivalent to its remainder at irredundant label sets.",
+        "path": "lean/CayleyPGroupTimesTwo/IrredundantLabels.lean#L83",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/IrredundantLabels.lean",
+        "line": 83,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.pow_three_le_card_commutator",
+        "description": "A non-cyclic commutator subgroup outside the small class has order at least p³.",
+        "path": "lean/CayleyPGroupTimesTwo/CommutatorLocus.lean#L19",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CommutatorLocus.lean",
+        "line": 19,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.forall_exists_stratum",
+        "description": "exists_stratum_of_not_isCyclic with its quantifier prefix.",
+        "path": "lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L472",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+        "line": 472,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.stratumCp2_of_not_isCyclic",
+        "description": "The case M = ⊤: every noncyclic finite p-group, p odd, has the stratum data ec2_StratumCp2.",
+        "path": "lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L480",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+        "line": 480,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.exists_stratum_le_commutator",
+        "description": "The case M = P': with P' noncyclic the stratum lies in P' ≤ Φ(P).",
+        "path": "lean/CayleyPGroupTimesTwo/ElementaryNormal.lean#L491",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ElementaryNormal.lean",
+        "line": 491,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.forall_eq_inv_of_sameFibre",
+        "description": "eq_inv_of_sameFibre with its quantifier prefix.",
+        "path": "lean/CayleyPGroupTimesTwo/SameFibre.lean#L161",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SameFibre.lean",
+        "line": 161,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.closure_irredundant_of_connected",
+        "description": "The hypotheses of NoLiftRemainderMin give those of eq_inv_of_sameFibre.",
+        "path": "lean/CayleyPGroupTimesTwo/SameFibre.lean#L170",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SameFibre.lean",
+        "line": 170,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.ec2_flat_of_invariant_stratum",
+        "description": "(F1)-(F3) on the stratum. For k ∈ K \\ N there is a section of quotMap N equivariant under c = quotMap N (k, 1); for it the voltage cochain is c-invariant and every c-invariant labelling of (P ⧸ N) × C2 has voltage 1.",
+        "path": "lean/CayleyPGroupTimesTwo/EmptyCp2.lean#L217",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/EmptyCp2.lean",
+        "line": 217,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.centralLift_of_pairing",
+        "description": "Non-zero pairing at a central level. A one-cycle labelling of (P ⧸ N) × C2 with labels in S ∪ S⁻¹ and non-zero pairing against the voltage cochain gives CentralLift P S.",
+        "path": "lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L123",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/VoltagePotential.lean",
+        "line": 123,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.not_faithful_of_fibrePotential_level",
+        "description": "At the level N × 1. For N ≤ Z(P) of odd prime order and S generating, a layer potential of the voltage cochain forces θ to kill a non-trivial element of ker (quotMap N).",
+        "path": "lean/CayleyPGroupTimesTwo/VoltagePotential.lean#L138",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/VoltagePotential.lean",
+        "line": 138,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.exists_factorVolt_ne_of_label",
+        "description": "For every central c a bijective labelling with labels in T and voltage ≠ c. ker φ central of odd order > 1, T symmetric and generating, t ∈ T.",
+        "path": "lean/CayleyPGroupTimesTwo/ExchangeBaseRef.lean#L138",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeBaseRef.lean",
+        "line": 138,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.exchange_eq_one_of_not_centralLift",
+        "description": "The linear alternative at the level N × 1, exchange form. Without a central lift every one-cycle ℓ is flat, and every switch of ℓ along a T-closed set that stays one cycle has exchange product 1.",
+        "path": "lean/CayleyPGroupTimesTwo/CrossFibre.lean#L64",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+        "line": 64,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.centralLift_of_exchange_ne_one",
+        "description": "A one-cycle switch with non-zero voltage is a central lift.",
+        "path": "lean/CayleyPGroupTimesTwo/CrossFibre.lean#L40",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+        "line": 40,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.isOneCycle_switchLabel_of_return",
+        "description": "Return-map law for a switch along a T-closed set.",
+        "path": "lean/CayleyPGroupTimesTwo/ExchangeReturn.lean#L124",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeReturn.lean",
+        "line": 124,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.centralLift_of_square_relator",
+        "description": "Square relator at N × 1. Four points x₀, z x₀, x₂, z x₂ in this cyclic order along a one-cycle ℓ preserved by the translation z, the label σ at x₀, z x₀ and τ at x₂, z x₂ (each closing a square with ℓ): a non-trivial relator σ · (ℓ x₂)⁻¹ · τ · (ℓ x₀)⁻¹ gives a central lift.",
+        "path": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L215",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+        "line": 215,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.centralLift_of_commutator_relator",
+        "description": "The commutator relator. With ℓ x₀ = t⁻¹, ℓ x₂ = t, σ = s and τ = s⁻¹ the relator is ⁅s, t⁻¹⁆.",
+        "path": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L315",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+        "line": 315,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.isOneCycle_doubleSwap",
+        "description": "Two interleaved swaps keep one cycle.",
+        "path": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L50",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+        "line": 50,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.prod_exchangeFactor_doubleSwap",
+        "description": "The holonomy of two swaps is the product of the two square relators.",
+        "path": "lean/CayleyPGroupTimesTwo/DoubleSwap.lean#L171",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/DoubleSwap.lean",
+        "line": 171,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.centralLift_of_translateRungs",
+        "description": "Translate cycles lift, ladder form. The points of C ∪ z C at increasing positions of the one-cycle, permuted by T through σ with a return map reaching every index.",
+        "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L272",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+        "line": 272,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.centralLift_of_translateCycle",
+        "description": "Translate cycles lift. At the level N × 1: a T-cycle C through w and its translate z C (T, κ, ℓ commuting with z along C), a one-cycle switch along C ∪ z C and a non-trivial ladder value R_C give a central lift (holonomy R_C²).",
+        "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L227",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+        "line": 227,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.prod_exchangeFactor_translate",
+        "description": "The holonomy of a T-cycle and its translate is the square of the ladder value.",
+        "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L181",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+        "line": 181,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.isOneCycle_switchLabel_of_rungOrder",
+        "description": "Return law by the cycle. Points at increasing positions of a one-cycle, permuted by T through the index map σ: when the return map j ↦ σ j + 1 mod M reaches every index from 0, the switch along the points is one cycle.",
+        "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L57",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+        "line": 57,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.backReturn_reach",
+        "description": "The backward return. With k = M - 2 (the T-cycle runs against the one-cycle, its translate interleaved) the return map is i ↦ i + M - 1 mod M and reaches every index.",
+        "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L173",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+        "line": 173,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.wreathC3_no_commutator_relator",
+        "description": "No commutator relator on W. For S = {(a, ζ), (b, 1)} and every central N, no s, t ∈ S ∪ S⁻¹ has ⁅s, t⁻¹⁆ ∈ ker (quotMap N) \\ {1}.",
+        "path": "lean/CayleyPGroupTimesTwo/WreathC3.lean#L247",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/WreathC3.lean",
+        "line": 247,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.commutatorElement_eq_one_of_letters",
+        "description": "No central commutator of two letters (any group): if ⁅a, b⁆ is not central, a commutator of two letters among a^±1, b^±1 is central only when it is 1.",
+        "path": "lean/CayleyPGroupTimesTwo/WreathC3.lean#L193",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/WreathC3.lean",
+        "line": 193,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.wreathC3_not_isCyclic_commutator",
+        "description": "W' is not cyclic: it holds the nine elements (0, u, v, 0), all of exponent 3.",
+        "path": "lean/CayleyPGroupTimesTwo/WreathC3.lean#L161",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/WreathC3.lean",
+        "line": 161,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.wreathC3_smallCommutator",
+        "description": "C3 ≀ C3 has a small commutator subgroup: |W'| ≤ 3² and W' has exponent 3.",
+        "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L327",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+        "line": 327,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.wreathC3_allCayleyHamiltonian",
+        "description": "Every connected Cayley graph on (C3 ≀ C3) × C2 is Hamiltonian: C3 ≀ C3 lies in the class |P'| ≤ p², P' of exponent p, outside NoLiftRemainderMin.",
+        "path": "lean/CayleyPGroupTimesTwo/TranslateCycle.lean#L340",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/TranslateCycle.lean",
+        "line": 340,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.jointCoverAt_iff",
+        "description": "Exact strength of the joint cover. For every one-cycle base labelling ℓ, the joint cover at ℓ exists iff some one-cycle labelling with labels in S ∪ S⁻¹ has voltage ≠ 1.",
+        "path": "lean/CayleyPGroupTimesTwo/ExchangeJoint.lean#L160",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/ExchangeJoint.lean",
+        "line": 160,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.eq_or_inv_of_fibre_step",
+        "description": "Same fibre in the exchange frame. A step w ↦ w' with w φ(κ w) = w' φ(ℓ w') inside one K × 1-fibre is trivial (κ w = ℓ w') or an inversion at an odd label of K × ζ.",
+        "path": "lean/CayleyPGroupTimesTwo/CrossFibre.lean#L89",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+        "line": 89,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.exchangeValue_of_two_fibres",
+        "description": "The three-point rotation through two fibres. With T: A ↦ B ↦ C ↦ A of period three, ℓ C = ℓ A and a non-trivial fibre step C ↦ A, the ladder value of the T-cycle is κ A · (ℓ B)⁻¹ · κ B · (ℓ A)⁻³ and ℓ A ∈ K × ζ.",
+        "path": "lean/CayleyPGroupTimesTwo/CrossFibre.lean#L123",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/CrossFibre.lean",
+        "line": 123,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.not_coboundary_of_connected",
+        "description": "The coboundary case on all arcs is void. For a connected mulCayley S on P × C2 and a level H ≤ K with some k ∈ K \\ H, no transversal of the right cosets of K × 1 and no potential on them make θ a coboundary on every arc of the base.",
+        "path": "lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean#L96",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierCoboundary.lean",
+        "line": 96,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.not_dist_of_switch_mem",
+        "description": "The obstruction law. If the period product of s and every switch element of the first period lie in H, then the prefixes of t at 0 and m share a right coset of H, so for n ≥ 2 the prefixes below n m are not in distinct right cosets of H.",
+        "path": "lean/CayleyPGroupTimesTwo/SchreierSwitch.lean#L116",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierSwitch.lean",
+        "line": 116,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CayleyPGroupTimesTwo.lf_passes_void",
+        "description": "The p-pass form is void without a central lift. In P × C2 with ¬ CentralLift P S, at a surjection φ with central kernel of prime order: a word whose first |Q| letters lift a Hamiltonian word of Q (the first pass, for any switch set) never has distinct prefixes below |P × C2|.",
+        "path": "lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean#L149",
+        "repo_path": "problems/hamiltonian-cayley-p-times-two/lean/CayleyPGroupTimesTwo/SchreierLoopFreeWindow.lean",
+        "line": 149,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/hamiltonian-cayley-p-times-two/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For every triple remaining after the reduction in Theorem 7, does the projected Cayley graph on $`P`$ have a Hamiltonian cycle whose lift uses an odd number of labels with nontrivial second coordinate?"
+    ],
+    "open_sources": [
+      "problems/hamiltonian-cayley-p-times-two/GUIDE.pdf#page=5"
+    ],
+    "question_source": "problems/hamiltonian-cayley-p-times-two/README.md",
+    "idea_source": "problems/hamiltonian-cayley-p-times-two/README.md#how-the-proof-works",
+    "contribution_present": true,
+    "evidence_authors": [
+      {
+        "author": "D. W. Morris",
+        "label": "Hamiltonian cycles · UCLA, slide 6",
+        "url": "https://deductivepress.ca/dmorris/talks/HamCyc-Easy-UCLA-2-2015.pdf"
+      }
+    ],
+    "edges": [
+      {
+        "a": "hamiltonian-cayley-p-times-two",
+        "b": "witte-pgroup-hamiltonian",
+        "other": "witte-pgroup-hamiltonian",
+        "reason": "Hamiltonian cycles in Cayley graphs of a p-group and of its product with a group of order two",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "first_added_date": "2026-12-23",
+    "first_added_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "last_touched_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "last_touched_date": "2026-12-23",
+    "last_touched_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+        "date": "2026-12-23",
+        "subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects"
+      }
+    ],
+    "present_at": {
+      "b520eda": false,
+      "e18ec6c": false,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-23",
+      "label": "23 December 2026",
+      "count": 18
+    },
+    "release_consistency": true,
+    "last_add_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

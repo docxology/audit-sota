@@ -1,0 +1,501 @@
+{
+  "id": "tree-cover-degeneracy",
+  "title": "The tree cover number and the positive semidefinite maximum nullity of graphs of large degeneracy",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "For every simple graph on $`n`$ vertices of degeneracy at least $`\\lceil n/2\\rceil`$, connected or not, the tree cover number is at most the real positive semidefinite maximum nullity, a case of the conjecture of Barioli, Fallat, Mitchell and Narayan; for connected graphs it follows from results of Bozeman and Hall. Induced trees of at least two vertices are peeled off to cover a connected graph by at most $`\\lceil n/2\\rceil`$ trees, and an explicit one-parameter family of vectors along a greedy order gives a positive semidefinite matrix of nullity at least the degeneracy.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/tree-cover-degeneracy/",
+  "paths": {
+    "readme": "problems/tree-cover-degeneracy/README.md",
+    "research_pdf": "problems/tree-cover-degeneracy/tree-cover-degeneracy.pdf",
+    "guide_pdf": "problems/tree-cover-degeneracy/GUIDE.pdf",
+    "lean_dir": "problems/tree-cover-degeneracy/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/tree-cover-degeneracy/README.md",
+      "exists": true,
+      "bytes": 6302,
+      "sha256": "65dd2ea9d478da07e635e1cf741b7dc30e589ece1663443dbbe4d704725e57b7",
+      "git_blob_sha": "2ddf1a0fab0b1d2ec0e812f7405ea3bb8026c0e0"
+    },
+    "research_pdf": {
+      "path": "problems/tree-cover-degeneracy/tree-cover-degeneracy.pdf",
+      "exists": true,
+      "bytes": 416737,
+      "sha256": "b0d061312c5f2b033ae86fd4c35fd864b35dd8241f6f92311baeebed5a126c4a",
+      "git_blob_sha": "5d76422cec075c785977b1334ab6350212c5f5d2"
+    },
+    "guide_pdf": {
+      "path": "problems/tree-cover-degeneracy/GUIDE.pdf",
+      "exists": true,
+      "bytes": 105445,
+      "sha256": "eaa5997aeb85589b499af6fff0728deeba2bd565bcdbb634c4562d9d1608e067",
+      "git_blob_sha": "d44bcc221acebd2923d8863716e350809c6aa31f"
+    },
+    "lean_dir": {
+      "path": "problems/tree-cover-degeneracy/lean",
+      "exists": true,
+      "entries": 16
+    }
+  },
+  "readme_text": "# The tree cover number and the positive semidefinite maximum nullity of graphs of large degeneracy\n\nWe settle the case of simple graphs on $`n`$ vertices with degeneracy at least $`\\lceil n/2\\rceil`$, with real matrices, of the conjecture of Barioli, Fallat, Mitchell and Narayan that $`T(G)\\le M_+(G)`$: for every such graph, connected or not, the tree cover number is at most the positive semidefinite maximum nullity. They write in Section 4 of their paper in the Electronic Journal of Linear Algebra 22 (2011): \"So we ask the natural question as to whether there exists a graph for which $`T\\gt M_+`$? At present, we know of no such graph, and as a result, we conjecture that $`M_+(G)\\ge T(G)`$, for any multigraph $`G`$.\" [Source paper, §4](https://doi.org/10.13001/1081-3810.1424) Bozeman studies the conjecture for simple graphs and real matrices, as we do [Related setting, Bozeman, §1](https://arxiv.org/abs/1810.09728v3). For connected graphs the theorem is a consequence of Bozeman's bound $`T(G)\\le\\lceil n/2\\rceil`$ and of Hall's Delta Theorem; the note gives its own proof of the second inequality and removes connectedness. Multigraphs that are not simple, and graphs of smaller degeneracy, are not covered.\n\n## Result\n\nGraphs are finite and simple, with vertex set $`V`$, $`|V|=n`$. $`\\mathcal S_+(G)`$ is the set of real positive semidefinite matrices $`A`$ indexed by $`V`$ with $`a_{ij}\\ne0`$ exactly when $`ij`$ is an edge, for $`i\\ne j`$; the diagonal is free. $`M_+(G)`$ is the largest nullity of a matrix in $`\\mathcal S_+(G)`$. A tree cover is a family of pairwise disjoint vertex sets, each inducing a tree (one vertex is a tree), that covers $`V`$, and $`T(G)`$ is the least size of a tree cover. The degeneracy $`l(G)`$ is the largest minimum degree of an induced subgraph on a nonempty vertex set; $`l(G)\\ge k`$ means that some nonempty $`S`$ has every vertex with at least $`k`$ neighbours in $`S`$.\n\n**Theorem 1.** If $`G`$ is a graph on $`n`$ vertices and $`l(G)\\ge\\lceil n/2\\rceil`$, then $`T(G)\\le M_+(G)`$.\n\nIn particular the inequality holds when the minimum degree is at least $`\\lceil n/2\\rceil\\ge1`$. For connected $`G`$ the proof is the chain $`T(G)\\le\\lceil n/2\\rceil\\le l(G)\\le M_+(G)`$; with $`\\kappa`$ connected components it becomes $`2T(G)\\le n+\\kappa\\le2M_+(G)`$.\n\n## How the proof works\n\n- **Removing a tree.** In a connected graph with at least two vertices take a breadth-first tree from a root $`r`$, a deepest vertex $`x`$ and its parent $`y`$. Either two children of $`y`$ are adjacent, or $`y`$ with all its children is an induced star; in both cases the removed set $`P`$ has at least two vertices, induces a tree, and leaves a connected rest (or nothing).\n- **Half as many trees.** Induction gives $`2T(G)\\le n+1`$ for connected $`G`$, that is $`T(G)\\le\\lceil n/2\\rceil`$, and $`2T(G)\\le n+\\kappa`$ with $`\\kappa`$ components.\n- **Degeneracy is at most $`M_+`$.** Let $`S`$ realize $`l=l(G)`$, $`m=|S|`$, $`d=m-l`$. In a greedy order of $`G[S]`$ every vertex has fewer than $`d`$ earlier non-neighbours. Vectors $`\\varphi_u(\\varepsilon)\\in\\mathbb R^d`$ are built one by one: the last coordinates are powers $`\\varepsilon^{bM_u}`$ with fast-decreasing exponents $`M_u`$, and the first ones solve a linear system that makes $`\\varphi_u`$ orthogonal, up to a prescribed term $`-\\varepsilon^E\\eta`$, to the earlier non-neighbours. A determinant estimate with a dominant diagonal term keeps the solution bounded and shows that adjacent vertices are not orthogonal for small $`\\varepsilon`$.\n- **The matrix.** With $`B=I+L`$ for the Laplacian $`L`$ of the rest of the graph and $`C`$ the adjacency between $`S`$ and the rest, the block matrix with blocks $`B`$, $`\\sqrt\\tau C^{\\mathsf T}`$, $`\\sqrt\\tau C`$, $`\\tau CB^{-1}C^{\\mathsf T}+\\Phi\\Phi^{\\mathsf T}`$ ($`\\tau=\\varepsilon^E`$) has the pattern of $`G`$, Schur complement $`\\Phi\\Phi^{\\mathsf T}\\succeq0`$, and nullity at least $`m-d=l`$.\n- **Components.** Adding the Laplacian of the other components block-diagonally gives $`M_+(G)\\ge M_+(G[K])+\\kappa-1`$, which closes the disconnected case.\n\nOn the $`4`$-cycle $`1,2,3,4`$ we have $`n=4`$ and $`l=2=\\lceil4/2\\rceil`$. Removing the induced edges $`\\{2,3\\}`$ and then $`\\{1,4\\}`$ gives $`T\\le2`$. The order $`1,2,3,4`$ is greedy, with earlier non-neighbours $`W_3=\\{1\\}`$ and $`W_4=\\{2\\}`$; substituting $`M=(125,25,5,1)`$ in the construction gives $`\\varphi_1=(1,\\varepsilon^{125})`$, $`\\varphi_2=(1,\\varepsilon^{25})`$, $`\\varphi_3=(-\\varepsilon^{130},\\varepsilon^5)`$, $`\\varphi_4=(-\\varepsilon^{26},\\varepsilon)`$, and the Gram matrix $`\\Phi\\Phi^{\\mathsf T}`$ is in $`\\mathcal S_+(C_4)`$ with nullity $`2`$.\n\n## Formal verification\n\nLean proves Theorem 1 for every finite simple graph, connected or not, and separately the connected statement, together with the tree removal, the cover bound $`2T(G)\\le n+\\kappa`$, the greedy order, the determinant estimates, the family of vectors, the bound $`l(G)\\le M_+(G)`$ and the component lemma; the matrix it builds is shown in addition to have the Strong Arnold Property. Outside Lean are the remarks on the literature: Bozeman's Theorem 2.2 ($`T\\le\\lceil n/2\\rceil`$ for connected graphs), Hall's Delta Theorem with its greedy order, Holden's derivation of $`l\\le\\nu`$, the conjecture of Barioli, Fallat, Gupta and Li, the bounds of Lovász, Saks and Schrijver (cited, not read) and of Mitchell, and the classes for which the inequality was known.\n\n[T(G) ≤ M₊(G) for degeneracy at least ⌈n/2⌉](lean/TreeCoverDegeneracy/Disconnected.lean#L163 \"TreeCoverDegeneracy.main_all\") · [Connected graphs](lean/TreeCoverDegeneracy/Main.lean#L42 \"TreeCoverDegeneracy.main\") · [Degeneracy at most M₊](lean/TreeCoverDegeneracy/Main.lean#L29 \"TreeCoverDegeneracy.le_maxPsdNullity_of_degeneracy\") · [Covers by half as many trees](lean/TreeCoverDegeneracy/Disconnected.lean#L19 \"TreeCoverDegeneracy.two_mul_treeCoverNumber_le\")\n\n[Guide](GUIDE.pdf) · [Research note](tree-cover-degeneracy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TreeCoverDegeneracy`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6283,
+  "readme_lines": 39,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The tree cover number and the positive semidefinite maximum nullity of graphs of large degeneracy",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 31
+    }
+  ],
+  "sections": {
+    "The tree cover number and the positive semidefinite maximum nullity of graphs of large degeneracy": {
+      "level": 1,
+      "line": 1,
+      "chars": 6181,
+      "text": "We settle the case of simple graphs on $`n`$ vertices with degeneracy at least $`\\lceil n/2\\rceil`$, with real matrices, of the conjecture of Barioli, Fallat, Mitchell and Narayan that $`T(G)\\le M_+(G)`$: for every such graph, connected or not, the tree cover number is at most the positive semidefinite maximum nullity. They write in Section 4 of their paper in the Electronic Journal of Linear Algebra 22 (2011): \"So we ask the natural question as to whether there exists a graph for which $`T\\gt M_+`$? At present, we know of no such graph, and as a result, we conjecture that $`M_+(G)\\ge T(G)`$, for any multigraph $`G`$.\" [Source paper, §4](https://doi.org/10.13001/1081-3810.1424) Bozeman studies the conjecture for simple graphs and real matrices, as we do [Related setting, Bozeman, §1](https://arxiv.org/abs/1810.09728v3). For connected graphs the theorem is a consequence of Bozeman's bound $`T(G)\\le\\lceil n/2\\rceil`$ and of Hall's Delta Theorem; the note gives its own proof of the second inequality and removes connectedness. Multigraphs that are not simple, and graphs of smaller degeneracy, are not covered.\n\n## Result\n\nGraphs are finite and simple, with vertex set $`V`$, $`|V|=n`$. $`\\mathcal S_+(G)`$ is the set of real positive semidefinite matrices $`A`$ indexed by $`V`$ with $`a_{ij}\\ne0`$ exactly when $`ij`$ is an edge, for $`i\\ne j`$; the diagonal is free. $`M_+(G)`$ is the largest nullity of a matrix in $`\\mathcal S_+(G)`$. A tree cover is a family of pairwise disjoint vertex sets, each inducing a tree (one vertex is a tree), that covers $`V`$, and $`T(G)`$ is the least size of a tree cover. The degeneracy $`l(G)`$ is the largest minimum degree of an induced subgraph on a nonempty vertex set; $`l(G)\\ge k`$ means that some nonempty $`S`$ has every vertex with at least $`k`$ neighbours in $`S`$.\n\n**Theorem 1.** If $`G`$ is a graph on $`n`$ vertices and $`l(G)\\ge\\lceil n/2\\rceil`$, then $`T(G)\\le M_+(G)`$.\n\nIn particular the inequality holds when the minimum degree is at least $`\\lceil n/2\\rceil\\ge1`$. For connected $`G`$ the proof is the chain $`T(G)\\le\\lceil n/2\\rceil\\le l(G)\\le M_+(G)`$; with $`\\kappa`$ connected components it becomes $`2T(G)\\le n+\\kappa\\le2M_+(G)`$.\n\n## How the proof works\n\n- **Removing a tree.** In a connected graph with at least two vertices take a breadth-first tree from a root $`r`$, a deepest vertex $`x`$ and its parent $`y`$. Either two children of $`y`$ are adjacent, or $`y`$ with all its children is an induced star; in both cases the removed set $`P`$ has at least two vertices, induces a tree, and leaves a connected rest (or nothing).\n- **Half as many trees.** Induction gives $`2T(G)\\le n+1`$ for connected $`G`$, that is $`T(G)\\le\\lceil n/2\\rceil`$, and $`2T(G)\\le n+\\kappa`$ with $`\\kappa`$ components.\n- **Degeneracy is at most $`M_+`$.** Let $`S`$ realize $`l=l(G)`$, $`m=|S|`$, $`d=m-l`$. In a greedy order of $`G[S]`$ every vertex has fewer than $`d`$ earlier non-neighbours. Vectors $`\\varphi_u(\\varepsilon)\\in\\mathbb R^d`$ are built one by one: the last coordinates are powers $`\\varepsilon^{bM_u}`$ with fast-decreasing exponents $`M_u`$, and the first ones solve a linear system that makes $`\\varphi_u`$ orthogonal, up to a prescribed term $`-\\varepsilon^E\\eta`$, to the earlier non-neighbours. A determinant estimate with a dominant diagonal term keeps the solution bounded and shows that adjacent vertices are not orthogonal for small $`\\varepsilon`$.\n- **The matrix.** With $`B=I+L`$ for the Laplacian $`L`$ of the rest of the graph and $`C`$ the adjacency between $`S`$ and the rest, the block matrix with blocks $`B`$, $`\\sqrt\\tau C^{\\mathsf T}`$, $`\\sqrt\\tau C`$, $`\\tau CB^{-1}C^{\\mathsf T}+\\Phi\\Phi^{\\mathsf T}`$ ($`\\tau=\\varepsilon^E`$) has the pattern of $`G`$, Schur complement $`\\Phi\\Phi^{\\mathsf T}\\succeq0`$, and nullity at least $`m-d=l`$.\n- **Components.** Adding the Laplacian of the other components block-diagonally gives $`M_+(G)\\ge M_+(G[K])+\\kappa-1`$, which closes the disconnected case.\n\nOn the $`4`$-cycle $`1,2,3,4`$ we have $`n=4`$ and $`l=2=\\lceil4/2\\rceil`$. Removing the induced edges $`\\{2,3\\}`$ and then $`\\{1,4\\}`$ gives $`T\\le2`$. The order $`1,2,3,4`$ is greedy, with earlier non-neighbours $`W_3=\\{1\\}`$ and $`W_4=\\{2\\}`$; substituting $`M=(125,25,5,1)`$ in the construction gives $`\\varphi_1=(1,\\varepsilon^{125})`$, $`\\varphi_2=(1,\\varepsilon^{25})`$, $`\\varphi_3=(-\\varepsilon^{130},\\varepsilon^5)`$, $`\\varphi_4=(-\\varepsilon^{26},\\varepsilon)`$, and the Gram matrix $`\\Phi\\Phi^{\\mathsf T}`$ is in $`\\mathcal S_+(C_4)`$ with nullity $`2`$.\n\n## Formal verification\n\nLean proves Theorem 1 for every finite simple graph, connected or not, and separately the connected statement, together with the tree removal, the cover bound $`2T(G)\\le n+\\kappa`$, the greedy order, the determinant estimates, the family of vectors, the bound $`l(G)\\le M_+(G)`$ and the component lemma; the matrix it builds is shown in addition to have the Strong Arnold Property. Outside Lean are the remarks on the literature: Bozeman's Theorem 2.2 ($`T\\le\\lceil n/2\\rceil`$ for connected graphs), Hall's Delta Theorem with its greedy order, Holden's derivation of $`l\\le\\nu`$, the conjecture of Barioli, Fallat, Gupta and Li, the bounds of Lovász, Saks and Schrijver (cited, not read) and of Mitchell, and the classes for which the inequality was known.\n\n[T(G) ≤ M₊(G) for degeneracy at least ⌈n/2⌉](lean/TreeCoverDegeneracy/Disconnected.lean#L163 \"TreeCoverDegeneracy.main_all\") · [Connected graphs](lean/TreeCoverDegeneracy/Main.lean#L42 \"TreeCoverDegeneracy.main\") · [Degeneracy at most M₊](lean/TreeCoverDegeneracy/Main.lean#L29 \"TreeCoverDegeneracy.le_maxPsdNullity_of_degeneracy\") · [Covers by half as many trees](lean/TreeCoverDegeneracy/Disconnected.lean#L19 \"TreeCoverDegeneracy.two_mul_treeCoverNumber_le\")\n\n[Guide](GUIDE.pdf) · [Research note](tree-cover-degeneracy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TreeCoverDegeneracy`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1074,
+      "text": "Graphs are finite and simple, with vertex set $`V`$, $`|V|=n`$. $`\\mathcal S_+(G)`$ is the set of real positive semidefinite matrices $`A`$ indexed by $`V`$ with $`a_{ij}\\ne0`$ exactly when $`ij`$ is an edge, for $`i\\ne j`$; the diagonal is free. $`M_+(G)`$ is the largest nullity of a matrix in $`\\mathcal S_+(G)`$. A tree cover is a family of pairwise disjoint vertex sets, each inducing a tree (one vertex is a tree), that covers $`V`$, and $`T(G)`$ is the least size of a tree cover. The degeneracy $`l(G)`$ is the largest minimum degree of an induced subgraph on a nonempty vertex set; $`l(G)\\ge k`$ means that some nonempty $`S`$ has every vertex with at least $`k`$ neighbours in $`S`$.\n\n**Theorem 1.** If $`G`$ is a graph on $`n`$ vertices and $`l(G)\\ge\\lceil n/2\\rceil`$, then $`T(G)\\le M_+(G)`$.\n\nIn particular the inequality holds when the minimum degree is at least $`\\lceil n/2\\rceil\\ge1`$. For connected $`G`$ the proof is the chain $`T(G)\\le\\lceil n/2\\rceil\\le l(G)\\le M_+(G)`$; with $`\\kappa`$ connected components it becomes $`2T(G)\\le n+\\kappa\\le2M_+(G)`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 13,
+      "chars": 2331,
+      "text": "- **Removing a tree.** In a connected graph with at least two vertices take a breadth-first tree from a root $`r`$, a deepest vertex $`x`$ and its parent $`y`$. Either two children of $`y`$ are adjacent, or $`y`$ with all its children is an induced star; in both cases the removed set $`P`$ has at least two vertices, induces a tree, and leaves a connected rest (or nothing).\n- **Half as many trees.** Induction gives $`2T(G)\\le n+1`$ for connected $`G`$, that is $`T(G)\\le\\lceil n/2\\rceil`$, and $`2T(G)\\le n+\\kappa`$ with $`\\kappa`$ components.\n- **Degeneracy is at most $`M_+`$.** Let $`S`$ realize $`l=l(G)`$, $`m=|S|`$, $`d=m-l`$. In a greedy order of $`G[S]`$ every vertex has fewer than $`d`$ earlier non-neighbours. Vectors $`\\varphi_u(\\varepsilon)\\in\\mathbb R^d`$ are built one by one: the last coordinates are powers $`\\varepsilon^{bM_u}`$ with fast-decreasing exponents $`M_u`$, and the first ones solve a linear system that makes $`\\varphi_u`$ orthogonal, up to a prescribed term $`-\\varepsilon^E\\eta`$, to the earlier non-neighbours. A determinant estimate with a dominant diagonal term keeps the solution bounded and shows that adjacent vertices are not orthogonal for small $`\\varepsilon`$.\n- **The matrix.** With $`B=I+L`$ for the Laplacian $`L`$ of the rest of the graph and $`C`$ the adjacency between $`S`$ and the rest, the block matrix with blocks $`B`$, $`\\sqrt\\tau C^{\\mathsf T}`$, $`\\sqrt\\tau C`$, $`\\tau CB^{-1}C^{\\mathsf T}+\\Phi\\Phi^{\\mathsf T}`$ ($`\\tau=\\varepsilon^E`$) has the pattern of $`G`$, Schur complement $`\\Phi\\Phi^{\\mathsf T}\\succeq0`$, and nullity at least $`m-d=l`$.\n- **Components.** Adding the Laplacian of the other components block-diagonally gives $`M_+(G)\\ge M_+(G[K])+\\kappa-1`$, which closes the disconnected case.\n\nOn the $`4`$-cycle $`1,2,3,4`$ we have $`n=4`$ and $`l=2=\\lceil4/2\\rceil`$. Removing the induced edges $`\\{2,3\\}`$ and then $`\\{1,4\\}`$ gives $`T\\le2`$. The order $`1,2,3,4`$ is greedy, with earlier non-neighbours $`W_3=\\{1\\}`$ and $`W_4=\\{2\\}`$; substituting $`M=(125,25,5,1)`$ in the construction gives $`\\varphi_1=(1,\\varepsilon^{125})`$, $`\\varphi_2=(1,\\varepsilon^{25})`$, $`\\varphi_3=(-\\varepsilon^{130},\\varepsilon^5)`$, $`\\varphi_4=(-\\varepsilon^{26},\\varepsilon)`$, and the Gram matrix $`\\Phi\\Phi^{\\mathsf T}`$ is in $`\\mathcal S_+(C_4)`$ with nullity $`2`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 23,
+      "chars": 1349,
+      "text": "Lean proves Theorem 1 for every finite simple graph, connected or not, and separately the connected statement, together with the tree removal, the cover bound $`2T(G)\\le n+\\kappa`$, the greedy order, the determinant estimates, the family of vectors, the bound $`l(G)\\le M_+(G)`$ and the component lemma; the matrix it builds is shown in addition to have the Strong Arnold Property. Outside Lean are the remarks on the literature: Bozeman's Theorem 2.2 ($`T\\le\\lceil n/2\\rceil`$ for connected graphs), Hall's Delta Theorem with its greedy order, Holden's derivation of $`l\\le\\nu`$, the conjecture of Barioli, Fallat, Gupta and Li, the bounds of Lovász, Saks and Schrijver (cited, not read) and of Mitchell, and the classes for which the inequality was known.\n\n[T(G) ≤ M₊(G) for degeneracy at least ⌈n/2⌉](lean/TreeCoverDegeneracy/Disconnected.lean#L163 \"TreeCoverDegeneracy.main_all\") · [Connected graphs](lean/TreeCoverDegeneracy/Main.lean#L42 \"TreeCoverDegeneracy.main\") · [Degeneracy at most M₊](lean/TreeCoverDegeneracy/Main.lean#L29 \"TreeCoverDegeneracy.le_maxPsdNullity_of_degeneracy\") · [Covers by half as many trees](lean/TreeCoverDegeneracy/Disconnected.lean#L19 \"TreeCoverDegeneracy.two_mul_treeCoverNumber_le\")\n\n[Guide](GUIDE.pdf) · [Research note](tree-cover-degeneracy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 31,
+      "chars": 228,
+      "text": "The default Lake target is `TreeCoverDegeneracy`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §4",
+      "target": "https://doi.org/10.13001/1081-3810.1424",
+      "kind": "doi",
+      "line": 3
+    },
+    {
+      "text": "Related setting, Bozeman, §1",
+      "target": "https://arxiv.org/abs/1810.09728v3",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "T(G) ≤ M₊(G) for degeneracy at least ⌈n/2⌉",
+      "target": "lean/TreeCoverDegeneracy/Disconnected.lean#L163",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Connected graphs",
+      "target": "lean/TreeCoverDegeneracy/Main.lean#L42",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Degeneracy at most M₊",
+      "target": "lean/TreeCoverDegeneracy/Main.lean#L29",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Covers by half as many trees",
+      "target": "lean/TreeCoverDegeneracy/Disconnected.lean#L19",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Research note",
+      "target": "tree-cover-degeneracy.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 29
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 29
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "T(G) ≤ M₊(G) for degeneracy at least ⌈n/2⌉",
+      "path": "lean/TreeCoverDegeneracy/Disconnected.lean",
+      "repo_path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Disconnected.lean",
+      "line": 163,
+      "symbol": "TreeCoverDegeneracy.main_all",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Connected graphs",
+      "path": "lean/TreeCoverDegeneracy/Main.lean",
+      "repo_path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Main.lean",
+      "line": 42,
+      "symbol": "TreeCoverDegeneracy.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Degeneracy at most M₊",
+      "path": "lean/TreeCoverDegeneracy/Main.lean",
+      "repo_path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Main.lean",
+      "line": 29,
+      "symbol": "TreeCoverDegeneracy.le_maxPsdNullity_of_degeneracy",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Covers by half as many trees",
+      "path": "lean/TreeCoverDegeneracy/Disconnected.lean",
+      "repo_path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Disconnected.lean",
+      "line": 19,
+      "symbol": "TreeCoverDegeneracy.two_mul_treeCoverNumber_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 1,
+      "url": 2
+    },
+    "dois": [
+      {
+        "value": "10.13001/1081-3810.1424",
+        "line": 3
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "1810.09728v3",
+        "base": "1810.09728",
+        "version": "v3",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1810.09728v3",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://doi.org/10.13001/1081-3810.1424",
+        "kind": "doi",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case of simple graphs on $`n`$ vertices with degeneracy at least $`\\lceil n/2\\rceil`$, with real matrices, of the conjecture of Barioli, Fallat, Mitchell and Narayan that $`T(G)\\le M_+(G)`$: for every such graph, connected or not, the tree cover number is at most the positive semidefinite maximum nullity.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "At present, we know of no such graph, and as a result, we conjecture that $`M_+(G)\\ge T(G)`$, for any multigraph $`G`$.\" [Source paper, §4](https://doi.org/10.13001/1081-3810.1424) Bozeman studies the conjecture for simple graphs and real matrices, as we do [Related setting, Bozeman, §1](https://arxiv.org/abs/1810.09728v3).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "- **Removing a tree.** In a connected graph with at least two vertices take a breadth-first tree from a root $`r`$, a deepest vertex $`x`$ and its parent $`y`$.",
+      "line": 15,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Vectors $`\\varphi_u(\\varepsilon)\\in\\mathbb R^d`$ are built one by one: the last coordinates are powers $`\\varepsilon^{bM_u}`$ with fast-decreasing exponents $`M_u`$, and the first ones solve a linear system that makes $`\\varphi_u`$ orthogonal, up to a prescribed term $`-\\varepsilon^E\\eta`$, to the earlier non-neighbours.",
+      "line": 17,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Outside Lean are the remarks on the literature: Bozeman's Theorem 2.2 ($`T\\le\\lceil n/2\\rceil`$ for connected graphs), Hall's Delta Theorem with its greedy order, Holden's derivation of $`l\\le\\nu`$, the conjecture of Barioli, Fallat, Gupta and Li, the bounds of Lovász, Saks and Schrijver (cited, not read) and of Mitchell, and the classes for which the inequality was known.",
+      "line": 25,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean are the remarks on the literature: Bozeman's Theorem 2.2 ($`T\\le\\lceil n/2\\rceil`$ for connected graphs), Hall's Delta Theorem with its greedy order, Holden's derivation of $`l\\le\\nu`$, the conjecture of Barioli, Fallat, Gupta and Li, the bounds of Lovász, Saks and Schrijver (cited, not read) and of Mitchell, and the classes for which the inequality was known.",
+      "line": 25
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/tree-cover-degeneracy/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/tree-cover-degeneracy/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/tree-cover-degeneracy/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/tree-cover-degeneracy/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TreeCoverDegeneracy",
+        "default_targets": [
+          "TreeCoverDegeneracy"
+        ],
+        "lean_libs": [
+          "TreeCoverDegeneracy"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "TreeCoverDegeneracy"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 12,
+    "lean_lines": 1960,
+    "lean_bytes": 90347,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Assembly.lean",
+      "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Cover.lean",
+      "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Disconnected.lean",
+      "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Family.lean",
+      "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Greedy.lean",
+      "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Main.lean",
+      "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Minor.lean",
+      "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Order.lean",
+      "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6149,
+    "link_count": 2,
+    "links": [
+      "https://doi.org/10.13001/1081-3810.1424",
+      "https://arxiv.org/abs/1810.09728v3"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "TreeCoverDegeneracy.main_all",
+        "description": "T(G) ≤ M₊(G) for degeneracy at least ⌈n/2⌉",
+        "path": "lean/TreeCoverDegeneracy/Disconnected.lean#L163",
+        "repo_path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Disconnected.lean",
+        "line": 163,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TreeCoverDegeneracy.main",
+        "description": "If G is connected and its degeneracy is at least ⌈n/2⌉, then T(G) ≤ M₊(G).",
+        "path": "lean/TreeCoverDegeneracy/Main.lean#L42",
+        "repo_path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Main.lean",
+        "line": 42,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TreeCoverDegeneracy.le_maxPsdNullity_of_degeneracy",
+        "description": "The degeneracy of a graph is at most M₊(G).",
+        "path": "lean/TreeCoverDegeneracy/Main.lean#L29",
+        "repo_path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Main.lean",
+        "line": 29,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TreeCoverDegeneracy.two_mul_treeCoverNumber_le",
+        "description": "Covers by half as many trees",
+        "path": "lean/TreeCoverDegeneracy/Disconnected.lean#L19",
+        "repo_path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Disconnected.lean",
+        "line": 19,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/tree-cover-degeneracy/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does $`T(G)\\le M_+(G)`$ hold for graphs with degeneracy below $`\\lceil n/2\\rceil`$?"
+    ],
+    "open_sources": [
+      "problems/tree-cover-degeneracy/tree-cover-degeneracy.pdf#page=4"
+    ],
+    "question_source": "problems/tree-cover-degeneracy/README.md",
+    "idea_source": "problems/tree-cover-degeneracy/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "F. Barioli",
+        "label": "Tree cover conjecture · §4",
+        "url": "https://doi.org/10.13001/1081-3810.1424"
+      },
+      {
+        "author": "H. Gupta",
+        "label": "Related bound · Conjecture 1.5",
+        "url": "https://arxiv.org/abs/2505.24577v1"
+      },
+      {
+        "author": "L. Mitchell",
+        "label": "Tree cover conjecture · §4",
+        "url": "https://doi.org/10.13001/1081-3810.1424"
+      },
+      {
+        "author": "S. Fallat",
+        "label": "Tree cover conjecture · §4",
+        "url": "https://doi.org/10.13001/1081-3810.1424"
+      },
+      {
+        "author": "S. Narayan",
+        "label": "Tree cover conjecture · §4",
+        "url": "https://doi.org/10.13001/1081-3810.1424"
+      },
+      {
+        "author": "Z. Li",
+        "label": "Related bound · Conjecture 1.5",
+        "url": "https://arxiv.org/abs/2505.24577v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

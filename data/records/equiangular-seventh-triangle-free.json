@@ -1,0 +1,521 @@
+{
+  "id": "equiangular-seventh-triangle-free",
+  "title": "Equiangular lines at angle arccos(1/7) with a triangle-free negative graph in a Perron switching",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "If $`n`$ unit vectors in $`\\mathbb R^d`$ have pairwise inner products $`\\pm\\frac17`$ and the graph of the pairs with inner product $`-\\frac17`$ in some Perron switching has no triangle, then $`n\\le\\max\\{1128,\\lfloor4(d-1)/3\\rfloor\\}`$: the case $`k=3`$ of Ge and Liu's conjecture on equiangular lines with $`1/\\alpha`$ odd, for this class. The proof bounds the multiplicity of the eigenvalue $`3`$ of the negative graph by a cubic trace bound, local Rayleigh tests on balls of radius two and a discharging argument, after a projection inequality at the Perron vector caps the maximal degree at $`9`$.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/equiangular-seventh-triangle-free/",
+  "paths": {
+    "readme": "problems/equiangular-seventh-triangle-free/README.md",
+    "research_pdf": "problems/equiangular-seventh-triangle-free/equiangular-seventh-triangle-free.pdf",
+    "guide_pdf": "problems/equiangular-seventh-triangle-free/GUIDE.pdf",
+    "lean_dir": "problems/equiangular-seventh-triangle-free/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/equiangular-seventh-triangle-free/README.md",
+      "exists": true,
+      "bytes": 8031,
+      "sha256": "a2c1e06a29124161b6f680eaa4904e0a95067eec19e0653b16de50c0837f1279",
+      "git_blob_sha": "46a3cbff1bb44ec3cbe368071692f2dffd194160"
+    },
+    "research_pdf": {
+      "path": "problems/equiangular-seventh-triangle-free/equiangular-seventh-triangle-free.pdf",
+      "exists": true,
+      "bytes": 423868,
+      "sha256": "cc457f9082a6ed2b25db7d9df2123eca45a361c79281e8d5fa2f8eb8c88e1ebe",
+      "git_blob_sha": "a2e687abbfbe746b099e5fafd868f7c1628d4a52"
+    },
+    "guide_pdf": {
+      "path": "problems/equiangular-seventh-triangle-free/GUIDE.pdf",
+      "exists": true,
+      "bytes": 111976,
+      "sha256": "f4d23d7932f91106cfd7a340672aa04920d3bc963a19bfb0d189db2f6c705785",
+      "git_blob_sha": "1a0c6c740612a07e7f19559556dd59fd3fe46566"
+    },
+    "lean_dir": {
+      "path": "problems/equiangular-seventh-triangle-free/lean",
+      "exists": true,
+      "entries": 23
+    }
+  },
+  "readme_text": "# Equiangular lines at angle arccos(1/7) with a triangle-free negative graph in a Perron switching\n\nWe settle the case $`k=3`$ of the conjecture of Ge and Liu on equiangular lines for the configurations of a class that we define: if $`n`$ unit vectors in $`\\mathbb R^d`$ have pairwise inner products $`\\pm\\frac17`$, and for some choice of signs that is a Perron switching the graph of the pairs with inner product $`-\\frac17`$ has no triangle, then $`n\\le\\max\\{1128,\\lfloor4(d-1)/3\\rfloor\\}`$. Their Conjecture 5.1, \"Balla's conjecture for $`1/\\alpha`$ is odd\", reads: \"For integer $`k\\geq 1`$, we have $`N_{\\frac{1}{2k+1}}(d)\\leq \\max\\left\\{\\binom{4k^2+4k}{2},\\left\\lfloor\\frac{(k+1)(d-1)}{k}\\right\\rfloor\\right\\}`$, for any $`d\\geq 1`$\", where $`N_\\alpha(d)`$ is the maximum number of equiangular lines in $`\\mathbb R^d`$ with common angle $`\\arccos\\alpha`$ [Source paper, §5 Conjecture 5.1](https://arxiv.org/abs/2606.29392v1). It is the case of odd $`1/\\alpha`$ of Conjecture 1.7 of Balla, who writes that \"it would already be very interesting to see if it holds in the case where $`1/\\alpha`$ is an odd integer\" [Balla's conjecture, Conjecture 1.7](https://arxiv.org/abs/2110.15842v5). The case $`k=3`$ for all configurations is not decided here.\n\n## Result\n\nA *code* is a family $`v=(v_1,\\dots,v_n)`$ of unit vectors in $`\\mathbb R^d`$ with $`\\langle v_i,v_j\\rangle\\in\\{\\frac17,-\\frac17\\}`$ for $`i\\ne j`$; $`n`$ equiangular lines with angle $`\\arccos\\frac17`$ are the same thing as a code of size $`n`$ (Ge and Liu, Lemma 3). Its *negative graph* $`G(v)`$ joins $`i\\ne j`$ when $`\\langle v_i,v_j\\rangle=-\\frac17`$. For signs $`\\sigma\\in\\{1,-1\\}^n`$ the family $`\\sigma v=(\\sigma_1v_1,\\dots,\\sigma_nv_n)`$ is again a code, a *switching* of $`v`$. The code is *Perron* if some $`x\\ge0`$ with $`\\sum_ix_i^2=1`$ satisfies\n\n```math\n\\Big\\|\\sum_iz_iv_i\\Big\\|^2\\le\\Big\\|\\sum_ix_iv_i\\Big\\|^2\\sum_iz_i^2\\qquad\\text{for every } z\\in\\mathbb R^n,\n```\n\nthat is, the Gram matrix has a nonnegative top eigenvector. The class $`\\mathcal T`$ consists of the codes $`v`$ for which some $`\\sigma`$ makes $`\\sigma v`$ Perron with $`G(\\sigma v)`$ free of triangles.\n\n**Theorem 1.** For all $`n,d\\in\\mathbb N`$ and every code $`v`$ of $`n`$ vectors in $`\\mathbb R^d`$ in the class $`\\mathcal T`$,\n\n```math\nn\\le\\max\\Big\\{1128,\\Big\\lfloor\\frac{4(d-1)}3\\Big\\rfloor\\Big\\}.\n```\n\n**Proposition 2.** (i) For every $`n\\ge1129`$ the vectors $`v_i=\\sqrt{6/7}\\,e_{i+1}+\\sqrt{1/7}\\,e_0`$ in $`\\mathbb R^{n+1}`$ form a code in $`\\mathcal T`$, so the hypotheses of Theorem 1 can be met for every $`n\\ge1129`$. (ii) Every code of $`n\\ge1`$ vectors has a Perron switching; the condition of the class is that one of them has a triangle-free negative graph. (iii) $`\\binom{4\\cdot3^2+4\\cdot3}{2}=1128`$ and $`\\lfloor(3+1)(d-1)/3\\rfloor`$ is the natural-number expression $`4(d-1)/3`$ for $`d\\ge1`$, so the bound is the conjectured one at $`k=3`$.\n\n## How the proof works\n\nLet $`A`$ be the adjacency matrix of the negative graph $`G`$ of the Perron switching, $`J`$ the all-ones matrix, $`Q=3I+\\frac12J-A`$ and $`m(G)`$ the multiplicity of the eigenvalue $`3`$ of $`A`$.\n\n- **Gram matrix and graph (Lemma 3).** $`\\langle v_i,v_j\\rangle=\\frac27Q_{ij}`$, so $`Q`$ is positive semidefinite, $`n\\le d+\\dim\\ker Q`$ by rank-nullity, and $`\\dim\\ker Q\\le m(G)+1`$. It remains to show $`\\dim\\ker Q\\le n/4-1`$ for $`n\\ge1129`$; then $`3n+4\\le4d`$.\n- **Degree from the Perron vector (Lemmas 4 and 5).** The top eigenvalue $`\\lambda`$ of the Gram matrix satisfies $`\\lambda\\ge(n+48)/49`$, and the projection inequality $`(\\lambda-24)\\frac{n+48}{49}\\le\\lambda(\\lambda^2-24\\frac{n+48}{49})x_r^2`$, proved by expanding a squared norm in the tensor square, bounds the smallest coordinate of the Perron vector from below. With the eigenvalue equation at a vertex of maximal degree this gives $`\\Delta\\le31`$ for $`n\\ge1129`$, and positive semidefiniteness of $`Q`$ on a test vector improves it to $`\\Delta\\le9`$.\n- **Few eigenvectors (Lemmas 6 and 7).** If $`y^{\\mathsf T}Ay\\le3y^{\\mathsf T}y`$ for all $`y`$, an eigenvector for $`3`$ can be taken nonnegative and lives on components with a vertex of degree at least $`3`$, so $`4m(G)\\le n`$ and $`\\dim\\ker Q\\le n/4-1`$. If some small set supports a vector with $`y^{\\mathsf T}Ay>3y^{\\mathsf T}y`$, eigenvectors for $`3`$ vanishing near it vanish, and $`m(G)\\le n/4-2`$.\n- **A cubic trace bound (Lemma 8).** If the Rayleigh bound holds on every ball of radius $`2`$, then for every real $`c\\ne3`$, $`m(G)\\le\\sum_v\\big((A^3)_{vv}+(3-2c)d_v+3c^2\\big)/\\big(6(3-c)^2\\big)`$, by Bessel's inequality for a polynomial in $`A`$ that fixes the eigenvectors. Without triangles $`(A^3)_{vv}=0`$, and $`c=0`$ gives $`m(G)\\le\\sum_vd_v/18`$.\n- **Local tests and discharging (Lemmas 9 to 11).** Test vectors on stars, balls of radius two and pairs of balls, pushed from non-backtracking trees, turn the Rayleigh bound into numerical conditions on degrees ($`d_r\\le9`$, $`s_v=\\sum_{u\\sim v}1/(10-d_u)<1`$, and an edge condition). A discharging argument, whose per-vertex arithmetic is a fixed list of integer inequalities independent of $`n`$, then gives $`\\sum_vd_v\\le\\frac{223}{50}n`$, so $`m(G)\\le\\frac{223}{900}n\\le\\frac n4-2`$ for $`n\\ge900`$.\n- **Assembly (Propositions 12 and 13).** A smallest set closed under adjacency that carries a vector violating the Rayleigh bound gives a subgraph in which every small set has an exit edge; there the stages of Lemma 11 apply, and restriction embeds the eigenspace of $`G`$ into that of the subgraph.\n\n**Example (ours).** For $`n=1200`$ the proof gives $`\\dim\\ker Q\\le n/4-1=299`$ (the discharging bound is $`\\frac{223}{900}\\cdot1200=297.3\\ldots\\le298=n/4-2`$), so $`1200\\le d+299`$ and $`d\\ge901`$, which is exactly $`\\lfloor4(901-1)/3\\rfloor=1200`$. The star test shows where the constant $`9`$ comes from: weight $`3`$ at a vertex $`r`$ and $`1`$ at its $`d_r`$ neighbours gives $`y^{\\mathsf T}Ay-3y^{\\mathsf T}y=6d_r-3(9+d_r)=3d_r-27`$, positive for $`d_r=10`$.\n\n## Formal verification\n\nLean proves Theorem 1 for all $`n`$ and $`d`$, with codes in $`\\mathbb R^d`$ as maps into Euclidean space, the Perron condition as a nonnegative maximiser on the unit sphere and the triangle condition as Mathlib's clique-freeness, and also Proposition 2, Lemmas 3 to 11 and Propositions 12 and 13. The arithmetic of the discharging lemma is a fixed list of integer inequalities, independent of $`n`$, proved by `omega`. Cited from Ge and Liu and from Balla: the conjecture, the correspondence between equiangular lines and codes (Ge and Liu, Lemma 3), and Balla's bound $`N_\\alpha(r)\\le\\max\\big(\\binom{1/\\alpha^2-1}{2},2r\\big)`$ (Theorem 1.2). The earlier cases $`\\alpha=1/3,1/5,1/(1+2\\sqrt2)`$ of Balla's conjecture and its failure for infinitely many $`\\alpha`$ are cited as stated by Ge and Liu, not read in the originals. Our reading of the two sources, outside Lean: the note compares its lemmas with the steps of these papers (for example, Lemma 4(iv) with Balla's Theorem 2.1 at $`\\alpha=\\frac17`$, and Lemma 3 with equation (4) and Lemma 3 of Ge and Liu); the Lean proofs do not rely on these comparisons.\n\n[Balla's bound at angle 1/7 for the triangle-free class](lean/EquiangularSeventh/Main.lean#L13 \"EquiangularSeventh.main\") · [The class is not empty for every n ≥ 1129](lean/EquiangularSeventh/Sanity.lean#L17 \"EquiangularSeventh.statement_hyps\") · [The projection inequality at α = 1/7](lean/EquiangularSeventh/Perron.lean#L104 \"EquiangularSeventh.GramBridge.balla\") · [The cubic bound on the multiplicity of 3](lean/EquiangularSeventh/CubicBound.lean#L163 \"EquiangularSeventh.CubicBound.finrank_le_cubic\")\n\n[Guide](GUIDE.pdf) · [Research note](equiangular-seventh-triangle-free.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `EquiangularSeventh`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 8021,
+  "readme_lines": 52,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Equiangular lines at angle arccos(1/7) with a triangle-free negative graph in a Perron switching",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 36
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 44
+    }
+  ],
+  "sections": {
+    "Equiangular lines at angle arccos(1/7) with a triangle-free negative graph in a Perron switching": {
+      "level": 1,
+      "line": 1,
+      "chars": 7920,
+      "text": "We settle the case $`k=3`$ of the conjecture of Ge and Liu on equiangular lines for the configurations of a class that we define: if $`n`$ unit vectors in $`\\mathbb R^d`$ have pairwise inner products $`\\pm\\frac17`$, and for some choice of signs that is a Perron switching the graph of the pairs with inner product $`-\\frac17`$ has no triangle, then $`n\\le\\max\\{1128,\\lfloor4(d-1)/3\\rfloor\\}`$. Their Conjecture 5.1, \"Balla's conjecture for $`1/\\alpha`$ is odd\", reads: \"For integer $`k\\geq 1`$, we have $`N_{\\frac{1}{2k+1}}(d)\\leq \\max\\left\\{\\binom{4k^2+4k}{2},\\left\\lfloor\\frac{(k+1)(d-1)}{k}\\right\\rfloor\\right\\}`$, for any $`d\\geq 1`$\", where $`N_\\alpha(d)`$ is the maximum number of equiangular lines in $`\\mathbb R^d`$ with common angle $`\\arccos\\alpha`$ [Source paper, §5 Conjecture 5.1](https://arxiv.org/abs/2606.29392v1). It is the case of odd $`1/\\alpha`$ of Conjecture 1.7 of Balla, who writes that \"it would already be very interesting to see if it holds in the case where $`1/\\alpha`$ is an odd integer\" [Balla's conjecture, Conjecture 1.7](https://arxiv.org/abs/2110.15842v5). The case $`k=3`$ for all configurations is not decided here.\n\n## Result\n\nA *code* is a family $`v=(v_1,\\dots,v_n)`$ of unit vectors in $`\\mathbb R^d`$ with $`\\langle v_i,v_j\\rangle\\in\\{\\frac17,-\\frac17\\}`$ for $`i\\ne j`$; $`n`$ equiangular lines with angle $`\\arccos\\frac17`$ are the same thing as a code of size $`n`$ (Ge and Liu, Lemma 3). Its *negative graph* $`G(v)`$ joins $`i\\ne j`$ when $`\\langle v_i,v_j\\rangle=-\\frac17`$. For signs $`\\sigma\\in\\{1,-1\\}^n`$ the family $`\\sigma v=(\\sigma_1v_1,\\dots,\\sigma_nv_n)`$ is again a code, a *switching* of $`v`$. The code is *Perron* if some $`x\\ge0`$ with $`\\sum_ix_i^2=1`$ satisfies\n\n```math\n\\Big\\|\\sum_iz_iv_i\\Big\\|^2\\le\\Big\\|\\sum_ix_iv_i\\Big\\|^2\\sum_iz_i^2\\qquad\\text{for every } z\\in\\mathbb R^n,\n```\n\nthat is, the Gram matrix has a nonnegative top eigenvector. The class $`\\mathcal T`$ consists of the codes $`v`$ for which some $`\\sigma`$ makes $`\\sigma v`$ Perron with $`G(\\sigma v)`$ free of triangles.\n\n**Theorem 1.** For all $`n,d\\in\\mathbb N`$ and every code $`v`$ of $`n`$ vectors in $`\\mathbb R^d`$ in the class $`\\mathcal T`$,\n\n```math\nn\\le\\max\\Big\\{1128,\\Big\\lfloor\\frac{4(d-1)}3\\Big\\rfloor\\Big\\}.\n```\n\n**Proposition 2.** (i) For every $`n\\ge1129`$ the vectors $`v_i=\\sqrt{6/7}\\,e_{i+1}+\\sqrt{1/7}\\,e_0`$ in $`\\mathbb R^{n+1}`$ form a code in $`\\mathcal T`$, so the hypotheses of Theorem 1 can be met for every $`n\\ge1129`$. (ii) Every code of $`n\\ge1`$ vectors has a Perron switching; the condition of the class is that one of them has a triangle-free negative graph. (iii) $`\\binom{4\\cdot3^2+4\\cdot3}{2}=1128`$ and $`\\lfloor(3+1)(d-1)/3\\rfloor`$ is the natural-number expression $`4(d-1)/3`$ for $`d\\ge1`$, so the bound is the conjectured one at $`k=3`$.\n\n## How the proof works\n\nLet $`A`$ be the adjacency matrix of the negative graph $`G`$ of the Perron switching, $`J`$ the all-ones matrix, $`Q=3I+\\frac12J-A`$ and $`m(G)`$ the multiplicity of the eigenvalue $`3`$ of $`A`$.\n\n- **Gram matrix and graph (Lemma 3).** $`\\langle v_i,v_j\\rangle=\\frac27Q_{ij}`$, so $`Q`$ is positive semidefinite, $`n\\le d+\\dim\\ker Q`$ by rank-nullity, and $`\\dim\\ker Q\\le m(G)+1`$. It remains to show $`\\dim\\ker Q\\le n/4-1`$ for $`n\\ge1129`$; then $`3n+4\\le4d`$.\n- **Degree from the Perron vector (Lemmas 4 and 5).** The top eigenvalue $`\\lambda`$ of the Gram matrix satisfies $`\\lambda\\ge(n+48)/49`$, and the projection inequality $`(\\lambda-24)\\frac{n+48}{49}\\le\\lambda(\\lambda^2-24\\frac{n+48}{49})x_r^2`$, proved by expanding a squared norm in the tensor square, bounds the smallest coordinate of the Perron vector from below. With the eigenvalue equation at a vertex of maximal degree this gives $`\\Delta\\le31`$ for $`n\\ge1129`$, and positive semidefiniteness of $`Q`$ on a test vector improves it to $`\\Delta\\le9`$.\n- **Few eigenvectors (Lemmas 6 and 7).** If $`y^{\\mathsf T}Ay\\le3y^{\\mathsf T}y`$ for all $`y`$, an eigenvector for $`3`$ can be taken nonnegative and lives on components with a vertex of degree at least $`3`$, so $`4m(G)\\le n`$ and $`\\dim\\ker Q\\le n/4-1`$. If some small set supports a vector with $`y^{\\mathsf T}Ay>3y^{\\mathsf T}y`$, eigenvectors for $`3`$ vanishing near it vanish, and $`m(G)\\le n/4-2`$.\n- **A cubic trace bound (Lemma 8).** If the Rayleigh bound holds on every ball of radius $`2`$, then for every real $`c\\ne3`$, $`m(G)\\le\\sum_v\\big((A^3)_{vv}+(3-2c)d_v+3c^2\\big)/\\big(6(3-c)^2\\big)`$, by Bessel's inequality for a polynomial in $`A`$ that fixes the eigenvectors. Without triangles $`(A^3)_{vv}=0`$, and $`c=0`$ gives $`m(G)\\le\\sum_vd_v/18`$.\n- **Local tests and discharging (Lemmas 9 to 11).** Test vectors on stars, balls of radius two and pairs of balls, pushed from non-backtracking trees, turn the Rayleigh bound into numerical conditions on degrees ($`d_r\\le9`$, $`s_v=\\sum_{u\\sim v}1/(10-d_u)<1`$, and an edge condition). A discharging argument, whose per-vertex arithmetic is a fixed list of integer inequalities independent of $`n`$, then gives $`\\sum_vd_v\\le\\frac{223}{50}n`$, so $`m(G)\\le\\frac{223}{900}n\\le\\frac n4-2`$ for $`n\\ge900`$.\n- **Assembly (Propositions 12 and 13).** A smallest set closed under adjacency that carries a vector violating the Rayleigh bound gives a subgraph in which every small set has an exit edge; there the stages of Lemma 11 apply, and restriction embeds the eigenspace of $`G`$ into that of the subgraph.\n\n**Example (ours).** For $`n=1200`$ the proof gives $`\\dim\\ker Q\\le n/4-1=299`$ (the discharging bound is $`\\frac{223}{900}\\cdot1200=297.3\\ldots\\le298=n/4-2`$), so $`1200\\le d+299`$ and $`d\\ge901`$, which is exactly $`\\lfloor4(901-1)/3\\rfloor=1200`$. The star test shows where the constant $`9`$ comes from: weight $`3`$ at a vertex $`r`$ and $`1`$ at its $`d_r`$ neighbours gives $`y^{\\mathsf T}Ay-3y^{\\mathsf T}y=6d_r-3(9+d_r)=3d_r-27`$, positive for $`d_r=10`$.\n\n## Formal verification\n\nLean proves Theorem 1 for all $`n`$ and $`d`$, with codes in $`\\mathbb R^d`$ as maps into Euclidean space, the Perron condition as a nonnegative maximiser on the unit sphere and the triangle condition as Mathlib's clique-freeness, and also Proposition 2, Lemmas 3 to 11 and Propositions 12 and 13. The arithmetic of the discharging lemma is a fixed list of integer inequalities, independent of $`n`$, proved by `omega`. Cited from Ge and Liu and from Balla: the conjecture, the correspondence between equiangular lines and codes (Ge and Liu, Lemma 3), and Balla's bound $`N_\\alpha(r)\\le\\max\\big(\\binom{1/\\alpha^2-1}{2},2r\\big)`$ (Theorem 1.2). The earlier cases $`\\alpha=1/3,1/5,1/(1+2\\sqrt2)`$ of Balla's conjecture and its failure for infinitely many $`\\alpha`$ are cited as stated by Ge and Liu, not read in the originals. Our reading of the two sources, outside Lean: the note compares its lemmas with the steps of these papers (for example, Lemma 4(iv) with Balla's Theorem 2.1 at $`\\alpha=\\frac17`$, and Lemma 3 with equation (4) and Lemma 3 of Ge and Liu); the Lean proofs do not rely on these comparisons.\n\n[Balla's bound at angle 1/7 for the triangle-free class](lean/EquiangularSeventh/Main.lean#L13 \"EquiangularSeventh.main\") · [The class is not empty for every n ≥ 1129](lean/EquiangularSeventh/Sanity.lean#L17 \"EquiangularSeventh.statement_hyps\") · [The projection inequality at α = 1/7](lean/EquiangularSeventh/Perron.lean#L104 \"EquiangularSeventh.GramBridge.balla\") · [The cubic bound on the multiplicity of 3](lean/EquiangularSeventh/CubicBound.lean#L163 \"EquiangularSeventh.CubicBound.finrank_le_cubic\")\n\n[Guide](GUIDE.pdf) · [Research note](equiangular-seventh-triangle-free.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `EquiangularSeventh`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1647,
+      "text": "A *code* is a family $`v=(v_1,\\dots,v_n)`$ of unit vectors in $`\\mathbb R^d`$ with $`\\langle v_i,v_j\\rangle\\in\\{\\frac17,-\\frac17\\}`$ for $`i\\ne j`$; $`n`$ equiangular lines with angle $`\\arccos\\frac17`$ are the same thing as a code of size $`n`$ (Ge and Liu, Lemma 3). Its *negative graph* $`G(v)`$ joins $`i\\ne j`$ when $`\\langle v_i,v_j\\rangle=-\\frac17`$. For signs $`\\sigma\\in\\{1,-1\\}^n`$ the family $`\\sigma v=(\\sigma_1v_1,\\dots,\\sigma_nv_n)`$ is again a code, a *switching* of $`v`$. The code is *Perron* if some $`x\\ge0`$ with $`\\sum_ix_i^2=1`$ satisfies\n\n```math\n\\Big\\|\\sum_iz_iv_i\\Big\\|^2\\le\\Big\\|\\sum_ix_iv_i\\Big\\|^2\\sum_iz_i^2\\qquad\\text{for every } z\\in\\mathbb R^n,\n```\n\nthat is, the Gram matrix has a nonnegative top eigenvector. The class $`\\mathcal T`$ consists of the codes $`v`$ for which some $`\\sigma`$ makes $`\\sigma v`$ Perron with $`G(\\sigma v)`$ free of triangles.\n\n**Theorem 1.** For all $`n,d\\in\\mathbb N`$ and every code $`v`$ of $`n`$ vectors in $`\\mathbb R^d`$ in the class $`\\mathcal T`$,\n\n```math\nn\\le\\max\\Big\\{1128,\\Big\\lfloor\\frac{4(d-1)}3\\Big\\rfloor\\Big\\}.\n```\n\n**Proposition 2.** (i) For every $`n\\ge1129`$ the vectors $`v_i=\\sqrt{6/7}\\,e_{i+1}+\\sqrt{1/7}\\,e_0`$ in $`\\mathbb R^{n+1}`$ form a code in $`\\mathcal T`$, so the hypotheses of Theorem 1 can be met for every $`n\\ge1129`$. (ii) Every code of $`n\\ge1`$ vectors has a Perron switching; the condition of the class is that one of them has a triangle-free negative graph. (iii) $`\\binom{4\\cdot3^2+4\\cdot3}{2}=1128`$ and $`\\lfloor(3+1)(d-1)/3\\rfloor`$ is the natural-number expression $`4(d-1)/3`$ for $`d\\ge1`$, so the bound is the conjectured one at $`k=3`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 23,
+      "chars": 3057,
+      "text": "Let $`A`$ be the adjacency matrix of the negative graph $`G`$ of the Perron switching, $`J`$ the all-ones matrix, $`Q=3I+\\frac12J-A`$ and $`m(G)`$ the multiplicity of the eigenvalue $`3`$ of $`A`$.\n\n- **Gram matrix and graph (Lemma 3).** $`\\langle v_i,v_j\\rangle=\\frac27Q_{ij}`$, so $`Q`$ is positive semidefinite, $`n\\le d+\\dim\\ker Q`$ by rank-nullity, and $`\\dim\\ker Q\\le m(G)+1`$. It remains to show $`\\dim\\ker Q\\le n/4-1`$ for $`n\\ge1129`$; then $`3n+4\\le4d`$.\n- **Degree from the Perron vector (Lemmas 4 and 5).** The top eigenvalue $`\\lambda`$ of the Gram matrix satisfies $`\\lambda\\ge(n+48)/49`$, and the projection inequality $`(\\lambda-24)\\frac{n+48}{49}\\le\\lambda(\\lambda^2-24\\frac{n+48}{49})x_r^2`$, proved by expanding a squared norm in the tensor square, bounds the smallest coordinate of the Perron vector from below. With the eigenvalue equation at a vertex of maximal degree this gives $`\\Delta\\le31`$ for $`n\\ge1129`$, and positive semidefiniteness of $`Q`$ on a test vector improves it to $`\\Delta\\le9`$.\n- **Few eigenvectors (Lemmas 6 and 7).** If $`y^{\\mathsf T}Ay\\le3y^{\\mathsf T}y`$ for all $`y`$, an eigenvector for $`3`$ can be taken nonnegative and lives on components with a vertex of degree at least $`3`$, so $`4m(G)\\le n`$ and $`\\dim\\ker Q\\le n/4-1`$. If some small set supports a vector with $`y^{\\mathsf T}Ay>3y^{\\mathsf T}y`$, eigenvectors for $`3`$ vanishing near it vanish, and $`m(G)\\le n/4-2`$.\n- **A cubic trace bound (Lemma 8).** If the Rayleigh bound holds on every ball of radius $`2`$, then for every real $`c\\ne3`$, $`m(G)\\le\\sum_v\\big((A^3)_{vv}+(3-2c)d_v+3c^2\\big)/\\big(6(3-c)^2\\big)`$, by Bessel's inequality for a polynomial in $`A`$ that fixes the eigenvectors. Without triangles $`(A^3)_{vv}=0`$, and $`c=0`$ gives $`m(G)\\le\\sum_vd_v/18`$.\n- **Local tests and discharging (Lemmas 9 to 11).** Test vectors on stars, balls of radius two and pairs of balls, pushed from non-backtracking trees, turn the Rayleigh bound into numerical conditions on degrees ($`d_r\\le9`$, $`s_v=\\sum_{u\\sim v}1/(10-d_u)<1`$, and an edge condition). A discharging argument, whose per-vertex arithmetic is a fixed list of integer inequalities independent of $`n`$, then gives $`\\sum_vd_v\\le\\frac{223}{50}n`$, so $`m(G)\\le\\frac{223}{900}n\\le\\frac n4-2`$ for $`n\\ge900`$.\n- **Assembly (Propositions 12 and 13).** A smallest set closed under adjacency that carries a vector violating the Rayleigh bound gives a subgraph in which every small set has an exit edge; there the stages of Lemma 11 apply, and restriction embeds the eigenspace of $`G`$ into that of the subgraph.\n\n**Example (ours).** For $`n=1200`$ the proof gives $`\\dim\\ker Q\\le n/4-1=299`$ (the discharging bound is $`\\frac{223}{900}\\cdot1200=297.3\\ldots\\le298=n/4-2`$), so $`1200\\le d+299`$ and $`d\\ge901`$, which is exactly $`\\lfloor4(901-1)/3\\rfloor=1200`$. The star test shows where the constant $`9`$ comes from: weight $`3`$ at a vertex $`r`$ and $`1`$ at its $`d_r`$ neighbours gives $`y^{\\mathsf T}Ay-3y^{\\mathsf T}y=6d_r-3(9+d_r)=3d_r-27`$, positive for $`d_r=10`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 36,
+      "chars": 1761,
+      "text": "Lean proves Theorem 1 for all $`n`$ and $`d`$, with codes in $`\\mathbb R^d`$ as maps into Euclidean space, the Perron condition as a nonnegative maximiser on the unit sphere and the triangle condition as Mathlib's clique-freeness, and also Proposition 2, Lemmas 3 to 11 and Propositions 12 and 13. The arithmetic of the discharging lemma is a fixed list of integer inequalities, independent of $`n`$, proved by `omega`. Cited from Ge and Liu and from Balla: the conjecture, the correspondence between equiangular lines and codes (Ge and Liu, Lemma 3), and Balla's bound $`N_\\alpha(r)\\le\\max\\big(\\binom{1/\\alpha^2-1}{2},2r\\big)`$ (Theorem 1.2). The earlier cases $`\\alpha=1/3,1/5,1/(1+2\\sqrt2)`$ of Balla's conjecture and its failure for infinitely many $`\\alpha`$ are cited as stated by Ge and Liu, not read in the originals. Our reading of the two sources, outside Lean: the note compares its lemmas with the steps of these papers (for example, Lemma 4(iv) with Balla's Theorem 2.1 at $`\\alpha=\\frac17`$, and Lemma 3 with equation (4) and Lemma 3 of Ge and Liu); the Lean proofs do not rely on these comparisons.\n\n[Balla's bound at angle 1/7 for the triangle-free class](lean/EquiangularSeventh/Main.lean#L13 \"EquiangularSeventh.main\") · [The class is not empty for every n ≥ 1129](lean/EquiangularSeventh/Sanity.lean#L17 \"EquiangularSeventh.statement_hyps\") · [The projection inequality at α = 1/7](lean/EquiangularSeventh/Perron.lean#L104 \"EquiangularSeventh.GramBridge.balla\") · [The cubic bound on the multiplicity of 3](lean/EquiangularSeventh/CubicBound.lean#L163 \"EquiangularSeventh.CubicBound.finrank_le_cubic\")\n\n[Guide](GUIDE.pdf) · [Research note](equiangular-seventh-triangle-free.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 44,
+      "chars": 227,
+      "text": "The default Lake target is `EquiangularSeventh`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §5 Conjecture 5.1",
+      "target": "https://arxiv.org/abs/2606.29392v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Balla's conjecture, Conjecture 1.7",
+      "target": "https://arxiv.org/abs/2110.15842v5",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Balla's bound at angle 1/7 for the triangle-free class",
+      "target": "lean/EquiangularSeventh/Main.lean#L13",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "The class is not empty for every n ≥ 1129",
+      "target": "lean/EquiangularSeventh/Sanity.lean#L17",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "The projection inequality at α = 1/7",
+      "target": "lean/EquiangularSeventh/Perron.lean#L104",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "The cubic bound on the multiplicity of 3",
+      "target": "lean/EquiangularSeventh/CubicBound.lean#L163",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Research note",
+      "target": "equiangular-seventh-triangle-free.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 42
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 42
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Balla's bound at angle 1/7 for the triangle-free class",
+      "path": "lean/EquiangularSeventh/Main.lean",
+      "repo_path": "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Main.lean",
+      "line": 13,
+      "symbol": "EquiangularSeventh.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The class is not empty for every n ≥ 1129",
+      "path": "lean/EquiangularSeventh/Sanity.lean",
+      "repo_path": "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Sanity.lean",
+      "line": 17,
+      "symbol": "EquiangularSeventh.statement_hyps",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The projection inequality at α = 1/7",
+      "path": "lean/EquiangularSeventh/Perron.lean",
+      "repo_path": "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Perron.lean",
+      "line": 104,
+      "symbol": "EquiangularSeventh.GramBridge.balla",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The cubic bound on the multiplicity of 3",
+      "path": "lean/EquiangularSeventh/CubicBound.lean",
+      "repo_path": "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/CubicBound.lean",
+      "line": 163,
+      "symbol": "EquiangularSeventh.CubicBound.finrank_le_cubic",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2110.15842v5",
+        "base": "2110.15842",
+        "version": "v5",
+        "line": 3
+      },
+      {
+        "value": "2606.29392v1",
+        "base": "2606.29392",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2110.15842v5",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2606.29392v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Conjecture 1.7",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2110.15842v5"
+    },
+    {
+      "text": "Conjecture 1.7 of Balla",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2110.15842v5"
+    },
+    {
+      "text": "Conjecture 5.1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2606.29392v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case $`k=3`$ of the conjecture of Ge and Liu on equiangular lines for the configurations of a class that we define: if $`n`$ unit vectors in $`\\mathbb R^d`$ have pairwise inner products $`\\pm\\frac17`$, and for some choice of signs that is a Perron switching the graph of the pairs with inner product $`-\\frac17`$ has no triangle, then $`n\\le\\max\\{1128,\\lfloor4(d-1)/3\\rfloor\\}`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "Their Conjecture 5.1, \"Balla's conjecture for $`1/\\alpha`$ is odd\", reads: \"For integer $`k\\geq 1`$, we have $`N_{\\frac{1}{2k+1}}(d)\\leq \\max\\left\\{\\binom{4k^2+4k}{2},\\left\\lfloor\\frac{(k+1)(d-1)}{k}\\right\\rfloor\\right\\}`$, for any $`d\\geq 1`$\", where $`N_\\alpha(d)`$ is the maximum number of equiangular lines in $`\\mathbb R^d`$ with common angle $`\\arccos\\alpha`$ [Source paper, §5 Conjecture 5.1](https://arxiv.org/abs/2606.29392v1).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "It is the case of odd $`1/\\alpha`$ of Conjecture 1.7 of Balla, who writes that \"it would already be very interesting to see if it holds in the case where $`1/\\alpha`$ is an odd integer\" [Balla's conjecture, Conjecture 1.7](https://arxiv.org/abs/2110.15842v5).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Cited from Ge and Liu and from Balla: the conjecture, the correspondence between equiangular lines and codes (Ge and Liu, Lemma 3), and Balla's bound $`N_\\alpha(r)\\le\\max\\big(\\binom{1/\\alpha^2-1}{2},2r\\big)`$ (Theorem 1.2).",
+      "line": 38,
+      "triggers": [
+        "conjecture",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "The earlier cases $`\\alpha=1/3,1/5,1/(1+2\\sqrt2)`$ of Balla's conjecture and its failure for infinitely many $`\\alpha`$ are cited as stated by Ge and Liu, not read in the originals.",
+      "line": 38,
+      "triggers": [
+        "conjecture",
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Our reading of the two sources, outside Lean: the note compares its lemmas with the steps of these papers (for example, Lemma 4(iv) with Balla's Theorem 2.1 at $`\\alpha=\\frac17`$, and Lemma 3 with equation (4) and Lemma 3 of Ge and Liu); the Lean proofs do not rely on these comparisons.",
+      "line": 38,
+      "triggers": [
+        "outside Lean"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Our reading of the two sources, outside Lean: the note compares its lemmas with the steps of these papers (for example, Lemma 4(iv) with Balla's Theorem 2.1 at $`\\alpha=\\frac17`$, and Lemma 3 with equation (4) and Lemma 3 of Ge and Liu); the Lean proofs do not rely on these comparisons.",
+      "line": 38
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/equiangular-seventh-triangle-free/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/equiangular-seventh-triangle-free/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/equiangular-seventh-triangle-free/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/equiangular-seventh-triangle-free/lean/lakefile.toml",
+        "format": "toml",
+        "package": "EquiangularSeventh",
+        "default_targets": [
+          "EquiangularSeventh"
+        ],
+        "lean_libs": [
+          "EquiangularSeventh"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "EquiangularSeventh"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 19,
+    "lean_lines": 5495,
+    "lean_bytes": 249129,
+    "statement_files": 17,
+    "statement_file_paths": [
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Balls.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Bridge.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/ClassK.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Components.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/CubicBound.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Discharging.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/ExitEdges.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/ExplicitCode.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/LinesToGraph.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Main.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/MaxDegree.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Multiplicity.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Perron.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Rung.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Sanity.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/StageTests.lean",
+      "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/TreeTests.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7960,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/2606.29392v1",
+      "https://arxiv.org/abs/2110.15842v5"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "EquiangularSeventh.main",
+        "description": "Balla's bound at angle 1/7 for the triangle-free class",
+        "path": "lean/EquiangularSeventh/Main.lean#L13",
+        "repo_path": "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Main.lean",
+        "line": 13,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "EquiangularSeventh.statement_hyps",
+        "description": "The class is not empty for every n ≥ 1129",
+        "path": "lean/EquiangularSeventh/Sanity.lean#L17",
+        "repo_path": "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Sanity.lean",
+        "line": 17,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "EquiangularSeventh.GramBridge.balla",
+        "description": "The projection inequality at α = 1/7",
+        "path": "lean/EquiangularSeventh/Perron.lean#L104",
+        "repo_path": "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/Perron.lean",
+        "line": 104,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "EquiangularSeventh.CubicBound.finrank_le_cubic",
+        "description": "The cubic bound on the multiplicity of 3",
+        "path": "lean/EquiangularSeventh/CubicBound.lean#L163",
+        "repo_path": "problems/equiangular-seventh-triangle-free/lean/EquiangularSeventh/CubicBound.lean",
+        "line": 163,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/equiangular-seventh-triangle-free/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Without the triangle-free assumption, must every set of $`n`$ unit vectors in $`\\mathbb R^d`$ with pairwise inner products $`\\pm1/7`$ satisfy $`n\\le\\max\\{1128,\\lfloor4(d-1)/3\\rfloor\\}`$?"
+    ],
+    "open_sources": [
+      "problems/equiangular-seventh-triangle-free/equiangular-seventh-triangle-free.pdf#page=4"
+    ],
+    "question_source": "problems/equiangular-seventh-triangle-free/README.md",
+    "idea_source": "problems/equiangular-seventh-triangle-free/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "C. Ge",
+        "label": "Equiangular lines · Conjecture 5.1",
+        "url": "https://arxiv.org/abs/2606.29392v1"
+      },
+      {
+        "author": "I. Balla",
+        "label": "Earlier conjecture · Conjecture 1.7",
+        "url": "https://arxiv.org/abs/2110.15842v5"
+      },
+      {
+        "author": "S. Liu",
+        "label": "Equiangular lines · Conjecture 5.1",
+        "url": "https://arxiv.org/abs/2606.29392v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

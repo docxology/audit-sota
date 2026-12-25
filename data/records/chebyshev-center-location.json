@@ -1,0 +1,382 @@
+{
+  "id": "chebyshev-center-location",
+  "title": "Location of a Chebyshev center for an oblique projection",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "An oblique model projection can force every Chebyshev center outside the proposed subspace even with orthonormal observation rows. In an explicit three-dimensional example, one fixed shift improves the squared worst-case error of every center candidate in the subspace by more than $`1/256`$ throughout a data disc.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/chebyshev-center-location/",
+  "paths": {
+    "readme": "problems/chebyshev-center-location/README.md",
+    "research_pdf": "problems/chebyshev-center-location/chebyshev-center-location.pdf",
+    "guide_pdf": "problems/chebyshev-center-location/GUIDE.pdf",
+    "lean_dir": "problems/chebyshev-center-location/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/chebyshev-center-location/README.md",
+      "exists": true,
+      "bytes": 3114,
+      "sha256": "093b31aee69c3f755e1261e11633cea561693939617491d8955ab77c6fac3d01",
+      "git_blob_sha": "15174025e1e3df09ac8620170ea53d8ca0bfd13e"
+    },
+    "research_pdf": {
+      "path": "problems/chebyshev-center-location/chebyshev-center-location.pdf",
+      "exists": true,
+      "bytes": 210464,
+      "sha256": "cd55ff20ea26dbf55b2f2fa359ae1b243a738ad3bef3653e2edc81b94a3148bf",
+      "git_blob_sha": "126df03b0c53f0e3aac19a5b61ddf845fdc36316"
+    },
+    "guide_pdf": {
+      "path": "problems/chebyshev-center-location/GUIDE.pdf",
+      "exists": true,
+      "bytes": 107956,
+      "sha256": "17e697e8fc5460c5ad01275f56b47e2205951e6cfe910c834e640ccb8c458f64",
+      "git_blob_sha": "4a1e111b618141f6ff853fe24a0ed1cd671592d3"
+    },
+    "lean_dir": {
+      "path": "problems/chebyshev-center-location/lean",
+      "exists": true,
+      "entries": 7
+    }
+  },
+  "readme_text": "# Location of a Chebyshev center for an oblique projection\n\nFoucart and Liao ask when a local Chebyshev center belongs to the subspace determined by the model and observations (*S-procedure relaxation: a case of exactness involving Chebyshev centers*, 2024, §5). The note treats an oblique model projection with the source’s prior on the norm of the projected vector. [Source paper](https://doi.org/10.1007/978-3-031-66497-7_1).\n\nOn $`\\mathbb R^3`$, set $`P(x,z,w)=(x,z,x-z)`$ and $`\\Lambda(x,z,w)=(x,w)`$. For data $`y\\in\\mathbb R^2`$, the feasible set consists of $`f`$ satisfying $`\\lVert Pf\\rVert\\le1`$ and $`\\lVert\\Lambda f-y\\rVert\\le1`$. For every $`\\lVert y-(7/4,0)\\rVert\\le1/100`$, this set has a Chebyshev center and every such center lies outside $`\\ker P+\\mathop{\\mathrm{ran}}\\nolimits\\Lambda^*`$, the plane $`z=0`$.\n\nIndeed, translating any candidate center in that plane by $`e_2/16`$ decreases its squared worst-case error by more than $`1/256`$. Thus the counterexample persists throughout a neighborhood of the datum.\n\n## Proof outline\n\n1. Direct calculation gives $`P^2=P`$, $`P^*\\ne P`$, and $`\\Lambda\\Lambda^*=I_2`$. At $`f_0=(4/5,2/5,0)`$ the squared prior norm is $`24/25`$ and the residual for the reference datum is $`19/20`$. This same point is strictly feasible throughout the data disc. The prior bounds $`x,z`$, the observations bound $`w`$, and the resulting closed, bounded feasible set is compact. Its continuous worst-distance function is coercive and attains a minimum.\n2. Every feasible point has $`x\\ge37/50`$ by the observation bound. If $`z\\le1/16`$, then $`x^2+z^2+(x-z)^2\\ge(37/50)^2+(37/50-1/16)^2=161057/160000\\gt 1`$, contradicting the prior. Thus the entire feasible set lies strictly above height $`1/16`$.\n3. For a candidate in the proposed plane, the gain in squared distance to any feasible point under the upward shift is $`z^2-(z-1/16)^2=z/8-1/256\\gt 1/256`$. Apply this inequality at a farthest point from the shifted candidate to obtain the strict gain for the worst-case radius itself.\n\n## Formal scope\n\nLean verifies the model maps, strict feasibility, existence of a center and the quantitative displacement estimate. It also proves that for an oblique projection on a real Hilbert space the norm prior and the distance-to-kernel prior give different sets at every positive radius. The note separately gives the reflection argument for orthogonal projections, attributed to the TruReTuring discussion. The counterexample addresses the relaxation to oblique projections while the observation still has orthonormal rows.\n\n[Exclusion of every center from the proposed plane in Lean](lean/CenterLocation/Basic.lean#L293) · [Strict improvement in squared worst-case radius](lean/CenterLocation/Basic.lean#L282)\n\n[Guide](GUIDE.pdf) · [Research note](chebyshev-center-location.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3105,
+  "readme_lines": 30,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Location of a Chebyshev center for an oblique projection",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Proof outline",
+      "line": 9
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 23
+    }
+  ],
+  "sections": {
+    "Location of a Chebyshev center for an oblique projection": {
+      "level": 1,
+      "line": 1,
+      "chars": 3044,
+      "text": "Foucart and Liao ask when a local Chebyshev center belongs to the subspace determined by the model and observations (*S-procedure relaxation: a case of exactness involving Chebyshev centers*, 2024, §5). The note treats an oblique model projection with the source’s prior on the norm of the projected vector. [Source paper](https://doi.org/10.1007/978-3-031-66497-7_1).\n\nOn $`\\mathbb R^3`$, set $`P(x,z,w)=(x,z,x-z)`$ and $`\\Lambda(x,z,w)=(x,w)`$. For data $`y\\in\\mathbb R^2`$, the feasible set consists of $`f`$ satisfying $`\\lVert Pf\\rVert\\le1`$ and $`\\lVert\\Lambda f-y\\rVert\\le1`$. For every $`\\lVert y-(7/4,0)\\rVert\\le1/100`$, this set has a Chebyshev center and every such center lies outside $`\\ker P+\\mathop{\\mathrm{ran}}\\nolimits\\Lambda^*`$, the plane $`z=0`$.\n\nIndeed, translating any candidate center in that plane by $`e_2/16`$ decreases its squared worst-case error by more than $`1/256`$. Thus the counterexample persists throughout a neighborhood of the datum.\n\n## Proof outline\n\n1. Direct calculation gives $`P^2=P`$, $`P^*\\ne P`$, and $`\\Lambda\\Lambda^*=I_2`$. At $`f_0=(4/5,2/5,0)`$ the squared prior norm is $`24/25`$ and the residual for the reference datum is $`19/20`$. This same point is strictly feasible throughout the data disc. The prior bounds $`x,z`$, the observations bound $`w`$, and the resulting closed, bounded feasible set is compact. Its continuous worst-distance function is coercive and attains a minimum.\n2. Every feasible point has $`x\\ge37/50`$ by the observation bound. If $`z\\le1/16`$, then $`x^2+z^2+(x-z)^2\\ge(37/50)^2+(37/50-1/16)^2=161057/160000\\gt 1`$, contradicting the prior. Thus the entire feasible set lies strictly above height $`1/16`$.\n3. For a candidate in the proposed plane, the gain in squared distance to any feasible point under the upward shift is $`z^2-(z-1/16)^2=z/8-1/256\\gt 1/256`$. Apply this inequality at a farthest point from the shifted candidate to obtain the strict gain for the worst-case radius itself.\n\n## Formal scope\n\nLean verifies the model maps, strict feasibility, existence of a center and the quantitative displacement estimate. It also proves that for an oblique projection on a real Hilbert space the norm prior and the distance-to-kernel prior give different sets at every positive radius. The note separately gives the reflection argument for orthogonal projections, attributed to the TruReTuring discussion. The counterexample addresses the relaxation to oblique projections while the observation still has orthonormal rows.\n\n[Exclusion of every center from the proposed plane in Lean](lean/CenterLocation/Basic.lean#L293) · [Strict improvement in squared worst-case radius](lean/CenterLocation/Basic.lean#L282)\n\n[Guide](GUIDE.pdf) · [Research note](chebyshev-center-location.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Proof outline": {
+      "level": 2,
+      "line": 9,
+      "chars": 983,
+      "text": "1. Direct calculation gives $`P^2=P`$, $`P^*\\ne P`$, and $`\\Lambda\\Lambda^*=I_2`$. At $`f_0=(4/5,2/5,0)`$ the squared prior norm is $`24/25`$ and the residual for the reference datum is $`19/20`$. This same point is strictly feasible throughout the data disc. The prior bounds $`x,z`$, the observations bound $`w`$, and the resulting closed, bounded feasible set is compact. Its continuous worst-distance function is coercive and attains a minimum.\n2. Every feasible point has $`x\\ge37/50`$ by the observation bound. If $`z\\le1/16`$, then $`x^2+z^2+(x-z)^2\\ge(37/50)^2+(37/50-1/16)^2=161057/160000\\gt 1`$, contradicting the prior. Thus the entire feasible set lies strictly above height $`1/16`$.\n3. For a candidate in the proposed plane, the gain in squared distance to any feasible point under the upward shift is $`z^2-(z-1/16)^2=z/8-1/256\\gt 1/256`$. Apply this inequality at a farthest point from the shifted candidate to obtain the strict gain for the worst-case radius itself."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 15,
+      "chars": 836,
+      "text": "Lean verifies the model maps, strict feasibility, existence of a center and the quantitative displacement estimate. It also proves that for an oblique projection on a real Hilbert space the norm prior and the distance-to-kernel prior give different sets at every positive radius. The note separately gives the reflection argument for orthogonal projections, attributed to the TruReTuring discussion. The counterexample addresses the relaxation to oblique projections while the observation still has orthonormal rows.\n\n[Exclusion of every center from the proposed plane in Lean](lean/CenterLocation/Basic.lean#L293) · [Strict improvement in squared worst-case radius](lean/CenterLocation/Basic.lean#L282)\n\n[Guide](GUIDE.pdf) · [Research note](chebyshev-center-location.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 23,
+      "chars": 191,
+      "text": "With Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://doi.org/10.1007/978-3-031-66497-7_1",
+      "kind": "doi",
+      "line": 3
+    },
+    {
+      "text": "Exclusion of every center from the proposed plane in Lean",
+      "target": "lean/CenterLocation/Basic.lean#L293",
+      "kind": "declaration",
+      "line": 19
+    },
+    {
+      "text": "Strict improvement in squared worst-case radius",
+      "target": "lean/CenterLocation/Basic.lean#L282",
+      "kind": "declaration",
+      "line": 19
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 21
+    },
+    {
+      "text": "Research note",
+      "target": "chebyshev-center-location.pdf",
+      "kind": "pdf",
+      "line": 21
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 21
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 21
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exclusion of every center from the proposed plane in Lean",
+      "path": "lean/CenterLocation/Basic.lean",
+      "repo_path": "problems/chebyshev-center-location/lean/CenterLocation/Basic.lean",
+      "line": 293,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Strict improvement in squared worst-case radius",
+      "path": "lean/CenterLocation/Basic.lean",
+      "repo_path": "problems/chebyshev-center-location/lean/CenterLocation/Basic.lean",
+      "line": 282,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [
+      {
+        "value": "10.1007/978-3-031-66497-7_1",
+        "line": 3
+      }
+    ],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://doi.org/10.1007/978-3-031-66497-7_1",
+        "kind": "doi",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Thus the counterexample persists throughout a neighborhood of the datum.",
+      "line": 7,
+      "triggers": [
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "The counterexample addresses the relaxation to oblique projections while the observation still has orthonormal rows.",
+      "line": 17,
+      "triggers": [
+        "counterexample"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/chebyshev-center-location/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/chebyshev-center-location/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/chebyshev-center-location/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/chebyshev-center-location/lean/lakefile.toml",
+        "format": "toml",
+        "package": "CentersAndOptimalRecovery",
+        "default_targets": [
+          "CenterLocation"
+        ],
+        "lean_libs": [
+          "CenterLocation"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "CenterLocation"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 3,
+    "lean_lines": 450,
+    "lean_bytes": 20741,
+    "statement_files": 2,
+    "statement_file_paths": [
+      "problems/chebyshev-center-location/lean/CenterLocation/Basic.lean",
+      "problems/chebyshev-center-location/lean/CenterLocation/Prior.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 2963,
+    "link_count": 1,
+    "links": [
+      "https://doi.org/10.1007/978-3-031-66497-7_1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "CenterLocation.center_outside_proposed_plane",
+        "description": "No Chebyshev center lies in the proposed subspace, throughout a closed neighborhood of the reference datum.",
+        "path": "lean/CenterLocation/Basic.lean#L293",
+        "repo_path": "problems/chebyshev-center-location/lean/CenterLocation/Basic.lean",
+        "line": 293,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CenterLocation.squared_worstDistance_improves",
+        "description": "Strict improvement in squared worst-case radius",
+        "path": "lean/CenterLocation/Basic.lean#L282",
+        "repo_path": "problems/chebyshev-center-location/lean/CenterLocation/Basic.lean",
+        "line": 282,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/chebyshev-center-location/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/chebyshev-center-location/README.md",
+    "idea_source": "problems/chebyshev-center-location/README.md#proof-outline",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "C. Liao",
+        "label": "Center location question · §5",
+        "url": "https://doi.org/10.1007/978-3-031-66497-7_1"
+      },
+      {
+        "author": "S. Foucart",
+        "label": "Center location question · §5",
+        "url": "https://doi.org/10.1007/978-3-031-66497-7_1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "chebyshev-center-location",
+        "b": "scalar-target-sdp",
+        "other": "scalar-target-sdp",
+        "reason": "Foucart and Liao on Chebyshev centers and optimal recovery",
+        "url": "https://doi.org/10.1007/978-3-031-66497-7_1"
+      },
+      {
+        "a": "chebyshev-center-location",
+        "b": "sharp-sdp-regularizer",
+        "other": "sharp-sdp-regularizer",
+        "reason": "Foucart and Liao on Chebyshev centers and optimal recovery",
+        "url": "https://doi.org/10.1007/978-3-031-66497-7_1"
+      },
+      {
+        "a": "chebyshev-center-location",
+        "b": "chebyshev-center-regularization",
+        "other": "chebyshev-center-regularization",
+        "reason": "Foucart and Liao’s questions about Chebyshev centers in optimal recovery",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

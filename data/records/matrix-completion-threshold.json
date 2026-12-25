@@ -1,0 +1,519 @@
+{
+  "id": "matrix-completion-threshold",
+  "title": "The threshold for spurious solutions in a family of matrix completion problems",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "In the rank-one matrix completion instances of Zhang, Yalcin, Lavaei and Sojoudi with weight $`\\varepsilon`$ inside a maximum independent set of $`m`$ vertices, a spurious second-order critical point exists exactly when $`\\varepsilon\\le\\tau(m)`$, where $`\\tau(m)=1/(m+1)`$ for even $`m`$ and, for odd $`m\\ge3`$, $`\\tau(m)`$ is the root of $`(1-(m+1)\\tau)^3=\\tau^2(7-(m+7)\\tau)`$ below $`1/(m+1)`$; this proves their threshold conjecture. Spurious points take two values on the independent set, and a determinant identity for the Hessian on the two groups gives the threshold; the authors' Conjecture 1, as printed, holds exactly for $`\\epsilon>1/2`$.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/matrix-completion-threshold/",
+  "paths": {
+    "readme": "problems/matrix-completion-threshold/README.md",
+    "research_pdf": "problems/matrix-completion-threshold/matrix-completion-threshold.pdf",
+    "guide_pdf": "problems/matrix-completion-threshold/GUIDE.pdf",
+    "lean_dir": "problems/matrix-completion-threshold/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/matrix-completion-threshold/README.md",
+      "exists": true,
+      "bytes": 6067,
+      "sha256": "2854797c5b191e2d482da7763470de030acecbb2a371fa80deafa695d2f5c21c",
+      "git_blob_sha": "4e7971df0f07b94f96cdf4b100918fcb8bb1c1d6"
+    },
+    "research_pdf": {
+      "path": "problems/matrix-completion-threshold/matrix-completion-threshold.pdf",
+      "exists": true,
+      "bytes": 360351,
+      "sha256": "89f4dc4bafb96ec3c99aaa22f87381a930185896413c75439d466626a8f58547",
+      "git_blob_sha": "a2ade1da5e7c86d0442f73839847bc68952163ae"
+    },
+    "guide_pdf": {
+      "path": "problems/matrix-completion-threshold/GUIDE.pdf",
+      "exists": true,
+      "bytes": 104606,
+      "sha256": "b1eae28b62f2150a9dfeb939b48a6bb75504664d9978c65b5d07499813b8fe70",
+      "git_blob_sha": "2cdea64a4ff27c491b586bfcd66abc26179cdf5a"
+    },
+    "lean_dir": {
+      "path": "problems/matrix-completion-threshold/lean",
+      "exists": true,
+      "entries": 14
+    }
+  },
+  "readme_text": "# The threshold for spurious solutions in a family of matrix completion problems\n\nWe prove the threshold conjecture of Zhang, Yalcin, Lavaei and Sojoudi for their family of rank-one matrix completion instances exactly as they posed it, and we decide their Conjecture 1 as printed. In the instance with weight $`1`$ on the diagonal and the edges of a graph and weight $`\\varepsilon`$ inside a maximum independent set of $`m`$ vertices, a spurious second-order critical point exists if and only if $`\\varepsilon\\le\\tau(m)`$. Here $`\\tau(m)=\\frac1{m+1}`$ for even $`m`$ and $`\\tau(m)=\\frac1{m+1}+o(\\frac1m)`$ for odd $`m`$, given by a cubic equation. The authors conjecture that there are spurious solutions for $`\\varepsilon\\lt(m+1)^{-1}+o(m^{-1})`$ and none above [Source paper, after Theorem 3.5, and Conjecture 1](https://arxiv.org/abs/2204.02364). Their Conjecture 1 holds, as printed, exactly for $`\\epsilon\\gt\\frac12`$, and elementary examples with $`n=2`$ show that it fails for $`\\epsilon\\le\\frac12`$.\n\n## Result\n\nThe problem minimizes $`f(u)=\\sum_{i,j}C_{ij}(u_iu_j-u_i^*u_j^*)^2`$ over $`u\\in\\mathbb R^n`$. Let $`G`$ be a graph on $`n\\ge1`$ vertices and $`S`$ an independent set of maximum size $`m`$. The instance $`C^\\varepsilon`$ has, up to normalization, weight $`1`$ on the diagonal and on edges, $`\\varepsilon\\in[0,1]`$ between distinct vertices of $`S`$, and $`0`$ elsewhere, with $`u^*_i=\\frac1m`$ on $`S`$ and $`0`$ off $`S`$. A spurious second-order critical point satisfies the first- and second-order necessary conditions and has $`uu^{\\mathsf T}\\ne u^*u^{*\\mathsf T}`$.\n\n**Theorem 1.** There is a sequence $`\\tau(m)`$ such that for all such $`G`$, $`S`$, $`\\varepsilon`$:\n- a spurious second-order critical point exists if and only if $`\\varepsilon\\le\\tau(m)`$;\n- for $`\\varepsilon\\lt\\tau(m)`$ there is a spurious local minimum.\n\nHere $`m(\\tau(m)-\\frac1{m+1})\\to0`$. For even $`m`$, $`\\tau(m)=\\frac1{m+1}`$. For odd $`m\\ge3`$, $`0\\lt\\tau(m)\\lt\\frac1{m+1}`$ and\n\n```math\n(1-(m+1)\\tau(m))^3=\\tau(m)^2\\bigl(7-(m+7)\\tau(m)\\bigr).\n```\n\nFor $`m=1`$ there are no spurious second-order critical points.\n\n**Theorem 8.** Replace the condition $`\\mathbb D_C(u^*)\\ge\\Gamma`$ of Conjecture 1 by the stronger condition that $`u^*`$ is within $`\\ell_1`$-distance $`1/\\Gamma`$ of a degenerate instance with the same weights. Then a constant $`\\Gamma(\\epsilon)`$ as in the conjecture exists if and only if $`\\epsilon\\gt\\frac12`$, and the note shows the same for the printed condition. Moreover, fixed $`2\\times2`$ weights in $`\\{0\\}\\cup[\\frac13,1]`$ admit non-degenerate instances arbitrarily close to degenerate ones without spurious local minima.\n\n## How the proof works\n\n- **Reduction to $`S`$.** At a critical point $`u_i=0`$ off $`S`$. With $`x_i=mu_i`$ on $`S`$, every coordinate is a root of one depressed cubic $`\\varphi(t)=(1-\\varepsilon)t^3+(\\varepsilon P-(1-\\varepsilon))t-\\varepsilon s`$, where $`P=\\sum x_i^2`$ and $`s=\\sum x_i`$. The Hessian becomes an explicit quadratic form $`Q`$.\n- **Two values only.** Three different roots would contradict the second-order condition at the middle one. A spurious point therefore takes two values $`a`$ on $`\\frac{1+\\theta}2m`$ indices and $`c`$ on the rest.\n- **The determinant.** With $`h=a+c`$, $`d=a-c`$ and $`z=\\varepsilon m/(1-\\varepsilon)`$, a polynomial identity evaluates the determinant of $`Q`$ on vectors constant on the two groups as a positive multiple of $`1-z-3h^2`$. Nonnegativity gives $`\\varepsilon(m+1)\\le1`$. For odd $`m`$, where $`|\\theta|\\ge\\frac1m`$, a second identity turns it into $`\\varepsilon^2(7-(m+7)\\varepsilon)\\le(1-(m+1)\\varepsilon)^3`$.\n- **Construction below the threshold.** An intermediate value argument solves the two-value equations with $`d\\gt3h`$ and $`3h^2\\le1-z`$, with groups of sizes $`\\lceil m/2\\rceil`$ and $`\\lfloor m/2\\rfloor`$. This yields a spurious second-order critical point, and a local minimum when the inequalities are strict.\n- **Conjecture 1.** For $`\\epsilon\\le\\frac12`$, the weights $`\\mathop{\\mathrm{diag}}\\nolimits (\\frac12,\\frac12)`$ with $`u^*=(1,0)`$ lie arbitrarily close to degenerate instances but have no spurious local minimum. For $`\\epsilon\\gt\\frac12`$ a single weight equal to $`1`$ is the only possibility, and spurious minima always exist when $`n\\ge2`$.\n\nFor $`m=2`$ and $`\\varepsilon\\le\\frac13`$ the spurious point has $`x=(a,-a)`$ with $`a=\\sqrt{(1-\\varepsilon)/(1+\\varepsilon)}`$. For $`m=3`$ the threshold is the root of $`(1-4t)^3=t^2(7-10t)`$, which lies between $`0.133`$ and $`0.134`$, well below $`\\frac14`$.\n\n## Formal verification\n\nLean proves Theorem 1 with the threshold sequence and both directions for all graphs, independent sets and $`\\varepsilon\\in[0,1]`$. It also proves Theorem 8 with the condition of the stronger form, the reduction, the determinant identities, both propositions and the local-minimum criterion. Outside Lean are the literature remarks: the authors' earlier bounds, their numerical thresholds and the restricted isometry remark, which are cited, and our reading of their Theorem 4.4, which the examples do not concern. The note's transfer of Theorem 8(a) to the printed condition $`\\mathbb D_C(u^*)\\ge\\Gamma`$ is argued in its proof.\n\n[Exact threshold for spurious points](lean/CompletionThreshold/Main.lean#L155 \"CompletionThreshold.main\") · [Conjecture 1 holds exactly for ε > 1/2](lean/CompletionThreshold/Complexity.lean#L311 \"CompletionThreshold.mainComplexity\") · [No spurious point above the threshold](lean/CompletionThreshold/Reduce.lean#L220 \"CompletionThreshold.below_of_spurious\") · [Spurious points below the threshold](lean/CompletionThreshold/Main.lean#L17 \"CompletionThreshold.exists_spurious\")\n\n[Guide](GUIDE.pdf) · [Research note](matrix-completion-threshold.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `CompletionThreshold`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6060,
+  "readme_lines": 49,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The threshold for spurious solutions in a family of matrix completion problems",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 33
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 41
+    }
+  ],
+  "sections": {
+    "The threshold for spurious solutions in a family of matrix completion problems": {
+      "level": 1,
+      "line": 1,
+      "chars": 5977,
+      "text": "We prove the threshold conjecture of Zhang, Yalcin, Lavaei and Sojoudi for their family of rank-one matrix completion instances exactly as they posed it, and we decide their Conjecture 1 as printed. In the instance with weight $`1`$ on the diagonal and the edges of a graph and weight $`\\varepsilon`$ inside a maximum independent set of $`m`$ vertices, a spurious second-order critical point exists if and only if $`\\varepsilon\\le\\tau(m)`$. Here $`\\tau(m)=\\frac1{m+1}`$ for even $`m`$ and $`\\tau(m)=\\frac1{m+1}+o(\\frac1m)`$ for odd $`m`$, given by a cubic equation. The authors conjecture that there are spurious solutions for $`\\varepsilon\\lt(m+1)^{-1}+o(m^{-1})`$ and none above [Source paper, after Theorem 3.5, and Conjecture 1](https://arxiv.org/abs/2204.02364). Their Conjecture 1 holds, as printed, exactly for $`\\epsilon\\gt\\frac12`$, and elementary examples with $`n=2`$ show that it fails for $`\\epsilon\\le\\frac12`$.\n\n## Result\n\nThe problem minimizes $`f(u)=\\sum_{i,j}C_{ij}(u_iu_j-u_i^*u_j^*)^2`$ over $`u\\in\\mathbb R^n`$. Let $`G`$ be a graph on $`n\\ge1`$ vertices and $`S`$ an independent set of maximum size $`m`$. The instance $`C^\\varepsilon`$ has, up to normalization, weight $`1`$ on the diagonal and on edges, $`\\varepsilon\\in[0,1]`$ between distinct vertices of $`S`$, and $`0`$ elsewhere, with $`u^*_i=\\frac1m`$ on $`S`$ and $`0`$ off $`S`$. A spurious second-order critical point satisfies the first- and second-order necessary conditions and has $`uu^{\\mathsf T}\\ne u^*u^{*\\mathsf T}`$.\n\n**Theorem 1.** There is a sequence $`\\tau(m)`$ such that for all such $`G`$, $`S`$, $`\\varepsilon`$:\n- a spurious second-order critical point exists if and only if $`\\varepsilon\\le\\tau(m)`$;\n- for $`\\varepsilon\\lt\\tau(m)`$ there is a spurious local minimum.\n\nHere $`m(\\tau(m)-\\frac1{m+1})\\to0`$. For even $`m`$, $`\\tau(m)=\\frac1{m+1}`$. For odd $`m\\ge3`$, $`0\\lt\\tau(m)\\lt\\frac1{m+1}`$ and\n\n```math\n(1-(m+1)\\tau(m))^3=\\tau(m)^2\\bigl(7-(m+7)\\tau(m)\\bigr).\n```\n\nFor $`m=1`$ there are no spurious second-order critical points.\n\n**Theorem 8.** Replace the condition $`\\mathbb D_C(u^*)\\ge\\Gamma`$ of Conjecture 1 by the stronger condition that $`u^*`$ is within $`\\ell_1`$-distance $`1/\\Gamma`$ of a degenerate instance with the same weights. Then a constant $`\\Gamma(\\epsilon)`$ as in the conjecture exists if and only if $`\\epsilon\\gt\\frac12`$, and the note shows the same for the printed condition. Moreover, fixed $`2\\times2`$ weights in $`\\{0\\}\\cup[\\frac13,1]`$ admit non-degenerate instances arbitrarily close to degenerate ones without spurious local minima.\n\n## How the proof works\n\n- **Reduction to $`S`$.** At a critical point $`u_i=0`$ off $`S`$. With $`x_i=mu_i`$ on $`S`$, every coordinate is a root of one depressed cubic $`\\varphi(t)=(1-\\varepsilon)t^3+(\\varepsilon P-(1-\\varepsilon))t-\\varepsilon s`$, where $`P=\\sum x_i^2`$ and $`s=\\sum x_i`$. The Hessian becomes an explicit quadratic form $`Q`$.\n- **Two values only.** Three different roots would contradict the second-order condition at the middle one. A spurious point therefore takes two values $`a`$ on $`\\frac{1+\\theta}2m`$ indices and $`c`$ on the rest.\n- **The determinant.** With $`h=a+c`$, $`d=a-c`$ and $`z=\\varepsilon m/(1-\\varepsilon)`$, a polynomial identity evaluates the determinant of $`Q`$ on vectors constant on the two groups as a positive multiple of $`1-z-3h^2`$. Nonnegativity gives $`\\varepsilon(m+1)\\le1`$. For odd $`m`$, where $`|\\theta|\\ge\\frac1m`$, a second identity turns it into $`\\varepsilon^2(7-(m+7)\\varepsilon)\\le(1-(m+1)\\varepsilon)^3`$.\n- **Construction below the threshold.** An intermediate value argument solves the two-value equations with $`d\\gt3h`$ and $`3h^2\\le1-z`$, with groups of sizes $`\\lceil m/2\\rceil`$ and $`\\lfloor m/2\\rfloor`$. This yields a spurious second-order critical point, and a local minimum when the inequalities are strict.\n- **Conjecture 1.** For $`\\epsilon\\le\\frac12`$, the weights $`\\mathop{\\mathrm{diag}}\\nolimits (\\frac12,\\frac12)`$ with $`u^*=(1,0)`$ lie arbitrarily close to degenerate instances but have no spurious local minimum. For $`\\epsilon\\gt\\frac12`$ a single weight equal to $`1`$ is the only possibility, and spurious minima always exist when $`n\\ge2`$.\n\nFor $`m=2`$ and $`\\varepsilon\\le\\frac13`$ the spurious point has $`x=(a,-a)`$ with $`a=\\sqrt{(1-\\varepsilon)/(1+\\varepsilon)}`$. For $`m=3`$ the threshold is the root of $`(1-4t)^3=t^2(7-10t)`$, which lies between $`0.133`$ and $`0.134`$, well below $`\\frac14`$.\n\n## Formal verification\n\nLean proves Theorem 1 with the threshold sequence and both directions for all graphs, independent sets and $`\\varepsilon\\in[0,1]`$. It also proves Theorem 8 with the condition of the stronger form, the reduction, the determinant identities, both propositions and the local-minimum criterion. Outside Lean are the literature remarks: the authors' earlier bounds, their numerical thresholds and the restricted isometry remark, which are cited, and our reading of their Theorem 4.4, which the examples do not concern. The note's transfer of Theorem 8(a) to the printed condition $`\\mathbb D_C(u^*)\\ge\\Gamma`$ is argued in its proof.\n\n[Exact threshold for spurious points](lean/CompletionThreshold/Main.lean#L155 \"CompletionThreshold.main\") · [Conjecture 1 holds exactly for ε > 1/2](lean/CompletionThreshold/Complexity.lean#L311 \"CompletionThreshold.mainComplexity\") · [No spurious point above the threshold](lean/CompletionThreshold/Reduce.lean#L220 \"CompletionThreshold.below_of_spurious\") · [Spurious points below the threshold](lean/CompletionThreshold/Main.lean#L17 \"CompletionThreshold.exists_spurious\")\n\n[Guide](GUIDE.pdf) · [Research note](matrix-completion-threshold.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `CompletionThreshold`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1632,
+      "text": "The problem minimizes $`f(u)=\\sum_{i,j}C_{ij}(u_iu_j-u_i^*u_j^*)^2`$ over $`u\\in\\mathbb R^n`$. Let $`G`$ be a graph on $`n\\ge1`$ vertices and $`S`$ an independent set of maximum size $`m`$. The instance $`C^\\varepsilon`$ has, up to normalization, weight $`1`$ on the diagonal and on edges, $`\\varepsilon\\in[0,1]`$ between distinct vertices of $`S`$, and $`0`$ elsewhere, with $`u^*_i=\\frac1m`$ on $`S`$ and $`0`$ off $`S`$. A spurious second-order critical point satisfies the first- and second-order necessary conditions and has $`uu^{\\mathsf T}\\ne u^*u^{*\\mathsf T}`$.\n\n**Theorem 1.** There is a sequence $`\\tau(m)`$ such that for all such $`G`$, $`S`$, $`\\varepsilon`$:\n- a spurious second-order critical point exists if and only if $`\\varepsilon\\le\\tau(m)`$;\n- for $`\\varepsilon\\lt\\tau(m)`$ there is a spurious local minimum.\n\nHere $`m(\\tau(m)-\\frac1{m+1})\\to0`$. For even $`m`$, $`\\tau(m)=\\frac1{m+1}`$. For odd $`m\\ge3`$, $`0\\lt\\tau(m)\\lt\\frac1{m+1}`$ and\n\n```math\n(1-(m+1)\\tau(m))^3=\\tau(m)^2\\bigl(7-(m+7)\\tau(m)\\bigr).\n```\n\nFor $`m=1`$ there are no spurious second-order critical points.\n\n**Theorem 8.** Replace the condition $`\\mathbb D_C(u^*)\\ge\\Gamma`$ of Conjecture 1 by the stronger condition that $`u^*`$ is within $`\\ell_1`$-distance $`1/\\Gamma`$ of a degenerate instance with the same weights. Then a constant $`\\Gamma(\\epsilon)`$ as in the conjecture exists if and only if $`\\epsilon\\gt\\frac12`$, and the note shows the same for the printed condition. Moreover, fixed $`2\\times2`$ weights in $`\\{0\\}\\cup[\\frac13,1]`$ admit non-degenerate instances arbitrarily close to degenerate ones without spurious local minima."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 23,
+      "chars": 1874,
+      "text": "- **Reduction to $`S`$.** At a critical point $`u_i=0`$ off $`S`$. With $`x_i=mu_i`$ on $`S`$, every coordinate is a root of one depressed cubic $`\\varphi(t)=(1-\\varepsilon)t^3+(\\varepsilon P-(1-\\varepsilon))t-\\varepsilon s`$, where $`P=\\sum x_i^2`$ and $`s=\\sum x_i`$. The Hessian becomes an explicit quadratic form $`Q`$.\n- **Two values only.** Three different roots would contradict the second-order condition at the middle one. A spurious point therefore takes two values $`a`$ on $`\\frac{1+\\theta}2m`$ indices and $`c`$ on the rest.\n- **The determinant.** With $`h=a+c`$, $`d=a-c`$ and $`z=\\varepsilon m/(1-\\varepsilon)`$, a polynomial identity evaluates the determinant of $`Q`$ on vectors constant on the two groups as a positive multiple of $`1-z-3h^2`$. Nonnegativity gives $`\\varepsilon(m+1)\\le1`$. For odd $`m`$, where $`|\\theta|\\ge\\frac1m`$, a second identity turns it into $`\\varepsilon^2(7-(m+7)\\varepsilon)\\le(1-(m+1)\\varepsilon)^3`$.\n- **Construction below the threshold.** An intermediate value argument solves the two-value equations with $`d\\gt3h`$ and $`3h^2\\le1-z`$, with groups of sizes $`\\lceil m/2\\rceil`$ and $`\\lfloor m/2\\rfloor`$. This yields a spurious second-order critical point, and a local minimum when the inequalities are strict.\n- **Conjecture 1.** For $`\\epsilon\\le\\frac12`$, the weights $`\\mathop{\\mathrm{diag}}\\nolimits (\\frac12,\\frac12)`$ with $`u^*=(1,0)`$ lie arbitrarily close to degenerate instances but have no spurious local minimum. For $`\\epsilon\\gt\\frac12`$ a single weight equal to $`1`$ is the only possibility, and spurious minima always exist when $`n\\ge2`$.\n\nFor $`m=2`$ and $`\\varepsilon\\le\\frac13`$ the spurious point has $`x=(a,-a)`$ with $`a=\\sqrt{(1-\\varepsilon)/(1+\\varepsilon)}`$. For $`m=3`$ the threshold is the root of $`(1-4t)^3=t^2(7-10t)`$, which lies between $`0.133`$ and $`0.134`$, well below $`\\frac14`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 33,
+      "chars": 1241,
+      "text": "Lean proves Theorem 1 with the threshold sequence and both directions for all graphs, independent sets and $`\\varepsilon\\in[0,1]`$. It also proves Theorem 8 with the condition of the stronger form, the reduction, the determinant identities, both propositions and the local-minimum criterion. Outside Lean are the literature remarks: the authors' earlier bounds, their numerical thresholds and the restricted isometry remark, which are cited, and our reading of their Theorem 4.4, which the examples do not concern. The note's transfer of Theorem 8(a) to the printed condition $`\\mathbb D_C(u^*)\\ge\\Gamma`$ is argued in its proof.\n\n[Exact threshold for spurious points](lean/CompletionThreshold/Main.lean#L155 \"CompletionThreshold.main\") · [Conjecture 1 holds exactly for ε > 1/2](lean/CompletionThreshold/Complexity.lean#L311 \"CompletionThreshold.mainComplexity\") · [No spurious point above the threshold](lean/CompletionThreshold/Reduce.lean#L220 \"CompletionThreshold.below_of_spurious\") · [Spurious points below the threshold](lean/CompletionThreshold/Main.lean#L17 \"CompletionThreshold.exists_spurious\")\n\n[Guide](GUIDE.pdf) · [Research note](matrix-completion-threshold.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 41,
+      "chars": 228,
+      "text": "The default Lake target is `CompletionThreshold`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, after Theorem 3.5, and Conjecture 1",
+      "target": "https://arxiv.org/abs/2204.02364",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Exact threshold for spurious points",
+      "target": "lean/CompletionThreshold/Main.lean#L155",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Conjecture 1 holds exactly for ε > 1/2",
+      "target": "lean/CompletionThreshold/Complexity.lean#L311",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "No spurious point above the threshold",
+      "target": "lean/CompletionThreshold/Reduce.lean#L220",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Spurious points below the threshold",
+      "target": "lean/CompletionThreshold/Main.lean#L17",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Research note",
+      "target": "matrix-completion-threshold.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 39
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 39
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exact threshold for spurious points",
+      "path": "lean/CompletionThreshold/Main.lean",
+      "repo_path": "problems/matrix-completion-threshold/lean/CompletionThreshold/Main.lean",
+      "line": 155,
+      "symbol": "CompletionThreshold.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Conjecture 1 holds exactly for ε > 1/2",
+      "path": "lean/CompletionThreshold/Complexity.lean",
+      "repo_path": "problems/matrix-completion-threshold/lean/CompletionThreshold/Complexity.lean",
+      "line": 311,
+      "symbol": "CompletionThreshold.mainComplexity",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "No spurious point above the threshold",
+      "path": "lean/CompletionThreshold/Reduce.lean",
+      "repo_path": "problems/matrix-completion-threshold/lean/CompletionThreshold/Reduce.lean",
+      "line": 220,
+      "symbol": "CompletionThreshold.below_of_spurious",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Spurious points below the threshold",
+      "path": "lean/CompletionThreshold/Main.lean",
+      "repo_path": "problems/matrix-completion-threshold/lean/CompletionThreshold/Main.lean",
+      "line": 17,
+      "symbol": "CompletionThreshold.exists_spurious",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2204.02364",
+        "base": "2204.02364",
+        "version": null,
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2204.02364",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Conjecture 1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2204.02364"
+    },
+    {
+      "text": "Theorem 3.5",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2204.02364"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove the threshold conjecture of Zhang, Yalcin, Lavaei and Sojoudi for their family of rank-one matrix completion instances exactly as they posed it, and we decide their Conjecture 1 as printed.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "The authors conjecture that there are spurious solutions for $`\\varepsilon\\lt(m+1)^{-1}+o(m^{-1})`$ and none above [Source paper, after Theorem 3.5, and Conjecture 1](https://arxiv.org/abs/2204.02364).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Their Conjecture 1 holds, as printed, exactly for $`\\epsilon\\gt\\frac12`$, and elementary examples with $`n=2`$ show that it fails for $`\\epsilon\\le\\frac12`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "A spurious second-order critical point satisfies the first- and second-order necessary conditions and has $`uu^{\\mathsf T}\\ne u^*u^{*\\mathsf T}`$.",
+      "line": 7,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "**Theorem 8.** Replace the condition $`\\mathbb D_C(u^*)\\ge\\Gamma`$ of Conjecture 1 by the stronger condition that $`u^*`$ is within $`\\ell_1`$-distance $`1/\\Gamma`$ of a degenerate instance with the same weights.",
+      "line": 21,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Then a constant $`\\Gamma(\\epsilon)`$ as in the conjecture exists if and only if $`\\epsilon\\gt\\frac12`$, and the note shows the same for the printed condition.",
+      "line": 21,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "This yields a spurious second-order critical point, and a local minimum when the inequalities are strict.\n- **Conjecture 1.** For $`\\epsilon\\le\\frac12`$, the weights $`\\mathop{\\mathrm{diag}}\\nolimits (\\frac12,\\frac12)`$ with $`u^*=(1,0)`$ lie arbitrarily close to degenerate instances but have no spurious local minimum.",
+      "line": 28,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Outside Lean are the literature remarks: the authors' earlier bounds, their numerical thresholds and the restricted isometry remark, which are cited, and our reading of their Theorem 4.4, which the examples do not concern.",
+      "line": 35,
+      "triggers": [
+        "outside Lean",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "[Exact threshold for spurious points](lean/CompletionThreshold/Main.lean#L155 \"CompletionThreshold.main\") · [Conjecture 1 holds exactly for ε > 1/2](lean/CompletionThreshold/Complexity.lean#L311 \"CompletionThreshold.mainComplexity\") · [No spurious point above the threshold](lean/CompletionThreshold/Reduce.lean#L220 \"CompletionThreshold.below_of_spurious\") · [Spurious points below the threshold](lean/CompletionThreshold/Main.lean#L17 \"CompletionThreshold.exists_spurious\")",
+      "line": 37,
+      "triggers": [
+        "conjecture"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean are the literature remarks: the authors' earlier bounds, their numerical thresholds and the restricted isometry remark, which are cited, and our reading of their Theorem 4.4, which the examples do not concern.",
+      "line": 35
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/matrix-completion-threshold/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/matrix-completion-threshold/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/matrix-completion-threshold/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/matrix-completion-threshold/lean/lakefile.toml",
+        "format": "toml",
+        "package": "CompletionThreshold",
+        "default_targets": [
+          "CompletionThreshold"
+        ],
+        "lean_libs": [
+          "CompletionThreshold"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "CompletionThreshold"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 10,
+    "lean_lines": 2170,
+    "lean_bytes": 102436,
+    "statement_files": 7,
+    "statement_file_paths": [
+      "problems/matrix-completion-threshold/lean/CompletionThreshold/Complexity.lean",
+      "problems/matrix-completion-threshold/lean/CompletionThreshold/Core.lean",
+      "problems/matrix-completion-threshold/lean/CompletionThreshold/Exist.lean",
+      "problems/matrix-completion-threshold/lean/CompletionThreshold/Line.lean",
+      "problems/matrix-completion-threshold/lean/CompletionThreshold/Main.lean",
+      "problems/matrix-completion-threshold/lean/CompletionThreshold/Reduce.lean",
+      "problems/matrix-completion-threshold/lean/CompletionThreshold/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5902,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2204.02364"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "CompletionThreshold.main",
+        "description": "Exact threshold for spurious points",
+        "path": "lean/CompletionThreshold/Main.lean#L155",
+        "repo_path": "problems/matrix-completion-threshold/lean/CompletionThreshold/Main.lean",
+        "line": 155,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CompletionThreshold.mainComplexity",
+        "description": "Conjecture 1 holds exactly for ε > 1/2",
+        "path": "lean/CompletionThreshold/Complexity.lean#L311",
+        "repo_path": "problems/matrix-completion-threshold/lean/CompletionThreshold/Complexity.lean",
+        "line": 311,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CompletionThreshold.below_of_spurious",
+        "description": "No spurious point above the threshold",
+        "path": "lean/CompletionThreshold/Reduce.lean#L220",
+        "repo_path": "problems/matrix-completion-threshold/lean/CompletionThreshold/Reduce.lean",
+        "line": 220,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CompletionThreshold.exists_spurious",
+        "description": "Spurious points below the threshold",
+        "path": "lean/CompletionThreshold/Main.lean#L17",
+        "repo_path": "problems/matrix-completion-threshold/lean/CompletionThreshold/Main.lean",
+        "line": 17,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/matrix-completion-threshold/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "How does the threshold change for other weights on $`S`$, such as the weights of regular graphs?"
+    ],
+    "open_sources": [
+      "problems/matrix-completion-threshold/matrix-completion-threshold.pdf#page=4"
+    ],
+    "question_source": "problems/matrix-completion-threshold/README.md",
+    "idea_source": "problems/matrix-completion-threshold/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "B. Yalcin",
+        "label": "Threshold · Theorem 3.5 and Conjecture 1",
+        "url": "https://arxiv.org/abs/2204.02364"
+      },
+      {
+        "author": "H. Zhang",
+        "label": "Threshold · Theorem 3.5 and Conjecture 1",
+        "url": "https://arxiv.org/abs/2204.02364"
+      },
+      {
+        "author": "J. Lavaei",
+        "label": "Threshold · Theorem 3.5 and Conjecture 1",
+        "url": "https://arxiv.org/abs/2204.02364"
+      },
+      {
+        "author": "S. Sojoudi",
+        "label": "Threshold · Theorem 3.5 and Conjecture 1",
+        "url": "https://arxiv.org/abs/2204.02364"
+      }
+    ],
+    "edges": [
+      {
+        "a": "matrix-completion-threshold",
+        "b": "nuclear-bias-pairs",
+        "other": "nuclear-bias-pairs",
+        "reason": "Matrix completion by factorization, from critical points to gradient flow",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "497661c3e7036e8ea94106b2cbb7c860adb3a557",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Spell named operators as \\mathop{\\mathrm{...}}\\nolimits for GitHub math",
+    "commits_touching": 3,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

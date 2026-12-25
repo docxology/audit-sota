@@ -1,0 +1,514 @@
+{
+  "id": "harmonic-interval-value-two",
+  "title": "Finiteness for harmonic intervals summing to two with a unit fraction",
+  "field_index": 7,
+  "field": "Number theory and additive combinatorics",
+  "summary": "For each fixed bound on $`\\gcd(2a-1,2b+1)`$, only finitely many positive-integer intervals $`[a,b]`$ satisfy $`\\sum_{j=a}^{b}1/j+1/k=2`$ for some integer $`k\\ge1`$. Bounds for the harmonic sum put the associated rational approximation to $`\\coth 1`$ in a narrow window, where its continued fraction bounds the denominator.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/harmonic-interval-value-two/",
+  "paths": {
+    "readme": "problems/harmonic-interval-value-two/README.md",
+    "research_pdf": "problems/harmonic-interval-value-two/harmonic-interval-value-two.pdf",
+    "guide_pdf": "problems/harmonic-interval-value-two/GUIDE.pdf",
+    "lean_dir": "problems/harmonic-interval-value-two/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/harmonic-interval-value-two/README.md",
+      "exists": true,
+      "bytes": 9907,
+      "sha256": "51e5e7815ea81b572db16e3dc66b15aa0acb14d7b3a7b0db5be775c538c09376",
+      "git_blob_sha": "4a1563167f005871b2209a9419b07f7b17db2825"
+    },
+    "research_pdf": {
+      "path": "problems/harmonic-interval-value-two/harmonic-interval-value-two.pdf",
+      "exists": true,
+      "bytes": 382013,
+      "sha256": "5f185c081fcb99e82de224809d499876f0dcd6db0ce2214dea5eeb58f5bcc6ee",
+      "git_blob_sha": "46d0021507dc282a3eb4d31ea076086c282b6fcc"
+    },
+    "guide_pdf": {
+      "path": "problems/harmonic-interval-value-two/GUIDE.pdf",
+      "exists": true,
+      "bytes": 114511,
+      "sha256": "abeba0a2ed4a034b066e46801c0633069506c86dfe629603b2db140844bdb44c",
+      "git_blob_sha": "8963f0505412837d3dbff738fe74ab81ab1e97d7"
+    },
+    "lean_dir": {
+      "path": "problems/harmonic-interval-value-two/lean",
+      "exists": true,
+      "entries": 13
+    }
+  },
+  "readme_text": "# Finitely many intervals with bounded gcd(2a − 1, 2b + 1) whose harmonic sum and a unit fraction add up to two\n\nWe prove a precise form, stated by us, of the value-two case of a finiteness question of Erdős and Graham: for every $`G`$, only finitely many intervals $`[a,b]`$ of positive integers with $`\\gcd(2a-1,2b+1)\\le G`$ satisfy $`1/a+\\dots+1/b+1/k=2`$ for some integer $`k\\ge1`$. Erdős and Graham (1980, p. 34) wrote that they could not even show that $`\\Sigma_{a,b}+\\frac1n`$, with $`\\Sigma_{a,b}=\\sum_{i=0}^{b-a}\\frac1{a+i}`$, is an integer only a finite number of times; this is the case of [Erdős Problem 288](https://www.erdosproblems.com/288) in which one interval has a single element, recorded there as \"still open even if $`|I_2|=1`$\", and its formal version `erdos_288.variants.i2_card_eq_1` in [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) asks that the set of triples $`([a,b],n)`$ with $`\\Sigma_{a,b}+1/n`$ an integer be finite. The value $`2`$ and the bound on the greatest common divisor are ours; whether there are finitely many such intervals in all is the next question. A statement for the value $`2`$ with a bound on the greatest common divisor was not found by the recorded search of 10 December 2026.\n\n## Result\n\nLet $`\\mathcal S_2`$ be the set of pairs $`(a,b)`$ with $`1\\le a\\le b`$ such that\n\n```math\n\\sum_{m=a}^{b}\\frac1m+\\frac1k=2\\qquad\\text{for some integer }k\\ge1 .\n```\n\nFor example $`(1,3)\\in\\mathcal S_2`$ with $`k=6`$, since $`1+\\frac12+\\frac13+\\frac16=2`$, and $`(1,1)\\in\\mathcal S_2`$ with $`k=1`$.\n\n**Theorem 1.** For every $`G`$ there are only finitely many $`(a,b)\\in\\mathcal S_2`$ with $`\\gcd(2a-1,2b+1)\\le G`$.\n\n**Corollary 2.** (a) For $`1\\le a\\le b`$ the number $`\\gcd(2a-1,2b+1)`$ divides the length $`b-a+1`$. (b) For every $`R`$ only finitely many $`(a,b)\\in\\mathcal S_2`$ have $`b-a+1=R`$. (c) For every $`R\\ge1`$ there is an interval $`[a,b]`$, $`1\\le a\\le b`$, of length $`R`$ with $`\\gcd(2a-1,2b+1)=1`$.\n\n**Proposition 3.** If $`(a,b)\\in\\mathcal S_2`$ and $`b\\lt 2a`$, then $`a=b=1`$.\n\nBy (a), the intervals of length $`R`$ satisfy the bound $`G=R`$, so Theorem 1 gives (b). By (c), the bound $`G=1`$ already admits intervals of every length.\n\nThe quantities behind the proof are\n\n```math\nM=a+b,\\quad N=b-a+1,\\quad p=M+N=2b+1,\\quad q=M-N=2a-1,\\quad z=\\coth1=\\frac{e^2+1}{e^2-1},\\quad \\varepsilon(a,b)=N(Nz-M),\n```\n\nwith $`(e^2-1)\\,\\varepsilon(a,b)=N(p-qe^2)`$.\n\n## How the proof works\n\n- **The continued fraction of $`\\coth1`$.** With $`J_k=\\int_0^1(x(1-x))^ke^{2x}\\,dx`$, $`K_0=e^2+1`$ and $`K_{n+1}=2^{n+1}J_n/n!`$, integration by parts gives $`K_n=(2n+1)K_{n+1}+K_{n+2}`$ with $`K_n\\gt K_{n+1}\\gt 0`$, and $`z=K_0/K_1`$. The complete quotients $`x_n=K_n/K_{n+1}`$ have $`\\lfloor x_n\\rfloor=2n+1`$, so $`z=[1;3,5,7,\\dots]`$.\n- **Convergents in lattice form.** The numerators and denominators $`P_n,Q_n`$ of the convergents satisfy $`(P_{n+1}Q_n-P_nQ_{n+1})^2=1`$, so every integer pair is $`u(P_n,Q_n)+v(P_{n+1},Q_{n+1})`$ with integers $`u,v`$; the distance of such a pair from the line of slope $`z`$ is $`\\frac{K_{n+2}}{K_1}|u\\,z_n-v|`$ with $`z_n=K_{n+1}/K_{n+2}`$, and $`Q_{n+1}|Q_{n+1}z-P_{n+1}|\\le1/(2n+3)`$.\n- **A window of approximation quality up to $`\\frac23`$.** For every $`\\delta\\gt 0`$ there is $`D`$ such that every rational $`\\rho`$ with $`\\delta\\le\\mathop{\\mathrm{den}}\\nolimits(\\rho)^2|z-\\rho|\\lt\\frac23`$ has $`\\mathop{\\mathrm{den}}\\nolimits(\\rho)\\le D`$. In the decomposition above, a pair with $`u\\ne0`$ has quality at least $`\\frac23`$ by a case analysis on the signs of $`u`$ and $`v`$; a pair with $`u=0`$ is a convergent, whose quality at most $`1/(2n+3)`$ bounds its index once it is at least $`\\delta`$. This step replaces Legendre's criterion, whose constant $`\\frac12`$ is too small here.\n- **$`k`$ is large.** If a prime $`P`$ has $`c\\cdot c!\\lt P`$, $`b\\lt(c+1)P`$ and $`P+a\\le b+1`$, then $`P\\mid k`$: the multiples of $`P`$ in $`[a,b]`$ contribute $`\\frac1P\\sum_{j\\in J}\\frac1j`$ with $`J\\subset\\{1,\\dots,c\\}`$ nonempty, a number of $`P`$-adic norm $`P`$, which only $`1/k`$ can cancel. Three Bertrand primes in $`(b/16,b/2]`$ then give $`b^3\\lt512k`$ when $`2a\\le b`$ and $`b\\ge16\\cdot15\\cdot15!+16`$.\n- **The interval is long.** Comparing the harmonic sum with $`\\log(p/q)`$ by telescoping gives $`1\\le\\log(p/q)\\le\\frac{13}6`$, hence $`2a\\le b`$ for $`a\\ge3`$ and $`b\\le9a`$.\n- **The error lies in a fixed window.** For $`a\\ge A_0=16\\cdot15\\cdot15!+8192`$ the two previous steps give $`\\frac1{64}\\le\\varepsilon(a,b)\\lt\\frac23`$, using $`7.389056\\lt e^2\\lt7.389057`$.\n- **Assembly.** With $`r=M/N`$ and $`d=\\gcd(M,N)`$ one has $`\\varepsilon(a,b)=d^2\\mathop{\\mathrm{den}}\\nolimits(r)^2|z-r|`$, and $`d`$ divides $`p`$ and $`q`$, so $`d\\le G`$. The window with $`\\delta=1/(64(G^2+1))`$ bounds $`\\mathop{\\mathrm{den}}\\nolimits(r)`$, hence $`N\\le GD'`$ for an integer $`D'\\ge D`$, while $`2a\\le b`$ gives $`N\\gt a`$. So $`a\\le A_0+2GD'+2`$ and $`b\\le9a`$.\n\nProposition 3 comes from the size step alone: $`a\\ge3`$ forces $`2a\\le b`$, so a pair with $`b\\lt 2a`$ has $`a\\le2`$ and $`b\\le3`$. Of $`[1,1]`$, $`[2,2]`$, $`[2,3]`$ only $`[1,1]`$ lies in $`\\mathcal S_2`$, since $`\\frac12+\\frac1k\\le\\frac32`$ and $`\\frac56+\\frac1k\\le\\frac{11}6`$.\n\n## Formal verification\n\nLean proves Theorem 1 as the statement that for every natural $`G`$ the set of pairs $`(a,b)`$ with $`1\\le a\\le b`$, $`\\gcd(2a-1,2b+1)\\le G`$ and $`\\sum_{m=a}^b\\frac1m+\\frac1k=2`$ in the rationals for some $`k\\ge1`$ is finite, with Lean's standard three axioms. It proves every numbered statement of the note: Corollary 2 and Proposition 3, the continued fraction of $`\\coth1`$ through the integrals $`J_k`$ and the floors of the complete quotients, the determinant, decomposition and quality bounds of the convergents, the window of quality up to $`\\frac23`$, the $`P`$-adic divisibility of $`k`$ and the bound $`b^3\\lt512k`$, the logarithmic and size bounds, and the bounds on $`\\varepsilon(a,b)`$, all with explicit constants; it also checks the examples $`(1,1)`$ and $`(1,3)`$. The $`P`$-adic step, the logarithmic bounds, the assembly and the integrals for the continued fraction are adapted from earlier formalizations by the authors, among them the one for the value one.\n\nCited from the literature and outside the Lean project: the question of Erdős and Graham; the problem page, with its record \"still open even if $`|I_2|=1`$\"; the formal variant of formal-conjectures; Lemma 1 of Section 2.3 of Lim and Steinerberger, which for every real $`x\\gt 0`$ shows, by Legendre's criterion, that $`e^xn-\\frac{1+e^x}2+\\frac yn=m\\in\\mathbb N`$ forces $`|y|\\ge\\frac18`$ or that $`\\frac{2m+1}{2n-1}`$ is a convergent of $`e^x`$, and which they use for $`x\\lt\\log\\frac{3+\\sqrt{13}}2\\approx1.1947`$; Cohn's short proof of the continued fraction of $`e`$ by integrals of Hermite's type, the method of the integrals $`J_k`$; Fatou's theorem on approximations with $`|\\alpha-\\frac ab|\\lt\\frac1{b^2}`$, as cited by Dujella (Fatou's paper not read); Legendre's criterion in Mathlib, with the constant $`\\frac12`$, not used. Also cited: a repository of D. Canter, produced by an AI system and not refereed, which claims for every integer value $`t`$ that $`\\Sigma_{a,b}+\\frac1m=t`$ has, for $`a\\gt b/2`$, exactly the solutions $`(a,b,m)=(1,1,1),(2,2,2),(2,3,6)`$, and that every solution with $`b-a+1=R`$ has $`a\\le2R`$; a research note of R. Nayak, prepared with a language model and not refereed, with its Theorem 3.2 on two intersecting intervals with integral total and its Theorem 15.2 on the endpoints of a disjoint family; notes on the Left to Solve page of the formal variant, of the user JohannesDav (1 December 2026: an expansion of $`\\log(p/q)`$ around the integer target, uniform in the target, counting bounds $`O(X^{1/4})`$ and $`O_\\varepsilon(X^\\varepsilon)`$, $`b\\ge2a`$ for large $`a`$, and every prime in $`(b/2,b]`$ dividing the denominator of the unit fraction) and of the user chenran818 (2 December 2026: a sketch on paper for the value $`1`$ with bounded greatest common divisor), and a Lean step of the user xor2k on the Left to Solve page, 5 December 2026, on the primes in $`(b/2,b]`$ for every integer value; two Zenodo notes of A. Henriksson, deriving the finiteness from three unproved assertions and studying a hypothetical infinite family, the first with the example $`\\Sigma_{1,3}+\\frac16=2`$. Our comparisons: at the value $`2`$, Proposition 3 is the case $`a\\gt b/2`$ of Canter's first claim and Corollary 2(b) is the finiteness at each fixed length without the bound $`a\\le2R`$; the fraction $`\\frac{2m+1}{2n-1}`$ of Lim and Steinerberger is our $`p/q`$, the value $`2`$ lies outside their range, and the window of quality up to $`\\frac23`$ takes the place of Legendre's criterion. The value $`1`$ of Theorem 1 and the intersecting case for two intervals are earlier results of the authors. The record of the search of 10 December 2026 covers GitHub repositories, the Left to Solve pages and the texts above.\n\n[Finiteness for a bounded greatest common divisor at the value two](lean/HarmonicIntervalTwo/Main.lean#L73 \"HarmonicIntervalTwo.main\") · [Finiteness at each fixed length](lean/HarmonicIntervalTwo/Extras.lean#L72 \"HarmonicIntervalTwo.fixedLength_finite\") · [The case b < 2a: only a = b = 1](lean/HarmonicIntervalTwo/Extras.lean#L91 \"HarmonicIntervalTwo.top_half\") · [The window of approximation quality for coth 1](lean/HarmonicIntervalTwo/Convergents.lean#L247 \"HarmonicIntervalTwo.exists_den_bound2\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-interval-value-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `HarmonicIntervalTwo`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 9895,
+  "readme_lines": 61,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Finitely many intervals with bounded gcd(2a − 1, 2b + 1) whose harmonic sum and a unit fraction add up to two",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 31
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 43
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 53
+    }
+  ],
+  "sections": {
+    "Finitely many intervals with bounded gcd(2a − 1, 2b + 1) whose harmonic sum and a unit fraction add up to two": {
+      "level": 1,
+      "line": 1,
+      "chars": 9781,
+      "text": "We prove a precise form, stated by us, of the value-two case of a finiteness question of Erdős and Graham: for every $`G`$, only finitely many intervals $`[a,b]`$ of positive integers with $`\\gcd(2a-1,2b+1)\\le G`$ satisfy $`1/a+\\dots+1/b+1/k=2`$ for some integer $`k\\ge1`$. Erdős and Graham (1980, p. 34) wrote that they could not even show that $`\\Sigma_{a,b}+\\frac1n`$, with $`\\Sigma_{a,b}=\\sum_{i=0}^{b-a}\\frac1{a+i}`$, is an integer only a finite number of times; this is the case of [Erdős Problem 288](https://www.erdosproblems.com/288) in which one interval has a single element, recorded there as \"still open even if $`|I_2|=1`$\", and its formal version `erdos_288.variants.i2_card_eq_1` in [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) asks that the set of triples $`([a,b],n)`$ with $`\\Sigma_{a,b}+1/n`$ an integer be finite. The value $`2`$ and the bound on the greatest common divisor are ours; whether there are finitely many such intervals in all is the next question. A statement for the value $`2`$ with a bound on the greatest common divisor was not found by the recorded search of 10 December 2026.\n\n## Result\n\nLet $`\\mathcal S_2`$ be the set of pairs $`(a,b)`$ with $`1\\le a\\le b`$ such that\n\n```math\n\\sum_{m=a}^{b}\\frac1m+\\frac1k=2\\qquad\\text{for some integer }k\\ge1 .\n```\n\nFor example $`(1,3)\\in\\mathcal S_2`$ with $`k=6`$, since $`1+\\frac12+\\frac13+\\frac16=2`$, and $`(1,1)\\in\\mathcal S_2`$ with $`k=1`$.\n\n**Theorem 1.** For every $`G`$ there are only finitely many $`(a,b)\\in\\mathcal S_2`$ with $`\\gcd(2a-1,2b+1)\\le G`$.\n\n**Corollary 2.** (a) For $`1\\le a\\le b`$ the number $`\\gcd(2a-1,2b+1)`$ divides the length $`b-a+1`$. (b) For every $`R`$ only finitely many $`(a,b)\\in\\mathcal S_2`$ have $`b-a+1=R`$. (c) For every $`R\\ge1`$ there is an interval $`[a,b]`$, $`1\\le a\\le b`$, of length $`R`$ with $`\\gcd(2a-1,2b+1)=1`$.\n\n**Proposition 3.** If $`(a,b)\\in\\mathcal S_2`$ and $`b\\lt 2a`$, then $`a=b=1`$.\n\nBy (a), the intervals of length $`R`$ satisfy the bound $`G=R`$, so Theorem 1 gives (b). By (c), the bound $`G=1`$ already admits intervals of every length.\n\nThe quantities behind the proof are\n\n```math\nM=a+b,\\quad N=b-a+1,\\quad p=M+N=2b+1,\\quad q=M-N=2a-1,\\quad z=\\coth1=\\frac{e^2+1}{e^2-1},\\quad \\varepsilon(a,b)=N(Nz-M),\n```\n\nwith $`(e^2-1)\\,\\varepsilon(a,b)=N(p-qe^2)`$.\n\n## How the proof works\n\n- **The continued fraction of $`\\coth1`$.** With $`J_k=\\int_0^1(x(1-x))^ke^{2x}\\,dx`$, $`K_0=e^2+1`$ and $`K_{n+1}=2^{n+1}J_n/n!`$, integration by parts gives $`K_n=(2n+1)K_{n+1}+K_{n+2}`$ with $`K_n\\gt K_{n+1}\\gt 0`$, and $`z=K_0/K_1`$. The complete quotients $`x_n=K_n/K_{n+1}`$ have $`\\lfloor x_n\\rfloor=2n+1`$, so $`z=[1;3,5,7,\\dots]`$.\n- **Convergents in lattice form.** The numerators and denominators $`P_n,Q_n`$ of the convergents satisfy $`(P_{n+1}Q_n-P_nQ_{n+1})^2=1`$, so every integer pair is $`u(P_n,Q_n)+v(P_{n+1},Q_{n+1})`$ with integers $`u,v`$; the distance of such a pair from the line of slope $`z`$ is $`\\frac{K_{n+2}}{K_1}|u\\,z_n-v|`$ with $`z_n=K_{n+1}/K_{n+2}`$, and $`Q_{n+1}|Q_{n+1}z-P_{n+1}|\\le1/(2n+3)`$.\n- **A window of approximation quality up to $`\\frac23`$.** For every $`\\delta\\gt 0`$ there is $`D`$ such that every rational $`\\rho`$ with $`\\delta\\le\\mathop{\\mathrm{den}}\\nolimits(\\rho)^2|z-\\rho|\\lt\\frac23`$ has $`\\mathop{\\mathrm{den}}\\nolimits(\\rho)\\le D`$. In the decomposition above, a pair with $`u\\ne0`$ has quality at least $`\\frac23`$ by a case analysis on the signs of $`u`$ and $`v`$; a pair with $`u=0`$ is a convergent, whose quality at most $`1/(2n+3)`$ bounds its index once it is at least $`\\delta`$. This step replaces Legendre's criterion, whose constant $`\\frac12`$ is too small here.\n- **$`k`$ is large.** If a prime $`P`$ has $`c\\cdot c!\\lt P`$, $`b\\lt(c+1)P`$ and $`P+a\\le b+1`$, then $`P\\mid k`$: the multiples of $`P`$ in $`[a,b]`$ contribute $`\\frac1P\\sum_{j\\in J}\\frac1j`$ with $`J\\subset\\{1,\\dots,c\\}`$ nonempty, a number of $`P`$-adic norm $`P`$, which only $`1/k`$ can cancel. Three Bertrand primes in $`(b/16,b/2]`$ then give $`b^3\\lt512k`$ when $`2a\\le b`$ and $`b\\ge16\\cdot15\\cdot15!+16`$.\n- **The interval is long.** Comparing the harmonic sum with $`\\log(p/q)`$ by telescoping gives $`1\\le\\log(p/q)\\le\\frac{13}6`$, hence $`2a\\le b`$ for $`a\\ge3`$ and $`b\\le9a`$.\n- **The error lies in a fixed window.** For $`a\\ge A_0=16\\cdot15\\cdot15!+8192`$ the two previous steps give $`\\frac1{64}\\le\\varepsilon(a,b)\\lt\\frac23`$, using $`7.389056\\lt e^2\\lt7.389057`$.\n- **Assembly.** With $`r=M/N`$ and $`d=\\gcd(M,N)`$ one has $`\\varepsilon(a,b)=d^2\\mathop{\\mathrm{den}}\\nolimits(r)^2|z-r|`$, and $`d`$ divides $`p`$ and $`q`$, so $`d\\le G`$. The window with $`\\delta=1/(64(G^2+1))`$ bounds $`\\mathop{\\mathrm{den}}\\nolimits(r)`$, hence $`N\\le GD'`$ for an integer $`D'\\ge D`$, while $`2a\\le b`$ gives $`N\\gt a`$. So $`a\\le A_0+2GD'+2`$ and $`b\\le9a`$.\n\nProposition 3 comes from the size step alone: $`a\\ge3`$ forces $`2a\\le b`$, so a pair with $`b\\lt 2a`$ has $`a\\le2`$ and $`b\\le3`$. Of $`[1,1]`$, $`[2,2]`$, $`[2,3]`$ only $`[1,1]`$ lies in $`\\mathcal S_2`$, since $`\\frac12+\\frac1k\\le\\frac32`$ and $`\\frac56+\\frac1k\\le\\frac{11}6`$.\n\n## Formal verification\n\nLean proves Theorem 1 as the statement that for every natural $`G`$ the set of pairs $`(a,b)`$ with $`1\\le a\\le b`$, $`\\gcd(2a-1,2b+1)\\le G`$ and $`\\sum_{m=a}^b\\frac1m+\\frac1k=2`$ in the rationals for some $`k\\ge1`$ is finite, with Lean's standard three axioms. It proves every numbered statement of the note: Corollary 2 and Proposition 3, the continued fraction of $`\\coth1`$ through the integrals $`J_k`$ and the floors of the complete quotients, the determinant, decomposition and quality bounds of the convergents, the window of quality up to $`\\frac23`$, the $`P`$-adic divisibility of $`k`$ and the bound $`b^3\\lt512k`$, the logarithmic and size bounds, and the bounds on $`\\varepsilon(a,b)`$, all with explicit constants; it also checks the examples $`(1,1)`$ and $`(1,3)`$. The $`P`$-adic step, the logarithmic bounds, the assembly and the integrals for the continued fraction are adapted from earlier formalizations by the authors, among them the one for the value one.\n\nCited from the literature and outside the Lean project: the question of Erdős and Graham; the problem page, with its record \"still open even if $`|I_2|=1`$\"; the formal variant of formal-conjectures; Lemma 1 of Section 2.3 of Lim and Steinerberger, which for every real $`x\\gt 0`$ shows, by Legendre's criterion, that $`e^xn-\\frac{1+e^x}2+\\frac yn=m\\in\\mathbb N`$ forces $`|y|\\ge\\frac18`$ or that $`\\frac{2m+1}{2n-1}`$ is a convergent of $`e^x`$, and which they use for $`x\\lt\\log\\frac{3+\\sqrt{13}}2\\approx1.1947`$; Cohn's short proof of the continued fraction of $`e`$ by integrals of Hermite's type, the method of the integrals $`J_k`$; Fatou's theorem on approximations with $`|\\alpha-\\frac ab|\\lt\\frac1{b^2}`$, as cited by Dujella (Fatou's paper not read); Legendre's criterion in Mathlib, with the constant $`\\frac12`$, not used. Also cited: a repository of D. Canter, produced by an AI system and not refereed, which claims for every integer value $`t`$ that $`\\Sigma_{a,b}+\\frac1m=t`$ has, for $`a\\gt b/2`$, exactly the solutions $`(a,b,m)=(1,1,1),(2,2,2),(2,3,6)`$, and that every solution with $`b-a+1=R`$ has $`a\\le2R`$; a research note of R. Nayak, prepared with a language model and not refereed, with its Theorem 3.2 on two intersecting intervals with integral total and its Theorem 15.2 on the endpoints of a disjoint family; notes on the Left to Solve page of the formal variant, of the user JohannesDav (1 December 2026: an expansion of $`\\log(p/q)`$ around the integer target, uniform in the target, counting bounds $`O(X^{1/4})`$ and $`O_\\varepsilon(X^\\varepsilon)`$, $`b\\ge2a`$ for large $`a`$, and every prime in $`(b/2,b]`$ dividing the denominator of the unit fraction) and of the user chenran818 (2 December 2026: a sketch on paper for the value $`1`$ with bounded greatest common divisor), and a Lean step of the user xor2k on the Left to Solve page, 5 December 2026, on the primes in $`(b/2,b]`$ for every integer value; two Zenodo notes of A. Henriksson, deriving the finiteness from three unproved assertions and studying a hypothetical infinite family, the first with the example $`\\Sigma_{1,3}+\\frac16=2`$. Our comparisons: at the value $`2`$, Proposition 3 is the case $`a\\gt b/2`$ of Canter's first claim and Corollary 2(b) is the finiteness at each fixed length without the bound $`a\\le2R`$; the fraction $`\\frac{2m+1}{2n-1}`$ of Lim and Steinerberger is our $`p/q`$, the value $`2`$ lies outside their range, and the window of quality up to $`\\frac23`$ takes the place of Legendre's criterion. The value $`1`$ of Theorem 1 and the intersecting case for two intervals are earlier results of the authors. The record of the search of 10 December 2026 covers GitHub repositories, the Left to Solve pages and the texts above.\n\n[Finiteness for a bounded greatest common divisor at the value two](lean/HarmonicIntervalTwo/Main.lean#L73 \"HarmonicIntervalTwo.main\") · [Finiteness at each fixed length](lean/HarmonicIntervalTwo/Extras.lean#L72 \"HarmonicIntervalTwo.fixedLength_finite\") · [The case b < 2a: only a = b = 1](lean/HarmonicIntervalTwo/Extras.lean#L91 \"HarmonicIntervalTwo.top_half\") · [The window of approximation quality for coth 1](lean/HarmonicIntervalTwo/Convergents.lean#L247 \"HarmonicIntervalTwo.exists_den_bound2\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-interval-value-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `HarmonicIntervalTwo`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1173,
+      "text": "Let $`\\mathcal S_2`$ be the set of pairs $`(a,b)`$ with $`1\\le a\\le b`$ such that\n\n```math\n\\sum_{m=a}^{b}\\frac1m+\\frac1k=2\\qquad\\text{for some integer }k\\ge1 .\n```\n\nFor example $`(1,3)\\in\\mathcal S_2`$ with $`k=6`$, since $`1+\\frac12+\\frac13+\\frac16=2`$, and $`(1,1)\\in\\mathcal S_2`$ with $`k=1`$.\n\n**Theorem 1.** For every $`G`$ there are only finitely many $`(a,b)\\in\\mathcal S_2`$ with $`\\gcd(2a-1,2b+1)\\le G`$.\n\n**Corollary 2.** (a) For $`1\\le a\\le b`$ the number $`\\gcd(2a-1,2b+1)`$ divides the length $`b-a+1`$. (b) For every $`R`$ only finitely many $`(a,b)\\in\\mathcal S_2`$ have $`b-a+1=R`$. (c) For every $`R\\ge1`$ there is an interval $`[a,b]`$, $`1\\le a\\le b`$, of length $`R`$ with $`\\gcd(2a-1,2b+1)=1`$.\n\n**Proposition 3.** If $`(a,b)\\in\\mathcal S_2`$ and $`b\\lt 2a`$, then $`a=b=1`$.\n\nBy (a), the intervals of length $`R`$ satisfy the bound $`G=R`$, so Theorem 1 gives (b). By (c), the bound $`G=1`$ already admits intervals of every length.\n\nThe quantities behind the proof are\n\n```math\nM=a+b,\\quad N=b-a+1,\\quad p=M+N=2b+1,\\quad q=M-N=2a-1,\\quad z=\\coth1=\\frac{e^2+1}{e^2-1},\\quad \\varepsilon(a,b)=N(Nz-M),\n```\n\nwith $`(e^2-1)\\,\\varepsilon(a,b)=N(p-qe^2)`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 31,
+      "chars": 2785,
+      "text": "- **The continued fraction of $`\\coth1`$.** With $`J_k=\\int_0^1(x(1-x))^ke^{2x}\\,dx`$, $`K_0=e^2+1`$ and $`K_{n+1}=2^{n+1}J_n/n!`$, integration by parts gives $`K_n=(2n+1)K_{n+1}+K_{n+2}`$ with $`K_n\\gt K_{n+1}\\gt 0`$, and $`z=K_0/K_1`$. The complete quotients $`x_n=K_n/K_{n+1}`$ have $`\\lfloor x_n\\rfloor=2n+1`$, so $`z=[1;3,5,7,\\dots]`$.\n- **Convergents in lattice form.** The numerators and denominators $`P_n,Q_n`$ of the convergents satisfy $`(P_{n+1}Q_n-P_nQ_{n+1})^2=1`$, so every integer pair is $`u(P_n,Q_n)+v(P_{n+1},Q_{n+1})`$ with integers $`u,v`$; the distance of such a pair from the line of slope $`z`$ is $`\\frac{K_{n+2}}{K_1}|u\\,z_n-v|`$ with $`z_n=K_{n+1}/K_{n+2}`$, and $`Q_{n+1}|Q_{n+1}z-P_{n+1}|\\le1/(2n+3)`$.\n- **A window of approximation quality up to $`\\frac23`$.** For every $`\\delta\\gt 0`$ there is $`D`$ such that every rational $`\\rho`$ with $`\\delta\\le\\mathop{\\mathrm{den}}\\nolimits(\\rho)^2|z-\\rho|\\lt\\frac23`$ has $`\\mathop{\\mathrm{den}}\\nolimits(\\rho)\\le D`$. In the decomposition above, a pair with $`u\\ne0`$ has quality at least $`\\frac23`$ by a case analysis on the signs of $`u`$ and $`v`$; a pair with $`u=0`$ is a convergent, whose quality at most $`1/(2n+3)`$ bounds its index once it is at least $`\\delta`$. This step replaces Legendre's criterion, whose constant $`\\frac12`$ is too small here.\n- **$`k`$ is large.** If a prime $`P`$ has $`c\\cdot c!\\lt P`$, $`b\\lt(c+1)P`$ and $`P+a\\le b+1`$, then $`P\\mid k`$: the multiples of $`P`$ in $`[a,b]`$ contribute $`\\frac1P\\sum_{j\\in J}\\frac1j`$ with $`J\\subset\\{1,\\dots,c\\}`$ nonempty, a number of $`P`$-adic norm $`P`$, which only $`1/k`$ can cancel. Three Bertrand primes in $`(b/16,b/2]`$ then give $`b^3\\lt512k`$ when $`2a\\le b`$ and $`b\\ge16\\cdot15\\cdot15!+16`$.\n- **The interval is long.** Comparing the harmonic sum with $`\\log(p/q)`$ by telescoping gives $`1\\le\\log(p/q)\\le\\frac{13}6`$, hence $`2a\\le b`$ for $`a\\ge3`$ and $`b\\le9a`$.\n- **The error lies in a fixed window.** For $`a\\ge A_0=16\\cdot15\\cdot15!+8192`$ the two previous steps give $`\\frac1{64}\\le\\varepsilon(a,b)\\lt\\frac23`$, using $`7.389056\\lt e^2\\lt7.389057`$.\n- **Assembly.** With $`r=M/N`$ and $`d=\\gcd(M,N)`$ one has $`\\varepsilon(a,b)=d^2\\mathop{\\mathrm{den}}\\nolimits(r)^2|z-r|`$, and $`d`$ divides $`p`$ and $`q`$, so $`d\\le G`$. The window with $`\\delta=1/(64(G^2+1))`$ bounds $`\\mathop{\\mathrm{den}}\\nolimits(r)`$, hence $`N\\le GD'`$ for an integer $`D'\\ge D`$, while $`2a\\le b`$ gives $`N\\gt a`$. So $`a\\le A_0+2GD'+2`$ and $`b\\le9a`$.\n\nProposition 3 comes from the size step alone: $`a\\ge3`$ forces $`2a\\le b`$, so a pair with $`b\\lt 2a`$ has $`a\\le2`$ and $`b\\le3`$. Of $`[1,1]`$, $`[2,2]`$, $`[2,3]`$ only $`[1,1]`$ lies in $`\\mathcal S_2`$, since $`\\frac12+\\frac1k\\le\\frac32`$ and $`\\frac56+\\frac1k\\le\\frac{11}6`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 43,
+      "chars": 4372,
+      "text": "Lean proves Theorem 1 as the statement that for every natural $`G`$ the set of pairs $`(a,b)`$ with $`1\\le a\\le b`$, $`\\gcd(2a-1,2b+1)\\le G`$ and $`\\sum_{m=a}^b\\frac1m+\\frac1k=2`$ in the rationals for some $`k\\ge1`$ is finite, with Lean's standard three axioms. It proves every numbered statement of the note: Corollary 2 and Proposition 3, the continued fraction of $`\\coth1`$ through the integrals $`J_k`$ and the floors of the complete quotients, the determinant, decomposition and quality bounds of the convergents, the window of quality up to $`\\frac23`$, the $`P`$-adic divisibility of $`k`$ and the bound $`b^3\\lt512k`$, the logarithmic and size bounds, and the bounds on $`\\varepsilon(a,b)`$, all with explicit constants; it also checks the examples $`(1,1)`$ and $`(1,3)`$. The $`P`$-adic step, the logarithmic bounds, the assembly and the integrals for the continued fraction are adapted from earlier formalizations by the authors, among them the one for the value one.\n\nCited from the literature and outside the Lean project: the question of Erdős and Graham; the problem page, with its record \"still open even if $`|I_2|=1`$\"; the formal variant of formal-conjectures; Lemma 1 of Section 2.3 of Lim and Steinerberger, which for every real $`x\\gt 0`$ shows, by Legendre's criterion, that $`e^xn-\\frac{1+e^x}2+\\frac yn=m\\in\\mathbb N`$ forces $`|y|\\ge\\frac18`$ or that $`\\frac{2m+1}{2n-1}`$ is a convergent of $`e^x`$, and which they use for $`x\\lt\\log\\frac{3+\\sqrt{13}}2\\approx1.1947`$; Cohn's short proof of the continued fraction of $`e`$ by integrals of Hermite's type, the method of the integrals $`J_k`$; Fatou's theorem on approximations with $`|\\alpha-\\frac ab|\\lt\\frac1{b^2}`$, as cited by Dujella (Fatou's paper not read); Legendre's criterion in Mathlib, with the constant $`\\frac12`$, not used. Also cited: a repository of D. Canter, produced by an AI system and not refereed, which claims for every integer value $`t`$ that $`\\Sigma_{a,b}+\\frac1m=t`$ has, for $`a\\gt b/2`$, exactly the solutions $`(a,b,m)=(1,1,1),(2,2,2),(2,3,6)`$, and that every solution with $`b-a+1=R`$ has $`a\\le2R`$; a research note of R. Nayak, prepared with a language model and not refereed, with its Theorem 3.2 on two intersecting intervals with integral total and its Theorem 15.2 on the endpoints of a disjoint family; notes on the Left to Solve page of the formal variant, of the user JohannesDav (1 December 2026: an expansion of $`\\log(p/q)`$ around the integer target, uniform in the target, counting bounds $`O(X^{1/4})`$ and $`O_\\varepsilon(X^\\varepsilon)`$, $`b\\ge2a`$ for large $`a`$, and every prime in $`(b/2,b]`$ dividing the denominator of the unit fraction) and of the user chenran818 (2 December 2026: a sketch on paper for the value $`1`$ with bounded greatest common divisor), and a Lean step of the user xor2k on the Left to Solve page, 5 December 2026, on the primes in $`(b/2,b]`$ for every integer value; two Zenodo notes of A. Henriksson, deriving the finiteness from three unproved assertions and studying a hypothetical infinite family, the first with the example $`\\Sigma_{1,3}+\\frac16=2`$. Our comparisons: at the value $`2`$, Proposition 3 is the case $`a\\gt b/2`$ of Canter's first claim and Corollary 2(b) is the finiteness at each fixed length without the bound $`a\\le2R`$; the fraction $`\\frac{2m+1}{2n-1}`$ of Lim and Steinerberger is our $`p/q`$, the value $`2`$ lies outside their range, and the window of quality up to $`\\frac23`$ takes the place of Legendre's criterion. The value $`1`$ of Theorem 1 and the intersecting case for two intervals are earlier results of the authors. The record of the search of 10 December 2026 covers GitHub repositories, the Left to Solve pages and the texts above.\n\n[Finiteness for a bounded greatest common divisor at the value two](lean/HarmonicIntervalTwo/Main.lean#L73 \"HarmonicIntervalTwo.main\") · [Finiteness at each fixed length](lean/HarmonicIntervalTwo/Extras.lean#L72 \"HarmonicIntervalTwo.fixedLength_finite\") · [The case b < 2a: only a = b = 1](lean/HarmonicIntervalTwo/Extras.lean#L91 \"HarmonicIntervalTwo.top_half\") · [The window of approximation quality for coth 1](lean/HarmonicIntervalTwo/Convergents.lean#L247 \"HarmonicIntervalTwo.exists_den_bound2\")\n\n[Guide](GUIDE.pdf) · [Research note](harmonic-interval-value-two.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 53,
+      "chars": 228,
+      "text": "The default Lake target is `HarmonicIntervalTwo`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Erdős Problem 288",
+      "target": "https://www.erdosproblems.com/288",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "formal-conjectures",
+      "target": "https://github.com/google-deepmind/formal-conjectures",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Finiteness for a bounded greatest common divisor at the value two",
+      "target": "lean/HarmonicIntervalTwo/Main.lean#L73",
+      "kind": "declaration",
+      "line": 49
+    },
+    {
+      "text": "Finiteness at each fixed length",
+      "target": "lean/HarmonicIntervalTwo/Extras.lean#L72",
+      "kind": "declaration",
+      "line": 49
+    },
+    {
+      "text": "The case b < 2a: only a = b = 1",
+      "target": "lean/HarmonicIntervalTwo/Extras.lean#L91",
+      "kind": "declaration",
+      "line": 49
+    },
+    {
+      "text": "The window of approximation quality for coth 1",
+      "target": "lean/HarmonicIntervalTwo/Convergents.lean#L247",
+      "kind": "declaration",
+      "line": 49
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 51
+    },
+    {
+      "text": "Research note",
+      "target": "harmonic-interval-value-two.pdf",
+      "kind": "pdf",
+      "line": 51
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 51
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 51
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Finiteness for a bounded greatest common divisor at the value two",
+      "path": "lean/HarmonicIntervalTwo/Main.lean",
+      "repo_path": "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Main.lean",
+      "line": 73,
+      "symbol": "HarmonicIntervalTwo.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Finiteness at each fixed length",
+      "path": "lean/HarmonicIntervalTwo/Extras.lean",
+      "repo_path": "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Extras.lean",
+      "line": 72,
+      "symbol": "HarmonicIntervalTwo.fixedLength_finite",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The case b < 2a: only a = b = 1",
+      "path": "lean/HarmonicIntervalTwo/Extras.lean",
+      "repo_path": "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Extras.lean",
+      "line": 91,
+      "symbol": "HarmonicIntervalTwo.top_half",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The window of approximation quality for coth 1",
+      "path": "lean/HarmonicIntervalTwo/Convergents.lean",
+      "repo_path": "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Convergents.lean",
+      "line": 247,
+      "symbol": "HarmonicIntervalTwo.exists_den_bound2",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 0,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://github.com/google-deepmind/formal-conjectures",
+        "kind": "url",
+        "line": 3
+      },
+      {
+        "value": "https://www.erdosproblems.com/288",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Erdős and Graham",
+      "kind": "author",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/288"
+    },
+    {
+      "text": "Problem 288",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://www.erdosproblems.com/288"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of the value-two case of a finiteness question of Erdős and Graham: for every $`G`$, only finitely many intervals $`[a,b]`$ of positive integers with $`\\gcd(2a-1,2b+1)\\le G`$ satisfy $`1/a+\\dots+1/b+1/k=2`$ for some integer $`k\\ge1`$.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "Erdős and Graham (1980, p. 34) wrote that they could not even show that $`\\Sigma_{a,b}+\\frac1n`$, with $`\\Sigma_{a,b}=\\sum_{i=0}^{b-a}\\frac1{a+i}`$, is an integer only a finite number of times; this is the case of [Erdős Problem 288](https://www.erdosproblems.com/288) in which one interval has a single element, recorded there as \"still open even if $`|I_2|=1`$\", and its formal version `erdos_288.variants.i2_card_eq_1` in [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) asks that the set of triples $`([a,b],n)`$ with $`\\Sigma_{a,b}+1/n`$ an integer be finite.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature and outside the Lean project: the question of Erdős and Graham; the problem page, with its record \"still open even if $`|I_2|=1`$\"; the formal variant of formal-conjectures; Lemma 1 of Section 2.3 of Lim and Steinerberger, which for every real $`x\\gt 0`$ shows, by Legendre's criterion, that $`e^xn-\\frac{1+e^x}2+\\frac yn=m\\in\\mathbb N`$ forces $`|y|\\ge\\frac18`$ or that $`\\frac{2m+1}{2n-1}`$ is a convergent of $`e^x`$, and which they use for $`x\\lt\\log\\frac{3+\\sqrt{13}}2\\approx1.1947`$; Cohn's short proof of the continued fraction of $`e`$ by integrals of Hermite's type, the method of the integrals $`J_k`$; Fatou's theorem on approximations with $`|\\alpha-\\frac ab|\\lt\\frac1{b^2}`$, as cited by Dujella (Fatou's paper not read); Legendre's criterion in Mathlib, with the constant $`\\frac12`$, not used.",
+      "line": 47,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Also cited: a repository of D. Canter, produced by an AI system and not refereed, which claims for every integer value $`t`$ that $`\\Sigma_{a,b}+\\frac1m=t`$ has, for $`a\\gt b/2`$, exactly the solutions $`(a,b,m)=(1,1,1),(2,2,2),(2,3,6)`$, and that every solution with $`b-a+1=R`$ has $`a\\le2R`$; a research note of R. Nayak, prepared with a language model and not refereed, with its Theorem 3.2 on two intersecting intervals with integral total and its Theorem 15.2 on the endpoints of a disjoint family; notes on the Left to Solve page of the formal variant, of the user JohannesDav (1 December 2026: an expansion of $`\\log(p/q)`$ around the integer target, uniform in the target, counting bounds $`O(X^{1/4})`$ and $`O_\\varepsilon(X^\\varepsilon)`$, $`b\\ge2a`$ for large $`a`$, and every prime in $`(b/2,b]`$ dividing the denominator of the unit fraction) and of the user chenran818 (2 December 2026: a sketch on paper for the value $`1`$ with bounded greatest common divisor), and a Lean step of the user xor2k on the Left to Solve page, 5 December 2026, on the primes in $`(b/2,b]`$ for every integer value; two Zenodo notes of A. Henriksson, deriving the finiteness from three unproved assertions and studying a hypothetical infinite family, the first with the example $`\\Sigma_{1,3}+\\frac16=2`$.",
+      "line": 47,
+      "triggers": [
+        "first",
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Our comparisons: at the value $`2`$, Proposition 3 is the case $`a\\gt b/2`$ of Canter's first claim and Corollary 2(b) is the finiteness at each fixed length without the bound $`a\\le2R`$; the fraction $`\\frac{2m+1}{2n-1}`$ of Lim and Steinerberger is our $`p/q`$, the value $`2`$ lies outside their range, and the window of quality up to $`\\frac23`$ takes the place of Legendre's criterion.",
+      "line": 47,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from the literature and outside the Lean project: the question of Erdős and Graham; the problem page, with its record \"still open even if $`|I_2|=1`$\"; the formal variant of formal-conjectures; Lemma 1 of Section 2.3 of Lim and Steinerberger, which for every real $`x\\gt 0`$ shows, by Legendre's criterion, that $`e^xn-\\frac{1+e^x}2+\\frac yn=m\\in\\mathbb N`$ forces $`|y|\\ge\\frac18`$ or that $`\\frac{2m+1}{2n-1}`$ is a convergent of $`e^x`$, and which they use for $`x\\lt\\log\\frac{3+\\sqrt{13}}2\\approx1.1947`$; Cohn's short proof of the continued fraction of $`e`$ by integrals of Hermite's type, the method of the integrals $`J_k`$; Fatou's theorem on approximations with $`|\\alpha-\\frac ab|\\lt\\frac1{b^2}`$, as cited by Dujella (Fatou's paper not read); Legendre's criterion in Mathlib, with the constant $`\\frac12`$, not used.",
+      "line": 47
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/harmonic-interval-value-two/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/harmonic-interval-value-two/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/harmonic-interval-value-two/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/harmonic-interval-value-two/lean/lakefile.toml",
+        "format": "toml",
+        "package": "HarmonicIntervalTwo",
+        "default_targets": [
+          "HarmonicIntervalTwo"
+        ],
+        "lean_libs": [
+          "HarmonicIntervalTwo"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "HarmonicIntervalTwo"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 9,
+    "lean_lines": 1360,
+    "lean_bytes": 57045,
+    "statement_files": 7,
+    "statement_file_paths": [
+      "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Asymptotic.lean",
+      "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Convergents.lean",
+      "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Extras.lean",
+      "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Lambert.lean",
+      "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Main.lean",
+      "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Sanity.lean",
+      "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Valuation.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 9745,
+    "link_count": 2,
+    "links": [
+      "https://www.erdosproblems.com/288",
+      "https://github.com/google-deepmind/formal-conjectures"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "HarmonicIntervalTwo.main",
+        "description": "Finiteness for a bounded greatest common divisor at the value two",
+        "path": "lean/HarmonicIntervalTwo/Main.lean#L73",
+        "repo_path": "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Main.lean",
+        "line": 73,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicIntervalTwo.fixedLength_finite",
+        "description": "Finiteness at each fixed length",
+        "path": "lean/HarmonicIntervalTwo/Extras.lean#L72",
+        "repo_path": "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Extras.lean",
+        "line": 72,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicIntervalTwo.top_half",
+        "description": "The case b < 2a: only a = b = 1",
+        "path": "lean/HarmonicIntervalTwo/Extras.lean#L91",
+        "repo_path": "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Extras.lean",
+        "line": 91,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "HarmonicIntervalTwo.exists_den_bound2",
+        "description": "The window of approximation quality for coth 1",
+        "path": "lean/HarmonicIntervalTwo/Convergents.lean#L247",
+        "repo_path": "problems/harmonic-interval-value-two/lean/HarmonicIntervalTwo/Convergents.lean",
+        "line": 247,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/harmonic-interval-value-two/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Are there only finitely many intervals $`[a,b]`$ of positive integers with $`\\sum_{m=a}^{b}1/m+1/k=2`$ for some positive integer $`k`$?"
+    ],
+    "open_sources": [
+      "problems/harmonic-interval-value-two/harmonic-interval-value-two.pdf#page=4"
+    ],
+    "question_source": "problems/harmonic-interval-value-two/README.md",
+    "idea_source": "problems/harmonic-interval-value-two/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "harmonic-interval-value-two",
+        "b": "harmonic-interval-value-two-count",
+        "other": "harmonic-interval-value-two-count",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-second-floor",
+        "b": "harmonic-interval-value-two",
+        "other": "harmonic-interval-second-floor",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-region",
+        "b": "harmonic-interval-value-two",
+        "other": "harmonic-interval-region",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-unit-fraction",
+        "b": "harmonic-interval-value-two",
+        "other": "harmonic-interval-unit-fraction",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-comparable",
+        "b": "harmonic-interval-value-two",
+        "other": "harmonic-interval-comparable",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      },
+      {
+        "a": "harmonic-interval-connected",
+        "b": "harmonic-interval-value-two",
+        "other": "harmonic-interval-connected",
+        "reason": "Erdős problem 288 on sums over harmonic intervals",
+        "url": "https://www.erdosproblems.com/288"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

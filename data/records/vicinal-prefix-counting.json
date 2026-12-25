@@ -1,0 +1,385 @@
+{
+  "id": "vicinal-prefix-counting",
+  "title": "Counting maximal vicinal prefixes for token jumping",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "With a partition into $`d`$ vicinal chains, an $`n`$-vertex graph has at most $`d^d(n+1)^{\\lfloor d/2\\rfloor}`$ maximal independent-prefix vectors. Products of half-graphs attain the exponent for every even width within a single token-jumping component.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/vicinal-prefix-counting/",
+  "paths": {
+    "readme": "problems/vicinal-prefix-counting/README.md",
+    "research_pdf": "problems/vicinal-prefix-counting/vicinal-prefix-counting.pdf",
+    "guide_pdf": "problems/vicinal-prefix-counting/GUIDE.pdf",
+    "lean_dir": "problems/vicinal-prefix-counting/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/vicinal-prefix-counting/README.md",
+      "exists": true,
+      "bytes": 3924,
+      "sha256": "1cbed1a8d1e373cec73384589eae5c825f8af45c792028d6ca24d48bd908fd9d",
+      "git_blob_sha": "52c59bcf00f10d16adfd3b3e16767cc00035d5ec"
+    },
+    "research_pdf": {
+      "path": "problems/vicinal-prefix-counting/vicinal-prefix-counting.pdf",
+      "exists": true,
+      "bytes": 219657,
+      "sha256": "2e1ab4fe7822a8b8a1827c58d671c2baabdd1abbc3c358a33dfaa76c8016e497",
+      "git_blob_sha": "f4c6257658bfe72afec71f746534677fb5c81a55"
+    },
+    "guide_pdf": {
+      "path": "problems/vicinal-prefix-counting/GUIDE.pdf",
+      "exists": true,
+      "bytes": 99921,
+      "sha256": "741086d63c719010c665af76c389e0c83509966bd76dbcb2dac31c35e6b7d1fe",
+      "git_blob_sha": "92c78ce693c0933b1664aae7ec3ff24fc4cab0ef"
+    },
+    "lean_dir": {
+      "path": "problems/vicinal-prefix-counting/lean",
+      "exists": true,
+      "entries": 11
+    }
+  },
+  "readme_text": "# Counting maximal vicinal prefixes for token jumping\n\nIsmaili Alaoui asks whether token jumping and token sliding are fixed-parameter tractable in the Dilworth number. This note measures the size of one representation for token jumping and gives matching exponents for even widths. A lower bound on the representation size leaves room for algorithms that avoid enumerating it. [Source paper, §5](https://arxiv.org/abs/2607.10629v2)\n\n## Result\n\nPartition the vertices of an $`n`$-vertex graph into $`d`$ vicinal chains, ordered so that $`u`$ preceding $`v`$ implies $`N(u)\\subseteq N[v]`$. A prefix vector records how many initial vertices to take from each chain. Among vectors whose union is independent, the number maximal in coordinatewise order is at most\n\n```math\nd^d(n+1)^{\\lfloor d/2\\rfloor}.\n```\n\nFor $`r\\ge1`$ and $`L\\ge2`$, a graph of Dilworth number $`d=2r`$ on $`n=2rL`$ vertices has exactly $`(L+1)^r`$ maximal vectors. Each selects $`k=rL`$ vertices, and all belong to one token-jumping component. Thus the exponent of $`n`$ is attained for even $`d`$, even within a single reachable component.\n\n## Why the exponent is half the number of chains\n\n- **Encode a maximal vector by tight inequalities.** For chain $`i`$, let $`u_i`$ be its longest independent prefix. For $`i\\ne j`$, let $`f_{ij}(t)`$ be the longest independent prefix in chain $`i`$ compatible with the first $`t`$ vertices of chain $`j`$. A feasible vector satisfies $`a_i\\le u_i`$ and $`a_i\\le f_{ij}(a_j)`$. At maximality every coordinate has at least one tight bound, since otherwise that coordinate could be increased by one.\n- **Count the free coordinates.** Choose one tight witness for each index $`i`$ and record an arrow to its witness chain, using a loop for $`a_i=u_i`$. A loop fixes its coordinate. On every longer directed cycle, one seed coordinate determines the remaining coordinates by evaluating the equations against the arrows. The attached trees are determined the same way. There are at most $`\\lfloor d/2\\rfloor`$ disjoint nontrivial cycles, at most $`d^d`$ arrow maps, and at most $`n+1`$ choices per seed.\n- **Realize the exponent in a single component.** Take $`r`$ disjoint half-graphs with $`L`$ vertices on each side. Each maximal pair of prefixes has lengths $`(s_i,L-s_i)`$ for an independently chosen $`0\\le s_i\\le L`$. The eligible vector graph is the Cartesian product of $`r`$ paths, since neighboring vectors transfer one terminal vertex in one component. The first vertices of the $`2r`$ sides are pairwise incomparable, giving the claimed Dilworth number.\n\nThe reachability reduction first moves tokens toward the start of their own chains. Inside a fixed maximal prefix the independent $`k`$-subsets are connected by exchanges. Two such families touch by an exchange when their maximal prefixes share $`k-1`$ vertices, and overlap when they share at least $`k`$. These facts explain both the component criterion and its restriction to token jumping. On an edgeless two-vertex chain the two singleton states have identical occupancy and cannot be joined by a slide.\n\n## Formal verification\n\nLean verifies the tight-witness encoding, the upper bound, and the exact width, count and connectivity of the extremal family. It also verifies normalization to prefixes and the independent-box crossing criterion. The written proof of Proposition 1 composes those ingredients to characterize endpoint reachability.\n\n[Upper bound on maximal prefix vectors](lean/VicinalCapacity/Model.lean#L179) · [Attainment at even width](lean/VicinalCapacity/Exponent.lean#L31)\n\n[Guide](GUIDE.pdf) · [Research note](vicinal-prefix-counting.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `VicinalCapacity`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3919,
+  "readme_lines": 38,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Counting maximal vicinal prefixes for token jumping",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Why the exponent is half the number of chains",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 31
+    }
+  ],
+  "sections": {
+    "Counting maximal vicinal prefixes for token jumping": {
+      "level": 1,
+      "line": 1,
+      "chars": 3863,
+      "text": "Ismaili Alaoui asks whether token jumping and token sliding are fixed-parameter tractable in the Dilworth number. This note measures the size of one representation for token jumping and gives matching exponents for even widths. A lower bound on the representation size leaves room for algorithms that avoid enumerating it. [Source paper, §5](https://arxiv.org/abs/2607.10629v2)\n\n## Result\n\nPartition the vertices of an $`n`$-vertex graph into $`d`$ vicinal chains, ordered so that $`u`$ preceding $`v`$ implies $`N(u)\\subseteq N[v]`$. A prefix vector records how many initial vertices to take from each chain. Among vectors whose union is independent, the number maximal in coordinatewise order is at most\n\n```math\nd^d(n+1)^{\\lfloor d/2\\rfloor}.\n```\n\nFor $`r\\ge1`$ and $`L\\ge2`$, a graph of Dilworth number $`d=2r`$ on $`n=2rL`$ vertices has exactly $`(L+1)^r`$ maximal vectors. Each selects $`k=rL`$ vertices, and all belong to one token-jumping component. Thus the exponent of $`n`$ is attained for even $`d`$, even within a single reachable component.\n\n## Why the exponent is half the number of chains\n\n- **Encode a maximal vector by tight inequalities.** For chain $`i`$, let $`u_i`$ be its longest independent prefix. For $`i\\ne j`$, let $`f_{ij}(t)`$ be the longest independent prefix in chain $`i`$ compatible with the first $`t`$ vertices of chain $`j`$. A feasible vector satisfies $`a_i\\le u_i`$ and $`a_i\\le f_{ij}(a_j)`$. At maximality every coordinate has at least one tight bound, since otherwise that coordinate could be increased by one.\n- **Count the free coordinates.** Choose one tight witness for each index $`i`$ and record an arrow to its witness chain, using a loop for $`a_i=u_i`$. A loop fixes its coordinate. On every longer directed cycle, one seed coordinate determines the remaining coordinates by evaluating the equations against the arrows. The attached trees are determined the same way. There are at most $`\\lfloor d/2\\rfloor`$ disjoint nontrivial cycles, at most $`d^d`$ arrow maps, and at most $`n+1`$ choices per seed.\n- **Realize the exponent in a single component.** Take $`r`$ disjoint half-graphs with $`L`$ vertices on each side. Each maximal pair of prefixes has lengths $`(s_i,L-s_i)`$ for an independently chosen $`0\\le s_i\\le L`$. The eligible vector graph is the Cartesian product of $`r`$ paths, since neighboring vectors transfer one terminal vertex in one component. The first vertices of the $`2r`$ sides are pairwise incomparable, giving the claimed Dilworth number.\n\nThe reachability reduction first moves tokens toward the start of their own chains. Inside a fixed maximal prefix the independent $`k`$-subsets are connected by exchanges. Two such families touch by an exchange when their maximal prefixes share $`k-1`$ vertices, and overlap when they share at least $`k`$. These facts explain both the component criterion and its restriction to token jumping. On an edgeless two-vertex chain the two singleton states have identical occupancy and cannot be joined by a slide.\n\n## Formal verification\n\nLean verifies the tight-witness encoding, the upper bound, and the exact width, count and connectivity of the extremal family. It also verifies normalization to prefixes and the independent-box crossing criterion. The written proof of Proposition 1 composes those ingredients to characterize endpoint reachability.\n\n[Upper bound on maximal prefix vectors](lean/VicinalCapacity/Model.lean#L179) · [Attainment at even width](lean/VicinalCapacity/Exponent.lean#L31)\n\n[Guide](GUIDE.pdf) · [Research note](vicinal-prefix-counting.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `VicinalCapacity`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 664,
+      "text": "Partition the vertices of an $`n`$-vertex graph into $`d`$ vicinal chains, ordered so that $`u`$ preceding $`v`$ implies $`N(u)\\subseteq N[v]`$. A prefix vector records how many initial vertices to take from each chain. Among vectors whose union is independent, the number maximal in coordinatewise order is at most\n\n```math\nd^d(n+1)^{\\lfloor d/2\\rfloor}.\n```\n\nFor $`r\\ge1`$ and $`L\\ge2`$, a graph of Dilworth number $`d=2r`$ on $`n=2rL`$ vertices has exactly $`(L+1)^r`$ maximal vectors. Each selects $`k=rL`$ vertices, and all belong to one token-jumping component. Thus the exponent of $`n`$ is attained for even $`d`$, even within a single reachable component."
+    },
+    "Why the exponent is half the number of chains": {
+      "level": 2,
+      "line": 15,
+      "chars": 1921,
+      "text": "- **Encode a maximal vector by tight inequalities.** For chain $`i`$, let $`u_i`$ be its longest independent prefix. For $`i\\ne j`$, let $`f_{ij}(t)`$ be the longest independent prefix in chain $`i`$ compatible with the first $`t`$ vertices of chain $`j`$. A feasible vector satisfies $`a_i\\le u_i`$ and $`a_i\\le f_{ij}(a_j)`$. At maximality every coordinate has at least one tight bound, since otherwise that coordinate could be increased by one.\n- **Count the free coordinates.** Choose one tight witness for each index $`i`$ and record an arrow to its witness chain, using a loop for $`a_i=u_i`$. A loop fixes its coordinate. On every longer directed cycle, one seed coordinate determines the remaining coordinates by evaluating the equations against the arrows. The attached trees are determined the same way. There are at most $`\\lfloor d/2\\rfloor`$ disjoint nontrivial cycles, at most $`d^d`$ arrow maps, and at most $`n+1`$ choices per seed.\n- **Realize the exponent in a single component.** Take $`r`$ disjoint half-graphs with $`L`$ vertices on each side. Each maximal pair of prefixes has lengths $`(s_i,L-s_i)`$ for an independently chosen $`0\\le s_i\\le L`$. The eligible vector graph is the Cartesian product of $`r`$ paths, since neighboring vectors transfer one terminal vertex in one component. The first vertices of the $`2r`$ sides are pairwise incomparable, giving the claimed Dilworth number.\n\nThe reachability reduction first moves tokens toward the start of their own chains. Inside a fixed maximal prefix the independent $`k`$-subsets are connected by exchanges. Two such families touch by an exchange when their maximal prefixes share $`k-1`$ vertices, and overlap when they share at least $`k`$. These facts explain both the component criterion and its restriction to token jumping. On an edgeless two-vertex chain the two singleton states have identical occupancy and cannot be joined by a slide."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 23,
+      "chars": 593,
+      "text": "Lean verifies the tight-witness encoding, the upper bound, and the exact width, count and connectivity of the extremal family. It also verifies normalization to prefixes and the independent-box crossing criterion. The written proof of Proposition 1 composes those ingredients to characterize endpoint reachability.\n\n[Upper bound on maximal prefix vectors](lean/VicinalCapacity/Model.lean#L179) · [Attainment at even width](lean/VicinalCapacity/Exponent.lean#L31)\n\n[Guide](GUIDE.pdf) · [Research note](vicinal-prefix-counting.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 31,
+      "chars": 205,
+      "text": "The default Lake target is `VicinalCapacity`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §5",
+      "target": "https://arxiv.org/abs/2607.10629v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Upper bound on maximal prefix vectors",
+      "target": "lean/VicinalCapacity/Model.lean#L179",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Attainment at even width",
+      "target": "lean/VicinalCapacity/Exponent.lean#L31",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Research note",
+      "target": "vicinal-prefix-counting.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 29
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 29
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Upper bound on maximal prefix vectors",
+      "path": "lean/VicinalCapacity/Model.lean",
+      "repo_path": "problems/vicinal-prefix-counting/lean/VicinalCapacity/Model.lean",
+      "line": 179,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Attainment at even width",
+      "path": "lean/VicinalCapacity/Exponent.lean",
+      "repo_path": "problems/vicinal-prefix-counting/lean/VicinalCapacity/Exponent.lean",
+      "line": 31,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2607.10629v2",
+        "base": "2607.10629",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2607.10629v2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "For $`i\\ne j`$, let $`f_{ij}(t)`$ be the longest independent prefix in chain $`i`$ compatible with the first $`t`$ vertices of chain $`j`$.",
+      "line": 17,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The first vertices of the $`2r`$ sides are pairwise incomparable, giving the claimed Dilworth number.",
+      "line": 19,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The reachability reduction first moves tokens toward the start of their own chains.",
+      "line": 21,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/vicinal-prefix-counting/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/vicinal-prefix-counting/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/vicinal-prefix-counting/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/vicinal-prefix-counting/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TokenReconfigurationDistances",
+        "default_targets": [
+          "VicinalCapacity"
+        ],
+        "lean_libs": [
+          "VicinalCapacity"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "VicinalCapacity"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 7,
+    "lean_lines": 1144,
+    "lean_bytes": 49239,
+    "statement_files": 6,
+    "statement_file_paths": [
+      "problems/vicinal-prefix-counting/lean/VicinalCapacity/Cover.lean",
+      "problems/vicinal-prefix-counting/lean/VicinalCapacity/Exponent.lean",
+      "problems/vicinal-prefix-counting/lean/VicinalCapacity/HalfGraphs.lean",
+      "problems/vicinal-prefix-counting/lean/VicinalCapacity/Model.lean",
+      "problems/vicinal-prefix-counting/lean/VicinalCapacity/Normalization.lean",
+      "problems/vicinal-prefix-counting/lean/VicinalCapacity/Witnesses.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3851,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2607.10629v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "VicinalCapacity.capacity_count_upper",
+        "description": "Upper bound on maximal prefix vectors",
+        "path": "lean/VicinalCapacity/Model.lean#L179",
+        "repo_path": "problems/vicinal-prefix-counting/lean/VicinalCapacity/Model.lean",
+        "line": 179,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "VicinalCapacity.half_exponent_attained",
+        "description": "Attainment at even width",
+        "path": "lean/VicinalCapacity/Exponent.lean#L31",
+        "repo_path": "problems/vicinal-prefix-counting/lean/VicinalCapacity/Exponent.lean",
+        "line": 31,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/vicinal-prefix-counting/lean\nlake build",
+    "open_questions": [
+      "Are token jumping and token sliding fixed-parameter tractable in the Dilworth number?"
+    ],
+    "open_sources": [
+      "problems/vicinal-prefix-counting/vicinal-prefix-counting.pdf#page=2"
+    ],
+    "question_source": "problems/vicinal-prefix-counting/README.md",
+    "idea_source": "problems/vicinal-prefix-counting/README.md#why-the-exponent-is-half-the-number-of-chains",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "token-sliding-distances",
+        "b": "vicinal-prefix-counting",
+        "other": "token-sliding-distances",
+        "reason": "Ismaili Alaoui’s questions on token jumping and sliding",
+        "url": "https://arxiv.org/abs/2607.10629"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

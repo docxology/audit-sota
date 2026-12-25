@@ -1,0 +1,1397 @@
+{
+  "chunk": "chunk-12",
+  "audited_at": "2026-12-24",
+  "methods_applied": [
+    "critical_review.claim_evidence_audit",
+    "critical_review.citation_integrity_review",
+    "critical_review.reproducibility_assessment",
+    "critical_review.logical_coherence_review",
+    "osint_integrity.claim_provenance_verification",
+    "research_methods.evidence_grading",
+    "research_methods.analytic_confidence_assessment"
+  ],
+  "records": [
+    {
+      "id": "oja-subspace-tracking",
+      "title": "Tracking a moving dominant subspace by Oja’s flow",
+      "field": "Control, realization and filtering",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "info",
+      "confidence": "medium",
+      "one_line": "Lean theorem matches README on uniform tracking; summary faithful; minor metadata gaps (uniqueness note-only, duplicated source link); all static checks clean.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "README has no '## Result' heading (one of CI-08's 26 editorial-condensation cases); catalogue summary faithfully condenses README.md:5-14 and 26 and papers.result (global graph bound, decaying transient, O(epsilon) exact-alignment angle bound). Site paper text is the same README-derived result."
+      },
+      "claims": [
+        {
+          "claim": "Oja's flow tracks the leading r-dimensional subspace uniformly on [t0,infinity) under explicit gap, frame-motion and initialization bounds, with the displayed exponential graph bound.",
+          "evidence_offered": "Lean theorem OjaSubspaceTracking.uniform_tracking_of_moving_dominant_subspace at lean/OjaSubspaceTracking/UniformTracking.lean:106; README.md:5-14,28; proof sketch README.md:18-22; PDF",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration is a theorem (line 106) whose hypotheses mirror README.md:5 (epsilon,g,k,b,R, mu>0, b<mu R, bounded frame/inverse/derivative, graph bound ||Z0||<=R) and whose conclusion includes the exponential bound; no sorry/admit/axiom. Kernel re-check not performed in this audit; CI evidence is ancestor-reused."
+        },
+        {
+          "claim": "With exact initial alignment the largest principal-angle sine is bounded by kappa*b/mu = O(epsilon) for fixed frame data.",
+          "evidence_offered": "Lean theorem conclusion directedPlaneSine <= sSup(frameConditionNumber)*||Z t|| (UniformTracking.lean:106 baseline); README.md:14,26; papers.result",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "The linked theorem already returns the exact-alignment-compatible norm bound and divides by kappa; the exact-alignment statement in README.md:26 is an immediate specialization (inference from the displayed bound), not a separate declaration."
+        },
+        {
+          "claim": "Lean verifies global existence and the tracking estimate; the note supplies the uniqueness argument and nonnormal examples.",
+          "evidence_offered": "README.md:14,26 formal-scope split; Lean existence theorem and chart-assembly lemmas (e.g. linear_flow_unique in Persistence.lean:48)",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "The scope split is honest: linked theorem asserts existence of U,Z satisfying the ODE and graph bounds. A Lean uniqueness lemma exists for linear flows (Persistence.lean:48) but no declaration for uniqueness of the Oja IVP was found, matching the note-only attribution."
+        }
+      ],
+      "lean": {
+        "declaration_links": 1,
+        "links_checked": 1,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "README link to UniformTracking.lean#L106 resolves to theorem uniform_tracking_of_moving_dominant_subspace (line 106, theorem kind, no body sorry). 33 statement files, 35 Lean files/4244 lines. Forbidden tokens all 0 (sorry/admit/axiom/native_decide/opaque/unsafe). Static scan shows only benign options: set_option 6 (3 maxHeartbeats raises, 3 backward.isDefEq.respectTransparency false) and decide 7 (kernel decide, not native_decide). CI: ancestor-reused — built at run 7 (7ee92fc, group 3), inputs identical at fa9259a; run 15 at pinned HEAD cancelled. README does disclose note-only uniqueness/examples, but dataset outside_lean_notes is empty (extraction gap)."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Single unique scholarly source, arXiv:2607.29034v1, linked both inline at README.md:3 and as 'Source paper' (duplicate_link flag is benign). Attribution to K. Ohki's frame-tracking theorem (constant eigenframe Gram matrix, section 3) is not independently verified: citation_verification left resolution 'not attempted'. No cited-not-read mentions."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README.md:32-36 gives `cd lean && lake build` (no cache-get step). One lakefile, default target OjaSubspaceTracking, Mathlib rev v4.33.1. Coverage record: built at run 7 (7ee92fc, group 3), identical inputs reused at fa9259a; HEAD run cancelled, so no direct pinned build evidence. No independent kernel re-check in this audit."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "Extracted trigger hits ('first exit', 'first to sqrt') are incidental, not priority language. README.md:3 frames the contribution against Ohki's constant-Gram theorem and names/links the source; no 'new', 'open question' or priority claim."
+      },
+      "findings": [
+        {
+          "finding": "Linked Lean declaration resolves to theorem uniform_tracking_of_moving_dominant_subspace at line 106 with hypotheses matching README.md:5-12; no forbidden tokens or axiom-like declarations; static hits are benign options.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/UniformTracking.lean:106",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Catalogue summary is a faithful condensation of the README and papers.result (README lacks a '## Result' section); uniqueness and nonnormal examples are explicitly assigned to the note, not the Lean project.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/oja-subspace-tracking/README.md:14",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "External source arXiv:2607.29034v1 is linked twice (inline and Source paper) and was not resolved or compared in the dataset; attribution to Ohki remains externally unverified.",
+          "severity": "info",
+          "confidence": "medium",
+          "evidence_ref": "problems/oja-subspace-tracking/README.md:3",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "CI evidence is ancestor-reused (run 7 at 7ee92fc, group 3); the run at pinned HEAD fa9259a was cancelled, and no independent kernel re-check was run in this audit.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:124",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Single linked theorem statement matches README precisely, with 33 statement files and no forbidden tokens.",
+        "Scope split between Lean (existence/tracking) and note (uniqueness/examples) is explicit in README.",
+        "Build instructions, Guide, research PDF, Lean README and pinned toolchain/Mathlib are all present."
+      ],
+      "gaps": [
+        "Dataset outside_lean_notes is empty despite README.md:14,26 disclosing note-only uniqueness/examples.",
+        "External source content was not resolved/checked; duplicate source link is cosmetic.",
+        "No direct CI success at pinned HEAD (run 15 cancelled; ancestor reuse relied upon)."
+      ],
+      "next_check": "Run `lake build` on UniformTracking.lean with the pinned toolchain and check whether any declaration covers uniqueness of the Oja initial-value problem; separately resolve arXiv:2607.29034v1 to verify the Ohki attribution."
+    },
+    {
+      "id": "order-convexity-of-exact-masses",
+      "title": "Order convexity of exact atomic masses in a two-site moment problem",
+      "field": "Moment problems and real algebraic geometry",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "info",
+      "confidence": "medium",
+      "one_line": "Lean spectral criterion matches README classification; executable decision formalized; summary faithful; only external attribution unresolved; static checks clean.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "README has no '## Result' heading (CI-08 editorial condensation); summary matches README.md:9,15-17,21 and papers.result: for indefinite Hermitian H and T>0, order convexity holds iff c is outside (T*lambda_min, T*lambda_max), with interior rank-one-increment witnesses and finite-site decision procedures."
+      },
+      "claims": [
+        {
+          "claim": "For indefinite Hermitian H and T>0, the two-site feasible mass set is order convex iff c lies outside the open spectral interval (T*lambda_min(H), T*lambda_max(H)); semidefinite H is always order convex.",
+          "evidence_offered": "Lean theorem OrderConvexMasses.twoSite_spectral_orderConvex_iff at lean/OrderConvexMasses/Spectral.lean:125; semidefinite boundary theorems in Boundary.lean:44,126; README.md:9,23",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Spectral.lean:125-131 states `OrderConvex (TwoSite H T c) ↔ c ∉ Set.Ioo (T*minEigenvalue) (T*maxEigenvalue)` under IsHermitian, ¬PosSemidef, ¬(-H).PosSemidef, 0<T, exactly matching README.md:9. Semidefinite cases are covered by Boundary.lean theorems (names align; not individually kernel-checked)."
+        },
+        {
+          "claim": "For every interior datum the proof constructs positive definite feasible endpoints A,B and an infeasible rank-one increment A+uu* <= B; the smallest example is H=diag(1,-1), T=2, c=0 and attains minimality.",
+          "evidence_offered": "Lean theorem twoSite_spectral_positive_rank_one at Spectral.lean:187 with the endpoint/increment existential; Example.lean:78,147 minimal_example_failure/minimal examples; MeasuredMinimality.lean:21-99; README.md:15-17,21",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Theorem lines 187-192 assert existence of A,B∈TwoSite, A,B PosDef, u≠0, A+outer u ≤ B, A+outer u ∉ TwoSite; Example.lean:147 asserts ¬OrderConvex (TwoSite signedTest 2 0), matching README.md:17. Minimality file exists; statement not line-by-line verified."
+        },
+        {
+          "claim": "The project gives an executable decision for finite-site rational and real-algebraic inputs and verifies the general rank-one increment criterion.",
+          "evidence_offered": "Lean ExactDecision.lean:89,125 decideOrderConvex_correct / exists_algebraic_orderConvex_decision; Decision.lean:103 failureFormula_holds; RankOne.lean:65 orderConvex_iff_rankOneClosed; README.md:21",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Executable decision and correctness theorem names align with README.md:21; no forbidden tokens. Specialist correctness not independently checked beyond static statement presence."
+        },
+        {
+          "claim": "Mädler and Schmüdgen asked Question 6.15 of Linear Algebra and its Applications 702 about order convexity.",
+          "evidence_offered": "Citation link to arXiv:2311.10179 at README.md:3; journal reference given in text only",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "info",
+          "note": "External source not retrieved and citation_verification resolution was 'not attempted'; question number/attribution cannot be confirmed from the audit materials."
+        }
+      ],
+      "lean": {
+        "declaration_links": 1,
+        "links_checked": 1,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "README link resolves to theorem twoSite_spectral_orderConvex_iff at Spectral.lean:125 (theorem kind, no body sorry). 74 statement files; 77 Lean files/10389 lines across 6 Lake libs under one root. Forbidden tokens all 0. Static scan: constant_any 14 matches prose in comments (e.g. 'constants, +, * and -' in RealAlgebraicQE/Syntax.lean:14), not `constant` declarations; decide 15 is kernel decide; maxHeartbeats 2; no native_decide. CI: ancestor-reused (run 7, 7ee92fc, group 5); HEAD run cancelled. No outside-Lean proof dependency asserted or found."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One unique external work: arXiv:2311.10179, linked at README.md:3 (plus inline arxiv id counts as two link entries). Journal citation (Linear Algebra Appl. 702, Question 6.15) is given in text but no DOI; Mädler/Schmüdgen attribution not independently verified because resolution was not attempted. No cited-not-read mentions."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README.md:27-31 gives `cd lean && lake build` (no cache-get step). One lakefile with 6 libraries/targets; Mathlib pinned to 0df444a360ea. Seven statement/libs include real-algebraic QE implementation. CI coverage: built at run 7 (7ee92fc, group 5), identical inputs reused at fa9259a; HEAD run cancelled. No independent kernel re-check."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "Only extracted trigger is incidental 'first site' in README.md:3. No priority/novelty claim; the question is attributed to Mädler–Schmüdgen with a source link."
+      },
+      "findings": [
+        {
+          "finding": "Linked Lean theorem twoSite_spectral_orderConvex_iff at Spectral.lean:125 matches the README classification, with supporting rank-one and minimality theorems and no forbidden tokens; static 'constant' hits are only prose.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/order-convexity-of-exact-masses/lean/OrderConvexMasses/Spectral.lean:125",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Catalogue summary faithfully condenses README.md:9,17,21 and papers.result; the claim of executable decision procedures is backed by ExactDecision.lean:89,125 correctness theorems.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/order-convexity-of-exact-masses/README.md:21",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "research_methods.evidence_grading",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Attribution to Mädler–Schmüdgen (Question 6.15) relies on arXiv:2311.10179 whose existence/content was not resolved; journal metadata has no DOI link.",
+          "severity": "info",
+          "confidence": "medium",
+          "evidence_ref": "problems/order-convexity-of-exact-masses/README.md:3",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "CI evidence is ancestor-reused from run 7 (7ee92fc, group 5); the pinned-HEAD run was cancelled and no kernel re-check was independently run.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:124",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Main classification, witness, minimality and executable decision all have matching Lean statement files with no forbidden tokens.",
+        "README/paper result, summary and scope are consistent; scope (two sites, one local test, trace budget) is stated explicitly.",
+        "Pinned toolchain and Mathlib, Guide and research PDF present with build instructions."
+      ],
+      "gaps": [
+        "External source was not resolved/comparison not attempted; journal citation lacks DOI.",
+        "No direct CI success at pinned HEAD; ancestor reuse relies on run 7.",
+        "Specialist kernel correctness and real-algebraic decision implementation were not independently verified."
+      ],
+      "next_check": "Resolve arXiv:2311.10179 / Linear Algebra Appl. 702 to confirm Mädler–Schmüdgen Question 6.15 wording, then run `lake build` on OrderConvexMasses with the pinned toolchain."
+    },
+    {
+      "id": "orthonormal-bases-dimensions",
+      "title": "Dimensions of unions of orthonormal bases with extremal spark",
+      "field": "Optimal recovery, approximation and numerical linear algebra",
+      "date": "2026-12-11",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Formal theorem and four declarations match README; priority claim properly scoped; named prior results lack citation links in README.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README.md:9-13 (Theorem (a),(b)) and papers.result: all sufficiently large n admit d real ONB with coherence 1/((d-1)m) and spark dm; equality forces μ=1/((d-1)m) and n≥((d-1)m)^2. It omits the explicit 'n0 exists without a formula' caveat, which is in README.md:13."
+      },
+      "claims": [
+        {
+          "claim": "For every d≥2 and m≥1, all sufficiently large real dimensions n carry a union of d orthonormal bases with coherence 1/((d-1)m) and extremal spark dm; equality forces that coherence and n≥((d-1)m)^2.",
+          "evidence_offered": "Lean theorem BasesDim.main at lean/BasesDim/Main.lean:310, with existential theorem exists_good (Good.lean:148), attains_of_good (Main.lean:69), sq_le_of_attains (Main.lean:283); Statement.lean:49-53; README.md:9-13,29",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Statement.lean:49-53 matches README Theorem (a),(b) verbatim in content (Attains uses μ*z=1+1/(d-1)); all four linked declarations resolve to theorem lines with no body sorry. n0 is existential, matching README.md:13."
+        },
+        {
+          "claim": "Problem 1 of Zhang and Ge asks for which n,d a union of d orthonormal bases attains the spark bound; this note settles all sufficiently large dimensions.",
+          "evidence_offered": "Quotation and link [Source paper, Problem 1](arXiv:2401.15571) at README.md:3; Lean theorem as above",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Priority is explicitly qualified to sufficiently large dimensions; residual finite range (d-1)^2 ≤ n < n0 is stated as next question in README.md:3 and papers.open. The quoted source text was not independently retrieved (resolution not attempted)."
+        },
+        {
+          "claim": "The bound n≥4 is attained for d=2^r+1, derived from cited earlier constructions of (n,d)=(q^{2t},q+1) with t=1.",
+          "evidence_offered": "README.md:23 assertion referring to unnamed 'cited earlier constructions' and the note; literature remark is outside Lean (README.md:27)",
+          "evidence_type": "none",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "No citation link or reference for the earlier constructions is supplied in the record (external_citations lists only arXiv:2401.15571). The claim is plausible background but untraceable from the README; the note/PDF was not read in this audit."
+        },
+        {
+          "claim": "Lean proves both parts of the theorem, the flat-base construction and dimension bound; outside Lean is the literature remark.",
+          "evidence_offered": "README.md:27 formal-verification note; declaration links README.md:29; Lean files",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:27 explicitly labels the literature remark as outside Lean; matches declaration set (4 links) and scope. The literature remark names Gribonval–Nielsen, earlier (q^{2t},q+1) cases and Yang–Zhang–Wen–Feng without links (see citation finding)."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All four README declaration links resolve to theorem declarations: BasesDim.main Main.lean:310 (matches Statement), exists_good Good.lean:148, attains_of_good Main.lean:69, sq_le_of_attains Main.lean:283. 11 statement files; 13 Lean files/1719 lines. Forbidden tokens all 0. Static scan: set_option 12 (autoImplicit false in 12 files), decide 1 (kernel decide); benign. CI: ancestor-reused (run 7, 7ee92fc, group 2); HEAD run cancelled. Outside Lean literature remark explicitly disclosed at README.md:27."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Gribonval and Nielsen bound named at README.md:7,21 with no link",
+          "'cited earlier constructions of (q^{2t},q+1)' at README.md:23 has no reference",
+          "Yang, Zhang, Wen and Feng named at README.md:27 with no link"
+        ],
+        "notes": "One unique scholarly link (arXiv:2401.15571) for Zhang–Ge Problem 1; resolution not attempted. Several named prior results are unattributed by pointer, so the literature remark cannot be traced from the record alone."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README.md:35-41 gives `cd lean`, `lake exe cache get`, `lake build`. One lakefile, target BasesDim, Mathlib pinned. Coverage: built at run 7 (7ee92fc, group 2), inputs unchanged at fa9259a; HEAD run cancelled. No independent kernel re-check."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle the case of all sufficiently large dimensions in Problem 1 of Zhang and Ge. (README.md:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Scope qualifier 'all sufficiently large dimensions' is precise, the residual finitely many dimensions are posed as the next question (README.md:3), and the source question is named and linked (arXiv:2401.15571). No priority over other groups is claimed beyond answering Problem 1."
+      },
+      "findings": [
+        {
+          "finding": "Four README declaration links resolve to theorem declarations with no body sorry; Statement.lean:49-53 matches Theorem (a),(b) and summary; no forbidden tokens; static flags are benign autoImplicit/decide.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/orthonormal-bases-dimensions/lean/BasesDim/Main.lean:310",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Priority claim ('settles all sufficiently large dimensions') is properly scoped, names the source question, and leaves the finite residual range open; no overclaim.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/orthonormal-bases-dimensions/README.md:3",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Named prior results (Gribonval–Nielsen bound, earlier (q^{2t},q+1) constructions, Yang–Zhang–Wen–Feng) have no citation links, so the outside-Lean literature remark cannot be traced from the record.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/orthonormal-bases-dimensions/README.md:23",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Coverage is ancestor-reused from run 7 (7ee92fc, group 2), not direct at pinned HEAD (run 15 cancelled); no kernel re-check was performed here.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:124",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Four linked theorem declarations exactly cover the stated theorem and its main construction/necessity steps.",
+        "README explicitly distinguishes proved content from the outside-Lean literature remark and states the residual open question.",
+        "Build instructions include `lake exe cache get`; pinned toolchain/Mathlib and both PDFs present."
+      ],
+      "gaps": [
+        "Unlinked named prior results in the literature remark (Gribonval–Nielsen, earlier constructions, Yang et al.).",
+        "External source arXiv:2401.15571 not resolved/compared; no direct CI at pinned HEAD.",
+        "Summary omits the caveat that n0 has no explicit formula (present in README.md:13)."
+      ],
+      "next_check": "Resolve arXiv:2401.15571 and verify the Problem 1 quote; add/recover citation links for the named prior results, then run the pinned `lake build` for BasesDim."
+    },
+    {
+      "id": "orthonormal-bases-sharpness",
+      "title": "When the spark bound for unions of orthonormal bases is sharp",
+      "field": "Optimal recovery, approximation and numerical linear algebra",
+      "date": "2026-12-04",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Theorem formalized and linked; summary compresses block-vector count; 'later report' quote unlinked; Stage.step flag is checker artifact.",
+      "summary_accuracy": {
+        "verdict": "partial",
+        "notes": "Main theorem in summary matches README.md:9-11 and papers.result exactly (iff 1/((L-1)μ) is a positive integer, over R and C). Construction clause compresses README.md:16-18: the proof places Lm block vectors s_{l,j} (m per basis, total Lm), not 'm prescribed vectors', and README says 'a shortest dependence' where summary says 'every shortest dependence'."
+      },
+      "claims": [
+        {
+          "claim": "For L≥3 and real μ, there are a dimension N and a union of L orthonormal bases over R (and separately over C) with coherence μ and spark (1+1/(L-1))/μ iff μ=1/((L-1)m) for a positive integer m.",
+          "evidence_offered": "Lean theorem BasesSharp.main at lean/BasesSharp/Main.lean:305; Statement.lean:46-49; README.md:9-11,26",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Statement.lean:46-49 asserts the iff over R and C for all L≥3 and real μ; theorem main is at line 305 with no body sorry. Matches README Theorem exactly."
+        },
+        {
+          "claim": "A sum-of-squares argument forces a shortest dependence at equality to take the same number m of columns from each basis, and successive reflections (stage step multiplying small inner products by at most 81) place the block vectors into flat finite-field bases.",
+          "evidence_offered": "Lean theorems BasesSharp.blocks_inequality Necessity.lean:59, exists_of_attains Necessity.lean:105, Stage.step Main.lean:29; README.md:15-18,26",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Necessity.lean:105 returns z=L*m and μ=1/((L-1)m) from equality; Stage.step at Main.lean:29 proves one reflection stage with ε -> 81*ε, matching README.md:18. All four declaration links resolve (the readme_links 'mismatch' for Stage.step is a short-name checker artifact; full name BasesSharp.Stage.step matches)."
+        },
+        {
+          "claim": "The note answers Gribonval and Nielsen's question of when the spark bound is sharp, 'exactly as they posed it, in the reading for which numbers of bases and which coherences, the dimension being free'; other pairs were not found in a search of 24 November 2026.",
+          "evidence_offered": "README.md:3 with links to HAL Gribonval–Nielsen Lemma 3 and arXiv:2109.07782 (Shen et al.); Lean theorem main",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Interpretive reading is explicitly stated, source bound is linked, and a search date qualifies the negative literature remark. The quoted phrase 'it is not known in general when the estimate is sharp' is attributed only to 'a later report' with no link, so provenance is incomplete."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All four links resolve: BasesSharp.main Main.lean:305, exists_of_attains Necessity.lean:105, blocks_inequality Necessity.lean:59, Stage.step Main.lean:29. Stage.step is a dotted theorem name whose full name BasesSharp.Stage.step matches the README title; the readme_links mismatch entry reflects comparing short names ('step' vs 'Stage.step'), not a broken/misnamed link. 9 statement files; 11 Lean files/1335 lines. Forbidden tokens all 0. Static scan: set_option 10 (autoImplicit false), decide 1 (kernel decide); benign. CI: ancestor-reused (run 7, 7ee92fc, group 4); HEAD run cancelled. Outside Lean: reading of source sentence and literature remark disclosed at README.md:24."
+      },
+      "citations": {
+        "count_external": 3,
+        "kinds": ["arxiv", "url"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Unnamed 'later report' quote at README.md:3 has no citation link",
+          "Shen et al. scope is described slightly differently here (μ=2^{-rt}, prescribed real dimensions) than in orthonormal-bases-spark (dimension (L-1)^2)"
+        ],
+        "notes": "Two unique scholarly sources: Gribonval–Nielsen bound at HAL (hal.science/inria-00071943) and Shen–Yu–Shen–Li arXiv:2109.07782. Neither was resolved (resolution not attempted), and the HAL link has no DOI/arXiv id. The later-report quote cannot be traced as cited."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README.md:32-37 gives `cd lean`, `lake exe cache get`, `lake build`. One lakefile, target BasesSharp, Mathlib pinned. Coverage: built at run 7 (7ee92fc, group 4), identical inputs reused at fa9259a; HEAD run cancelled. No independent kernel re-check. README notes the dimension is not controlled (very large construction)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "For three or more bases we answer the question of Gribonval and Nielsen of when their spark bound is sharp, exactly as they posed it, in the reading \"for which numbers of bases and which coherences, the dimension being free\". (README.md:3)",
+          "The other pairs (L, μ) were not found in a search of 24 November 2026. (README.md:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Interpretive reading and search date are explicit; source bound and prior result linked; open question (least dimension / which dictionaries) listed. 'Exactly as they posed it' is partly interpretive and depends on the unlinked later-report quote, but the reading is disclosed."
+      },
+      "findings": [
+        {
+          "finding": "Four linked declarations resolve to theorem statements matching README; Statement.lean:46-49 matches the iff over R and C for L≥3; no forbidden tokens. The Stage.step readme_links mismatch is a dotted-name short-comparison artifact, not a mislink.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/orthonormal-bases-sharpness/lean/BasesSharp/Main.lean:305",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Catalogue summary is mostly faithful but compresses the construction inaccurately: 'm prescribed vectors' should be Lm block vectors (m per basis) and 'every shortest dependence' is stated as 'a shortest dependence' in README.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/orthonormal-bases-sharpness/README.md:16",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review"
+          ]
+        },
+        {
+          "finding": "The quoted claim that sharpness for three or more bases 'is not known in general' is attributed to an unidentified 'later report' with no link; Shen et al. prior scope also differs slightly from the spark record's description.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/orthonormal-bases-sharpness/README.md:3",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "CI is ancestor-reused from run 7 (7ee92fc, group 4); pinned-HEAD run cancelled; no independent kernel re-check performed.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:124",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "The iff theorem, sum-of-squares necessity and reflection stage all have matching Lean declarations with no forbidden tokens.",
+        "Priority framing discloses the interpretive reading and search date; source and prior work are linked (HAL, arXiv).",
+        "Dimension-free scope caveat and open residual question are stated."
+      ],
+      "gaps": [
+        "Summary wording imprecision (m vs Lm vectors; every vs a shortest dependence).",
+        "Later-report quote lacks a citation; HAL source lacks DOI/arXiv and links were not resolved.",
+        "No direct CI at pinned HEAD; no independent kernel verification."
+      ],
+      "next_check": "Identify and link the 'later report' containing the sharpness quote (and resolve the HAL record), correct summary wording to Lm vectors, then run pinned `lake build` for BasesSharp."
+    },
+    {
+      "id": "orthonormal-bases-spark",
+      "title": "Unions of orthonormal bases with extremal spark",
+      "field": "Optimal recovery, approximation and numerical linear algebra",
+      "date": "2026-12-11",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "All three theorem parts formalized; priority hedged with search date; literature remark outside Lean not captured in dataset; Zhang–Ge mention unlinked.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README.md:7-14 and papers.result: MZ≥1+1/(L-1); equality MZ=1+1/(L-1) for all L≥3 over R and C; dimension (L-1)^2 for prime-power L-1 over C and power-of-two L-1 over R; construction via characters and regular-simplex reflections. It omits the open question on smallest dimension for other L, which is in papers.open."
+      },
+      "claims": [
+        {
+          "claim": "For every L≥3, over R and C, some union of L orthonormal bases has spark L and coherence 1/(L-1), attaining MZ=1+1/(L-1); in dimension (L-1)^2 when L-1 is a prime power over C, and a power of two over R.",
+          "evidence_offered": "Lean theorem BasesSpark.main at lean/BasesSpark/Main.lean:295, bound le_coherence_mul_spark Extras.lean:86, extremal_complex_primePow Field.lean:232, exists_real Main.lean:172; Statement.lean:51-54; README.md:7-14,29",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Statement.lean:51-54 has exactly the three conjuncts (all L over R/C; prime power over C; power of two over R); links resolve to theorem declarations with no body sorry. No forbidden tokens."
+        },
+        {
+          "claim": "The construction uses additive characters of a rootless binary quadratic form (giving q bases plus standard basis with M=1/q, Z=q+1) and reflections onto regular-simplex vertices for every L.",
+          "evidence_offered": "README.md:18-21 proof sketch; Lean theorem exist_real Main.lean:172 (existence of L bases with inner products ±1/(L-1) and sum zero); Field.lean:232; PDF",
+          "evidence_type": "proof-sketch",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README construction matches the stated Lean construction theorems; exact inner-product statements in exists_real Main.lean:172-175 checked. Full proof not re-verified."
+        },
+        {
+          "claim": "This answers Gribonval and Nielsen's open question 'exactly as they posed it'; other values of L were not found in a search of 24 November 2026.",
+          "evidence_offered": "README.md:3 with HAL Lemma 3 and p. 8 link and arXiv:2109.07782 (Shen et al.) link; Lean theorem main",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Source bound and prior result are linked and quoted; search date qualifies the negative claim; residual least-dimension question is stated in papers.open/openSources (PDF p. 3). External content not resolved."
+        },
+        {
+          "claim": "Lean proves all three parts, the bound and dimension bound; the literature remark is not part of the Lean project and cites earlier real cases, Zhang–Ge Problem 1 and Gribonval–Nielsen sharpness.",
+          "evidence_offered": "README.md:27 formal-verification note; Lean files",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "README.md:27 explicitly says the literature remark is not part of the Lean project, satisfying outside-Lean disclosure, though dataset outside_lean_notes is empty. The Zhang–Ge mention has no link in this README (arXiv 2401.15571 is not listed in external_citations here)."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Four links resolve: BasesSpark.main Main.lean:295, le_coherence_mul_spark Extras.lean:86, extremal_complex_primePow Field.lean:232, exists_real Main.lean:172; all theorem declarations with no body sorry. 6 statement files; 8 Lean files/1156 lines. Forbidden tokens all 0. Static scan: set_option 7 (autoImplicit false), decide 1 (kernel decide); benign. CI: ancestor-reused (run 7, 7ee92fc, group 5); HEAD run cancelled. Outside-Lean literature remark disclosed in README.md:27 but not captured in dataset outside_lean_notes."
+      },
+      "citations": {
+        "count_external": 3,
+        "kinds": ["arxiv", "url"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Zhang and Ge Problem 1 named at README.md:27 without link",
+          "Shen et al. prior result described as dimension (L-1)^2 here, versus μ=2^{-rt} in prescribed real dimensions in orthonormal-bases-sharpness"
+        ],
+        "notes": "Two unique scholarly sources: HAL hal.science/inria-00071943 (Gribonval–Nielsen bound and quoted open question, Lemma 3/p. 8) and arXiv:2109.07782 (Shen–Yu–Shen–Li). Resolution not attempted; HAL record has no DOI/arXiv. Zhang–Ge mentioned in the Lean-external literature remark without pointer."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README.md:35-41 gives `cd lean`, `lake exe cache get`, `lake build`. One lakefile, target BasesSpark, Mathlib pinned. Coverage: built at run 7 (7ee92fc, group 5), identical inputs reused at fa9259a; HEAD run cancelled. No independent kernel re-check."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "For every number L≥3 of bases we answer the question of Gribonval and Nielsen exactly as they posed it: there are unions of L orthonormal bases whose coherence M and spark Z satisfy MZ=1+1/(L-1), over the reals and over the complex numbers, so the value of their bound is attained and not only approached. (README.md:3)",
+          "We did not find the other values of L in a search of 24 November 2026. (README.md:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Source, quote and search date are present and linked; 'exactly as they posed it' is supported by direct quotation of the open question; residual least-dimension question is recorded. No overclaim beyond the source attribution, which was not externally resolved."
+      },
+      "findings": [
+        {
+          "finding": "Four linked declarations resolve to theorems matching Statement.lean:51-54 (three-part theorem) and the Gribonval–Nielsen bound; no sorry/admit/axiom/native_decide; static flags benign.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/orthonormal-bases-spark/lean/BasesSpark/Main.lean:295",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Priority framing is hedged: direct source quote linked, search date given, residual smallest-dimension question recorded; summary matches README/papers.result.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/orthonormal-bases-spark/README.md:3",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "README.md:27 says the literature remark is outside Lean, yet dataset outside_lean_notes is empty; the remark names Zhang–Ge Problem 1 without a link and describes Shen et al. slightly differently from orthonormal-bases-sharpness.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/orthonormal-bases-spark/README.md:27",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "CI is ancestor-reused from run 7 (7ee92fc, group 5); pinned-HEAD run cancelled; no kernel re-check performed here.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:124",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "All three theorem parts, the bound and the construction have matching Lean declarations with no forbidden tokens.",
+        "Priority claim is anchored to a linked quote and search date; open residual question recorded.",
+        "README clearly labels the literature remark as outside the Lean project."
+      ],
+      "gaps": [
+        "Dataset outside_lean_notes fails to capture the README.md:27 outside-Lean literature remark.",
+        "Zhang–Ge mention unlinked; cross-record description of Shen et al. prior scope differs from sharpness.",
+        "External sources not resolved; no direct CI at pinned HEAD."
+      ],
+      "next_check": "Resolve HAL inria-00071943 and arXiv:2109.07782 to reconcile prior-result scope with the sharpness record; capture the outside-Lean remark in dataset metadata; run pinned `lake build` for BasesSpark."
+    },
+    {
+      "id": "pair-mortality-rational-parameters",
+      "title": "Rational parameters for mortality of a pair of matrices",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-23",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Fifteen declarations match README Parts I–II; finiteness and bounds formalized; CI run-level evidence weak at HEAD; question source only in Lean comments.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README.md:3,27-54 and papers.result: for fixed rational 2x2 H with four nonzero entries, the mortal set of ρ (for pair A_ρ,B_H) is finite; p-adic/real invariants plus denominator bound yield explicit bounds (b | N(H), |a| < b θ(H)), producing a finite candidate list. README.md:54 explicitly leaves membership decision open, and the summary does not claim decidability."
+      },
+      "claims": [
+        {
+          "claim": "Part I, Theorem 1: for invertible H, mortality of {A_ρ,B_H} is equivalent to existence of m≥0 and j_1,...,j_m≥1 with (H D(1-ρ^{j_1}) H ... D(1-ρ^{j_m}) H)_{11}=0; witnesses with h11=0 or j≥1 give mortality even without invertibility; a common p-adic trap excludes mortality.",
+          "evidence_offered": "Lean theorem PairMortalityOrbit.main at lean/PairMortalityOrbit/PairMortalityOrbit/Main.lean:28; mortal_of_witness Main.lean:17; mortal_pair_iff Transfer.lean:110; mortal_iff_member Orbit.lean:54; mortal_of_orbit/orbit_of_mortal Orbit.lean:74,145; not_mortal_of_trap Trap.lean:133; Statement.lean:79-86; README.md:27-33,66-76",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Statement.lean:79-86 matches README.md:27-33 conjunct by conjunct; all linked declarations resolve to theorem lines with no body sorry."
+        },
+        {
+          "claim": "Part II, Theorem 1 and Corollary 2: assuming all entries of H are nonzero, two strict p-adic inequalities and |ρ|≥archBound(H) exclude mortality, so only finitely many rational ρ are mortal; every mortal ρ=a/b has b | N(H) and |a| < b θ(H).",
+          "evidence_offered": "Lean theorem PairMortalityFinite.main at Main.lean:14; not_mortal_of_padic Padic.lean:68; not_mortal_of_large Arch.lean:69; finite_mortal Finite.lean:81; den_dvd Finite.lean:51; not_mortal_of_invariant Invariant.lean:34; Statement.lean:50-59; README.md:35-54,77-82",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Statement.lean:50-59 has the p-adic exclusions, archimedean exclusion and finiteness; denBound (Finite.lean:26-27) is exactly the product of numerator magnitudes N(H) of README.md:49-50, and archBound (Statement.lean:45-46) equals θ(H). finiteness proof includes rank-one H (hH only nonzero entries)."
+        },
+        {
+          "claim": "The bounds produce a finite list of candidate ρ; deciding membership of that finite list remains a separate open problem.",
+          "evidence_offered": "README.md:54; papers.open (GUIDE.pdf p. 11); finite_mortal Finite.lean:81 constructs finite candidate superset via Finset.Icc",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "README.md:54 explicitly separates finite-list production from membership decision, matching open question; finite_mortal proves finiteness (existential finite set), and the proof displays a concrete box/divisor candidate set. No overclaim of decidability."
+        },
+        {
+          "claim": "The orbit reduction uses Cassaigne–Halava–Harju–Nicolas Lemma 6 and the valuation-invariant technique appears for a fixed family in Quartz–Shevchenko–De Sterck–Liu Section 5.1.",
+          "evidence_offered": "Links to arXiv:1404.0644v3 and arXiv:2611.06562v1 at README.md:11; attribution asserted as prior technique",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "info",
+          "note": "Both sources are linked with specific lemma/section locators; external resolution was not attempted, so attribution content could not be compared. Statement.lean notes the pair-reduction is a check of Lemma 6 (lines 38-40)."
+        }
+      ],
+      "lean": {
+        "declaration_links": 15,
+        "links_checked": 15,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All 15 README table links resolve to theorems at the referenced lines across PairMortalityOrbit, PairMortalityThree and PairMortalityFinite (verified each declaration line; no body sorry). 16 statement files; 23 Lean files/1941 lines; 2 Lake roots (PairMortalityOrbit, PairMortalityFinite), 3 libraries/targets. Forbidden tokens all 0. Static scan: set_option 21 (autoImplicit false), no decide/maxHeartbeats; benign. CI: no run-level success at fa9259a (run 15 cancelled); PairMortalityFinite group 5 job concluded success inside that cancelled run; PairMortalityOrbit reused identical inputs from run 10 (e7d8a14, old path pair-mortality-orbit-padic-trap)."
+      },
+      "citations": {
+        "count_external": 4,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Two unique arXiv sources, each appearing inline and as a link: arXiv:1404.0644v3 (Cassaigne–Halava–Harju–Nicolas, Lemma 6) and arXiv:2611.06562v1 (Quartz–Shevchenko–De Sterck–Liu, Section 5.1). Resolution not attempted. The motivating mortality problem (Bournez–Branicky, Problem 14 in the 1999 Blondel–Sontag–Vidyasagar–Willems volume) is cited only in Lean Statement comments (PairMortalityOrbit/Statement.lean:6-9 and Finite/Statement.lean:6-9), not in README.md."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 2,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence",
+        "notes": "README.md:86-93 gives separate builds: `cd lean/PairMortalityOrbit && lake exe cache get && lake build`, then `cd lean/PairMortalityFinite && lake exe cache get && lake build`. Two Lake roots, 3 libraries. Coverage: run 15 at fa9259a cancelled after group 1 timeout; PairMortalityFinite group 5 job succeeded (12 direct builds), PairMortalityOrbit matched a verified ancestor (run 10, e7d8a14). No run-level green at HEAD and no independent kernel re-check."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "README.md:5-11 'Our contribution' lists results and credits prior ingredients (Lemma 6; Section 5.1); no priority/first/open claim. Lean comments say 'The statement is ours: no source states it' (PairMortalityOrbit/Statement.lean:40, PairMortalityFinite/Statement.lean:31) — a novelty assertion not repeated in README/catalogue and not independently checked."
+      },
+      "findings": [
+        {
+          "finding": "All 15 README-declared Lean links resolve to theorems matching the Part I/Part II statements, including orbit equivalence, p-adic trap, finite_mortal finiteness and explicit den_dvd/archimedean bounds; no forbidden tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/pair-mortality-rational-parameters/lean/PairMortalityOrbit/PairMortalityOrbit/Main.lean:28",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "README.md:54 and the open question honestly separate producing the finite candidate list from deciding membership; denBound/archBound definitions match N(H)/θ(H) in README.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/pair-mortality-rational-parameters/README.md:54",
+          "method_ids": [
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "CI evidence at pinned HEAD is only run-level cancelled: PairMortalityFinite succeeded in job group 5 of cancelled run 15, while PairMortalityOrbit is reused from run 10; no single green run covers the record at fa9259a.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:136",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Motivating mortality problem source (Bournez–Branicky 1999 Problem 14) appears only in Lean Statement comments, not in README; prior-technique links were not resolved and the 'statement is ours' novelty line is Lean-comment-only.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/pair-mortality-rational-parameters/lean/PairMortalityOrbit/PairMortalityOrbit/Statement.lean:6",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.evidence_grading"
+          ]
+        }
+      ],
+      "strengths": [
+        "Largest declaration table in the chunk: 15 links all resolve to theorem declarations covering every numbered statement in README.",
+        "Explicit formulas N(H) and θ(H) in README match Lean definitions denBound and archBound.",
+        "Extensive scope/formal-scope disclosure (README.md:64, table lines 66-82; separate build commands)."
+      ],
+      "gaps": [
+        "No run-level CI success at pinned HEAD; PairMortalityFinite built only in a cancelled run and PairMortalityOrbit relies on ancestor reuse.",
+        "Question provenance (Bournez–Branicky) not in README; only in Lean comments; novelty statement only in Lean comments.",
+        "External citations not resolved; no independent kernel re-check."
+      ],
+      "next_check": "Run the two pinned `lake build` commands in PairMortalityOrbit and PairMortalityFinite and record a green run, then add the Bournez–Branicky Problem 14 source to README and resolve the two arXiv links."
+    },
+    {
+      "id": "partition-polytope-diameter",
+      "title": "The diameter of partition polytopes: coefficient 4/3 up to an arbitrarily small excess",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-11",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Theorems 1–2 formalized with matching statements; priority hedged; two unreviewed texts unnamed and several sources cited not read.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README.md:3,9-13 and papers.result: for every ε>0, diameter ≤ (4/3+ε)κ1+c(ε), plus pairwise bound with Δ in place of κ1; gives asymptotic coefficient 4/3 toward Conjecture 1.3. README.md:13 notes equivalence of the two sentences and the exact-4/3 question remains open."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: for every ε>0 there is c such that every partition polytope has diameter at most (4/3+ε)κ1+c. Theorem 2: pairwise distance ≤ (4/3+ε)Δ(p,p')+c for same-shape partitions; the statements are equivalent and constants depend only on ε.",
+          "evidence_offered": "Lean theorem PartitionPolytope.main_diameter at lean/PartitionDiameter/Diameter.lean:55; main_asymptotic Full.lean:67; main_heavy_explicit Heavy.lean:34; exists_within_bounded Bounded.lean:153; Statement.lean defs; README.md:9-13,29",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "main_diameter at Diameter.lean:55 has type StatementDiameter (∀ε>0, ∃c:ℕ, all extreme-point pairs joined by a walk of length ≤ (4/3+ε)κ1+c, using univ.sup κ as κ1). main_asymptotic corresponds to Theorem 2. All four declaration links resolve to theorems with no body sorry."
+        },
+        {
+          "claim": "Conjecture 1.3 of Borgwardt, Dvořák, Frederickson, Nix and Yoo asks for diameter ≤ ceil(4κ1/3)+c; the note proves a precise form (coefficient 4/3 with arbitrarily small excess) and leaves exact 4/3 open.",
+          "evidence_offered": "Quotation and link to arXiv:2507.12748v2 at README.md:3; Lean theorems; papers.open",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "The scope-ownership phrase 'a precise form, stated by us' and the open question are explicit; source quote is provided. External source resolution not attempted, so quote/attribution not independently confirmed."
+        },
+        {
+          "claim": "Consequences include 12dist ≤ 17κ1+c and, for ε>0, diameter ≤ (4/3+ε)κ1 once κ1 is large enough; the lower bound ceil(4κ1/3) from source Lemma 3.3 rules out any coefficient below 4/3.",
+          "evidence_offered": "README.md:3,13,27; README.md:27 says comparisons and consequences from cited lower bounds are argued in the note; Lean scope says two corollaries proved",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Exact-4/3 lower bound relies on source Lemma 3.3 which is not formalized (cited from source); README.md:27 does not label this as outside Lean and dataset outside_lean_notes is empty. The 12/17 corollary is asserted as proved in Lean scope (line 27) but no dedicated declaration link was checked."
+        },
+        {
+          "claim": "Attribution and prior bounds (Borgwardt 2013; Balinski–Russakoff Birkhoff diameter; Klee–Witzgall edges; Borgwardt–Viss bound; two unreviewed texts) are cited, not read, as reported in the source; attribution of steps is the authors' reading.",
+          "evidence_offered": "README.md:3,27 explicit 'cited, not read' disclosures; no links for these sources",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Transparency about secondary reliance is good, but two unreviewed texts are unnamed (no author/title/link), and the other sources have no links/DOIs; provenance cannot be traced beyond the source paper."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Four links resolve: main_diameter Diameter.lean:55, main_asymptotic Full.lean:67, main_heavy_explicit Heavy.lean:34 (explicit constants bound), exists_within_bounded Bounded.lean:153; theorem declarations with no body sorry. 24 statement files; 27 Lean files/5802 lines. Forbidden tokens all 0. Static scan: set_option 57 (autoImplicit false plus linter.unusedFintypeInType/unusedDecidableInType disables), decide 51 (kernel decide), no maxHeartbeats; benign. CI: ancestor-reused (run 7, 7ee92fc, group 4); HEAD run cancelled. Cited bounds/consequences are not formalized; README.md:27 says argued in note but doesn't use standard 'Outside Lean' label; dataset outside_lean_notes empty."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 2,
+        "attribution_flags": [
+          "Two unreviewed texts unnamed in README.md:27",
+          "Borgwardt (2013), Balinski–Russakoff and Klee–Witzgall cited not read as reported in source (README.md:3,27), no links",
+          "Borgwardt–Viss bound named without link (README.md:27)"
+        ],
+        "notes": "One unique scholarly link, arXiv:2507.12748v2 (source paper); resolution not attempted. Two explicit cited-not-read mentions in README (concise_claims citations at README.md:3,27). Secondary reliance is disclosed but provenance of the unreviewed texts cannot be resolved."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README.md:35-41 gives `cd lean`, `lake exe cache get`, `lake build`. One lakefile, target PartitionDiameter, Mathlib pinned. Coverage: built at run 7 (7ee92fc, group 4), identical inputs reused at fa9259a; HEAD run cancelled. No independent kernel re-check."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of the conjecture of Borgwardt, Dvořák, Frederickson, Nix and Yoo on the diameter of partition polytopes, with the coefficient 4/3 up to an arbitrarily small excess (README.md:3)",
+          "The conjecture itself, the coefficient exactly 4/3 with an absolute constant, is the next question. (README.md:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Authors explicitly say 'precise form, stated by us' rather than claiming the conjecture; exact-4/3 remains open and named; source is linked; lower-bound context cited-not-read is disclosed."
+      },
+      "findings": [
+        {
+          "finding": "Theorem 1 and 2 declarations (main_diameter Diameter.lean:55, main_asymptotic Full.lean:67) match README statements; intermediate heavy/bounded theorems resolve; no forbidden tokens; static flags are benign linter/autoImplicit options and kernel decide.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/partition-polytope-diameter/lean/PartitionDiameter/Diameter.lean:55",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Priority claim is carefully qualified ('precise form, stated by us') and leaves exact 4/3 as the open question; summary matches README/papers.result.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/partition-polytope-diameter/README.md:3",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Secondary reliance is disclosed but incomplete: two 'unreviewed texts' are unnamed and Borgwardt 2013 / Balinski–Russakoff / Klee–Witzgall / Borgwardt–Viss are cited without links; lower-bound consequence (Lemma 3.3) and note-argued comparisons are not formalized and not labelled outside Lean.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/partition-polytope-diameter/README.md:27",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "CI evidence is ancestor-reused from run 7 (7ee92fc, group 4); pinned-HEAD run cancelled; no independent kernel re-check.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:124",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Main and intermediate theorems have linked Lean declarations with explicit constants; Statement genuinely self-contained (no cited bounds as axioms).",
+        "Complexity/constant dependence (ε only) and equivalence of Theorem 1 and 2 are stated clearly; exact-4/3 open question surfaced.",
+        "README explicitly discloses 'cited, not read' secondary sources and attributes proof-step reading."
+      ],
+      "gaps": [
+        "Two unreviewed texts unnamed; other cited bounds lack links/DOIs and some are cited not read.",
+        "Lower-bound/non-sharpness consequence rests on unformalized source Lemma 3.3 and is not labeled outside Lean or captured in dataset.",
+        "No direct CI at pinned HEAD; no independent kernel check; source arXiv not resolved."
+      ],
+      "next_check": "Identify the two unreviewed texts and link/verify source Lemma 3.3 and the cited lower bounds; mark note-only comparisons in the outside-Lean field; run pinned `lake build` for PartitionDiameter."
+    },
+    {
+      "id": "partition-polytope-distances",
+      "title": "Distances between partitions whose difference graph has no opposite arcs",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-11",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Theorems 1–3 formalized and linked; scope honestly limited to pairs; secondary citations disclosed but unnamed texts and note-only lower-bound argument.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README.md:7-25 and papers.result: Theorem 1 bound ceil(4Δ/3) ≤ ceil(4κ1/3) for no-opposite-arcs pairs; Theorem 2 gives ceil(4R/3)+ceil(3h/2) and in particular ceil(4κ1/3)+ceil(3h/2); h defined via largest pairing of opposite arcs. Summary uses the weaker 'in particular' κ1 form and omits R, which is accurate."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: if the clustering difference graph has no two opposite arcs, the distance between same-shape partitions is at most ceil(4Δ/3), in particular at most ceil(4κ1/3); Theorem 2: all pairs have distance ≤ ceil(4R/3)+ceil(3h/2) ≤ ceil(4κ1/3)+ceil(3h/2).",
+          "evidence_offered": "Lean theorems PartitionPolytope.main at lean/PartitionPolytope/Main.lean:116; main_outDegree Main.lean:108; main_rest Extras.lean:209; Statement.lean:74-83; README.md:9-19,42",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Statement.lean:76-78 encodes 3*w.length ≤ 4*maxSize p + 2 (equivalent to ceil(4κ1/3)); StatementOutDegree analogous. main_rest Extras.lean:209 states ≤ (4*maxRest+2)/3 + (3*maxTwoCycles+1)/2, matching Theorem 2; all declarations resolve to theorems with no body sorry."
+        },
+        {
+          "claim": "Theorem 3: if three layers for p have distinct representatives, the distance of p and pπ3π2π1 is at most 4 (cycles of length two allowed); proof peels layers via Hall's theorem and merges linked layers.",
+          "evidence_offered": "Lean theorem reach_of_representatives at Layers.lean:247; README.md:21-23,29-34; PDF",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Layers.lean:247-249: for three balanced pairwise-disjoint layers with an SDR, Reach p 4 (π2π1π0); README Theorem 3 matches up to permutation order/product convention. Proof outline matches the theorem names."
+        },
+        {
+          "claim": "The six-item example shows the bound ceil(4κ1/3) is attained at κ1=1; sharpness for κ1≥2 is a further question.",
+          "evidence_offered": "README.md:36; README.md:40 says Lean proves the example on six items (no declaration link for the example)",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Example argument (two disjoint 3-cycles, distance exactly 2) is given fully in README; the formalization is claimed in scope but not separately linked in the record's declaration links, so the claim is not independently pinned to a declaration here."
+        },
+        {
+          "claim": "Known bounds (source Theorem 1.1/Lemmas 3.3,3.4; Borgwardt–Viss; two unreviewed texts; Borgwardt κ1+κ2; Balinski–Russakoff; Klee–Witzgall) are cited, not read as reported in source; c=0 impossible for the conjecture is argued in the note from Lemma 3.4.",
+          "evidence_offered": "README.md:3,29,40 explicit citations and cited-not-read disclosures; no links for these secondary works",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Secondary reliance is explicitly disclosed and the edge description (Klee–Witzgall) is proved here in full; however unnamed unreviewed texts and note-only c=0 argument depending on source Lemma 3.4 reduce traceability and are not labelled outside Lean."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Four links resolve: main Main.lean:116, main_outDegree Main.lean:108, main_rest Extras.lean:209, reach_of_representatives Layers.lean:247; all theorem declarations with no body sorry. 11 statement files; 13 Lean files/2550 lines. Forbidden tokens all 0. Static scan: set_option 26 (autoImplicit false plus linter disables), decide 39 (kernel decide); benign. CI: ancestor-reused (run 7, 7ee92fc, group 3); HEAD run cancelled. README.md:40 discloses known bounds cited and note-argued c=0 impossibility, but does not use standard 'Outside Lean' label; dataset outside_lean_notes empty."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 2,
+        "attribution_flags": [
+          "Two unreviewed texts unnamed in README.md:40",
+          "Klee–Witzgall, Balinski–Russakoff, Borgwardt and Borgwardt–Viss named without links; some cited not read",
+          "Source Lemmas 3.3/3.4 and Theorem 1.1 cited rather than read directly"
+        ],
+        "notes": "One unique scholarly link: arXiv:2507.12748v2 (source paper); resolution not attempted. Two cited-not-read mentions (README.md:29,40). Klee–Witzgall edge description is proved here in full; other cited bounds remain external and partly unnamed."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README.md:48-54 gives `cd lean`, `lake exe cache get`, `lake build`. One lakefile, target PartitionPolytope, Mathlib pinned. Coverage: built at run 7 (7ee92fc, group 3), identical inputs reused at fa9259a; HEAD run cancelled. No independent kernel re-check."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle the case of pairs of vertices whose clustering difference graph has no two opposite arcs, with the constant c=0, of the conjecture of Borgwardt, Dvořák, Frederickson, Nix and Yoo on partition polytopes (README.md:3)",
+          "The class of pairs is our choice and is not singled out in the source; the bounds concern distances of pairs, not the diameter of a polytope, and the conjecture itself is the next question. (README.md:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Very careful scope ownership: explicitly says the pair class is the authors' choice, not in source, and the conjecture/diameter remains open; README.md:25 repeats that Theorem 1 says nothing about diameter. Source named and linked; no overclaim."
+      },
+      "findings": [
+        {
+          "finding": "Theorems 1–3 map to theorem declarations main_outDegree/main (Main.lean:108,116), main_rest (Extras.lean:209) and reach_of_representatives (Layers.lean:247); statement bounds match README, no forbidden tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/partition-polytope-distances/lean/PartitionPolytope/Main.lean:116",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Scope framing is unusually honest: README states the pair class is the authors' choice and Theorem 1 says nothing about the diameter; summary matches README/papers.result.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/partition-polytope-distances/README.md:25",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Secondary citations are disclosed but partly untraceable: two unreviewed texts unnamed, several bounds cited not read without links, and the c=0 impossibility argument depends on unformalized source Lemma 3.4 (note-only, not labelled outside Lean).",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/partition-polytope-distances/README.md:40",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "CI evidence is ancestor-reused from run 7 (7ee92fc, group 3); pinned-HEAD run cancelled; no kernel re-check performed here.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:124",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "All three theorem statements have linked Lean declarations; main_rest formalizes the R and h refinement.",
+        "Explicit scope ownership and warning that pairwise bounds do not bound diameter; exact conjecture left open.",
+        "README gives self-contained proof outline and admits which parts rest on cited source lemmas."
+      ],
+      "gaps": [
+        "Unnamed unreviewed texts and multiple cited-not-read bounds without links.",
+        "c=0 impossibility for the conjecture is note-argued from source Lemma 3.4, not formalized/flagged outside Lean.",
+        "Six-item example not separately declaration-linked; no direct CI at pinned HEAD; source not resolved."
+      ],
+      "next_check": "Identify/link the two unreviewed texts and source Lemmas 3.3/3.4, add a declaration link for the six-item example, and run pinned `lake build` for PartitionPolytope."
+    },
+    {
+      "id": "passive-projection-products",
+      "title": "A continuous path of passive projections with divergent products",
+      "field": "Operator theory, evolution equations and quantum dynamics",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "info",
+      "confidence": "medium",
+      "one_line": "Lean proves continuous passive path, product limits and no strong limit; summary faithful; earlier comparison unlinked; static checks clean.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "README has no '## Result' heading (CI-08 editorial condensation); summary matches README.md:5-7 and papers.result: norm-continuous passive rank-one projections in C² with angle θ(t)=t^{1/4}cos(π/t), both refinement limits near u1 and 0 above any base partition, refuting Dahya's Problem 7.5 for identity evolution."
+      },
+      "claims": [
+        {
+          "claim": "The constructed angle path gives norm-continuous rank-one projections, passive for identity evolution, and for any partition the chronological product sends u0 to u1 times the product of cosines of successive angle increments.",
+          "evidence_offered": "Lean theorems continuous_projection, projection_rank, projection_orthogonal/projection_passive, monitoring_apply_unitVector in Projections.lean; README.md:5-7,11,20; PDF",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Projections.lean contains the named theorems; theorem lines not all individually numbered here, but file inspected and names/statements align. Continuous path, rank 1 and passivity proof (projection t ∘ id ∘ projection t = projection t) present."
+        },
+        {
+          "claim": "Every base partition has refinements making the output arbitrarily close to u1 and refinements making it arbitrarily close to 0, so strong convergence of the net fails.",
+          "evidence_offered": "Lean theorems monitoring_near_both, no_limit_on_initial_vector, no_strong_limit at Projections.lean:160; README.md:7,13-16,22",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "no_strong_limit at Projections.lean:160-164 proves no strong limit operator exists; monitoring_near_both produces refinements above any base p approaching 0 and u1. Matches README.md:7,16."
+        },
+        {
+          "claim": "Imposing PQ=Q for all pairs collapses the products for identity evolution; the guide distinguishes passivity from Dahya's absorption condition and the note compares with Matolcsi–Shvidkoy.",
+          "evidence_offered": "Lean theorems rightProduct_absorb/rightProduct_collapse Compression.lean:148,156; measurement_condition_fails Projections.lean; README.md:20; Guide",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Collapse theorem is formalized (Compression.lean:156 rightProduct_collapse); measurement_condition_fails shows projection 1 ∘ projection 0 ≠ projection 0. The note/guide comparisons (self-similarity, Matolcsi–Shvidkoy) are commentary outside Lean, disclosed only as 'the note checks/compares' (README.md:20) without an explicit outside-Lean label."
+        },
+        {
+          "claim": "The counterexample refutes Dahya's Problem 7.5 on monitoring convergence for identity evolution on C².",
+          "evidence_offered": "Citation link arXiv:2501.16314v6 at README.md:3; Lean no_strong_limit theorem",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "info",
+          "note": "Dahya's exact Problem 7.5 wording was not retrieved (resolution not attempted); the README quotes the setting (self-similar systems of partitions, passive monitoring, section 7.4). No cited-not-read mention."
+        }
+      ],
+      "lean": {
+        "declaration_links": 1,
+        "links_checked": 1,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "README link resolves to theorem no_strong_limit at Projections.lean:160 (theorem kind). 5 statement files; 6 Lean files/862 lines. Forbidden tokens all 0. Static scan per_project entry is null because the project contains none of the scanned tokens (no set_option/decide/autoImplicit/maxHeartbeats) — not a missing project. CI: ancestor-reused (run 7, 7ee92fc, group 2); HEAD run cancelled. README.md:20 assigns self-similarity check/comparison to note/guide (outside Lean), but dataset outside_lean_notes empty."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Matolcsi and Shvidkoy named at README.md:20 without link"
+        ],
+        "notes": "One unique scholarly source, arXiv:2501.16314v6, linked inline and as Source paper (duplicate_link benign). Resolution not attempted. Earlier infinite-dimensional example by Matolcsi and Shvidkoy is mentioned without a pointer. No cited-not-read mentions."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README.md:28-30 gives `cd lean && lake build` (no cache-get). One lakefile, target PassiveProjectionProducts, Mathlib rev v4.33.1. Coverage: built at run 7 (7ee92fc, group 2), identical inputs reused at fa9259a; HEAD run cancelled. No independent kernel re-check."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "The directed set of finite partitions, ordered by refinement, admits a counterexample already for identity evolution on C². (README.md:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Framed as a counterexample to named Dahya Problem 7.5 (linked), with explicit restricted scope (identity evolution, C²); no first/priority adjective and no search claim. The note distinguishes passivity from the absorption condition."
+      },
+      "findings": [
+        {
+          "finding": "Linked Lean theorem no_strong_limit at Projections.lean:160 and supporting theorems formalize continuous passive rank-one projections, both refinement limits and failure of strong convergence; no forbidden tokens; no static option flags.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/passive-projection-products/lean/PassiveProjectionProducts/Projections.lean:160",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Summary matches README (no '## Result' section; editorial condensation) and papers.result; scope is appropriately restricted and the PQ=Q collapse theorem is formalized in Compression.lean:156.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/passive-projection-products/README.md:20",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Commentary (self-similarity check, Matolcsi–Shvidkoy comparison) is assigned to the note/guide but dataset outside_lean_notes is empty; Matolcsi–Shvidkoy is named without a link.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/passive-projection-products/README.md:20",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "CI evidence is ancestor-reused from run 7 (7ee92fc, group 2); pinned-HEAD run cancelled; no independent kernel re-check.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:124",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Compact formalization (6 files/862 lines) directly matches README's explicit construction and no-strong-limit claim.",
+        "Scope restricted to identity evolution on C²; distinguishes passivity from absorption condition, with a formalized separation theorem.",
+        "Build instructions, PDFs, Guide and pinned toolchain present; no forbidden tokens or option flags."
+      ],
+      "gaps": [
+        "Dataset outside_lean_notes empty despite note/guide-only checks and comparisons.",
+        "Matolcsi–Shvidkoy comparison unlinked; external source not resolved.",
+        "No direct CI at pinned HEAD; no independent kernel check."
+      ],
+      "next_check": "Resolve arXiv:2501.16314v6 to verify Problem 7.5 wording and add a citation link for Matolcsi–Shvidkoy; run pinned `lake build` for PassiveProjectionProducts."
+    },
+    {
+      "id": "path-cover-route-search",
+      "title": "A counted program for token sliding routes between k-path vertex covers of trees",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-11",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Theorem 1 and reachability criterion formalized; cost-model caveat disclosed; companion work unlinked; CI ancestor-reused.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README.md:11-17,21-25 and papers.result: counted program uses ≤14100(n+1)^9 ticks, answers iff reachable (every answer route ≤18n^3), thawing closure finds rigid tokens, component counts give reachability. Summary includes 'In a declared cost model' matching README.md:3,17 caveat."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: for every tree on n vertices, k≥2 and duplicate-free lists X,Y, the counted program cfind uses at most 14100(n+1)^9 ticks, returns an answer iff Y is reachable from X by k-PVC slides, and every returned route has ≤18n^3 slides.",
+          "evidence_offered": "Lean theorem RouteSearch.main at lean/RouteSearch/Main.lean:12; Statement.lean:19-26; README.md:11-17,33",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Statement.lean:19-26 exactly matches README Theorem 1 (cost ≤14100*(n+1)^9; isSome iff Reachable; route length ≤18n^3). main Main.lean:12 matches Statement; no body sorry."
+        },
+        {
+          "claim": "The thawing closure finds the rigid tokens and the remaining component counts give the reachability criterion; every thawing step emits slides keeping components canonical (≤9|D|^2 slides).",
+          "evidence_offered": "Lean theorem RT.reach_iff Closure.lean:340; rigid_correct FindGraph.lean:122; README.md:21-25,27,33",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "reach_iff Closure.lean:340 states reachability iff closures coincide and counts match on components; rigid_correct FindGraph.lean:122 states the thawing loop computes vertices occupied in every reachable cover. Slide-count/at-most-9|D|² details not individually line-checked."
+        },
+        {
+          "claim": "The result settles Hoang's first question in a declared cost model (ticks), not a machine model; outside Lean lie the cost-model interpretation, machine-step comparison and Hoang's theorems/running-time conventions.",
+          "evidence_offered": "README.md:3,17,31 explicit outside-Lean disclosure; citation link arXiv:2610.31261v1 (Hoang Section 3.3/4.4/6)",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scope qualifier is prominent on first line and README.md:31 lists exactly what is outside Lean, including transfer to a language with a step semantics. Hoang quote in README.md:3 is linked; external content not resolved."
+        },
+        {
+          "claim": "The companion work on the number of slides supplies needs, values τ and free vectors used in the thawing test.",
+          "evidence_offered": "README.md:21 mentions 'the companion work on the number of slides' without link or reference",
+          "evidence_type": "none",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "This is a real conceptual dependency for the program's test, but the record gives no pointer to the companion work (possibly another catalogue record). Cannot identify or verify which result/source is meant from the README alone."
+        }
+      ],
+      "lean": {
+        "declaration_links": 3,
+        "links_checked": 3,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Three links resolve: main Main.lean:12, RT.reach_iff Closure.lean:340, rigid_correct FindGraph.lean:122; all theorem declarations with no body sorry. 29 statement files; 32 Lean files/10693 lines. Forbidden tokens all 0. Static scan: set_option 111 (autoImplicit false plus linter disables such as style.longLine/unusedTactic), decide 49 (kernel decide), maxHeartbeats 1; benign. CI: ancestor-reused (run 7, 7ee92fc, group 3); HEAD run cancelled. Outside-Lean disclosure captured (README.md:31)."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "Companion work on the number of slides named at README.md:21 without link",
+          "Hoang Theorems 1.1/1.2 and running-time conventions discussed at README.md:31 without separate links (source paper linked at line 3)"
+        ],
+        "notes": "One unique scholarly source: arXiv:2610.31261v1 (Hoang, Section 6), linked at README.md:3 (duplicate inline/link entries). Resolution not attempted; quote from Section 6 not externally compared. No cited-not-read mentions; companion work unlinked."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "README.md:39-44 gives `cd lean`, `lake exe cache get`, `lake build`. One lakefile, target RouteSearch, Mathlib pinned. Coverage: built at run 7 (7ee92fc, group 3), identical inputs reused at fa9259a; HEAD run cancelled. No independent kernel re-check. Machine-model transfer deliberately outside Lean."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle the case of D. A. Hoang's first question in which running time is measured in a declared cost model: one program, written as a Lean function that counts its own operations, decides ... using at most 14100(n+1)^9 ticks, and then returns a route of at most 18n^3 slides. (README.md:3)"
+        ],
+        "assessment": "hedged",
+        "notes": "Priority claim is explicitly restricted to the declared cost model and to Hoang's first question; source quoted and linked; outside-Lean transfer to a machine model is disclosed; papers.open lists linear-time question as residual. No unhedged 'polynomial time on a RAM' claim."
+      },
+      "findings": [
+        {
+          "finding": "Theorem 1 (Statement.lean:19-26, main Main.lean:12), reachability criterion (Closure.lean:340) and rigid-token loop (FindGraph.lean:122) all resolve to theorem declarations matching README; no forbidden tokens; static flags are benign linter/autoImplicit options and kernel decide.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/path-cover-route-search/lean/RouteSearch/Main.lean:12",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Priority claim and outside-Lean caveats are unusually explicit: declared cost model stated in full, tick-vs-machine-step transfer and Hoang theorems listed as outside Lean; summary matches README/papers.result.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/path-cover-route-search/README.md:31",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "The thawing test depends on an unnamed/unlinked 'companion work on the number of slides'; Hoang Section 6 quote and prior theorems lack external resolution, so the dependence cannot be traced from this record alone.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/path-cover-route-search/README.md:21",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "CI evidence is ancestor-reused from run 7 (7ee92fc, group 3); pinned-HEAD run cancelled; no independent kernel re-check performed here.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/github-history-and-ci.md:124",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Theorem 1 is a concrete proposition about a Lean-counted program, with exact tick and slide bounds formalized in Statement.lean.",
+        "Explicit, detailed outside-Lean disclosure (cost model, machine-step transfer, Hoang theorems) and declared-cost-model qualifier in the headline.",
+        "Build instructions with cache get; large formalization (29 statement files, 10693 lines) with no forbidden tokens."
+      ],
+      "gaps": [
+        "Companion work on the number of slides is unlinked and unidentifiable from the README.",
+        "Hoang quote/prior theorems not externally resolved; machine-model transfer remains unformalized (disclosed).",
+        "No direct CI at pinned HEAD; no independent kernel re-check."
+      ],
+      "next_check": "Resolve arXiv:2610.31261v1 and add a link/identifier for the companion work on the number of slides; then run pinned `lake build` for RouteSearch."
+    }
+  ]
+}

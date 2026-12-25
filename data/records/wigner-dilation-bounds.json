@@ -1,0 +1,669 @@
+{
+  "id": "wigner-dilation-bounds",
+  "title": "Commuting dilation bounds for Gaussian random matrix tuples",
+  "field_index": 0,
+  "field": "Operator theory, evolution equations and quantum dynamics",
+  "summary": "For fixed $`d\\ge17`$, half-scaled normalized GUE tuples have an almost-sure dilation lower limit of at least $`\\sqrt d/4\\gt1`$, ruling out convergence to the semicircular value one. For the supremum over matrix levels, the limit inferior of the directed gap from their matrix ranges to the semicircular range is at least $`(\\sqrt d/4-1)/\\sqrt d`$.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/wigner-dilation-bounds/",
+  "paths": {
+    "readme": "problems/wigner-dilation-bounds/README.md",
+    "research_pdf": "problems/wigner-dilation-bounds/wigner-dilation-bounds.pdf",
+    "guide_pdf": "problems/wigner-dilation-bounds/GUIDE.pdf",
+    "lean_dir": "problems/wigner-dilation-bounds/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/wigner-dilation-bounds/README.md",
+      "exists": true,
+      "bytes": 3957,
+      "sha256": "83ff65b5a755deee3caa93d7e0084fba725c371d066e172a20047aff195663aa",
+      "git_blob_sha": "986e591da7376a2c28f2e2d8b328fe3b38f2caeb"
+    },
+    "research_pdf": {
+      "path": "problems/wigner-dilation-bounds/wigner-dilation-bounds.pdf",
+      "exists": true,
+      "bytes": 236444,
+      "sha256": "1c49590bee7e8552249e13899345fc3a1c0ff21004b8e3a506a1fadc87152a98",
+      "git_blob_sha": "5febdd0efb54bd494e9ac816a530799d53d66038"
+    },
+    "guide_pdf": {
+      "path": "problems/wigner-dilation-bounds/GUIDE.pdf",
+      "exists": true,
+      "bytes": 111505,
+      "sha256": "7cb1776324103561c2a27615f1b2c3c03af38b554fd38a798c195d162a7549e1",
+      "git_blob_sha": "2798687b5d6e139a0e8cdb683c6876f3fb7f84f3"
+    },
+    "lean_dir": {
+      "path": "problems/wigner-dilation-bounds/lean",
+      "exists": true,
+      "entries": 255
+    }
+  },
+  "readme_text": "# Commuting dilation bounds for Gaussian random matrix tuples\n\nGerhold, Scherer and Shalit discuss a proposed limit of one for the commuting dilation constants of half-scaled Wigner tuples and a corresponding containment for the semicircular matrix range. This note examines the Gaussian ensemble at each fixed number of coordinates. [Source paper, Remark 2.8](https://arxiv.org/abs/2510.12540v2)\n\n## Result\n\nFix $`d\\ge1`$. At each size $`N`$, take $`d`$ independent GUE matrices $`X_i^{(N)}`$ normalized by $`\\mathbb E\\,\\mathrm{tr}((X_i^{(N)})^2)/N=1`$. Let $`c_N`$ be the least scale for which the tuple $`X^{(N)}/2`$ is a simultaneous compression of scaled commuting self-adjoint unitaries. With arbitrary coupling between sizes, almost surely\n\n```math\n\\frac{\\sqrt d}{4}\\le\\liminf_{N\\to\\infty}c_N\n\\le\\limsup_{N\\to\\infty}c_N\\le\\frac{1+\\sqrt d}{2}.\n```\n\nThe half-scaled free semicircular tuple has commuting dilation constant exactly one. For every fixed $`d\\ge17`$ the lower bound rules out the proposed convergence to one. We also quantify the resulting separation when comparing matrix ranges across all matrix levels. At every fixed matrix level, the ranges converge in Hausdorff distance.\n\n## From finite matrices to the limit\n\n- **Test a candidate dilation by its sign effects.** A scale $`r`$ for $`X/2`$ gives positive operators $`E_\\varepsilon`$ indexed by sign vectors, summing to the identity with first moments $`X_i/(2r)`$. Let $`M(X)=\\max_\\varepsilon\\|\\sum_i\\varepsilon_i X_i\\|`$ and $`\\tau_N=\\mathrm{tr}/N`$. Taking the trace of the signed sums against these effects gives $`c(X/2)\\ge\\sum_i\\tau_N(X_i^2)/(2M(X))`$ for a nonzero tuple. In the other direction, explicit quadratic effects built from $`I+\\sum_i\\varepsilon_i Z_i`$ and the positive remainder $`I-\\sum_i Z_i^2`$ give $`c(X/2)\\le \\|\\sum_iX_i^2\\|^{1/2}/2`$.\n- **Pass to Gaussian limits.** The normalized sum of traces tends to $`d`$, the largest signed norm tends to $`2\\sqrt d`$, and the square root of the square-sum norm tends to $`1+\\sqrt d`$. For each trace the variance is $`2/N^2`$, so summable tail bounds yield almost-sure convergence without independence between sizes. Substitution into the finite inequalities gives the interval above.\n- **Identify the limiting dilation constant.** On full Fock space, the creation operators and the vacuum projection give a positive sign family whose first moments are the half-scaled semicircular variables. This realizes scale one. The norm of any single coordinate gives the reverse inequality. The scalar matrix range already omits the all-ones cube vertex when $`d\\gt 1`$.\n\nThe written proof cites strong convergence of Gaussian matrix polynomials and the known fixed-level theorem of Gerhold and Shalit. The formal development starts from independent standard real Gaussian coordinates at each size. It proves the scalar limits and the Hermitian matrix-pencil estimates used to obtain fixed-level convergence. The separation at $`d\\ge17`$ concerns the supremum over all matrix levels, which can detect behavior at the growing level $`N`$. [Gerhold and Shalit on matrix ranges](https://arxiv.org/abs/1911.12102)\n\n## Formal verification\n\nLean verifies the semicircular value, almost-sure interval and fixed-level convergence in the compression formulation. Gerhold, Scherer and Shalit identify that formulation with their dilation constant in the cited remark.\n\n[Almost-sure bounds for the Gaussian dilation constants](lean/WignerDilation/OperatorProofs/GUEExactInterval.lean#L20) · [Convergence at fixed matrix levels](lean/WignerDilation/OperatorProofs/GUEApplications.lean#L36)\n\n[Guide](GUIDE.pdf) · [Research note](wigner-dilation-bounds.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `WignerDilation`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3953,
+  "readme_lines": 39,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Commuting dilation bounds for Gaussian random matrix tuples",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "From finite matrices to the limit",
+      "line": 16
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 24
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 32
+    }
+  ],
+  "sections": {
+    "Commuting dilation bounds for Gaussian random matrix tuples": {
+      "level": 1,
+      "line": 1,
+      "chars": 3889,
+      "text": "Gerhold, Scherer and Shalit discuss a proposed limit of one for the commuting dilation constants of half-scaled Wigner tuples and a corresponding containment for the semicircular matrix range. This note examines the Gaussian ensemble at each fixed number of coordinates. [Source paper, Remark 2.8](https://arxiv.org/abs/2510.12540v2)\n\n## Result\n\nFix $`d\\ge1`$. At each size $`N`$, take $`d`$ independent GUE matrices $`X_i^{(N)}`$ normalized by $`\\mathbb E\\,\\mathrm{tr}((X_i^{(N)})^2)/N=1`$. Let $`c_N`$ be the least scale for which the tuple $`X^{(N)}/2`$ is a simultaneous compression of scaled commuting self-adjoint unitaries. With arbitrary coupling between sizes, almost surely\n\n```math\n\\frac{\\sqrt d}{4}\\le\\liminf_{N\\to\\infty}c_N\n\\le\\limsup_{N\\to\\infty}c_N\\le\\frac{1+\\sqrt d}{2}.\n```\n\nThe half-scaled free semicircular tuple has commuting dilation constant exactly one. For every fixed $`d\\ge17`$ the lower bound rules out the proposed convergence to one. We also quantify the resulting separation when comparing matrix ranges across all matrix levels. At every fixed matrix level, the ranges converge in Hausdorff distance.\n\n## From finite matrices to the limit\n\n- **Test a candidate dilation by its sign effects.** A scale $`r`$ for $`X/2`$ gives positive operators $`E_\\varepsilon`$ indexed by sign vectors, summing to the identity with first moments $`X_i/(2r)`$. Let $`M(X)=\\max_\\varepsilon\\|\\sum_i\\varepsilon_i X_i\\|`$ and $`\\tau_N=\\mathrm{tr}/N`$. Taking the trace of the signed sums against these effects gives $`c(X/2)\\ge\\sum_i\\tau_N(X_i^2)/(2M(X))`$ for a nonzero tuple. In the other direction, explicit quadratic effects built from $`I+\\sum_i\\varepsilon_i Z_i`$ and the positive remainder $`I-\\sum_i Z_i^2`$ give $`c(X/2)\\le \\|\\sum_iX_i^2\\|^{1/2}/2`$.\n- **Pass to Gaussian limits.** The normalized sum of traces tends to $`d`$, the largest signed norm tends to $`2\\sqrt d`$, and the square root of the square-sum norm tends to $`1+\\sqrt d`$. For each trace the variance is $`2/N^2`$, so summable tail bounds yield almost-sure convergence without independence between sizes. Substitution into the finite inequalities gives the interval above.\n- **Identify the limiting dilation constant.** On full Fock space, the creation operators and the vacuum projection give a positive sign family whose first moments are the half-scaled semicircular variables. This realizes scale one. The norm of any single coordinate gives the reverse inequality. The scalar matrix range already omits the all-ones cube vertex when $`d\\gt 1`$.\n\nThe written proof cites strong convergence of Gaussian matrix polynomials and the known fixed-level theorem of Gerhold and Shalit. The formal development starts from independent standard real Gaussian coordinates at each size. It proves the scalar limits and the Hermitian matrix-pencil estimates used to obtain fixed-level convergence. The separation at $`d\\ge17`$ concerns the supremum over all matrix levels, which can detect behavior at the growing level $`N`$. [Gerhold and Shalit on matrix ranges](https://arxiv.org/abs/1911.12102)\n\n## Formal verification\n\nLean verifies the semicircular value, almost-sure interval and fixed-level convergence in the compression formulation. Gerhold, Scherer and Shalit identify that formulation with their dilation constant in the cited remark.\n\n[Almost-sure bounds for the Gaussian dilation constants](lean/WignerDilation/OperatorProofs/GUEExactInterval.lean#L20) · [Convergence at fixed matrix levels](lean/WignerDilation/OperatorProofs/GUEApplications.lean#L36)\n\n[Guide](GUIDE.pdf) · [Research note](wigner-dilation-bounds.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `WignerDilation`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 785,
+      "text": "Fix $`d\\ge1`$. At each size $`N`$, take $`d`$ independent GUE matrices $`X_i^{(N)}`$ normalized by $`\\mathbb E\\,\\mathrm{tr}((X_i^{(N)})^2)/N=1`$. Let $`c_N`$ be the least scale for which the tuple $`X^{(N)}/2`$ is a simultaneous compression of scaled commuting self-adjoint unitaries. With arbitrary coupling between sizes, almost surely\n\n```math\n\\frac{\\sqrt d}{4}\\le\\liminf_{N\\to\\infty}c_N\n\\le\\limsup_{N\\to\\infty}c_N\\le\\frac{1+\\sqrt d}{2}.\n```\n\nThe half-scaled free semicircular tuple has commuting dilation constant exactly one. For every fixed $`d\\ge17`$ the lower bound rules out the proposed convergence to one. We also quantify the resulting separation when comparing matrix ranges across all matrix levels. At every fixed matrix level, the ranges converge in Hausdorff distance."
+    },
+    "From finite matrices to the limit": {
+      "level": 2,
+      "line": 16,
+      "chars": 1904,
+      "text": "- **Test a candidate dilation by its sign effects.** A scale $`r`$ for $`X/2`$ gives positive operators $`E_\\varepsilon`$ indexed by sign vectors, summing to the identity with first moments $`X_i/(2r)`$. Let $`M(X)=\\max_\\varepsilon\\|\\sum_i\\varepsilon_i X_i\\|`$ and $`\\tau_N=\\mathrm{tr}/N`$. Taking the trace of the signed sums against these effects gives $`c(X/2)\\ge\\sum_i\\tau_N(X_i^2)/(2M(X))`$ for a nonzero tuple. In the other direction, explicit quadratic effects built from $`I+\\sum_i\\varepsilon_i Z_i`$ and the positive remainder $`I-\\sum_i Z_i^2`$ give $`c(X/2)\\le \\|\\sum_iX_i^2\\|^{1/2}/2`$.\n- **Pass to Gaussian limits.** The normalized sum of traces tends to $`d`$, the largest signed norm tends to $`2\\sqrt d`$, and the square root of the square-sum norm tends to $`1+\\sqrt d`$. For each trace the variance is $`2/N^2`$, so summable tail bounds yield almost-sure convergence without independence between sizes. Substitution into the finite inequalities gives the interval above.\n- **Identify the limiting dilation constant.** On full Fock space, the creation operators and the vacuum projection give a positive sign family whose first moments are the half-scaled semicircular variables. This realizes scale one. The norm of any single coordinate gives the reverse inequality. The scalar matrix range already omits the all-ones cube vertex when $`d\\gt 1`$.\n\nThe written proof cites strong convergence of Gaussian matrix polynomials and the known fixed-level theorem of Gerhold and Shalit. The formal development starts from independent standard real Gaussian coordinates at each size. It proves the scalar limits and the Hermitian matrix-pencil estimates used to obtain fixed-level convergence. The separation at $`d\\ge17`$ concerns the supremum over all matrix levels, which can detect behavior at the growing level $`N`$. [Gerhold and Shalit on matrix ranges](https://arxiv.org/abs/1911.12102)"
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 24,
+      "chars": 572,
+      "text": "Lean verifies the semicircular value, almost-sure interval and fixed-level convergence in the compression formulation. Gerhold, Scherer and Shalit identify that formulation with their dilation constant in the cited remark.\n\n[Almost-sure bounds for the Gaussian dilation constants](lean/WignerDilation/OperatorProofs/GUEExactInterval.lean#L20) · [Convergence at fixed matrix levels](lean/WignerDilation/OperatorProofs/GUEApplications.lean#L36)\n\n[Guide](GUIDE.pdf) · [Research note](wigner-dilation-bounds.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 32,
+      "chars": 204,
+      "text": "The default Lake target is `WignerDilation`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Remark 2.8",
+      "target": "https://arxiv.org/abs/2510.12540v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Gerhold and Shalit on matrix ranges",
+      "target": "https://arxiv.org/abs/1911.12102",
+      "kind": "arxiv",
+      "line": 22
+    },
+    {
+      "text": "Almost-sure bounds for the Gaussian dilation constants",
+      "target": "lean/WignerDilation/OperatorProofs/GUEExactInterval.lean#L20",
+      "kind": "declaration",
+      "line": 28
+    },
+    {
+      "text": "Convergence at fixed matrix levels",
+      "target": "lean/WignerDilation/OperatorProofs/GUEApplications.lean#L36",
+      "kind": "declaration",
+      "line": 28
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 30
+    },
+    {
+      "text": "Research note",
+      "target": "wigner-dilation-bounds.pdf",
+      "kind": "pdf",
+      "line": 30
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 30
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 30
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Almost-sure bounds for the Gaussian dilation constants",
+      "path": "lean/WignerDilation/OperatorProofs/GUEExactInterval.lean",
+      "repo_path": "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEExactInterval.lean",
+      "line": 20,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Convergence at fixed matrix levels",
+      "path": "lean/WignerDilation/OperatorProofs/GUEApplications.lean",
+      "repo_path": "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEApplications.lean",
+      "line": 36,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2510.12540v2",
+        "base": "2510.12540",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "1911.12102",
+        "base": "1911.12102",
+        "version": null,
+        "line": 22
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2510.12540v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/1911.12102",
+        "kind": "arxiv",
+        "line": 22
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Remark 2.8",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2510.12540v2"
+    },
+    {
+      "text": "Gerhold and Shalit",
+      "kind": "author",
+      "line": 22,
+      "link": "https://arxiv.org/abs/1911.12102"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "- **Test a candidate dilation by its sign effects.** A scale $`r`$ for $`X/2`$ gives positive operators $`E_\\varepsilon`$ indexed by sign vectors, summing to the identity with first moments $`X_i/(2r)`$.",
+      "line": 18,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Substitution into the finite inequalities gives the interval above.\n- **Identify the limiting dilation constant.** On full Fock space, the creation operators and the vacuum projection give a positive sign family whose first moments are the half-scaled semicircular variables.",
+      "line": 19,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Gerhold, Scherer and Shalit identify that formulation with their dilation constant in the cited remark.",
+      "line": 26,
+      "triggers": [
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/wigner-dilation-bounds/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/wigner-dilation-bounds/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/wigner-dilation-bounds/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/wigner-dilation-bounds/lean/lakefile.toml",
+        "format": "toml",
+        "package": "WignerDilation",
+        "default_targets": [
+          "WignerDilation"
+        ],
+        "lean_libs": [
+          "WignerDilation"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "WignerDilation"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 251,
+    "lean_lines": 22574,
+    "lean_bytes": 1025359,
+    "statement_files": 247,
+    "statement_file_paths": [
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Bounds.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Effects.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/JointDilation.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Limits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/AdjacentColorPairs.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/AffinePencilMembership.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/AffinePencilMomentLimit.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonAlgebra.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonAnnihilatorColumn.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonCCR.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonCutoffOrder.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonMomentBound.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonMoments.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonOccupations.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonSquareTransfer.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonStep.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BosonWave.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BoundaryEnergy.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BoundaryEnergyStep.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/BoundaryEnergyTransfer.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Bounds.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/CertificateLimits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ChiSquareUpperEdge.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/CompactSupport.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ComplexFunctional.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourBlockPattern.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourConjugation.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourCycles.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourDelete.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourFiberCounts.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourGraph.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourLeaf.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourListTransport.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourOverrides.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourPatternCount.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourPatternExtract.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourPeel.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourStackDecode.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourStackRuns.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourTreeDarts.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourTreeSize.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ContourWordCount.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/CycleAssignments.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/CycleChart.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/CyclicListCut.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/DeterministicLimits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/DilationEquivalence.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/DirectedLimit.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/DirectedLower.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/DirectedSpectralTransfer.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/DoubledWord.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Effects.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/EndpointReduction.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ExactBounds.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FaithfulMomentEdge.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FiniteKroneckerNorm.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FirstColumnBlock.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockAdjacentReturn.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockContourBound.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockEffects.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockNorm.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockOperators.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockPencilMomentEdge.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockPencilTrace.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockReturnOrbit.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockRightOperators.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockSchur.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockSquareNorm.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockStack.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockStackParity.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockVacuumBlocks.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockVacuumFunctional.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockVacuumResolvent.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockVacuumSeparates.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockVacuumSigns.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FockWickCorrespondence.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ForestOrbits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/FunctionalUCP.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEApplications.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEBasisCovariance.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEBosonOrder.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEBoundary.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEColoredContour.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEColumn.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEColumnElimination.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUECommutator.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEContourFiber.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUECovariance.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUECyclicMoments.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUECyclicTerms.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEDilationConsequences.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEExactInterval.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEFullPencil.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEGradeCount.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEHouseholder.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUELevels.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEModel.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEPencilClosure.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEPolarization.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEProseLimits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUERowMomentBound.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUERowUpperTransfer.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUESafeEnergy.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEScalarUpperEdge.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUESigns.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUESkewProduct.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUESplit.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUESquareSumMoment.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUESweep.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUESweepEvents.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUESweepTails.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUETailTransfer.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUETrace.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUETraceIntegrable.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEUnitaryInvariance.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEUnnormalized.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEUpperEdge.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEUpperPencil.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEWickEntries.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GaussianHermite.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GaussianMoments.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GaussianMonomial.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GaussianSquare.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GaussianSquareTail.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GaussianTransform.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/HilbertDilation.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/IntactContourBlocks.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Limits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/LiteralRangeLevels.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/LiteralRangeLimits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/LogarithmicPowers.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/MatrixAmplification.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/MatrixCubeRange.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/MatrixFunctional.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/MatrixRanges.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/MatrixTracePaths.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/MatrixWordSum.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/MaximalContour.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/MaximalContourFin.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/NormalizedHermite.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/OperatorBounds.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/OperatorEffects.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/OrbitJoin.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PairOrbitProduct.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ParentSeparation.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PeelOrbitExtension.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PeelPairExtension.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilFunctionalExtension.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilGaussian.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilIdentifications.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilInternalWeights.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilLipschitz.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilMaps.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilMixedPairBound.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilMixedWeightBound.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilMomentLower.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilNormalizedTraceExpansion.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilOddVariance.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilOddWord.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilOptionalWord.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilOrbitSplit.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilOrderLimits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilPairSplit.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilParseval.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilSupportCone.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilSupportLimits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilTwoWordMoment.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordAdjoint.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordAlmostSure.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordCovariance.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordLimit.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordListLimit.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordMoment.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordOrbitBound.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordSquared.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordTrace.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PencilWordVariance.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PositiveFunctionalExtension.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/PositiveTraceMoment.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ProductEffects.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/RangeFiniteness.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/RationalPencilLimits.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/RationalPencils.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/RectangularCompression.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/RetainedContour.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/RetainedTreeFace.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/RetainedWickChart.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ScalarMatrixBlock.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ScalarRange.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ScaleArithmetic.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ShiftEdge.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/ShiftNorm.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Signs.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/SparsePermCode.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/StarBlockNorm.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/BinaryAttainment.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/BinaryFourierWeights.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/BinaryMomentConstruction.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/BinarySigns.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/CircleFrames.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/CommutingProjectionAtoms.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/ConicEqualityDuality.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/FiniteMatrixDuality.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/FiniteMomentFrames.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/FourierFrameConstruction.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/FrameEnergy.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/HermitianPositiveCone.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/HermitianTraceDuality.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/PositiveDilation.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/PositiveMatrixGeometry.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/TorusEnergy.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/TorusFrameModel.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/Support/TorusMoments.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/SupportCone.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/SupportDirections.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/SupportPencils.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/TraceMomentTail.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/TreeContourMaximal.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/TridiagonalBound.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/TwoSidedSpectrum.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/VectorStateRange.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/WeightedComparison.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/WickCoordinates.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/WickLinearForms.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/WickOrbitCoefficients.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/WickPairCount.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Signs.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/BinaryAttainment.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/BinaryMomentConstruction.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/CircleDifferentiation.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/CircleParseval.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/FiniteMomentFrames.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/FourierFrameConstruction.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/FrameEnergy.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/LatticeCost.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/MatrixFourier.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/MatrixTracePairing.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/MinimumGramFactor.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/PositiveDilation.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/PositiveMoments.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/SpectralGap.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/TorusDifferentiation.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/TorusEnergy.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/TorusFourier.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/TorusFrameModel.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/TorusMoments.lean",
+      "problems/wigner-dilation-bounds/lean/WignerDilation/Support/TorusPhases.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3819,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/2510.12540v2",
+      "https://arxiv.org/abs/1911.12102"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "WignerDilation.OperatorProofs.ae_gue_exact_dilation_interval",
+        "description": "Almost-sure bounds for the Gaussian dilation constants",
+        "path": "lean/WignerDilation/OperatorProofs/GUEExactInterval.lean#L20",
+        "repo_path": "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEExactInterval.lean",
+        "line": 20,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "WignerDilation.OperatorProofs.ae_half_gue_matrixRange_hausdorff",
+        "description": "All fixed positive matrix levels converge on a single event of full probability.",
+        "path": "lean/WignerDilation/OperatorProofs/GUEApplications.lean#L36",
+        "repo_path": "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEApplications.lean",
+        "line": 36,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/wigner-dilation-bounds/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/wigner-dilation-bounds/README.md",
+    "idea_source": "problems/wigner-dilation-bounds/README.md#from-finite-matrices-to-the-limit",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "M. Gerhold",
+        "label": "Wigner limit · Remark 2.8",
+        "url": "https://arxiv.org/abs/2510.12540v2"
+      },
+      {
+        "author": "M. Scherer",
+        "label": "Wigner limit · Remark 2.8",
+        "url": "https://arxiv.org/abs/2510.12540v2"
+      },
+      {
+        "author": "O. M. Shalit",
+        "label": "Wigner limit · Remark 2.8",
+        "url": "https://arxiv.org/abs/2510.12540v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "commuting-dilation-lower-bound",
+        "b": "wigner-dilation-bounds",
+        "other": "commuting-dilation-lower-bound",
+        "reason": "Commuting dilation constants for matrix tuples",
+        "url": "https://arxiv.org/abs/2510.12540"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

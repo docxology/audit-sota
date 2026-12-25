@@ -1,0 +1,588 @@
+{
+  "id": "bcmp-k4-compressed-gs",
+  "title": "A three-priority game with s+2 states in which Eve needs exactly s+1 memory states",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "For every $`n\\ge3`$ there is a prioritized Borel game on the binary tree with $`n`$ states, three priorities, $`W_1`$ full and $`W_2`$ empty in which the least size of a memory set with which Eve wins is $`n-1`$, so every memory bound on this class of games satisfies $`c(n)\\ge n-1`$. The game merges Eve's $`s`$ states of the game $`G_s`$ of Bojańczyk, Casares, Manthe and Parys into one state that reads the level from the last letter of the node; a transfer theorem through reachable positions keeps the exact memory $`s+1`$, and a simulation on the binary tree that keeps states, priorities and memory finishes the proof.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/bcmp-k4-compressed-gs/",
+  "paths": {
+    "readme": "problems/bcmp-k4-compressed-gs/README.md",
+    "research_pdf": "problems/bcmp-k4-compressed-gs/bcmp-k4-compressed-gs.pdf",
+    "guide_pdf": "problems/bcmp-k4-compressed-gs/GUIDE.pdf",
+    "lean_dir": "problems/bcmp-k4-compressed-gs/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/bcmp-k4-compressed-gs/README.md",
+      "exists": true,
+      "bytes": 6528,
+      "sha256": "9d389dcf6f0f8ddc3b2b2b6a4590a6f15ea3a97c1e0aaafad7dfb29546569473",
+      "git_blob_sha": "5bc6dc9a484f86bab1cdbaddaef8b0239a63c3b1"
+    },
+    "research_pdf": {
+      "path": "problems/bcmp-k4-compressed-gs/bcmp-k4-compressed-gs.pdf",
+      "exists": true,
+      "bytes": 340353,
+      "sha256": "0230b25e6b743629b46046da3671a6ebbdcd0cbf9f4af2f87076c0ea6b013347",
+      "git_blob_sha": "7bd311c737a5b087ea10dae63f1235b76bc8458f"
+    },
+    "guide_pdf": {
+      "path": "problems/bcmp-k4-compressed-gs/GUIDE.pdf",
+      "exists": true,
+      "bytes": 101148,
+      "sha256": "6ac9965003f6a582ac46505a459c2fec538ab9b30ea500c71382940d33ca4831",
+      "git_blob_sha": "52276f5e80fe5ac6e082457b9b68e924f73428ae"
+    },
+    "lean_dir": {
+      "path": "problems/bcmp-k4-compressed-gs/lean",
+      "exists": true,
+      "entries": 28
+    }
+  },
+  "readme_text": "# A three-priority game with s+2 states in which Eve needs exactly s+1 memory states\n\nWe prove, in a precise form stated by us, that for every $`n\\ge3`$ there is a prioritized Borel game on the binary tree with $`n`$ states, three priorities, $`W_1`$ the set of all branches and $`W_2=\\emptyset`$, in which the least size of a memory set with which Eve wins is $`n-1`$. The statement concerns how the memory bound of Bojańczyk, Casares, Manthe and Parys depends on the number of states: their Remark 20 says that if every prioritized Borel game can be won with finite memory, then for fixed numbers of states and priorities there is a uniform bound $`c_{n,k}`$, and their Conjecture 19 asks that the bound be computable. The theorem shows that any such bound on these games satisfies $`c(n)\\ge n-1`$. [Source paper: Remark 20, Conjecture 19 and the game G_s of Proposition 41](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nThe game $`G_s`$ of Proposition 41 of the source has directions $`c_1,\\dots,c_{2s}`$, Adam's states $`\\hat q,q_1,\\dots,q_s`$ and Eve's states $`p_1,\\dots,p_s`$: from $`\\hat q`$ Adam requests a level $`i`$ by priority $`1`$ and direction $`c_{2i-1}`$ into $`p_i`$; from $`p_i`$ Eve answers with priority $`2`$ and direction $`c_{2i}`$, or priority $`3`$ and direction $`c_1`$, into $`q_i`$; from $`q_i`$ Adam moves by priority $`1`$ in any direction $`c_1,\\dots,c_{2i}`$ and stays in $`q_i`$ or returns to $`\\hat q`$. $`W_1`$ is all branches, $`W_2=\\emptyset`$, and $`W_3`$ holds when the largest direction occurring infinitely often has an even index.\n\n**The game $`G^\\flat_s`$.** Merge Eve's states $`p_1,\\dots,p_s`$ into one state $`p`$ that reads the level from the last letter of the node: from $`(w,p)`$ with $`w`$ ending in $`c_{2i-1}`$, Eve has exactly the two edges of $`p_i`$ in $`G_s`$, into $`q_i`$; from $`(w,p)`$ with $`w`$ empty or ending in an even direction there is one edge, of priority $`1`$, to $`(wc_1,\\hat q)`$, which makes every position have an outgoing edge and lies only at positions that are never reached. The other clauses and the sets $`W_i`$ are those of $`G_s`$. Definition 1 of the source allows this: \"Not all edges that move to children need to be available\".\n\n**Theorem.** For every $`s\\ge1`$:\n\n1. $`G^\\flat_s`$ has $`s+2`$ states, its sets are Borel, Eve wins it with memory $`\\{0,\\dots,s\\}`$, and for every finite $`M`$ with $`|M|\\le s`$ she does not win it with memory $`M`$;\n2. there are a finite set $`Q`$ with $`s+2`$ elements and a prioritized Borel game on $`\\{0,1\\}^*\\times Q`$ with three priorities, $`W_1=\\{0,1\\}^\\omega`$ and $`W_2=\\emptyset`$, which Eve wins with memory $`\\{0,\\dots,s\\}`$ and with no memory of at most $`s`$ states.\n\nWith $`n=s+2`$: for every $`n\\ge3`$ the binary game of item 2 has $`n`$ states and least winning memory $`n-1`$. Hence every $`c\\colon\\mathbb N\\to\\mathbb N`$ such that, for every $`m`$, in every game of the class (binary tree, three priorities, at most $`m`$ states, Borel sets, $`W_1`$ full, $`W_2`$ empty) that Eve wins she wins with at most $`c(m)`$ memory states, satisfies $`c(n)\\ge n-1`$ for every $`n\\ge3`$; for $`n=2s+1`$ this is $`c(2s+1)\\ge 2s`$.\n\n## How the proof works\n\n- **Only one level is reachable at each Eve position.** In $`G_s`$ every reachable position with state $`p_i`$ sits at a node ending with $`c_{2i-1}`$, because the only edges into $`p_i`$ come from $`\\hat q`$ with direction $`c_{2i-1}`$. So in $`G^\\flat_s`$ the level can be read from the last letter.\n- **Transfer of memory through reachable parts.** For two prioritized games on the same tree with the same sets $`W_i`$, maps of states $`\\varphi`$ and $`\\psi`$ that preserve owners and match the edges at every reachable position, label for label and direction for direction, give the same winning memories for both players: a winning strategy with memory $`M`$ on one side is pulled back along the matched edges, keeps its memory, and its plays have images with the same labels and the same branch.\n- **$`G_s`$ and $`G^\\flat_s`$.** With $`\\varphi(p_i)=p`$ and $`\\psi(w,p)=p_{\\lambda(w)}`$, where $`\\lambda(w)`$ is the level of the last letter of $`w`$, the hypotheses hold, so Eve's memory in $`G^\\flat_s`$ is that of $`G_s`$: exactly $`s+1`$, by the theorem on $`G_s`$.\n- **The binary tree.** A simulation of finitely branching games on the binary tree with the same states, the same priorities, winning sets pulled back along a continuous decoding of branches, and the same winning memories for both players carries both memory bounds to a binary game with $`s+2`$ states; continuous preimages of Borel sets are Borel.\n\nFor $`s=2`$, $`G^\\flat_2`$ has the four states $`\\hat q,p,q_1,q_2`$, and Eve needs exactly three memory states in it and in its binary simulation; the source's game $`G_2`$ has five states and needs the same three.\n\n## Formal verification\n\nLean proves both items of the theorem for every $`s\\ge1`$, the bound $`c(n)\\ge n-1`$ for every $`n\\ge3`$ and its case $`n=2s+1`$, the transfer theorem and every lemma about $`G^\\flat_s`$. The theorem on $`G_s`$ (exact memory $`s+1`$) and the binary simulation are main theorems of two companion results of this collection, and their Lean modules are copied into this project and proved there. Cited from the source and outside Lean: the wording of Definitions 1 and 18, Conjecture 19, Remark 20, the sentences of its Section 5.3 on finitely branching games and their simulation on the binary tree, Proposition 41 with the definition of $`G_s`$, and Lemma 42; the game $`G_s`$ is theirs. Read from the source: the edge relation of an arena may depend on the node. The class of games with $`W_1`$ full and $`W_2`$ empty, for Eve, is ours and narrower than the class of Remark 20.\n\n[Item 1 and item 2 for every s ≥ 1](lean/BCMPK4/Main.lean#L16 \"BCMPK4.main\") · [For every n ≥ 3 a binary game with n states and least memory n − 1](lean/BCMPK4/Bound.lean#L60 \"BCMPK4.exists_alt_isLeast\") · [Transfer of winning memories through reachable positions](lean/BCMPK4/Transfer.lean#L377 \"BCMPK4.winsWithMemory_transfer\") · [Every memory bound satisfies c(n) ≥ n − 1](lean/BCMPK4/Bound.lean#L75 \"BCMPK4.bound_ge\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k4-compressed-gs.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK4`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6511,
+  "readme_lines": 43,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A three-priority game with s+2 states in which Eve needs exactly s+1 memory states",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 18
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 27
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 35
+    }
+  ],
+  "sections": {
+    "A three-priority game with s+2 states in which Eve needs exactly s+1 memory states": {
+      "level": 1,
+      "line": 1,
+      "chars": 6424,
+      "text": "We prove, in a precise form stated by us, that for every $`n\\ge3`$ there is a prioritized Borel game on the binary tree with $`n`$ states, three priorities, $`W_1`$ the set of all branches and $`W_2=\\emptyset`$, in which the least size of a memory set with which Eve wins is $`n-1`$. The statement concerns how the memory bound of Bojańczyk, Casares, Manthe and Parys depends on the number of states: their Remark 20 says that if every prioritized Borel game can be won with finite memory, then for fixed numbers of states and priorities there is a uniform bound $`c_{n,k}`$, and their Conjecture 19 asks that the bound be computable. The theorem shows that any such bound on these games satisfies $`c(n)\\ge n-1`$. [Source paper: Remark 20, Conjecture 19 and the game G_s of Proposition 41](https://arxiv.org/abs/2611.10136v1)\n\n## Result\n\nThe game $`G_s`$ of Proposition 41 of the source has directions $`c_1,\\dots,c_{2s}`$, Adam's states $`\\hat q,q_1,\\dots,q_s`$ and Eve's states $`p_1,\\dots,p_s`$: from $`\\hat q`$ Adam requests a level $`i`$ by priority $`1`$ and direction $`c_{2i-1}`$ into $`p_i`$; from $`p_i`$ Eve answers with priority $`2`$ and direction $`c_{2i}`$, or priority $`3`$ and direction $`c_1`$, into $`q_i`$; from $`q_i`$ Adam moves by priority $`1`$ in any direction $`c_1,\\dots,c_{2i}`$ and stays in $`q_i`$ or returns to $`\\hat q`$. $`W_1`$ is all branches, $`W_2=\\emptyset`$, and $`W_3`$ holds when the largest direction occurring infinitely often has an even index.\n\n**The game $`G^\\flat_s`$.** Merge Eve's states $`p_1,\\dots,p_s`$ into one state $`p`$ that reads the level from the last letter of the node: from $`(w,p)`$ with $`w`$ ending in $`c_{2i-1}`$, Eve has exactly the two edges of $`p_i`$ in $`G_s`$, into $`q_i`$; from $`(w,p)`$ with $`w`$ empty or ending in an even direction there is one edge, of priority $`1`$, to $`(wc_1,\\hat q)`$, which makes every position have an outgoing edge and lies only at positions that are never reached. The other clauses and the sets $`W_i`$ are those of $`G_s`$. Definition 1 of the source allows this: \"Not all edges that move to children need to be available\".\n\n**Theorem.** For every $`s\\ge1`$:\n\n1. $`G^\\flat_s`$ has $`s+2`$ states, its sets are Borel, Eve wins it with memory $`\\{0,\\dots,s\\}`$, and for every finite $`M`$ with $`|M|\\le s`$ she does not win it with memory $`M`$;\n2. there are a finite set $`Q`$ with $`s+2`$ elements and a prioritized Borel game on $`\\{0,1\\}^*\\times Q`$ with three priorities, $`W_1=\\{0,1\\}^\\omega`$ and $`W_2=\\emptyset`$, which Eve wins with memory $`\\{0,\\dots,s\\}`$ and with no memory of at most $`s`$ states.\n\nWith $`n=s+2`$: for every $`n\\ge3`$ the binary game of item 2 has $`n`$ states and least winning memory $`n-1`$. Hence every $`c\\colon\\mathbb N\\to\\mathbb N`$ such that, for every $`m`$, in every game of the class (binary tree, three priorities, at most $`m`$ states, Borel sets, $`W_1`$ full, $`W_2`$ empty) that Eve wins she wins with at most $`c(m)`$ memory states, satisfies $`c(n)\\ge n-1`$ for every $`n\\ge3`$; for $`n=2s+1`$ this is $`c(2s+1)\\ge 2s`$.\n\n## How the proof works\n\n- **Only one level is reachable at each Eve position.** In $`G_s`$ every reachable position with state $`p_i`$ sits at a node ending with $`c_{2i-1}`$, because the only edges into $`p_i`$ come from $`\\hat q`$ with direction $`c_{2i-1}`$. So in $`G^\\flat_s`$ the level can be read from the last letter.\n- **Transfer of memory through reachable parts.** For two prioritized games on the same tree with the same sets $`W_i`$, maps of states $`\\varphi`$ and $`\\psi`$ that preserve owners and match the edges at every reachable position, label for label and direction for direction, give the same winning memories for both players: a winning strategy with memory $`M`$ on one side is pulled back along the matched edges, keeps its memory, and its plays have images with the same labels and the same branch.\n- **$`G_s`$ and $`G^\\flat_s`$.** With $`\\varphi(p_i)=p`$ and $`\\psi(w,p)=p_{\\lambda(w)}`$, where $`\\lambda(w)`$ is the level of the last letter of $`w`$, the hypotheses hold, so Eve's memory in $`G^\\flat_s`$ is that of $`G_s`$: exactly $`s+1`$, by the theorem on $`G_s`$.\n- **The binary tree.** A simulation of finitely branching games on the binary tree with the same states, the same priorities, winning sets pulled back along a continuous decoding of branches, and the same winning memories for both players carries both memory bounds to a binary game with $`s+2`$ states; continuous preimages of Borel sets are Borel.\n\nFor $`s=2`$, $`G^\\flat_2`$ has the four states $`\\hat q,p,q_1,q_2`$, and Eve needs exactly three memory states in it and in its binary simulation; the source's game $`G_2`$ has five states and needs the same three.\n\n## Formal verification\n\nLean proves both items of the theorem for every $`s\\ge1`$, the bound $`c(n)\\ge n-1`$ for every $`n\\ge3`$ and its case $`n=2s+1`$, the transfer theorem and every lemma about $`G^\\flat_s`$. The theorem on $`G_s`$ (exact memory $`s+1`$) and the binary simulation are main theorems of two companion results of this collection, and their Lean modules are copied into this project and proved there. Cited from the source and outside Lean: the wording of Definitions 1 and 18, Conjecture 19, Remark 20, the sentences of its Section 5.3 on finitely branching games and their simulation on the binary tree, Proposition 41 with the definition of $`G_s`$, and Lemma 42; the game $`G_s`$ is theirs. Read from the source: the edge relation of an arena may depend on the node. The class of games with $`W_1`$ full and $`W_2`$ empty, for Eve, is ours and narrower than the class of Remark 20.\n\n[Item 1 and item 2 for every s ≥ 1](lean/BCMPK4/Main.lean#L16 \"BCMPK4.main\") · [For every n ≥ 3 a binary game with n states and least memory n − 1](lean/BCMPK4/Bound.lean#L60 \"BCMPK4.exists_alt_isLeast\") · [Transfer of winning memories through reachable positions](lean/BCMPK4/Transfer.lean#L377 \"BCMPK4.winsWithMemory_transfer\") · [Every memory bound satisfies c(n) ≥ n − 1](lean/BCMPK4/Bound.lean#L75 \"BCMPK4.bound_ge\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k4-compressed-gs.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK4`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2238,
+      "text": "The game $`G_s`$ of Proposition 41 of the source has directions $`c_1,\\dots,c_{2s}`$, Adam's states $`\\hat q,q_1,\\dots,q_s`$ and Eve's states $`p_1,\\dots,p_s`$: from $`\\hat q`$ Adam requests a level $`i`$ by priority $`1`$ and direction $`c_{2i-1}`$ into $`p_i`$; from $`p_i`$ Eve answers with priority $`2`$ and direction $`c_{2i}`$, or priority $`3`$ and direction $`c_1`$, into $`q_i`$; from $`q_i`$ Adam moves by priority $`1`$ in any direction $`c_1,\\dots,c_{2i}`$ and stays in $`q_i`$ or returns to $`\\hat q`$. $`W_1`$ is all branches, $`W_2=\\emptyset`$, and $`W_3`$ holds when the largest direction occurring infinitely often has an even index.\n\n**The game $`G^\\flat_s`$.** Merge Eve's states $`p_1,\\dots,p_s`$ into one state $`p`$ that reads the level from the last letter of the node: from $`(w,p)`$ with $`w`$ ending in $`c_{2i-1}`$, Eve has exactly the two edges of $`p_i`$ in $`G_s`$, into $`q_i`$; from $`(w,p)`$ with $`w`$ empty or ending in an even direction there is one edge, of priority $`1`$, to $`(wc_1,\\hat q)`$, which makes every position have an outgoing edge and lies only at positions that are never reached. The other clauses and the sets $`W_i`$ are those of $`G_s`$. Definition 1 of the source allows this: \"Not all edges that move to children need to be available\".\n\n**Theorem.** For every $`s\\ge1`$:\n\n1. $`G^\\flat_s`$ has $`s+2`$ states, its sets are Borel, Eve wins it with memory $`\\{0,\\dots,s\\}`$, and for every finite $`M`$ with $`|M|\\le s`$ she does not win it with memory $`M`$;\n2. there are a finite set $`Q`$ with $`s+2`$ elements and a prioritized Borel game on $`\\{0,1\\}^*\\times Q`$ with three priorities, $`W_1=\\{0,1\\}^\\omega`$ and $`W_2=\\emptyset`$, which Eve wins with memory $`\\{0,\\dots,s\\}`$ and with no memory of at most $`s`$ states.\n\nWith $`n=s+2`$: for every $`n\\ge3`$ the binary game of item 2 has $`n`$ states and least winning memory $`n-1`$. Hence every $`c\\colon\\mathbb N\\to\\mathbb N`$ such that, for every $`m`$, in every game of the class (binary tree, three priorities, at most $`m`$ states, Borel sets, $`W_1`$ full, $`W_2`$ empty) that Eve wins she wins with at most $`c(m)`$ memory states, satisfies $`c(n)\\ge n-1`$ for every $`n\\ge3`$; for $`n=2s+1`$ this is $`c(2s+1)\\ge 2s`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 18,
+      "chars": 1639,
+      "text": "- **Only one level is reachable at each Eve position.** In $`G_s`$ every reachable position with state $`p_i`$ sits at a node ending with $`c_{2i-1}`$, because the only edges into $`p_i`$ come from $`\\hat q`$ with direction $`c_{2i-1}`$. So in $`G^\\flat_s`$ the level can be read from the last letter.\n- **Transfer of memory through reachable parts.** For two prioritized games on the same tree with the same sets $`W_i`$, maps of states $`\\varphi`$ and $`\\psi`$ that preserve owners and match the edges at every reachable position, label for label and direction for direction, give the same winning memories for both players: a winning strategy with memory $`M`$ on one side is pulled back along the matched edges, keeps its memory, and its plays have images with the same labels and the same branch.\n- **$`G_s`$ and $`G^\\flat_s`$.** With $`\\varphi(p_i)=p`$ and $`\\psi(w,p)=p_{\\lambda(w)}`$, where $`\\lambda(w)`$ is the level of the last letter of $`w`$, the hypotheses hold, so Eve's memory in $`G^\\flat_s`$ is that of $`G_s`$: exactly $`s+1`$, by the theorem on $`G_s`$.\n- **The binary tree.** A simulation of finitely branching games on the binary tree with the same states, the same priorities, winning sets pulled back along a continuous decoding of branches, and the same winning memories for both players carries both memory bounds to a binary game with $`s+2`$ states; continuous preimages of Borel sets are Borel.\n\nFor $`s=2`$, $`G^\\flat_2`$ has the four states $`\\hat q,p,q_1,q_2`$, and Eve needs exactly three memory states in it and in its binary simulation; the source's game $`G_2`$ has five states and needs the same three."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 27,
+      "chars": 1429,
+      "text": "Lean proves both items of the theorem for every $`s\\ge1`$, the bound $`c(n)\\ge n-1`$ for every $`n\\ge3`$ and its case $`n=2s+1`$, the transfer theorem and every lemma about $`G^\\flat_s`$. The theorem on $`G_s`$ (exact memory $`s+1`$) and the binary simulation are main theorems of two companion results of this collection, and their Lean modules are copied into this project and proved there. Cited from the source and outside Lean: the wording of Definitions 1 and 18, Conjecture 19, Remark 20, the sentences of its Section 5.3 on finitely branching games and their simulation on the binary tree, Proposition 41 with the definition of $`G_s`$, and Lemma 42; the game $`G_s`$ is theirs. Read from the source: the edge relation of an arena may depend on the node. The class of games with $`W_1`$ full and $`W_2`$ empty, for Eve, is ours and narrower than the class of Remark 20.\n\n[Item 1 and item 2 for every s ≥ 1](lean/BCMPK4/Main.lean#L16 \"BCMPK4.main\") · [For every n ≥ 3 a binary game with n states and least memory n − 1](lean/BCMPK4/Bound.lean#L60 \"BCMPK4.exists_alt_isLeast\") · [Transfer of winning memories through reachable positions](lean/BCMPK4/Transfer.lean#L377 \"BCMPK4.winsWithMemory_transfer\") · [Every memory bound satisfies c(n) ≥ n − 1](lean/BCMPK4/Bound.lean#L75 \"BCMPK4.bound_ge\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k4-compressed-gs.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 35,
+      "chars": 215,
+      "text": "The default Lake target is `BCMPK4`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper: Remark 20, Conjecture 19 and the game G_s of Proposition 41",
+      "target": "https://arxiv.org/abs/2611.10136v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Item 1 and item 2 for every s ≥ 1",
+      "target": "lean/BCMPK4/Main.lean#L16",
+      "kind": "declaration",
+      "line": 31
+    },
+    {
+      "text": "For every n ≥ 3 a binary game with n states and least memory n − 1",
+      "target": "lean/BCMPK4/Bound.lean#L60",
+      "kind": "declaration",
+      "line": 31
+    },
+    {
+      "text": "Transfer of winning memories through reachable positions",
+      "target": "lean/BCMPK4/Transfer.lean#L377",
+      "kind": "declaration",
+      "line": 31
+    },
+    {
+      "text": "Every memory bound satisfies c(n) ≥ n − 1",
+      "target": "lean/BCMPK4/Bound.lean#L75",
+      "kind": "declaration",
+      "line": 31
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 33
+    },
+    {
+      "text": "Research note",
+      "target": "bcmp-k4-compressed-gs.pdf",
+      "kind": "pdf",
+      "line": 33
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 33
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 33
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Item 1 and item 2 for every s ≥ 1",
+      "path": "lean/BCMPK4/Main.lean",
+      "repo_path": "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Main.lean",
+      "line": 16,
+      "symbol": "BCMPK4.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "For every n ≥ 3 a binary game with n states and least memory n − 1",
+      "path": "lean/BCMPK4/Bound.lean",
+      "repo_path": "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Bound.lean",
+      "line": 60,
+      "symbol": "BCMPK4.exists_alt_isLeast",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Transfer of winning memories through reachable positions",
+      "path": "lean/BCMPK4/Transfer.lean",
+      "repo_path": "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Transfer.lean",
+      "line": 377,
+      "symbol": "BCMPK4.winsWithMemory_transfer",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Every memory bound satisfies c(n) ≥ n − 1",
+      "path": "lean/BCMPK4/Bound.lean",
+      "repo_path": "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Bound.lean",
+      "line": 75,
+      "symbol": "BCMPK4.bound_ge",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2611.10136v1",
+        "base": "2611.10136",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2611.10136v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Conjecture 19",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    },
+    {
+      "text": "Proposition 41",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    },
+    {
+      "text": "Remark 20",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.10136v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form stated by us, that for every $`n\\ge3`$ there is a prioritized Borel game on the binary tree with $`n`$ states, three priorities, $`W_1`$ the set of all branches and $`W_2=\\emptyset`$, in which the least size of a memory set with which Eve wins is $`n-1`$.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "The statement concerns how the memory bound of Bojańczyk, Casares, Manthe and Parys depends on the number of states: their Remark 20 says that if every prioritized Borel game can be won with finite memory, then for fixed numbers of states and priorities there is a uniform bound $`c_{n,k}`$, and their Conjecture 19 asks that the bound be computable.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "[Source paper: Remark 20, Conjecture 19 and the game G_s of Proposition 41](https://arxiv.org/abs/2611.10136v1)",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The game $`G_s`$ of Proposition 41 of the source has directions $`c_1,\\dots,c_{2s}`$, Adam's states $`\\hat q,q_1,\\dots,q_s`$ and Eve's states $`p_1,\\dots,p_s`$: from $`\\hat q`$ Adam requests a level $`i`$ by priority $`1`$ and direction $`c_{2i-1}`$ into $`p_i`$; from $`p_i`$ Eve answers with priority $`2`$ and direction $`c_{2i}`$, or priority $`3`$ and direction $`c_1`$, into $`q_i`$; from $`q_i`$ Adam moves by priority $`1`$ in any direction $`c_1,\\dots,c_{2i}`$ and stays in $`q_i`$ or returns to $`\\hat q`$.",
+      "line": 7,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Cited from the source and outside Lean: the wording of Definitions 1 and 18, Conjecture 19, Remark 20, the sentences of its Section 5.3 on finitely branching games and their simulation on the binary tree, Proposition 41 with the definition of $`G_s`$, and Lemma 42; the game $`G_s`$ is theirs.",
+      "line": 29,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from the source and outside Lean: the wording of Definitions 1 and 18, Conjecture 19, Remark 20, the sentences of its Section 5.3 on finitely branching games and their simulation on the binary tree, Proposition 41 with the definition of $`G_s`$, and Lemma 42; the game $`G_s`$ is theirs.",
+      "line": 29
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/bcmp-k4-compressed-gs/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/bcmp-k4-compressed-gs/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/bcmp-k4-compressed-gs/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/bcmp-k4-compressed-gs/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BCMPK4",
+        "default_targets": [
+          "BCMPK4"
+        ],
+        "lean_libs": [
+          "BCMPK4"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BCMPK4"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 24,
+    "lean_lines": 4101,
+    "lean_bytes": 184089,
+    "statement_files": 19,
+    "statement_file_paths": [
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Binary.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Bound.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Flat.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K2/Basic.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K2/Borel.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K2/Edges.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K2/Loop.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K2/Lower.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K2/Main.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K2/Plays.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K2/Upper.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K5/Arena.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K5/BinPlays.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K5/Code.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K5/Memory.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/K5/Simulation.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Main.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Sanity.lean",
+      "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Transfer.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6368,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2611.10136v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BCMPK4.main",
+        "description": "Item 1 and item 2 for every s ≥ 1",
+        "path": "lean/BCMPK4/Main.lean#L16",
+        "repo_path": "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Main.lean",
+        "line": 16,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK4.exists_alt_isLeast",
+        "description": "For every n ≥ 3 a binary game with n states and least memory n − 1",
+        "path": "lean/BCMPK4/Bound.lean#L60",
+        "repo_path": "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Bound.lean",
+        "line": 60,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK4.winsWithMemory_transfer",
+        "description": "Transfer of winning memories through reachable positions",
+        "path": "lean/BCMPK4/Transfer.lean#L377",
+        "repo_path": "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Transfer.lean",
+        "line": 377,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK4.bound_ge",
+        "description": "Every memory bound satisfies c(n) ≥ n − 1",
+        "path": "lean/BCMPK4/Bound.lean#L75",
+        "repo_path": "problems/bcmp-k4-compressed-gs/lean/BCMPK4/Bound.lean",
+        "line": 75,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/bcmp-k4-compressed-gs/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Is there a computable bound $`c(n)`$ on Eve’s winning memory across the binary-tree games in $`G_{\\mathrm{alt}}(n)`$ she wins?"
+    ],
+    "open_sources": [
+      "problems/bcmp-k4-compressed-gs/bcmp-k4-compressed-gs.pdf#page=5"
+    ],
+    "question_source": "problems/bcmp-k4-compressed-gs/README.md",
+    "idea_source": "problems/bcmp-k4-compressed-gs/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Casares",
+        "label": "Conjecture 19 · Proposition 41",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "M. Bojańczyk",
+        "label": "Conjecture 19 · Proposition 41",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "P. Parys",
+        "label": "Conjecture 19 · Proposition 41",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      },
+      {
+        "author": "S. Manthe",
+        "label": "Conjecture 19 · Proposition 41",
+        "url": "https://arxiv.org/abs/2611.10136v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "bcmp-k4-compressed-gs",
+        "b": "bcmp-k7-hs-memory",
+        "other": "bcmp-k7-hs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k1-h1",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k4-compressed-gs",
+        "b": "chromatic-memory-borel-games",
+        "other": "chromatic-memory-borel-games",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k2-gs-memory",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k2-gs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k11-landing-ambiguity",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k4-compressed-gs",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k5-binary-simulation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k3-theorem-r",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k3-theorem-r",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k10-reset-uniformisation",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k10-reset-uniformisation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k12-segment-coherence",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k12-segment-coherence",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k4-compressed-gs",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k6-profile-tower",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k14-public-bound",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k4-compressed-gs",
+        "b": "bcmp-k8-residual-index",
+        "other": "bcmp-k8-residual-index",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

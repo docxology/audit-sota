@@ -1,0 +1,1428 @@
+{
+  "chunk": "chunk-03",
+  "audited_at": "2026-12-24",
+  "methods_applied": [
+    "critical_review.claim_evidence_audit",
+    "critical_review.citation_integrity_review",
+    "critical_review.reproducibility_assessment",
+    "critical_review.logical_coherence_review",
+    "osint_integrity.claim_provenance_verification",
+    "research_methods.evidence_grading",
+    "research_methods.analytic_confidence_assessment"
+  ],
+  "records": [
+    {
+      "id": "bcmp-k5-binary-simulation",
+      "title": "Finitely branching prioritized games on the binary tree with the same states, priorities and memory",
+      "field": "Games, decisions and memory",
+      "date": "2026-12-04",
+      "audit_verdict": "supported",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Summary matches README Result and 4/4 Lean links resolve; proof and priority framing are transparently scoped; static checks clean but no kernel rebuild.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary faithfully condenses README Result (lines 9-13): binary simulation keeps states, priorities and winning memories; Prop 41 on the binary tree has 2s+1 states, W1 full, W2 empty and Eve needs s+1 memory states. Summary adds 'inner edges carry the least priority and keep the state', matching README:18; its 'that Eve wins' clause matches the binary-game item correctly."
+      },
+      "claims": [
+        {
+          "claim": "Theorem (binary simulation): every prioritized game on D* x Q with k priorities has a game on {0,1}* x Q with k priorities, a continuous decoding dec with W'_i = dec^{-1}(W_i), and P wins G with memory M iff P wins G' with memory M.",
+          "evidence_offered": "Lean links BCMPK5.binarySimulation (Main.lean:25) and BCMPK5.winsWithMemory_bin_iff (Memory.lean:378); construction proof sketch (README:17-20); research-note PDF.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:9-11. Static audit: all 4 declaration links exist, line in range, symbol is a theorem, no body sorry/admit/axiom/native_decide. Kernel not re-run at fa9259a, so proof validity is not independently established."
+        },
+        {
+          "claim": "Theorem (Proposition 41 on the binary tree): for every s there is a prioritized Borel game on {0,1}* x Q with 2s+1 states, three priorities, W1 full, W2 empty, Eve wins with memory {0,...,s} and not with |M| <= s.",
+          "evidence_offered": "Lean BCMPK5.prop41Binary (Main.lean:34) and BCMPK5.main (Main.lean:46), applying binarySimulation to companion game G_s.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:11,21. Companion BCMPK2 modules are copied into the project (README:27); their proofs were not independently audited. Statement matches source's Prop 41 as scoped by the record."
+        },
+        {
+          "claim": "The source authors state without proof that finitely branching games can be simulated on the binary tree adding neither priorities nor states; 'we prove it, in this form, for the memory of either player'.",
+          "evidence_offered": "Source citation arXiv:2611.10136v1 Section 5.3 and Proposition 41 (README:3); outside-Lean disclosure listing cited passages (README:27).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "arXiv:2611.10136v1 resolves to 'Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches' by Bojańczyk, Casares, Manthe, Parys (metadata verified). The exact quoted sentence and Proposition 41 wording were not checked against the paper full text."
+        },
+        {
+          "claim": "Consequence: any c bounding Eve's memory in the class (binary tree, three priorities, at most n states, Borel sets, W1 full, W2 empty) satisfies c(2s+1) >= s+1; for s=1, c(3) >= 2.",
+          "evidence_offered": "Lean prop41Binary/main (Main.lean:34,46) and README:13.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Logical consequence of the formalized Prop 41 theorem; note 's=1 gives c(3)>=2' is read from the same theorem at s=1."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "4/4 links found and line-in-range: Main.lean:25,34,46 and Memory.lean:378 (BCMPK5.main, binarySimulation, prop41Binary, winsWithMemory_bin_iff). No symbol/namespace mismatch. Project has 20 files, 3490 lines, 2 Statement.lean files (incl. K2), zero sorry/admit/axiom/native_decide; static scan counts 11 'decide', 19 set_option/autoImplicit entries. CI: ancestor-reused (run 48877345746 at 7ee92fc, success); pinned fa9259a run cancelled; no kernel re-check (audit local elan is v4.35/v4.36, kernel_recheck_performed=false)."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Sole external link arXiv:2611.10136v1 resolved (title/authors match Bojańczyk, Casares, Manthe, Parys); v1 is latest. README lists cited-but-outside-Lean passages (Definition 18, Conjecture 19, Section 5.3 sentence, Prop 41, Lemma 42, ancillary comparison sentences), all read by authors per README:27; exact source text not verified here. Authors credited in site evidence map."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions present (README:33-41: cd lean; lake exe cache get; lake build), default target BCMPK5, mathlib rev pinned. Research/guide PDFs present. Lean README present. Proof relies on copied companion BCMPK2 modules; no kernel rebuild at fa9259a; CI success is via ancestor 7ee92fc. Local .lean/.lake absent."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove, in a precise form stated by us, that every prioritized game ...",
+          "The authors state without proof that finitely branching games \"can be simulated ...\"; we prove it, in this form, for the memory of either player."
+        ],
+        "assessment": "hedged",
+        "notes": "Self-framed as 'a precise form stated by us'; credits Bojańczyk, Casares, Manthe and Parys for Prop 41 and the Section 5.3 sentence, and distinguishes their ancillary binary encoding whose state count grows. No claim that the source stated this exact theorem; no exclusive-priority claim."
+      },
+      "findings": [
+        {
+          "finding": "Catalogue summary matches README Result and theorem statements; 4/4 declaration links resolve to matching theorems with no forbidden Lean tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bcmp-k5-binary-simulation/README.md:9-13; problems/bcmp-k5-binary-simulation/lean/BCMPK5/Main.lean:25-46; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Proof of Prop 41 depends on companion BCMPK2 modules copied into the project; README discloses this, but no kernel rebuild exists at pinned commit (CI ancestor-reused; pinned run cancelled).",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/bcmp-k5-binary-simulation/README.md:27; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Priority framing is hedged and source is identified; source arXiv metadata matches, but the quoted 'without proof' sentence and Proposition 41 wording were not verified against the paper text.",
+          "severity": "info",
+          "confidence": "medium",
+          "evidence_ref": "problems/bcmp-k5-binary-simulation/README.md:3,29; data/citation_verification.json",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        }
+      ],
+      "strengths": [
+        "Formalizes the binary simulation for arbitrary state types, every finite direction set and every k, including memory equivalence for both players.",
+        "Clearly separates own theorem from source Proposition 41 and from the source's ancillary binary encoding.",
+        "All four declaration links point to matching theorems with no sorry/admit/axiom/native_decide; build instructions and pinned toolchain present."
+      ],
+      "gaps": [
+        "No kernel re-build at fa9259a; CI evidence is ancestor-reused (run 48877345746 at 7ee92fc).",
+        "Companion BCMPK2 modules are copied into the project and their proofs were not audited independently.",
+        "Cited source passages (Section 5.3, Prop 41, Conjecture 19) not checked against arXiv full text."
+      ],
+      "next_check": "Build BCMPK5 with Lean 4.33.1 at fa9259a and run #print axioms on BCMPK5.main, binarySimulation and winsWithMemory_bin_iff."
+    },
+    {
+      "id": "bcmp-k6-profile-tower",
+      "title": "The profile tower of a winning strategy: a Boolean combination of 2|Q|+2 F_sigma sets inside W_3",
+      "field": "Games, decisions and memory",
+      "date": "2026-12-11",
+      "audit_verdict": "supported",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Profile-tower theorem and replacement statements match 4/4 Lean links; priority and outside-Lean reliance are disclosed; only gaps are an unlinked thesis and no kernel rebuild.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result (lines 20-22): every winning strategy of Eve yields W3'(sigma) subset W3 in Bool_{2|Q|+2}; construction uses one maximal profile per state (README:31). Summary omits the generality over any W1,W2,W3 and initial position but states the core theorem faithfully."
+      },
+      "claims": [
+        {
+          "claim": "For every three-priority prioritized game on a finitely branching tree with finite states Q, every winning strategy sigma of Eve has a profile tower W3'(sigma) subset W3 that lies in Bool_{2|Q|+2}.",
+          "evidence_offered": "Lean BCMPK6.main (Main.lean:62), BCMPK6.tower_general (Next.lean:29); proof sketch via closedness of W_sigma, F_sigma count and two cases (README:26-29).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:20. All 4 declaration links exist, line-in-range, theorems, no body sorry; static only (no kernel re-check)."
+        },
+        {
+          "claim": "When W1 is full and W2 empty, replacing W3 by W3'(sigma) preserves the class, and every strategy winning the modified game wins the original with the same memory.",
+          "evidence_offered": "Lean BCMPK6.isWinning_of_withW3 (Next.lean:113) and BCMPK6.withW3_tower (Next.lean:151); README:22.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:22. Theorems state preservation of arena and memory; replacement argument is one-line in README:29."
+        },
+        {
+          "claim": "Whether Eve still wins after replacing W3 by W3'(sigma) is left open; Lean states this question as a proposition and does not assert it.",
+          "evidence_offered": "README:3,22,35; Lean formalization notes.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "README:35 explicitly says the question is stated as a proposition and not asserted; summary also says only 'yields a subset' without claiming preservation of wins. No overclaim observed."
+        },
+        {
+          "claim": "Priority and attribution: 'We prove, in a precise form stated by us'; Remark 25 of Bojańczyk, Casares, Manthe and Parys built the two-priority/one-state analogue; related material is in Manthe's thesis.",
+          "evidence_offered": "Source citation arXiv:2611.10136v1 (Section 5.2.1, Remark 25, Conjecture 19); text citation to S. Manthe, Decidability in Borel Monadic Logic (Bonn, 2026) (README:35).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Source metadata resolves (Bojańczyk, Casares, Manthe, Parys); Rem25/Conj19 wording not verified from full text. Manthe thesis has no URL/DOI, so its cited Definition 3.4.3(c)/Prop 3.4.1 passages cannot be located."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "4/4 links found line-in-range: Main.lean:62 (main), Next.lean:29 (tower_general), Next.lean:113 (isWinning_of_withW3), Next.lean:151 (withW3_tower); no symbol/namespace mismatch. 11 files, 2031 lines, Statement.lean present, zero sorry/admit/axiom/native_decide; static scan 4 'decide', 10 set_option/autoImplicit. CI ancestor-reused (run 48877345746 at 7ee92fc); pinned run cancelled; no kernel re-check."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One external link: arXiv:2611.10136v1 resolved title/authors match. README:35 says source and Manthe thesis passages were 'read in the originals'; Manthe thesis (Bonn 2026) is cited without URL/DOI. Authors credited in site evidence map. Exact source text not checked here."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions present (README:41-49: lake exe cache get; lake build), target BCMPK6, mathlib rev pinned. 11 Lean files, 2031 lines, Lean README present. No kernel rebuild at fa9259a; CI success via ancestor. Theorem uses Konig lemma from Mathlib; no auxiliary code copied visibly."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove, in a precise form stated by us, that in every prioritized game ... every winning strategy sigma of Eve has a profile tower W3'(sigma) subset W3 ...",
+          "Bojańczyk, Casares, Manthe and Parys conjecture that ...; their Remark 25 builds such a set for two priorities and one state."
+        ],
+        "assessment": "hedged",
+        "notes": "Clearly credits Remark 25 for the two-priority/one-state construction and Conjecture 19; frames own theorem as 'precise form stated by us' and identifies the count 2|Q|+2 and statements as theirs. Does not claim to settle the source conjecture (open replacement question)."
+      },
+      "findings": [
+        {
+          "finding": "Catalogue summary matches README Result; 4/4 declaration links resolve to matching theorems (main, tower_general, withW3_tower, isWinning_of_withW3) with no forbidden Lean tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bcmp-k6-profile-tower/README.md:20-22,37; problems/bcmp-k6-profile-tower/lean/BCMPK6/Main.lean:62; problems/bcmp-k6-profile-tower/lean/BCMPK6/Next.lean:29-151; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Open replacement question is explicitly not asserted in Lean or README; priority language is hedged and no overclaim of solving Conjecture 19 appears.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bcmp-k6-profile-tower/README.md:3,22,35",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Manthe's thesis is cited for specific passages without URL/DOI; exact source passages (Remark 25, Conjecture 19, thesis Def 3.4.3(c)) are not independently checkable from supplied metadata.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/bcmp-k6-profile-tower/README.md:35; data/citation_verification.json",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "No kernel rebuild at pinned commit: CI disposition is ancestor-reused (run 48877345746 at 7ee92fc); pinned fa9259a run cancelled; local audit tools differ (v4.35/v4.36).",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json; problems/bcmp-k6-profile-tower/README.md:43-49",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Formalizes the profile-tower bound for all W1,W2,W3, finite Q and any winning sigma, plus replacement theorems.",
+        "Explicitly leaves the decisive question (does Eve still win with W3 replaced) open and states it as a proposition rather than asserting it.",
+        "Detailed outside-Lean accounting (source and thesis) and clean static Lean scan."
+      ],
+      "gaps": [
+        "Manthe thesis lacks a locator (URL/DOI) for cited definitions and propositions.",
+        "No kernel re-check at pinned commit; CI evidence ancestor-reused.",
+        "Source paper passages (Remark 25, Section 5.2.1, Conjecture 19) not verified against full text."
+      ],
+      "next_check": "Build BCMPK6 at fa9259a and check #print axioms BCMPK6.main/tower_general; locate Manthe thesis passages or obtain stable identifier."
+    },
+    {
+      "id": "bcmp-k7-hs-memory",
+      "title": "A three-priority game with s+1 states in which Eve needs exactly s+1 memory states",
+      "field": "Games, decisions and memory",
+      "date": "2026-12-04",
+      "audit_verdict": "supported",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Exact s+1 memory lower bound for H_s and its binary game matches 3/3 Lean links; source scheme credited and class scoped narrower; no kernel rebuild.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result and theorem items 1-4 (README:17-24): binary-tree game with n states has least winning memory n, giving c(n)>=n; H_s has one Eve state reading the request level and s Adam states with downward moves; pointer strategy wins with s+1 and the level induction (scheme of source Lemma 42) shows s do not suffice."
+      },
+      "claims": [
+        {
+          "claim": "For every n>=2 there is a binary-tree prioritized Borel game with n states, three priorities, W1 full and W2 empty whose least winning memory for Eve is exactly n; hence every bound c(n) on Eve's memory in this class satisfies c(n)>=n.",
+          "evidence_offered": "Lean BCMPK7.main (Main.lean:14), BCMPK7.exists_alt_isLeast (Bound.lean:27), BCMPK7.bound_ge (Bound.lean:43); proof sketch README:28-32.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:17-24. 3/3 declaration links found, line-in-range, theorems, no body sorry; static only (no kernel rebuild)."
+        },
+        {
+          "claim": "The game H_s has s+1 states (one Eve state reading the request level, s Adam states that may request any level and move down), Eve wins with memory {0,...,s} via a pointer strategy, and no memory of size <=s suffices.",
+          "evidence_offered": "Proof sketch README:9-15,28-31; Lean formalization of all four theorem items (Main.lean:14) and H_s lower bound.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:9-22. The construction and both bounds match the stated theorem; proof validity not kernel re-checked."
+        },
+        {
+          "claim": "Attribution/scope: 'in a precise form stated by us'; Conjecture 19 and Remark 20 of Bojańczyk, Casares, Manthe and Parys frame the question; the lower bound follows the scheme of their Lemma 42, while H_s and its proofs are ours; the W1-full/W2-empty class is narrower than Remark 20.",
+          "evidence_offered": "Source citation arXiv:2611.10136v1 (Conjecture 19, Remark 20, Prop 41 game G_s, Lemma 42, Claims 43-44); outside-Lean reading (README:34,38).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "README:3,34,38. Exact source passages not verified from full text; scope narrowing is stated explicitly, which avoids overclaiming."
+        },
+        {
+          "claim": "Whether a computable function c(n) bounds Eve's winning memory in all games of G_alt(n) she wins remains open.",
+          "evidence_offered": "README/open-question source in research note PDF page 6; theorem gives only a lower bound.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Record does not solve Conjecture 19; presents exact lower bound only. No overclaim."
+        }
+      ],
+      "lean": {
+        "declaration_links": 3,
+        "links_checked": 3,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "3/3 links found line-in-range: Main.lean:14 (main), Bound.lean:27 (exists_alt_isLeast), Bound.lean:43 (bound_ge); no mismatch. 21 files, 3631 lines, 2 Statement.lean files (incl. K5), zero sorry/admit/axiom/native_decide; static scan 19 'decide', 20 set_option/autoImplicit. CI ancestor-reused (run 48877345746 at 7ee92fc); pinned run cancelled; no kernel re-check."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "arXiv:2611.10136v1 resolves to Bojańczyk, Casares, Manthe, Parys. README:38 lists source passages outside Lean (Definitions 1/18, Conj 19, Remark 20, Section 5.3, Prop 41, Lemma 42, Claims 43-44); authors read originals per README. Source text not independently verified. Authors credited in site evidence map."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions present (README:44-52), target BCMPK7, mathlib pinned. 21 files, 3631 lines; Lean README present. Pointer strategy, loop lemma and binary simulation modules are copied from companion results (README:38); no kernel rebuild at fa9259a."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove, in a precise form stated by us, that for every n>=2 there is a prioritized Borel game on the binary tree with n states ... least size of a memory set ... is n",
+          "In our reading, the lower bound follows the scheme of the authors' proof of their Lemma 42 ...; the game H_s and the proofs for it are ours."
+        ],
+        "assessment": "hedged",
+        "notes": "Distinguishes own game H_s and its proofs from the source's Lemma 42 scheme; explicitly notes the class is narrower than Remark 20 and that Conjecture 19's computable bound question stays open. No priority overreach."
+      },
+      "findings": [
+        {
+          "finding": "Summary matches README theorem (H_s has s+1 states; least winning memory n; c(n)>=n); 3/3 declaration links resolve to matching theorems with no forbidden Lean tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bcmp-k7-hs-memory/README.md:17-24,40; problems/bcmp-k7-hs-memory/lean/BCMPK7/Main.lean:14; problems/bcmp-k7-hs-memory/lean/BCMPK7/Bound.lean:27,43; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Scope and attribution are honestly bounded: lower-bound scheme credited to source Lemma 42; W1-full/W2-empty class declared narrower than source Remark 20; no claim to resolve Conjecture 19.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bcmp-k7-hs-memory/README.md:3,34,38",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Source metadata (arXiv:2611.10136v1) matches Bojańczyk/Casares/Manthe/Parys, but cited Conjecture 19/Lemma 42/Remark 20 passages were not checked against full text.",
+          "severity": "info",
+          "confidence": "medium",
+          "evidence_ref": "problems/bcmp-k7-hs-memory/README.md:3,38; data/citation_verification.json",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Companion BCMPK5 binarySimulation modules are copied into the project; no kernel rebuild at pinned commit (CI ancestor-reused via 7ee92fc; pinned run cancelled).",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/bcmp-k7-hs-memory/README.md:38; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Exact sharp lower bound c(n)>=n for every n>=2, with an explicit small game H_s and binary-tree version.",
+        "Transparent scope: class strictly narrower than source's Remark 20; lower-bound proof scheme credited to source Lemma 42.",
+        "Clean static Lean project (zero forbidden tokens) and detailed outside-Lean accounting."
+      ],
+      "gaps": [
+        "No kernel re-check at pinned commit; CI evidence is ancestor-reused.",
+        "Companion BCMPK5 module proofs copied and not independently audited.",
+        "Source passages (Conjecture 19, Lemma 42, Claims 43-44) not verified against arXiv text."
+      ],
+      "next_check": "Build BCMPK7 with Lean 4.33.1 at fa9259a and run #print axioms BCMPK7.main, exists_alt_isLeast, bound_ge."
+    },
+    {
+      "id": "bcmp-k8-residual-index",
+      "title": "Winning with k memory states and the residual index of a winning strategy",
+      "field": "Games, decisions and memory",
+      "date": "2026-12-04",
+      "audit_verdict": "supported",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Residual-index equivalence matches README and 4/4 Lean links; record explicitly does not decide Conjecture 19 and dates its novelty search; no kernel rebuild.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary condenses Theorem 3 (README:19): for every game on a tree-like arena with arbitrary D,Q,Lambda and winning condition, player wins with <=k memory states iff some winning strategy sigma has residual index <=k at every position; memory is built by coding the current residual and shifting along edges (README:34). Accurate."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 3: for all types D,Q,Lambda, every game on a tree-like arena, every player P and k, P wins with at most k memory states iff P has a winning strategy sigma with at most k distinct residuals at every position.",
+          "evidence_offered": "Lean BCMPK8.main (Backward.lean:221), BCMPK8.backward (Backward.lean:209); proof sketch Lemmas 6,8,12,13 (README:32-35).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:19. 4/4 declaration links found, line-in-range, theorems, no body sorry; static only."
+        },
+        {
+          "claim": "Corollary 4: least memory equals infimum over winning strategies of the supremum of residual indices in N union {infinity}; at k=0 both sides fail (Proposition 5).",
+          "evidence_offered": "Lean BCMPK8.leastMemory_eq (Consequences.lean:23); README:21-28.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:21-28. Theorem states equality in N-infinity; boundary k=0 handled explicitly."
+        },
+        {
+          "claim": "Proposition 15: a computable memory bound c on G_alt(n) exists iff a computable residual-index bound exists; the question is stated as a proposition and not asserted.",
+          "evidence_offered": "Lean BCMPK8.questionO1_iff (Consequences.lean:56); README:36,40.",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "README:36,40. Equivalence is formalized; the existence question is left as an open proposition. Record explicitly says theorem 'does not decide Conjecture 19'."
+        },
+        {
+          "claim": "Novelty: 'We found no equal statement in the sources read and searched (4 December 2026)'.",
+          "evidence_offered": "Bounded search statement in README:3; no search log or corpus supplied.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Claim is scoped to sources read/searched and dated; not independently verifiable from supplied evidence, but properly qualified."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "4/4 links found line-in-range: Backward.lean:221 (main), Backward.lean:209 (backward), Consequences.lean:23 (leastMemory_eq), Consequences.lean:56 (questionO1_iff); no mismatch. 7 files, 1183 lines, Statement.lean present, zero sorry/admit/axiom/native_decide; static scan 6 autoImplicit/set_option, no decide. CI ancestor-reused (run 48877345746 at 7ee92fc); pinned run cancelled; no kernel re-check."
+      },
+      "citations": {
+        "count_external": 5,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "5 link instances, 2 unique arXiv sources: 2611.10136v1 (Bojańczyk, Casares, Manthe, Parys) and 1602.08912v2 (Le Roux, Pauly, 'Extending Finite Memory Determinacy to Multiplayer Games'); both resolved with matching author names. README says originals read (Definition 10, Section 4.1, Conj 19, Remark 20; Le Roux-Pauly Definition 1/Observation 2 Item 4). Automated duplicate-URL flags (CP-09) for repeated links; harmless."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions present (README:46-54), target BCMPK8, mathlib pinned. 7 files, 1183 lines; Lean README present. Statement file present. No kernel rebuild at fa9259a; CI success via ancestor."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove, in a precise form stated by us, that for every game on a tree-like arena ...",
+          "We found no equal statement in the sources read and searched (4 December 2026)."
+        ],
+        "assessment": "hedged",
+        "notes": "Novelty search claim is scoped and dated; theorem is framed as 'a precise form stated by us' and explicitly said not to decide Conjecture 19. Attributes definitions and residual restarts to Bojańczyk et al. and Le Roux-Pauly."
+      },
+      "findings": [
+        {
+          "finding": "Catalogue summary matches README Theorem 3 and Corollary 4; 4/4 declaration links resolve to matching theorems with no forbidden Lean tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bcmp-k8-residual-index/README.md:19-28,42; problems/bcmp-k8-residual-index/lean/BCMPK8/Backward.lean:209-221; problems/bcmp-k8-residual-index/lean/BCMPK8/Consequences.lean:23,56; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Record is logically careful about limits: explicitly says the theorem does not decide Conjecture 19 and that the computable-bound question is a proposition, not an assertion; novelty search is bounded and dated.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bcmp-k8-residual-index/README.md:3,36,40",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Both unique arXiv sources resolve with matching titles/authors; exact cited definitions/observations (Definition 10, Section 4.1, Conj 19, Le Roux-Pauly Def 1/Obs 2 Item 4) were not verified against full texts; repeated URLs triggered only low duplicate-link flags (CP-09).",
+          "severity": "info",
+          "confidence": "medium",
+          "evidence_ref": "problems/bcmp-k8-residual-index/README.md:3,32,40; data/citation_verification.json",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "No kernel rebuild at pinned commit: CI disposition ancestor-reused (run 48877345746 at 7ee92fc); pinned fa9259a run cancelled.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json; problems/bcmp-k8-residual-index/README.md:48-54",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Exact characterization (Theorem 3) and infimum corollary for arbitrary state/type/winning-condition classes.",
+        "Explicitly separates open Conjecture 19 from the proved equivalence and dates/bounds the novelty search.",
+        "Clean static Lean project with 4/4 links matching theorems; citations resolved to matching authors."
+      ],
+      "gaps": [
+        "No kernel re-check at pinned commit; CI evidence ancestor-reused.",
+        "Cited source passages not checked against arXiv full text.",
+        "Repeated URLs in README produce duplicate-link flags (cosmetic)."
+      ],
+      "next_check": "Build BCMPK8 at fa9259a with Lean 4.33.1 and check #print axioms BCMPK8.main and leastMemory_eq."
+    },
+    {
+      "id": "big-match-two-horizons",
+      "title": "A common clock policy for two horizons in the Big Match",
+      "field": "Games, decisions and memory",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Summary matches README limits and full-history value; 3/3 Lean links resolve; source PDF resolution status is inconsistent and authors are uncredited in the site map.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "README has no '## Result' heading; result statements are in lines 5-11: lim_{n->inf} lim_{m->inf} V_{n,m} = (3-sqrt5)/2 (loss) and for horizons 1,M optimal common guaranteed average payoff -(M-1)/(3M+1) even with full history, attained by a clock policy. Summary matches values and limit order (m, longer horizon, to infinity first). Minor wording: summary says 'exact common guarantee' without 'average payoff', mixing negative payoff with the earlier loss convention."
+      },
+      "claims": [
+        {
+          "claim": "The optimal common clock policy for two Big Match horizons has iterated limiting loss (3-sqrt5)/2: lim_{n->inf} lim_{m->inf} V_{n,m} = (3-sqrt5)/2 for 1<=n<=m.",
+          "evidence_offered": "Lean BigMatchHorizons.sharedLoss_limit_bound (TwoHorizons.lean:247), prefixLimit_tendsto_golden (TwoHorizons.lean:414); proof outline (README:15-17).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:5-9. 3/3 declaration links found line-in-range, theorems, no body sorry; static only (no kernel rebuild)."
+        },
+        {
+          "claim": "For horizons 1 and M>=1, the optimal common guaranteed average payoff is -(M-1)/(3M+1) even when the player can use full history, and one clock policy attains it.",
+          "evidence_offered": "Lean BigMatchHorizons.exact_two_horizon_history (History.lean:202); proof outline README:17.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:11. Lean theorem gives IsGreatest over valid history policies of (-oneRoundLoss m)."
+        },
+        {
+          "claim": "Formal scope: the two-horizon result lets the opponent best-respond at each horizon and the common policy depend on the pair; the source's growing-suffix recall question concerns a different policy class.",
+          "evidence_offered": "README:21 Formal scope section; source paper supplies fixed-horizon starting point.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "README:21 explicitly separates this result from the recall question, avoiding overclaim of answering the source's original question."
+        },
+        {
+          "claim": "The note is inspired by the recall question in Hansen, Ibsen-Jensen and Neyman, 'The Big Match with a Clock and a Bit of Memory', Mathematics of Operations Research 2023, Section 5.2.",
+          "evidence_offered": "External link to pure.au.dk PDF (README:3).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Link reachable per datacite/http cache (HEAD 200, application/pdf) but CV record/CP-06 marked resolution failed; PDF text (title/authors/§5.2) not read, so bibliographic identity not independently verified."
+        }
+      ],
+      "lean": {
+        "declaration_links": 3,
+        "links_checked": 3,
+        "broken_links": [],
+        "statement_file": false,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "3/3 links found line-in-range: History.lean:202 (exact_two_horizon_history), TwoHorizons.lean:247 (sharedLoss_limit_bound), TwoHorizons.lean:414 (prefixLimit_tendsto_golden); README link titles are absent so title_match is null, but declarations match descriptions. No Statement.lean (statements live in modules); 7 files, 1462 lines, zero sorry/admit/axiom/native_decide; static scan 1 'decide'. CI ancestor-reused (run 48877345746 at 7ee92fc); pinned run cancelled; no kernel re-check."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["publisher"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "no credited author name in site evidence/authors map (CI-04) although README names Hansen, Ibsen-Jensen and Neyman"
+        ],
+        "notes": "One external URL (pure.au.dk repository PDF). citation_verification record marks resolution failed and CP-06 lists it as unresolved, but citation_cache http entry shows HEAD 200, content_type application/pdf, final_url identical (2026-12-25). No PDF text extraction done; title/authors/§5.2 unverified. Site evidence_authors empty."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build section README:27-34: cd lean; lake build (no lake exe cache get; README says Lake uses pinned toolchain and lake-manifest revisions). 7 Lean files, 1462 lines, Lean README present. No separate Statement.lean; statements are theorems in History/TwoHorizons. No kernel rebuild at fa9259a."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "No novelty or priority claim: README says 'the note asks what one policy can guarantee at two evaluation horizons' and credits the source paper for inspiration/starting point. Extracted trigger 'first' at README:17 refers to 'first-round hazard', not priority."
+      },
+      "findings": [
+        {
+          "finding": "Summary matches README's two explicit result statements (limits and horizons 1,M value); no '## Result' heading so site text is an editorial condensation, but substance is accurate aside from 'guarantee' sign convention.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/big-match-two-horizons/README.md:5-11",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "3/3 Lean links resolve to matching theorems; no Statement.lean is present, and no kernel rebuild exists at pinned commit (CI ancestor-reused).",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/big-match-two-horizons/README.md:23,29; problems/big-match-two-horizons/lean/BigMatchHorizons/History.lean:202; problems/big-match-two-horizons/lean/BigMatchHorizons/TwoHorizons.lean:247,414; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Citation status is inconsistent: CP-06/CV mark the source PDF unresolved, while citation_cache HTTP probe shows 200 application/pdf; PDF content (authors/title/§5.2) was not read. Site evidence map credits no authors despite README naming them (CI-04).",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/big-match-two-horizons/README.md:3; data/citation_verification.json; data/citation_cache.json; audits/catalogue-integrity.md:CI-04",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Formal scope honestly distinguishes the two-horizon result (opponent best-responds per horizon; policy may depend on pair) from the source's growing-suffix recall question; no overclaim.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/big-match-two-horizons/README.md:21",
+          "method_ids": [
+            "critical_review.logical_coherence_review",
+            "critical_review.claim_evidence_audit"
+          ]
+        }
+      ],
+      "strengths": [
+        "Two explicit formalized results with exact constants and matching Lean declarations; proof outline is concise and checkable.",
+        "Formal scope clearly limits how the result relates to the source recall question.",
+        "Clear build instructions and pinned toolchain/mathlib manifest."
+      ],
+      "gaps": [
+        "No separate Statement.lean; statements are embedded in proof modules.",
+        "Source PDF bibliographic identity/§5.2 content not independently verified; CV resolution status contradicts HTTP cache.",
+        "No credited author names in site evidence map (CI-04) despite README attribution.",
+        "No kernel re-check at pinned commit."
+      ],
+      "next_check": "Build BigMatchHorizons at fa9259a and fetch the source PDF text to verify title, authors and §5.2 recall question."
+    },
+    {
+      "id": "binary-rota-basis-ranks-four-five",
+      "title": "Rota's basis conjecture for binary matroids and a reduction in rank five",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-23",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "medium",
+      "confidence": "high",
+      "one_line": "Ranks <=4 and rank-5 reduction match 86 Lean links, but no CI success evidence exists for its 36k-line root and the catalogue summary understates conditionality and omits ranks <=4.",
+      "summary_accuracy": {
+        "verdict": "partial",
+        "notes": "Summary's first sentence matches Theorem 6(a) (full-flat frames have good placements) but omits the main proved results: R2'(2), R2'(3), vector form in dimensions <=4 (README:3,32). Second sentence ('Two conditions ... suffice to settle the remaining frames and hence the binary rank-five case') turns README's conditional reduction (README:3,36: 'if every frame without a full flat has one, then R2'(4) and vector form in dimension five hold; hypothesis follows from DoublyOccupiedStatement and SinglyOccupiedStatement') into apparent settlement without stating the two conditions are unproved hypotheses. README/title call it 'a reduction of rank five' and credit Correia/Uyar claims."
+      },
+      "claims": [
+        {
+          "claim": "We prove in Lean the case of binary matroids of rank at most four, prove equivalence of the binary matroid conjecture to the vector form over F_2 in every dimension n>=5, and give ten theorems including cofactor-vanishing, obstruction frames and failure of the coupling law.",
+          "evidence_offered": "86 declaration links (67 theorems, 19 defs) across RotaBinary modules; README:3,7-18,32,38-44,52-65.",
+          "evidence_type": "lean",
+          "verdict": "not-assessable",
+          "severity": "medium",
+          "note": "Static audit: all 86 links found, line-in-range, theorem declarations with no body sorry, zero forbidden tokens; statements present. However the kernel-proof claim cannot be confirmed: no successful CI run exists for this root, and no local kernel rebuild was performed. Proof validity is specialist/kernel-level beyond static evidence."
+        },
+        {
+          "claim": "Theorem 6: a frame of four bases of F_2^5 with a full flat has a good placement; if every frame without a full flat has one then R2'(4) and vector form in dimension five hold; that hypothesis follows from DoublyOccupiedStatement and SinglyOccupiedStatement on occupancy of flats F_ab(A_{i0}).",
+          "evidence_offered": "Lean fullP_good/fullPXq_full (FullP.lean:232, FullPXQAsm.lean:41), NoFullFlatStatement and implications (FullFlat.lean:43-57), occupancy statements and vectorStatementAt_five_of_occupancy with hypotheses (OccupancySplit.lean:41-79); README:36,48.",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "README:36 states the reduction conditionally and says rank five is claimed elsewhere; main theorem takes DoublyOccupiedStatement/SinglyOccupiedStatement as hypotheses (decl_text at OccupancySplit.lean:79). The record is transparent; the catalogue summary is not."
+        },
+        {
+          "claim": "Catalogue summary: 'Two conditions on the occupancy of codimension-two flats suffice to settle the remaining frames and hence the binary rank-five case.'",
+          "evidence_offered": "README Theorem 6 reduction and README:3,36; no unconditional proof of the occupancy conditions in README or declarations.",
+          "evidence_type": "inference",
+          "verdict": "overclaim",
+          "severity": "medium",
+          "note": "Summary omits that the two occupancy statements are open hypotheses and that binary rank five is not proved here (README title: 'a reduction in rank five'; README:20 notes preprints by Correia and Uyar). Correction: 'Two occupancy conditions would imply the remaining frames and hence binary rank five; they are left as hypotheses.'"
+        },
+        {
+          "claim": "Binary rank five is claimed by T. Correia (Zenodo 10.5281/zenodo.24865975) and A. Uyar (Zenodo 10.5281/zenodo.25128724); Theorem 6 is a reduction independent of both.",
+          "evidence_offered": "DOI links to both Zenodo records (README:3,20,69); Correia cited not read; Uyar grid shape compared (nothing imported).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Both DOIs resolve via DataCite to matching authors/titles: Correia 'Five sequential bases of F2^5 admit irrevocable row assignments...' and Uyar \"Rota's Basis Conjecture in Rank Five\". Record distinguishes reading/crediting and discloses not-read items (README:69)."
+        },
+        {
+          "claim": "Ranks three and four were settled earlier for all matroids by W. Chan (1995), M. Cheung (2012), and M. Kirchweger, M. Scheucher and S. Szeider (SAT 2022); attribution is argued outside Lean.",
+          "evidence_offered": "Plain-text journal citations (README:3,20,67) with no links or DOIs.",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "No external link or bibliographic identifier supplied beyond author/year/venue; cannot verify from supplied evidence. Automated CP-04 author_mismatch on arXiv:2612.11136 is a sentence-window false positive (README attributes Ercan at lines 20 and 69)."
+        }
+      ],
+      "lean": {
+        "declaration_links": 86,
+        "links_checked": 86,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "86/86 links found line-in-range: 67 theorems + 19 defs (e.g., Statement.lean:31,38,45; BridgeMain.lean:18; RankThree.lean:150; EsLaw.lean:72,83; OccupancySplit.lean:79; RepeatedBasisFrame.lean:299). No body sorry, zero forbidden tokens. Very heavy project: 107 files, 36,421 lines, 3,367 'decide' occurrences, 106 set_option/autoImplicit. CI: NO SUCCESS EVIDENCE for this root (in .lean ci coverage no_success_evidence; added in 00d8007 where run 51430986641 failed; fa9259a run cancelled/group 1; no ancestor success). No kernel re-check."
+      },
+      "citations": {
+        "count_external": 10,
+        "kinds": ["doi", "arxiv"],
+        "not_read_mentions": 1,
+        "attribution_flags": [
+          "CP-04 author_mismatch on arXiv:2612.11136v1 is a context-window false positive; README correctly attributes Theorem A to E. Ercan (lines 20, 69)",
+          "no credited author name in site evidence/authors map (CI-04) despite extensive README credits (Chow, Chan, Cheung, Kirchweger, Scheucher, Szeider, Correia, Uyar, Ercan, Kuehn, Rado, Bollen, Draisma)",
+          "repeated source URLs within record (CP-09): Zenodo DOIs x2 each and arXiv:2612.11136v1 x2"
+        ],
+        "notes": "10 link instances, 4 unique scholarly URLs + plain-text refs. Resolved metadata matches README: arXiv:2612.11136v1 = Eren Ercan, 'Rota's basis conjecture in dimension and characteristic p' (Theorem A); arXiv:2612.13854v1 = Marcus Kuehn, 'Rota's basis conjecture for random trees'; Zenodo DOIs = Correia and Uyar. README:69 explicitly lists cited-not-read items (Rado; Bollen-Draisma Remark 4.1; Correia) and form-only comparisons of lean4human statements; many other works cited as plain journal text without links."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence",
+        "notes": "Build instructions present (README:73-79: cd lean; lake exe cache get; lake build), target RotaBinary, mathlib pinned; 107 Lean files, 36,421 lines, Lean README present, Statement.lean present. Large computational proof (3,367 decide occurrences) with no successful CI build at any commit and no local kernel rebuild; local audit elan only v4.35/v4.36 (kernel_recheck_performed=false)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove in Lean the case of binary matroids of rank at most four, prove that the case of all binary matroids is equivalent to the vector form over F_2 in every dimension n>=5, and reduce binary rank five to two statements ...",
+          "Ranks three and four were settled earlier for all matroids ...; here the binary case of these ranks has a proof checked by the Lean kernel. Binary rank five is claimed by T. Correia ... and A. Uyar ...",
+          "Theorem 6 is a reduction independent of both."
+        ],
+        "assessment": "hedged",
+        "notes": "Credit and prior claims are unusually explicit: ranks 3/4 credited to Chan/Cheung/Kirchweger-Scheucher-Szeider; rank 5 credited to Correia and Uyar; Theorem 6 presented as a reduction. Caveat: the catalogue title/summary drop the 'reduction' qualifier and rank<=4 results."
+      },
+      "findings": [
+        {
+          "finding": "All 86 declaration links (67 theorems, 19 defs) resolve line-in-range with theorem signatures matching README table and zero sorry/admit/axiom/native_decide; credits and outside-Lean reading are extensively disclosed.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/binary-rota-basis-ranks-four-five/README.md:52-69; problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeMain.lean:18; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "No successful CI build evidence exists for this root: the Lean project (107 files, 36,421 lines, 3,367 decide occurrences) was added in 00d8007 where CI run 51430986641 failed; pinned fa9259a run cancelled; no ancestor success and no local kernel rebuild. Kernel-check claims are therefore uncorroborated.",
+          "severity": "medium",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json (ci.coverage, ci.summary); problems/binary-rota-basis-ranks-four-five/README.md:52",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment",
+            "critical_review.claim_evidence_audit"
+          ]
+        },
+        {
+          "finding": "Catalogue title/summary compress the rank-five result: title omits ranks <=4, and summary presents a conditional reduction (open DoublyOccupied/SinglyOccupied hypotheses) as 'suffice to settle ... hence the binary rank-five case'. README:3,36 explicitly calls it a reduction.",
+          "severity": "medium",
+          "confidence": "high",
+          "evidence_ref": "data/chunks/chunk-03.json (summary); problems/binary-rota-basis-ranks-four-five/README.md:3,36",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Citation attribution is largely accurate: resolved arXiv/Zenodo metadata matches README; CP-04 author mismatch on arXiv:2612.11136 is a sentence-window artifact (E. Ercan correctly credited at lines 20,69). Caveats: ranks 3/4 references are plain text with no links; several items cited-not-read are disclosed; site evidence map credits no authors (CI-04); repeated URLs flagged CP-09.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/binary-rota-basis-ranks-four-five/README.md:3,20,69; data/citation_verification.json; audits/catalogue-integrity.md:CI-04",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        }
+      ],
+      "strengths": [
+        "Comprehensive formalization with 86 declaration links spanning all numbered statements, statement file present, clean forbidden-token scan.",
+        "Unusually detailed credits and prior-claim accounting (Chan/Cheung/Kirchweger-Scheucher-Szeider; Correia; Uyar; Ercan; Kuehn; Chow; Bollen-Draisma), with explicit cited-not-read list.",
+        "Distinguishes proved ranks <=4, equivalence bridge, and conditional rank-5 reduction in README; includes explicit obstructions and failed sufficient conditions."
+      ],
+      "gaps": [
+        "No successful CI run for this root and no local kernel rebuild; 36k-line proof with 3,367 decide occurrences remains unverified by execution.",
+        "Catalogue summary/title omit ranks <=4 and drop the conditional status of the two occupancy hypotheses, risking overreading as proof of binary rank 5.",
+        "Ranks 3/4 prior-work references lack links/DOIs; exact cited passages not checked against full texts.",
+        "No credited author names in site evidence map (CI-04)."
+      ],
+      "next_check": "Run lake build for problems/binary-rota-basis-ranks-four-five/lean with Lean 4.33.1 (cache get) and check #print axioms RotaBinary.main_bridge, r2'_three, vectorStatementAt_four, vectorStatementAt_five_of_occupancy."
+    },
+    {
+      "id": "binary-tree-minors-in-bipartite-doubles",
+      "title": "Binary tree minors and reconfiguration buffers in symmetric bipartite doubles",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Two theorems match 2/2 Lean links and proof outline; scope limited to symmetric doubles vs broader conjecture; no Statement.lean, site attribution missing, no kernel rebuild.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "README has no '## Result' heading; statements are in lines 5-7 and 13. Summary matches: min side-to-side temporary loss = 1+pw(H); excluding a rooted binary tree on t>=2 vertices as bipartite topological double minor gives reconfiguration loss <=2t-3 on induced subgraphs; side buffer <=t-1 sharp at H=K_{t-1}."
+      },
+      "claims": [
+        {
+          "claim": "For every nonempty H, the minimum temporary loss in set size when reconfiguring one side of D(H) into the other by single-vertex additions/removals is exactly 1+pw(H).",
+          "evidence_offered": "Lean DoubleTreeMinors.side_tar_iff_pathwidth (Tar.lean:125); proof outline README:12.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:5,13. 2/2 declaration links found line-in-range, theorems, no body sorry; static only (no kernel rebuild)."
+        },
+        {
+          "claim": "If the generating symmetric doubles exclude the same rooted binary tree on t>=2 vertices as a bipartite topological double minor, any two equal-size independent sets in any induced subgraph can be reconfigured with temporary loss at most 2t-3; the side-to-side buffer is at most t-1, attained at H=K_{t-1}.",
+          "evidence_offered": "Lean DoubleTreeMinors.excluded_tree_induced_tar (TarWidth.lean:101); proof outline README:11-13.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:7,13. Sharpness at t-1 is for the two sides of a generating double (README:17); theorem covers induced subgraphs."
+        },
+        {
+          "claim": "Source question (De Berg, Jansen, Mukherjee, Discrete Applied Mathematics 2018 section 6): must hereditary graph classes with unbounded independent-set reconfiguration buffers contain arbitrarily deep complete binary trees as bipartite topological double minors? The note treats hereditary classes generated by symmetric bipartite doubles; broader conjecture concerns all hereditary classes.",
+          "evidence_offered": "External arXiv link 1610.03766v1 (README:3); formal scope README:17.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "arXiv API check: 1610.03766 = 'Independent Set Reconfiguration Thresholds of Hereditary Graph Classes' by Mark de Berg, Bart M. P. Jansen, Debankur Mukherjee (matches attribution; link is html/1610.03766v1). Exact section 6 question text not checked."
+        }
+      ],
+      "lean": {
+        "declaration_links": 2,
+        "links_checked": 2,
+        "broken_links": [],
+        "statement_file": false,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "2/2 links found line-in-range: TarWidth.lean:101 (excluded_tree_induced_tar), Tar.lean:125 (side_tar_iff_pathwidth); README links lack title attributes so title_match null but declarations match. No Statement.lean (statements in modules). 64 files, 9,068 lines, zero sorry/admit/axiom/native_decide; static scan 42 'decide', 1 maxHeartbeats, 1 set_option. CI ancestor-reused (run 48877345746 at 7ee92fc); pinned run cancelled; no kernel re-check."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "no credited author name in site evidence/authors map (CI-04) although README names De Berg, Jansen and Mukherjee"
+        ],
+        "notes": "One external link https://arxiv.org/html/1610.03766v1; citation_verification left resolution 'not attempted' (html variant), so manually checked arXiv API: title/authors match de Berg/Jansen/Mukherjee. Exact section 6 question and journal publication (Discrete Applied Mathematics 2018) not independently verified. Site evidence_authors empty."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions present (README:23-30: cd lean; lake build), target DoubleTreeMinors, mathlib pinned. 64 Lean files, 9,068 lines, Lean README present; no separate Statement.lean; project includes ResidualFlow directory (support code, likely copied). 42 decide occurrences and 1 maxHeartbeats option. No kernel rebuild at fa9259a."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "No novelty claim: framed as a note treating symmetric-double-generated classes in response to a source question. README:17 says 'The broader conjecture concerns all hereditary graph classes.' Extracted 'first'/'conjecture' triggers are not priority claims."
+      },
+      "findings": [
+        {
+          "finding": "Summary matches README's explicit statements; 2/2 Lean links resolve to matching theorems with no forbidden Lean tokens, and scope distinction (symmetric doubles vs all hereditary classes) is explicit.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/binary-tree-minors-in-bipartite-doubles/README.md:5-7,13,17,19; problems/binary-tree-minors-in-bipartite-doubles/lean/DoubleTreeMinors/TarWidth.lean:101; problems/binary-tree-minors-in-bipartite-doubles/lean/DoubleTreeMinors/Tar.lean:125; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "External arXiv link 1610.03766v1 was not resolved by the CV pipeline (html URL), but manual arXiv API check confirms title/authors match De Berg, Jansen, Mukherjee; exact section 6 question text and journal metadata not verified. Site evidence map credits no authors (CI-04).",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/binary-tree-minors-in-bipartite-doubles/README.md:3; data/citation_verification.json; audits/catalogue-integrity.md:CI-04",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "No separate Statement.lean (statements embedded in modules) and no kernel rebuild at pinned commit (CI ancestor-reused); project has 42 decide occurrences and one maxHeartbeats option; includes ResidualFlow support directory.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json; problems/binary-tree-minors-in-bipartite-doubles/README.md:23-30",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Formal scope section clearly separates what Lean checks (minor construction, monotonicity, vertex-separation identity, width bound, reconfiguration estimates) from connections to Kinnersley/Seymour and the broader hereditary conjecture.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/binary-tree-minors-in-bipartite-doubles/README.md:17",
+          "method_ids": [
+            "critical_review.logical_coherence_review",
+            "critical_review.claim_evidence_audit"
+          ]
+        }
+      ],
+      "strengths": [
+        "Exact pathwidth identity and sharp t-1 side buffer, plus hereditary <=2t-3 bound on induced subgraphs, both linked to matching Lean theorems.",
+        "Clear limitation of scope to symmetric bipartite doubles; broader conjecture left open.",
+        "Clean forbidden-token scan and detailed proof outline."
+      ],
+      "gaps": [
+        "No separate Statement.lean.",
+        "No kernel re-check at pinned commit; CI evidence ancestor-reused.",
+        "Source section 6 question text and journal metadata not independently verified; site evidence map omits credited authors (CI-04)."
+      ],
+      "next_check": "Build DoubleTreeMinors at fa9259a with Lean 4.33.1 and check #print axioms excluded_tree_induced_tar and side_tar_iff_pathwidth."
+    },
+    {
+      "id": "bipartite-three-moves",
+      "title": "Routes of at most three moves on bipartite independent-set polytopes",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-11",
+      "audit_verdict": "minor_issues",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Theorems 1-3 match 4/4 Lean links and source attribution, but the catalogue summary mischaracterizes the criterion's roof/zigzag tests and omits the declared-round cost definition.",
+      "summary_accuracy": {
+        "verdict": "partial",
+        "notes": "README theorems define the criterion using interval tests plus four roof tests and two zigzag tests (README:15), evaluated by greatest-feasible-set deletion procedures (README:17). Summary's 'interval and greatest-feasible-set tests' omits roof and zigzag tests and treats the computation device as the test suite. Also 'declared rounds' bound is preserved in summary but its special cost definition (README:21: one pass over pairs; not work inside round/set ops/storage; no sequence returned) is not stated."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: with P=I triangle R and Q=J triangle R, distance of independent sets I,J is <=3 iff P=Q or Int(P,Q)/Int(Q,P) or one of four roof tests or one of two zigzag tests holds.",
+          "evidence_offered": "Lean BipartiteThreeMoves.main (Main.lean:141); proof sketch (README:25-26).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:15. 4/4 declaration links found line-in-range, theorems, no body sorry; static only."
+        },
+        {
+          "claim": "Theorem 2: roof- and zigzag-feasible sets are closed under union; |V| deletion rounds from the largest candidate give the greatest feasible set and a fixed point; bipartiteness is not used.",
+          "evidence_offered": "Lean BipartiteThreeMoves.greatest (Greatest.lean:284); proof sketch README:27.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:17. Includes explicit counterexample when b!=empty condition dropped (README:27)."
+        },
+        {
+          "claim": "Theorem 3: the procedure answers 'true' iff distance <=3 and uses at most 46|V|^4 declared rounds; a round is one pass over vertex pairs and the count omits work inside a round, set operations and storage; no sequence is returned.",
+          "evidence_offered": "Lean BipartiteThreeMoves.decision (Decision.lean:232); counting argument README:28; polytope form Polytope.lean:571.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:19-21. Mathematically supported as stated, but 'declared rounds' is a nonstandard cost model defined only in README:21; the catalogue summary repeats the term without the definition, inviting misreading as standard runtime."
+        },
+        {
+          "claim": "Priority: 'We settle the case of threshold three on bipartite graphs of the question of Cardinal, Mann, A. Suzuki, T. Suzuki, Tamura and Zhou whether their algorithmic result extends to bipartite graphs'; threshold three is our choice; threshold as input and fixed thresholds above three are next cases.",
+          "evidence_offered": "Source citation arXiv:2604.24132v2 with quoted Section 6 sentence (README:3); Lean theorems.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Source resolves to 'Finding Shortest Reconfiguration Sequences on Independent Set Polytopes' by Cardinal, Mann, A. Suzuki, T. Suzuki, Tamura, Zhou (authors match). Exact Section 6 quote not checked against full text; scope and next cases stated."
+        },
+        {
+          "claim": "Outside Lean: Chvatal's theorem for polytope adjacency (cited, not read; as stated in Theorem 1 of source), Stanley transfer, Ikebe-Tamura and Hibi-Li edge criteria as reported by Lee.",
+          "evidence_offered": "README:7,34 cited-not-read disclosures; results quoted from literature not formalized.",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "Disclosed as cited-not-read in two README sentences; content not verifiable from supplied evidence. This is honest citation practice, not an overclaim."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "4/4 links found line-in-range: Main.lean:141 (main), Greatest.lean:284 (greatest), Decision.lean:232 (decision), Polytope.lean:571 (Polytope.criterion_polytope); no mismatch. 10 files, 2959 lines, Statement.lean present, zero sorry/admit/axiom/native_decide; static scan 105 'decide' (fixed-graph examples checked by evaluation), 9 autoImplicit/set_option. CI ancestor-reused (run 48877345746 at 7ee92fc); pinned run cancelled; no kernel re-check."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 2,
+        "attribution_flags": [],
+        "notes": "One external link arXiv:2604.24132v2 resolved to Cardinal, Mann, A. Suzuki, T. Suzuki, Tamura, Zhou, 'Finding Shortest Reconfiguration Sequences on Independent Set Polytopes' (title/authors match). README:34 gives two cited-not-read sentences (Chvatal; Stanley/Ikebe-Tamura/Hibi-Li as reported by Lee) and says other literature (Lee, Aliniaeifard et al., authors' earlier result) is outside Lean. Exact quote/source theorem content not verified; all six source authors credited in site evidence map."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions present (README:40-48), target BipartiteThreeMoves, mathlib pinned. 10 files, 2959 lines, Lean README present. Fixed-graph examples checked by evaluation (105 decide occurrences). No kernel rebuild at fa9259a."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle the case of threshold three on bipartite graphs of the question of Cardinal, Mann, A. Suzuki, T. Suzuki, Tamura and Zhou ...",
+          "The source writes in Section 6: \"Third, it is worth investigating whether our algorithmic result can be extended to broader graph classes, such as bipartite graphs and distance-hereditary graphs.\"",
+          "The threshold three is our choice; the threshold as part of the input and every fixed threshold above three are the next cases."
+        ],
+        "assessment": "hedged",
+        "notes": "Explicit source quote and attribution; bounds the claim to threshold three and names remaining cases. No overclaim; exact quote not independently line-checked."
+      },
+      "findings": [
+        {
+          "finding": "Catalogue summary is partial: it says 'interval and greatest-feasible-set tests' but the criterion uses interval, four roof, and two zigzag tests (README:15), with greatest-feasible-set as the deletion procedure; roof/zigzag are omitted. Correction: name all three test families.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/chunks/chunk-03.json (summary); problems/bipartite-three-moves/README.md:15-19",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "The 46|V|^4 bound is on 'declared rounds', a nonstandard cost model defined only in README:21 (one pass over pairs; excludes in-round work, set ops, storage; no sequence returned). Summary preserves the term but not the definition, risking interpretation as ordinary runtime.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/bipartite-three-moves/README.md:19-21",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "4/4 declaration links resolve to matching theorems (main, greatest, decision, criterion_polytope) with no forbidden Lean tokens; project has statement file, 10 files/2,959 lines, 105 decide uses for fixed-graph examples; CI ancestor-reused, no kernel rebuild.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bipartite-three-moves/README.md:36; problems/bipartite-three-moves/lean/BipartiteThreeMoves/Main.lean:141; problems/bipartite-three-moves/lean/BipartiteThreeMoves/Decision.lean:232; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "critical_review.claim_evidence_audit"
+          ]
+        },
+        {
+          "finding": "Source metadata resolves to the six named authors and matching title; cited-not-read items are explicitly disclosed in two sentences; exact Section 6 quote and Chvatal/Stanley/Lee content not verified against full texts.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/bipartite-three-moves/README.md:3,7,34; data/citation_verification.json",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        }
+      ],
+      "strengths": [
+        "Exact criterion formalized with all test families and greatest-feasible-set fixed-point theorems linked to matching Lean declarations.",
+        "Explicit definition of 'declared rounds' and its limitations (no sequence, excludes storage/inner work) in README.",
+        "Honest priority framing with direct source quote, threshold choice, next cases, and cited-not-read disclosures."
+      ],
+      "gaps": [
+        "Catalogue summary omits roof and zigzag tests; misleading 'interval and greatest-feasible-set tests' wording.",
+        "'Declared rounds' definition absent from summary/title; risk of overinterpretation as runtime complexity.",
+        "No kernel re-check at pinned commit; exact source passages not verified."
+      ],
+      "next_check": "Build BipartiteThreeMoves at fa9259a and check #print axioms BipartiteThreeMoves.main, decision, greatest; verify the Section 6 quote in arXiv:2604.24132v2."
+    },
+    {
+      "id": "bipyramid-fuglede",
+      "title": "The exact Fuglede constant of the eigenvalues 0, ±1, ±i√3 and of their fractional linear images",
+      "field": "Operator theory, evolution equations and quantum dynamics",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Three-part theorem matches 4/4 Lean links and certificate identities; companion-result and source dependencies disclosed; site attribution map lacks credited names and no kernel rebuild.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Theorem (a)-(c) (README:15): t=(1+sqrt33)/4 is least constant for S in every order, already required at order 5, and unchanged under fractional linear maps finite on S and complex conjugation. 'Already necessary for a matrix of order five' correctly reports K(S,5) lower bound."
+      },
+      "claims": [
+        {
+          "claim": "Theorem (a),(b): t=(1+sqrt33)/4 lies in K(S,n) for every n, every c valid for all n satisfies c>=t, and every c in K(S,5) satisfies c>=t.",
+          "evidence_offered": "Lean BipyramidFuglede.main (Main.lean:66), BipyramidFuglede.t_mem (Upper.lean:175), certificate mult_eq (Upper.lean:26), block Haagerup bound norm_block_sum_le (Haagerup.lean:60); README:21-27.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:15. 4/4 links found line-in-range, theorems, no body sorry; certificate stated as 35 polynomial identities modulo 2t^2=t+4 and omega^2+omega+1; static only (no kernel rebuild)."
+        },
+        {
+          "claim": "Theorem (c): for any nondegenerate fractional linear map finite on S, the least constant for T(S) and for its complex conjugate is t; invariance under fractional linear maps and conjugation.",
+          "evidence_offered": "Lean BipyramidFuglede.main (Main.lean:66); lower-bound matrices and invariance files copied from companion five-eigenvalue result (README:31).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:15,31. Record discloses file-by-file copying from 'our five-eigenvalue result' and that the spectral lemma adapts the four-point result; companion proofs not independently audited."
+        },
+        {
+          "claim": "Our five-eigenvalue result gave t <= c_5 <= 2 for all five-point spectra, lower bound from S; searches recorded for the note (24 and 26 November 2026) found no value of the constant of S.",
+          "evidence_offered": "Text statement plus source link (README:3); no search log.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Bounded/dated search claim; depends on a companion result not included in this record's Lean links. Not independently verifiable from supplied evidence, but properly scoped."
+        },
+        {
+          "claim": "Through Theorem 3.3.2 of Aleksandrov and Peller the least constant for a spectrum F is the norm of a Schur multiplier on matrices with zero diagonal; this and the Haagerup tensor norm inequality are quoted, not formalized.",
+          "evidence_offered": "arXiv:1611.01593v1 link (README:3); outside-Lean note README:31.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "arXiv:1611.01593v1 resolves to 'Operator Lipschitz functions (English translation)' by Aleksandrov and Peller; authors/attribution match. Theorem 3.3.2 content not verified from full text; Lean uses neither inequality per README:31."
+        },
+        {
+          "claim": "Whether c_5 = t (every five-point set has least constant <=t) is the next question.",
+          "evidence_offered": "README:17; open question in research note PDF.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Stated as open, not claimed."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "4/4 links found line-in-range: Main.lean:66 (main), Upper.lean:26 (mult_eq), Haagerup.lean:60 (norm_block_sum_le), Upper.lean:175 (t_mem); no mismatch. 11 files, 1735 lines, 2 Statement.lean files (BipyramidFuglede and companion FivePointFuglede), zero sorry/admit/axiom/native_decide; static scan 10 autoImplicit/set_option. CI ancestor-reused (run 48877345746 at 7ee92fc); pinned run cancelled; no kernel re-check."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [
+          "no credited author name in site evidence/authors map (CI-04) although README names Aleksandrov and Peller"
+        ],
+        "notes": "One external link arXiv:1611.01593v1 resolved to Aleksandrov and Peller, 'Operator Lipschitz functions (English translation)' (authors/title match). README also cites Kamowitz (no link) and 'our five-eigenvalue result' (companion collection work, not linked within record). Exact Theorem 3.3.2 / §2.3 statements not checked; Lean notes say inequality quoted not formalized."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions present (README:37-45), target BipyramidFuglede, mathlib pinned. 11 files, 1735 lines, Lean README present. Lower-bound matrices, Möbius/conjugation invariance and spectral lemma copied from companion Lean projects (README:31). No kernel rebuild at fa9259a."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of the question for the least Fuglede constant of one five-point spectrum ...",
+          "The problem comes from a list of open problems drawn from the research literature, which asks for sharp finite-dimensional ratios of these two norms; the question for this set is ours.",
+          "The searches recorded for the note (24 and 26 November 2026) found no value of the constant of S."
+        ],
+        "assessment": "hedged",
+        "notes": "Frames result as 'a precise form stated by us'; claims only the specific five-point question as its own; dates searches; leaves c_5=t open. No overclaim."
+      },
+      "findings": [
+        {
+          "finding": "Summary matches README Theorem (a)-(c); 4/4 declaration links resolve to matching theorems (main, mult_eq, norm_block_sum_le, t_mem) with no forbidden Lean tokens; certificate and block Haagerup bound are explicitly stated.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bipyramid-fuglede/README.md:15-27,33; problems/bipyramid-fuglede/lean/BipyramidFuglede/Main.lean:66; problems/bipyramid-fuglede/lean/BipyramidFuglede/Upper.lean:26,175; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Companion five-eigenvalue and four-point result files are copied into the Lean project and 'our five-eigenvalue result' is relied on for t<=c5<=2; dependency is disclosed at README:31 but companion proofs were not audited here. No kernel rebuild at pinned commit (CI ancestor-reused).",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/bipyramid-fuglede/README.md:3,31; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Alexandrov-Peller and Kamowitz results are quoted but not formalized (disclosed); arXiv link resolves to matching title/authors, but exact Theorem 3.3.2 text is not verified. Site evidence map credits no authors despite README attribution (CI-04).",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/bipyramid-fuglede/README.md:3,31; data/citation_verification.json; audits/catalogue-integrity.md:CI-04",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Priority/novelty framing is appropriately hedged: 'a precise form stated by us', bounded dated searches, specific question claimed as own, and c_5=t left open.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/bipyramid-fuglede/README.md:3,17",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Exact constant with explicit finite certificate identities and a general-order upper bound, plus sharp order-five lower bound, all linked to Lean theorems.",
+        "Transparent about companion-result reuse and about which literature results are quoted rather than formalized.",
+        "Clear next open question c_5=t; no overclaim of full c_5 classification."
+      ],
+      "gaps": [
+        "Companion five-eigenvalue/four-point Lean files copied; proofs not independently audited.",
+        "No kernel re-check at pinned commit; CI evidence ancestor-reused.",
+        "Site attribution map lacks Aleksandrov/Peller and companion credits (CI-04); exact quoted theorem content not verified."
+      ],
+      "next_check": "Build BipyramidFuglede at fa9259a with Lean 4.33.1 and check #print axioms BipyramidFuglede.main, mult_eq, norm_block_sum_le, t_mem."
+    },
+    {
+      "id": "block-jacobi-lieb-thirring",
+      "title": "The Hundertmark–Simon eigenvalue inequality for block Jacobi matrices, with the least constants on the line",
+      "field": "Operator theory, evolution equations and quantum dynamics",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Four-part block inequality and sharp constants match 4/4 Lean links; prior scalar work and bounded novelty search disclosed; source link resolution skipped and site attribution missing.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Theorem (a)-(d) (README:15-21): sum sqrt((E_j^2-4)_+) <= sum tr|B_n| + 4 sum tr(|A_n|-1)_+; constants 1 and 4 individually sharp on the line already for scalar entries. 'Total diagonal trace norm' corresponds to sum tr|B_n|; wording is accurate."
+      },
+      "claims": [
+        {
+          "claim": "Theorem (a): for all N,q, all A_n and Hermitian B_n, sum over eigenvalues of J_N of sqrt((E_j^2-4)_+) <= sum_{n=0}^{N-1} tr|B_n| + 4 sum_{n=0}^{N-2} tr(|A_n|-1)_+ with multiplicity.",
+          "evidence_offered": "Lean BlockJacobi.main (Main.lean:13), finiteBound (Finite.lean:154); proof sketch README:27-32.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:15-19. 4/4 declaration links found line-in-range, theorems, no body sorry; static only (no kernel rebuild)."
+        },
+        {
+          "claim": "Theorem (b),(c),(d): one-sided bounds with constants 2; (1,4) admissible on the whole line for every q; if (c1,c2) admissible for q=1 then c1>=1 and c2>=4.",
+          "evidence_offered": "Lean BlockJacobi.lineBound (Line.lean:403), main (Main.lean:13); proof outline README:31-35.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README:21. Sharpness examples given in README:33-35 (mu^{|n|} eigenvector; strong bond with a=2 example)."
+        },
+        {
+          "claim": "Prior literature: scalar inequality conjectured by Hundertmark and Simon, proved by Laptev, Loss and Schimmer; Damanik, Killip and Simon expect extension to matrix case with optimal constants and prove a block bound with constants 2l and 4l for blocks of order l (Section 13).",
+          "evidence_offered": "External arXiv link math/0702388v2 (README:3); formal verification cites Hundertmark-Simon, Laptev-Loss-Schimmer, Damanik-Killip-Simon, Schimmer (README:39).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "arXiv API check: math/0702388 = Damanik, Killip, Simon, 'Perturbations of Orthogonal Polynomials With Periodic Recursion Coefficients'; web snippet confirms Section 13 proves analogues to Lieb-Thirring bounds of Hundertmark-Simon. Exact quoted sentence and constants 2l,4l not verified from full text."
+        },
+        {
+          "claim": "Novelty: 'In the sources read (search of 24 November 2026) no block inequality with tr(|A_n|-1)_+ was found, neither proved nor asked.'",
+          "evidence_offered": "Bounded search statement (README:3); no search log.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scoped to sources read/search and dated; not independently verifiable, but properly qualified."
+        },
+        {
+          "claim": "Cited, not read: proofs of monotonicity after Hundertmark-Laptev-Weidl and Hundertmark-Lieb-Thomas, as reported by Laptev, Loss and Schimmer; other cited results not formalized.",
+          "evidence_offered": "README:39 disclosure; Lean notes.",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "Disclosed cited-not-read item; cannot verify content from supplied evidence. Honest citation practice."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "4/4 links found line-in-range: Main.lean:13 (main), Finite.lean:154 (finiteBound), Line.lean:403 (lineBound), Poisson.lean:26 (defect_identity); no mismatch. 11 files, 2541 lines, Statement.lean present, zero sorry/admit/axiom/native_decide; static scan 10 autoImplicit, 31 set_option tokens (no maxHeartbeats hit). CI ancestor-reused (run 48877345746 at 7ee92fc); pinned run cancelled; no kernel re-check."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 1,
+        "attribution_flags": [
+          "no credited author name in site evidence/authors map (CI-04) although README names Hundertmark, Simon, Laptev, Loss, Schimmer, Damanik, Killip"
+        ],
+        "notes": "One external link math/0702388v2; citation_verification left resolution 'not attempted', so manually verified via arXiv API: Damanik, Killip, Simon, 'Perturbations of Orthogonal Polynomials With Periodic Recursion Coefficients' (title/authors match README attribution; §13 topic confirmed only by web snippet). README cites many other works in plain text (Hundertmark-Simon, Laptev-Loss-Schimmer, Schimmer) without links; one cited-not-read sentence disclosed (README:39). Site evidence_authors empty."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions present (README:45-53), target BlockJacobi, mathlib pinned. 11 files, 2541 lines, Lean README present, statement file present. Proof uses Mathlib Schur product theorem and spectral theorem; all other lemmas formalized. No kernel rebuild at fa9259a."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of the matrix-valued case of the Hundertmark-Simon eigenvalue inequality ...",
+          "In the sources read (search of 24 November 2026) no block inequality with tr(|A_n|-1)_+ was found, neither proved nor asked."
+        ],
+        "assessment": "hedged",
+        "notes": "Frames result as 'a precise form stated by us'; attributes scalar case to Hundertmark-Simon conjecture and Laptev-Loss-Schimmer proof, and Damanik-Killip-Simon block bound; novelty search bounded and dated. No overclaim."
+      },
+      "findings": [
+        {
+          "finding": "Summary matches README Theorem (a)-(d); 4/4 declaration links resolve to matching theorems (main, finiteBound, lineBound, defect_identity) with no forbidden Lean tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/block-jacobi-lieb-thirring/README.md:15-23,41; problems/block-jacobi-lieb-thirring/lean/BlockJacobi/Main.lean:13; problems/block-jacobi-lieb-thirring/lean/BlockJacobi/Finite.lean:154; problems/block-jacobi-lieb-thirring/lean/BlockJacobi/Line.lean:403; data/lean_static_audit.json",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Citation verification left math/0702388v2 unresolved ('not attempted'); manual arXiv API check confirms Damanik/Killip/Simon title and authors, and a search snippet supports Section 13 covering Lieb-Thirring analogues; exact quoted sentence/constants 2l,4l and cited-not-read proof details not verified.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/block-jacobi-lieb-thirring/README.md:3,39; data/citation_verification.json",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Site evidence/authors map credits no author for this record (CI-04) despite README naming Hundertmark, Simon, Laptev, Loss, Schimmer, Damanik, Killip; README attribution matches resolved source metadata.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/block-jacobi-lieb-thirring/README.md:3,39; audits/catalogue-integrity.md:CI-04",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "No kernel rebuild at pinned commit: CI disposition ancestor-reused (run 48877345746 at 7ee92fc); pinned fa9259a run cancelled; project has 31 set_option occurrences, all forbidden tokens zero.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json; problems/block-jacobi-lieb-thirring/README.md:45-53",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Priority framing is hedged and prior literature is credited (scalar conjecture/proof; Damanik-Killip-Simon block bound; Schimmer); novelty search bounded and dated; no overclaim.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/block-jacobi-lieb-thirring/README.md:3,23,39",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Complete four-part theorem (finite, one-sided, whole-line for all block orders, sharp scalar constants) with explicit proof-lemma chain linked to Lean declarations.",
+        "Honest attribution of scalar prior results (Hundertmark-Simon, Laptev-Loss-Schimmer, Damanik-Killip-Simon) and disclosure of cited-not-read monotonicity proofs and source typo observation.",
+        "Clean forbidden-token scan; statement file present; clear build instructions."
+      ],
+      "gaps": [
+        "No kernel re-check at pinned commit; CI evidence ancestor-reused.",
+        "CV skipped resolution of math/0702388v2; exact Section 13 quote/constants and plain-text literature refs not verified.",
+        "Site evidence map credits no authors (CI-04)."
+      ],
+      "next_check": "Build BlockJacobi at fa9259a with Lean 4.33.1 and check #print axioms BlockJacobi.main, finiteBound, lineBound, defect_identity."
+    }
+  ]
+}

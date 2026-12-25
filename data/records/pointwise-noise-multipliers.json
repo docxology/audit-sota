@@ -1,0 +1,420 @@
+{
+  "id": "pointwise-noise-multipliers",
+  "title": "Multipliers for data-driven stabilization under pointwise bounded noise: the scalar state",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "For data of a system with a scalar state, any number $`m`$ of inputs and noise bounded at every time step, the linear matrix inequality with one multiplier per sample is necessary and sufficient for quadratic stabilization whenever the data columns $`(x(t),u(t))`$ are linearly independent. Explicit informative data with two samples, and with $`m+2`$ samples and a data matrix of full row rank, admit no multipliers, so independence cannot be dropped.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/pointwise-noise-multipliers/",
+  "paths": {
+    "readme": "problems/pointwise-noise-multipliers/README.md",
+    "research_pdf": "problems/pointwise-noise-multipliers/pointwise-noise-multipliers.pdf",
+    "guide_pdf": "problems/pointwise-noise-multipliers/GUIDE.pdf",
+    "lean_dir": "problems/pointwise-noise-multipliers/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/pointwise-noise-multipliers/README.md",
+      "exists": true,
+      "bytes": 6058,
+      "sha256": "cabdeb73703f827b209db5803f83e9420f6340f51f3bdbc26e0f5e1e4fee4551",
+      "git_blob_sha": "18db912e8527184e8426c37e0d18d1b9c4b792ac"
+    },
+    "research_pdf": {
+      "path": "problems/pointwise-noise-multipliers/pointwise-noise-multipliers.pdf",
+      "exists": true,
+      "bytes": 321226,
+      "sha256": "3fb19ca46aa9075911bc2984ae443eb99208c77b53693159fed195169bc1bcd8",
+      "git_blob_sha": "7447020f6004b27f76150b217258db8043a6b7ae"
+    },
+    "guide_pdf": {
+      "path": "problems/pointwise-noise-multipliers/GUIDE.pdf",
+      "exists": true,
+      "bytes": 95952,
+      "sha256": "049354eee7d4fbb93faf8cc948b069d8bc44801c5cf15327f07ee6bfa9a5b7ba",
+      "git_blob_sha": "248875b53314650d3efebfd3de7a6b4b494dbf65"
+    },
+    "lean_dir": {
+      "path": "problems/pointwise-noise-multipliers/lean",
+      "exists": true,
+      "entries": 10
+    }
+  },
+  "readme_text": "# Multipliers for data-driven stabilization under pointwise bounded noise: the scalar state\n\nWe prove, in a precise form stated by us, when the linear matrix inequality with one multiplier per sample is exact for data-driven quadratic stabilization under noise bounded at every time step, for a scalar state and any number $`m`$ of inputs. It is necessary and sufficient when the data columns $`(x(t),u(t))`$ are linearly independent, and explicit data with two samples, and with $`m+2`$ samples and a data matrix of full row rank, show that independence cannot be dropped. The problem comes from a list of open problems drawn from the research literature. Huang, Camlibel and van Waarde write about this noise model that \"as of yet, there are no tractable necessary and sufficient conditions for data-driven analysis and control available\"; we found no source that asks for which data the multipliers are necessary. [Source of the quoted sentence, Section I](https://arxiv.org/abs/2606.28557)\n\n## Result\n\nLet $`x(0),\\dots,x(T)\\in\\mathbb R`$ and $`u(0),\\dots,u(T-1)\\in\\mathbb R^m`$ be measured. A system $`(A,B)`$, $`A\\in\\mathbb R`$, $`B\\in\\mathbb R^{1\\times m}`$, is compatible with the data if $`x(t+1)=Ax(t)+Bu(t)+w(t)`$ for all $`t\\lt T`$ with noise satisfying $`w(t)^2\\le\\varepsilon`$. The data are informative for quadratic stabilization if one $`P\\gt 0`$ and one $`K\\in\\mathbb R^m`$ give $`P-(A+BK)P(A+BK)\\gt 0`$ for all compatible $`(A,B)`$. The sufficient condition of Huang, Camlibel and van Waarde (their Proposition 1(i)) asks for $`P\\gt 0`$, $`K`$, multipliers $`\\alpha_0,\\dots,\\alpha_{T-1}\\ge0`$ and $`\\beta\\gt 0`$ with\n\n```math\n\\begin{pmatrix}P&0&0\\\\0&-P&-PK^{\\mathsf T}\\\\0&-KP&-KPK^{\\mathsf T}\\end{pmatrix}\n-\\sum_{t\\lt T}\\alpha_t\\begin{pmatrix}1&x(t+1)\\\\0&-x(t)\\\\0&-u(t)\\end{pmatrix}\n\\begin{pmatrix}\\varepsilon&0\\\\0&-1\\end{pmatrix}\\begin{pmatrix}1&x(t+1)\\\\0&-x(t)\\\\0&-u(t)\\end{pmatrix}^{\\mathsf T}\n\\succeq\\begin{pmatrix}\\beta&0\\\\0&0\\end{pmatrix}.\n```\n\n**Theorem 1.** Let the state be scalar, $`m\\ge0`$, $`T\\ge0`$, $`\\varepsilon\\ge0`$. If the vectors $`(x(t),u(t))\\in\\mathbb R^{1+m}`$, $`t\\lt T`$, are linearly independent, the data are informative for quadratic stabilization if and only if the inequality is feasible. For $`T=1`$ the equivalence holds for all data with a compatible system.\n\n**Theorem 2.** Let $`m\\ge0`$ and $`1\\le\\varepsilon\\lt \\tfrac{25}{16}`$. The following data have compatible systems and are informative, but the inequality is not feasible: (a) $`T=2`$, $`x=(1,-\\tfrac12,-\\tfrac34)`$, $`u=(0,0)`$; (b) $`T=m+2`$, $`x(t)=(-\\tfrac14)^{m-t}`$ for $`t\\le m`$, $`x(m+1)=-\\tfrac12`$, $`x(m+2)=-\\tfrac34`$, $`u(t)=e_t`$ for $`t\\lt m`$ and $`u(m)=u(m+1)=0`$. The data matrix in (b) has full row rank $`m+1`$.\n\nIndependent columns force $`T\\le m+1`$, and full row rank with $`T=m+1`$ forces independence. So among data of full row rank and $`\\varepsilon\\ge0`$ the two properties agree for $`T=m+1`$ samples and can differ for $`T=m+2`$; among data with a compatible system they agree for $`T=1`$ and can differ for $`T=2`$.\n\n## How the proof works\n\n- **The quadratic form.** The inequality holds exactly when $`\\beta a^2+\\sum_t\\alpha_t(\\varepsilon a^2-r_t^2)\\le Pa^2-P(b+K^{\\mathsf T}c)^2`$ for all $`(a,b,c)`$, with $`r_t=x(t+1)a-x(t)b-u(t)^{\\mathsf T}c`$. For a compatible system $`r_t(1,A,B)=w(t)`$, which gives sufficiency.\n- **Independent columns.** Every noise sequence then comes from a compatible system. So a stabilizing gain must have $`(1,K)=\\sum_ta_t(x(t),u(t))`$, and the worst noise gives $`|A+BK|=|\\sum_ta_tx(t+1)|+\\sqrt\\varepsilon\\sum_t|a_t|\\lt 1`$.\n- **Multipliers from coefficients.** Write $`b+K^{\\mathsf T}c=ya-\\sum_ta_tr_t`$ with $`y=\\sum_ta_tx(t+1)`$ and apply the Cauchy inequality with weights $`\\rho|a_t|`$, $`\\rho\\gt \\sqrt\\varepsilon`$. This yields $`\\alpha_t=S|a_t|/\\rho`$, $`P=1`$ and $`\\beta=1-S^2`$, where $`S=|y|+\\rho\\sum_t|a_t|\\lt 1`$.\n- **The gaps.** The last two samples confine $`A`$ to $`(-1,\\tfrac34)`$, so $`K=0`$ stabilizes. Three choices of $`(a,b,c)`$ in the quadratic form, $`(1,\\tfrac12,0)`$, $`(1,-\\tfrac12,0)`$ and $`(0,1,0)`$, give $`\\beta+\\tfrac34\\alpha_1\\le\\tfrac34P`$, $`\\beta+\\alpha_0\\le\\tfrac34P`$ and $`\\alpha_0+\\tfrac14\\alpha_1\\ge P`$, which contradict each other. In (b) the first $`m`$ samples are absorbed by choosing $`c`$.\n\nFor data (a) with $`\\varepsilon=1`$: the second sample gives $`A\\in[-\\tfrac32,\\tfrac12]`$ and the third $`A\\in[-\\tfrac12,\\tfrac72]`$, so every compatible $`A`$ lies in $`[-\\tfrac12,\\tfrac12]`$ and $`K=0`$ stabilizes. Yet the three evaluations above leave no room for multipliers.\n\n## Formal verification\n\nLean proves both theorems, the two propositions on rank and on informativity (including the dependence of the columns in the gap examples) and both lemmas, for every number of inputs and samples. The positive semidefinite inequality is stated with matrices indexed by $`1\\oplus1\\oplus m`$. The remark of the note cites the literature. For one sample the equivalence is, by our reading, Proposition 1(ii) of Huang, Camlibel and van Waarde, included for completeness. The inequality with several multipliers is used by van Waarde, Camlibel and Mesbahi, who remark that the procedure \"is likely to be conservative\", and by Bisoffi, De Persis and Tesi.\n\n[Exactness for independent columns](lean/PointwiseNoise/Main.lean#L273 \"PointwiseNoise.main\") · [Gaps for two and for m + 2 samples](lean/PointwiseNoise/Main.lean#L265 \"PointwiseNoise.gap_main\") · [Two samples: no multipliers](lean/PointwiseNoise/Main.lean#L59 \"PointwiseNoise.not_hasMultipliers_two\") · [Coefficients of a stabilizing gain](lean/PointwiseNoise/Exact.lean#L90 \"PointwiseNoise.exists_coefficients\")\n\n[Guide](GUIDE.pdf) · [Research note](pointwise-noise-multipliers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `PointwiseNoise`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6052,
+  "readme_lines": 47,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Multipliers for data-driven stabilization under pointwise bounded noise: the scalar state",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 22
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 31
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 39
+    }
+  ],
+  "sections": {
+    "Multipliers for data-driven stabilization under pointwise bounded noise: the scalar state": {
+      "level": 1,
+      "line": 1,
+      "chars": 5958,
+      "text": "We prove, in a precise form stated by us, when the linear matrix inequality with one multiplier per sample is exact for data-driven quadratic stabilization under noise bounded at every time step, for a scalar state and any number $`m`$ of inputs. It is necessary and sufficient when the data columns $`(x(t),u(t))`$ are linearly independent, and explicit data with two samples, and with $`m+2`$ samples and a data matrix of full row rank, show that independence cannot be dropped. The problem comes from a list of open problems drawn from the research literature. Huang, Camlibel and van Waarde write about this noise model that \"as of yet, there are no tractable necessary and sufficient conditions for data-driven analysis and control available\"; we found no source that asks for which data the multipliers are necessary. [Source of the quoted sentence, Section I](https://arxiv.org/abs/2606.28557)\n\n## Result\n\nLet $`x(0),\\dots,x(T)\\in\\mathbb R`$ and $`u(0),\\dots,u(T-1)\\in\\mathbb R^m`$ be measured. A system $`(A,B)`$, $`A\\in\\mathbb R`$, $`B\\in\\mathbb R^{1\\times m}`$, is compatible with the data if $`x(t+1)=Ax(t)+Bu(t)+w(t)`$ for all $`t\\lt T`$ with noise satisfying $`w(t)^2\\le\\varepsilon`$. The data are informative for quadratic stabilization if one $`P\\gt 0`$ and one $`K\\in\\mathbb R^m`$ give $`P-(A+BK)P(A+BK)\\gt 0`$ for all compatible $`(A,B)`$. The sufficient condition of Huang, Camlibel and van Waarde (their Proposition 1(i)) asks for $`P\\gt 0`$, $`K`$, multipliers $`\\alpha_0,\\dots,\\alpha_{T-1}\\ge0`$ and $`\\beta\\gt 0`$ with\n\n```math\n\\begin{pmatrix}P&0&0\\\\0&-P&-PK^{\\mathsf T}\\\\0&-KP&-KPK^{\\mathsf T}\\end{pmatrix}\n-\\sum_{t\\lt T}\\alpha_t\\begin{pmatrix}1&x(t+1)\\\\0&-x(t)\\\\0&-u(t)\\end{pmatrix}\n\\begin{pmatrix}\\varepsilon&0\\\\0&-1\\end{pmatrix}\\begin{pmatrix}1&x(t+1)\\\\0&-x(t)\\\\0&-u(t)\\end{pmatrix}^{\\mathsf T}\n\\succeq\\begin{pmatrix}\\beta&0\\\\0&0\\end{pmatrix}.\n```\n\n**Theorem 1.** Let the state be scalar, $`m\\ge0`$, $`T\\ge0`$, $`\\varepsilon\\ge0`$. If the vectors $`(x(t),u(t))\\in\\mathbb R^{1+m}`$, $`t\\lt T`$, are linearly independent, the data are informative for quadratic stabilization if and only if the inequality is feasible. For $`T=1`$ the equivalence holds for all data with a compatible system.\n\n**Theorem 2.** Let $`m\\ge0`$ and $`1\\le\\varepsilon\\lt \\tfrac{25}{16}`$. The following data have compatible systems and are informative, but the inequality is not feasible: (a) $`T=2`$, $`x=(1,-\\tfrac12,-\\tfrac34)`$, $`u=(0,0)`$; (b) $`T=m+2`$, $`x(t)=(-\\tfrac14)^{m-t}`$ for $`t\\le m`$, $`x(m+1)=-\\tfrac12`$, $`x(m+2)=-\\tfrac34`$, $`u(t)=e_t`$ for $`t\\lt m`$ and $`u(m)=u(m+1)=0`$. The data matrix in (b) has full row rank $`m+1`$.\n\nIndependent columns force $`T\\le m+1`$, and full row rank with $`T=m+1`$ forces independence. So among data of full row rank and $`\\varepsilon\\ge0`$ the two properties agree for $`T=m+1`$ samples and can differ for $`T=m+2`$; among data with a compatible system they agree for $`T=1`$ and can differ for $`T=2`$.\n\n## How the proof works\n\n- **The quadratic form.** The inequality holds exactly when $`\\beta a^2+\\sum_t\\alpha_t(\\varepsilon a^2-r_t^2)\\le Pa^2-P(b+K^{\\mathsf T}c)^2`$ for all $`(a,b,c)`$, with $`r_t=x(t+1)a-x(t)b-u(t)^{\\mathsf T}c`$. For a compatible system $`r_t(1,A,B)=w(t)`$, which gives sufficiency.\n- **Independent columns.** Every noise sequence then comes from a compatible system. So a stabilizing gain must have $`(1,K)=\\sum_ta_t(x(t),u(t))`$, and the worst noise gives $`|A+BK|=|\\sum_ta_tx(t+1)|+\\sqrt\\varepsilon\\sum_t|a_t|\\lt 1`$.\n- **Multipliers from coefficients.** Write $`b+K^{\\mathsf T}c=ya-\\sum_ta_tr_t`$ with $`y=\\sum_ta_tx(t+1)`$ and apply the Cauchy inequality with weights $`\\rho|a_t|`$, $`\\rho\\gt \\sqrt\\varepsilon`$. This yields $`\\alpha_t=S|a_t|/\\rho`$, $`P=1`$ and $`\\beta=1-S^2`$, where $`S=|y|+\\rho\\sum_t|a_t|\\lt 1`$.\n- **The gaps.** The last two samples confine $`A`$ to $`(-1,\\tfrac34)`$, so $`K=0`$ stabilizes. Three choices of $`(a,b,c)`$ in the quadratic form, $`(1,\\tfrac12,0)`$, $`(1,-\\tfrac12,0)`$ and $`(0,1,0)`$, give $`\\beta+\\tfrac34\\alpha_1\\le\\tfrac34P`$, $`\\beta+\\alpha_0\\le\\tfrac34P`$ and $`\\alpha_0+\\tfrac14\\alpha_1\\ge P`$, which contradict each other. In (b) the first $`m`$ samples are absorbed by choosing $`c`$.\n\nFor data (a) with $`\\varepsilon=1`$: the second sample gives $`A\\in[-\\tfrac32,\\tfrac12]`$ and the third $`A\\in[-\\tfrac12,\\tfrac72]`$, so every compatible $`A`$ lies in $`[-\\tfrac12,\\tfrac12]`$ and $`K=0`$ stabilizes. Yet the three evaluations above leave no room for multipliers.\n\n## Formal verification\n\nLean proves both theorems, the two propositions on rank and on informativity (including the dependence of the columns in the gap examples) and both lemmas, for every number of inputs and samples. The positive semidefinite inequality is stated with matrices indexed by $`1\\oplus1\\oplus m`$. The remark of the note cites the literature. For one sample the equivalence is, by our reading, Proposition 1(ii) of Huang, Camlibel and van Waarde, included for completeness. The inequality with several multipliers is used by van Waarde, Camlibel and Mesbahi, who remark that the procedure \"is likely to be conservative\", and by Bisoffi, De Persis and Tesi.\n\n[Exactness for independent columns](lean/PointwiseNoise/Main.lean#L273 \"PointwiseNoise.main\") · [Gaps for two and for m + 2 samples](lean/PointwiseNoise/Main.lean#L265 \"PointwiseNoise.gap_main\") · [Two samples: no multipliers](lean/PointwiseNoise/Main.lean#L59 \"PointwiseNoise.not_hasMultipliers_two\") · [Coefficients of a stabilizing gain](lean/PointwiseNoise/Exact.lean#L90 \"PointwiseNoise.exists_coefficients\")\n\n[Guide](GUIDE.pdf) · [Research note](pointwise-noise-multipliers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `PointwiseNoise`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2048,
+      "text": "Let $`x(0),\\dots,x(T)\\in\\mathbb R`$ and $`u(0),\\dots,u(T-1)\\in\\mathbb R^m`$ be measured. A system $`(A,B)`$, $`A\\in\\mathbb R`$, $`B\\in\\mathbb R^{1\\times m}`$, is compatible with the data if $`x(t+1)=Ax(t)+Bu(t)+w(t)`$ for all $`t\\lt T`$ with noise satisfying $`w(t)^2\\le\\varepsilon`$. The data are informative for quadratic stabilization if one $`P\\gt 0`$ and one $`K\\in\\mathbb R^m`$ give $`P-(A+BK)P(A+BK)\\gt 0`$ for all compatible $`(A,B)`$. The sufficient condition of Huang, Camlibel and van Waarde (their Proposition 1(i)) asks for $`P\\gt 0`$, $`K`$, multipliers $`\\alpha_0,\\dots,\\alpha_{T-1}\\ge0`$ and $`\\beta\\gt 0`$ with\n\n```math\n\\begin{pmatrix}P&0&0\\\\0&-P&-PK^{\\mathsf T}\\\\0&-KP&-KPK^{\\mathsf T}\\end{pmatrix}\n-\\sum_{t\\lt T}\\alpha_t\\begin{pmatrix}1&x(t+1)\\\\0&-x(t)\\\\0&-u(t)\\end{pmatrix}\n\\begin{pmatrix}\\varepsilon&0\\\\0&-1\\end{pmatrix}\\begin{pmatrix}1&x(t+1)\\\\0&-x(t)\\\\0&-u(t)\\end{pmatrix}^{\\mathsf T}\n\\succeq\\begin{pmatrix}\\beta&0\\\\0&0\\end{pmatrix}.\n```\n\n**Theorem 1.** Let the state be scalar, $`m\\ge0`$, $`T\\ge0`$, $`\\varepsilon\\ge0`$. If the vectors $`(x(t),u(t))\\in\\mathbb R^{1+m}`$, $`t\\lt T`$, are linearly independent, the data are informative for quadratic stabilization if and only if the inequality is feasible. For $`T=1`$ the equivalence holds for all data with a compatible system.\n\n**Theorem 2.** Let $`m\\ge0`$ and $`1\\le\\varepsilon\\lt \\tfrac{25}{16}`$. The following data have compatible systems and are informative, but the inequality is not feasible: (a) $`T=2`$, $`x=(1,-\\tfrac12,-\\tfrac34)`$, $`u=(0,0)`$; (b) $`T=m+2`$, $`x(t)=(-\\tfrac14)^{m-t}`$ for $`t\\le m`$, $`x(m+1)=-\\tfrac12`$, $`x(m+2)=-\\tfrac34`$, $`u(t)=e_t`$ for $`t\\lt m`$ and $`u(m)=u(m+1)=0`$. The data matrix in (b) has full row rank $`m+1`$.\n\nIndependent columns force $`T\\le m+1`$, and full row rank with $`T=m+1`$ forces independence. So among data of full row rank and $`\\varepsilon\\ge0`$ the two properties agree for $`T=m+1`$ samples and can differ for $`T=m+2`$; among data with a compatible system they agree for $`T=1`$ and can differ for $`T=2`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 22,
+      "chars": 1512,
+      "text": "- **The quadratic form.** The inequality holds exactly when $`\\beta a^2+\\sum_t\\alpha_t(\\varepsilon a^2-r_t^2)\\le Pa^2-P(b+K^{\\mathsf T}c)^2`$ for all $`(a,b,c)`$, with $`r_t=x(t+1)a-x(t)b-u(t)^{\\mathsf T}c`$. For a compatible system $`r_t(1,A,B)=w(t)`$, which gives sufficiency.\n- **Independent columns.** Every noise sequence then comes from a compatible system. So a stabilizing gain must have $`(1,K)=\\sum_ta_t(x(t),u(t))`$, and the worst noise gives $`|A+BK|=|\\sum_ta_tx(t+1)|+\\sqrt\\varepsilon\\sum_t|a_t|\\lt 1`$.\n- **Multipliers from coefficients.** Write $`b+K^{\\mathsf T}c=ya-\\sum_ta_tr_t`$ with $`y=\\sum_ta_tx(t+1)`$ and apply the Cauchy inequality with weights $`\\rho|a_t|`$, $`\\rho\\gt \\sqrt\\varepsilon`$. This yields $`\\alpha_t=S|a_t|/\\rho`$, $`P=1`$ and $`\\beta=1-S^2`$, where $`S=|y|+\\rho\\sum_t|a_t|\\lt 1`$.\n- **The gaps.** The last two samples confine $`A`$ to $`(-1,\\tfrac34)`$, so $`K=0`$ stabilizes. Three choices of $`(a,b,c)`$ in the quadratic form, $`(1,\\tfrac12,0)`$, $`(1,-\\tfrac12,0)`$ and $`(0,1,0)`$, give $`\\beta+\\tfrac34\\alpha_1\\le\\tfrac34P`$, $`\\beta+\\alpha_0\\le\\tfrac34P`$ and $`\\alpha_0+\\tfrac14\\alpha_1\\ge P`$, which contradict each other. In (b) the first $`m`$ samples are absorbed by choosing $`c`$.\n\nFor data (a) with $`\\varepsilon=1`$: the second sample gives $`A\\in[-\\tfrac32,\\tfrac12]`$ and the third $`A\\in[-\\tfrac12,\\tfrac72]`$, so every compatible $`A`$ lies in $`[-\\tfrac12,\\tfrac12]`$ and $`K=0`$ stabilizes. Yet the three evaluations above leave no room for multipliers."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 31,
+      "chars": 1198,
+      "text": "Lean proves both theorems, the two propositions on rank and on informativity (including the dependence of the columns in the gap examples) and both lemmas, for every number of inputs and samples. The positive semidefinite inequality is stated with matrices indexed by $`1\\oplus1\\oplus m`$. The remark of the note cites the literature. For one sample the equivalence is, by our reading, Proposition 1(ii) of Huang, Camlibel and van Waarde, included for completeness. The inequality with several multipliers is used by van Waarde, Camlibel and Mesbahi, who remark that the procedure \"is likely to be conservative\", and by Bisoffi, De Persis and Tesi.\n\n[Exactness for independent columns](lean/PointwiseNoise/Main.lean#L273 \"PointwiseNoise.main\") · [Gaps for two and for m + 2 samples](lean/PointwiseNoise/Main.lean#L265 \"PointwiseNoise.gap_main\") · [Two samples: no multipliers](lean/PointwiseNoise/Main.lean#L59 \"PointwiseNoise.not_hasMultipliers_two\") · [Coefficients of a stabilizing gain](lean/PointwiseNoise/Exact.lean#L90 \"PointwiseNoise.exists_coefficients\")\n\n[Guide](GUIDE.pdf) · [Research note](pointwise-noise-multipliers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 39,
+      "chars": 223,
+      "text": "The default Lake target is `PointwiseNoise`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source of the quoted sentence, Section I",
+      "target": "https://arxiv.org/abs/2606.28557",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Exactness for independent columns",
+      "target": "lean/PointwiseNoise/Main.lean#L273",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Gaps for two and for m + 2 samples",
+      "target": "lean/PointwiseNoise/Main.lean#L265",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Two samples: no multipliers",
+      "target": "lean/PointwiseNoise/Main.lean#L59",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Coefficients of a stabilizing gain",
+      "target": "lean/PointwiseNoise/Exact.lean#L90",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 37
+    },
+    {
+      "text": "Research note",
+      "target": "pointwise-noise-multipliers.pdf",
+      "kind": "pdf",
+      "line": 37
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 37
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 37
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exactness for independent columns",
+      "path": "lean/PointwiseNoise/Main.lean",
+      "repo_path": "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Main.lean",
+      "line": 273,
+      "symbol": "PointwiseNoise.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Gaps for two and for m + 2 samples",
+      "path": "lean/PointwiseNoise/Main.lean",
+      "repo_path": "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Main.lean",
+      "line": 265,
+      "symbol": "PointwiseNoise.gap_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Two samples: no multipliers",
+      "path": "lean/PointwiseNoise/Main.lean",
+      "repo_path": "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Main.lean",
+      "line": 59,
+      "symbol": "PointwiseNoise.not_hasMultipliers_two",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Coefficients of a stabilizing gain",
+      "path": "lean/PointwiseNoise/Exact.lean",
+      "repo_path": "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Exact.lean",
+      "line": 90,
+      "symbol": "PointwiseNoise.exists_coefficients",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2606.28557",
+        "base": "2606.28557",
+        "version": null,
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2606.28557",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form stated by us, when the linear matrix inequality with one multiplier per sample is exact for data-driven quadratic stabilization under noise bounded at every time step, for a scalar state and any number $`m`$ of inputs.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "In (b) the first $`m`$ samples are absorbed by choosing $`c`$.",
+      "line": 27,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/pointwise-noise-multipliers/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/pointwise-noise-multipliers/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/pointwise-noise-multipliers/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/pointwise-noise-multipliers/lean/lakefile.toml",
+        "format": "toml",
+        "package": "PointwiseNoise",
+        "default_targets": [
+          "PointwiseNoise"
+        ],
+        "lean_libs": [
+          "PointwiseNoise"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "PointwiseNoise"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 6,
+    "lean_lines": 912,
+    "lean_bytes": 40981,
+    "statement_files": 4,
+    "statement_file_paths": [
+      "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Exact.lean",
+      "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Form.lean",
+      "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Main.lean",
+      "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5888,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2606.28557"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "PointwiseNoise.main",
+        "description": "Exactness for independent columns",
+        "path": "lean/PointwiseNoise/Main.lean#L273",
+        "repo_path": "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Main.lean",
+        "line": 273,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PointwiseNoise.gap_main",
+        "description": "Gaps for two and for m + 2 samples",
+        "path": "lean/PointwiseNoise/Main.lean#L265",
+        "repo_path": "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Main.lean",
+        "line": 265,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PointwiseNoise.not_hasMultipliers_two",
+        "description": "Two samples: no multipliers",
+        "path": "lean/PointwiseNoise/Main.lean#L59",
+        "repo_path": "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Main.lean",
+        "line": 59,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PointwiseNoise.exists_coefficients",
+        "description": "Coefficients of a stabilizing gain",
+        "path": "lean/PointwiseNoise/Exact.lean#L90",
+        "repo_path": "problems/pointwise-noise-multipliers/lean/PointwiseNoise/Exact.lean",
+        "line": 90,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/pointwise-noise-multipliers/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For dependent columns, can necessary and sufficient conditions be obtained with few multipliers?"
+    ],
+    "open_sources": [
+      "problems/pointwise-noise-multipliers/pointwise-noise-multipliers.pdf#page=3"
+    ],
+    "question_source": "problems/pointwise-noise-multipliers/README.md",
+    "idea_source": "problems/pointwise-noise-multipliers/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "id": "word-hankel-rank-one",
+  "title": "Rank-one approximation of a two-letter word Hankel operator",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "A two-letter weighted automaton has attained one-state error $`\\sqrt2`$ in the full word Hankel norm, versus unrestricted rank-one error $`1`$. An optimal Hankel series is concentrated at the empty word, and the full operator has positive singular values $`2,1,1,1`$.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/word-hankel-rank-one/",
+  "paths": {
+    "readme": "problems/word-hankel-rank-one/README.md",
+    "research_pdf": "problems/word-hankel-rank-one/word-hankel-rank-one.pdf",
+    "guide_pdf": "problems/word-hankel-rank-one/GUIDE.pdf",
+    "lean_dir": "problems/word-hankel-rank-one/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/word-hankel-rank-one/README.md",
+      "exists": true,
+      "bytes": 3259,
+      "sha256": "a33b35ad052dc3b39ca69188ac2995d392b3fff4dcf309d51882e1d76bdb6c81",
+      "git_blob_sha": "8f7d5d6e55ea15671af0ac65898760cb9fcd8c6c"
+    },
+    "research_pdf": {
+      "path": "problems/word-hankel-rank-one/word-hankel-rank-one.pdf",
+      "exists": true,
+      "bytes": 234237,
+      "sha256": "42cf18d44e51ecb50c67f71d1deab2aa0cec103304daa92d74de51993af53b04",
+      "git_blob_sha": "81470b17fa6ffd453e4cb6f0534f78dc40116031"
+    },
+    "guide_pdf": {
+      "path": "problems/word-hankel-rank-one/GUIDE.pdf",
+      "exists": true,
+      "bytes": 111615,
+      "sha256": "376957b4d07cdd4e11d876973c426ed181788b108a2781ab47b64160b1dfdefa",
+      "git_blob_sha": "14d32ec4ce7541605f5eafd6891b8c87fefbcd7c"
+    },
+    "lean_dir": {
+      "path": "problems/word-hankel-rank-one/lean",
+      "exists": true,
+      "entries": 9
+    }
+  },
+  "readme_text": "# Rank-one approximation of a two-letter word Hankel operator\n\nLacroce, Panangaden and Rabusseau ask for a spectral-norm optimal approximation of a multiletter automaton’s Hankel matrix at prescribed lower rank. The two-letter series below separates rank-one approximation with the word Hankel constraint from unrestricted rank-one approximation. [Source paper, §4](https://arxiv.org/abs/2206.00172v1)\n\n## Result\n\nOn the full real square-summable space of words over $`\\{a,b\\}`$, including the empty word $`\\varepsilon`$, let $`H_f(u,v)=f(uv)`$, where $`f(\\varepsilon)=f(ab)=1`$, $`f(ba)=-1`$, and all other coefficients vanish. The least operator-norm approximation error is $`1`$ among bounded operators of rank at most one and $`\\sqrt2`$ among bounded word Hankel operators of rank at most one. Both minima are attained.\n\n## Where the two minima come from\n\n- **Force a relation on a rank-one series.** Every two-by-two minor of a rank-at-most-one word Hankel operator vanishes. Taking rows $`(\\varepsilon,u)`$ and columns $`(\\varepsilon,v)`$ gives $`g(\\varepsilon)g(uv)=g(u)g(v)`$. If $`g(\\varepsilon)=0`$, the choice $`u=v`$ forces every coefficient to vanish. Otherwise the right side is symmetric in $`u,v`$, giving $`g(ab)=g(ba)=c`$. The empty-word column of the residual has squared norm at least $`(1-c)^2+(-1-c)^2=2+2c^2`$.\n- **Attain the structured minimum.** Take $`g=\\delta_\\varepsilon`$. Its operator is the projection onto $`e_\\varepsilon`$. Subtracting it leaves squared output norm $`(x_{ab}-x_{ba})^2+x_a^2+x_b^2+2x_\\varepsilon^2`$, bounded above by $`2\\|x\\|^2`$. Together with the minor calculation this gives $`\\sqrt2`$ on the full Hilbert space.\n- **Remove the Hankel constraint.** On the plane spanned by the one-letter vectors, $`H_f`$ is an isometry sending $`(p,q)`$ to $`(q,-p)`$. Every rank-one competitor kills a unit vector in this plane, so its error is at least one. Put $`v=2e_\\varepsilon+e_{ab}-e_{ba}`$. Direct substitution shows that $`x\\mapsto\\langle x,v\\rangle v/3`$ has residual norm at most one. The full list of positive singular values is $`(2,1,1,1)`$.\n\nThe cited finite-rank realization theorem identifies the original series with a real weighted finite automaton. Its optimal one-state approximation here has unit initial and terminal weights and zero transition weights. The optimizer has norm one on the full word space and vanishes under projection of the output onto the positive-length words, making the role of the empty word explicit.\n\n## Formal verification\n\nThe Lean operators act on the full real square-summable word space. The formalization proves both attained minima, the singular values, the one-state realization of the optimizer and the effect of projecting away the empty-word row.\n\n[Attained optimum for rank-one word Hankel approximation](lean/WordHankelGap/Basic.lean#L404) · [Attained unrestricted optimum](lean/WordHankelGap/Basic.lean#L412)\n\n[Guide](GUIDE.pdf) · [Research note](word-hankel-rank-one.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `WordHankelGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3252,
+  "readme_lines": 32,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Rank-one approximation of a two-letter word Hankel operator",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Where the two minima come from",
+      "line": 9
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 17
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 25
+    }
+  ],
+  "sections": {
+    "Rank-one approximation of a two-letter word Hankel operator": {
+      "level": 1,
+      "line": 1,
+      "chars": 3188,
+      "text": "Lacroce, Panangaden and Rabusseau ask for a spectral-norm optimal approximation of a multiletter automaton’s Hankel matrix at prescribed lower rank. The two-letter series below separates rank-one approximation with the word Hankel constraint from unrestricted rank-one approximation. [Source paper, §4](https://arxiv.org/abs/2206.00172v1)\n\n## Result\n\nOn the full real square-summable space of words over $`\\{a,b\\}`$, including the empty word $`\\varepsilon`$, let $`H_f(u,v)=f(uv)`$, where $`f(\\varepsilon)=f(ab)=1`$, $`f(ba)=-1`$, and all other coefficients vanish. The least operator-norm approximation error is $`1`$ among bounded operators of rank at most one and $`\\sqrt2`$ among bounded word Hankel operators of rank at most one. Both minima are attained.\n\n## Where the two minima come from\n\n- **Force a relation on a rank-one series.** Every two-by-two minor of a rank-at-most-one word Hankel operator vanishes. Taking rows $`(\\varepsilon,u)`$ and columns $`(\\varepsilon,v)`$ gives $`g(\\varepsilon)g(uv)=g(u)g(v)`$. If $`g(\\varepsilon)=0`$, the choice $`u=v`$ forces every coefficient to vanish. Otherwise the right side is symmetric in $`u,v`$, giving $`g(ab)=g(ba)=c`$. The empty-word column of the residual has squared norm at least $`(1-c)^2+(-1-c)^2=2+2c^2`$.\n- **Attain the structured minimum.** Take $`g=\\delta_\\varepsilon`$. Its operator is the projection onto $`e_\\varepsilon`$. Subtracting it leaves squared output norm $`(x_{ab}-x_{ba})^2+x_a^2+x_b^2+2x_\\varepsilon^2`$, bounded above by $`2\\|x\\|^2`$. Together with the minor calculation this gives $`\\sqrt2`$ on the full Hilbert space.\n- **Remove the Hankel constraint.** On the plane spanned by the one-letter vectors, $`H_f`$ is an isometry sending $`(p,q)`$ to $`(q,-p)`$. Every rank-one competitor kills a unit vector in this plane, so its error is at least one. Put $`v=2e_\\varepsilon+e_{ab}-e_{ba}`$. Direct substitution shows that $`x\\mapsto\\langle x,v\\rangle v/3`$ has residual norm at most one. The full list of positive singular values is $`(2,1,1,1)`$.\n\nThe cited finite-rank realization theorem identifies the original series with a real weighted finite automaton. Its optimal one-state approximation here has unit initial and terminal weights and zero transition weights. The optimizer has norm one on the full word space and vanishes under projection of the output onto the positive-length words, making the role of the empty word explicit.\n\n## Formal verification\n\nThe Lean operators act on the full real square-summable word space. The formalization proves both attained minima, the singular values, the one-state realization of the optimizer and the effect of projecting away the empty-word row.\n\n[Attained optimum for rank-one word Hankel approximation](lean/WordHankelGap/Basic.lean#L404) · [Attained unrestricted optimum](lean/WordHankelGap/Basic.lean#L412)\n\n[Guide](GUIDE.pdf) · [Research note](word-hankel-rank-one.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `WordHankelGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 409,
+      "text": "On the full real square-summable space of words over $`\\{a,b\\}`$, including the empty word $`\\varepsilon`$, let $`H_f(u,v)=f(uv)`$, where $`f(\\varepsilon)=f(ab)=1`$, $`f(ba)=-1`$, and all other coefficients vanish. The least operator-norm approximation error is $`1`$ among bounded operators of rank at most one and $`\\sqrt2`$ among bounded word Hankel operators of rank at most one. Both minima are attained."
+    },
+    "Where the two minima come from": {
+      "level": 2,
+      "line": 9,
+      "chars": 1625,
+      "text": "- **Force a relation on a rank-one series.** Every two-by-two minor of a rank-at-most-one word Hankel operator vanishes. Taking rows $`(\\varepsilon,u)`$ and columns $`(\\varepsilon,v)`$ gives $`g(\\varepsilon)g(uv)=g(u)g(v)`$. If $`g(\\varepsilon)=0`$, the choice $`u=v`$ forces every coefficient to vanish. Otherwise the right side is symmetric in $`u,v`$, giving $`g(ab)=g(ba)=c`$. The empty-word column of the residual has squared norm at least $`(1-c)^2+(-1-c)^2=2+2c^2`$.\n- **Attain the structured minimum.** Take $`g=\\delta_\\varepsilon`$. Its operator is the projection onto $`e_\\varepsilon`$. Subtracting it leaves squared output norm $`(x_{ab}-x_{ba})^2+x_a^2+x_b^2+2x_\\varepsilon^2`$, bounded above by $`2\\|x\\|^2`$. Together with the minor calculation this gives $`\\sqrt2`$ on the full Hilbert space.\n- **Remove the Hankel constraint.** On the plane spanned by the one-letter vectors, $`H_f`$ is an isometry sending $`(p,q)`$ to $`(q,-p)`$. Every rank-one competitor kills a unit vector in this plane, so its error is at least one. Put $`v=2e_\\varepsilon+e_{ab}-e_{ba}`$. Direct substitution shows that $`x\\mapsto\\langle x,v\\rangle v/3`$ has residual norm at most one. The full list of positive singular values is $`(2,1,1,1)`$.\n\nThe cited finite-rank realization theorem identifies the original series with a real weighted finite automaton. Its optimal one-state approximation here has unit initial and terminal weights and zero transition weights. The optimizer has norm one on the full word space and vanishes under projection of the output onto the positive-length words, making the role of the empty word explicit."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 17,
+      "chars": 525,
+      "text": "The Lean operators act on the full real square-summable word space. The formalization proves both attained minima, the singular values, the one-state realization of the optimizer and the effect of projecting away the empty-word row.\n\n[Attained optimum for rank-one word Hankel approximation](lean/WordHankelGap/Basic.lean#L404) · [Attained unrestricted optimum](lean/WordHankelGap/Basic.lean#L412)\n\n[Guide](GUIDE.pdf) · [Research note](word-hankel-rank-one.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 25,
+      "chars": 203,
+      "text": "The default Lake target is `WordHankelGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §4",
+      "target": "https://arxiv.org/abs/2206.00172v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Attained optimum for rank-one word Hankel approximation",
+      "target": "lean/WordHankelGap/Basic.lean#L404",
+      "kind": "declaration",
+      "line": 21
+    },
+    {
+      "text": "Attained unrestricted optimum",
+      "target": "lean/WordHankelGap/Basic.lean#L412",
+      "kind": "declaration",
+      "line": 21
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 23
+    },
+    {
+      "text": "Research note",
+      "target": "word-hankel-rank-one.pdf",
+      "kind": "pdf",
+      "line": 23
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 23
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 23
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Attained optimum for rank-one word Hankel approximation",
+      "path": "lean/WordHankelGap/Basic.lean",
+      "repo_path": "problems/word-hankel-rank-one/lean/WordHankelGap/Basic.lean",
+      "line": 404,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Attained unrestricted optimum",
+      "path": "lean/WordHankelGap/Basic.lean",
+      "repo_path": "problems/word-hankel-rank-one/lean/WordHankelGap/Basic.lean",
+      "line": 412,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2206.00172v1",
+        "base": "2206.00172",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2206.00172v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "The cited finite-rank realization theorem identifies the original series with a real weighted finite automaton.",
+      "line": 15,
+      "triggers": [
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/word-hankel-rank-one/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/word-hankel-rank-one/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/word-hankel-rank-one/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/word-hankel-rank-one/lean/lakefile.toml",
+        "format": "toml",
+        "package": "word-hankel-gap",
+        "default_targets": [
+          "WordHankelGap"
+        ],
+        "lean_libs": [
+          "WordHankelGap"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "WordHankelGap"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 5,
+    "lean_lines": 952,
+    "lean_bytes": 39740,
+    "statement_files": 4,
+    "statement_file_paths": [
+      "problems/word-hankel-rank-one/lean/WordHankelGap/Automaton.lean",
+      "problems/word-hankel-rank-one/lean/WordHankelGap/Basic.lean",
+      "problems/word-hankel-rank-one/lean/WordHankelGap/Projection.lean",
+      "problems/word-hankel-rank-one/lean/WordHankelGap/Singular.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3049,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2206.00172v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "WordHankelGap.structured_optimum",
+        "description": "Attained optimum for rank-one word Hankel approximation",
+        "path": "lean/WordHankelGap/Basic.lean#L404",
+        "repo_path": "problems/word-hankel-rank-one/lean/WordHankelGap/Basic.lean",
+        "line": 404,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "WordHankelGap.unrestricted_optimum",
+        "description": "The attained minimum among all bounded rank-at-most-one operators.",
+        "path": "lean/WordHankelGap/Basic.lean#L412",
+        "repo_path": "problems/word-hankel-rank-one/lean/WordHankelGap/Basic.lean",
+        "line": 412,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/word-hankel-rank-one/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/word-hankel-rank-one/README.md",
+    "idea_source": "problems/word-hankel-rank-one/README.md#where-the-two-minima-come-from",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

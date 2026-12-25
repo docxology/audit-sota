@@ -1,0 +1,423 @@
+{
+  "id": "token-sliding-distances",
+  "title": "Shortest token-sliding routes on complete half-graphs",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "On complete half-graphs, interval demands give exact token-sliding distances and reconstruct a shortest route in $`O(nk^2+k^2+1)`$ operations after sorting. A separate family puts at least $`2^k-1`$ states strictly closer than a target at distance $`k`$, forcing full-state searches in distance order to visit them first.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/token-sliding-distances/",
+  "paths": {
+    "readme": "problems/token-sliding-distances/README.md",
+    "research_pdf": "problems/token-sliding-distances/token-sliding-distances.pdf",
+    "guide_pdf": "problems/token-sliding-distances/GUIDE.pdf",
+    "lean_dir": "problems/token-sliding-distances/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/token-sliding-distances/README.md",
+      "exists": true,
+      "bytes": 3880,
+      "sha256": "96488a55146ad59cf372c72bfe164ab81c5d83cb4a7261584e4ca73b280125c3",
+      "git_blob_sha": "3f3a95b8194eceedeed3a22899a016029dacad01"
+    },
+    "research_pdf": {
+      "path": "problems/token-sliding-distances/token-sliding-distances.pdf",
+      "exists": true,
+      "bytes": 271028,
+      "sha256": "4e9aa673456cb2e677e150b525fa43c548aee7a21983b8b70be991cf22510274",
+      "git_blob_sha": "e5e4d941572ffe5da9f13a1c43387da1cb68d247"
+    },
+    "guide_pdf": {
+      "path": "problems/token-sliding-distances/GUIDE.pdf",
+      "exists": true,
+      "bytes": 108763,
+      "sha256": "8d653e373577e8a860dcf78f77904cbfe162a6447dc4873baf47cf49c13d6493",
+      "git_blob_sha": "13522dfdb7415a12363cbb67eaccfb81e626db70"
+    },
+    "lean_dir": {
+      "path": "problems/token-sliding-distances/lean",
+      "exists": true,
+      "entries": 56
+    }
+  },
+  "readme_text": "# Shortest token-sliding routes on complete half-graphs\n\nIsmaili Alaoui asks whether shortest token-sliding sequences on threshold signed graphs can be computed in polynomial time. We give a polynomial-time algorithm that finds an exact shortest route for arbitrary equal-size independent sets on a complete half-graph. We also strengthen the fixed-token reduction to preserve distances. [Source paper, Lemma 8 and §5](https://arxiv.org/abs/2607.10629v2)\n\n## Result\n\nThe complete half-graph $`H_n`$ has vertices $`a_1,\\ldots,a_n`$ and $`b_1,\\ldots,b_n`$, with an edge $`a_i b_j`$ exactly when $`i+j\\ge n+1`$. Given two independent sets of size $`k`$, the construction returns a shortest sequence of moves, each sliding one token along an edge while preserving independence.\n\nOrder the occupied coordinates and record how many tokens lie on the left side. Each slide changes this count by one. The endpoints determine interval constraints on walks of the count in $`\\{0,\\ldots,k\\}`$. A shortest walk satisfying these constraints lifts to a route of the same length between the original sets. A direct implementation takes $`O(nk^2+k^2+1)`$ elementary operations after sorting the endpoint coordinates.\n\n## How a shortest route is recovered\n\n- **Represent a state.** Use coordinate $`i`$ at $`a_i`$ and $`n+1-j`$ at $`b_j`$. The left tokens precede all right tokens in coordinate order. After subtracting the rank of each token from its coordinate, one obtains a nondecreasing vector in $`[0,n-k]`$. An upward crossing of split edge $`i`$ permits its coordinate to increase, and a downward crossing permits it to decrease. A fixed-coordinate crossing is also a legal slide.\n- **Read interval demands from the endpoints.** At every integer level $`c`$, consecutive coordinates that must rise across $`c`$ require upward crossings in reverse index order. Falling coordinates require downward crossings in forward order. To see necessity, clamp each coordinate of a legal route to its endpoint interval and follow its first attainment of $`c`$. For sufficiency, at each demanded crossing move the coordinate as far toward its target as its neighbor permits. The crossing order guarantees that every required level is attained.\n- **Optimize on the split line.** Cut the interval of visited split vertices into blocks of like-oriented demands. Inside one block, the initial split, final split and interior demands give lower bounds on the number of crossings of each edge. An ascent, a descent with selected backtracks, and a final ascent attain those counts. Gluing the block walks at their shared boundaries preserves all demands and adds their lengths.\n\nFor example, in $`H_5`$ take all-right coordinates $`(1,2,4)`$ and all-left coordinates $`(2,4,5)`$. The two overlapping demands $`[1,2]`$ and $`[2,3]`$ have an optimal split walk $`0,1,2,3,2,1,0,1,2,3`$ of length nine. Replacing them by their union would give eleven. This is why the algorithm retains the separate interval constraints.\n\n## Formal verification\n\nLean proves the distance characterization, the existence of a shortest lifted route and the worked example. It also verifies examples on $`H_{2k}`$ with a target at distance $`k`$ and at least $`2^k-1`$ configurations strictly closer. The operation count after sorting is the written algorithm analysis.\n\n[Shortest interval walk for the given half-graph endpoints](lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean#L31) · [Nine-slide example](lean/TokenSlidingDistances/ExampleH5.lean#L134)\n\n[Guide](GUIDE.pdf) · [Research note](token-sliding-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TokenSlidingDistances`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3875,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Shortest token-sliding routes on complete half-graphs",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How a shortest route is recovered",
+      "line": 11
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 27
+    }
+  ],
+  "sections": {
+    "Shortest token-sliding routes on complete half-graphs": {
+      "level": 1,
+      "line": 1,
+      "chars": 3817,
+      "text": "Ismaili Alaoui asks whether shortest token-sliding sequences on threshold signed graphs can be computed in polynomial time. We give a polynomial-time algorithm that finds an exact shortest route for arbitrary equal-size independent sets on a complete half-graph. We also strengthen the fixed-token reduction to preserve distances. [Source paper, Lemma 8 and §5](https://arxiv.org/abs/2607.10629v2)\n\n## Result\n\nThe complete half-graph $`H_n`$ has vertices $`a_1,\\ldots,a_n`$ and $`b_1,\\ldots,b_n`$, with an edge $`a_i b_j`$ exactly when $`i+j\\ge n+1`$. Given two independent sets of size $`k`$, the construction returns a shortest sequence of moves, each sliding one token along an edge while preserving independence.\n\nOrder the occupied coordinates and record how many tokens lie on the left side. Each slide changes this count by one. The endpoints determine interval constraints on walks of the count in $`\\{0,\\ldots,k\\}`$. A shortest walk satisfying these constraints lifts to a route of the same length between the original sets. A direct implementation takes $`O(nk^2+k^2+1)`$ elementary operations after sorting the endpoint coordinates.\n\n## How a shortest route is recovered\n\n- **Represent a state.** Use coordinate $`i`$ at $`a_i`$ and $`n+1-j`$ at $`b_j`$. The left tokens precede all right tokens in coordinate order. After subtracting the rank of each token from its coordinate, one obtains a nondecreasing vector in $`[0,n-k]`$. An upward crossing of split edge $`i`$ permits its coordinate to increase, and a downward crossing permits it to decrease. A fixed-coordinate crossing is also a legal slide.\n- **Read interval demands from the endpoints.** At every integer level $`c`$, consecutive coordinates that must rise across $`c`$ require upward crossings in reverse index order. Falling coordinates require downward crossings in forward order. To see necessity, clamp each coordinate of a legal route to its endpoint interval and follow its first attainment of $`c`$. For sufficiency, at each demanded crossing move the coordinate as far toward its target as its neighbor permits. The crossing order guarantees that every required level is attained.\n- **Optimize on the split line.** Cut the interval of visited split vertices into blocks of like-oriented demands. Inside one block, the initial split, final split and interior demands give lower bounds on the number of crossings of each edge. An ascent, a descent with selected backtracks, and a final ascent attain those counts. Gluing the block walks at their shared boundaries preserves all demands and adds their lengths.\n\nFor example, in $`H_5`$ take all-right coordinates $`(1,2,4)`$ and all-left coordinates $`(2,4,5)`$. The two overlapping demands $`[1,2]`$ and $`[2,3]`$ have an optimal split walk $`0,1,2,3,2,1,0,1,2,3`$ of length nine. Replacing them by their union would give eleven. This is why the algorithm retains the separate interval constraints.\n\n## Formal verification\n\nLean proves the distance characterization, the existence of a shortest lifted route and the worked example. It also verifies examples on $`H_{2k}`$ with a target at distance $`k`$ and at least $`2^k-1`$ configurations strictly closer. The operation count after sorting is the written algorithm analysis.\n\n[Shortest interval walk for the given half-graph endpoints](lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean#L31) · [Nine-slide example](lean/TokenSlidingDistances/ExampleH5.lean#L134)\n\n[Guide](GUIDE.pdf) · [Research note](token-sliding-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TokenSlidingDistances`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 733,
+      "text": "The complete half-graph $`H_n`$ has vertices $`a_1,\\ldots,a_n`$ and $`b_1,\\ldots,b_n`$, with an edge $`a_i b_j`$ exactly when $`i+j\\ge n+1`$. Given two independent sets of size $`k`$, the construction returns a shortest sequence of moves, each sliding one token along an edge while preserving independence.\n\nOrder the occupied coordinates and record how many tokens lie on the left side. Each slide changes this count by one. The endpoints determine interval constraints on walks of the count in $`\\{0,\\ldots,k\\}`$. A shortest walk satisfying these constraints lifts to a route of the same length between the original sets. A direct implementation takes $`O(nk^2+k^2+1)`$ elementary operations after sorting the endpoint coordinates."
+    },
+    "How a shortest route is recovered": {
+      "level": 2,
+      "line": 11,
+      "chars": 1747,
+      "text": "- **Represent a state.** Use coordinate $`i`$ at $`a_i`$ and $`n+1-j`$ at $`b_j`$. The left tokens precede all right tokens in coordinate order. After subtracting the rank of each token from its coordinate, one obtains a nondecreasing vector in $`[0,n-k]`$. An upward crossing of split edge $`i`$ permits its coordinate to increase, and a downward crossing permits it to decrease. A fixed-coordinate crossing is also a legal slide.\n- **Read interval demands from the endpoints.** At every integer level $`c`$, consecutive coordinates that must rise across $`c`$ require upward crossings in reverse index order. Falling coordinates require downward crossings in forward order. To see necessity, clamp each coordinate of a legal route to its endpoint interval and follow its first attainment of $`c`$. For sufficiency, at each demanded crossing move the coordinate as far toward its target as its neighbor permits. The crossing order guarantees that every required level is attained.\n- **Optimize on the split line.** Cut the interval of visited split vertices into blocks of like-oriented demands. Inside one block, the initial split, final split and interior demands give lower bounds on the number of crossings of each edge. An ascent, a descent with selected backtracks, and a final ascent attain those counts. Gluing the block walks at their shared boundaries preserves all demands and adds their lengths.\n\nFor example, in $`H_5`$ take all-right coordinates $`(1,2,4)`$ and all-left coordinates $`(2,4,5)`$. The two overlapping demands $`[1,2]`$ and $`[2,3]`$ have an optimal split walk $`0,1,2,3,2,1,0,1,2,3`$ of length nine. Replacing them by their union would give eleven. This is why the algorithm retains the separate interval constraints."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 19,
+      "chars": 638,
+      "text": "Lean proves the distance characterization, the existence of a shortest lifted route and the worked example. It also verifies examples on $`H_{2k}`$ with a target at distance $`k`$ and at least $`2^k-1`$ configurations strictly closer. The operation count after sorting is the written algorithm analysis.\n\n[Shortest interval walk for the given half-graph endpoints](lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean#L31) · [Nine-slide example](lean/TokenSlidingDistances/ExampleH5.lean#L134)\n\n[Guide](GUIDE.pdf) · [Research note](token-sliding-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 27,
+      "chars": 211,
+      "text": "The default Lake target is `TokenSlidingDistances`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Lemma 8 and §5",
+      "target": "https://arxiv.org/abs/2607.10629v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Shortest interval walk for the given half-graph endpoints",
+      "target": "lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean#L31",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Nine-slide example",
+      "target": "lean/TokenSlidingDistances/ExampleH5.lean#L134",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Research note",
+      "target": "token-sliding-distances.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 25
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Shortest interval walk for the given half-graph endpoints",
+      "path": "lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean",
+      "repo_path": "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean",
+      "line": 31,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Nine-slide example",
+      "path": "lean/TokenSlidingDistances/ExampleH5.lean",
+      "repo_path": "problems/token-sliding-distances/lean/TokenSlidingDistances/ExampleH5.lean",
+      "line": 134,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2607.10629v2",
+        "base": "2607.10629",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2607.10629v2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Lemma 8",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2607.10629v2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "To see necessity, clamp each coordinate of a legal route to its endpoint interval and follow its first attainment of $`c`$.",
+      "line": 14,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/token-sliding-distances/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/token-sliding-distances/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/token-sliding-distances/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/token-sliding-distances/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TokenReconfigurationDistances",
+        "default_targets": [
+          "TokenSlidingDistances"
+        ],
+        "lean_libs": [
+          "TokenSlidingDistances"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "TokenSlidingDistances"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 52,
+    "lean_lines": 5765,
+    "lean_bytes": 258709,
+    "statement_files": 51,
+    "statement_file_paths": [
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/BlockOptimum.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Chains.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/ExampleH5.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/HalfGraph.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Model.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/SettledStates.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/BinaryGlue.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/ClipSplit.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Converse.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/ConverseLift.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/CutDemandCounts.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/CutDemandLower.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/DemandCover.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/DownBlockOptimal.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/EdgeCounts.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/EndpointWord.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/FirstHits.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/GeometryLift.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Gluing.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/HalfGraphOptimal.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/HalfGraphTraceEquiv.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Hull.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Lift.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/LineExact.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/LoggedSplit.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/MixedGreedy.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/MixedReflect.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/MixedUpWord.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/NumericDemands.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/NumericDown.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/OptimalCuts.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Partition.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Pending.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Projection.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/ProjectionService.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/RawLabels.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Reflection.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/RegionLeaves.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/RegionPartition.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Regions.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/ReverseSplit.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/RunGuard.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/RunWord.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/SingletonBlock.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/SplitBlock.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/TagFactor.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Threshold.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/UpBlockOptimal.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/Visit.lean",
+      "problems/token-sliding-distances/lean/TokenSlidingDistances/Sweeps.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3996,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2607.10629v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "TokenSlidingDistances.halfGraph_exact_shortest_interval_word",
+        "description": "For every pair of independent half-graph configurations of equal size, the finite interval-demand construction yields an exact shortest elementary route.",
+        "path": "lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean#L31",
+        "repo_path": "problems/token-sliding-distances/lean/TokenSlidingDistances/Shortest/CompleteHalfGraphShortest.lean",
+        "line": 31,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TokenSlidingDistances.example_distance",
+        "description": "The exact elementary token-sliding distance of the example is nine.",
+        "path": "lean/TokenSlidingDistances/ExampleH5.lean#L134",
+        "repo_path": "problems/token-sliding-distances/lean/TokenSlidingDistances/ExampleH5.lean",
+        "line": 134,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/token-sliding-distances/lean\nlake build",
+    "open_questions": [
+      "Can shortest token-sliding sequences be computed in polynomial time on the full class of threshold signed graphs?"
+    ],
+    "open_sources": [
+      "problems/token-sliding-distances/token-sliding-distances.pdf#page=1"
+    ],
+    "question_source": "problems/token-sliding-distances/README.md",
+    "idea_source": "problems/token-sliding-distances/README.md#how-a-shortest-route-is-recovered",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "token-sliding-distances",
+        "b": "vicinal-prefix-counting",
+        "other": "vicinal-prefix-counting",
+        "reason": "Ismaili Alaoui’s questions on token jumping and sliding",
+        "url": "https://arxiv.org/abs/2607.10629"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

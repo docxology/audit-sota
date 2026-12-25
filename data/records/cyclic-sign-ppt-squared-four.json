@@ -1,0 +1,561 @@
+{
+  "id": "cyclic-sign-ppt-squared-four",
+  "title": "PPT squared for cyclic sign covariant maps of the 4 x 4 matrices",
+  "field_index": 6,
+  "field": "Quantum information and computation",
+  "summary": "In dimension four, the composition of two linear maps of the complex $`4\\times4`$ matrices that are covariant under the cyclic sign group and PPT is entanglement breaking, which settles the case $`d=4`$ of the PPT squared conjecture for cyclic sign covariance named by Gulati, Nechita and Singh. A covariant map is given by three circulant vectors, and the composition is written as a sum of twirled product states from four explicit families, with a case analysis on the excess $`E=\\rho+\\epsilon-1`$.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/cyclic-sign-ppt-squared-four/",
+  "paths": {
+    "readme": "problems/cyclic-sign-ppt-squared-four/README.md",
+    "research_pdf": "problems/cyclic-sign-ppt-squared-four/cyclic-sign-ppt-squared-four.pdf",
+    "guide_pdf": "problems/cyclic-sign-ppt-squared-four/GUIDE.pdf",
+    "lean_dir": "problems/cyclic-sign-ppt-squared-four/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/cyclic-sign-ppt-squared-four/README.md",
+      "exists": true,
+      "bytes": 7836,
+      "sha256": "6f5d7fcdbdad6f0acf8b77ff3ad3160375a5aa64ea3ce9dc833f5e36a9e27f97",
+      "git_blob_sha": "03062c0b1629c970137c64b17f9b3f477934a499"
+    },
+    "research_pdf": {
+      "path": "problems/cyclic-sign-ppt-squared-four/cyclic-sign-ppt-squared-four.pdf",
+      "exists": true,
+      "bytes": 304683,
+      "sha256": "8bba26ffb112a49e53ce23665c73dd3e201e7d8e35d33d8fb14da80e8dc6a5d1",
+      "git_blob_sha": "18346bc983e7b2188bf7e9ebdeba18701b8fd8b2"
+    },
+    "guide_pdf": {
+      "path": "problems/cyclic-sign-ppt-squared-four/GUIDE.pdf",
+      "exists": true,
+      "bytes": 107009,
+      "sha256": "b2dd65690ef9dd6f76b0c6fba9e27ac632a1274ce2fb2336bb8ffff7615f28d5",
+      "git_blob_sha": "b55b2595d1a8bb90ca618422e091c546b452c8cc"
+    },
+    "lean_dir": {
+      "path": "problems/cyclic-sign-ppt-squared-four/lean",
+      "exists": true,
+      "entries": 17
+    }
+  },
+  "readme_text": "# PPT squared for cyclic sign covariant maps of the 4 x 4 matrices\n\nWe settle the case of dimension four of the PPT squared conjecture for maps with cyclic sign covariance: the composition of two linear maps of the complex $`4\\times4`$ matrices that are covariant under the cyclic sign group, completely positive and completely copositive is entanglement breaking. The problem comes from a list of open problems drawn from the research literature; Gulati, Nechita and Singh name it in their paper as a problem to resolve, \"new techniques to resolve the PPT2 conjecture for channels with cyclic sign covariance\" [Source paper, Section VII](https://arxiv.org/abs/2501.04786v2). The cyclic sign maps form a subclass of the diagonal orthogonal covariant maps, for which Singh and Nechita conjecture that the composition of two PPT maps is entanglement breaking [Related conjecture, Conjecture 5.1](https://arxiv.org/abs/2011.03809v2); the theorem here concerns the cyclic sign subclass in dimension four only. For all maps the PPT squared conjecture is known in dimensions $`d\\le3`$ (Christandl, Müller-Hermes and Wolf; Chen, Yang and Tang), and Márquez González writes that in the diagonal orthogonal covariant class \"the first unresolved deterministic dimension is four\" [Related setting](https://arxiv.org/abs/2609.32979v1).\n\n## Result\n\nLet $`M_4`$ be the complex $`4\\times4`$ matrices with indices in $`\\mathbb Z/4`$. For a sign vector $`\\varepsilon\\in\\{1,-1\\}^{\\mathbb Z/4}`$ and $`k\\in\\mathbb Z/4`$ let $`U_{k,\\varepsilon}`$ be the matrix with entries $`(U_{k,\\varepsilon})_{ij}=\\varepsilon_i`$ if $`i=j+k`$ and $`0`$ otherwise; these matrices form the cyclic sign group (Definition IV.1 of Gulati, Nechita and Singh). A linear map $`\\Phi\\colon M_4\\to M_4`$ is cyclic sign covariant if $`\\Phi(UXU^{T})=U\\Phi(X)U^{T}`$ for all these $`U`$ and all $`X`$. Its Choi matrix is $`C_\\Phi=(\\Phi(E_{ij})_{kl})_{(i,k),(j,l)}`$. The map is PPT if $`C_\\Phi`$ and its partial transpose are positive semidefinite, and entanglement breaking if $`C_\\Phi`$ is a finite sum of matrices $`vv^*\\otimes ww^*`$.\n\n**Theorem.** If $`\\Phi`$ and $`\\Psi`$ are cyclic sign covariant and PPT, then $`\\Phi\\circ\\Psi`$ is entanglement breaking.\n\nTrace preservation is not assumed, so the theorem holds for linear maps and contains the channels. It is about compositions: the map with $`\\Phi(X)_{kl}=X_{kl}`$ for $`k\\ne l`$ and $`\\Phi(X)_{kk}=\\sum_ia_{k-i}X_{ii}`$, $`a=(1,\\tfrac14,1,4)`$, is cyclic sign covariant and PPT, and it is not entanglement breaking.\n\n## How the proof works\n\n- **Three vectors.** A cyclic sign covariant map is given by three vectors $`a,b,c\\in\\mathbb C^{\\mathbb Z/4}`$ with $`a_0=b_0=c_0`$: $`\\Phi(X)_{ii}=\\sum_ja_{i-j}X_{jj}`$ and $`\\Phi(X)_{ij}=b_{i-j}X_{ij}+c_{i-j}X_{ji}`$ for $`i\\ne j`$. Composition acts by $`a''=a*a'`$ (cyclic convolution) and, for $`k\\ne0`$, $`b''_k=b_kb'_k+c_k\\overline{c'_k}`$, $`c''_k=b_kc'_k+c_k\\overline{b'_k}`$.\n- **The PPT conditions.** If $`\\Phi`$ is PPT, then $`a\\ge0`$, the circulant matrices of $`b`$ and of $`c`$ are positive semidefinite, and principal minors of the Choi matrix and its partial transpose give $`a_1a_3\\ge\\alpha_1^2`$ and $`a_2\\ge\\alpha_2`$, where $`\\alpha_k=\\max\\{|b_k|,|c_k|\\}`$. After scaling to $`a_0=1`$ this gives $`0\\le\\alpha_2\\le1`$ and $`2\\alpha_1^2\\le1+\\alpha_2^2`$.\n- **Bounds for the composition.** With $`\\beta_k`$ the same maxima for $`\\Psi`$, put $`\\rho=2\\alpha_1\\beta_1`$, $`\\epsilon=\\alpha_2\\beta_2`$, $`S=\\alpha_1+\\beta_1`$, $`U=\\alpha_2\\beta_1+\\alpha_1\\beta_2`$ and $`E=\\rho+\\epsilon-1`$. The note bounds the entries of $`a''`$ from below and the entries of $`b'',c''`$ from above in these numbers, and proves $`U^2\\ge E`$.\n- **Separable pieces.** Averaging $`vv^*\\otimes ww^*`$ over the conjugations by $`U\\otimes U`$ gives a separable triple. Four families of separable triples follow: diagonal triples with $`b_k=c_k=0`$ for $`k\\ne0`$; triples on two neighbouring indices; triples on two indices at distance two; and a family with $`a=(2h,2h\\tau,2h,2h\\tau)`$ and second components $`2r,2r'`$ built from vectors of constant or alternating modulus with phases.\n- **Two cases.** If $`E\\le0`$, the composition is a sum of triples of the first three families. If $`E>0`$, a triple of the fourth family with $`(h,\\tau)`$ equal to $`(\\tfrac12,1)`$, $`(U,1)`$, $`(\\epsilon,1)`$ or $`(\\epsilon,\\tfrac12S)`$, according to the values of $`\\epsilon`$, $`U`$ and $`S`$, is subtracted, and five explicit inequalities on the rest show that it is covered by the first two families.\n\n**The witness and its square.** For the map of $`a=(1,\\tfrac14,1,4)`$ the vectors are $`b=(1,1,1,1)`$ and $`c=(1,0,0,0)`$. If its Choi matrix were $`\\sum_r(v_r\\otimes w_r)(v_r\\otimes w_r)^*`$, the numbers $`x_r(i)=v_r(i)w_r(i)`$ would not depend on $`i`$, with $`\\sum_r|x_r(0)|^2=1`$; the four numbers $`|v_r(i)w_r(i+1)|^2`$ have product $`|x_r(0)|^8`$, so their sum is at least $`4|x_r(0)|^2`$, while $`\\sum_r|v_r(i)w_r(i+1)|^2=a_1=\\tfrac14`$ for each $`i`$, and $`4\\cdot\\tfrac14<4`$. Substituting this map for both $`\\Phi`$ and $`\\Psi`$ into the composition formula gives $`a''=(4,\\tfrac{17}2,\\tfrac{289}{16},\\tfrac{17}2)`$, $`b''=(4,1,1,1)`$ and $`c''=(4,0,0,0)`$. Here $`\\alpha_k=\\beta_k=1`$, so $`\\rho=2`$, $`\\epsilon=1`$, $`S=2`$ and $`E=2>0`$, and the third choice $`(h,\\tau)=(1,1)`$ applies: the triple of the fourth family with $`a=(2,2,2,2)`$, $`b=(2,1,1,1)`$, $`c=(2,0,0,0)`$ takes all entries $`b''_k`$, $`c''_k`$ with $`k\\ne0`$, and the rest, $`a=(2,\\tfrac{13}2,\\tfrac{257}{16},\\tfrac{13}2)`$ with $`b_k=c_k=0`$ for $`k\\ne0`$, is a diagonal triple (a substitution into the formulas of the note). So the square of a map that is not entanglement breaking is entanglement breaking.\n\n## Formal verification\n\nLean proves the theorem for all linear maps of the complex $`4\\times4`$ matrices, the facts of Section 2 of the note on covariant maps, PPT maps and compositions, both lemmas (the bounds and the four separable families), the choice of $`(h,\\tau)`$ in the case $`E>0`$, and the witness map that is covariant, PPT and not entanglement breaking. Two lemmas about the fixed group of $`16`$ sign vectors on $`\\mathbb Z/4`$ are evaluated by the Lean kernel (`decide +kernel`); no family that grows with a parameter is evaluated. The note's closing remark, that the proof gives a decomposition into products of vectors supported on at most two indices and of vectors of the form $`(1,t,1,t)`$ with phases, is argued in the note and is not part of the Lean project. Cited from the literature, and not formalized: the sentence of Gulati, Nechita and Singh and their Definition IV.1, Conjecture 5.1 of Singh and Nechita and their theorem for diagonal unitary covariant maps, the theorem of Nechita and Park for the composition of a diagonal orthogonal covariant map with a diagonal unitary covariant one, the conjecture for all maps in $`d\\le3`$, and the sentence and sufficient condition of Márquez González.\n\n[Composition of two cyclic sign covariant PPT maps is entanglement breaking](lean/CyclicSignPPT/Main.lean#L12 \"CyclicSignPPT.main\") · [A covariant PPT map that is not entanglement breaking](lean/CyclicSignPPT/Witness.lean#L173 \"CyclicSignPPT.witness_not_breaking\") · [The choice of the subtracted triple when E > 0](lean/CyclicSignPPT/Choice.lean#L10 \"CyclicSignPPT.exists_choice\") · [The family of constant and alternating modulus](lean/CyclicSignPPT/Phases.lean#L144 \"CyclicSignPPT.sepT_phase\")\n\n[Guide](GUIDE.pdf) · [Research note](cyclic-sign-ppt-squared-four.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `CyclicSignPPT`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7825,
+  "readme_lines": 39,
+  "headings": [
+    {
+      "level": 1,
+      "text": "PPT squared for cyclic sign covariant maps of the 4 x 4 matrices",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 31
+    }
+  ],
+  "sections": {
+    "PPT squared for cyclic sign covariant maps of the 4 x 4 matrices": {
+      "level": 1,
+      "line": 1,
+      "chars": 7756,
+      "text": "We settle the case of dimension four of the PPT squared conjecture for maps with cyclic sign covariance: the composition of two linear maps of the complex $`4\\times4`$ matrices that are covariant under the cyclic sign group, completely positive and completely copositive is entanglement breaking. The problem comes from a list of open problems drawn from the research literature; Gulati, Nechita and Singh name it in their paper as a problem to resolve, \"new techniques to resolve the PPT2 conjecture for channels with cyclic sign covariance\" [Source paper, Section VII](https://arxiv.org/abs/2501.04786v2). The cyclic sign maps form a subclass of the diagonal orthogonal covariant maps, for which Singh and Nechita conjecture that the composition of two PPT maps is entanglement breaking [Related conjecture, Conjecture 5.1](https://arxiv.org/abs/2011.03809v2); the theorem here concerns the cyclic sign subclass in dimension four only. For all maps the PPT squared conjecture is known in dimensions $`d\\le3`$ (Christandl, Müller-Hermes and Wolf; Chen, Yang and Tang), and Márquez González writes that in the diagonal orthogonal covariant class \"the first unresolved deterministic dimension is four\" [Related setting](https://arxiv.org/abs/2609.32979v1).\n\n## Result\n\nLet $`M_4`$ be the complex $`4\\times4`$ matrices with indices in $`\\mathbb Z/4`$. For a sign vector $`\\varepsilon\\in\\{1,-1\\}^{\\mathbb Z/4}`$ and $`k\\in\\mathbb Z/4`$ let $`U_{k,\\varepsilon}`$ be the matrix with entries $`(U_{k,\\varepsilon})_{ij}=\\varepsilon_i`$ if $`i=j+k`$ and $`0`$ otherwise; these matrices form the cyclic sign group (Definition IV.1 of Gulati, Nechita and Singh). A linear map $`\\Phi\\colon M_4\\to M_4`$ is cyclic sign covariant if $`\\Phi(UXU^{T})=U\\Phi(X)U^{T}`$ for all these $`U`$ and all $`X`$. Its Choi matrix is $`C_\\Phi=(\\Phi(E_{ij})_{kl})_{(i,k),(j,l)}`$. The map is PPT if $`C_\\Phi`$ and its partial transpose are positive semidefinite, and entanglement breaking if $`C_\\Phi`$ is a finite sum of matrices $`vv^*\\otimes ww^*`$.\n\n**Theorem.** If $`\\Phi`$ and $`\\Psi`$ are cyclic sign covariant and PPT, then $`\\Phi\\circ\\Psi`$ is entanglement breaking.\n\nTrace preservation is not assumed, so the theorem holds for linear maps and contains the channels. It is about compositions: the map with $`\\Phi(X)_{kl}=X_{kl}`$ for $`k\\ne l`$ and $`\\Phi(X)_{kk}=\\sum_ia_{k-i}X_{ii}`$, $`a=(1,\\tfrac14,1,4)`$, is cyclic sign covariant and PPT, and it is not entanglement breaking.\n\n## How the proof works\n\n- **Three vectors.** A cyclic sign covariant map is given by three vectors $`a,b,c\\in\\mathbb C^{\\mathbb Z/4}`$ with $`a_0=b_0=c_0`$: $`\\Phi(X)_{ii}=\\sum_ja_{i-j}X_{jj}`$ and $`\\Phi(X)_{ij}=b_{i-j}X_{ij}+c_{i-j}X_{ji}`$ for $`i\\ne j`$. Composition acts by $`a''=a*a'`$ (cyclic convolution) and, for $`k\\ne0`$, $`b''_k=b_kb'_k+c_k\\overline{c'_k}`$, $`c''_k=b_kc'_k+c_k\\overline{b'_k}`$.\n- **The PPT conditions.** If $`\\Phi`$ is PPT, then $`a\\ge0`$, the circulant matrices of $`b`$ and of $`c`$ are positive semidefinite, and principal minors of the Choi matrix and its partial transpose give $`a_1a_3\\ge\\alpha_1^2`$ and $`a_2\\ge\\alpha_2`$, where $`\\alpha_k=\\max\\{|b_k|,|c_k|\\}`$. After scaling to $`a_0=1`$ this gives $`0\\le\\alpha_2\\le1`$ and $`2\\alpha_1^2\\le1+\\alpha_2^2`$.\n- **Bounds for the composition.** With $`\\beta_k`$ the same maxima for $`\\Psi`$, put $`\\rho=2\\alpha_1\\beta_1`$, $`\\epsilon=\\alpha_2\\beta_2`$, $`S=\\alpha_1+\\beta_1`$, $`U=\\alpha_2\\beta_1+\\alpha_1\\beta_2`$ and $`E=\\rho+\\epsilon-1`$. The note bounds the entries of $`a''`$ from below and the entries of $`b'',c''`$ from above in these numbers, and proves $`U^2\\ge E`$.\n- **Separable pieces.** Averaging $`vv^*\\otimes ww^*`$ over the conjugations by $`U\\otimes U`$ gives a separable triple. Four families of separable triples follow: diagonal triples with $`b_k=c_k=0`$ for $`k\\ne0`$; triples on two neighbouring indices; triples on two indices at distance two; and a family with $`a=(2h,2h\\tau,2h,2h\\tau)`$ and second components $`2r,2r'`$ built from vectors of constant or alternating modulus with phases.\n- **Two cases.** If $`E\\le0`$, the composition is a sum of triples of the first three families. If $`E>0`$, a triple of the fourth family with $`(h,\\tau)`$ equal to $`(\\tfrac12,1)`$, $`(U,1)`$, $`(\\epsilon,1)`$ or $`(\\epsilon,\\tfrac12S)`$, according to the values of $`\\epsilon`$, $`U`$ and $`S`$, is subtracted, and five explicit inequalities on the rest show that it is covered by the first two families.\n\n**The witness and its square.** For the map of $`a=(1,\\tfrac14,1,4)`$ the vectors are $`b=(1,1,1,1)`$ and $`c=(1,0,0,0)`$. If its Choi matrix were $`\\sum_r(v_r\\otimes w_r)(v_r\\otimes w_r)^*`$, the numbers $`x_r(i)=v_r(i)w_r(i)`$ would not depend on $`i`$, with $`\\sum_r|x_r(0)|^2=1`$; the four numbers $`|v_r(i)w_r(i+1)|^2`$ have product $`|x_r(0)|^8`$, so their sum is at least $`4|x_r(0)|^2`$, while $`\\sum_r|v_r(i)w_r(i+1)|^2=a_1=\\tfrac14`$ for each $`i`$, and $`4\\cdot\\tfrac14<4`$. Substituting this map for both $`\\Phi`$ and $`\\Psi`$ into the composition formula gives $`a''=(4,\\tfrac{17}2,\\tfrac{289}{16},\\tfrac{17}2)`$, $`b''=(4,1,1,1)`$ and $`c''=(4,0,0,0)`$. Here $`\\alpha_k=\\beta_k=1`$, so $`\\rho=2`$, $`\\epsilon=1`$, $`S=2`$ and $`E=2>0`$, and the third choice $`(h,\\tau)=(1,1)`$ applies: the triple of the fourth family with $`a=(2,2,2,2)`$, $`b=(2,1,1,1)`$, $`c=(2,0,0,0)`$ takes all entries $`b''_k`$, $`c''_k`$ with $`k\\ne0`$, and the rest, $`a=(2,\\tfrac{13}2,\\tfrac{257}{16},\\tfrac{13}2)`$ with $`b_k=c_k=0`$ for $`k\\ne0`$, is a diagonal triple (a substitution into the formulas of the note). So the square of a map that is not entanglement breaking is entanglement breaking.\n\n## Formal verification\n\nLean proves the theorem for all linear maps of the complex $`4\\times4`$ matrices, the facts of Section 2 of the note on covariant maps, PPT maps and compositions, both lemmas (the bounds and the four separable families), the choice of $`(h,\\tau)`$ in the case $`E>0`$, and the witness map that is covariant, PPT and not entanglement breaking. Two lemmas about the fixed group of $`16`$ sign vectors on $`\\mathbb Z/4`$ are evaluated by the Lean kernel (`decide +kernel`); no family that grows with a parameter is evaluated. The note's closing remark, that the proof gives a decomposition into products of vectors supported on at most two indices and of vectors of the form $`(1,t,1,t)`$ with phases, is argued in the note and is not part of the Lean project. Cited from the literature, and not formalized: the sentence of Gulati, Nechita and Singh and their Definition IV.1, Conjecture 5.1 of Singh and Nechita and their theorem for diagonal unitary covariant maps, the theorem of Nechita and Park for the composition of a diagonal orthogonal covariant map with a diagonal unitary covariant one, the conjecture for all maps in $`d\\le3`$, and the sentence and sufficient condition of Márquez González.\n\n[Composition of two cyclic sign covariant PPT maps is entanglement breaking](lean/CyclicSignPPT/Main.lean#L12 \"CyclicSignPPT.main\") · [A covariant PPT map that is not entanglement breaking](lean/CyclicSignPPT/Witness.lean#L173 \"CyclicSignPPT.witness_not_breaking\") · [The choice of the subtracted triple when E > 0](lean/CyclicSignPPT/Choice.lean#L10 \"CyclicSignPPT.exists_choice\") · [The family of constant and alternating modulus](lean/CyclicSignPPT/Phases.lean#L144 \"CyclicSignPPT.sepT_phase\")\n\n[Guide](GUIDE.pdf) · [Research note](cyclic-sign-ppt-squared-four.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `CyclicSignPPT`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1193,
+      "text": "Let $`M_4`$ be the complex $`4\\times4`$ matrices with indices in $`\\mathbb Z/4`$. For a sign vector $`\\varepsilon\\in\\{1,-1\\}^{\\mathbb Z/4}`$ and $`k\\in\\mathbb Z/4`$ let $`U_{k,\\varepsilon}`$ be the matrix with entries $`(U_{k,\\varepsilon})_{ij}=\\varepsilon_i`$ if $`i=j+k`$ and $`0`$ otherwise; these matrices form the cyclic sign group (Definition IV.1 of Gulati, Nechita and Singh). A linear map $`\\Phi\\colon M_4\\to M_4`$ is cyclic sign covariant if $`\\Phi(UXU^{T})=U\\Phi(X)U^{T}`$ for all these $`U`$ and all $`X`$. Its Choi matrix is $`C_\\Phi=(\\Phi(E_{ij})_{kl})_{(i,k),(j,l)}`$. The map is PPT if $`C_\\Phi`$ and its partial transpose are positive semidefinite, and entanglement breaking if $`C_\\Phi`$ is a finite sum of matrices $`vv^*\\otimes ww^*`$.\n\n**Theorem.** If $`\\Phi`$ and $`\\Psi`$ are cyclic sign covariant and PPT, then $`\\Phi\\circ\\Psi`$ is entanglement breaking.\n\nTrace preservation is not assumed, so the theorem holds for linear maps and contains the channels. It is about compositions: the map with $`\\Phi(X)_{kl}=X_{kl}`$ for $`k\\ne l`$ and $`\\Phi(X)_{kk}=\\sum_ia_{k-i}X_{ii}`$, $`a=(1,\\tfrac14,1,4)`$, is cyclic sign covariant and PPT, and it is not entanglement breaking."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 13,
+      "chars": 3176,
+      "text": "- **Three vectors.** A cyclic sign covariant map is given by three vectors $`a,b,c\\in\\mathbb C^{\\mathbb Z/4}`$ with $`a_0=b_0=c_0`$: $`\\Phi(X)_{ii}=\\sum_ja_{i-j}X_{jj}`$ and $`\\Phi(X)_{ij}=b_{i-j}X_{ij}+c_{i-j}X_{ji}`$ for $`i\\ne j`$. Composition acts by $`a''=a*a'`$ (cyclic convolution) and, for $`k\\ne0`$, $`b''_k=b_kb'_k+c_k\\overline{c'_k}`$, $`c''_k=b_kc'_k+c_k\\overline{b'_k}`$.\n- **The PPT conditions.** If $`\\Phi`$ is PPT, then $`a\\ge0`$, the circulant matrices of $`b`$ and of $`c`$ are positive semidefinite, and principal minors of the Choi matrix and its partial transpose give $`a_1a_3\\ge\\alpha_1^2`$ and $`a_2\\ge\\alpha_2`$, where $`\\alpha_k=\\max\\{|b_k|,|c_k|\\}`$. After scaling to $`a_0=1`$ this gives $`0\\le\\alpha_2\\le1`$ and $`2\\alpha_1^2\\le1+\\alpha_2^2`$.\n- **Bounds for the composition.** With $`\\beta_k`$ the same maxima for $`\\Psi`$, put $`\\rho=2\\alpha_1\\beta_1`$, $`\\epsilon=\\alpha_2\\beta_2`$, $`S=\\alpha_1+\\beta_1`$, $`U=\\alpha_2\\beta_1+\\alpha_1\\beta_2`$ and $`E=\\rho+\\epsilon-1`$. The note bounds the entries of $`a''`$ from below and the entries of $`b'',c''`$ from above in these numbers, and proves $`U^2\\ge E`$.\n- **Separable pieces.** Averaging $`vv^*\\otimes ww^*`$ over the conjugations by $`U\\otimes U`$ gives a separable triple. Four families of separable triples follow: diagonal triples with $`b_k=c_k=0`$ for $`k\\ne0`$; triples on two neighbouring indices; triples on two indices at distance two; and a family with $`a=(2h,2h\\tau,2h,2h\\tau)`$ and second components $`2r,2r'`$ built from vectors of constant or alternating modulus with phases.\n- **Two cases.** If $`E\\le0`$, the composition is a sum of triples of the first three families. If $`E>0`$, a triple of the fourth family with $`(h,\\tau)`$ equal to $`(\\tfrac12,1)`$, $`(U,1)`$, $`(\\epsilon,1)`$ or $`(\\epsilon,\\tfrac12S)`$, according to the values of $`\\epsilon`$, $`U`$ and $`S`$, is subtracted, and five explicit inequalities on the rest show that it is covered by the first two families.\n\n**The witness and its square.** For the map of $`a=(1,\\tfrac14,1,4)`$ the vectors are $`b=(1,1,1,1)`$ and $`c=(1,0,0,0)`$. If its Choi matrix were $`\\sum_r(v_r\\otimes w_r)(v_r\\otimes w_r)^*`$, the numbers $`x_r(i)=v_r(i)w_r(i)`$ would not depend on $`i`$, with $`\\sum_r|x_r(0)|^2=1`$; the four numbers $`|v_r(i)w_r(i+1)|^2`$ have product $`|x_r(0)|^8`$, so their sum is at least $`4|x_r(0)|^2`$, while $`\\sum_r|v_r(i)w_r(i+1)|^2=a_1=\\tfrac14`$ for each $`i`$, and $`4\\cdot\\tfrac14<4`$. Substituting this map for both $`\\Phi`$ and $`\\Psi`$ into the composition formula gives $`a''=(4,\\tfrac{17}2,\\tfrac{289}{16},\\tfrac{17}2)`$, $`b''=(4,1,1,1)`$ and $`c''=(4,0,0,0)`$. Here $`\\alpha_k=\\beta_k=1`$, so $`\\rho=2`$, $`\\epsilon=1`$, $`S=2`$ and $`E=2>0`$, and the third choice $`(h,\\tau)=(1,1)`$ applies: the triple of the fourth family with $`a=(2,2,2,2)`$, $`b=(2,1,1,1)`$, $`c=(2,0,0,0)`$ takes all entries $`b''_k`$, $`c''_k`$ with $`k\\ne0`$, and the rest, $`a=(2,\\tfrac{13}2,\\tfrac{257}{16},\\tfrac{13}2)`$ with $`b_k=c_k=0`$ for $`k\\ne0`$, is a diagonal triple (a substitution into the formulas of the note). So the square of a map that is not entanglement breaking is entanglement breaking."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 23,
+      "chars": 1833,
+      "text": "Lean proves the theorem for all linear maps of the complex $`4\\times4`$ matrices, the facts of Section 2 of the note on covariant maps, PPT maps and compositions, both lemmas (the bounds and the four separable families), the choice of $`(h,\\tau)`$ in the case $`E>0`$, and the witness map that is covariant, PPT and not entanglement breaking. Two lemmas about the fixed group of $`16`$ sign vectors on $`\\mathbb Z/4`$ are evaluated by the Lean kernel (`decide +kernel`); no family that grows with a parameter is evaluated. The note's closing remark, that the proof gives a decomposition into products of vectors supported on at most two indices and of vectors of the form $`(1,t,1,t)`$ with phases, is argued in the note and is not part of the Lean project. Cited from the literature, and not formalized: the sentence of Gulati, Nechita and Singh and their Definition IV.1, Conjecture 5.1 of Singh and Nechita and their theorem for diagonal unitary covariant maps, the theorem of Nechita and Park for the composition of a diagonal orthogonal covariant map with a diagonal unitary covariant one, the conjecture for all maps in $`d\\le3`$, and the sentence and sufficient condition of Márquez González.\n\n[Composition of two cyclic sign covariant PPT maps is entanglement breaking](lean/CyclicSignPPT/Main.lean#L12 \"CyclicSignPPT.main\") · [A covariant PPT map that is not entanglement breaking](lean/CyclicSignPPT/Witness.lean#L173 \"CyclicSignPPT.witness_not_breaking\") · [The choice of the subtracted triple when E > 0](lean/CyclicSignPPT/Choice.lean#L10 \"CyclicSignPPT.exists_choice\") · [The family of constant and alternating modulus](lean/CyclicSignPPT/Phases.lean#L144 \"CyclicSignPPT.sepT_phase\")\n\n[Guide](GUIDE.pdf) · [Research note](cyclic-sign-ppt-squared-four.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 31,
+      "chars": 222,
+      "text": "The default Lake target is `CyclicSignPPT`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Section VII",
+      "target": "https://arxiv.org/abs/2501.04786v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Related conjecture, Conjecture 5.1",
+      "target": "https://arxiv.org/abs/2011.03809v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Related setting",
+      "target": "https://arxiv.org/abs/2609.32979v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Composition of two cyclic sign covariant PPT maps is entanglement breaking",
+      "target": "lean/CyclicSignPPT/Main.lean#L12",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "A covariant PPT map that is not entanglement breaking",
+      "target": "lean/CyclicSignPPT/Witness.lean#L173",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "The choice of the subtracted triple when E > 0",
+      "target": "lean/CyclicSignPPT/Choice.lean#L10",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "The family of constant and alternating modulus",
+      "target": "lean/CyclicSignPPT/Phases.lean#L144",
+      "kind": "declaration",
+      "line": 27
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Research note",
+      "target": "cyclic-sign-ppt-squared-four.pdf",
+      "kind": "pdf",
+      "line": 29
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 29
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 29
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Composition of two cyclic sign covariant PPT maps is entanglement breaking",
+      "path": "lean/CyclicSignPPT/Main.lean",
+      "repo_path": "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Main.lean",
+      "line": 12,
+      "symbol": "CyclicSignPPT.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "A covariant PPT map that is not entanglement breaking",
+      "path": "lean/CyclicSignPPT/Witness.lean",
+      "repo_path": "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Witness.lean",
+      "line": 173,
+      "symbol": "CyclicSignPPT.witness_not_breaking",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The choice of the subtracted triple when E > 0",
+      "path": "lean/CyclicSignPPT/Choice.lean",
+      "repo_path": "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Choice.lean",
+      "line": 10,
+      "symbol": "CyclicSignPPT.exists_choice",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The family of constant and alternating modulus",
+      "path": "lean/CyclicSignPPT/Phases.lean",
+      "repo_path": "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Phases.lean",
+      "line": 144,
+      "symbol": "CyclicSignPPT.sepT_phase",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 3,
+      "url": 3
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2011.03809v2",
+        "base": "2011.03809",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "2501.04786v2",
+        "base": "2501.04786",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "2609.32979v1",
+        "base": "2609.32979",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2011.03809v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2501.04786v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2609.32979v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Chen, Yang and Tang",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2609.32979v1"
+    },
+    {
+      "text": "Christandl, Müller-Hermes and Wolf",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2609.32979v1"
+    },
+    {
+      "text": "Gulati, Nechita and Singh",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2501.04786v2"
+    },
+    {
+      "text": "Singh and Nechita",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2011.03809v2"
+    },
+    {
+      "text": "Conjecture 5.1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2011.03809v2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case of dimension four of the PPT squared conjecture for maps with cyclic sign covariance: the composition of two linear maps of the complex $`4\\times4`$ matrices that are covariant under the cyclic sign group, completely positive and completely copositive is entanglement breaking.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "The problem comes from a list of open problems drawn from the research literature; Gulati, Nechita and Singh name it in their paper as a problem to resolve, \"new techniques to resolve the PPT2 conjecture for channels with cyclic sign covariance\" [Source paper, Section VII](https://arxiv.org/abs/2501.04786v2).",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "new",
+        "resolves"
+      ]
+    },
+    {
+      "sentence": "The cyclic sign maps form a subclass of the diagonal orthogonal covariant maps, for which Singh and Nechita conjecture that the composition of two PPT maps is entanglement breaking [Related conjecture, Conjecture 5.1](https://arxiv.org/abs/2011.03809v2); the theorem here concerns the cyclic sign subclass in dimension four only.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "For all maps the PPT squared conjecture is known in dimensions $`d\\le3`$ (Christandl, Müller-Hermes and Wolf; Chen, Yang and Tang), and Márquez González writes that in the diagonal orthogonal covariant class \"the first unresolved deterministic dimension is four\" [Related setting](https://arxiv.org/abs/2609.32979v1).",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "first"
+      ]
+    },
+    {
+      "sentence": "Four families of separable triples follow: diagonal triples with $`b_k=c_k=0`$ for $`k\\ne0`$; triples on two neighbouring indices; triples on two indices at distance two; and a family with $`a=(2h,2h\\tau,2h,2h\\tau)`$ and second components $`2r,2r'`$ built from vectors of constant or alternating modulus with phases.\n- **Two cases.** If $`E\\le0`$, the composition is a sum of triples of the first three families.",
+      "line": 18,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "If $`E>0`$, a triple of the fourth family with $`(h,\\tau)`$ equal to $`(\\tfrac12,1)`$, $`(U,1)`$, $`(\\epsilon,1)`$ or $`(\\epsilon,\\tfrac12S)`$, according to the values of $`\\epsilon`$, $`U`$ and $`S`$, is subtracted, and five explicit inequalities on the rest show that it is covered by the first two families.",
+      "line": 19,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature, and not formalized: the sentence of Gulati, Nechita and Singh and their Definition IV.1, Conjecture 5.1 of Singh and Nechita and their theorem for diagonal unitary covariant maps, the theorem of Nechita and Park for the composition of a diagonal orthogonal covariant map with a diagonal unitary covariant one, the conjecture for all maps in $`d\\le3`$, and the sentence and sufficient condition of Márquez González.",
+      "line": 25,
+      "triggers": [
+        "conjecture",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Cited from the literature, and not formalized: the sentence of Gulati, Nechita and Singh and their Definition IV.1, Conjecture 5.1 of Singh and Nechita and their theorem for diagonal unitary covariant maps, the theorem of Nechita and Park for the composition of a diagonal orthogonal covariant map with a diagonal unitary covariant one, the conjecture for all maps in $`d\\le3`$, and the sentence and sufficient condition of Márquez González.",
+      "line": 25
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/cyclic-sign-ppt-squared-four/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/cyclic-sign-ppt-squared-four/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/cyclic-sign-ppt-squared-four/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/cyclic-sign-ppt-squared-four/lean/lakefile.toml",
+        "format": "toml",
+        "package": "CyclicSignPPT",
+        "default_targets": [
+          "CyclicSignPPT"
+        ],
+        "lean_libs": [
+          "CyclicSignPPT"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "CyclicSignPPT"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 13,
+    "lean_lines": 2504,
+    "lean_bytes": 114275,
+    "statement_files": 11,
+    "statement_file_paths": [
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Choice.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Cone.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Core.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Generators.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Main.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Phases.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Psd.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Real.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Sanity.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Structure.lean",
+      "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Witness.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7702,
+    "link_count": 3,
+    "links": [
+      "https://arxiv.org/abs/2501.04786v2",
+      "https://arxiv.org/abs/2011.03809v2",
+      "https://arxiv.org/abs/2609.32979v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "CyclicSignPPT.main",
+        "description": "Composition of two cyclic sign covariant PPT maps is entanglement breaking",
+        "path": "lean/CyclicSignPPT/Main.lean#L12",
+        "repo_path": "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Main.lean",
+        "line": 12,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CyclicSignPPT.witness_not_breaking",
+        "description": "A covariant PPT map that is not entanglement breaking",
+        "path": "lean/CyclicSignPPT/Witness.lean#L173",
+        "repo_path": "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Witness.lean",
+        "line": 173,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CyclicSignPPT.exists_choice",
+        "description": "The choice of the subtracted triple when E > 0",
+        "path": "lean/CyclicSignPPT/Choice.lean#L10",
+        "repo_path": "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Choice.lean",
+        "line": 10,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "CyclicSignPPT.sepT_phase",
+        "description": "The family of constant and alternating modulus",
+        "path": "lean/CyclicSignPPT/Phases.lean#L144",
+        "repo_path": "problems/cyclic-sign-ppt-squared-four/lean/CyclicSignPPT/Phases.lean",
+        "line": 144,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/cyclic-sign-ppt-squared-four/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does the conclusion extend to diagonal orthogonal covariant maps in dimension four without cyclic symmetry?"
+    ],
+    "open_sources": [
+      "problems/cyclic-sign-ppt-squared-four/cyclic-sign-ppt-squared-four.pdf#page=1"
+    ],
+    "question_source": "problems/cyclic-sign-ppt-squared-four/README.md",
+    "idea_source": "problems/cyclic-sign-ppt-squared-four/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Gulati",
+        "label": "PPT squared conjecture · §VII",
+        "url": "https://arxiv.org/abs/2501.04786v2"
+      },
+      {
+        "author": "I. Nechita",
+        "label": "PPT squared conjecture · §VII",
+        "url": "https://arxiv.org/abs/2501.04786v2"
+      },
+      {
+        "author": "S. Singh",
+        "label": "PPT squared conjecture · §VII",
+        "url": "https://arxiv.org/abs/2501.04786v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "cyclic-sign-ppt-squared-four",
+        "b": "ppt-squared-four-cptp-bridge",
+        "other": "ppt-squared-four-cptp-bridge",
+        "reason": "Two approaches to PPT squared in dimension four. One imposes a covariance condition, the other relates pairs of maps to pairs of channels.",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

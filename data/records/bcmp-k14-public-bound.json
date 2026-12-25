@@ -1,0 +1,548 @@
+{
+  "id": "bcmp-k14-public-bound",
+  "title": "Two memory states suffice when Adam’s filler bound is public",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "Two memory states suffice for Eve in the class of three-priority games with a public bound on Adam’s filler directions that cannot increase on filler moves, odd requests at every reached Eve position and prescribed reset answers. A two-state Borel arena attains the memory bound for every number of levels.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/bcmp-k14-public-bound/",
+  "paths": {
+    "readme": "problems/bcmp-k14-public-bound/README.md",
+    "research_pdf": "problems/bcmp-k14-public-bound/bcmp-k14-public-bound.pdf",
+    "guide_pdf": "problems/bcmp-k14-public-bound/GUIDE.pdf",
+    "lean_dir": "problems/bcmp-k14-public-bound/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/bcmp-k14-public-bound/README.md",
+      "exists": true,
+      "bytes": 3838,
+      "sha256": "45fdfc84707f00f7d21e3e408be510d9b475ea4ccea8f0b504be78df2deb553e",
+      "git_blob_sha": "0b967450a51b4d0c4a00603fc168c6159516b8e3"
+    },
+    "research_pdf": {
+      "path": "problems/bcmp-k14-public-bound/bcmp-k14-public-bound.pdf",
+      "exists": true,
+      "bytes": 433671,
+      "sha256": "795e33e85624e89a844b067f8c8f6b412bf71bf6c5cc4b2477a81acf8c9c6652",
+      "git_blob_sha": "507ef4598f1aeb8aba67d8f7fa4baea4ef7d6687"
+    },
+    "guide_pdf": {
+      "path": "problems/bcmp-k14-public-bound/GUIDE.pdf",
+      "exists": true,
+      "bytes": 67360,
+      "sha256": "0269ae21a74cb32c499209a37bf47cafb7b8228ca0cdc1e269a7f89690791c66",
+      "git_blob_sha": "f00ffaeed048b16ea65814b864b86cce017f2001"
+    },
+    "lean_dir": {
+      "path": "problems/bcmp-k14-public-bound/lean",
+      "exists": true,
+      "entries": 17
+    }
+  },
+  "readme_text": "# Two memory states suffice when Adam’s filler bound is public\n\nWe prove a precise form, stated by us, of the memory question for the three-priority games of Bojańczyk, Casares, Manthe and Parys. Their game $`G_s`$ shows that Eve’s required memory can grow with the number of arena states. Their bound on Adam’s filler directions is determined by his state. We study a class in which the bound is a function of the visible tree node and show that Eve wins with two memory states. An explicit Borel game with one state per player shows that both memory states are needed. [Source paper, Proposition 41 and Lemma 42](https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2)\n\n## Result\n\nFix $`s\\ge 1`$ and ordered tree directions $`c_1,\\ldots,c_{2s}`$. Eve owns the positions in one designated arena state. Priority 1 accepts every branch, priority 2 accepts none, and priority 3 accepts precisely the branches whose largest infinitely recurring direction has even index. Let $`\\lambda(w)`$ be a level between 1 and $`s`$ determined by the visible node $`w`$.\n\nAt a reached Adam position, all edges have priority 1, and all edges that stay in Adam’s states use directions at most $`c_{2\\lambda(w)}`$ and cannot raise $`\\lambda`$. Every reached Eve position ends in a request direction $`c_{2j-1}`$ for some level $`j`$. At each such position she has an answer of priority 2 in direction $`c_{2j}`$ and one of priority 3 in direction $`c_1`$. Both return to Adam and set the level to $`j`$.\n\nEvery game satisfying these conditions has a winning strategy for Eve with two memory states. For every $`s\\ge1`$, the explicit game $`H_s^{\\mathrm{pub}}`$ has two arena states and requires exactly two memory states. Its public level is read from the last request-and-answer pair encoded in the node, with initial value $`s`$.\n\n## How the proof works\n\n- If the request level $`j`$ exceeds the bound before the request, the odd request direction cannot have been a filler. The visible node therefore records these requests. Eve alternates answers on them by reading their parity separately for each level.\n- On all other requests Eve toggles a single shared bit. If bound-raising requests recur, the largest level occurring infinitely among them controls all later directions. Otherwise the bound eventually stabilizes if Eve continues moving, and recurring requests stay at that level. In either case both answer priorities recur and the largest direction recurring infinitely often is even. If Eve moves only finitely often, priority 1 wins.\n- Against a strategy with one memory state in $`H_s^{\\mathrm{pub}}`$, Adam can use only the two directions of level 1. If some subtree forces every level-1 answer to take priority 3, repeating requests wins on an odd branch. Otherwise Adam keeps reaching a node that elicits priority 2, so priority 2 recurs without priority 3.\n\n## Formal verification\n\nLean proves the class-wide upper bound, membership and Borelness of $`H_s^{\\mathrm{pub}}`$, and the lower bound for every $`s\\ge1`$. The upper bound depends on the node-dependent filler bound and the prescribed answers. The research note credits the levelwise alternation in Proposition 41 and the lower-bound argument in Lemma 42 of the source.\n\n[Two memory states are necessary and sufficient in the example](lean/BCMPK14/Main.lean#L20 \"BCMPK14.main\") · [Upper bound for the class](lean/BCMPK14/Upper.lean#L687 \"BCMPK14.upper\") · [Lower bound](lean/BCMPK14/Lower.lean#L88 \"BCMPK14.lower\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k14-public-bound.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK14`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 3824,
+  "readme_lines": 35,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Two memory states suffice when Adam’s filler bound is public",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 27
+    }
+  ],
+  "sections": {
+    "Two memory states suffice when Adam’s filler bound is public": {
+      "level": 1,
+      "line": 1,
+      "chars": 3759,
+      "text": "We prove a precise form, stated by us, of the memory question for the three-priority games of Bojańczyk, Casares, Manthe and Parys. Their game $`G_s`$ shows that Eve’s required memory can grow with the number of arena states. Their bound on Adam’s filler directions is determined by his state. We study a class in which the bound is a function of the visible tree node and show that Eve wins with two memory states. An explicit Borel game with one state per player shows that both memory states are needed. [Source paper, Proposition 41 and Lemma 42](https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2)\n\n## Result\n\nFix $`s\\ge 1`$ and ordered tree directions $`c_1,\\ldots,c_{2s}`$. Eve owns the positions in one designated arena state. Priority 1 accepts every branch, priority 2 accepts none, and priority 3 accepts precisely the branches whose largest infinitely recurring direction has even index. Let $`\\lambda(w)`$ be a level between 1 and $`s`$ determined by the visible node $`w`$.\n\nAt a reached Adam position, all edges have priority 1, and all edges that stay in Adam’s states use directions at most $`c_{2\\lambda(w)}`$ and cannot raise $`\\lambda`$. Every reached Eve position ends in a request direction $`c_{2j-1}`$ for some level $`j`$. At each such position she has an answer of priority 2 in direction $`c_{2j}`$ and one of priority 3 in direction $`c_1`$. Both return to Adam and set the level to $`j`$.\n\nEvery game satisfying these conditions has a winning strategy for Eve with two memory states. For every $`s\\ge1`$, the explicit game $`H_s^{\\mathrm{pub}}`$ has two arena states and requires exactly two memory states. Its public level is read from the last request-and-answer pair encoded in the node, with initial value $`s`$.\n\n## How the proof works\n\n- If the request level $`j`$ exceeds the bound before the request, the odd request direction cannot have been a filler. The visible node therefore records these requests. Eve alternates answers on them by reading their parity separately for each level.\n- On all other requests Eve toggles a single shared bit. If bound-raising requests recur, the largest level occurring infinitely among them controls all later directions. Otherwise the bound eventually stabilizes if Eve continues moving, and recurring requests stay at that level. In either case both answer priorities recur and the largest direction recurring infinitely often is even. If Eve moves only finitely often, priority 1 wins.\n- Against a strategy with one memory state in $`H_s^{\\mathrm{pub}}`$, Adam can use only the two directions of level 1. If some subtree forces every level-1 answer to take priority 3, repeating requests wins on an odd branch. Otherwise Adam keeps reaching a node that elicits priority 2, so priority 2 recurs without priority 3.\n\n## Formal verification\n\nLean proves the class-wide upper bound, membership and Borelness of $`H_s^{\\mathrm{pub}}`$, and the lower bound for every $`s\\ge1`$. The upper bound depends on the node-dependent filler bound and the prescribed answers. The research note credits the levelwise alternation in Proposition 41 and the lower-bound argument in Lemma 42 of the source.\n\n[Two memory states are necessary and sufficient in the example](lean/BCMPK14/Main.lean#L20 \"BCMPK14.main\") · [Upper bound for the class](lean/BCMPK14/Upper.lean#L687 \"BCMPK14.upper\") · [Lower bound](lean/BCMPK14/Lower.lean#L88 \"BCMPK14.lower\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k14-public-bound.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BCMPK14`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1130,
+      "text": "Fix $`s\\ge 1`$ and ordered tree directions $`c_1,\\ldots,c_{2s}`$. Eve owns the positions in one designated arena state. Priority 1 accepts every branch, priority 2 accepts none, and priority 3 accepts precisely the branches whose largest infinitely recurring direction has even index. Let $`\\lambda(w)`$ be a level between 1 and $`s`$ determined by the visible node $`w`$.\n\nAt a reached Adam position, all edges have priority 1, and all edges that stay in Adam’s states use directions at most $`c_{2\\lambda(w)}`$ and cannot raise $`\\lambda`$. Every reached Eve position ends in a request direction $`c_{2j-1}`$ for some level $`j`$. At each such position she has an answer of priority 2 in direction $`c_{2j}`$ and one of priority 3 in direction $`c_1`$. Both return to Adam and set the level to $`j`$.\n\nEvery game satisfying these conditions has a winning strategy for Eve with two memory states. For every $`s\\ge1`$, the explicit game $`H_s^{\\mathrm{pub}}`$ has two arena states and requires exactly two memory states. Its public level is read from the last request-and-answer pair encoded in the node, with initial value $`s`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 13,
+      "chars": 1018,
+      "text": "- If the request level $`j`$ exceeds the bound before the request, the odd request direction cannot have been a filler. The visible node therefore records these requests. Eve alternates answers on them by reading their parity separately for each level.\n- On all other requests Eve toggles a single shared bit. If bound-raising requests recur, the largest level occurring infinitely among them controls all later directions. Otherwise the bound eventually stabilizes if Eve continues moving, and recurring requests stay at that level. In either case both answer priorities recur and the largest direction recurring infinitely often is even. If Eve moves only finitely often, priority 1 wins.\n- Against a strategy with one memory state in $`H_s^{\\mathrm{pub}}`$, Adam can use only the two directions of level 1. If some subtree forces every level-1 answer to take priority 3, repeating requests wins on an odd branch. Otherwise Adam keeps reaching a node that elicits priority 2, so priority 2 recurs without priority 3."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 19,
+      "chars": 719,
+      "text": "Lean proves the class-wide upper bound, membership and Borelness of $`H_s^{\\mathrm{pub}}`$, and the lower bound for every $`s\\ge1`$. The upper bound depends on the node-dependent filler bound and the prescribed answers. The research note credits the levelwise alternation in Proposition 41 and the lower-bound argument in Lemma 42 of the source.\n\n[Two memory states are necessary and sufficient in the example](lean/BCMPK14/Main.lean#L20 \"BCMPK14.main\") · [Upper bound for the class](lean/BCMPK14/Upper.lean#L687 \"BCMPK14.upper\") · [Lower bound](lean/BCMPK14/Lower.lean#L88 \"BCMPK14.lower\")\n\n[Guide](GUIDE.pdf) · [Research note](bcmp-k14-public-bound.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 27,
+      "chars": 216,
+      "text": "The default Lake target is `BCMPK14`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Proposition 41 and Lemma 42",
+      "target": "https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Two memory states are necessary and sufficient in the example",
+      "target": "lean/BCMPK14/Main.lean#L20",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Upper bound for the class",
+      "target": "lean/BCMPK14/Upper.lean#L687",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Lower bound",
+      "target": "lean/BCMPK14/Lower.lean#L88",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Research note",
+      "target": "bcmp-k14-public-bound.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 25
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Two memory states are necessary and sufficient in the example",
+      "path": "lean/BCMPK14/Main.lean",
+      "repo_path": "problems/bcmp-k14-public-bound/lean/BCMPK14/Main.lean",
+      "line": 20,
+      "symbol": "BCMPK14.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Upper bound for the class",
+      "path": "lean/BCMPK14/Upper.lean",
+      "repo_path": "problems/bcmp-k14-public-bound/lean/BCMPK14/Upper.lean",
+      "line": 687,
+      "symbol": "BCMPK14.upper",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Lower bound",
+      "path": "lean/BCMPK14/Lower.lean",
+      "repo_path": "problems/bcmp-k14-public-bound/lean/BCMPK14/Lower.lean",
+      "line": 88,
+      "symbol": "BCMPK14.lower",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Lemma 42",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2"
+    },
+    {
+      "text": "Proposition 41",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of the memory question for the three-priority games of Bojańczyk, Casares, Manthe and Parys.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "At each such position she has an answer of priority 2 in direction $`c_{2j}`$ and one of priority 3 in direction $`c_1`$.",
+      "line": 9,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Its public level is read from the last request-and-answer pair encoded in the node, with initial value $`s`$.",
+      "line": 11,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Eve alternates answers on them by reading their parity separately for each level.\n- On all other requests Eve toggles a single shared bit.",
+      "line": 15,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "In either case both answer priorities recur and the largest direction recurring infinitely often is even.",
+      "line": 16,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "If some subtree forces every level-1 answer to take priority 3, repeating requests wins on an odd branch.",
+      "line": 17,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "The upper bound depends on the node-dependent filler bound and the prescribed answers.",
+      "line": 21,
+      "triggers": [
+        "answer(s)"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/bcmp-k14-public-bound/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/bcmp-k14-public-bound/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/bcmp-k14-public-bound/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/bcmp-k14-public-bound/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BCMPK14",
+        "default_targets": [
+          "BCMPK14"
+        ],
+        "lean_libs": [
+          "BCMPK14"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BCMPK14"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 13,
+    "lean_lines": 2599,
+    "lean_bytes": 121271,
+    "statement_files": 10,
+    "statement_file_paths": [
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/Borel.lean",
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/Instance.lean",
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/K2/Basic.lean",
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/K2/Loop.lean",
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/K2/Plays.lean",
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/Lower.lean",
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/Main.lean",
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/Sanity.lean",
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/Upper.lean",
+      "problems/bcmp-k14-public-bound/lean/BCMPK14/Word.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3757,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BCMPK14.main",
+        "description": "Two memory states are necessary and sufficient in the example",
+        "path": "lean/BCMPK14/Main.lean#L20",
+        "repo_path": "problems/bcmp-k14-public-bound/lean/BCMPK14/Main.lean",
+        "line": 20,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK14.upper",
+        "description": "Upper bound for the class",
+        "path": "lean/BCMPK14/Upper.lean#L687",
+        "repo_path": "problems/bcmp-k14-public-bound/lean/BCMPK14/Upper.lean",
+        "line": 687,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BCMPK14.lower",
+        "description": "Eve cannot win H_s^pub with a memory set of at most one element.",
+        "path": "lean/BCMPK14/Lower.lean#L88",
+        "repo_path": "problems/bcmp-k14-public-bound/lean/BCMPK14/Lower.lean",
+        "line": 88,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/bcmp-k14-public-bound/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Is there a constant $`c(2)`$ bounding the number of memory states Eve needs in all games of $`G_{\\mathrm{alt}}(2)`$ she wins?"
+    ],
+    "open_sources": [
+      "problems/bcmp-k14-public-bound/bcmp-k14-public-bound.pdf#page=6"
+    ],
+    "question_source": "problems/bcmp-k14-public-bound/README.md",
+    "idea_source": "problems/bcmp-k14-public-bound/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Casares",
+        "label": "Proposition 41 · Lemma 42",
+        "url": "https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2"
+      },
+      {
+        "author": "M. Bojańczyk",
+        "label": "Proposition 41 · Lemma 42",
+        "url": "https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2"
+      },
+      {
+        "author": "P. Parys",
+        "label": "Proposition 41 · Lemma 42",
+        "url": "https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2"
+      },
+      {
+        "author": "S. Manthe",
+        "label": "Proposition 41 · Lemma 42",
+        "url": "https://arxiv.org/html/2611.10136v1#S5.SS3.SSS2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k7-hs-memory",
+        "other": "bcmp-k7-hs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k4-compressed-gs",
+        "other": "bcmp-k4-compressed-gs",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "bcmp-k14-public-bound",
+        "other": "bcmp-k1-h1",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "chromatic-memory-borel-games",
+        "other": "chromatic-memory-borel-games",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k2-gs-memory",
+        "other": "bcmp-k2-gs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "bcmp-k14-public-bound",
+        "other": "bcmp-k11-landing-ambiguity",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k5-binary-simulation",
+        "other": "bcmp-k5-binary-simulation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k3-theorem-r",
+        "other": "bcmp-k3-theorem-r",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k10-reset-uniformisation",
+        "b": "bcmp-k14-public-bound",
+        "other": "bcmp-k10-reset-uniformisation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k12-segment-coherence",
+        "b": "bcmp-k14-public-bound",
+        "other": "bcmp-k12-segment-coherence",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k6-profile-tower",
+        "other": "bcmp-k6-profile-tower",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "bcmp-k8-residual-index",
+        "other": "bcmp-k8-residual-index",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

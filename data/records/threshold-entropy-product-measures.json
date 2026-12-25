@@ -1,0 +1,449 @@
+{
+  "id": "threshold-entropy-product-measures",
+  "title": "The Fourier entropy of threshold functions under product measures",
+  "field_index": 8,
+  "field": "Learning theory and privacy",
+  "summary": "One absolute constant $`C\\le1300`$ gives $`\\mathrm H^+_\\mu(f)\\le C(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f))`$ for every weighted linear threshold function and every product measure on the cube, and functions whose derivative in every direction takes values in $`\\{0,1\\}`$ or $`\\{0,-1\\}`$ satisfy the inequality with a factor $`O(1+\\log(1+n))`$. Reference weights $`\\prod_{i\\in B}\\frac12\\vartheta_iW_i\\,e^{-\\sum\\vartheta_iW_i/2}`$ charge each Fourier set to a pivotal event, and the antichain structure of pivotal sets of thresholds, through Sperner's theorem, supplies a logarithmic rank estimate.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/threshold-entropy-product-measures/",
+  "paths": {
+    "readme": "problems/threshold-entropy-product-measures/README.md",
+    "research_pdf": "problems/threshold-entropy-product-measures/threshold-entropy-product-measures.pdf",
+    "guide_pdf": "problems/threshold-entropy-product-measures/GUIDE.pdf",
+    "lean_dir": "problems/threshold-entropy-product-measures/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/threshold-entropy-product-measures/README.md",
+      "exists": true,
+      "bytes": 8107,
+      "sha256": "6c093ba3b47f8df7a9e077fdef96d08134dcd85401509786cd025df186d44928",
+      "git_blob_sha": "ac6622bc26d8951adc915584a04377bd74c05e50"
+    },
+    "research_pdf": {
+      "path": "problems/threshold-entropy-product-measures/threshold-entropy-product-measures.pdf",
+      "exists": true,
+      "bytes": 378756,
+      "sha256": "7774b4722f1d81595cb896c87977c389b2512c4784aa1cd696925e8f0503056b",
+      "git_blob_sha": "6db86c16713b6ad813119c255d40ccf52fe25deb"
+    },
+    "guide_pdf": {
+      "path": "problems/threshold-entropy-product-measures/GUIDE.pdf",
+      "exists": true,
+      "bytes": 107266,
+      "sha256": "e78bd9a0aa09586e3bc478fd448a1cc7cfce4edcda92ee31a1acb78bef90b5c4",
+      "git_blob_sha": "c4ae1e95c9ab9c15e6e534ae5dd3f5003b2b1ae0"
+    },
+    "lean_dir": {
+      "path": "problems/threshold-entropy-product-measures/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# The Fourier entropy of threshold functions under product measures\n\nWe answer the question of Shmalo exactly as he posed it: one absolute constant $`C\\le1300`$ satisfies $`\\mathrm H^+_\\mu(f)\\le C\\,(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f))`$ for every weighted linear threshold function $`f`$, in any number of variables, and every product measure $`\\mu`$ on the cube. Shmalo proves this inequality for symmetric thresholds under every product measure and for all linear threshold functions under the uniform measure, and asks \"whether an absolute constant $`C`$ satisfies\" it \"for every weighted linear threshold function and every product measure\" [Source paper, §9.2](https://arxiv.org/abs/2610.16069v1). The inequality for all Boolean functions is the conjecture FEI$`^+`$ of O'Donnell and Tan for product distributions, which this result does not touch. Notes in a repository of the author of the question already prove the bound with a constant depending on $`\\delta`$ when all biases lie in $`[\\delta,1-\\delta]`$; the uniform constant was not found elsewhere in a search of 24 November 2026. For Boolean functions whose derivative in every direction takes values in $`\\{0,1\\}`$ or in $`\\{0,-1\\}`$ we also prove the inequality with a factor $`O(1+\\log(1+n))`$.\n\n## Result\n\nLet $`y_1,\\dots,y_n`$ be independent bits with $`\\Pr(y_i=1)=q_i`$, $`0<q_i<1`$, and $`\\mu`$ their joint law on $`\\{0,1\\}^n`$. With\n\n```math\n\\sigma_i=2\\sqrt{q_i(1-q_i)},\\qquad \\phi_i(b)=\\frac{2b-1-(2q_i-1)}{\\sigma_i},\\qquad \\hat f(S)=\\mathbb E_\\mu\\Bigl[f\\prod_{i\\in S}\\phi_i(y_i)\\Bigr],\n```\n\nthe total influence is $`\\mathrm I_\\mu(f)=\\sum_S|S|\\hat f(S)^2`$, the variance $`\\mathrm{Var}_\\mu(f)=\\mathbb E f^2-(\\mathbb Ef)^2`$, and\n\n```math\n\\mathrm H^+_\\mu(f)=\\sum_{S\\ne\\varnothing}\\hat f(S)^2\\log_2\\frac{\\sigma_S^2}{\\hat f(S)^2},\\qquad \\sigma_S^2=\\prod_{i\\in S}4q_i(1-q_i),\n```\n\nwith terms where $`\\hat f(S)=0`$ equal to zero. A linear threshold function is $`f(y)=\\mathrm{sgn}(\\sum_iw_ix_i-\\theta)`$ with $`x_i=2y_i-1`$, real weights $`w_i`$ and threshold $`\\theta`$, and $`\\mathrm{sgn}(0)=1`$.\n\n**Theorem 1.** There is a constant $`C\\le1300`$ such that $`\\mathrm H^+_\\mu(f)\\le C(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f))`$ for every $`n`$, every linear threshold function $`f`$ of $`n`$ variables and every product measure $`\\mu`$ as above.\n\nThe constant is explicit, $`C=2(2c_0+8+16\\ln2+264\\ln4+10)/\\ln2\\approx1294.6`$ with $`c_0=\\frac12(e^4-1)`$, and is not optimised. Call $`f`$ pivotal in direction $`i`$ if $`g_i(y)=\\frac12(f(y^{i\\to1})-f(y^{i\\to0}))`$ takes values only in $`\\{0,s\\}`$ for one $`s\\in\\{1,-1\\}`$.\n\n**Theorem 2.** If $`f:\\{0,1\\}^n\\to\\mathbb R`$ is pivotal in every direction, then\n\n```math\n\\sum_{S\\ne\\varnothing}\\hat f(S)^2\\ln\\frac{\\sigma_S^2}{\\hat f(S)^2}\\le2\\bigl(2c_0+8+16\\ln2+8\\ln(1+n)+10\\bigr)\\bigl(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f)\\bigr).\n```\n\n## How the proof works\n\n- **Derivatives carry the coefficients (Lemma 4).** $`\\hat f(S)=\\sigma_i\\hat g_i(S\\setminus\\{i\\})`$ for $`i\\in S`$, and $`J_i=\\sum_{S\\ni i,|S|\\ge2}\\hat f(S)^2=\\sigma_i^2\\mathrm{Var}(g_i)`$ with $`\\sum_iJ_i\\le2(\\mathrm I_\\mu-\\mathrm{Var}_\\mu)`$. For a pivotal direction, $`J_i=\\sigma_i^2\\rho_i(1-\\rho_i)`$ with $`\\rho_i=\\mathbb Eg_i^2`$. A kernel identity (Lemma 3) writes $`\\sum_S\\hat f(S)^2\\prod_{i\\in S}\\tau_i`$ as a quadratic form of a noise operator.\n- **Reference weights (Lemmas 5 to 8).** Put $`W_i(b)=4(1-\\Pr(y_i=b))`$, so that $`\\Pr(y_i=b)W_i(b)=\\sigma_i^2`$, and $`R_\\vartheta(B,y)=\\prod_{i\\in B}\\frac12\\vartheta_iW_i(y_i)\\,e^{-\\sum_i\\vartheta_iW_i(y_i)/2}`$. These weights sum to at most one over all sets $`B`$ at each point. Resampling the bits of $`B`$ bounds $`|\\hat g(B)|`$ by the probability of the set where $`g`$ depends on $`B`$, times $`\\prod_{i\\in B}\\sigma_i`$, and bounds the weight of that set from below, with a Markov-type step controlled by $`\\mathbb Ee^{X_\\vartheta}\\le e^{c_0\\sum\\sigma_i^2\\vartheta_i}`$.\n- **The entropy bound (Proposition 9).** For $`f`$ pivotal in every direction, parameters $`\\vartheta_{m,i}=(m/(m+\\Lambda_i))^2`$ with $`\\sum_i\\sigma_i^2\\vartheta_{m,i}\\le m`$, and a rank estimate $`\\sum_{S\\ni i,|S|\\ge2}\\hat f(S)^2\\ln(1+2\\Lambda_i/|S|)\\le RJ_i`$, the entropy is at most $`(2c_0+8+16\\ln2+8R+10)\\sum_iJ_i`$. Each set $`S`$ with $`|S|\\ge2`$ is charged to the less probable of the events $`g_c\\ne0`$ and $`g_c=0`$ for a direction $`c\\in S`$; the singletons satisfy $`\\rho_i^2\\ln\\rho_i^{-2}\\le2\\rho_i(1-\\rho_i)`$.\n- **Pivotal sets of thresholds are antichains (Lemmas 10 to 12).** A threshold function is pivotal in every direction. For direction $`i`$, let $`U_i`$ be the other indices with $`|w_j|\\ge|w_i|`$. If the bits in a set $`G\\subseteq U_i`$ are moved towards the signs of their weights, the weighted sum grows by at least $`2|w_i|`$, so two pivotal points cannot be comparable on $`G`$. Splitting each biased bit into a fair bit with probability $`\\beta_j`$, Sperner's theorem gives the anticoncentration bound $`(\\sum_j\\beta_j)^{-1/2}`$, and the kernel identity turns it into a noise estimate for $`g_i`$.\n- **The rank estimate (Lemma 13 and Proposition 14).** With $`\\Lambda_i=\\sigma_i^2+\\sum_{j\\in U_i}\\sigma_j^2`$, inserting the indices in the order of decreasing $`|w_i|`$ gives $`\\sum_i\\sigma_i^2(m/(m+\\Lambda_i))^2\\le m`$, and the noise estimate at the scales $`a=2\\Lambda_i4^{-j}`$ gives the rank estimate with $`R=33\\ln4`$. Proposition 9 then gives Theorem 1. For Theorem 2, $`\\Lambda_i=n`$ and $`R=\\ln(1+n)`$.\n\nFor example, substituting into the definitions for the conjunction $`f=\\mathrm{sgn}(x_1+x_2-1)`$ of two bits with bias $`q`$: $`\\hat f(\\{i\\})=\\sigma q`$, $`\\hat f(\\{1,2\\})=\\sigma^2/2`$, $`\\mathrm I_\\mu-\\mathrm{Var}_\\mu=\\sigma^4/4`$, and the ratio $`\\mathrm H^+_\\mu/(\\mathrm I_\\mu-\\mathrm{Var}_\\mu)=2+4q\\log_2(1/q)/(1-q)`$; it equals $`6`$ at $`q=\\frac12`$, far below the constant of Theorem 1.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 and all lemmas and propositions of the note, for real weights and thresholds and every bias vector with $`0<q_i<1`$; the main theorem states the existence of the constant, and a separate theorem shows that the constant of the proof is at most $`1300`$. The remarks are outside Lean. From Shmalo's paper the note takes the normalization, the identities of the coefficients of $`f=2T-1`$ with the estimate of the singletons, the antichain property of pivotal sets and its use for a noise estimate (fair bits inside biased bits, Sperner's theorem), the deduction of a logarithmic rank estimate, and weights that decrease with the rank. Shmalo's repository notes on biased weighted thresholds contain the antichain bound under product measures, a rank estimate, an inequality of the form $`\\ln2\\cdot\\mathrm H^+_\\mu\\le\\mathrm{Var}_\\mu\\ln(1/\\mathrm{Var}_\\mu)+9.21\\,\\mathrm I_\\mu`$ and the bound with a constant depending on $`\\delta`$; a version of his manuscript in his repository of 22 November 2026 treats all functions of at most three variables and functions of degree at most two. What the note adds are the reference weights, which need no lower bound on the influences and no separate treatment of rare functions. The generalization of the entropy/influence conjecture to biased measures by Keller, Mossel and Schlank is cited from the abstract of their paper.\n\n[Main theorem: an absolute constant for all thresholds and product measures](lean/ThresholdEntropy/Main.lean#L82 \"ThresholdEntropy.main\") · [The bound with the explicit constant](lean/ThresholdEntropy/Main.lean#L55 \"ThresholdEntropy.hplus_le\") · [The constant is at most 1300](lean/ThresholdEntropy/Extras.lean#L16 \"ThresholdEntropy.entropyConst_le\") · [Functions pivotal in every direction](lean/ThresholdEntropy/Extras.lean#L41 \"ThresholdEntropy.entropy_le_log\")\n\n[Guide](GUIDE.pdf) · [Research note](threshold-entropy-product-measures.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ThresholdEntropy`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 8100,
+  "readme_lines": 57,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The Fourier entropy of threshold functions under product measures",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 31
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 41
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 49
+    }
+  ],
+  "sections": {
+    "The Fourier entropy of threshold functions under product measures": {
+      "level": 1,
+      "line": 1,
+      "chars": 8030,
+      "text": "We answer the question of Shmalo exactly as he posed it: one absolute constant $`C\\le1300`$ satisfies $`\\mathrm H^+_\\mu(f)\\le C\\,(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f))`$ for every weighted linear threshold function $`f`$, in any number of variables, and every product measure $`\\mu`$ on the cube. Shmalo proves this inequality for symmetric thresholds under every product measure and for all linear threshold functions under the uniform measure, and asks \"whether an absolute constant $`C`$ satisfies\" it \"for every weighted linear threshold function and every product measure\" [Source paper, §9.2](https://arxiv.org/abs/2610.16069v1). The inequality for all Boolean functions is the conjecture FEI$`^+`$ of O'Donnell and Tan for product distributions, which this result does not touch. Notes in a repository of the author of the question already prove the bound with a constant depending on $`\\delta`$ when all biases lie in $`[\\delta,1-\\delta]`$; the uniform constant was not found elsewhere in a search of 24 November 2026. For Boolean functions whose derivative in every direction takes values in $`\\{0,1\\}`$ or in $`\\{0,-1\\}`$ we also prove the inequality with a factor $`O(1+\\log(1+n))`$.\n\n## Result\n\nLet $`y_1,\\dots,y_n`$ be independent bits with $`\\Pr(y_i=1)=q_i`$, $`0<q_i<1`$, and $`\\mu`$ their joint law on $`\\{0,1\\}^n`$. With\n\n```math\n\\sigma_i=2\\sqrt{q_i(1-q_i)},\\qquad \\phi_i(b)=\\frac{2b-1-(2q_i-1)}{\\sigma_i},\\qquad \\hat f(S)=\\mathbb E_\\mu\\Bigl[f\\prod_{i\\in S}\\phi_i(y_i)\\Bigr],\n```\n\nthe total influence is $`\\mathrm I_\\mu(f)=\\sum_S|S|\\hat f(S)^2`$, the variance $`\\mathrm{Var}_\\mu(f)=\\mathbb E f^2-(\\mathbb Ef)^2`$, and\n\n```math\n\\mathrm H^+_\\mu(f)=\\sum_{S\\ne\\varnothing}\\hat f(S)^2\\log_2\\frac{\\sigma_S^2}{\\hat f(S)^2},\\qquad \\sigma_S^2=\\prod_{i\\in S}4q_i(1-q_i),\n```\n\nwith terms where $`\\hat f(S)=0`$ equal to zero. A linear threshold function is $`f(y)=\\mathrm{sgn}(\\sum_iw_ix_i-\\theta)`$ with $`x_i=2y_i-1`$, real weights $`w_i`$ and threshold $`\\theta`$, and $`\\mathrm{sgn}(0)=1`$.\n\n**Theorem 1.** There is a constant $`C\\le1300`$ such that $`\\mathrm H^+_\\mu(f)\\le C(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f))`$ for every $`n`$, every linear threshold function $`f`$ of $`n`$ variables and every product measure $`\\mu`$ as above.\n\nThe constant is explicit, $`C=2(2c_0+8+16\\ln2+264\\ln4+10)/\\ln2\\approx1294.6`$ with $`c_0=\\frac12(e^4-1)`$, and is not optimised. Call $`f`$ pivotal in direction $`i`$ if $`g_i(y)=\\frac12(f(y^{i\\to1})-f(y^{i\\to0}))`$ takes values only in $`\\{0,s\\}`$ for one $`s\\in\\{1,-1\\}`$.\n\n**Theorem 2.** If $`f:\\{0,1\\}^n\\to\\mathbb R`$ is pivotal in every direction, then\n\n```math\n\\sum_{S\\ne\\varnothing}\\hat f(S)^2\\ln\\frac{\\sigma_S^2}{\\hat f(S)^2}\\le2\\bigl(2c_0+8+16\\ln2+8\\ln(1+n)+10\\bigr)\\bigl(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f)\\bigr).\n```\n\n## How the proof works\n\n- **Derivatives carry the coefficients (Lemma 4).** $`\\hat f(S)=\\sigma_i\\hat g_i(S\\setminus\\{i\\})`$ for $`i\\in S`$, and $`J_i=\\sum_{S\\ni i,|S|\\ge2}\\hat f(S)^2=\\sigma_i^2\\mathrm{Var}(g_i)`$ with $`\\sum_iJ_i\\le2(\\mathrm I_\\mu-\\mathrm{Var}_\\mu)`$. For a pivotal direction, $`J_i=\\sigma_i^2\\rho_i(1-\\rho_i)`$ with $`\\rho_i=\\mathbb Eg_i^2`$. A kernel identity (Lemma 3) writes $`\\sum_S\\hat f(S)^2\\prod_{i\\in S}\\tau_i`$ as a quadratic form of a noise operator.\n- **Reference weights (Lemmas 5 to 8).** Put $`W_i(b)=4(1-\\Pr(y_i=b))`$, so that $`\\Pr(y_i=b)W_i(b)=\\sigma_i^2`$, and $`R_\\vartheta(B,y)=\\prod_{i\\in B}\\frac12\\vartheta_iW_i(y_i)\\,e^{-\\sum_i\\vartheta_iW_i(y_i)/2}`$. These weights sum to at most one over all sets $`B`$ at each point. Resampling the bits of $`B`$ bounds $`|\\hat g(B)|`$ by the probability of the set where $`g`$ depends on $`B`$, times $`\\prod_{i\\in B}\\sigma_i`$, and bounds the weight of that set from below, with a Markov-type step controlled by $`\\mathbb Ee^{X_\\vartheta}\\le e^{c_0\\sum\\sigma_i^2\\vartheta_i}`$.\n- **The entropy bound (Proposition 9).** For $`f`$ pivotal in every direction, parameters $`\\vartheta_{m,i}=(m/(m+\\Lambda_i))^2`$ with $`\\sum_i\\sigma_i^2\\vartheta_{m,i}\\le m`$, and a rank estimate $`\\sum_{S\\ni i,|S|\\ge2}\\hat f(S)^2\\ln(1+2\\Lambda_i/|S|)\\le RJ_i`$, the entropy is at most $`(2c_0+8+16\\ln2+8R+10)\\sum_iJ_i`$. Each set $`S`$ with $`|S|\\ge2`$ is charged to the less probable of the events $`g_c\\ne0`$ and $`g_c=0`$ for a direction $`c\\in S`$; the singletons satisfy $`\\rho_i^2\\ln\\rho_i^{-2}\\le2\\rho_i(1-\\rho_i)`$.\n- **Pivotal sets of thresholds are antichains (Lemmas 10 to 12).** A threshold function is pivotal in every direction. For direction $`i`$, let $`U_i`$ be the other indices with $`|w_j|\\ge|w_i|`$. If the bits in a set $`G\\subseteq U_i`$ are moved towards the signs of their weights, the weighted sum grows by at least $`2|w_i|`$, so two pivotal points cannot be comparable on $`G`$. Splitting each biased bit into a fair bit with probability $`\\beta_j`$, Sperner's theorem gives the anticoncentration bound $`(\\sum_j\\beta_j)^{-1/2}`$, and the kernel identity turns it into a noise estimate for $`g_i`$.\n- **The rank estimate (Lemma 13 and Proposition 14).** With $`\\Lambda_i=\\sigma_i^2+\\sum_{j\\in U_i}\\sigma_j^2`$, inserting the indices in the order of decreasing $`|w_i|`$ gives $`\\sum_i\\sigma_i^2(m/(m+\\Lambda_i))^2\\le m`$, and the noise estimate at the scales $`a=2\\Lambda_i4^{-j}`$ gives the rank estimate with $`R=33\\ln4`$. Proposition 9 then gives Theorem 1. For Theorem 2, $`\\Lambda_i=n`$ and $`R=\\ln(1+n)`$.\n\nFor example, substituting into the definitions for the conjunction $`f=\\mathrm{sgn}(x_1+x_2-1)`$ of two bits with bias $`q`$: $`\\hat f(\\{i\\})=\\sigma q`$, $`\\hat f(\\{1,2\\})=\\sigma^2/2`$, $`\\mathrm I_\\mu-\\mathrm{Var}_\\mu=\\sigma^4/4`$, and the ratio $`\\mathrm H^+_\\mu/(\\mathrm I_\\mu-\\mathrm{Var}_\\mu)=2+4q\\log_2(1/q)/(1-q)`$; it equals $`6`$ at $`q=\\frac12`$, far below the constant of Theorem 1.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 and all lemmas and propositions of the note, for real weights and thresholds and every bias vector with $`0<q_i<1`$; the main theorem states the existence of the constant, and a separate theorem shows that the constant of the proof is at most $`1300`$. The remarks are outside Lean. From Shmalo's paper the note takes the normalization, the identities of the coefficients of $`f=2T-1`$ with the estimate of the singletons, the antichain property of pivotal sets and its use for a noise estimate (fair bits inside biased bits, Sperner's theorem), the deduction of a logarithmic rank estimate, and weights that decrease with the rank. Shmalo's repository notes on biased weighted thresholds contain the antichain bound under product measures, a rank estimate, an inequality of the form $`\\ln2\\cdot\\mathrm H^+_\\mu\\le\\mathrm{Var}_\\mu\\ln(1/\\mathrm{Var}_\\mu)+9.21\\,\\mathrm I_\\mu`$ and the bound with a constant depending on $`\\delta`$; a version of his manuscript in his repository of 22 November 2026 treats all functions of at most three variables and functions of degree at most two. What the note adds are the reference weights, which need no lower bound on the influences and no separate treatment of rare functions. The generalization of the entropy/influence conjecture to biased measures by Keller, Mossel and Schlank is cited from the abstract of their paper.\n\n[Main theorem: an absolute constant for all thresholds and product measures](lean/ThresholdEntropy/Main.lean#L82 \"ThresholdEntropy.main\") · [The bound with the explicit constant](lean/ThresholdEntropy/Main.lean#L55 \"ThresholdEntropy.hplus_le\") · [The constant is at most 1300](lean/ThresholdEntropy/Extras.lean#L16 \"ThresholdEntropy.entropyConst_le\") · [Functions pivotal in every direction](lean/ThresholdEntropy/Extras.lean#L41 \"ThresholdEntropy.entropy_le_log\")\n\n[Guide](GUIDE.pdf) · [Research note](threshold-entropy-product-measures.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ThresholdEntropy`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1565,
+      "text": "Let $`y_1,\\dots,y_n`$ be independent bits with $`\\Pr(y_i=1)=q_i`$, $`0<q_i<1`$, and $`\\mu`$ their joint law on $`\\{0,1\\}^n`$. With\n\n```math\n\\sigma_i=2\\sqrt{q_i(1-q_i)},\\qquad \\phi_i(b)=\\frac{2b-1-(2q_i-1)}{\\sigma_i},\\qquad \\hat f(S)=\\mathbb E_\\mu\\Bigl[f\\prod_{i\\in S}\\phi_i(y_i)\\Bigr],\n```\n\nthe total influence is $`\\mathrm I_\\mu(f)=\\sum_S|S|\\hat f(S)^2`$, the variance $`\\mathrm{Var}_\\mu(f)=\\mathbb E f^2-(\\mathbb Ef)^2`$, and\n\n```math\n\\mathrm H^+_\\mu(f)=\\sum_{S\\ne\\varnothing}\\hat f(S)^2\\log_2\\frac{\\sigma_S^2}{\\hat f(S)^2},\\qquad \\sigma_S^2=\\prod_{i\\in S}4q_i(1-q_i),\n```\n\nwith terms where $`\\hat f(S)=0`$ equal to zero. A linear threshold function is $`f(y)=\\mathrm{sgn}(\\sum_iw_ix_i-\\theta)`$ with $`x_i=2y_i-1`$, real weights $`w_i`$ and threshold $`\\theta`$, and $`\\mathrm{sgn}(0)=1`$.\n\n**Theorem 1.** There is a constant $`C\\le1300`$ such that $`\\mathrm H^+_\\mu(f)\\le C(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f))`$ for every $`n`$, every linear threshold function $`f`$ of $`n`$ variables and every product measure $`\\mu`$ as above.\n\nThe constant is explicit, $`C=2(2c_0+8+16\\ln2+264\\ln4+10)/\\ln2\\approx1294.6`$ with $`c_0=\\frac12(e^4-1)`$, and is not optimised. Call $`f`$ pivotal in direction $`i`$ if $`g_i(y)=\\frac12(f(y^{i\\to1})-f(y^{i\\to0}))`$ takes values only in $`\\{0,s\\}`$ for one $`s\\in\\{1,-1\\}`$.\n\n**Theorem 2.** If $`f:\\{0,1\\}^n\\to\\mathbb R`$ is pivotal in every direction, then\n\n```math\n\\sum_{S\\ne\\varnothing}\\hat f(S)^2\\ln\\frac{\\sigma_S^2}{\\hat f(S)^2}\\le2\\bigl(2c_0+8+16\\ln2+8\\ln(1+n)+10\\bigr)\\bigl(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f)\\bigr).\n```"
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 31,
+      "chars": 2970,
+      "text": "- **Derivatives carry the coefficients (Lemma 4).** $`\\hat f(S)=\\sigma_i\\hat g_i(S\\setminus\\{i\\})`$ for $`i\\in S`$, and $`J_i=\\sum_{S\\ni i,|S|\\ge2}\\hat f(S)^2=\\sigma_i^2\\mathrm{Var}(g_i)`$ with $`\\sum_iJ_i\\le2(\\mathrm I_\\mu-\\mathrm{Var}_\\mu)`$. For a pivotal direction, $`J_i=\\sigma_i^2\\rho_i(1-\\rho_i)`$ with $`\\rho_i=\\mathbb Eg_i^2`$. A kernel identity (Lemma 3) writes $`\\sum_S\\hat f(S)^2\\prod_{i\\in S}\\tau_i`$ as a quadratic form of a noise operator.\n- **Reference weights (Lemmas 5 to 8).** Put $`W_i(b)=4(1-\\Pr(y_i=b))`$, so that $`\\Pr(y_i=b)W_i(b)=\\sigma_i^2`$, and $`R_\\vartheta(B,y)=\\prod_{i\\in B}\\frac12\\vartheta_iW_i(y_i)\\,e^{-\\sum_i\\vartheta_iW_i(y_i)/2}`$. These weights sum to at most one over all sets $`B`$ at each point. Resampling the bits of $`B`$ bounds $`|\\hat g(B)|`$ by the probability of the set where $`g`$ depends on $`B`$, times $`\\prod_{i\\in B}\\sigma_i`$, and bounds the weight of that set from below, with a Markov-type step controlled by $`\\mathbb Ee^{X_\\vartheta}\\le e^{c_0\\sum\\sigma_i^2\\vartheta_i}`$.\n- **The entropy bound (Proposition 9).** For $`f`$ pivotal in every direction, parameters $`\\vartheta_{m,i}=(m/(m+\\Lambda_i))^2`$ with $`\\sum_i\\sigma_i^2\\vartheta_{m,i}\\le m`$, and a rank estimate $`\\sum_{S\\ni i,|S|\\ge2}\\hat f(S)^2\\ln(1+2\\Lambda_i/|S|)\\le RJ_i`$, the entropy is at most $`(2c_0+8+16\\ln2+8R+10)\\sum_iJ_i`$. Each set $`S`$ with $`|S|\\ge2`$ is charged to the less probable of the events $`g_c\\ne0`$ and $`g_c=0`$ for a direction $`c\\in S`$; the singletons satisfy $`\\rho_i^2\\ln\\rho_i^{-2}\\le2\\rho_i(1-\\rho_i)`$.\n- **Pivotal sets of thresholds are antichains (Lemmas 10 to 12).** A threshold function is pivotal in every direction. For direction $`i`$, let $`U_i`$ be the other indices with $`|w_j|\\ge|w_i|`$. If the bits in a set $`G\\subseteq U_i`$ are moved towards the signs of their weights, the weighted sum grows by at least $`2|w_i|`$, so two pivotal points cannot be comparable on $`G`$. Splitting each biased bit into a fair bit with probability $`\\beta_j`$, Sperner's theorem gives the anticoncentration bound $`(\\sum_j\\beta_j)^{-1/2}`$, and the kernel identity turns it into a noise estimate for $`g_i`$.\n- **The rank estimate (Lemma 13 and Proposition 14).** With $`\\Lambda_i=\\sigma_i^2+\\sum_{j\\in U_i}\\sigma_j^2`$, inserting the indices in the order of decreasing $`|w_i|`$ gives $`\\sum_i\\sigma_i^2(m/(m+\\Lambda_i))^2\\le m`$, and the noise estimate at the scales $`a=2\\Lambda_i4^{-j}`$ gives the rank estimate with $`R=33\\ln4`$. Proposition 9 then gives Theorem 1. For Theorem 2, $`\\Lambda_i=n`$ and $`R=\\ln(1+n)`$.\n\nFor example, substituting into the definitions for the conjunction $`f=\\mathrm{sgn}(x_1+x_2-1)`$ of two bits with bias $`q`$: $`\\hat f(\\{i\\})=\\sigma q`$, $`\\hat f(\\{1,2\\})=\\sigma^2/2`$, $`\\mathrm I_\\mu-\\mathrm{Var}_\\mu=\\sigma^4/4`$, and the ratio $`\\mathrm H^+_\\mu/(\\mathrm I_\\mu-\\mathrm{Var}_\\mu)=2+4q\\log_2(1/q)/(1-q)`$; it equals $`6`$ at $`q=\\frac12`$, far below the constant of Theorem 1."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 41,
+      "chars": 1999,
+      "text": "Lean proves Theorems 1 and 2 and all lemmas and propositions of the note, for real weights and thresholds and every bias vector with $`0<q_i<1`$; the main theorem states the existence of the constant, and a separate theorem shows that the constant of the proof is at most $`1300`$. The remarks are outside Lean. From Shmalo's paper the note takes the normalization, the identities of the coefficients of $`f=2T-1`$ with the estimate of the singletons, the antichain property of pivotal sets and its use for a noise estimate (fair bits inside biased bits, Sperner's theorem), the deduction of a logarithmic rank estimate, and weights that decrease with the rank. Shmalo's repository notes on biased weighted thresholds contain the antichain bound under product measures, a rank estimate, an inequality of the form $`\\ln2\\cdot\\mathrm H^+_\\mu\\le\\mathrm{Var}_\\mu\\ln(1/\\mathrm{Var}_\\mu)+9.21\\,\\mathrm I_\\mu`$ and the bound with a constant depending on $`\\delta`$; a version of his manuscript in his repository of 22 November 2026 treats all functions of at most three variables and functions of degree at most two. What the note adds are the reference weights, which need no lower bound on the influences and no separate treatment of rare functions. The generalization of the entropy/influence conjecture to biased measures by Keller, Mossel and Schlank is cited from the abstract of their paper.\n\n[Main theorem: an absolute constant for all thresholds and product measures](lean/ThresholdEntropy/Main.lean#L82 \"ThresholdEntropy.main\") · [The bound with the explicit constant](lean/ThresholdEntropy/Main.lean#L55 \"ThresholdEntropy.hplus_le\") · [The constant is at most 1300](lean/ThresholdEntropy/Extras.lean#L16 \"ThresholdEntropy.entropyConst_le\") · [Functions pivotal in every direction](lean/ThresholdEntropy/Extras.lean#L41 \"ThresholdEntropy.entropy_le_log\")\n\n[Guide](GUIDE.pdf) · [Research note](threshold-entropy-product-measures.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 49,
+      "chars": 225,
+      "text": "The default Lake target is `ThresholdEntropy`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §9.2",
+      "target": "https://arxiv.org/abs/2610.16069v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Main theorem: an absolute constant for all thresholds and product measures",
+      "target": "lean/ThresholdEntropy/Main.lean#L82",
+      "kind": "declaration",
+      "line": 45
+    },
+    {
+      "text": "The bound with the explicit constant",
+      "target": "lean/ThresholdEntropy/Main.lean#L55",
+      "kind": "declaration",
+      "line": 45
+    },
+    {
+      "text": "The constant is at most 1300",
+      "target": "lean/ThresholdEntropy/Extras.lean#L16",
+      "kind": "declaration",
+      "line": 45
+    },
+    {
+      "text": "Functions pivotal in every direction",
+      "target": "lean/ThresholdEntropy/Extras.lean#L41",
+      "kind": "declaration",
+      "line": 45
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 47
+    },
+    {
+      "text": "Research note",
+      "target": "threshold-entropy-product-measures.pdf",
+      "kind": "pdf",
+      "line": 47
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 47
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 47
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Main theorem: an absolute constant for all thresholds and product measures",
+      "path": "lean/ThresholdEntropy/Main.lean",
+      "repo_path": "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Main.lean",
+      "line": 82,
+      "symbol": "ThresholdEntropy.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The bound with the explicit constant",
+      "path": "lean/ThresholdEntropy/Main.lean",
+      "repo_path": "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Main.lean",
+      "line": 55,
+      "symbol": "ThresholdEntropy.hplus_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The constant is at most 1300",
+      "path": "lean/ThresholdEntropy/Extras.lean",
+      "repo_path": "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Extras.lean",
+      "line": 16,
+      "symbol": "ThresholdEntropy.entropyConst_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Functions pivotal in every direction",
+      "path": "lean/ThresholdEntropy/Extras.lean",
+      "repo_path": "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Extras.lean",
+      "line": 41,
+      "symbol": "ThresholdEntropy.entropy_le_log",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2610.16069v1",
+        "base": "2610.16069",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2610.16069v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We answer the question of Shmalo exactly as he posed it: one absolute constant $`C\\le1300`$ satisfies $`\\mathrm H^+_\\mu(f)\\le C\\,(\\mathrm I_\\mu(f)-\\mathrm{Var}_\\mu(f))`$ for every weighted linear threshold function $`f`$, in any number of variables, and every product measure $`\\mu`$ on the cube.",
+      "line": 3,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "The inequality for all Boolean functions is the conjecture FEI$`^+`$ of O'Donnell and Tan for product distributions, which this result does not touch.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The remarks are outside Lean.",
+      "line": 43,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "The generalization of the entropy/influence conjecture to biased measures by Keller, Mossel and Schlank is cited from the abstract of their paper.",
+      "line": 43,
+      "triggers": [
+        "conjecture",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The remarks are outside Lean.",
+      "line": 43
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/threshold-entropy-product-measures/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/threshold-entropy-product-measures/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/threshold-entropy-product-measures/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/threshold-entropy-product-measures/lean/lakefile.toml",
+        "format": "toml",
+        "package": "ThresholdEntropy",
+        "default_targets": [
+          "ThresholdEntropy"
+        ],
+        "lean_libs": [
+          "ThresholdEntropy"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ThresholdEntropy"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 2475,
+    "lean_bytes": 109312,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Cube.lean",
+      "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Entropy.lean",
+      "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Extras.lean",
+      "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Fourier.lean",
+      "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Main.lean",
+      "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Rank.lean",
+      "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Reference.lean",
+      "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Sanity.lean",
+      "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Sperner.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 8030,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2610.16069v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "ThresholdEntropy.main",
+        "description": "Main theorem: an absolute constant for all thresholds and product measures",
+        "path": "lean/ThresholdEntropy/Main.lean#L82",
+        "repo_path": "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Main.lean",
+        "line": 82,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ThresholdEntropy.hplus_le",
+        "description": "The bound with the explicit constant",
+        "path": "lean/ThresholdEntropy/Main.lean#L55",
+        "repo_path": "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Main.lean",
+        "line": 55,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ThresholdEntropy.entropyConst_le",
+        "description": "The constant is at most 1300",
+        "path": "lean/ThresholdEntropy/Extras.lean#L16",
+        "repo_path": "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Extras.lean",
+        "line": 16,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ThresholdEntropy.entropy_le_log",
+        "description": "Functions pivotal in every direction",
+        "path": "lean/ThresholdEntropy/Extras.lean#L41",
+        "repo_path": "problems/threshold-entropy-product-measures/lean/ThresholdEntropy/Extras.lean",
+        "line": 41,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/threshold-entropy-product-measures/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does the Fourier entropy–influence inequality $`\\mathrm{FEI}^+`$ of O’Donnell and Tan hold for all Boolean functions under product measures?"
+    ],
+    "open_sources": [
+      "problems/threshold-entropy-product-measures/threshold-entropy-product-measures.pdf#page=4"
+    ],
+    "question_source": "problems/threshold-entropy-product-measures/README.md",
+    "idea_source": "problems/threshold-entropy-product-measures/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "Y. Shmalo",
+        "label": "Threshold question · §9.2",
+        "url": "https://arxiv.org/abs/2610.16069v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

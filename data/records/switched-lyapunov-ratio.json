@@ -1,0 +1,432 @@
+{
+  "id": "switched-lyapunov-ratio",
+  "title": "One quadratic form against m quadratic pieces for switched linear systems",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "For arbitrary switching in dimension $`n`$, the least factor to replace an $`m`$-piece quadratic Lyapunov certificate by a single quadratic form is $`\\min(m,n)`$. At positive decay rate $`a`$, the sharp duration threshold for nonincrease is $`\\log(\\min(m,n))/(2a)`$. Two-mode systems attain both bounds.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/switched-lyapunov-ratio/",
+  "paths": {
+    "readme": "problems/switched-lyapunov-ratio/README.md",
+    "research_pdf": "problems/switched-lyapunov-ratio/switched-lyapunov-ratio.pdf",
+    "guide_pdf": "problems/switched-lyapunov-ratio/GUIDE.pdf",
+    "lean_dir": "problems/switched-lyapunov-ratio/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/switched-lyapunov-ratio/README.md",
+      "exists": true,
+      "bytes": 6131,
+      "sha256": "698b22edea0d18fbcc9970641bd9ad43985681ee97788a0ac741f4452198a175",
+      "git_blob_sha": "0aa8dc2dd13fb76fa5047af2785b3bd68df33f42"
+    },
+    "research_pdf": {
+      "path": "problems/switched-lyapunov-ratio/switched-lyapunov-ratio.pdf",
+      "exists": true,
+      "bytes": 391894,
+      "sha256": "196bfcfc6bc317bf373ea4bf819cb06596d68ef64e8e6c36605f5fdc512c201c",
+      "git_blob_sha": "2d74ff90d99d07cf0970f1d53850128ca437962e"
+    },
+    "guide_pdf": {
+      "path": "problems/switched-lyapunov-ratio/GUIDE.pdf",
+      "exists": true,
+      "bytes": 100402,
+      "sha256": "a5af276e3b4de9955953bcb60f758ebda5d672f42d90d6fc14caf14b41101ed2",
+      "git_blob_sha": "ad7f012ac0503c7d83e367fa9f8044406e317a56"
+    },
+    "lean_dir": {
+      "path": "problems/switched-lyapunov-ratio/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# One quadratic form against m quadratic pieces for switched linear systems\n\nWe determine, in a precise form stated by us, the exact price of replacing a Lyapunov function that is a maximum of $`m`$ positive definite quadratic forms by a single quadratic form, for continuous-time switched linear systems in $`\\mathbb R^n`$ with arbitrary switching: the least factor is $`\\min(m,n)`$, and the least time span over which some quadratic form never increases is $`\\log\\min(m,n)/(2a)`$. Both values are already attained by systems of two matrices. The problem comes from a list of open problems drawn from the research literature; the statements are formulated by us, and no source we read asks them. Maxima of $`m`$ quadratic forms as Lyapunov functions are taken from Ahmadi and Jungers. [Related setting: maxima of quadratic forms as Lyapunov functions](https://arxiv.org/abs/1504.03761v1)\n\n## Result\n\nLet $`A_1,\\dots,A_N`$ be real $`n\\times n`$ matrices. A transition of duration $`t`$ is a product of finitely many matrices $`e^{sA_i}`$, $`s\\ge0`$, whose durations add up to $`t`$. Write $`P(x)=x^{\\mathsf T}Px`$. The system has an $`m`$-piece certificate of rate $`a`$ if there are positive definite $`Q_1,\\dots,Q_m`$ such that $`V=\\max_iQ_i(\\cdot)`$ satisfies\n\n```math\nV(\\Phi x)\\le e^{-2at}V(x)\\qquad\\text{for all transitions }\\Phi\\text{ of duration }t\\text{ and all }x .\n```\n\nIt has a quadratic certificate of rate $`a`$ with the factor $`\\kappa`$ if some positive definite $`P`$ satisfies $`P(\\Phi x)\\le\\kappa e^{-2at}P(x)`$ for all these $`\\Phi`$, $`t`$ and $`x`$; with $`\\kappa=1`$ and $`a\\gt 0`$ this is a common quadratic Lyapunov function.\n\n**Theorem 1.** Let $`n,m\\ge1`$, $`N\\ge2`$ and $`a\\in\\mathbb R`$. The least $`\\kappa`$ such that every system of $`N`$ matrices with an $`m`$-piece certificate of rate $`a`$ has a quadratic certificate of rate $`a`$ with the factor $`\\kappa`$ is $`\\min(m,n)`$.\n\n**Theorem 2.** Let $`n,m\\ge1`$, $`N\\ge2`$ and $`a\\gt 0`$. The least $`\\tau\\ge0`$ such that every such system has a positive definite $`P`$ with $`P(\\Phi x)\\le P(x)`$ for all $`x`$ and all transitions of duration at least $`\\tau`$ is $`\\log\\min(m,n)/(2a)`$.\n\n**Theorem 3.** Let $`n\\ge1`$, $`N\\ge2`$ and $`a\\in\\mathbb R`$. If instead the transitions only satisfy $`\\|\\Phi x\\|\\le Ce^{-at}\\|x\\|`$ for some $`C`$, the least factor is $`n`$.\n\nFor two matrices in $`\\mathbb R^3`$ the least factor is $`2`$ for two pieces and $`3`$ for every number $`m\\ge3`$ of pieces. \"Least\" means that the factor is enough for every system of the class and that no smaller factor is. The number $`N\\ge2`$ of matrices plays no role. Theorem 2 compares the form over time spans of length at least $`\\tau`$; it is not a dwell-time condition on the switching, which stays arbitrary.\n\n## How the proof works\n\n- **Upper bound $`m`$.** The sum $`P=Q_1+\\dots+Q_m`$ satisfies $`P(\\Phi x)\\le mV(\\Phi x)\\le me^{-2at}V(x)\\le me^{-2at}P(x)`$.\n- **Upper bound $`n`$.** Take the closed convex hull $`K`$ of all matrices $`e^{2at}\\Phi^{\\mathsf T}\\Phi`$ and its element $`q`$ of largest determinant. Every transition maps $`K`$ into itself. Comparing determinants along the segment from $`q`$ to any $`P\\in K`$ gives $`P\\le n\\,q`$, so $`q`$ is a certificate with the factor $`n`$. This is John's theorem applied to an invariant norm.\n- **A chain of projections.** For $`k=\\min(m,n)`$, operators $`T_j^{\\pm}`$, $`j\\lt k`$, overwrite the coordinates up to $`j`$: $`T_j^+`$ by $`x_j`$, and $`T_j^-`$ by $`\\pm x_0`$ with alternating signs. Systems of $`N\\ge2`$ matrices built from them have an $`m`$-piece certificate of rate $`a`$ with pieces $`x_{\\min(i,k-1)}^2+\\sum_{l\\ge k}x_l^2+e|x|^2`$. As a parameter grows, their transitions of any prescribed duration $`\\tau\\gt 0`$ approach $`e^{-a\\tau}`$ times every product of the $`T_j^{\\pm}`$ that contains $`T_{k-1}^+`$.\n- **The lower bound.** Products of the $`T_j^{\\pm}`$ send each unit vector $`e_i`$, $`i\\lt k`$, to every sign vector $`\\pm(v_0,\\dots,v_{k-1})`$. Given $`P`$, let $`S=\\sum_{l\\lt k}P(e_l)`$. Some $`e_i`$ has $`P(e_i)\\le S/k`$, and by the parallelogram law some sign vector has $`P(v)\\ge S`$. A transition close to $`e_i\\mapsto e^{-a\\tau}v`$ then forces $`\\kappa\\ge k`$, and for Theorem 2 it forces $`\\tau\\ge\\log k/(2a)`$.\n\nFor $`k=2`$, with $`P`$ the identity: $`P(e_0)=P(e_1)=1`$, $`S=2`$, and $`v=(1,1)`$ has $`P(v)=2`$. The product $`T_1^+T_1^-`$ sends $`e_0`$ to $`(-1,-1)`$, so its approximating transitions of duration $`t`$ have $`P(\\Phi e_0)`$ close to $`2e^{-2at}P(e_0)`$, and the factor $`2`$ cannot be lowered.\n\n## Formal verification\n\nLean proves Theorems 1–3 with \"least\" stated as the least element of the set of admissible factors or time spans, the corollary for $`\\mathbb R^3`$, and all lemmas, for every $`N\\ge2`$. Transitions are defined inductively as products of matrix exponentials. The remark of the note on the literature is not part of the formal proof. In discrete time the factor $`\\min\\{M,n\\}`$ in terms of the number $`M`$ of matrices appears in Parrilo and Jadbabaie, and Gurvits and Samorodnitsky determine the discrete-time factor in terms of the number of matrices; there no pieces occur. A search dated 24 November 2026 did not find the dependence on $`m`$, Theorem 2, or the sufficiency of two matrices in dimension at least three.\n\n[Least factor min(m, n)](lean/SwitchedLyapunovRatio/Main.lean#L214 \"SwitchedLyapunovRatio.ratio_main\") · [Least time span log min(m, n)/(2a)](lean/SwitchedLyapunovRatio/Main.lean#L225 \"SwitchedLyapunovRatio.dwell_main\") · [Least factor n for exponential bounds](lean/SwitchedLyapunovRatio/Main.lean#L256 \"SwitchedLyapunovRatio.stable_main\") · [Dimension three](lean/SwitchedLyapunovRatio/Sanity.lean#L111 \"SwitchedLyapunovRatio.ratio_dim_three\")\n\n[Guide](GUIDE.pdf) · [Research note](switched-lyapunov-ratio.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SwitchedLyapunovRatio`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6123,
+  "readme_lines": 48,
+  "headings": [
+    {
+      "level": 1,
+      "text": "One quadratic form against m quadratic pieces for switched linear systems",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 32
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 40
+    }
+  ],
+  "sections": {
+    "One quadratic form against m quadratic pieces for switched linear systems": {
+      "level": 1,
+      "line": 1,
+      "chars": 6045,
+      "text": "We determine, in a precise form stated by us, the exact price of replacing a Lyapunov function that is a maximum of $`m`$ positive definite quadratic forms by a single quadratic form, for continuous-time switched linear systems in $`\\mathbb R^n`$ with arbitrary switching: the least factor is $`\\min(m,n)`$, and the least time span over which some quadratic form never increases is $`\\log\\min(m,n)/(2a)`$. Both values are already attained by systems of two matrices. The problem comes from a list of open problems drawn from the research literature; the statements are formulated by us, and no source we read asks them. Maxima of $`m`$ quadratic forms as Lyapunov functions are taken from Ahmadi and Jungers. [Related setting: maxima of quadratic forms as Lyapunov functions](https://arxiv.org/abs/1504.03761v1)\n\n## Result\n\nLet $`A_1,\\dots,A_N`$ be real $`n\\times n`$ matrices. A transition of duration $`t`$ is a product of finitely many matrices $`e^{sA_i}`$, $`s\\ge0`$, whose durations add up to $`t`$. Write $`P(x)=x^{\\mathsf T}Px`$. The system has an $`m`$-piece certificate of rate $`a`$ if there are positive definite $`Q_1,\\dots,Q_m`$ such that $`V=\\max_iQ_i(\\cdot)`$ satisfies\n\n```math\nV(\\Phi x)\\le e^{-2at}V(x)\\qquad\\text{for all transitions }\\Phi\\text{ of duration }t\\text{ and all }x .\n```\n\nIt has a quadratic certificate of rate $`a`$ with the factor $`\\kappa`$ if some positive definite $`P`$ satisfies $`P(\\Phi x)\\le\\kappa e^{-2at}P(x)`$ for all these $`\\Phi`$, $`t`$ and $`x`$; with $`\\kappa=1`$ and $`a\\gt 0`$ this is a common quadratic Lyapunov function.\n\n**Theorem 1.** Let $`n,m\\ge1`$, $`N\\ge2`$ and $`a\\in\\mathbb R`$. The least $`\\kappa`$ such that every system of $`N`$ matrices with an $`m`$-piece certificate of rate $`a`$ has a quadratic certificate of rate $`a`$ with the factor $`\\kappa`$ is $`\\min(m,n)`$.\n\n**Theorem 2.** Let $`n,m\\ge1`$, $`N\\ge2`$ and $`a\\gt 0`$. The least $`\\tau\\ge0`$ such that every such system has a positive definite $`P`$ with $`P(\\Phi x)\\le P(x)`$ for all $`x`$ and all transitions of duration at least $`\\tau`$ is $`\\log\\min(m,n)/(2a)`$.\n\n**Theorem 3.** Let $`n\\ge1`$, $`N\\ge2`$ and $`a\\in\\mathbb R`$. If instead the transitions only satisfy $`\\|\\Phi x\\|\\le Ce^{-at}\\|x\\|`$ for some $`C`$, the least factor is $`n`$.\n\nFor two matrices in $`\\mathbb R^3`$ the least factor is $`2`$ for two pieces and $`3`$ for every number $`m\\ge3`$ of pieces. \"Least\" means that the factor is enough for every system of the class and that no smaller factor is. The number $`N\\ge2`$ of matrices plays no role. Theorem 2 compares the form over time spans of length at least $`\\tau`$; it is not a dwell-time condition on the switching, which stays arbitrary.\n\n## How the proof works\n\n- **Upper bound $`m`$.** The sum $`P=Q_1+\\dots+Q_m`$ satisfies $`P(\\Phi x)\\le mV(\\Phi x)\\le me^{-2at}V(x)\\le me^{-2at}P(x)`$.\n- **Upper bound $`n`$.** Take the closed convex hull $`K`$ of all matrices $`e^{2at}\\Phi^{\\mathsf T}\\Phi`$ and its element $`q`$ of largest determinant. Every transition maps $`K`$ into itself. Comparing determinants along the segment from $`q`$ to any $`P\\in K`$ gives $`P\\le n\\,q`$, so $`q`$ is a certificate with the factor $`n`$. This is John's theorem applied to an invariant norm.\n- **A chain of projections.** For $`k=\\min(m,n)`$, operators $`T_j^{\\pm}`$, $`j\\lt k`$, overwrite the coordinates up to $`j`$: $`T_j^+`$ by $`x_j`$, and $`T_j^-`$ by $`\\pm x_0`$ with alternating signs. Systems of $`N\\ge2`$ matrices built from them have an $`m`$-piece certificate of rate $`a`$ with pieces $`x_{\\min(i,k-1)}^2+\\sum_{l\\ge k}x_l^2+e|x|^2`$. As a parameter grows, their transitions of any prescribed duration $`\\tau\\gt 0`$ approach $`e^{-a\\tau}`$ times every product of the $`T_j^{\\pm}`$ that contains $`T_{k-1}^+`$.\n- **The lower bound.** Products of the $`T_j^{\\pm}`$ send each unit vector $`e_i`$, $`i\\lt k`$, to every sign vector $`\\pm(v_0,\\dots,v_{k-1})`$. Given $`P`$, let $`S=\\sum_{l\\lt k}P(e_l)`$. Some $`e_i`$ has $`P(e_i)\\le S/k`$, and by the parallelogram law some sign vector has $`P(v)\\ge S`$. A transition close to $`e_i\\mapsto e^{-a\\tau}v`$ then forces $`\\kappa\\ge k`$, and for Theorem 2 it forces $`\\tau\\ge\\log k/(2a)`$.\n\nFor $`k=2`$, with $`P`$ the identity: $`P(e_0)=P(e_1)=1`$, $`S=2`$, and $`v=(1,1)`$ has $`P(v)=2`$. The product $`T_1^+T_1^-`$ sends $`e_0`$ to $`(-1,-1)`$, so its approximating transitions of duration $`t`$ have $`P(\\Phi e_0)`$ close to $`2e^{-2at}P(e_0)`$, and the factor $`2`$ cannot be lowered.\n\n## Formal verification\n\nLean proves Theorems 1–3 with \"least\" stated as the least element of the set of admissible factors or time spans, the corollary for $`\\mathbb R^3`$, and all lemmas, for every $`N\\ge2`$. Transitions are defined inductively as products of matrix exponentials. The remark of the note on the literature is not part of the formal proof. In discrete time the factor $`\\min\\{M,n\\}`$ in terms of the number $`M`$ of matrices appears in Parrilo and Jadbabaie, and Gurvits and Samorodnitsky determine the discrete-time factor in terms of the number of matrices; there no pieces occur. A search dated 24 November 2026 did not find the dependence on $`m`$, Theorem 2, or the sufficiency of two matrices in dimension at least three.\n\n[Least factor min(m, n)](lean/SwitchedLyapunovRatio/Main.lean#L214 \"SwitchedLyapunovRatio.ratio_main\") · [Least time span log min(m, n)/(2a)](lean/SwitchedLyapunovRatio/Main.lean#L225 \"SwitchedLyapunovRatio.dwell_main\") · [Least factor n for exponential bounds](lean/SwitchedLyapunovRatio/Main.lean#L256 \"SwitchedLyapunovRatio.stable_main\") · [Dimension three](lean/SwitchedLyapunovRatio/Sanity.lean#L111 \"SwitchedLyapunovRatio.ratio_dim_three\")\n\n[Guide](GUIDE.pdf) · [Research note](switched-lyapunov-ratio.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SwitchedLyapunovRatio`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1868,
+      "text": "Let $`A_1,\\dots,A_N`$ be real $`n\\times n`$ matrices. A transition of duration $`t`$ is a product of finitely many matrices $`e^{sA_i}`$, $`s\\ge0`$, whose durations add up to $`t`$. Write $`P(x)=x^{\\mathsf T}Px`$. The system has an $`m`$-piece certificate of rate $`a`$ if there are positive definite $`Q_1,\\dots,Q_m`$ such that $`V=\\max_iQ_i(\\cdot)`$ satisfies\n\n```math\nV(\\Phi x)\\le e^{-2at}V(x)\\qquad\\text{for all transitions }\\Phi\\text{ of duration }t\\text{ and all }x .\n```\n\nIt has a quadratic certificate of rate $`a`$ with the factor $`\\kappa`$ if some positive definite $`P`$ satisfies $`P(\\Phi x)\\le\\kappa e^{-2at}P(x)`$ for all these $`\\Phi`$, $`t`$ and $`x`$; with $`\\kappa=1`$ and $`a\\gt 0`$ this is a common quadratic Lyapunov function.\n\n**Theorem 1.** Let $`n,m\\ge1`$, $`N\\ge2`$ and $`a\\in\\mathbb R`$. The least $`\\kappa`$ such that every system of $`N`$ matrices with an $`m`$-piece certificate of rate $`a`$ has a quadratic certificate of rate $`a`$ with the factor $`\\kappa`$ is $`\\min(m,n)`$.\n\n**Theorem 2.** Let $`n,m\\ge1`$, $`N\\ge2`$ and $`a\\gt 0`$. The least $`\\tau\\ge0`$ such that every such system has a positive definite $`P`$ with $`P(\\Phi x)\\le P(x)`$ for all $`x`$ and all transitions of duration at least $`\\tau`$ is $`\\log\\min(m,n)/(2a)`$.\n\n**Theorem 3.** Let $`n\\ge1`$, $`N\\ge2`$ and $`a\\in\\mathbb R`$. If instead the transitions only satisfy $`\\|\\Phi x\\|\\le Ce^{-at}\\|x\\|`$ for some $`C`$, the least factor is $`n`$.\n\nFor two matrices in $`\\mathbb R^3`$ the least factor is $`2`$ for two pieces and $`3`$ for every number $`m\\ge3`$ of pieces. \"Least\" means that the factor is enough for every system of the class and that no smaller factor is. The number $`N\\ge2`$ of matrices plays no role. Theorem 2 compares the form over time spans of length at least $`\\tau`$; it is not a dwell-time condition on the switching, which stays arbitrary."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 23,
+      "chars": 1762,
+      "text": "- **Upper bound $`m`$.** The sum $`P=Q_1+\\dots+Q_m`$ satisfies $`P(\\Phi x)\\le mV(\\Phi x)\\le me^{-2at}V(x)\\le me^{-2at}P(x)`$.\n- **Upper bound $`n`$.** Take the closed convex hull $`K`$ of all matrices $`e^{2at}\\Phi^{\\mathsf T}\\Phi`$ and its element $`q`$ of largest determinant. Every transition maps $`K`$ into itself. Comparing determinants along the segment from $`q`$ to any $`P\\in K`$ gives $`P\\le n\\,q`$, so $`q`$ is a certificate with the factor $`n`$. This is John's theorem applied to an invariant norm.\n- **A chain of projections.** For $`k=\\min(m,n)`$, operators $`T_j^{\\pm}`$, $`j\\lt k`$, overwrite the coordinates up to $`j`$: $`T_j^+`$ by $`x_j`$, and $`T_j^-`$ by $`\\pm x_0`$ with alternating signs. Systems of $`N\\ge2`$ matrices built from them have an $`m`$-piece certificate of rate $`a`$ with pieces $`x_{\\min(i,k-1)}^2+\\sum_{l\\ge k}x_l^2+e|x|^2`$. As a parameter grows, their transitions of any prescribed duration $`\\tau\\gt 0`$ approach $`e^{-a\\tau}`$ times every product of the $`T_j^{\\pm}`$ that contains $`T_{k-1}^+`$.\n- **The lower bound.** Products of the $`T_j^{\\pm}`$ send each unit vector $`e_i`$, $`i\\lt k`$, to every sign vector $`\\pm(v_0,\\dots,v_{k-1})`$. Given $`P`$, let $`S=\\sum_{l\\lt k}P(e_l)`$. Some $`e_i`$ has $`P(e_i)\\le S/k`$, and by the parallelogram law some sign vector has $`P(v)\\ge S`$. A transition close to $`e_i\\mapsto e^{-a\\tau}v`$ then forces $`\\kappa\\ge k`$, and for Theorem 2 it forces $`\\tau\\ge\\log k/(2a)`$.\n\nFor $`k=2`$, with $`P`$ the identity: $`P(e_0)=P(e_1)=1`$, $`S=2`$, and $`v=(1,1)`$ has $`P(v)=2`$. The product $`T_1^+T_1^-`$ sends $`e_0`$ to $`(-1,-1)`$, so its approximating transitions of duration $`t`$ have $`P(\\Phi e_0)`$ close to $`2e^{-2at}P(e_0)`$, and the factor $`2`$ cannot be lowered."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 32,
+      "chars": 1297,
+      "text": "Lean proves Theorems 1–3 with \"least\" stated as the least element of the set of admissible factors or time spans, the corollary for $`\\mathbb R^3`$, and all lemmas, for every $`N\\ge2`$. Transitions are defined inductively as products of matrix exponentials. The remark of the note on the literature is not part of the formal proof. In discrete time the factor $`\\min\\{M,n\\}`$ in terms of the number $`M`$ of matrices appears in Parrilo and Jadbabaie, and Gurvits and Samorodnitsky determine the discrete-time factor in terms of the number of matrices; there no pieces occur. A search dated 24 November 2026 did not find the dependence on $`m`$, Theorem 2, or the sufficiency of two matrices in dimension at least three.\n\n[Least factor min(m, n)](lean/SwitchedLyapunovRatio/Main.lean#L214 \"SwitchedLyapunovRatio.ratio_main\") · [Least time span log min(m, n)/(2a)](lean/SwitchedLyapunovRatio/Main.lean#L225 \"SwitchedLyapunovRatio.dwell_main\") · [Least factor n for exponential bounds](lean/SwitchedLyapunovRatio/Main.lean#L256 \"SwitchedLyapunovRatio.stable_main\") · [Dimension three](lean/SwitchedLyapunovRatio/Sanity.lean#L111 \"SwitchedLyapunovRatio.ratio_dim_three\")\n\n[Guide](GUIDE.pdf) · [Research note](switched-lyapunov-ratio.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 40,
+      "chars": 230,
+      "text": "The default Lake target is `SwitchedLyapunovRatio`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Related setting: maxima of quadratic forms as Lyapunov functions",
+      "target": "https://arxiv.org/abs/1504.03761v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Least factor min(m, n)",
+      "target": "lean/SwitchedLyapunovRatio/Main.lean#L214",
+      "kind": "declaration",
+      "line": 36
+    },
+    {
+      "text": "Least time span log min(m, n)/(2a)",
+      "target": "lean/SwitchedLyapunovRatio/Main.lean#L225",
+      "kind": "declaration",
+      "line": 36
+    },
+    {
+      "text": "Least factor n for exponential bounds",
+      "target": "lean/SwitchedLyapunovRatio/Main.lean#L256",
+      "kind": "declaration",
+      "line": 36
+    },
+    {
+      "text": "Dimension three",
+      "target": "lean/SwitchedLyapunovRatio/Sanity.lean#L111",
+      "kind": "declaration",
+      "line": 36
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 38
+    },
+    {
+      "text": "Research note",
+      "target": "switched-lyapunov-ratio.pdf",
+      "kind": "pdf",
+      "line": 38
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 38
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 38
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Least factor min(m, n)",
+      "path": "lean/SwitchedLyapunovRatio/Main.lean",
+      "repo_path": "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Main.lean",
+      "line": 214,
+      "symbol": "SwitchedLyapunovRatio.ratio_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Least time span log min(m, n)/(2a)",
+      "path": "lean/SwitchedLyapunovRatio/Main.lean",
+      "repo_path": "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Main.lean",
+      "line": 225,
+      "symbol": "SwitchedLyapunovRatio.dwell_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Least factor n for exponential bounds",
+      "path": "lean/SwitchedLyapunovRatio/Main.lean",
+      "repo_path": "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Main.lean",
+      "line": 256,
+      "symbol": "SwitchedLyapunovRatio.stable_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Dimension three",
+      "path": "lean/SwitchedLyapunovRatio/Sanity.lean",
+      "repo_path": "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Sanity.lean",
+      "line": 111,
+      "symbol": "SwitchedLyapunovRatio.ratio_dim_three",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1504.03761v1",
+        "base": "1504.03761",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1504.03761v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Ahmadi and Jungers",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1504.03761v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We determine, in a precise form stated by us, the exact price of replacing a Lyapunov function that is a maximum of $`m`$ positive definite quadratic forms by a single quadratic form, for continuous-time switched linear systems in $`\\mathbb R^n`$ with arbitrary switching: the least factor is $`\\min(m,n)`$, and the least time span over which some quadratic form never increases is $`\\log\\min(m,n)/(2a)`$.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/switched-lyapunov-ratio/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/switched-lyapunov-ratio/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/switched-lyapunov-ratio/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/switched-lyapunov-ratio/lean/lakefile.toml",
+        "format": "toml",
+        "package": "SwitchedLyapunovRatio",
+        "default_targets": [
+          "SwitchedLyapunovRatio"
+        ],
+        "lean_libs": [
+          "SwitchedLyapunovRatio"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SwitchedLyapunovRatio"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 1875,
+    "lean_bytes": 89483,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Bounds.lean",
+      "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Chain.lean",
+      "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Forms.lean",
+      "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Main.lean",
+      "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Modes.lean",
+      "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Operators.lean",
+      "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Reach.lean",
+      "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Sanity.lean",
+      "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Upper.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5931,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/1504.03761v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SwitchedLyapunovRatio.ratio_main",
+        "description": "Least factor min(m, n)",
+        "path": "lean/SwitchedLyapunovRatio/Main.lean#L214",
+        "repo_path": "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Main.lean",
+        "line": 214,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SwitchedLyapunovRatio.dwell_main",
+        "description": "Least time span log min(m, n)/(2a)",
+        "path": "lean/SwitchedLyapunovRatio/Main.lean#L225",
+        "repo_path": "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Main.lean",
+        "line": 225,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SwitchedLyapunovRatio.stable_main",
+        "description": "Least factor n for exponential bounds",
+        "path": "lean/SwitchedLyapunovRatio/Main.lean#L256",
+        "repo_path": "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Main.lean",
+        "line": 256,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SwitchedLyapunovRatio.ratio_dim_three",
+        "description": "Dimension three",
+        "path": "lean/SwitchedLyapunovRatio/Sanity.lean#L111",
+        "repo_path": "problems/switched-lyapunov-ratio/lean/SwitchedLyapunovRatio/Sanity.lean",
+        "line": 111,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/switched-lyapunov-ratio/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "What is the exact factor between $`m`$ and $`m'`$ pieces for $`2\\le m'<m`$?"
+    ],
+    "open_sources": [
+      "problems/switched-lyapunov-ratio/switched-lyapunov-ratio.pdf#page=3"
+    ],
+    "question_source": "problems/switched-lyapunov-ratio/README.md",
+    "idea_source": "problems/switched-lyapunov-ratio/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "switched-lyapunov-pieces",
+        "b": "switched-lyapunov-ratio",
+        "other": "switched-lyapunov-pieces",
+        "reason": "Reducing the number of quadratic pieces in a Lyapunov function",
+        "url": "https://arxiv.org/abs/1504.03761"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

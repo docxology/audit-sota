@@ -1,0 +1,1526 @@
+{
+  "id": "lieb-thirring-sum-three",
+  "title": "The three-dimensional Lieb–Thirring sum and bounds for orthonormal pairs",
+  "field_index": 0,
+  "field": "Operator theory, evolution equations and quantum dynamics",
+  "summary": "For the truncated quadratic potential $`V(x)=(\\mu-\\lvert x\\rvert^2)_+`$ in three dimensions, the harmonic oscillator lower bound for the sum of absolute negative eigenvalues falls short of the semiclassical term by an explicit positive amount for $`\\mu>0`$. For a real quadratic kinetic form, a quartic inequality with constant $`J`$ for one normalized function gives the corresponding density inequality with constant $`3J/4`$ for any orthonormal pair.",
+  "date": "2026-12-23",
+  "catalogue_release": {
+    "date": "2026-12-23",
+    "label": "23 December 2026",
+    "count": 18
+  },
+  "site_url": "https://sotaresearch.org/research/lieb-thirring-sum-three/",
+  "paths": {
+    "readme": "problems/lieb-thirring-sum-three/README.md",
+    "research_pdf": "problems/lieb-thirring-sum-three/lieb-thirring-sum-three.pdf",
+    "guide_pdf": "problems/lieb-thirring-sum-three/GUIDE.pdf",
+    "lean_dir": "problems/lieb-thirring-sum-three/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/lieb-thirring-sum-three/README.md",
+      "exists": true,
+      "bytes": 20437,
+      "sha256": "54aa6b54fea2f0a5e5d03c127ca962a4b87396612f544a6e5b3e9f58fe73e866",
+      "git_blob_sha": "43f14f36e27c93b8d2ea986bd49b836fe749f708"
+    },
+    "research_pdf": {
+      "path": "problems/lieb-thirring-sum-three/lieb-thirring-sum-three.pdf",
+      "exists": true,
+      "bytes": 434676,
+      "sha256": "55477fc08f723fbfc3f80a1220af033b2c24553c441c6a371429e40ed78c234e",
+      "git_blob_sha": "282e621e107e497db77f1d49e2ab5cddf32c4fb3"
+    },
+    "guide_pdf": {
+      "path": "problems/lieb-thirring-sum-three/GUIDE.pdf",
+      "exists": true,
+      "bytes": 105963,
+      "sha256": "d04bbee1e5bf4fd5762869122f720a4395b4a8f3f2c0b5cdbca52e7389a59760",
+      "git_blob_sha": "688eb056cb014866b4887f5a6dd27a46a57ba97a"
+    },
+    "lean_dir": {
+      "path": "problems/lieb-thirring-sum-three/lean",
+      "exists": true,
+      "entries": 38
+    }
+  },
+  "readme_text": "# The Lieb–Thirring sum in three dimensions: the duality bridge and the reductions of the kinetic energy inequality\n\nLieb and Thirring conjectured the optimal constants of their inequality $`\\sum_j\\lvert\\lambda_j\\rvert^\\gamma\\le L_{\\gamma,d}\\int V_-^{\\gamma+d/2}`$; in the form recalled by L. Schimmer ([arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1), Section 4.1), $`L_{\\gamma,d}=\\max(L^{\\mathrm{cl}}_{\\gamma,d},L^{\\mathrm{one}}_{\\gamma,d})`$, and at $`\\gamma=1`$, $`d=3`$ the maximum is the semiclassical constant. The conjecture there is the bound $`\\sum_j\\lvert\\lambda_j(-\\Delta-V)\\rvert\\le L\\int_{\\mathbb R^3}V^{5/2}`$ for every $`V\\ge0`$ in $`L^{5/2}(\\mathbb R^3)`$, with $`L=L^{\\mathrm{cl}}_{1,3}=1/(15\\pi^2)`$. This package states it in Lean 4 for weak eigenfunctions on the form domain with multiplicities in $`[0,\\infty]`$, and proves in Lean that the kinetic energy inequality $`K\\int\\rho^{5/3}\\le\\sum_j\\int\\lvert\\nabla u_j\\rvert^2`$, $`K=\\frac35(6\\pi^2)^{2/3}`$, for every number $`N`$ of orthonormal functions implies it, with the scaled form for every constant $`c\\,L`$. On the kinetic side it proves the reductions that the inequality admits (unitary mixing, real families, Stampacchia's lemma, Kato's identity, which reduce the case $`N=1`$ to nonnegative real functions) and the constant laws around the window $`1\\le L_{1,3}/L\\le2/\\sqrt3`$ known from Weyl's asymptotics and from L. Read and M. R. Schulz ([arXiv:2609.10478v2](https://arxiv.org/abs/2609.10478v2), Theorem 2). An unrefereed claim ([doi:10.5281/zenodo.25121252](https://doi.org/10.5281/zenodo.25121252), 2026) states $`L_{1,3}/L<1.13`$; no counterexample is known. The kinetic energy inequality for every $`N`$ itself is the next formula.\n\n## Our contribution\n\n- **The exchange part does not carry the angular deficit** (Proposition 14). For every $`\\kappa>0`$ there is a real orthonormal pair in $`H^1(\\mathbb R^2)`$, three disjoint lumps along $`(1,0)`$, $`(\\frac12,\\frac{\\sqrt3}2)`$, $`(-\\frac12,\\frac{\\sqrt3}2)`$, with exchange part $`T_P=\\int\\lvert u_1\\nabla u_2-u_2\\nabla u_1\\rvert^2/\\rho=0`$ and rotation defect $`D_\\theta=\\frac14\\int\\rho^2`$ at every angle, so $`T_P\\ge\\kappa J^*\\inf_\\theta D_\\theta`$ fails: `triad_rotation`, `lump_exchange_zero`, `rotation_quartic`, `triad_frame` (the $`H^1`$ membership of the lumps is argued in the note).\n- **The one-band regime is empty for the delta comb** (Proposition 15). For every attractive delta comb $`-d^2/dx^2-\\alpha\\sum_n\\delta(x-n)`$ whose lowest band lies below $`0`$, the second band starts below $`2\\lvert E_b\\rvert`$, so the negative spectrum of the separable potential in $`\\mathbb R^3`$ is never carried by the lowest band of each coordinate alone, and to linear order the same holds for every periodic $`v\\ge0`$: `one_band_window_empty`, `first_order_window_empty`, `four_lt_of_edge_top`, `no_edge_below_pi` (the band edges as the roots of $`\\Delta=\\pm1`$ are Floquet theory, argued in the note).\n- **A pair constant from a one-function constant** (Proposition 11). For a real quadratic kinetic form, a constant $`J`$ for single normalised functions gives $`\\frac34J`$ for every orthonormal pair, by the rotation of the pair by $`\\pi/4`$: `pair_of_single`, `pair_quartic`.\n- **The harmonic comparison** (Proposition 8). For every $`\\mu`$, the oscillator lower bound for $`V=(\\mu-\\lvert x\\rvert^2)_+`$ stays below $`L\\int V^{5/2}=\\mu^4/192`$, with an explicit positive deficit: `harmonic_sum_lt`, `harmonic_deficit`.\n- **The frozen Townes pair** (Proposition 12(i)). The exact defect $`T-J^*\\int\\rho^2`$ of the orthonormal pair built from two Townes profiles, as a rational function of their overlaps: `dimer_defect`.\n\nProved again, with credit: the duality of E. H. Lieb and W. Thirring (1976), in the form of L. Schimmer ([arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1), Section 2), by which the kinetic energy inequality for every $`N`$ implies the bound (Theorem 1, `statement_of_kinetic`), with the scaled form (Theorem 4), the real reduction (Theorem 5), Stampacchia's lemma and Kato's identity (Lemma 6, Theorem 7), the Legendre duality of the exponent pair $`(2,2)`$ (Proposition 9), the lifting law of the semiclassical constants of A. Laptev and T. Weidl (Proposition 10), Jensen's inequality for the cell average (Proposition 12(ii)) and Lagrange's identity with the Hölder step for products (Proposition 13).\n\n## Result\n\nWrite $`\\Sigma(V)=\\sum_{E<0}\\lvert E\\rvert\\,m(E)`$, $`m(E)\\in[0,\\infty]`$ the dimension of the span of the weak eigenfunctions of $`E`$, and $`\\mathrm{KI}(N)`$ for the kinetic energy inequality for $`N`$ orthonormal $`u_j\\in H^1(\\mathbb R^3)`$ with $`\\rho=\\sum_j\\lvert u_j\\rvert^2`$.\n\n**Theorem 1.** If $`\\mathrm{KI}(N)`$ holds for every $`N`$, then $`\\Sigma(V)\\le L\\int V^{5/2}`$ for every $`V\\ge0`$ in $`L^{5/2}(\\mathbb R^3)`$.\n\n**Lemma 2.** $`a\\rho\\le La^{5/2}+K\\rho^{5/3}`$ for $`a,\\rho\\ge0`$; $`L=\\Gamma(2)/((4\\pi)^{3/2}\\Gamma(7/2))`$ and $`(\\frac52L)^{5/3}(\\frac53K)^{5/2}=1`$.\n\n**Lemma 3.** A weak eigenfunction satisfies $`\\int\\lvert\\nabla u\\rvert^2-\\int V\\lvert u\\rvert^2=E\\int\\lvert u\\rvert^2`$; eigenfunctions of different eigenvalues are orthogonal; the span of the eigenfunctions of $`E`$ consists of eigenfunctions.\n\n**Theorem 4.** For $`c>0`$, the kinetic energy inequality with constant $`c^{-2/3}K`$ for every $`N`$ gives $`\\Sigma(V)\\le cL\\int V^{5/2}`$; these $`c`$ form an upper set and $`c=1`$ is the conjectured bound.\n\n**Theorem 5.** Unitary mixing of an orthonormal family keeps orthonormality in $`H^1`$, the density and the kinetic energy; $`\\mathrm{KI}(N)`$ is equivalent to its restriction to real functions with real gradients.\n\n**Lemma 6.** For $`u\\in H^1`$ with gradient $`G`$: $`u^\\pm\\in H^1`$ with gradients $`\\pm\\mathbf 1_{\\pm\\mathrm{Re}\\,u>0}\\mathrm{Re}\\,G`$, $`\\lvert\\mathrm{Re}\\,u\\rvert\\in H^1`$, and for real $`G`$, $`\\int\\lvert G\\rvert^2=\\int\\lvert\\nabla u^+\\rvert^2+\\int\\lvert\\nabla u^-\\rvert^2=\\int\\lvert\\nabla\\lvert\\mathrm{Re}\\,u\\rvert\\rvert^2`$.\n\n**Theorem 7.** $`\\mathrm{KI}(1)`$ is equivalent to $`K\\int u^{10/3}\\le\\int\\lvert\\nabla u\\rvert^2`$ for real $`u\\ge0`$ with $`\\int u^2=1`$; this case and $`\\mathrm{KI}(N)`$ for every $`N\\ge2`$ imply the conjectured bound.\n\n**Proposition 8.** For $`K\\in\\mathbb N`$ and $`\\theta\\ge0`$, $`192\\sum_{n<K}(K-1-n+\\theta)(n+1)(n+2)<(2K+1+2\\theta)^4`$, with an explicit positive deficit.\n\n**Proposition 9.** On any measure space, for $`\\rho\\ge0`$ in $`L^2`$ and $`J>0`$: $`J\\int\\rho^2\\le T`$ if and only if $`\\int V\\rho-T\\le\\frac1{4J}\\int V^2`$ for every $`V\\ge0`$ in $`L^2`$.\n\n**Proposition 10.** $`L^{\\mathrm{cl}}_{\\gamma,d_1}L^{\\mathrm{cl}}_{\\gamma+d_1/2,d_2}=L^{\\mathrm{cl}}_{\\gamma,d_1+d_2}`$ for $`\\gamma,d_1,d_2\\ge0`$, with the instances of the lifting chains to $`d=3`$.\n\n**Proposition 11.** For a real quadratic kinetic form $`T`$, if $`J\\int w^4\\le T(w)`$ for every normalised $`w`$, then $`\\frac34J\\int(w_1^2+w_2^2)^2\\le T(w_1)+T(w_2)`$ for every orthonormal pair.\n\n**Proposition 12.** (i) The exact defect $`T-J^*\\int\\rho^2`$ of the frozen pair of Townes profiles as a rational function of $`N,s,M,I`$. (ii) $`(3p)^{5/2}\\le\\sum_{m=0}^3\\binom3mp^m(1-p)^{3-m}m^{5/2}`$ for $`0\\le p\\le1`$.\n\n**Proposition 13.** (i) $`(a^2+b^2)(\\lVert g\\rVert^2+\\lVert h\\rVert^2)=\\lVert ag+bh\\rVert^2+\\lVert ah-bg\\rVert^2`$ in a real inner product space. (ii) $`(\\int\\rho^{5/3})^3\\le(\\int\\rho)^2\\int\\rho^3`$ for $`\\rho\\ge0`$. (iii) $`0\\le K'\\le3K_1`$ and $`K_1\\int\\rho^3\\le T`$ give $`K'(\\int\\rho^{5/3})^3\\le3T(\\int\\rho)^2`$. (iv) $`K<\\pi^2`$.\n\n**Proposition 14.** (i) For $`c^2+s^2=1`$, $`(ca+sb)^4+(cb-sa)^4=(a^2+b^2)^2-2((c^2-s^2)ab-cs(a^2-b^2))^2`$. (ii) $`e_0=(1,0)`$, $`e_1=(\\frac12,\\frac{\\sqrt3}2)`$, $`e_2=(-\\frac12,\\frac{\\sqrt3}2)`$ with weight $`\\frac23`$ form a tight frame of the plane. (iii) For every rotation, the quartic sum over the three directions is $`\\frac94`$. (iv) Where only one lump is nonzero, $`u_1\\nabla u_2-u_2\\nabla u_1=0`$. Consequence (argued in the note): for every $`\\kappa>0`$ there is a real orthonormal pair in $`H^1(\\mathbb R^2)`$ with zero exchange part and rotation defect $`\\frac14\\int\\rho^2`$ at every angle, so the exchange part does not bound the angular deficit.\n\n**Proposition 15.** For the band edges of the attractive delta comb $`-d^2/dx^2-\\alpha\\sum_n\\delta(x-n)`$: (i) the edge equations $`\\Delta=\\pm1`$ in the variables $`t`$ and $`u`$; (ii) a top edge of the lowest band below $`0`$ forces $`\\alpha>4`$; (iii) then the second band starts at $`\\pi^2`$; (iv) $`\\pi^2<2\\lvert E_b\\rvert`$, $`E_b`$ the bottom of the lowest band; (v) $`\\lvert\\int_0^1v\\,e^{2\\pi ix}\\rvert\\le\\int_0^1v`$ for $`v\\ge0`$; (vi) for $`B\\le A`$, $`k<A+B`$ and $`3A\\le k+B`$ exclude each other. So the regime in which the negative spectrum of the separable potential comes from the lowest band of each coordinate is empty for every delta comb, and to linear order for every $`v\\ge0`$.\n\n## How the proof works\n\nThe bridge is one chain of identities and one pointwise inequality. Orthonormal bases inside the eigenspaces form one orthonormal family of eigenfunctions; the energy identity turns $`\\sum\\lvert e_a\\rvert`$ into $`\\int V\\rho-\\sum\\int\\lvert\\nabla w_a\\rvert^2`$; the Legendre step $`V\\rho\\le LV^{5/2}+K\\rho^{5/3}`$ and the kinetic energy inequality close it; an infinite multiplicity would give $`n\\lvert E\\rvert\\le L\\int V^{5/2}`$ for every $`n`$. Scaling the Legendre pair to $`(\\kappa K,\\kappa^{-3/2}L)`$ gives Theorem 4. The real reduction diagonalises the Gram matrix of the real and imaginary parts and uses that a convex function below an affine one at the vertices of the hypersimplex stays below it everywhere on it. Stampacchia's lemma is the chain rule passed to the limit along $`F_\\varepsilon(t)=\\frac12(t+\\sqrt{t^2+\\varepsilon^2}-\\varepsilon)-\\frac\\varepsilon2\\arctan(t/\\varepsilon)`$. In two dimensions both exponents equal $`2`$, so the Legendre duality is $`(V-2J\\rho)^2\\ge0`$; the lifting law makes the semiclassical constants telescope; the pair law is the two-point rotation design $`a^4+b^4+\\frac14(a+b)^4+\\frac14(b-a)^4=\\frac32(a^2+b^2)^2`$; the exchange identity is Lagrange's identity for two vectors, and the product inequality is Hölder with exponents $`\\frac32`$ and $`3`$ on $`\\rho^{2/3}\\cdot\\rho`$. The three lumps are a tight frame of three directions on which every rotation keeps three quarters of the quartic sum; the delta comb bounds use $`\\tanh t<t`$, $`\\tan u>u`$ and $`t_b>\\frac{10}9`$, with $`8(\\frac{10}9)^2>\\pi^2`$.\n\n## Formal verification\n\nLean proves every numbered statement of the note; the axioms are propext, Classical.choice and Quot.sound. The table lists the main declarations; [the formalization notes](lean/README.md) match all fifteen numbered statements to their declarations.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1 | the kinetic energy inequality for every $`N`$ implies $`\\Sigma(V)\\le L\\int V^{5/2}`$ for every $`V\\ge0`$ in $`L^{5/2}`$ | [`Bridge.lean:196`](lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L196 \"LiebThirringSum.statement_of_kinetic\") `statement_of_kinetic` |\n| Theorem 1 | every finite part $`\\sum_{E\\in s}n_E\\lvert E\\rvert`$ with $`n_E\\le\\dim`$ of the eigenspace is at most $`L\\int V^{5/2}`$ | [`Bridge.lean:148`](lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L148 \"LiebThirringSum.finite_sum_bound\") `finite_sum_bound` |\n| Lemma 2 | $`a\\rho\\le L a^{5/2}+K\\rho^{5/3}`$ for $`a,\\rho\\ge0`$ | [`Young.lean:18`](lean/LiebThirringSum/LiebThirringSum/Young.lean#L18 \"LiebThirringSum.young_pointwise\") `young_pointwise` |\n| Lemma 2 | $`(\\frac52L)^{5/3}(\\frac53K)^{5/2}=1`$ | [`Sanity.lean:59`](lean/LiebThirringPair/LiebThirringPair/Sanity.lean#L59 \"LiebThirringPair.Kcl3_dual\") `Kcl3_dual` |\n| Lemma 3 | the energy identity of a weak eigenfunction | [`Eigen.lean:29`](lean/LiebThirringSum/LiebThirringSum/Eigen.lean#L29 \"LiebThirringSum.eigen_identity\") `eigen_identity` |\n| Theorem 4 | a kinetic constant $`c^{-2/3}K`$ for every $`N`$ gives $`\\Sigma(V)\\le cL\\int V^{5/2}`$ | [`ScaledBridge.lean:226`](lean/LiebThirringSum/LiebThirringSum/ScaledBridge.lean#L226 \"LiebThirringSum.spectralBound_of_kinetic\") `spectralBound_of_kinetic` |\n| Theorem 5(i) | unitary mixing keeps orthonormality, $`H^1`$, density and kinetic energy | [`Mixing.lean:162`](lean/LiebThirringPair/LiebThirringPair/Mixing.lean#L162 \"LiebThirringPair.mix_invariance\") `mix_invariance` |\n| Theorem 5(ii) | the kinetic energy inequality for $`N`$ functions is equivalent to its real form | [`RealReduction.lean:555`](lean/LiebThirringPair/LiebThirringPair/RealReduction.lean#L555 \"LiebThirringPair.kineticInequality_iff_real\") `kineticInequality_iff_real` |\n| Lemma 6 | $`\\int\\lvert G\\rvert^2=\\int\\lvert\\nabla u^+\\rvert^2+\\int\\lvert\\nabla u^-\\rvert^2`$ for a real gradient | [`StampacchiaSplit.lean:174`](lean/LiebThirringPair/LiebThirringPair/StampacchiaSplit.lean#L174 \"LiebThirringPair.kinetic_eq_posPart_add_negPart\") `kinetic_eq_posPart_add_negPart` |\n| Theorem 7 | the case $`N=1`$ is equivalent to its restriction to nonnegative real functions | [`KatoReal.lean:120`](lean/LiebThirringPair/LiebThirringPair/KatoReal.lean#L120 \"LiebThirringPair.kineticInequality_one_iff_nonneg\") `kineticInequality_one_iff_nonneg` |\n| Theorem 7 | the case $`N=1`$ on nonnegative functions and every $`N\\ge2`$ imply the conjectured bound | [`KatoChain.lean:2315`](lean/LiebThirringSum/LiebThirringSum/KatoChain.lean#L2315 \"LiebThirringSum.statement_of_kineticInequalityOneNonneg\") `statement_of_kineticInequalityOneNonneg` |\n| Proposition 8 | $`192\\sum_{n<K}(K-1-n+\\theta)(n+1)(n+2)<(2K+1+2\\theta)^4`$ | [`HarmonicComparison.lean:59`](lean/LiebThirringSum/LiebThirringSum/HarmonicComparison.lean#L59 \"LiebThirringSum.harmonic_sum_lt\") `harmonic_sum_lt` |\n| Proposition 9 | $`J\\int\\rho^2\\le T`$ iff $`\\int V\\rho-T\\le\\int V^2/(4J)`$ for every $`V\\ge0`$ | [`WeinsteinDual.lean:36`](lean/LiebThirringSum/LiebThirringSum/WeinsteinDual.lean#L36 \"LiebThirringSum.legendre_two_two\") `legendre_two_two` |\n| Proposition 10 | $`L^{\\mathrm{cl}}_{\\gamma,d_1}L^{\\mathrm{cl}}_{\\gamma+d_1/2,d_2}=L^{\\mathrm{cl}}_{\\gamma,d_1+d_2}`$ | [`SemiclassicalLift.lean:24`](lean/LiebThirringSum/LiebThirringSum/SemiclassicalLift.lean#L24 \"LiebThirringSum.Lcl_mul\") `Lcl_mul` |\n| Proposition 11 | a constant $`J`$ for one function gives $`\\frac34J`$ for every orthonormal pair | [`PairRotation.lean:39`](lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L39 \"LiebThirringSum.pair_of_single\") `pair_of_single` |\n| Proposition 12(i) | the defect identity of the frozen pair | [`PairRotation.lean:123`](lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L123 \"LiebThirringSum.dimer_defect\") `dimer_defect` |\n| Proposition 12(ii) | $`(3p)^{5/2}\\le\\sum_m\\binom3m p^m(1-p)^{3-m}m^{5/2}`$ | [`PairRotation.lean:135`](lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L135 \"LiebThirringSum.homogenized_le\") `homogenized_le` |\n| Proposition 13(i) | the exchange identity of a pair | [`ExchangeProd.lean:23`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L23 \"LiebThirringSum.exchange_identity\") `exchange_identity` |\n| Proposition 13(ii) | Hölder with exponents $`\\frac32`$ and $`3`$: $`(\\int\\rho^{5/3})^3\\le(\\int\\rho)^2\\int\\rho^3`$ | [`ExchangeProd.lean:33`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L33 \"LiebThirringSum.holder_five_thirds\") `holder_five_thirds` |\n| Proposition 13(iii) | a one-dimensional law with $`K\\le3K_1`$ gives the inequality for a product of three band projections | [`ExchangeProd.lean:78`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L78 \"LiebThirringSum.prod_of_band\") `prod_of_band` |\n| Proposition 13(iv) | $`K<\\pi^2`$ | [`ExchangeProd.lean:94`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L94 \"LiebThirringSum.Kcl3_lt_pi_sq\") `Kcl3_lt_pi_sq` |\n| Proposition 14(i) | the quartic sum of a rotated pair | [`ThreeLumps.lean:28`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L28 \"LiebThirringSum.rotation_quartic\") `rotation_quartic` |\n| Proposition 14(ii) | the three directions with weight $`\\frac23`$ form a tight frame | [`ThreeLumps.lean:39`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L39 \"LiebThirringSum.triad_frame\") `triad_frame` |\n| Proposition 14(iii) | every rotation keeps exactly $`\\frac94`$ of the quartic sum of the three directions | [`ThreeLumps.lean:48`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L48 \"LiebThirringSum.triad_rotation\") `triad_rotation` |\n| Proposition 14(iv) | lumps with disjoint supports carry no exchange current | [`ThreeLumps.lean:60`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L60 \"LiebThirringSum.lump_exchange_zero\") `lump_exchange_zero` |\n| Proposition 15(ii) | a top edge of the lowest band below $`0`$ forces $`\\alpha>4`$ | [`DeltaCombBand.lean:84`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L84 \"LiebThirringSum.four_lt_of_edge_top\") `four_lt_of_edge_top` |\n| Proposition 15(iii) | for $`\\alpha>4`$ the second band starts at $`\\pi^2`$ | [`DeltaCombBand.lean:91`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L91 \"LiebThirringSum.no_edge_below_pi\") `no_edge_below_pi`, [`DeltaCombBand.lean:110`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L110 \"LiebThirringSum.edge_at_pi\") `edge_at_pi` |\n| Proposition 15(iv) | the second band starts below $`2\\lvert E_b\\rvert`$ | [`DeltaCombBand.lean:154`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L154 \"LiebThirringSum.one_band_window_empty\") `one_band_window_empty` |\n| Proposition 15(vi) | to linear order the two conditions of the one-band regime exclude each other | [`DeltaCombBand.lean:178`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L178 \"LiebThirringSum.first_order_window_empty\") `first_order_window_empty` |\n| Definition | the conjectured bound for every $`V\\ge0`$ in $`L^{5/2}(\\mathbb R^3)`$ | [`Statement.lean:87`](lean/LiebThirringSum/LiebThirringSum/Statement.lean#L87 \"LiebThirringSum.Statement\") `Statement` |\n| Definition | the kinetic energy inequality for $`N`$ orthonormal functions | [`Kinetic.lean:47`](lean/LiebThirringSum/LiebThirringSum/Kinetic.lean#L47 \"LiebThirringSum.KineticInequality\") `KineticInequality` |\n\nThe folder `lean/` holds two Lake projects; `LiebThirringSum/KatoChain.lean` repeats ten modules of `LiebThirringPair` with the namespace renamed, so that Kato's identity feeds the bridge on one set of definitions. No third-party code is copied or adapted; the projects depend on Lean and Mathlib only.\n\nOutside Lean, argued in the note: the oscillator comparison behind Proposition 8 ($`-\\Delta-(\\mu-\\lvert x\\rvert^2)_+\\le-\\Delta+\\lvert x\\rvert^2-\\mu`$, min-max and $`L\\int(\\mu-\\lvert x\\rvert^2)_+^{5/2}=\\mu^4/192`$); the Townes profile, its identities and its decay behind Proposition 12(i); the homogenised limit and the one-band trace of the separable periodic potential behind Proposition 12(ii); the transfer of a two-dimensional operator-valued constant to $`d=3`$ by the lifting of A. Laptev and T. Weidl (Acta Math. 184 (2000)); the average over rotations giving $`3/(N+2)`$; the readings of Proposition 13 for a pair (von Weizsäcker and exchange parts) and for the product of three band projections; the three-lump pair behind Proposition 14 (the $`H^1`$ membership of the translates); the identification of the band edges of the delta comb with $`\\Delta=\\pm1`$ (Floquet theory) and the linear-order edges behind Proposition 15. Cited: L. Schimmer, [arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1) (Sections 2 and 4.1); L. Read and M. R. Schulz, [arXiv:2609.10478v2](https://arxiv.org/abs/2609.10478v2) (Theorem 2); R. L. Frank, D. Gontier and M. Lewin, [arXiv:2002.04964v3](https://arxiv.org/abs/2002.04964v3) (Theorem 1) and [arXiv:2010.02981v2](https://arxiv.org/abs/2010.02981v2) (Theorem 1.1). Cited, not read: E. H. Lieb and W. Thirring (1976); M. I. Weinstein, Comm. Math. Phys. 87 (1983); R. de L. Kronig and W. G. Penney (1931); the claim at [doi:10.5281/zenodo.25121252](https://doi.org/10.5281/zenodo.25121252) (2026).\n\n[Guide](GUIDE.pdf) · [Research note](lieb-thirring-sum-three.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nEach Lake project builds alone with the pinned Lean 4.33.1 toolchain and Mathlib revision; with Git and Elan installed, run from this directory:\n\n```sh\ncd lean/LiebThirringSum && lake exe cache get && lake build && cd ../..\ncd lean/LiebThirringPair && lake exe cache get && lake build\n```\n",
+  "readme_chars": 20428,
+  "readme_lines": 104,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The Lieb–Thirring sum in three dimensions: the duality bridge and the reductions of the kinetic energy inequality",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Our contribution",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 49
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 53
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 97
+    }
+  ],
+  "sections": {
+    "The Lieb–Thirring sum in three dimensions: the duality bridge and the reductions of the kinetic energy inequality": {
+      "level": 1,
+      "line": 1,
+      "chars": 20310,
+      "text": "Lieb and Thirring conjectured the optimal constants of their inequality $`\\sum_j\\lvert\\lambda_j\\rvert^\\gamma\\le L_{\\gamma,d}\\int V_-^{\\gamma+d/2}`$; in the form recalled by L. Schimmer ([arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1), Section 4.1), $`L_{\\gamma,d}=\\max(L^{\\mathrm{cl}}_{\\gamma,d},L^{\\mathrm{one}}_{\\gamma,d})`$, and at $`\\gamma=1`$, $`d=3`$ the maximum is the semiclassical constant. The conjecture there is the bound $`\\sum_j\\lvert\\lambda_j(-\\Delta-V)\\rvert\\le L\\int_{\\mathbb R^3}V^{5/2}`$ for every $`V\\ge0`$ in $`L^{5/2}(\\mathbb R^3)`$, with $`L=L^{\\mathrm{cl}}_{1,3}=1/(15\\pi^2)`$. This package states it in Lean 4 for weak eigenfunctions on the form domain with multiplicities in $`[0,\\infty]`$, and proves in Lean that the kinetic energy inequality $`K\\int\\rho^{5/3}\\le\\sum_j\\int\\lvert\\nabla u_j\\rvert^2`$, $`K=\\frac35(6\\pi^2)^{2/3}`$, for every number $`N`$ of orthonormal functions implies it, with the scaled form for every constant $`c\\,L`$. On the kinetic side it proves the reductions that the inequality admits (unitary mixing, real families, Stampacchia's lemma, Kato's identity, which reduce the case $`N=1`$ to nonnegative real functions) and the constant laws around the window $`1\\le L_{1,3}/L\\le2/\\sqrt3`$ known from Weyl's asymptotics and from L. Read and M. R. Schulz ([arXiv:2609.10478v2](https://arxiv.org/abs/2609.10478v2), Theorem 2). An unrefereed claim ([doi:10.5281/zenodo.25121252](https://doi.org/10.5281/zenodo.25121252), 2026) states $`L_{1,3}/L<1.13`$; no counterexample is known. The kinetic energy inequality for every $`N`$ itself is the next formula.\n\n## Our contribution\n\n- **The exchange part does not carry the angular deficit** (Proposition 14). For every $`\\kappa>0`$ there is a real orthonormal pair in $`H^1(\\mathbb R^2)`$, three disjoint lumps along $`(1,0)`$, $`(\\frac12,\\frac{\\sqrt3}2)`$, $`(-\\frac12,\\frac{\\sqrt3}2)`$, with exchange part $`T_P=\\int\\lvert u_1\\nabla u_2-u_2\\nabla u_1\\rvert^2/\\rho=0`$ and rotation defect $`D_\\theta=\\frac14\\int\\rho^2`$ at every angle, so $`T_P\\ge\\kappa J^*\\inf_\\theta D_\\theta`$ fails: `triad_rotation`, `lump_exchange_zero`, `rotation_quartic`, `triad_frame` (the $`H^1`$ membership of the lumps is argued in the note).\n- **The one-band regime is empty for the delta comb** (Proposition 15). For every attractive delta comb $`-d^2/dx^2-\\alpha\\sum_n\\delta(x-n)`$ whose lowest band lies below $`0`$, the second band starts below $`2\\lvert E_b\\rvert`$, so the negative spectrum of the separable potential in $`\\mathbb R^3`$ is never carried by the lowest band of each coordinate alone, and to linear order the same holds for every periodic $`v\\ge0`$: `one_band_window_empty`, `first_order_window_empty`, `four_lt_of_edge_top`, `no_edge_below_pi` (the band edges as the roots of $`\\Delta=\\pm1`$ are Floquet theory, argued in the note).\n- **A pair constant from a one-function constant** (Proposition 11). For a real quadratic kinetic form, a constant $`J`$ for single normalised functions gives $`\\frac34J`$ for every orthonormal pair, by the rotation of the pair by $`\\pi/4`$: `pair_of_single`, `pair_quartic`.\n- **The harmonic comparison** (Proposition 8). For every $`\\mu`$, the oscillator lower bound for $`V=(\\mu-\\lvert x\\rvert^2)_+`$ stays below $`L\\int V^{5/2}=\\mu^4/192`$, with an explicit positive deficit: `harmonic_sum_lt`, `harmonic_deficit`.\n- **The frozen Townes pair** (Proposition 12(i)). The exact defect $`T-J^*\\int\\rho^2`$ of the orthonormal pair built from two Townes profiles, as a rational function of their overlaps: `dimer_defect`.\n\nProved again, with credit: the duality of E. H. Lieb and W. Thirring (1976), in the form of L. Schimmer ([arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1), Section 2), by which the kinetic energy inequality for every $`N`$ implies the bound (Theorem 1, `statement_of_kinetic`), with the scaled form (Theorem 4), the real reduction (Theorem 5), Stampacchia's lemma and Kato's identity (Lemma 6, Theorem 7), the Legendre duality of the exponent pair $`(2,2)`$ (Proposition 9), the lifting law of the semiclassical constants of A. Laptev and T. Weidl (Proposition 10), Jensen's inequality for the cell average (Proposition 12(ii)) and Lagrange's identity with the Hölder step for products (Proposition 13).\n\n## Result\n\nWrite $`\\Sigma(V)=\\sum_{E<0}\\lvert E\\rvert\\,m(E)`$, $`m(E)\\in[0,\\infty]`$ the dimension of the span of the weak eigenfunctions of $`E`$, and $`\\mathrm{KI}(N)`$ for the kinetic energy inequality for $`N`$ orthonormal $`u_j\\in H^1(\\mathbb R^3)`$ with $`\\rho=\\sum_j\\lvert u_j\\rvert^2`$.\n\n**Theorem 1.** If $`\\mathrm{KI}(N)`$ holds for every $`N`$, then $`\\Sigma(V)\\le L\\int V^{5/2}`$ for every $`V\\ge0`$ in $`L^{5/2}(\\mathbb R^3)`$.\n\n**Lemma 2.** $`a\\rho\\le La^{5/2}+K\\rho^{5/3}`$ for $`a,\\rho\\ge0`$; $`L=\\Gamma(2)/((4\\pi)^{3/2}\\Gamma(7/2))`$ and $`(\\frac52L)^{5/3}(\\frac53K)^{5/2}=1`$.\n\n**Lemma 3.** A weak eigenfunction satisfies $`\\int\\lvert\\nabla u\\rvert^2-\\int V\\lvert u\\rvert^2=E\\int\\lvert u\\rvert^2`$; eigenfunctions of different eigenvalues are orthogonal; the span of the eigenfunctions of $`E`$ consists of eigenfunctions.\n\n**Theorem 4.** For $`c>0`$, the kinetic energy inequality with constant $`c^{-2/3}K`$ for every $`N`$ gives $`\\Sigma(V)\\le cL\\int V^{5/2}`$; these $`c`$ form an upper set and $`c=1`$ is the conjectured bound.\n\n**Theorem 5.** Unitary mixing of an orthonormal family keeps orthonormality in $`H^1`$, the density and the kinetic energy; $`\\mathrm{KI}(N)`$ is equivalent to its restriction to real functions with real gradients.\n\n**Lemma 6.** For $`u\\in H^1`$ with gradient $`G`$: $`u^\\pm\\in H^1`$ with gradients $`\\pm\\mathbf 1_{\\pm\\mathrm{Re}\\,u>0}\\mathrm{Re}\\,G`$, $`\\lvert\\mathrm{Re}\\,u\\rvert\\in H^1`$, and for real $`G`$, $`\\int\\lvert G\\rvert^2=\\int\\lvert\\nabla u^+\\rvert^2+\\int\\lvert\\nabla u^-\\rvert^2=\\int\\lvert\\nabla\\lvert\\mathrm{Re}\\,u\\rvert\\rvert^2`$.\n\n**Theorem 7.** $`\\mathrm{KI}(1)`$ is equivalent to $`K\\int u^{10/3}\\le\\int\\lvert\\nabla u\\rvert^2`$ for real $`u\\ge0`$ with $`\\int u^2=1`$; this case and $`\\mathrm{KI}(N)`$ for every $`N\\ge2`$ imply the conjectured bound.\n\n**Proposition 8.** For $`K\\in\\mathbb N`$ and $`\\theta\\ge0`$, $`192\\sum_{n<K}(K-1-n+\\theta)(n+1)(n+2)<(2K+1+2\\theta)^4`$, with an explicit positive deficit.\n\n**Proposition 9.** On any measure space, for $`\\rho\\ge0`$ in $`L^2`$ and $`J>0`$: $`J\\int\\rho^2\\le T`$ if and only if $`\\int V\\rho-T\\le\\frac1{4J}\\int V^2`$ for every $`V\\ge0`$ in $`L^2`$.\n\n**Proposition 10.** $`L^{\\mathrm{cl}}_{\\gamma,d_1}L^{\\mathrm{cl}}_{\\gamma+d_1/2,d_2}=L^{\\mathrm{cl}}_{\\gamma,d_1+d_2}`$ for $`\\gamma,d_1,d_2\\ge0`$, with the instances of the lifting chains to $`d=3`$.\n\n**Proposition 11.** For a real quadratic kinetic form $`T`$, if $`J\\int w^4\\le T(w)`$ for every normalised $`w`$, then $`\\frac34J\\int(w_1^2+w_2^2)^2\\le T(w_1)+T(w_2)`$ for every orthonormal pair.\n\n**Proposition 12.** (i) The exact defect $`T-J^*\\int\\rho^2`$ of the frozen pair of Townes profiles as a rational function of $`N,s,M,I`$. (ii) $`(3p)^{5/2}\\le\\sum_{m=0}^3\\binom3mp^m(1-p)^{3-m}m^{5/2}`$ for $`0\\le p\\le1`$.\n\n**Proposition 13.** (i) $`(a^2+b^2)(\\lVert g\\rVert^2+\\lVert h\\rVert^2)=\\lVert ag+bh\\rVert^2+\\lVert ah-bg\\rVert^2`$ in a real inner product space. (ii) $`(\\int\\rho^{5/3})^3\\le(\\int\\rho)^2\\int\\rho^3`$ for $`\\rho\\ge0`$. (iii) $`0\\le K'\\le3K_1`$ and $`K_1\\int\\rho^3\\le T`$ give $`K'(\\int\\rho^{5/3})^3\\le3T(\\int\\rho)^2`$. (iv) $`K<\\pi^2`$.\n\n**Proposition 14.** (i) For $`c^2+s^2=1`$, $`(ca+sb)^4+(cb-sa)^4=(a^2+b^2)^2-2((c^2-s^2)ab-cs(a^2-b^2))^2`$. (ii) $`e_0=(1,0)`$, $`e_1=(\\frac12,\\frac{\\sqrt3}2)`$, $`e_2=(-\\frac12,\\frac{\\sqrt3}2)`$ with weight $`\\frac23`$ form a tight frame of the plane. (iii) For every rotation, the quartic sum over the three directions is $`\\frac94`$. (iv) Where only one lump is nonzero, $`u_1\\nabla u_2-u_2\\nabla u_1=0`$. Consequence (argued in the note): for every $`\\kappa>0`$ there is a real orthonormal pair in $`H^1(\\mathbb R^2)`$ with zero exchange part and rotation defect $`\\frac14\\int\\rho^2`$ at every angle, so the exchange part does not bound the angular deficit.\n\n**Proposition 15.** For the band edges of the attractive delta comb $`-d^2/dx^2-\\alpha\\sum_n\\delta(x-n)`$: (i) the edge equations $`\\Delta=\\pm1`$ in the variables $`t`$ and $`u`$; (ii) a top edge of the lowest band below $`0`$ forces $`\\alpha>4`$; (iii) then the second band starts at $`\\pi^2`$; (iv) $`\\pi^2<2\\lvert E_b\\rvert`$, $`E_b`$ the bottom of the lowest band; (v) $`\\lvert\\int_0^1v\\,e^{2\\pi ix}\\rvert\\le\\int_0^1v`$ for $`v\\ge0`$; (vi) for $`B\\le A`$, $`k<A+B`$ and $`3A\\le k+B`$ exclude each other. So the regime in which the negative spectrum of the separable potential comes from the lowest band of each coordinate is empty for every delta comb, and to linear order for every $`v\\ge0`$.\n\n## How the proof works\n\nThe bridge is one chain of identities and one pointwise inequality. Orthonormal bases inside the eigenspaces form one orthonormal family of eigenfunctions; the energy identity turns $`\\sum\\lvert e_a\\rvert`$ into $`\\int V\\rho-\\sum\\int\\lvert\\nabla w_a\\rvert^2`$; the Legendre step $`V\\rho\\le LV^{5/2}+K\\rho^{5/3}`$ and the kinetic energy inequality close it; an infinite multiplicity would give $`n\\lvert E\\rvert\\le L\\int V^{5/2}`$ for every $`n`$. Scaling the Legendre pair to $`(\\kappa K,\\kappa^{-3/2}L)`$ gives Theorem 4. The real reduction diagonalises the Gram matrix of the real and imaginary parts and uses that a convex function below an affine one at the vertices of the hypersimplex stays below it everywhere on it. Stampacchia's lemma is the chain rule passed to the limit along $`F_\\varepsilon(t)=\\frac12(t+\\sqrt{t^2+\\varepsilon^2}-\\varepsilon)-\\frac\\varepsilon2\\arctan(t/\\varepsilon)`$. In two dimensions both exponents equal $`2`$, so the Legendre duality is $`(V-2J\\rho)^2\\ge0`$; the lifting law makes the semiclassical constants telescope; the pair law is the two-point rotation design $`a^4+b^4+\\frac14(a+b)^4+\\frac14(b-a)^4=\\frac32(a^2+b^2)^2`$; the exchange identity is Lagrange's identity for two vectors, and the product inequality is Hölder with exponents $`\\frac32`$ and $`3`$ on $`\\rho^{2/3}\\cdot\\rho`$. The three lumps are a tight frame of three directions on which every rotation keeps three quarters of the quartic sum; the delta comb bounds use $`\\tanh t<t`$, $`\\tan u>u`$ and $`t_b>\\frac{10}9`$, with $`8(\\frac{10}9)^2>\\pi^2`$.\n\n## Formal verification\n\nLean proves every numbered statement of the note; the axioms are propext, Classical.choice and Quot.sound. The table lists the main declarations; [the formalization notes](lean/README.md) match all fifteen numbered statements to their declarations.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1 | the kinetic energy inequality for every $`N`$ implies $`\\Sigma(V)\\le L\\int V^{5/2}`$ for every $`V\\ge0`$ in $`L^{5/2}`$ | [`Bridge.lean:196`](lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L196 \"LiebThirringSum.statement_of_kinetic\") `statement_of_kinetic` |\n| Theorem 1 | every finite part $`\\sum_{E\\in s}n_E\\lvert E\\rvert`$ with $`n_E\\le\\dim`$ of the eigenspace is at most $`L\\int V^{5/2}`$ | [`Bridge.lean:148`](lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L148 \"LiebThirringSum.finite_sum_bound\") `finite_sum_bound` |\n| Lemma 2 | $`a\\rho\\le L a^{5/2}+K\\rho^{5/3}`$ for $`a,\\rho\\ge0`$ | [`Young.lean:18`](lean/LiebThirringSum/LiebThirringSum/Young.lean#L18 \"LiebThirringSum.young_pointwise\") `young_pointwise` |\n| Lemma 2 | $`(\\frac52L)^{5/3}(\\frac53K)^{5/2}=1`$ | [`Sanity.lean:59`](lean/LiebThirringPair/LiebThirringPair/Sanity.lean#L59 \"LiebThirringPair.Kcl3_dual\") `Kcl3_dual` |\n| Lemma 3 | the energy identity of a weak eigenfunction | [`Eigen.lean:29`](lean/LiebThirringSum/LiebThirringSum/Eigen.lean#L29 \"LiebThirringSum.eigen_identity\") `eigen_identity` |\n| Theorem 4 | a kinetic constant $`c^{-2/3}K`$ for every $`N`$ gives $`\\Sigma(V)\\le cL\\int V^{5/2}`$ | [`ScaledBridge.lean:226`](lean/LiebThirringSum/LiebThirringSum/ScaledBridge.lean#L226 \"LiebThirringSum.spectralBound_of_kinetic\") `spectralBound_of_kinetic` |\n| Theorem 5(i) | unitary mixing keeps orthonormality, $`H^1`$, density and kinetic energy | [`Mixing.lean:162`](lean/LiebThirringPair/LiebThirringPair/Mixing.lean#L162 \"LiebThirringPair.mix_invariance\") `mix_invariance` |\n| Theorem 5(ii) | the kinetic energy inequality for $`N`$ functions is equivalent to its real form | [`RealReduction.lean:555`](lean/LiebThirringPair/LiebThirringPair/RealReduction.lean#L555 \"LiebThirringPair.kineticInequality_iff_real\") `kineticInequality_iff_real` |\n| Lemma 6 | $`\\int\\lvert G\\rvert^2=\\int\\lvert\\nabla u^+\\rvert^2+\\int\\lvert\\nabla u^-\\rvert^2`$ for a real gradient | [`StampacchiaSplit.lean:174`](lean/LiebThirringPair/LiebThirringPair/StampacchiaSplit.lean#L174 \"LiebThirringPair.kinetic_eq_posPart_add_negPart\") `kinetic_eq_posPart_add_negPart` |\n| Theorem 7 | the case $`N=1`$ is equivalent to its restriction to nonnegative real functions | [`KatoReal.lean:120`](lean/LiebThirringPair/LiebThirringPair/KatoReal.lean#L120 \"LiebThirringPair.kineticInequality_one_iff_nonneg\") `kineticInequality_one_iff_nonneg` |\n| Theorem 7 | the case $`N=1`$ on nonnegative functions and every $`N\\ge2`$ imply the conjectured bound | [`KatoChain.lean:2315`](lean/LiebThirringSum/LiebThirringSum/KatoChain.lean#L2315 \"LiebThirringSum.statement_of_kineticInequalityOneNonneg\") `statement_of_kineticInequalityOneNonneg` |\n| Proposition 8 | $`192\\sum_{n<K}(K-1-n+\\theta)(n+1)(n+2)<(2K+1+2\\theta)^4`$ | [`HarmonicComparison.lean:59`](lean/LiebThirringSum/LiebThirringSum/HarmonicComparison.lean#L59 \"LiebThirringSum.harmonic_sum_lt\") `harmonic_sum_lt` |\n| Proposition 9 | $`J\\int\\rho^2\\le T`$ iff $`\\int V\\rho-T\\le\\int V^2/(4J)`$ for every $`V\\ge0`$ | [`WeinsteinDual.lean:36`](lean/LiebThirringSum/LiebThirringSum/WeinsteinDual.lean#L36 \"LiebThirringSum.legendre_two_two\") `legendre_two_two` |\n| Proposition 10 | $`L^{\\mathrm{cl}}_{\\gamma,d_1}L^{\\mathrm{cl}}_{\\gamma+d_1/2,d_2}=L^{\\mathrm{cl}}_{\\gamma,d_1+d_2}`$ | [`SemiclassicalLift.lean:24`](lean/LiebThirringSum/LiebThirringSum/SemiclassicalLift.lean#L24 \"LiebThirringSum.Lcl_mul\") `Lcl_mul` |\n| Proposition 11 | a constant $`J`$ for one function gives $`\\frac34J`$ for every orthonormal pair | [`PairRotation.lean:39`](lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L39 \"LiebThirringSum.pair_of_single\") `pair_of_single` |\n| Proposition 12(i) | the defect identity of the frozen pair | [`PairRotation.lean:123`](lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L123 \"LiebThirringSum.dimer_defect\") `dimer_defect` |\n| Proposition 12(ii) | $`(3p)^{5/2}\\le\\sum_m\\binom3m p^m(1-p)^{3-m}m^{5/2}`$ | [`PairRotation.lean:135`](lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L135 \"LiebThirringSum.homogenized_le\") `homogenized_le` |\n| Proposition 13(i) | the exchange identity of a pair | [`ExchangeProd.lean:23`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L23 \"LiebThirringSum.exchange_identity\") `exchange_identity` |\n| Proposition 13(ii) | Hölder with exponents $`\\frac32`$ and $`3`$: $`(\\int\\rho^{5/3})^3\\le(\\int\\rho)^2\\int\\rho^3`$ | [`ExchangeProd.lean:33`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L33 \"LiebThirringSum.holder_five_thirds\") `holder_five_thirds` |\n| Proposition 13(iii) | a one-dimensional law with $`K\\le3K_1`$ gives the inequality for a product of three band projections | [`ExchangeProd.lean:78`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L78 \"LiebThirringSum.prod_of_band\") `prod_of_band` |\n| Proposition 13(iv) | $`K<\\pi^2`$ | [`ExchangeProd.lean:94`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L94 \"LiebThirringSum.Kcl3_lt_pi_sq\") `Kcl3_lt_pi_sq` |\n| Proposition 14(i) | the quartic sum of a rotated pair | [`ThreeLumps.lean:28`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L28 \"LiebThirringSum.rotation_quartic\") `rotation_quartic` |\n| Proposition 14(ii) | the three directions with weight $`\\frac23`$ form a tight frame | [`ThreeLumps.lean:39`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L39 \"LiebThirringSum.triad_frame\") `triad_frame` |\n| Proposition 14(iii) | every rotation keeps exactly $`\\frac94`$ of the quartic sum of the three directions | [`ThreeLumps.lean:48`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L48 \"LiebThirringSum.triad_rotation\") `triad_rotation` |\n| Proposition 14(iv) | lumps with disjoint supports carry no exchange current | [`ThreeLumps.lean:60`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L60 \"LiebThirringSum.lump_exchange_zero\") `lump_exchange_zero` |\n| Proposition 15(ii) | a top edge of the lowest band below $`0`$ forces $`\\alpha>4`$ | [`DeltaCombBand.lean:84`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L84 \"LiebThirringSum.four_lt_of_edge_top\") `four_lt_of_edge_top` |\n| Proposition 15(iii) | for $`\\alpha>4`$ the second band starts at $`\\pi^2`$ | [`DeltaCombBand.lean:91`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L91 \"LiebThirringSum.no_edge_below_pi\") `no_edge_below_pi`, [`DeltaCombBand.lean:110`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L110 \"LiebThirringSum.edge_at_pi\") `edge_at_pi` |\n| Proposition 15(iv) | the second band starts below $`2\\lvert E_b\\rvert`$ | [`DeltaCombBand.lean:154`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L154 \"LiebThirringSum.one_band_window_empty\") `one_band_window_empty` |\n| Proposition 15(vi) | to linear order the two conditions of the one-band regime exclude each other | [`DeltaCombBand.lean:178`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L178 \"LiebThirringSum.first_order_window_empty\") `first_order_window_empty` |\n| Definition | the conjectured bound for every $`V\\ge0`$ in $`L^{5/2}(\\mathbb R^3)`$ | [`Statement.lean:87`](lean/LiebThirringSum/LiebThirringSum/Statement.lean#L87 \"LiebThirringSum.Statement\") `Statement` |\n| Definition | the kinetic energy inequality for $`N`$ orthonormal functions | [`Kinetic.lean:47`](lean/LiebThirringSum/LiebThirringSum/Kinetic.lean#L47 \"LiebThirringSum.KineticInequality\") `KineticInequality` |\n\nThe folder `lean/` holds two Lake projects; `LiebThirringSum/KatoChain.lean` repeats ten modules of `LiebThirringPair` with the namespace renamed, so that Kato's identity feeds the bridge on one set of definitions. No third-party code is copied or adapted; the projects depend on Lean and Mathlib only.\n\nOutside Lean, argued in the note: the oscillator comparison behind Proposition 8 ($`-\\Delta-(\\mu-\\lvert x\\rvert^2)_+\\le-\\Delta+\\lvert x\\rvert^2-\\mu`$, min-max and $`L\\int(\\mu-\\lvert x\\rvert^2)_+^{5/2}=\\mu^4/192`$); the Townes profile, its identities and its decay behind Proposition 12(i); the homogenised limit and the one-band trace of the separable periodic potential behind Proposition 12(ii); the transfer of a two-dimensional operator-valued constant to $`d=3`$ by the lifting of A. Laptev and T. Weidl (Acta Math. 184 (2000)); the average over rotations giving $`3/(N+2)`$; the readings of Proposition 13 for a pair (von Weizsäcker and exchange parts) and for the product of three band projections; the three-lump pair behind Proposition 14 (the $`H^1`$ membership of the translates); the identification of the band edges of the delta comb with $`\\Delta=\\pm1`$ (Floquet theory) and the linear-order edges behind Proposition 15. Cited: L. Schimmer, [arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1) (Sections 2 and 4.1); L. Read and M. R. Schulz, [arXiv:2609.10478v2](https://arxiv.org/abs/2609.10478v2) (Theorem 2); R. L. Frank, D. Gontier and M. Lewin, [arXiv:2002.04964v3](https://arxiv.org/abs/2002.04964v3) (Theorem 1) and [arXiv:2010.02981v2](https://arxiv.org/abs/2010.02981v2) (Theorem 1.1). Cited, not read: E. H. Lieb and W. Thirring (1976); M. I. Weinstein, Comm. Math. Phys. 87 (1983); R. de L. Kronig and W. G. Penney (1931); the claim at [doi:10.5281/zenodo.25121252](https://doi.org/10.5281/zenodo.25121252) (2026).\n\n[Guide](GUIDE.pdf) · [Research note](lieb-thirring-sum-three.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nEach Lake project builds alone with the pinned Lean 4.33.1 toolchain and Mathlib revision; with Git and Elan installed, run from this directory:\n\n```sh\ncd lean/LiebThirringSum && lake exe cache get && lake build && cd ../..\ncd lean/LiebThirringPair && lake exe cache get && lake build\n```"
+    },
+    "Our contribution": {
+      "level": 2,
+      "line": 5,
+      "chars": 2634,
+      "text": "- **The exchange part does not carry the angular deficit** (Proposition 14). For every $`\\kappa>0`$ there is a real orthonormal pair in $`H^1(\\mathbb R^2)`$, three disjoint lumps along $`(1,0)`$, $`(\\frac12,\\frac{\\sqrt3}2)`$, $`(-\\frac12,\\frac{\\sqrt3}2)`$, with exchange part $`T_P=\\int\\lvert u_1\\nabla u_2-u_2\\nabla u_1\\rvert^2/\\rho=0`$ and rotation defect $`D_\\theta=\\frac14\\int\\rho^2`$ at every angle, so $`T_P\\ge\\kappa J^*\\inf_\\theta D_\\theta`$ fails: `triad_rotation`, `lump_exchange_zero`, `rotation_quartic`, `triad_frame` (the $`H^1`$ membership of the lumps is argued in the note).\n- **The one-band regime is empty for the delta comb** (Proposition 15). For every attractive delta comb $`-d^2/dx^2-\\alpha\\sum_n\\delta(x-n)`$ whose lowest band lies below $`0`$, the second band starts below $`2\\lvert E_b\\rvert`$, so the negative spectrum of the separable potential in $`\\mathbb R^3`$ is never carried by the lowest band of each coordinate alone, and to linear order the same holds for every periodic $`v\\ge0`$: `one_band_window_empty`, `first_order_window_empty`, `four_lt_of_edge_top`, `no_edge_below_pi` (the band edges as the roots of $`\\Delta=\\pm1`$ are Floquet theory, argued in the note).\n- **A pair constant from a one-function constant** (Proposition 11). For a real quadratic kinetic form, a constant $`J`$ for single normalised functions gives $`\\frac34J`$ for every orthonormal pair, by the rotation of the pair by $`\\pi/4`$: `pair_of_single`, `pair_quartic`.\n- **The harmonic comparison** (Proposition 8). For every $`\\mu`$, the oscillator lower bound for $`V=(\\mu-\\lvert x\\rvert^2)_+`$ stays below $`L\\int V^{5/2}=\\mu^4/192`$, with an explicit positive deficit: `harmonic_sum_lt`, `harmonic_deficit`.\n- **The frozen Townes pair** (Proposition 12(i)). The exact defect $`T-J^*\\int\\rho^2`$ of the orthonormal pair built from two Townes profiles, as a rational function of their overlaps: `dimer_defect`.\n\nProved again, with credit: the duality of E. H. Lieb and W. Thirring (1976), in the form of L. Schimmer ([arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1), Section 2), by which the kinetic energy inequality for every $`N`$ implies the bound (Theorem 1, `statement_of_kinetic`), with the scaled form (Theorem 4), the real reduction (Theorem 5), Stampacchia's lemma and Kato's identity (Lemma 6, Theorem 7), the Legendre duality of the exponent pair $`(2,2)`$ (Proposition 9), the lifting law of the semiclassical constants of A. Laptev and T. Weidl (Proposition 10), Jensen's inequality for the cell average (Proposition 12(ii)) and Lagrange's identity with the Hölder step for products (Proposition 13)."
+    },
+    "Result": {
+      "level": 2,
+      "line": 15,
+      "chars": 4476,
+      "text": "Write $`\\Sigma(V)=\\sum_{E<0}\\lvert E\\rvert\\,m(E)`$, $`m(E)\\in[0,\\infty]`$ the dimension of the span of the weak eigenfunctions of $`E`$, and $`\\mathrm{KI}(N)`$ for the kinetic energy inequality for $`N`$ orthonormal $`u_j\\in H^1(\\mathbb R^3)`$ with $`\\rho=\\sum_j\\lvert u_j\\rvert^2`$.\n\n**Theorem 1.** If $`\\mathrm{KI}(N)`$ holds for every $`N`$, then $`\\Sigma(V)\\le L\\int V^{5/2}`$ for every $`V\\ge0`$ in $`L^{5/2}(\\mathbb R^3)`$.\n\n**Lemma 2.** $`a\\rho\\le La^{5/2}+K\\rho^{5/3}`$ for $`a,\\rho\\ge0`$; $`L=\\Gamma(2)/((4\\pi)^{3/2}\\Gamma(7/2))`$ and $`(\\frac52L)^{5/3}(\\frac53K)^{5/2}=1`$.\n\n**Lemma 3.** A weak eigenfunction satisfies $`\\int\\lvert\\nabla u\\rvert^2-\\int V\\lvert u\\rvert^2=E\\int\\lvert u\\rvert^2`$; eigenfunctions of different eigenvalues are orthogonal; the span of the eigenfunctions of $`E`$ consists of eigenfunctions.\n\n**Theorem 4.** For $`c>0`$, the kinetic energy inequality with constant $`c^{-2/3}K`$ for every $`N`$ gives $`\\Sigma(V)\\le cL\\int V^{5/2}`$; these $`c`$ form an upper set and $`c=1`$ is the conjectured bound.\n\n**Theorem 5.** Unitary mixing of an orthonormal family keeps orthonormality in $`H^1`$, the density and the kinetic energy; $`\\mathrm{KI}(N)`$ is equivalent to its restriction to real functions with real gradients.\n\n**Lemma 6.** For $`u\\in H^1`$ with gradient $`G`$: $`u^\\pm\\in H^1`$ with gradients $`\\pm\\mathbf 1_{\\pm\\mathrm{Re}\\,u>0}\\mathrm{Re}\\,G`$, $`\\lvert\\mathrm{Re}\\,u\\rvert\\in H^1`$, and for real $`G`$, $`\\int\\lvert G\\rvert^2=\\int\\lvert\\nabla u^+\\rvert^2+\\int\\lvert\\nabla u^-\\rvert^2=\\int\\lvert\\nabla\\lvert\\mathrm{Re}\\,u\\rvert\\rvert^2`$.\n\n**Theorem 7.** $`\\mathrm{KI}(1)`$ is equivalent to $`K\\int u^{10/3}\\le\\int\\lvert\\nabla u\\rvert^2`$ for real $`u\\ge0`$ with $`\\int u^2=1`$; this case and $`\\mathrm{KI}(N)`$ for every $`N\\ge2`$ imply the conjectured bound.\n\n**Proposition 8.** For $`K\\in\\mathbb N`$ and $`\\theta\\ge0`$, $`192\\sum_{n<K}(K-1-n+\\theta)(n+1)(n+2)<(2K+1+2\\theta)^4`$, with an explicit positive deficit.\n\n**Proposition 9.** On any measure space, for $`\\rho\\ge0`$ in $`L^2`$ and $`J>0`$: $`J\\int\\rho^2\\le T`$ if and only if $`\\int V\\rho-T\\le\\frac1{4J}\\int V^2`$ for every $`V\\ge0`$ in $`L^2`$.\n\n**Proposition 10.** $`L^{\\mathrm{cl}}_{\\gamma,d_1}L^{\\mathrm{cl}}_{\\gamma+d_1/2,d_2}=L^{\\mathrm{cl}}_{\\gamma,d_1+d_2}`$ for $`\\gamma,d_1,d_2\\ge0`$, with the instances of the lifting chains to $`d=3`$.\n\n**Proposition 11.** For a real quadratic kinetic form $`T`$, if $`J\\int w^4\\le T(w)`$ for every normalised $`w`$, then $`\\frac34J\\int(w_1^2+w_2^2)^2\\le T(w_1)+T(w_2)`$ for every orthonormal pair.\n\n**Proposition 12.** (i) The exact defect $`T-J^*\\int\\rho^2`$ of the frozen pair of Townes profiles as a rational function of $`N,s,M,I`$. (ii) $`(3p)^{5/2}\\le\\sum_{m=0}^3\\binom3mp^m(1-p)^{3-m}m^{5/2}`$ for $`0\\le p\\le1`$.\n\n**Proposition 13.** (i) $`(a^2+b^2)(\\lVert g\\rVert^2+\\lVert h\\rVert^2)=\\lVert ag+bh\\rVert^2+\\lVert ah-bg\\rVert^2`$ in a real inner product space. (ii) $`(\\int\\rho^{5/3})^3\\le(\\int\\rho)^2\\int\\rho^3`$ for $`\\rho\\ge0`$. (iii) $`0\\le K'\\le3K_1`$ and $`K_1\\int\\rho^3\\le T`$ give $`K'(\\int\\rho^{5/3})^3\\le3T(\\int\\rho)^2`$. (iv) $`K<\\pi^2`$.\n\n**Proposition 14.** (i) For $`c^2+s^2=1`$, $`(ca+sb)^4+(cb-sa)^4=(a^2+b^2)^2-2((c^2-s^2)ab-cs(a^2-b^2))^2`$. (ii) $`e_0=(1,0)`$, $`e_1=(\\frac12,\\frac{\\sqrt3}2)`$, $`e_2=(-\\frac12,\\frac{\\sqrt3}2)`$ with weight $`\\frac23`$ form a tight frame of the plane. (iii) For every rotation, the quartic sum over the three directions is $`\\frac94`$. (iv) Where only one lump is nonzero, $`u_1\\nabla u_2-u_2\\nabla u_1=0`$. Consequence (argued in the note): for every $`\\kappa>0`$ there is a real orthonormal pair in $`H^1(\\mathbb R^2)`$ with zero exchange part and rotation defect $`\\frac14\\int\\rho^2`$ at every angle, so the exchange part does not bound the angular deficit.\n\n**Proposition 15.** For the band edges of the attractive delta comb $`-d^2/dx^2-\\alpha\\sum_n\\delta(x-n)`$: (i) the edge equations $`\\Delta=\\pm1`$ in the variables $`t`$ and $`u`$; (ii) a top edge of the lowest band below $`0`$ forces $`\\alpha>4`$; (iii) then the second band starts at $`\\pi^2`$; (iv) $`\\pi^2<2\\lvert E_b\\rvert`$, $`E_b`$ the bottom of the lowest band; (v) $`\\lvert\\int_0^1v\\,e^{2\\pi ix}\\rvert\\le\\int_0^1v`$ for $`v\\ge0`$; (vi) for $`B\\le A`$, $`k<A+B`$ and $`3A\\le k+B`$ exclude each other. So the regime in which the negative spectrum of the separable potential comes from the lowest band of each coordinate is empty for every delta comb, and to linear order for every $`v\\ge0`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 49,
+      "chars": 1554,
+      "text": "The bridge is one chain of identities and one pointwise inequality. Orthonormal bases inside the eigenspaces form one orthonormal family of eigenfunctions; the energy identity turns $`\\sum\\lvert e_a\\rvert`$ into $`\\int V\\rho-\\sum\\int\\lvert\\nabla w_a\\rvert^2`$; the Legendre step $`V\\rho\\le LV^{5/2}+K\\rho^{5/3}`$ and the kinetic energy inequality close it; an infinite multiplicity would give $`n\\lvert E\\rvert\\le L\\int V^{5/2}`$ for every $`n`$. Scaling the Legendre pair to $`(\\kappa K,\\kappa^{-3/2}L)`$ gives Theorem 4. The real reduction diagonalises the Gram matrix of the real and imaginary parts and uses that a convex function below an affine one at the vertices of the hypersimplex stays below it everywhere on it. Stampacchia's lemma is the chain rule passed to the limit along $`F_\\varepsilon(t)=\\frac12(t+\\sqrt{t^2+\\varepsilon^2}-\\varepsilon)-\\frac\\varepsilon2\\arctan(t/\\varepsilon)`$. In two dimensions both exponents equal $`2`$, so the Legendre duality is $`(V-2J\\rho)^2\\ge0`$; the lifting law makes the semiclassical constants telescope; the pair law is the two-point rotation design $`a^4+b^4+\\frac14(a+b)^4+\\frac14(b-a)^4=\\frac32(a^2+b^2)^2`$; the exchange identity is Lagrange's identity for two vectors, and the product inequality is Hölder with exponents $`\\frac32`$ and $`3`$ on $`\\rho^{2/3}\\cdot\\rho`$. The three lumps are a tight frame of three directions on which every rotation keeps three quarters of the quartic sum; the delta comb bounds use $`\\tanh t<t`$, $`\\tan u>u`$ and $`t_b>\\frac{10}9`$, with $`8(\\frac{10}9)^2>\\pi^2`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 53,
+      "chars": 9646,
+      "text": "Lean proves every numbered statement of the note; the axioms are propext, Classical.choice and Quot.sound. The table lists the main declarations; [the formalization notes](lean/README.md) match all fifteen numbered statements to their declarations.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1 | the kinetic energy inequality for every $`N`$ implies $`\\Sigma(V)\\le L\\int V^{5/2}`$ for every $`V\\ge0`$ in $`L^{5/2}`$ | [`Bridge.lean:196`](lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L196 \"LiebThirringSum.statement_of_kinetic\") `statement_of_kinetic` |\n| Theorem 1 | every finite part $`\\sum_{E\\in s}n_E\\lvert E\\rvert`$ with $`n_E\\le\\dim`$ of the eigenspace is at most $`L\\int V^{5/2}`$ | [`Bridge.lean:148`](lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L148 \"LiebThirringSum.finite_sum_bound\") `finite_sum_bound` |\n| Lemma 2 | $`a\\rho\\le L a^{5/2}+K\\rho^{5/3}`$ for $`a,\\rho\\ge0`$ | [`Young.lean:18`](lean/LiebThirringSum/LiebThirringSum/Young.lean#L18 \"LiebThirringSum.young_pointwise\") `young_pointwise` |\n| Lemma 2 | $`(\\frac52L)^{5/3}(\\frac53K)^{5/2}=1`$ | [`Sanity.lean:59`](lean/LiebThirringPair/LiebThirringPair/Sanity.lean#L59 \"LiebThirringPair.Kcl3_dual\") `Kcl3_dual` |\n| Lemma 3 | the energy identity of a weak eigenfunction | [`Eigen.lean:29`](lean/LiebThirringSum/LiebThirringSum/Eigen.lean#L29 \"LiebThirringSum.eigen_identity\") `eigen_identity` |\n| Theorem 4 | a kinetic constant $`c^{-2/3}K`$ for every $`N`$ gives $`\\Sigma(V)\\le cL\\int V^{5/2}`$ | [`ScaledBridge.lean:226`](lean/LiebThirringSum/LiebThirringSum/ScaledBridge.lean#L226 \"LiebThirringSum.spectralBound_of_kinetic\") `spectralBound_of_kinetic` |\n| Theorem 5(i) | unitary mixing keeps orthonormality, $`H^1`$, density and kinetic energy | [`Mixing.lean:162`](lean/LiebThirringPair/LiebThirringPair/Mixing.lean#L162 \"LiebThirringPair.mix_invariance\") `mix_invariance` |\n| Theorem 5(ii) | the kinetic energy inequality for $`N`$ functions is equivalent to its real form | [`RealReduction.lean:555`](lean/LiebThirringPair/LiebThirringPair/RealReduction.lean#L555 \"LiebThirringPair.kineticInequality_iff_real\") `kineticInequality_iff_real` |\n| Lemma 6 | $`\\int\\lvert G\\rvert^2=\\int\\lvert\\nabla u^+\\rvert^2+\\int\\lvert\\nabla u^-\\rvert^2`$ for a real gradient | [`StampacchiaSplit.lean:174`](lean/LiebThirringPair/LiebThirringPair/StampacchiaSplit.lean#L174 \"LiebThirringPair.kinetic_eq_posPart_add_negPart\") `kinetic_eq_posPart_add_negPart` |\n| Theorem 7 | the case $`N=1`$ is equivalent to its restriction to nonnegative real functions | [`KatoReal.lean:120`](lean/LiebThirringPair/LiebThirringPair/KatoReal.lean#L120 \"LiebThirringPair.kineticInequality_one_iff_nonneg\") `kineticInequality_one_iff_nonneg` |\n| Theorem 7 | the case $`N=1`$ on nonnegative functions and every $`N\\ge2`$ imply the conjectured bound | [`KatoChain.lean:2315`](lean/LiebThirringSum/LiebThirringSum/KatoChain.lean#L2315 \"LiebThirringSum.statement_of_kineticInequalityOneNonneg\") `statement_of_kineticInequalityOneNonneg` |\n| Proposition 8 | $`192\\sum_{n<K}(K-1-n+\\theta)(n+1)(n+2)<(2K+1+2\\theta)^4`$ | [`HarmonicComparison.lean:59`](lean/LiebThirringSum/LiebThirringSum/HarmonicComparison.lean#L59 \"LiebThirringSum.harmonic_sum_lt\") `harmonic_sum_lt` |\n| Proposition 9 | $`J\\int\\rho^2\\le T`$ iff $`\\int V\\rho-T\\le\\int V^2/(4J)`$ for every $`V\\ge0`$ | [`WeinsteinDual.lean:36`](lean/LiebThirringSum/LiebThirringSum/WeinsteinDual.lean#L36 \"LiebThirringSum.legendre_two_two\") `legendre_two_two` |\n| Proposition 10 | $`L^{\\mathrm{cl}}_{\\gamma,d_1}L^{\\mathrm{cl}}_{\\gamma+d_1/2,d_2}=L^{\\mathrm{cl}}_{\\gamma,d_1+d_2}`$ | [`SemiclassicalLift.lean:24`](lean/LiebThirringSum/LiebThirringSum/SemiclassicalLift.lean#L24 \"LiebThirringSum.Lcl_mul\") `Lcl_mul` |\n| Proposition 11 | a constant $`J`$ for one function gives $`\\frac34J`$ for every orthonormal pair | [`PairRotation.lean:39`](lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L39 \"LiebThirringSum.pair_of_single\") `pair_of_single` |\n| Proposition 12(i) | the defect identity of the frozen pair | [`PairRotation.lean:123`](lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L123 \"LiebThirringSum.dimer_defect\") `dimer_defect` |\n| Proposition 12(ii) | $`(3p)^{5/2}\\le\\sum_m\\binom3m p^m(1-p)^{3-m}m^{5/2}`$ | [`PairRotation.lean:135`](lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L135 \"LiebThirringSum.homogenized_le\") `homogenized_le` |\n| Proposition 13(i) | the exchange identity of a pair | [`ExchangeProd.lean:23`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L23 \"LiebThirringSum.exchange_identity\") `exchange_identity` |\n| Proposition 13(ii) | Hölder with exponents $`\\frac32`$ and $`3`$: $`(\\int\\rho^{5/3})^3\\le(\\int\\rho)^2\\int\\rho^3`$ | [`ExchangeProd.lean:33`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L33 \"LiebThirringSum.holder_five_thirds\") `holder_five_thirds` |\n| Proposition 13(iii) | a one-dimensional law with $`K\\le3K_1`$ gives the inequality for a product of three band projections | [`ExchangeProd.lean:78`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L78 \"LiebThirringSum.prod_of_band\") `prod_of_band` |\n| Proposition 13(iv) | $`K<\\pi^2`$ | [`ExchangeProd.lean:94`](lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L94 \"LiebThirringSum.Kcl3_lt_pi_sq\") `Kcl3_lt_pi_sq` |\n| Proposition 14(i) | the quartic sum of a rotated pair | [`ThreeLumps.lean:28`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L28 \"LiebThirringSum.rotation_quartic\") `rotation_quartic` |\n| Proposition 14(ii) | the three directions with weight $`\\frac23`$ form a tight frame | [`ThreeLumps.lean:39`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L39 \"LiebThirringSum.triad_frame\") `triad_frame` |\n| Proposition 14(iii) | every rotation keeps exactly $`\\frac94`$ of the quartic sum of the three directions | [`ThreeLumps.lean:48`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L48 \"LiebThirringSum.triad_rotation\") `triad_rotation` |\n| Proposition 14(iv) | lumps with disjoint supports carry no exchange current | [`ThreeLumps.lean:60`](lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L60 \"LiebThirringSum.lump_exchange_zero\") `lump_exchange_zero` |\n| Proposition 15(ii) | a top edge of the lowest band below $`0`$ forces $`\\alpha>4`$ | [`DeltaCombBand.lean:84`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L84 \"LiebThirringSum.four_lt_of_edge_top\") `four_lt_of_edge_top` |\n| Proposition 15(iii) | for $`\\alpha>4`$ the second band starts at $`\\pi^2`$ | [`DeltaCombBand.lean:91`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L91 \"LiebThirringSum.no_edge_below_pi\") `no_edge_below_pi`, [`DeltaCombBand.lean:110`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L110 \"LiebThirringSum.edge_at_pi\") `edge_at_pi` |\n| Proposition 15(iv) | the second band starts below $`2\\lvert E_b\\rvert`$ | [`DeltaCombBand.lean:154`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L154 \"LiebThirringSum.one_band_window_empty\") `one_band_window_empty` |\n| Proposition 15(vi) | to linear order the two conditions of the one-band regime exclude each other | [`DeltaCombBand.lean:178`](lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L178 \"LiebThirringSum.first_order_window_empty\") `first_order_window_empty` |\n| Definition | the conjectured bound for every $`V\\ge0`$ in $`L^{5/2}(\\mathbb R^3)`$ | [`Statement.lean:87`](lean/LiebThirringSum/LiebThirringSum/Statement.lean#L87 \"LiebThirringSum.Statement\") `Statement` |\n| Definition | the kinetic energy inequality for $`N`$ orthonormal functions | [`Kinetic.lean:47`](lean/LiebThirringSum/LiebThirringSum/Kinetic.lean#L47 \"LiebThirringSum.KineticInequality\") `KineticInequality` |\n\nThe folder `lean/` holds two Lake projects; `LiebThirringSum/KatoChain.lean` repeats ten modules of `LiebThirringPair` with the namespace renamed, so that Kato's identity feeds the bridge on one set of definitions. No third-party code is copied or adapted; the projects depend on Lean and Mathlib only.\n\nOutside Lean, argued in the note: the oscillator comparison behind Proposition 8 ($`-\\Delta-(\\mu-\\lvert x\\rvert^2)_+\\le-\\Delta+\\lvert x\\rvert^2-\\mu`$, min-max and $`L\\int(\\mu-\\lvert x\\rvert^2)_+^{5/2}=\\mu^4/192`$); the Townes profile, its identities and its decay behind Proposition 12(i); the homogenised limit and the one-band trace of the separable periodic potential behind Proposition 12(ii); the transfer of a two-dimensional operator-valued constant to $`d=3`$ by the lifting of A. Laptev and T. Weidl (Acta Math. 184 (2000)); the average over rotations giving $`3/(N+2)`$; the readings of Proposition 13 for a pair (von Weizsäcker and exchange parts) and for the product of three band projections; the three-lump pair behind Proposition 14 (the $`H^1`$ membership of the translates); the identification of the band edges of the delta comb with $`\\Delta=\\pm1`$ (Floquet theory) and the linear-order edges behind Proposition 15. Cited: L. Schimmer, [arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1) (Sections 2 and 4.1); L. Read and M. R. Schulz, [arXiv:2609.10478v2](https://arxiv.org/abs/2609.10478v2) (Theorem 2); R. L. Frank, D. Gontier and M. Lewin, [arXiv:2002.04964v3](https://arxiv.org/abs/2002.04964v3) (Theorem 1) and [arXiv:2010.02981v2](https://arxiv.org/abs/2010.02981v2) (Theorem 1.1). Cited, not read: E. H. Lieb and W. Thirring (1976); M. I. Weinstein, Comm. Math. Phys. 87 (1983); R. de L. Kronig and W. G. Penney (1931); the claim at [doi:10.5281/zenodo.25121252](https://doi.org/10.5281/zenodo.25121252) (2026).\n\n[Guide](GUIDE.pdf) · [Research note](lieb-thirring-sum-three.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 97,
+      "chars": 288,
+      "text": "Each Lake project builds alone with the pinned Lean 4.33.1 toolchain and Mathlib revision; with Git and Elan installed, run from this directory:\n\n```sh\ncd lean/LiebThirringSum && lake exe cache get && lake build && cd ../..\ncd lean/LiebThirringPair && lake exe cache get && lake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "arXiv:2203.06051v1",
+      "target": "https://arxiv.org/abs/2203.06051v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "arXiv:2609.10478v2",
+      "target": "https://arxiv.org/abs/2609.10478v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "doi:10.5281/zenodo.25121252",
+      "target": "https://doi.org/10.5281/zenodo.25121252",
+      "kind": "doi",
+      "line": 3
+    },
+    {
+      "text": "arXiv:2203.06051v1",
+      "target": "https://arxiv.org/abs/2203.06051v1",
+      "kind": "arxiv",
+      "line": 13
+    },
+    {
+      "text": "the formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 55
+    },
+    {
+      "text": "`Bridge.lean:196`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L196",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`Bridge.lean:148`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L148",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`Young.lean:18`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/Young.lean#L18",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`Sanity.lean:59`",
+      "target": "lean/LiebThirringPair/LiebThirringPair/Sanity.lean#L59",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`Eigen.lean:29`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/Eigen.lean#L29",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`ScaledBridge.lean:226`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/ScaledBridge.lean#L226",
+      "kind": "declaration",
+      "line": 64
+    },
+    {
+      "text": "`Mixing.lean:162`",
+      "target": "lean/LiebThirringPair/LiebThirringPair/Mixing.lean#L162",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`RealReduction.lean:555`",
+      "target": "lean/LiebThirringPair/LiebThirringPair/RealReduction.lean#L555",
+      "kind": "declaration",
+      "line": 66
+    },
+    {
+      "text": "`StampacchiaSplit.lean:174`",
+      "target": "lean/LiebThirringPair/LiebThirringPair/StampacchiaSplit.lean#L174",
+      "kind": "declaration",
+      "line": 67
+    },
+    {
+      "text": "`KatoReal.lean:120`",
+      "target": "lean/LiebThirringPair/LiebThirringPair/KatoReal.lean#L120",
+      "kind": "declaration",
+      "line": 68
+    },
+    {
+      "text": "`KatoChain.lean:2315`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/KatoChain.lean#L2315",
+      "kind": "declaration",
+      "line": 69
+    },
+    {
+      "text": "`HarmonicComparison.lean:59`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/HarmonicComparison.lean#L59",
+      "kind": "declaration",
+      "line": 70
+    },
+    {
+      "text": "`WeinsteinDual.lean:36`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/WeinsteinDual.lean#L36",
+      "kind": "declaration",
+      "line": 71
+    },
+    {
+      "text": "`SemiclassicalLift.lean:24`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/SemiclassicalLift.lean#L24",
+      "kind": "declaration",
+      "line": 72
+    },
+    {
+      "text": "`PairRotation.lean:39`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L39",
+      "kind": "declaration",
+      "line": 73
+    },
+    {
+      "text": "`PairRotation.lean:123`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L123",
+      "kind": "declaration",
+      "line": 74
+    },
+    {
+      "text": "`PairRotation.lean:135`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L135",
+      "kind": "declaration",
+      "line": 75
+    },
+    {
+      "text": "`ExchangeProd.lean:23`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L23",
+      "kind": "declaration",
+      "line": 76
+    },
+    {
+      "text": "`ExchangeProd.lean:33`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L33",
+      "kind": "declaration",
+      "line": 77
+    },
+    {
+      "text": "`ExchangeProd.lean:78`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L78",
+      "kind": "declaration",
+      "line": 78
+    },
+    {
+      "text": "`ExchangeProd.lean:94`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L94",
+      "kind": "declaration",
+      "line": 79
+    },
+    {
+      "text": "`ThreeLumps.lean:28`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L28",
+      "kind": "declaration",
+      "line": 80
+    },
+    {
+      "text": "`ThreeLumps.lean:39`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L39",
+      "kind": "declaration",
+      "line": 81
+    },
+    {
+      "text": "`ThreeLumps.lean:48`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L48",
+      "kind": "declaration",
+      "line": 82
+    },
+    {
+      "text": "`ThreeLumps.lean:60`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L60",
+      "kind": "declaration",
+      "line": 83
+    },
+    {
+      "text": "`DeltaCombBand.lean:84`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L84",
+      "kind": "declaration",
+      "line": 84
+    },
+    {
+      "text": "`DeltaCombBand.lean:91`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L91",
+      "kind": "declaration",
+      "line": 85
+    },
+    {
+      "text": "`DeltaCombBand.lean:110`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L110",
+      "kind": "declaration",
+      "line": 85
+    },
+    {
+      "text": "`DeltaCombBand.lean:154`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L154",
+      "kind": "declaration",
+      "line": 86
+    },
+    {
+      "text": "`DeltaCombBand.lean:178`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L178",
+      "kind": "declaration",
+      "line": 87
+    },
+    {
+      "text": "`Statement.lean:87`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/Statement.lean#L87",
+      "kind": "declaration",
+      "line": 88
+    },
+    {
+      "text": "`Kinetic.lean:47`",
+      "target": "lean/LiebThirringSum/LiebThirringSum/Kinetic.lean#L47",
+      "kind": "declaration",
+      "line": 89
+    },
+    {
+      "text": "arXiv:2203.06051v1",
+      "target": "https://arxiv.org/abs/2203.06051v1",
+      "kind": "arxiv",
+      "line": 93
+    },
+    {
+      "text": "arXiv:2609.10478v2",
+      "target": "https://arxiv.org/abs/2609.10478v2",
+      "kind": "arxiv",
+      "line": 93
+    },
+    {
+      "text": "arXiv:2002.04964v3",
+      "target": "https://arxiv.org/abs/2002.04964v3",
+      "kind": "arxiv",
+      "line": 93
+    },
+    {
+      "text": "arXiv:2010.02981v2",
+      "target": "https://arxiv.org/abs/2010.02981v2",
+      "kind": "arxiv",
+      "line": 93
+    },
+    {
+      "text": "doi:10.5281/zenodo.25121252",
+      "target": "https://doi.org/10.5281/zenodo.25121252",
+      "kind": "doi",
+      "line": 93
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 95
+    },
+    {
+      "text": "Research note",
+      "target": "lieb-thirring-sum-three.pdf",
+      "kind": "pdf",
+      "line": 95
+    },
+    {
+      "text": "Lean projects",
+      "target": "lean/",
+      "kind": "url",
+      "line": 95
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 95
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "`Bridge.lean:196`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/Bridge.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Bridge.lean",
+      "line": 196,
+      "symbol": "LiebThirringSum.statement_of_kinetic",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Bridge.lean:148`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/Bridge.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Bridge.lean",
+      "line": 148,
+      "symbol": "LiebThirringSum.finite_sum_bound",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Young.lean:18`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/Young.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Young.lean",
+      "line": 18,
+      "symbol": "LiebThirringSum.young_pointwise",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Sanity.lean:59`",
+      "path": "lean/LiebThirringPair/LiebThirringPair/Sanity.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/Sanity.lean",
+      "line": 59,
+      "symbol": "LiebThirringPair.Kcl3_dual",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Eigen.lean:29`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/Eigen.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Eigen.lean",
+      "line": 29,
+      "symbol": "LiebThirringSum.eigen_identity",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ScaledBridge.lean:226`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/ScaledBridge.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ScaledBridge.lean",
+      "line": 226,
+      "symbol": "LiebThirringSum.spectralBound_of_kinetic",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Mixing.lean:162`",
+      "path": "lean/LiebThirringPair/LiebThirringPair/Mixing.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/Mixing.lean",
+      "line": 162,
+      "symbol": "LiebThirringPair.mix_invariance",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RealReduction.lean:555`",
+      "path": "lean/LiebThirringPair/LiebThirringPair/RealReduction.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/RealReduction.lean",
+      "line": 555,
+      "symbol": "LiebThirringPair.kineticInequality_iff_real",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`StampacchiaSplit.lean:174`",
+      "path": "lean/LiebThirringPair/LiebThirringPair/StampacchiaSplit.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/StampacchiaSplit.lean",
+      "line": 174,
+      "symbol": "LiebThirringPair.kinetic_eq_posPart_add_negPart",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`KatoReal.lean:120`",
+      "path": "lean/LiebThirringPair/LiebThirringPair/KatoReal.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/KatoReal.lean",
+      "line": 120,
+      "symbol": "LiebThirringPair.kineticInequality_one_iff_nonneg",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`KatoChain.lean:2315`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/KatoChain.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/KatoChain.lean",
+      "line": 2315,
+      "symbol": "LiebThirringSum.statement_of_kineticInequalityOneNonneg",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`HarmonicComparison.lean:59`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/HarmonicComparison.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/HarmonicComparison.lean",
+      "line": 59,
+      "symbol": "LiebThirringSum.harmonic_sum_lt",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`WeinsteinDual.lean:36`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/WeinsteinDual.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/WeinsteinDual.lean",
+      "line": 36,
+      "symbol": "LiebThirringSum.legendre_two_two",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`SemiclassicalLift.lean:24`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/SemiclassicalLift.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/SemiclassicalLift.lean",
+      "line": 24,
+      "symbol": "LiebThirringSum.Lcl_mul",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PairRotation.lean:39`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+      "line": 39,
+      "symbol": "LiebThirringSum.pair_of_single",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PairRotation.lean:123`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+      "line": 123,
+      "symbol": "LiebThirringSum.dimer_defect",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PairRotation.lean:135`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+      "line": 135,
+      "symbol": "LiebThirringSum.homogenized_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ExchangeProd.lean:23`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+      "line": 23,
+      "symbol": "LiebThirringSum.exchange_identity",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ExchangeProd.lean:33`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+      "line": 33,
+      "symbol": "LiebThirringSum.holder_five_thirds",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ExchangeProd.lean:78`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+      "line": 78,
+      "symbol": "LiebThirringSum.prod_of_band",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ExchangeProd.lean:94`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+      "line": 94,
+      "symbol": "LiebThirringSum.Kcl3_lt_pi_sq",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ThreeLumps.lean:28`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+      "line": 28,
+      "symbol": "LiebThirringSum.rotation_quartic",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ThreeLumps.lean:39`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+      "line": 39,
+      "symbol": "LiebThirringSum.triad_frame",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ThreeLumps.lean:48`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+      "line": 48,
+      "symbol": "LiebThirringSum.triad_rotation",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ThreeLumps.lean:60`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+      "line": 60,
+      "symbol": "LiebThirringSum.lump_exchange_zero",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`DeltaCombBand.lean:84`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "line": 84,
+      "symbol": "LiebThirringSum.four_lt_of_edge_top",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`DeltaCombBand.lean:91`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "line": 91,
+      "symbol": "LiebThirringSum.no_edge_below_pi",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`DeltaCombBand.lean:110`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "line": 110,
+      "symbol": "LiebThirringSum.edge_at_pi",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`DeltaCombBand.lean:154`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "line": 154,
+      "symbol": "LiebThirringSum.one_band_window_empty",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`DeltaCombBand.lean:178`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "line": 178,
+      "symbol": "LiebThirringSum.first_order_window_empty",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Statement.lean:87`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/Statement.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Statement.lean",
+      "line": 87,
+      "symbol": "LiebThirringSum.Statement",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Kinetic.lean:47`",
+      "path": "lean/LiebThirringSum/LiebThirringSum/Kinetic.lean",
+      "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Kinetic.lean",
+      "line": 47,
+      "symbol": "LiebThirringSum.KineticInequality",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 4,
+      "url": 5
+    },
+    "dois": [
+      {
+        "value": "10.5281/zenodo.25121252](https://doi.org/10.5281/zenodo.25121252)",
+        "line": 3
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "2203.06051v1",
+        "base": "2203.06051",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2609.10478v2",
+        "base": "2609.10478",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "2002.04964v3",
+        "base": "2002.04964",
+        "version": "v3",
+        "line": 93
+      },
+      {
+        "value": "2010.02981v2",
+        "base": "2010.02981",
+        "version": "v2",
+        "line": 93
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2203.06051v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2609.10478v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://doi.org/10.5281/zenodo.25121252",
+        "kind": "doi",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2002.04964v3",
+        "kind": "arxiv",
+        "line": 93
+      },
+      {
+        "value": "https://arxiv.org/abs/2010.02981v2",
+        "kind": "arxiv",
+        "line": 93
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "L. Read",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2609.10478v2"
+    },
+    {
+      "text": "L. Schimmer",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Lieb and Thirring",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "M. R. Schulz",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2609.10478v2"
+    },
+    {
+      "text": "Section 4.1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Theorem 2",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2609.10478v2"
+    },
+    {
+      "text": "A. Laptev",
+      "kind": "author",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "E. H. Lieb",
+      "kind": "author",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "L. Schimmer",
+      "kind": "author",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "T. Weidl",
+      "kind": "author",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "W. Thirring",
+      "kind": "author",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Lemma 6",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Proposition 10",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Proposition 12(ii)",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Proposition 13",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Proposition 9",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Section 2",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Theorem 1",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Theorem 4",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Theorem 5",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Theorem 7",
+      "kind": "reference",
+      "line": 13,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "D. Gontier",
+      "kind": "author",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "E. H. Lieb",
+      "kind": "author",
+      "line": 93,
+      "link": "https://doi.org/10.5281/zenodo.25121252"
+    },
+    {
+      "text": "L. Kronig",
+      "kind": "author",
+      "line": 93,
+      "link": "https://doi.org/10.5281/zenodo.25121252"
+    },
+    {
+      "text": "L. Read",
+      "kind": "author",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "L. Schimmer",
+      "kind": "author",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "M. I. Weinstein",
+      "kind": "author",
+      "line": 93,
+      "link": "https://doi.org/10.5281/zenodo.25121252"
+    },
+    {
+      "text": "M. Lewin",
+      "kind": "author",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "M. R. Schulz",
+      "kind": "author",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "R. L. Frank",
+      "kind": "author",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "W. G. Penney",
+      "kind": "author",
+      "line": 93,
+      "link": "https://doi.org/10.5281/zenodo.25121252"
+    },
+    {
+      "text": "W. Thirring",
+      "kind": "author",
+      "line": 93,
+      "link": "https://doi.org/10.5281/zenodo.25121252"
+    },
+    {
+      "text": "Proposition 15",
+      "kind": "reference",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Theorem 1",
+      "kind": "reference",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Theorem 1.1",
+      "kind": "reference",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    },
+    {
+      "text": "Theorem 2",
+      "kind": "reference",
+      "line": 93,
+      "link": "https://arxiv.org/abs/2203.06051v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "The conjecture there is the bound $`\\sum_j\\lvert\\lambda_j(-\\Delta-V)\\rvert\\le L\\int_{\\mathbb R^3}V^{5/2}`$ for every $`V\\ge0`$ in $`L^{5/2}(\\mathbb R^3)`$, with $`L=L^{\\mathrm{cl}}_{1,3}=1/(15\\pi^2)`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "An unrefereed claim ([doi:10.5281/zenodo.25121252](https://doi.org/10.5281/zenodo.25121252), 2026) states $`L_{1,3}/L<1.13`$; no counterexample is known.",
+      "line": 3,
+      "triggers": [
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "Outside Lean, argued in the note: the oscillator comparison behind Proposition 8 ($`-\\Delta-(\\mu-\\lvert x\\rvert^2)_+\\le-\\Delta+\\lvert x\\rvert^2-\\mu`$, min-max and $`L\\int(\\mu-\\lvert x\\rvert^2)_+^{5/2}=\\mu^4/192`$); the Townes profile, its identities and its decay behind Proposition 12(i); the homogenised limit and the one-band trace of the separable periodic potential behind Proposition 12(ii); the transfer of a two-dimensional operator-valued constant to $`d=3`$ by the lifting of A. Laptev and T. Weidl (Acta Math. 184 (2000)); the average over rotations giving $`3/(N+2)`$; the readings of Proposition 13 for a pair (von Weizsäcker and exchange parts) and for the product of three band projections; the three-lump pair behind Proposition 14 (the $`H^1`$ membership of the translates); the identification of the band edges of the delta comb with $`\\Delta=\\pm1`$ (Floquet theory) and the linear-order edges behind Proposition 15.",
+      "line": 93,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Cited: L. Schimmer, [arXiv:2203.06051v1](https://arxiv.org/abs/2203.06051v1) (Sections 2 and 4.1); L. Read and M. R. Schulz, [arXiv:2609.10478v2](https://arxiv.org/abs/2609.10478v2) (Theorem 2); R. L. Frank, D. Gontier and M. Lewin, [arXiv:2002.04964v3](https://arxiv.org/abs/2002.04964v3) (Theorem 1) and [arXiv:2010.02981v2](https://arxiv.org/abs/2010.02981v2) (Theorem 1.1).",
+      "line": 93,
+      "triggers": [
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: E. H. Lieb and W. Thirring (1976); M. I. Weinstein, Comm.",
+      "line": 93,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean, argued in the note: the oscillator comparison behind Proposition 8 ($`-\\Delta-(\\mu-\\lvert x\\rvert^2)_+\\le-\\Delta+\\lvert x\\rvert^2-\\mu`$, min-max and $`L\\int(\\mu-\\lvert x\\rvert^2)_+^{5/2}=\\mu^4/192`$); the Townes profile, its identities and its decay behind Proposition 12(i); the homogenised limit and the one-band trace of the separable periodic potential behind Proposition 12(ii); the transfer of a two-dimensional operator-valued constant to $`d=3`$ by the lifting of A. Laptev and T. Weidl (Acta Math. 184 (2000)); the average over rotations giving $`3/(N+2)`$; the readings of Proposition 13 for a pair (von Weizsäcker and exchange parts) and for the product of three band projections; the three-lump pair behind Proposition 14 (the $`H^1`$ membership of the translates); the identification of the band edges of the delta comb with $`\\Delta=\\pm1`$ (Floquet theory) and the linear-order edges behind Proposition 15.",
+      "line": 93
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/lieb-thirring-sum-three/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/lakefile.toml",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      },
+      {
+        "path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/lakefile.toml",
+        "format": "toml",
+        "package": "LiebThirringPair",
+        "default_targets": [
+          "LiebThirringPair"
+        ],
+        "lean_libs": [
+          "LiebThirringPair"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      },
+      {
+        "path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/lakefile.toml",
+        "format": "toml",
+        "package": "LiebThirringSum",
+        "default_targets": [
+          "LiebThirringSum"
+        ],
+        "lean_libs": [
+          "LiebThirringSum"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "LiebThirringPair",
+      "LiebThirringSum"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 29,
+    "lean_lines": 6798,
+    "lean_bytes": 345676,
+    "statement_files": 24,
+    "statement_file_paths": [
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/ChainRule.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/Hypersimplex.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/KatoReal.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/Mixing.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/MollifierDeriv.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/MollifierL2.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/RealReduction.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/Reality.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/Sanity.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/Stampacchia.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/StampacchiaSplit.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Bridge.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Eigen.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/HarmonicComparison.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/KatoChain.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Sanity.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ScaledBridge.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/SemiclassicalLift.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/WeinsteinDual.lean",
+      "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Young.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources",
+      "contribution"
+    ],
+    "text_chars": 19811,
+    "link_count": 5,
+    "links": [
+      "https://arxiv.org/abs/2203.06051v1",
+      "https://arxiv.org/abs/2609.10478v2",
+      "https://arxiv.org/abs/2002.04964v3",
+      "https://arxiv.org/abs/2010.02981v2",
+      "https://doi.org/10.5281/zenodo.25121252"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.statement_of_kinetic",
+        "description": "The bridge: the kinetic energy inequality for every N (the dual form of the conjecture) implies the spectral form Statement.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L196",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Bridge.lean",
+        "line": 196,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.finite_sum_bound",
+        "description": "Finite parts, with the Legendre step and the kinetic energy inequality: for a finite set s of negative reals and, for each E ∈ s, a number n_E at most the dimension of the eigenspace of E, Σ_{E ∈ s} n_E |E| ≤ L^cl_{1,3} ∫ V^{5/2}. The eigenfunctions themselves form the orthonormal family (orthonormal bases inside each eigenspace, orthogonal across eigenspaces).",
+        "path": "lean/LiebThirringSum/LiebThirringSum/Bridge.lean#L148",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Bridge.lean",
+        "line": 148,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.young_pointwise",
+        "description": "The Legendre step: a ρ - K₃^cl ρ^{5/3} ≤ L^cl_{1,3} a^{5/2} for a, ρ ≥ 0.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/Young.lean#L18",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Young.lean",
+        "line": 18,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringPair.Kcl3_dual",
+        "description": "The duality relation ((1 + d/2) L)^{1 + 2/d} ((1 + 2/d) K)^{1 + d/2} = 1 at d = 3 between L = 1/(15 π²) and K = K₃^cl.",
+        "path": "lean/LiebThirringPair/LiebThirringPair/Sanity.lean#L59",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/Sanity.lean",
+        "line": 59,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.eigen_identity",
+        "description": "The energy identity of a weak eigenfunction: testing the equation with φ = u gives Σ_i ∫ |G_i|² - ∫ V |u|² = E ∫ |u|².",
+        "path": "lean/LiebThirringSum/LiebThirringSum/Eigen.lean#L29",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Eigen.lean",
+        "line": 29,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.spectralBound_of_kinetic",
+        "description": "The bracket transfer: for every c > 0, the kinetic energy inequality with constant c^{-2/3} K₃^cl for every N gives the spectral inequality with constant c L^cl_{1,3}.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/ScaledBridge.lean#L226",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ScaledBridge.lean",
+        "line": 226,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringPair.mix_invariance",
+        "description": "Unitary mixing: orthonormality, H¹ with the mixed gradients, density and total kinetic energy are all preserved.",
+        "path": "lean/LiebThirringPair/LiebThirringPair/Mixing.lean#L162",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/Mixing.lean",
+        "line": 162,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringPair.kineticInequality_iff_real",
+        "description": "For every N, the kinetic energy inequality is equivalent to its real form.",
+        "path": "lean/LiebThirringPair/LiebThirringPair/RealReduction.lean#L555",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/RealReduction.lean",
+        "line": 555,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringPair.kinetic_eq_posPart_add_negPart",
+        "description": "Kinetic split. For u ∈ H¹(ℝ³) with a real weak gradient G, ∫ |∇u|² = ∫ |∇u⁺|² + ∫ |∇u⁻|², where ∇u⁺ = 1_{Re u > 0} · Re G and ∇u⁻ = -1_{Re u < 0} · Re G are the gradients of isH1_posPart and isH1_negPart.",
+        "path": "lean/LiebThirringPair/LiebThirringPair/StampacchiaSplit.lean#L174",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/StampacchiaSplit.lean",
+        "line": 174,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringPair.kineticInequality_one_iff_nonneg",
+        "description": "The case N = 1 on nonnegative functions. The kinetic energy inequality for one normalised function is equivalent to its restriction to nonnegative real functions with real gradients (real reduction, then |Re u| by Kato's identity).",
+        "path": "lean/LiebThirringPair/LiebThirringPair/KatoReal.lean#L120",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringPair/LiebThirringPair/KatoReal.lean",
+        "line": 120,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.statement_of_kineticInequalityOneNonneg",
+        "description": "Kato feeds the bridge: the case N = 1 for nonnegative real functions with real gradients and the kinetic energy inequality for every N ≥ 2 give the spectral form Statement.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/KatoChain.lean#L2315",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/KatoChain.lean",
+        "line": 2315,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.harmonic_sum_lt",
+        "description": "The harmonic comparison never reaches the semiclassical term at γ = 1, d = 3.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/HarmonicComparison.lean#L59",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/HarmonicComparison.lean",
+        "line": 59,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.legendre_two_two",
+        "description": "The Legendre duality of the pair (2, 2): the kinetic bound J ∫ ρ² ≤ T is equivalent to the spectral bound ∫ V ρ - T ≤ ∫ V² / (4J) for every V ≥ 0 in L².",
+        "path": "lean/LiebThirringSum/LiebThirringSum/WeinsteinDual.lean#L36",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/WeinsteinDual.lean",
+        "line": 36,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.Lcl_mul",
+        "description": "The lifting law of the semiclassical constants.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/SemiclassicalLift.lean#L24",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/SemiclassicalLift.lean",
+        "line": 24,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.pair_of_single",
+        "description": "The conditional pair law: a constant J for one normalised function gives (3/4) J for every orthonormal pair.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L39",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+        "line": 39,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.dimer_defect",
+        "description": "The frozen Townes dimer: the exact defect of the pair (Q₁ ± Q₂)/√(2N(1 ± s)) against J* = N/2, with ‖∇Q‖² = N, ∫ Q⁴ = 2N, ⟨∇Q₁, ∇Q₂⟩ = -sN + M.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L123",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+        "line": 123,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.homogenized_le",
+        "description": "The cell average of the separable Kronig–Penney potential dominates the homogenised value: (3p)^{5/2} ≤ Σ_m C(3,m) p^m (1-p)^{3-m} m^{5/2} for 0 ≤ p ≤ 1 (Jensen).",
+        "path": "lean/LiebThirringSum/LiebThirringSum/PairRotation.lean#L135",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/PairRotation.lean",
+        "line": 135,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.exchange_identity",
+        "description": "The exchange identity (Lagrange's identity for a pair).",
+        "path": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L23",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+        "line": 23,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.holder_five_thirds",
+        "description": "Hölder with exponents 3/2 and 3 on ρ^{2/3} · ρ.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L33",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+        "line": 33,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.prod_of_band",
+        "description": "The product inequality from a one-dimensional law: K₁ ∫ ρ³ ≤ T and K ≤ 3 K₁ give K (∫ ρ^{5/3})³ ≤ 3 T (∫ ρ)².",
+        "path": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L78",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+        "line": 78,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.Kcl3_lt_pi_sq",
+        "description": "The free endpoint: Kcl3 < π².",
+        "path": "lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean#L94",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ExchangeProd.lean",
+        "line": 94,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.rotation_quartic",
+        "description": "The quartic sum of a rotated pair.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L28",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+        "line": 28,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.triad_frame",
+        "description": "The three directions with weights 2/3 form a tight frame.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L39",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+        "line": 39,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.triad_rotation",
+        "description": "Every rotation recovers exactly three quarters of the quartic mass of the triad.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L48",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+        "line": 48,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.lump_exchange_zero",
+        "description": "Lumps carry no exchange current: at a point where only the lump k is nonzero, u₁ ∇u₂ - u₂ ∇u₁ = 0.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean#L60",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/ThreeLumps.lean",
+        "line": 60,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.four_lt_of_edge_top",
+        "description": "A negative upper edge of the lowest band forces α > 4.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L84",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+        "line": 84,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.no_edge_below_pi",
+        "description": "For α > 4, the second band has no lower edge below π².",
+        "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L91",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+        "line": 91,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.edge_at_pi",
+        "description": "The band-edge equation holds at π².",
+        "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L110",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+        "line": 110,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.one_band_window_empty",
+        "description": "The second band begins below twice the absolute value of the bottom of the first band.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L154",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+        "line": 154,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LiebThirringSum.first_order_window_empty",
+        "description": "The two conditions for a single band are incompatible to first order.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean#L178",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/DeltaCombBand.lean",
+        "line": 178,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "LiebThirringSum.Statement",
+        "description": "The Lieb–Thirring inequality for γ = 1, d = 3 with the semiclassical constant: for every V ≥ 0 in L^{5/2}(ℝ³), the sum of the negative eigenvalues of -Δ - V on L²(ℝ³), counted with multiplicity, satisfies Σ|λ_j| ≤ L^cl_{1,3} ∫_{ℝ³} V(x)^{5/2} dx.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/Statement.lean#L87",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Statement.lean",
+        "line": 87,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "LiebThirringSum.KineticInequality",
+        "description": "The kinetic energy inequality with the semiclassical constant for N orthonormal functions: for every orthonormal u₁, …, u_N ∈ H¹(ℝ³) with weak gradients G₁, …, G_N, ∑_j ∫ |∇u_j|² ≥ K₃^cl ∫ (∑_j |u_j|²)^{5/3}. The conjecture in its dual version for γ = 1, d = 3 is this inequality for every N.",
+        "path": "lean/LiebThirringSum/LiebThirringSum/Kinetic.lean#L47",
+        "repo_path": "problems/lieb-thirring-sum-three/lean/LiebThirringSum/LiebThirringSum/Kinetic.lean",
+        "line": 47,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/lieb-thirring-sum-three/lean\n(cd LiebThirringPair && lake exe cache get && lake build)\n(cd LiebThirringSum && lake exe cache get && lake build)",
+    "open_questions": [
+      "For every finite orthonormal family in $`H^1(\\mathbb R^3)`$ with density $`\\rho=\\sum_j\\lvert u_j\\rvert^2`$, does $`\\frac35(6\\pi^2)^{2/3}\\int\\rho^{5/3}\\le\\sum_j\\int\\lvert\\nabla u_j\\rvert^2`$ hold?"
+    ],
+    "open_sources": [
+      "problems/lieb-thirring-sum-three/GUIDE.pdf#page=5"
+    ],
+    "question_source": "problems/lieb-thirring-sum-three/README.md",
+    "idea_source": "problems/lieb-thirring-sum-three/README.md#how-the-proof-works",
+    "contribution_present": true,
+    "evidence_authors": [
+      {
+        "author": "E. H. Lieb",
+        "label": "Optimal constants · Schimmer, §4.1",
+        "url": "https://arxiv.org/abs/2203.06051v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "first_added_date": "2026-12-23",
+    "first_added_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "last_touched_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "last_touched_date": "2026-12-23",
+    "last_touched_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+        "date": "2026-12-23",
+        "subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects"
+      }
+    ],
+    "present_at": {
+      "b520eda": false,
+      "e18ec6c": false,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-23",
+      "label": "23 December 2026",
+      "count": 18
+    },
+    "release_consistency": true,
+    "last_add_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

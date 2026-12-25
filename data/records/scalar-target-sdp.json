@@ -1,0 +1,377 @@
+{
+  "id": "scalar-target-sdp",
+  "title": "A scalar target and the S-procedure",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "Every optimizer of the Foucart–Liao SDP selects a value below the scalar Chebyshev center $`1/2`$ in a real planar example. The worst-case error exceeds the optimal radius $`9/2`$, and the SDP value strictly exceeds its square.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/scalar-target-sdp/",
+  "paths": {
+    "readme": "problems/scalar-target-sdp/README.md",
+    "research_pdf": "problems/scalar-target-sdp/scalar-target-sdp.pdf",
+    "guide_pdf": "problems/scalar-target-sdp/GUIDE.pdf",
+    "lean_dir": "problems/scalar-target-sdp/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/scalar-target-sdp/README.md",
+      "exists": true,
+      "bytes": 3141,
+      "sha256": "6b65c5298aa1b4cb2454a4ff6897e8834fa850e178eb3cae653a5a6b45e5ee13",
+      "git_blob_sha": "90c4c3d7df751e12192228afbb220d11501c6f2e"
+    },
+    "research_pdf": {
+      "path": "problems/scalar-target-sdp/scalar-target-sdp.pdf",
+      "exists": true,
+      "bytes": 218346,
+      "sha256": "ba22cbe379dd9f53468431870fe2fa34e71918aa0952d8bbd7ad57a964dbacfa",
+      "git_blob_sha": "4a6ccc61c5eb5a80995087ef722a81b9e18f1ab4"
+    },
+    "guide_pdf": {
+      "path": "problems/scalar-target-sdp/GUIDE.pdf",
+      "exists": true,
+      "bytes": 105918,
+      "sha256": "26eff527d729d9aaa1ca89220bd3da8b125ee596c066274c9f1b97bf77fd5502",
+      "git_blob_sha": "fa35e5a9a7cfd2b3c8c288ecd30a1d03b1b0fccf"
+    },
+    "lean_dir": {
+      "path": "problems/scalar-target-sdp/lean",
+      "exists": true,
+      "entries": 5
+    }
+  },
+  "readme_text": "# A scalar target and the S-procedure\n\nFoucart and Liao ask how to find the Chebyshev center for a nonidentity quantity of interest and suggest evaluating that quantity at the regularizer selected by their semidefinite program. This example refutes the proposed rule over the reals.\n\nTake the unit disk in $`\\mathbb R^2`$, observe the first coordinate with datum $`1`$ and tolerance $`1`$, and recover the scalar $`Q(x,z)=3x+4z`$. The feasible set is the right half disk. Its target image is $`[-4,5]`$, with unique center $`1/2`$ and minimax radius $`9/2`$.\n\nThe SDP attains its optimum. Every optimizing triple $`(c,d,t)`$ has $`5/6\\lt u\\lt 1`$ for $`u=c/(c+d)`$. Its estimate is $`3(1-u)\\lt 1/2`$, so its worst-case absolute error exceeds $`9/2`$. This quantifier covers all possible choices among SDP optimizers.\n\n## Where the SDP and the minimax estimate diverge\n\nThe constraints are $`x^2+z^2\\le 1`$ and $`|x-1|\\le1`$. The point $`(1/2,0)`$ satisfies both strictly, and the observation has an orthonormal row. On this fiber the target has minimum $`-4`$ at $`(0,-1)`$ and maximum $`5`$ at $`(3/5,4/5)`$. The upper bound follows from Cauchy–Schwarz. Convexity fills the interval between the endpoints. Any scalar estimate must cover both endpoints, which determines the center and radius directly.\n\nWrite $`s=c+d`$. Conjugating the first matrix block of the SDP reduces its positivity to $`9/s+16/c\\le1`$. Completing a square in the second block gives $`t\\ge d^2/s`$. At a fixed normalized weight $`u=c/s`$, both constraints are tight at the least objective. All choices $`0\\lt u\\le1`$ are realized, so the original optimum reduces to minimizing\n\n```math\nF(u)=(9+16/u)(u^2-u+1)=9u^2+7u-7+16/u.\n```\n\nThis continuous function diverges at zero. Comparing its values with $`F(17/20)`$ rules out $`u\\le5/6`$ and $`u=1`$. For the remaining values the weighted least-squares minimizer is $`(1-u,0)`$. At its target estimate, the right endpoint $`5`$ determines the worst-case error. The SDP value exceeds the squared error by exactly $`(1-u)(5u+16)/u\\gt 0`$.\n\n## What the counterexample settles\n\nThe feasible triple $`(25,5,5/6)`$ gives an estimate of exactly $`1/2`$, so the family of regularizers contains the minimax estimator. The obstruction concerns the choice of weights by the SDP objective. Lean checks the original blocks, the interval image, existence and location of every optimizer, the error identity and the feasible triple attaining the center. The wider question of computing centers for arbitrary nonidentity targets goes beyond this planar scalar instance. [Foucart and Liao, §5, Question 3](https://doi.org/10.1007/978-3-031-66497-7_1)\n\n[Guide](GUIDE.pdf) · [Research note](scalar-target-sdp.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Strict displacement from the center at every SDP optimum](lean/SDPCenter.lean#L490).\n\nThe default build target is `SDPCenter`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3135,
+  "readme_lines": 36,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A scalar target and the S-procedure",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Where the SDP and the minimax estimate diverge",
+      "line": 9
+    },
+    {
+      "level": 2,
+      "text": "What the counterexample settles",
+      "line": 21
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 27
+    }
+  ],
+  "sections": {
+    "A scalar target and the S-procedure": {
+      "level": 1,
+      "line": 1,
+      "chars": 3095,
+      "text": "Foucart and Liao ask how to find the Chebyshev center for a nonidentity quantity of interest and suggest evaluating that quantity at the regularizer selected by their semidefinite program. This example refutes the proposed rule over the reals.\n\nTake the unit disk in $`\\mathbb R^2`$, observe the first coordinate with datum $`1`$ and tolerance $`1`$, and recover the scalar $`Q(x,z)=3x+4z`$. The feasible set is the right half disk. Its target image is $`[-4,5]`$, with unique center $`1/2`$ and minimax radius $`9/2`$.\n\nThe SDP attains its optimum. Every optimizing triple $`(c,d,t)`$ has $`5/6\\lt u\\lt 1`$ for $`u=c/(c+d)`$. Its estimate is $`3(1-u)\\lt 1/2`$, so its worst-case absolute error exceeds $`9/2`$. This quantifier covers all possible choices among SDP optimizers.\n\n## Where the SDP and the minimax estimate diverge\n\nThe constraints are $`x^2+z^2\\le 1`$ and $`|x-1|\\le1`$. The point $`(1/2,0)`$ satisfies both strictly, and the observation has an orthonormal row. On this fiber the target has minimum $`-4`$ at $`(0,-1)`$ and maximum $`5`$ at $`(3/5,4/5)`$. The upper bound follows from Cauchy–Schwarz. Convexity fills the interval between the endpoints. Any scalar estimate must cover both endpoints, which determines the center and radius directly.\n\nWrite $`s=c+d`$. Conjugating the first matrix block of the SDP reduces its positivity to $`9/s+16/c\\le1`$. Completing a square in the second block gives $`t\\ge d^2/s`$. At a fixed normalized weight $`u=c/s`$, both constraints are tight at the least objective. All choices $`0\\lt u\\le1`$ are realized, so the original optimum reduces to minimizing\n\n```math\nF(u)=(9+16/u)(u^2-u+1)=9u^2+7u-7+16/u.\n```\n\nThis continuous function diverges at zero. Comparing its values with $`F(17/20)`$ rules out $`u\\le5/6`$ and $`u=1`$. For the remaining values the weighted least-squares minimizer is $`(1-u,0)`$. At its target estimate, the right endpoint $`5`$ determines the worst-case error. The SDP value exceeds the squared error by exactly $`(1-u)(5u+16)/u\\gt 0`$.\n\n## What the counterexample settles\n\nThe feasible triple $`(25,5,5/6)`$ gives an estimate of exactly $`1/2`$, so the family of regularizers contains the minimax estimator. The obstruction concerns the choice of weights by the SDP objective. Lean checks the original blocks, the interval image, existence and location of every optimizer, the error identity and the feasible triple attaining the center. The wider question of computing centers for arbitrary nonidentity targets goes beyond this planar scalar instance. [Foucart and Liao, §5, Question 3](https://doi.org/10.1007/978-3-031-66497-7_1)\n\n[Guide](GUIDE.pdf) · [Research note](scalar-target-sdp.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Strict displacement from the center at every SDP optimum](lean/SDPCenter.lean#L490).\n\nThe default build target is `SDPCenter`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Where the SDP and the minimax estimate diverge": {
+      "level": 2,
+      "line": 9,
+      "chars": 1187,
+      "text": "The constraints are $`x^2+z^2\\le 1`$ and $`|x-1|\\le1`$. The point $`(1/2,0)`$ satisfies both strictly, and the observation has an orthonormal row. On this fiber the target has minimum $`-4`$ at $`(0,-1)`$ and maximum $`5`$ at $`(3/5,4/5)`$. The upper bound follows from Cauchy–Schwarz. Convexity fills the interval between the endpoints. Any scalar estimate must cover both endpoints, which determines the center and radius directly.\n\nWrite $`s=c+d`$. Conjugating the first matrix block of the SDP reduces its positivity to $`9/s+16/c\\le1`$. Completing a square in the second block gives $`t\\ge d^2/s`$. At a fixed normalized weight $`u=c/s`$, both constraints are tight at the least objective. All choices $`0\\lt u\\le1`$ are realized, so the original optimum reduces to minimizing\n\n```math\nF(u)=(9+16/u)(u^2-u+1)=9u^2+7u-7+16/u.\n```\n\nThis continuous function diverges at zero. Comparing its values with $`F(17/20)`$ rules out $`u\\le5/6`$ and $`u=1`$. For the remaining values the weighted least-squares minimizer is $`(1-u,0)`$. At its target estimate, the right endpoint $`5`$ determines the worst-case error. The SDP value exceeds the squared error by exactly $`(1-u)(5u+16)/u\\gt 0`$."
+    },
+    "What the counterexample settles": {
+      "level": 2,
+      "line": 21,
+      "chars": 684,
+      "text": "The feasible triple $`(25,5,5/6)`$ gives an estimate of exactly $`1/2`$, so the family of regularizers contains the minimax estimator. The obstruction concerns the choice of weights by the SDP objective. Lean checks the original blocks, the interval image, existence and location of every optimizer, the error identity and the feasible triple attaining the center. The wider question of computing centers for arbitrary nonidentity targets goes beyond this planar scalar instance. [Foucart and Liao, §5, Question 3](https://doi.org/10.1007/978-3-031-66497-7_1)\n\n[Guide](GUIDE.pdf) · [Research note](scalar-target-sdp.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 27,
+      "chars": 334,
+      "text": "[Strict displacement from the center at every SDP optimum](lean/SDPCenter.lean#L490).\n\nThe default build target is `SDPCenter`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Foucart and Liao, §5, Question 3",
+      "target": "https://doi.org/10.1007/978-3-031-66497-7_1",
+      "kind": "doi",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Research note",
+      "target": "scalar-target-sdp.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Strict displacement from the center at every SDP optimum",
+      "target": "lean/SDPCenter.lean#L490",
+      "kind": "declaration",
+      "line": 29
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Strict displacement from the center at every SDP optimum",
+      "path": "lean/SDPCenter.lean",
+      "repo_path": "problems/scalar-target-sdp/lean/SDPCenter.lean",
+      "line": 490,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [
+      {
+        "value": "10.1007/978-3-031-66497-7_1",
+        "line": 23
+      }
+    ],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://doi.org/10.1007/978-3-031-66497-7_1",
+        "kind": "doi",
+        "line": 23
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Foucart and Liao",
+      "kind": "author",
+      "line": 23,
+      "link": "https://doi.org/10.1007/978-3-031-66497-7_1"
+    },
+    {
+      "text": "Question 3",
+      "kind": "reference",
+      "line": 23,
+      "link": "https://doi.org/10.1007/978-3-031-66497-7_1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Take the unit disk in $`\\mathbb R^2`$, observe the first coordinate with datum $`1`$ and tolerance $`1`$, and recover the scalar $`Q(x,z)=3x+4z`$.",
+      "line": 5,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Conjugating the first matrix block of the SDP reduces its positivity to $`9/s+16/c\\le1`$.",
+      "line": 13,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "## What the counterexample settles",
+      "line": 21,
+      "triggers": [
+        "counterexample",
+        "settles"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/scalar-target-sdp/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/scalar-target-sdp/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/scalar-target-sdp/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/scalar-target-sdp/lean/lakefile.toml",
+        "format": "toml",
+        "package": "CentersAndOptimalRecovery",
+        "default_targets": [
+          "SDPCenter"
+        ],
+        "lean_libs": [
+          "SDPCenter"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SDPCenter"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 1,
+    "lean_lines": 580,
+    "lean_bytes": 24320,
+    "statement_files": 1,
+    "statement_file_paths": [
+      "problems/scalar-target-sdp/lean/SDPCenter.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 2959,
+    "link_count": 1,
+    "links": [
+      "https://doi.org/10.1007/978-3-031-66497-7_1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SDPCenter.sdp_regularizer_below_center",
+        "description": "Every SDP optimizer produces a scalar estimate strictly below the true center.",
+        "path": "lean/SDPCenter.lean#L490",
+        "repo_path": "problems/scalar-target-sdp/lean/SDPCenter.lean",
+        "line": 490,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "What the counterexample settles",
+    "command": "cd problems/scalar-target-sdp/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/scalar-target-sdp/README.md",
+    "idea_source": "problems/scalar-target-sdp/README.md#where-the-sdp-and-the-minimax-estimate-diverge",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "C. Liao",
+        "label": "Question 3 · §5",
+        "url": "https://doi.org/10.1007/978-3-031-66497-7_1"
+      },
+      {
+        "author": "S. Foucart",
+        "label": "Question 3 · §5",
+        "url": "https://doi.org/10.1007/978-3-031-66497-7_1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "chebyshev-center-location",
+        "b": "scalar-target-sdp",
+        "other": "chebyshev-center-location",
+        "reason": "Foucart and Liao on Chebyshev centers and optimal recovery",
+        "url": "https://doi.org/10.1007/978-3-031-66497-7_1"
+      },
+      {
+        "a": "scalar-target-sdp",
+        "b": "sharp-sdp-regularizer",
+        "other": "sharp-sdp-regularizer",
+        "reason": "Foucart and Liao on Chebyshev centers and optimal recovery",
+        "url": "https://doi.org/10.1007/978-3-031-66497-7_1"
+      },
+      {
+        "a": "chebyshev-center-regularization",
+        "b": "scalar-target-sdp",
+        "other": "chebyshev-center-regularization",
+        "reason": "Foucart and Liao’s questions about Chebyshev centers in optimal recovery",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

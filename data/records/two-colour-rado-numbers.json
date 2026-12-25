@@ -1,0 +1,468 @@
+{
+  "id": "two-colour-rado-numbers",
+  "title": "Two conjectures on two-colour Rado numbers of three-term equations",
+  "field_index": 7,
+  "field": "Number theory and additive combinatorics",
+  "summary": "The two-colour Rado number of $`x+qy=q^2z`$ is $`q\\lceil q^2/2\\rceil`$ for every $`q\\ge2`$, as conjectured by Gasarch, Moriarty and Tumma: an explicit colouring works below this value, and a colour-propagation argument along residue classes forces a monochromatic solution at it. Their conjecture that $`x+ay=abz`$ has Rado number $`a^2`$ whenever $`a\\ge2b-1`$ fails for every pair $`a=mb`$ with $`m\\ge2`$ and $`b\\ge m^2+m+1`$, the smallest of the family being $`x+14y=98z`$ on $`\\{1,\\dots,196\\}`$.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/two-colour-rado-numbers/",
+  "paths": {
+    "readme": "problems/two-colour-rado-numbers/README.md",
+    "research_pdf": "problems/two-colour-rado-numbers/two-colour-rado-numbers.pdf",
+    "guide_pdf": "problems/two-colour-rado-numbers/GUIDE.pdf",
+    "lean_dir": "problems/two-colour-rado-numbers/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/two-colour-rado-numbers/README.md",
+      "exists": true,
+      "bytes": 6272,
+      "sha256": "f8b7696ede8e3a623b7e4911f3d9a2e0bd513822ebde4ae4647caffd00f31add",
+      "git_blob_sha": "96c6f79cf3e290b535c8ff5e3e7fe486a80eb1ed"
+    },
+    "research_pdf": {
+      "path": "problems/two-colour-rado-numbers/two-colour-rado-numbers.pdf",
+      "exists": true,
+      "bytes": 312214,
+      "sha256": "431bc1612763d350d9f7bcfcc76c18a2321ce9791f75c122a25b6859c621a116",
+      "git_blob_sha": "0f239cd30dc3fda35e80750e22cdb4ec26d488d0"
+    },
+    "guide_pdf": {
+      "path": "problems/two-colour-rado-numbers/GUIDE.pdf",
+      "exists": true,
+      "bytes": 98579,
+      "sha256": "76f416de6e1ae385baca4d8a4fbd31393ce03fd873c69cab99ab922cc1126d61",
+      "git_blob_sha": "514a869ee7359e653d92d52e6f19ed29d4851655"
+    },
+    "lean_dir": {
+      "path": "problems/two-colour-rado-numbers/lean",
+      "exists": true,
+      "entries": 12
+    }
+  },
+  "readme_text": "# Two conjectures on two-colour Rado numbers of three-term equations\n\nWe prove Conjecture 6.1 of Gasarch, Moriarty and Tumma and refute their Conjecture 3.7, each exactly as they posed it: the two-colour Rado number of $`x+qy=q^2z`$ is $`q\\lceil q^2/2\\rceil`$ for every $`q\\ge2`$, and the value $`a^2`$ conjectured for $`x+ay=abz`$ with $`a\\ge2b-1`$ fails for every pair $`a=mb`$ with $`m\\ge2`$ and $`b\\ge m^2+m+1`$. The smallest pair of this family is $`a=14`$, $`b=7`$: the interval $`\\{1,\\dots,196\\}`$ has a two-colouring without a solution of $`x+14y=98z`$ in one colour. [Source paper, Conjectures 3.7 and 6.1](https://arxiv.org/abs/1206.4885v1)\n\n## Result\n\nFor positive integers $`a,c`$ let $`R(x+ay=cz)`$ be the least $`N`$, if it exists, such that every colouring of $`\\{1,\\dots,N\\}`$ with two colours has a solution $`(x,y,z)`$ in one colour; $`x,y,z`$ need not be distinct.\n\n**Theorem 1.** For every $`q\\ge2`$,\n\n```math\nR(x+qy=q^2z)=\\begin{cases}q^3/2, & q \\text{ even},\\\\ (q^3+q)/2, & q \\text{ odd},\\end{cases}\n\\qquad\\text{that is}\\qquad R(x+qy=q^2z)=q\\left\\lceil q^2/2\\right\\rceil .\n```\n\nThe value is exact in both directions: every two-colouring of $`\\{1,\\dots,q\\lceil q^2/2\\rceil\\}`$ has a solution in one colour, and every shorter interval has a colouring without one. For $`q=2,3,4,5`$ the values are $`4, 15, 32, 65`$.\n\n**Theorem 2.** Let $`m\\ge2`$, $`b\\ge m^2+m+1`$ and $`a=mb`$. Then $`a\\ge2b-1`$, and $`\\{1,\\dots,a^2\\}`$ has a colouring with two colours and no solution of $`x+ay=abz`$ in one colour. In particular $`R(x+ay=abz)\\ne a^2`$.\n\nThe same paper proves $`R(x+ay=abz)\\ge a^2`$ (its Theorem 3.5) and equality for $`b=2`$ (its Theorem 3.6); Theorem 2 shows that the upper half of Conjecture 3.7 fails. At $`q=1`$ the formula of Conjecture 6.1 gives $`1`$, which is not the Rado number of $`x+y=z`$, because $`x=y=z=1`$ is not a solution; this is why $`q\\ge2`$. Pairs $`a\\ge2b-1`$ outside the family of Theorem 2 are not treated.\n\n## How the proof works\n\n- **Solutions have a fixed shape.** Every solution of $`x+ay=abz`$ has $`x=at`$ with $`t+y=bz`$. So a solution is a triple $`(t,y,z)`$ on the line $`t+y=bz`$, coloured by the colours of $`at`$, $`y`$ and $`z`$, with $`t\\le\\lfloor N/a\\rfloor`$.\n- **A colouring for the family of Theorem 2.** Put $`T=\\lfloor N/a\\rfloor`$ and $`v=\\lfloor(N+T)/b\\rfloor`$. Colour $`n`$ red if $`n<b`$, or $`n>v`$ and $`b\\nmid n`$, or $`ab\\mid n`$; otherwise blue. Then $`at`$ is red exactly when $`b\\mid t`$. If $`b\\mid t`$, a red $`y`$ must be a multiple of $`ab`$, which pushes $`z`$ into the blue range $`b<z\\le v`$. If $`b\\nmid t`$, a blue $`y`$ is at most $`v`$, so $`bz\\le v+T`$, and $`v+T<b^2`$ forces the red value $`z<b`$. At $`N=a^2`$ one has $`T=a`$, $`v=ma+m`$ and $`v+T=m^2b+mb+m`$, which is below $`b^2`$ once $`b\\ge m^2+m+1`$.\n- **A colouring below the value of Theorem 1.** When $`2\\lfloor N/q\\rfloor<q^2`$, put $`T=\\lfloor N/q\\rfloor`$, $`J=\\lfloor T/q\\rfloor`$ and colour $`n`$ blue if $`q\\mid n`$ and $`q^2\\nmid n`$, or if $`n=qj+s`$ with $`1\\le j,s\\le J`$; otherwise red. The inequality $`J+\\lfloor(T+J)/q\\rfloor<q`$ makes the two cases $`q\\mid t`$ and $`q\\nmid t`$ end in a contradiction, by the same two-case argument as for the previous colouring.\n- **Every colouring of $`\\{1,\\dots,qT\\}`$ with $`T=\\lceil q^2/2\\rceil`$ has a monochromatic solution.** Suppose not. Then in every triple $`(t,y,z)`$ with $`t\\le T`$, two equal colours force the third to differ. Call $`t`$ a change from colour $`c`$ if $`qt`$ has colour $`c`$, $`t+q\\le T`$ and $`q(t+q)`$ has the other colour. The triples $`(t,qz-t,z)`$ and $`(t+q,qz-t,z+1)`$ show that a change from $`c`$ carries colour $`c`$ from $`z`$ to $`z+1`$, so one change paints a whole run of numbers. Following these runs, the note excludes changes from both colours together, then changes from red, then changes from blue. Hence the colour of $`qt`$ depends only on $`t`$ modulo $`q`$, and in each of the two cases for the colour of $`q^2`$ a short chain of triples gives some number both colours. The small cases $`q=2,3`$, where $`\\lfloor q/2\\rfloor=1`$, are treated separately.\n\nFor $`a=14`$, $`b=7`$ the colouring of Theorem 2 has $`T=14`$, $`v=30`$ and $`v+T=44<49`$: the numbers $`7,\\dots,30`$ and the multiples of $`7`$ above $`30`$ other than $`98`$ and $`196`$ are blue, and all other numbers in $`\\{1,\\dots,196\\}`$ are red. For instance $`98+14\\cdot98=98\\cdot15`$ has $`98`$ red and $`15`$ blue, and $`14+14\\cdot13=98\\cdot2`$ has $`14`$, $`13`$ blue and $`2`$ red.\n\n## Formal verification\n\nLean defines the Rado number literally, as the least $`N`$ such that every two-colouring of the natural numbers has a solution with $`1\\le x,y,z\\le N`$ in one colour, and proves both theorems in that form: the value of Theorem 1 for every $`q\\ge2`$, with existence and minimality, and for every pair of Theorem 2 the inequality $`a\\ge2b-1`$, the colouring of $`\\{1,\\dots,a^2\\}`$ and $`R\\ne a^2`$. It also proves the three lemmas behind them, the arithmetic inequality of the lower bound, the parameter identities and each paragraph of the upper-bound argument, the shape of the solutions, the pair $`(14,7)`$, the values $`4`$ and $`15`$ for $`q=2,3`$, and that $`1`$ is not the Rado number of $`x+y=z`$. The statements about the literature, namely the wording of the two conjectures, Theorems 3.5 and 3.6 of the source and the upper bound $`a^3-a^2`$ of Banerjee for $`x+ay=a^2z`$, are cited and lie outside Lean.\n\n[Rado number of x + qy = q²z for every q ≥ 2](lean/TwoColourRado/Main.lean#L70 \"TwoColourRado.main_square\") · [The family against the value a²](lean/TwoColourRado/Product.lean#L88 \"TwoColourRado.main_product\") · [Every colouring of 1, …, qT has a solution in one colour](lean/TwoColourRado/Main.lean#L48 \"TwoColourRado.forces_square\") · [A colouring without solutions for a = mb](lean/TwoColourRado/Product.lean#L8 \"TwoColourRado.not_forces_product\")\n\n[Guide](GUIDE.pdf) · [Research note](two-colour-rado-numbers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TwoColourRado`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6260,
+  "readme_lines": 47,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Two conjectures on two-colour Rado numbers of three-term equations",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 22
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 31
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 39
+    }
+  ],
+  "sections": {
+    "Two conjectures on two-colour Rado numbers of three-term equations": {
+      "level": 1,
+      "line": 1,
+      "chars": 6189,
+      "text": "We prove Conjecture 6.1 of Gasarch, Moriarty and Tumma and refute their Conjecture 3.7, each exactly as they posed it: the two-colour Rado number of $`x+qy=q^2z`$ is $`q\\lceil q^2/2\\rceil`$ for every $`q\\ge2`$, and the value $`a^2`$ conjectured for $`x+ay=abz`$ with $`a\\ge2b-1`$ fails for every pair $`a=mb`$ with $`m\\ge2`$ and $`b\\ge m^2+m+1`$. The smallest pair of this family is $`a=14`$, $`b=7`$: the interval $`\\{1,\\dots,196\\}`$ has a two-colouring without a solution of $`x+14y=98z`$ in one colour. [Source paper, Conjectures 3.7 and 6.1](https://arxiv.org/abs/1206.4885v1)\n\n## Result\n\nFor positive integers $`a,c`$ let $`R(x+ay=cz)`$ be the least $`N`$, if it exists, such that every colouring of $`\\{1,\\dots,N\\}`$ with two colours has a solution $`(x,y,z)`$ in one colour; $`x,y,z`$ need not be distinct.\n\n**Theorem 1.** For every $`q\\ge2`$,\n\n```math\nR(x+qy=q^2z)=\\begin{cases}q^3/2, & q \\text{ even},\\\\ (q^3+q)/2, & q \\text{ odd},\\end{cases}\n\\qquad\\text{that is}\\qquad R(x+qy=q^2z)=q\\left\\lceil q^2/2\\right\\rceil .\n```\n\nThe value is exact in both directions: every two-colouring of $`\\{1,\\dots,q\\lceil q^2/2\\rceil\\}`$ has a solution in one colour, and every shorter interval has a colouring without one. For $`q=2,3,4,5`$ the values are $`4, 15, 32, 65`$.\n\n**Theorem 2.** Let $`m\\ge2`$, $`b\\ge m^2+m+1`$ and $`a=mb`$. Then $`a\\ge2b-1`$, and $`\\{1,\\dots,a^2\\}`$ has a colouring with two colours and no solution of $`x+ay=abz`$ in one colour. In particular $`R(x+ay=abz)\\ne a^2`$.\n\nThe same paper proves $`R(x+ay=abz)\\ge a^2`$ (its Theorem 3.5) and equality for $`b=2`$ (its Theorem 3.6); Theorem 2 shows that the upper half of Conjecture 3.7 fails. At $`q=1`$ the formula of Conjecture 6.1 gives $`1`$, which is not the Rado number of $`x+y=z`$, because $`x=y=z=1`$ is not a solution; this is why $`q\\ge2`$. Pairs $`a\\ge2b-1`$ outside the family of Theorem 2 are not treated.\n\n## How the proof works\n\n- **Solutions have a fixed shape.** Every solution of $`x+ay=abz`$ has $`x=at`$ with $`t+y=bz`$. So a solution is a triple $`(t,y,z)`$ on the line $`t+y=bz`$, coloured by the colours of $`at`$, $`y`$ and $`z`$, with $`t\\le\\lfloor N/a\\rfloor`$.\n- **A colouring for the family of Theorem 2.** Put $`T=\\lfloor N/a\\rfloor`$ and $`v=\\lfloor(N+T)/b\\rfloor`$. Colour $`n`$ red if $`n<b`$, or $`n>v`$ and $`b\\nmid n`$, or $`ab\\mid n`$; otherwise blue. Then $`at`$ is red exactly when $`b\\mid t`$. If $`b\\mid t`$, a red $`y`$ must be a multiple of $`ab`$, which pushes $`z`$ into the blue range $`b<z\\le v`$. If $`b\\nmid t`$, a blue $`y`$ is at most $`v`$, so $`bz\\le v+T`$, and $`v+T<b^2`$ forces the red value $`z<b`$. At $`N=a^2`$ one has $`T=a`$, $`v=ma+m`$ and $`v+T=m^2b+mb+m`$, which is below $`b^2`$ once $`b\\ge m^2+m+1`$.\n- **A colouring below the value of Theorem 1.** When $`2\\lfloor N/q\\rfloor<q^2`$, put $`T=\\lfloor N/q\\rfloor`$, $`J=\\lfloor T/q\\rfloor`$ and colour $`n`$ blue if $`q\\mid n`$ and $`q^2\\nmid n`$, or if $`n=qj+s`$ with $`1\\le j,s\\le J`$; otherwise red. The inequality $`J+\\lfloor(T+J)/q\\rfloor<q`$ makes the two cases $`q\\mid t`$ and $`q\\nmid t`$ end in a contradiction, by the same two-case argument as for the previous colouring.\n- **Every colouring of $`\\{1,\\dots,qT\\}`$ with $`T=\\lceil q^2/2\\rceil`$ has a monochromatic solution.** Suppose not. Then in every triple $`(t,y,z)`$ with $`t\\le T`$, two equal colours force the third to differ. Call $`t`$ a change from colour $`c`$ if $`qt`$ has colour $`c`$, $`t+q\\le T`$ and $`q(t+q)`$ has the other colour. The triples $`(t,qz-t,z)`$ and $`(t+q,qz-t,z+1)`$ show that a change from $`c`$ carries colour $`c`$ from $`z`$ to $`z+1`$, so one change paints a whole run of numbers. Following these runs, the note excludes changes from both colours together, then changes from red, then changes from blue. Hence the colour of $`qt`$ depends only on $`t`$ modulo $`q`$, and in each of the two cases for the colour of $`q^2`$ a short chain of triples gives some number both colours. The small cases $`q=2,3`$, where $`\\lfloor q/2\\rfloor=1`$, are treated separately.\n\nFor $`a=14`$, $`b=7`$ the colouring of Theorem 2 has $`T=14`$, $`v=30`$ and $`v+T=44<49`$: the numbers $`7,\\dots,30`$ and the multiples of $`7`$ above $`30`$ other than $`98`$ and $`196`$ are blue, and all other numbers in $`\\{1,\\dots,196\\}`$ are red. For instance $`98+14\\cdot98=98\\cdot15`$ has $`98`$ red and $`15`$ blue, and $`14+14\\cdot13=98\\cdot2`$ has $`14`$, $`13`$ blue and $`2`$ red.\n\n## Formal verification\n\nLean defines the Rado number literally, as the least $`N`$ such that every two-colouring of the natural numbers has a solution with $`1\\le x,y,z\\le N`$ in one colour, and proves both theorems in that form: the value of Theorem 1 for every $`q\\ge2`$, with existence and minimality, and for every pair of Theorem 2 the inequality $`a\\ge2b-1`$, the colouring of $`\\{1,\\dots,a^2\\}`$ and $`R\\ne a^2`$. It also proves the three lemmas behind them, the arithmetic inequality of the lower bound, the parameter identities and each paragraph of the upper-bound argument, the shape of the solutions, the pair $`(14,7)`$, the values $`4`$ and $`15`$ for $`q=2,3`$, and that $`1`$ is not the Rado number of $`x+y=z`$. The statements about the literature, namely the wording of the two conjectures, Theorems 3.5 and 3.6 of the source and the upper bound $`a^3-a^2`$ of Banerjee for $`x+ay=a^2z`$, are cited and lie outside Lean.\n\n[Rado number of x + qy = q²z for every q ≥ 2](lean/TwoColourRado/Main.lean#L70 \"TwoColourRado.main_square\") · [The family against the value a²](lean/TwoColourRado/Product.lean#L88 \"TwoColourRado.main_product\") · [Every colouring of 1, …, qT has a solution in one colour](lean/TwoColourRado/Main.lean#L48 \"TwoColourRado.forces_square\") · [A colouring without solutions for a = mb](lean/TwoColourRado/Product.lean#L8 \"TwoColourRado.not_forces_product\")\n\n[Guide](GUIDE.pdf) · [Research note](two-colour-rado-numbers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TwoColourRado`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1291,
+      "text": "For positive integers $`a,c`$ let $`R(x+ay=cz)`$ be the least $`N`$, if it exists, such that every colouring of $`\\{1,\\dots,N\\}`$ with two colours has a solution $`(x,y,z)`$ in one colour; $`x,y,z`$ need not be distinct.\n\n**Theorem 1.** For every $`q\\ge2`$,\n\n```math\nR(x+qy=q^2z)=\\begin{cases}q^3/2, & q \\text{ even},\\\\ (q^3+q)/2, & q \\text{ odd},\\end{cases}\n\\qquad\\text{that is}\\qquad R(x+qy=q^2z)=q\\left\\lceil q^2/2\\right\\rceil .\n```\n\nThe value is exact in both directions: every two-colouring of $`\\{1,\\dots,q\\lceil q^2/2\\rceil\\}`$ has a solution in one colour, and every shorter interval has a colouring without one. For $`q=2,3,4,5`$ the values are $`4, 15, 32, 65`$.\n\n**Theorem 2.** Let $`m\\ge2`$, $`b\\ge m^2+m+1`$ and $`a=mb`$. Then $`a\\ge2b-1`$, and $`\\{1,\\dots,a^2\\}`$ has a colouring with two colours and no solution of $`x+ay=abz`$ in one colour. In particular $`R(x+ay=abz)\\ne a^2`$.\n\nThe same paper proves $`R(x+ay=abz)\\ge a^2`$ (its Theorem 3.5) and equality for $`b=2`$ (its Theorem 3.6); Theorem 2 shows that the upper half of Conjecture 3.7 fails. At $`q=1`$ the formula of Conjecture 6.1 gives $`1`$, which is not the Rado number of $`x+y=z`$, because $`x=y=z=1`$ is not a solution; this is why $`q\\ge2`$. Pairs $`a\\ge2b-1`$ outside the family of Theorem 2 are not treated."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 22,
+      "chars": 2522,
+      "text": "- **Solutions have a fixed shape.** Every solution of $`x+ay=abz`$ has $`x=at`$ with $`t+y=bz`$. So a solution is a triple $`(t,y,z)`$ on the line $`t+y=bz`$, coloured by the colours of $`at`$, $`y`$ and $`z`$, with $`t\\le\\lfloor N/a\\rfloor`$.\n- **A colouring for the family of Theorem 2.** Put $`T=\\lfloor N/a\\rfloor`$ and $`v=\\lfloor(N+T)/b\\rfloor`$. Colour $`n`$ red if $`n<b`$, or $`n>v`$ and $`b\\nmid n`$, or $`ab\\mid n`$; otherwise blue. Then $`at`$ is red exactly when $`b\\mid t`$. If $`b\\mid t`$, a red $`y`$ must be a multiple of $`ab`$, which pushes $`z`$ into the blue range $`b<z\\le v`$. If $`b\\nmid t`$, a blue $`y`$ is at most $`v`$, so $`bz\\le v+T`$, and $`v+T<b^2`$ forces the red value $`z<b`$. At $`N=a^2`$ one has $`T=a`$, $`v=ma+m`$ and $`v+T=m^2b+mb+m`$, which is below $`b^2`$ once $`b\\ge m^2+m+1`$.\n- **A colouring below the value of Theorem 1.** When $`2\\lfloor N/q\\rfloor<q^2`$, put $`T=\\lfloor N/q\\rfloor`$, $`J=\\lfloor T/q\\rfloor`$ and colour $`n`$ blue if $`q\\mid n`$ and $`q^2\\nmid n`$, or if $`n=qj+s`$ with $`1\\le j,s\\le J`$; otherwise red. The inequality $`J+\\lfloor(T+J)/q\\rfloor<q`$ makes the two cases $`q\\mid t`$ and $`q\\nmid t`$ end in a contradiction, by the same two-case argument as for the previous colouring.\n- **Every colouring of $`\\{1,\\dots,qT\\}`$ with $`T=\\lceil q^2/2\\rceil`$ has a monochromatic solution.** Suppose not. Then in every triple $`(t,y,z)`$ with $`t\\le T`$, two equal colours force the third to differ. Call $`t`$ a change from colour $`c`$ if $`qt`$ has colour $`c`$, $`t+q\\le T`$ and $`q(t+q)`$ has the other colour. The triples $`(t,qz-t,z)`$ and $`(t+q,qz-t,z+1)`$ show that a change from $`c`$ carries colour $`c`$ from $`z`$ to $`z+1`$, so one change paints a whole run of numbers. Following these runs, the note excludes changes from both colours together, then changes from red, then changes from blue. Hence the colour of $`qt`$ depends only on $`t`$ modulo $`q`$, and in each of the two cases for the colour of $`q^2`$ a short chain of triples gives some number both colours. The small cases $`q=2,3`$, where $`\\lfloor q/2\\rfloor=1`$, are treated separately.\n\nFor $`a=14`$, $`b=7`$ the colouring of Theorem 2 has $`T=14`$, $`v=30`$ and $`v+T=44<49`$: the numbers $`7,\\dots,30`$ and the multiples of $`7`$ above $`30`$ other than $`98`$ and $`196`$ are blue, and all other numbers in $`\\{1,\\dots,196\\}`$ are red. For instance $`98+14\\cdot98=98\\cdot15`$ has $`98`$ red and $`15`$ blue, and $`14+14\\cdot13=98\\cdot2`$ has $`14`$, $`13`$ blue and $`2`$ red."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 31,
+      "chars": 1497,
+      "text": "Lean defines the Rado number literally, as the least $`N`$ such that every two-colouring of the natural numbers has a solution with $`1\\le x,y,z\\le N`$ in one colour, and proves both theorems in that form: the value of Theorem 1 for every $`q\\ge2`$, with existence and minimality, and for every pair of Theorem 2 the inequality $`a\\ge2b-1`$, the colouring of $`\\{1,\\dots,a^2\\}`$ and $`R\\ne a^2`$. It also proves the three lemmas behind them, the arithmetic inequality of the lower bound, the parameter identities and each paragraph of the upper-bound argument, the shape of the solutions, the pair $`(14,7)`$, the values $`4`$ and $`15`$ for $`q=2,3`$, and that $`1`$ is not the Rado number of $`x+y=z`$. The statements about the literature, namely the wording of the two conjectures, Theorems 3.5 and 3.6 of the source and the upper bound $`a^3-a^2`$ of Banerjee for $`x+ay=a^2z`$, are cited and lie outside Lean.\n\n[Rado number of x + qy = q²z for every q ≥ 2](lean/TwoColourRado/Main.lean#L70 \"TwoColourRado.main_square\") · [The family against the value a²](lean/TwoColourRado/Product.lean#L88 \"TwoColourRado.main_product\") · [Every colouring of 1, …, qT has a solution in one colour](lean/TwoColourRado/Main.lean#L48 \"TwoColourRado.forces_square\") · [A colouring without solutions for a = mb](lean/TwoColourRado/Product.lean#L8 \"TwoColourRado.not_forces_product\")\n\n[Guide](GUIDE.pdf) · [Research note](two-colour-rado-numbers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 39,
+      "chars": 222,
+      "text": "The default Lake target is `TwoColourRado`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Conjectures 3.7 and 6.1",
+      "target": "https://arxiv.org/abs/1206.4885v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Rado number of x + qy = q²z for every q ≥ 2",
+      "target": "lean/TwoColourRado/Main.lean#L70",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "The family against the value a²",
+      "target": "lean/TwoColourRado/Product.lean#L88",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Every colouring of 1, …, qT has a solution in one colour",
+      "target": "lean/TwoColourRado/Main.lean#L48",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "A colouring without solutions for a = mb",
+      "target": "lean/TwoColourRado/Product.lean#L8",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 37
+    },
+    {
+      "text": "Research note",
+      "target": "two-colour-rado-numbers.pdf",
+      "kind": "pdf",
+      "line": 37
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 37
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 37
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Rado number of x + qy = q²z for every q ≥ 2",
+      "path": "lean/TwoColourRado/Main.lean",
+      "repo_path": "problems/two-colour-rado-numbers/lean/TwoColourRado/Main.lean",
+      "line": 70,
+      "symbol": "TwoColourRado.main_square",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The family against the value a²",
+      "path": "lean/TwoColourRado/Product.lean",
+      "repo_path": "problems/two-colour-rado-numbers/lean/TwoColourRado/Product.lean",
+      "line": 88,
+      "symbol": "TwoColourRado.main_product",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Every colouring of 1, …, qT has a solution in one colour",
+      "path": "lean/TwoColourRado/Main.lean",
+      "repo_path": "problems/two-colour-rado-numbers/lean/TwoColourRado/Main.lean",
+      "line": 48,
+      "symbol": "TwoColourRado.forces_square",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "A colouring without solutions for a = mb",
+      "path": "lean/TwoColourRado/Product.lean",
+      "repo_path": "problems/two-colour-rado-numbers/lean/TwoColourRado/Product.lean",
+      "line": 8,
+      "symbol": "TwoColourRado.not_forces_product",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1206.4885v1",
+        "base": "1206.4885",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1206.4885v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "# Two conjectures on two-colour Rado numbers of three-term equations",
+      "line": 1,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "We prove Conjecture 6.1 of Gasarch, Moriarty and Tumma and refute their Conjecture 3.7, each exactly as they posed it: the two-colour Rado number of $`x+qy=q^2z`$ is $`q\\lceil q^2/2\\rceil`$ for every $`q\\ge2`$, and the value $`a^2`$ conjectured for $`x+ay=abz`$ with $`a\\ge2b-1`$ fails for every pair $`a=mb`$ with $`m\\ge2`$ and $`b\\ge m^2+m+1`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "[Source paper, Conjectures 3.7 and 6.1](https://arxiv.org/abs/1206.4885v1)",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The same paper proves $`R(x+ay=abz)\\ge a^2`$ (its Theorem 3.5) and equality for $`b=2`$ (its Theorem 3.6); Theorem 2 shows that the upper half of Conjecture 3.7 fails.",
+      "line": 20,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "At $`q=1`$ the formula of Conjecture 6.1 gives $`1`$, which is not the Rado number of $`x+y=z`$, because $`x=y=z=1`$ is not a solution; this is why $`q\\ge2`$.",
+      "line": 20,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The statements about the literature, namely the wording of the two conjectures, Theorems 3.5 and 3.6 of the source and the upper bound $`a^3-a^2`$ of Banerjee for $`x+ay=a^2z`$, are cited and lie outside Lean.",
+      "line": 33,
+      "triggers": [
+        "conjecture",
+        "outside Lean",
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The statements about the literature, namely the wording of the two conjectures, Theorems 3.5 and 3.6 of the source and the upper bound $`a^3-a^2`$ of Banerjee for $`x+ay=a^2z`$, are cited and lie outside Lean.",
+      "line": 33
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/two-colour-rado-numbers/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/two-colour-rado-numbers/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/two-colour-rado-numbers/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/two-colour-rado-numbers/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TwoColourRado",
+        "default_targets": [
+          "TwoColourRado"
+        ],
+        "lean_libs": [
+          "TwoColourRado"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "TwoColourRado"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 8,
+    "lean_lines": 1045,
+    "lean_bytes": 40626,
+    "statement_files": 6,
+    "statement_file_paths": [
+      "problems/two-colour-rado-numbers/lean/TwoColourRado/Extras.lean",
+      "problems/two-colour-rado-numbers/lean/TwoColourRado/Lower.lean",
+      "problems/two-colour-rado-numbers/lean/TwoColourRado/Main.lean",
+      "problems/two-colour-rado-numbers/lean/TwoColourRado/Product.lean",
+      "problems/two-colour-rado-numbers/lean/TwoColourRado/Sanity.lean",
+      "problems/two-colour-rado-numbers/lean/TwoColourRado/Upper.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5941,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/1206.4885v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "TwoColourRado.main_square",
+        "description": "Rado number of x + qy = q²z for every q ≥ 2",
+        "path": "lean/TwoColourRado/Main.lean#L70",
+        "repo_path": "problems/two-colour-rado-numbers/lean/TwoColourRado/Main.lean",
+        "line": 70,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TwoColourRado.main_product",
+        "description": "The family against the value a²",
+        "path": "lean/TwoColourRado/Product.lean#L88",
+        "repo_path": "problems/two-colour-rado-numbers/lean/TwoColourRado/Product.lean",
+        "line": 88,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TwoColourRado.forces_square",
+        "description": "Every colouring of 1, …, qT has a solution in one colour",
+        "path": "lean/TwoColourRado/Main.lean#L48",
+        "repo_path": "problems/two-colour-rado-numbers/lean/TwoColourRado/Main.lean",
+        "line": 48,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TwoColourRado.not_forces_product",
+        "description": "A colouring without solutions for a = mb",
+        "path": "lean/TwoColourRado/Product.lean#L8",
+        "repo_path": "problems/two-colour-rado-numbers/lean/TwoColourRado/Product.lean",
+        "line": 8,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/two-colour-rado-numbers/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/two-colour-rado-numbers/README.md",
+    "idea_source": "problems/two-colour-rado-numbers/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "N. Tumma",
+        "label": "Conjectures 3.7 and 6.1",
+        "url": "https://arxiv.org/abs/1206.4885v1"
+      },
+      {
+        "author": "R. Moriarty",
+        "label": "Conjectures 3.7 and 6.1",
+        "url": "https://arxiv.org/abs/1206.4885v1"
+      },
+      {
+        "author": "W. Gasarch",
+        "label": "Conjectures 3.7 and 6.1",
+        "url": "https://arxiv.org/abs/1206.4885v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

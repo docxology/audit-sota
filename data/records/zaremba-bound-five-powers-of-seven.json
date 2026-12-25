@@ -1,0 +1,2038 @@
+{
+  "id": "zaremba-bound-five-powers-of-seven",
+  "title": "Folding continued fractions for Zaremba's conjecture on powers of seven",
+  "field_index": 7,
+  "field": "Number theory and additive combinatorics",
+  "summary": "When a fold of two continued-fraction words with partial quotients at most five and denominators $`s_u7^a`$ and $`s_v7^a`$ yields denominator $`7^{2a+1}`$, with $`a\\ge1`$ and $`s_u,s_v\\ge2`$ coprime to seven, the connector must be one and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$.",
+  "date": "2026-12-23",
+  "catalogue_release": {
+    "date": "2026-12-23",
+    "label": "23 December 2026",
+    "count": 18
+  },
+  "site_url": "https://sotaresearch.org/research/zaremba-bound-five-powers-of-seven/",
+  "paths": {
+    "readme": "problems/zaremba-bound-five-powers-of-seven/README.md",
+    "research_pdf": "problems/zaremba-bound-five-powers-of-seven/zaremba-bound-five-powers-of-seven.pdf",
+    "guide_pdf": "problems/zaremba-bound-five-powers-of-seven/GUIDE.pdf",
+    "lean_dir": "problems/zaremba-bound-five-powers-of-seven/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/zaremba-bound-five-powers-of-seven/README.md",
+      "exists": true,
+      "bytes": 22014,
+      "sha256": "685db98d3e390cf529be1841565dd13e9b7a98e4458f46aa65a0dd365e04334c",
+      "git_blob_sha": "e268e8bf0661e1e95884282566ec0a045394d6f6"
+    },
+    "research_pdf": {
+      "path": "problems/zaremba-bound-five-powers-of-seven/zaremba-bound-five-powers-of-seven.pdf",
+      "exists": true,
+      "bytes": 486913,
+      "sha256": "46af1da03fa17a364983dadd7657a507af99cbdc7780e590fa23974bf982a11d",
+      "git_blob_sha": "d8c1867da0387faef3fd4b9bf7775360be7b3897"
+    },
+    "guide_pdf": {
+      "path": "problems/zaremba-bound-five-powers-of-seven/GUIDE.pdf",
+      "exists": true,
+      "bytes": 104644,
+      "sha256": "b19a8b5dfec847c689c241720362ba8745fd3b0e078ee2a7353cee6da65fd167",
+      "git_blob_sha": "74fb90808899f3124ebdf67fb8c2ed45503c650e"
+    },
+    "lean_dir": {
+      "path": "problems/zaremba-bound-five-powers-of-seven/lean",
+      "exists": true,
+      "entries": 85
+    }
+  },
+  "readme_text": "# Powers of seven with partial quotients at most five: doubling, the odd junction and carried fold systems\n\nZaremba's conjecture at bound $`5`$ for an integer $`q\\ge2`$ asks for a numerator $`a`$ prime to $`q`$ such that every partial quotient of $`a/q=[0;a_1,\\dots,a_L]`$ is at most $`5`$. T. B. Hughes asks: \"Prove (or refute) Zaremba's conjecture at bound 5 for every $`7^n`$ ($`n\\ge1`$) simultaneously\" ([T. B. Hughes, Conjecture 5, item 2](https://mathdiscoveries.org/results/zaremba-powers-of-7), Edition 7, 2026). This package proves new theorems on the authors' question, on the way to its answer: they govern the odd step $`7^{2c+1}`$ that the doubling cannot reach, and they close two methods of building all powers $`7^n`$ at once. Results claimed earlier and proved again here are credited after the list.\n\n## Our contribution\n\nTheorems proved here, each checked by the Lean kernel, and absent from the literature we searched (the bound-$`5`$ results on powers of seven, the uniform bounds, and the fold methods of Hughes and Wang):\n\n- **Theorem 5.** The junction law: if a fold of two words with letters at most five, of denominators $`s_u7^a`$ and $`s_v7^a`$ with $`a\\ge1`$, positive integral connector and cofactors at least $`2`$ and prime to $`7`$, has the denominator $`7^{2a+1}`$, then its connector is one and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$ (`junction_law`).\n- **Proposition 6.** The shaped odd fold: halves satisfying the relation of the junction law fold with connector one into an explicit shaped word of $`7^{2a+1}`$ (`shaped_odd_junction`).\n- **Theorem 7.** Level assembly: the denominator, determinant and link laws of a binary fold system hold at every level once they hold on a base block of levels (`carried_levels_bits_from`).\n- **Proposition 8.** The fold law: in a binary fold system with denominators $`s(U)7^n`$ and determinants $`\\pm1`$ at every level, the balance identities and the production links follow from the fold equations alone (`prod_lam_link`).\n- **Proposition 9.** The height window: a fold of halves in the end window satisfies $`13s_Xs_Y\\le42gs\\le(42x+29)s_Xs_Y`$, and a common divisor of two cofactors of a production divides the third (`fold_height_upper`).\n- **Proposition 10.** The odd production of a name of cofactor one has halves of cofactors $`(1,2)`$, $`(2,3)`$ or $`(3,4)`$ up to order (`pure_odd_shapes`).\n- **Proposition 11.** Half links: a link of value $`\\pm\\frac12`$ separates the $`2`$-adic valuations of the cofactors, and no system has every odd link value in $`\\{0,\\pm\\frac12\\}`$ (`half_link_two_adic`, `two_sheet_no`).\n- **Proposition 12.** Exchange: at a name of cofactor one the $`X`$-child of each odd half has cofactor one and its $`Y`$-child carries the cofactor of the other half, and the digit-blind class of systems is empty (`pure_odd_exchange`, `digit_blind_empty`).\n- **Theorem 13.** No binary fold system with connectors $`1,\\dots,5`$, words in the end window $`\\frac16\\le b/q\\le\\frac67`$ at every level and shaped base words has a name of cofactor one, so such systems never carry the powers $`7^n`$ themselves (`pure_name_empty_prod`).\n- **Theorem 14.** Five obstructions: no congruence on the denominator excludes a power of seven; a middle word gluing words of $`7^c`$ and $`7^{c_2}`$ into a word of $`7^{c+c_2+1}`$ is the single letter $`6`$ (the prime-seven form of a statement for the prime eleven in the README of Svyable/zaremba-fold); a junction of two self-folds of words of $`7^a`$, $`a\\ge2`$, onto $`7^N`$, $`N\\ge2a+2`$, has self-fold connectors one; a word of $`7^c`$, one letter and a classical fold word of $`2^b7^c`$ with $`4c<b`$ never glue to a power of seven; and no system has a pure name that is its own left half (`no_congruence_certificate`, `middle_word_wall`, `selfFold_junction_barrier`, `linkage_fold_blocked`, `pure_prefix_exclusion`).\n- **Proposition 15.** Calibration: with the connector seven the algebraic laws admit a name of cofactor one, so every obstruction must use the letter bound five (`carried_levels_bits_seven`).\n- **Theorem 16.** Tower systems: a tower system with connectors $`2,\\dots,5`$, shaped base words and a name of cofactor one gives infinitely many odd $`c`$ with $`7^c`$ $`5`$-Zaremba (`oddOrb_tower_of_sys`).\n- **Theorem 17.** Carries balance and vanish: a fold of words of different levels has the $`7`$-adic valuation of the lower level, so every carry of a system with a carry is zero and such systems have no name of cofactor one either (`carry_balance_split`, `fold_valuation_left`, `carry_zero`, `carry_pure_empty`).\n- **Proposition 18.** Three factors: if $`7^{k+1}`$ divides the upper left entry of $`M_1\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)M_2\\left(\\begin{smallmatrix}y&f\\\\1&0\\end{smallmatrix}\\right)M_3`$, where $`q(M_i)=s_i7^{k_i}`$, $`7\\nmid s_i`$, $`\\det M_i=\\pm1`$, the signs $`e`$ and $`f`$ are $`\\pm1`$ and $`k=\\min k_i`$, then the least exponent is attained at least twice (`triple_least_twice`).\n\nProved again here, with credit. This package also gives an independent proof, checked by the Lean kernel, of a result claimed earlier: T. B. Hughes, Theorem 1 of his preprint on powers of seven (mathdiscoveries.org, Edition 7, 2026). The powers $`7^{2^j}`$, $`7^{3\\cdot2^j}`$ ($`j\\ge0`$) and $`7^7`$ are $`5`$-Zaremba (Theorem 1, Corollary 2 and Theorem 3 here, `Shaped.sq`, `shaped_seven_cube`, `twisted_two_step_three`), through his doubling (Proposition 4) and his twisted fold (Lemma 3); for these exponents T. Komatsu proved the stronger bound $`3`$ (Sarajevo J. Math. 1 (2005), 9–13). The reduction to odd exponents (Theorem 4, `statement_of_odd_shaped`) is his Proposition 4 read as an induction, and the classical-fold obstruction (Theorem 14(c), `oddOrb_classical_even`) is his Lemma 3(2). The middle-word wall (`middle_word_wall`) is the prime-seven form of a statement written for the prime eleven in the README of Svyable/zaremba-fold (commit 907cc4821c05).\n\n## Result\n\nFor a word $`w=(k_1,\\dots,k_L)`$ let $`M(w)=\\prod_i\\left(\\begin{smallmatrix}k_i&1\\\\1&0\\end{smallmatrix}\\right)=\\left(\\begin{smallmatrix}q&b\\\\a&s\\end{smallmatrix}\\right)`$, so that $`a/q=[0;w]`$ and $`b/q=[0;k_L,\\dots,k_1]`$. A word with letters in $`\\{1,\\dots,5\\}`$ is *shaped* if it begins with a letter in $`\\{2,3,4\\}`$ or with $`1`$ followed by a letter in $`\\{1,2,3\\}`$, and ends with a letter in $`\\{2,3,4\\}`$ or with a letter in $`\\{1,2,3\\}`$ followed by $`1`$; an integer is shaped if it is the denominator of a shaped word.\n\n**Theorem 1.** A shaped integer is $`5`$-Zaremba; if $`q`$ is shaped, so is $`q^2`$; $`7`$ and $`7^3`$ are shaped. Hence $`7^{2^j}`$ and $`7^{3\\cdot2^j}`$ are $`5`$-Zaremba for every $`j\\ge0`$ (Corollary 2).\n\n**Theorem 3.** $`7^7`$ is $`5`$-Zaremba.\n\n**Theorem 4.** If $`7^{2c+1}`$ is shaped for every $`c\\ge1`$, then every $`7^n`$, $`n\\ge1`$, is $`5`$-Zaremba.\n\n**Theorem 5 (junction law).** Let $`a\\ge1`$, $`x\\ge1`$ and $`e=\\pm1`$. If $`u,v`$ have letters at most five and denominators $`s_u7^a`$, $`s_v7^b`$ with $`7\\nmid s_us_v`$, and $`M(u)\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)M(v)^{\\mathsf T}`$ has the denominator $`7^{2a+1}`$ with $`s_u,s_v\\ge2`$, then $`a=b`$, $`e=-1`$, $`x=1`$, $`b_us_v-s_ub_v=(7-s_us_v)7^a`$ and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$.\n\n**Theorem 13 (no pure name).** Let words $`W_n(U)`$, indexed by levels $`n\\ge N_0`$ and names $`U`$, satisfy $`M(W_{2n+\\beta}(U))=M(W_n(X_\\beta U))\\left(\\begin{smallmatrix}x_\\beta(U)&-1\\\\1&0\\end{smallmatrix}\\right)M(W_n(Y_\\beta U))^{\\mathsf T}`$, have denominators $`s(U)7^n`$ with $`s(U)>0`$ prime to $`7`$ and determinants $`\\varepsilon(U)=\\pm1`$, with $`1\\le x_\\beta\\le5`$, the end window $`\\frac16\\le b/q\\le\\frac67`$ at every level, and shaped words at the level $`N_0`$. Then no name has $`s(U)=1`$.\n\n**Theorem 17 (carries vanish).** A fold of words of different levels has the $`7`$-adic valuation of the lower level; so in a system with a carry, $`W_{2n+\\beta}(U)=\\mathrm J(W_n(X_\\beta U),x,-1,W_{n-\\rho_\\beta(U)}(Y_\\beta U))`$, with cofactors prime to $`7`$ and signs $`\\pm1`$, every carry is zero, and with connectors at most five, the end window and shaped base words no name has $`s(U)=1`$.\n\n**Proposition 18 (three factors).** If $`q(M_i)=s_i7^{k_i}`$ with $`7\\nmid s_i`$, $`\\det M_i=\\pm1`$, and $`7^{k+1}`$, $`k=\\min k_i`$, divides the upper left entry of $`M_1\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)M_2\\left(\\begin{smallmatrix}y&f\\\\1&0\\end{smallmatrix}\\right)M_3`$ with signs $`e`$ and $`f`$ equal to $`\\pm1`$, then the least exponent is attained at least twice.\n\nThe note adds Proposition 6 (a shaped odd fold), Theorem 7 (level assembly), Proposition 8 (the balance and link laws follow from the fold equations), Propositions 9 to 12 (windows, half links, exchange), Theorem 14 (six obstructions), Proposition 15 (a calibration system with the connector seven) and Theorem 16 (tower systems imply infinitely many odd exponents).\n\n## How the proof works\n\nThe junction $`\\mathrm J(X,x,e,Y)=X\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)Y^{\\mathsf T}`$ of two word matrices is the matrix of a word again, and its denominator is $`x\\,q_Xq_Y+b_Xq_Y+e\\,q_Xb_Y`$. With $`X=Y`$, $`x=1`$, $`e=-1`$ this is $`q^2`$: the fold of a word with itself squares its denominator, and the starts and ends of a shaped word keep the merged letters between one and five. Starting from $`2/7=[0;3,2]`$ and $`72/343=[0;4,1,3,4,4]`$, squaring gives Theorem 1, and strong induction on the exponent (even exponents by squaring, odd ones by hypothesis) gives Theorem 4. Theorem 3 uses two twisted folds that glue a word of $`7^3`$, one letter and a word of $`2\\cdot7^3`$ (or a tail) into a word of $`7^7`$. For the odd step, the denominator formula read $`7`$-adically gives the junction law, and the end bounds of words with letters at most five leave seven products of cofactors. Fold systems organize all levels at once. The fold equation two levels up writes the defect of each balance identity as $`7^{k+\\gamma}`$ times the defect of a production link at level $`k`$, for every $`k`$, so both vanish (Proposition 8). The height window then forces the halves of a name of cofactor one into three pairs, and $`2`$-adic and $`3`$-adic readings of the forced links exclude each pair (Theorem 13). Read modulo $`7^{k+1}`$, a fold of a word of level $`k+d`$ with a word of level $`k`$ is $`b_Xq_Y`$ with $`b_X`$ prime to seven, so its valuation is $`k`$; a carried word of level $`2n+\\beta`$ would need valuation $`2n+\\beta`$, so every carry vanishes (Theorem 17). The same reading of three factors gives Proposition 18.\n\n## Formal verification\n\nLean checks every numbered statement of the note; the one step argued only in the note is the induction on $`j`$ in Corollary 2. The table lists the main declarations; [the formalization notes](lean/README.md) match all eighteen numbered statements to their declarations. The question is the proposition [`Statement.lean:38`](lean/ZarembaSeven/Statement.lean#L38 \"ZarembaSeven.Statement\") `Statement`; Theorem 4 reduces it to the odd exponents.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1(a) | a shaped integer is $`5`$-Zaremba | [`Doubling.lean:123`](lean/ZarembaSeven/Doubling.lean#L123 \"ZarembaSeven.Shaped\") `Shaped`, [`Doubling.lean:138`](lean/ZarembaSeven/Doubling.lean#L138 \"ZarembaSeven.Shaped.isZaremba\") `Shaped.isZaremba` |\n| Theorem 1(b) | if $`q`$ is shaped, so is $`q^2`$ | [`Doubling.lean:183`](lean/ZarembaSeven/Doubling.lean#L183 \"ZarembaSeven.Shaped.sq\") `Shaped.sq`, [`Doubling.lean:65`](lean/ZarembaSeven/Doubling.lean#L65 \"ZarembaSeven.fold_word\") `fold_word` |\n| Theorem 1(c) | $`7`$ and $`7^3`$ are shaped: $`2/7=[0;3,2]`$, $`72/343=[0;4,1,3,4,4]`$ | [`Doubling.lean:187`](lean/ZarembaSeven/Doubling.lean#L187 \"ZarembaSeven.shaped_seven\") `shaped_seven`, [`Doubling.lean:275`](lean/ZarembaSeven/Doubling.lean#L275 \"ZarembaSeven.shaped_seven_cube\") `shaped_seven_cube` |\n| Corollary 2 | $`7^{2^j}`$ and $`7^{3\\cdot2^j}`$ are $`5`$-Zaremba | [`Doubling.lean:183`](lean/ZarembaSeven/Doubling.lean#L183 \"ZarembaSeven.Shaped.sq\") `Shaped.sq`, [`Doubling.lean:286`](lean/ZarembaSeven/Doubling.lean#L286 \"ZarembaSeven.shaped_seven_sq\") `shaped_seven_sq`, [`Doubling.lean:138`](lean/ZarembaSeven/Doubling.lean#L138 \"ZarembaSeven.Shaped.isZaremba\") `Shaped.isZaremba` |\n| Theorem 3 | $`7^7`$ is $`5`$-Zaremba (two twisted folds) | [`Twisted.lean:401`](lean/ZarembaSeven/Twisted.lean#L401 \"ZarembaSeven.twisted_two_step_three\") `twisted_two_step_three`, [`TwistedLayer.lean:634`](lean/ZarembaSeven/TwistedLayer.lean#L634 \"ZarembaSeven.twisted_five_step_three\") `twisted_five_step_three`, [`Twisted.lean:206`](lean/ZarembaSeven/Twisted.lean#L206 \"ZarembaSeven.twisted_two_step\") `twisted_two_step`, [`TwistedLayer.lean:42`](lean/ZarembaSeven/TwistedLayer.lean#L42 \"ZarembaSeven.twisted_step\") `twisted_step` |\n| Theorem 4 | if every $`7^{2c+1}`$, $`c\\ge1`$, is shaped, every $`7^n`$ is $`5`$-Zaremba | [`Doubling.lean:222`](lean/ZarembaSeven/Doubling.lean#L222 \"ZarembaSeven.statement_of_odd_shaped\") `statement_of_odd_shaped`, [`Doubling.lean:195`](lean/ZarembaSeven/Doubling.lean#L195 \"ZarembaSeven.shaped_pow_seven\") `shaped_pow_seven` |\n| The question | the formal statement and its clause-by-clause reading | [`Statement.lean:38`](lean/ZarembaSeven/Statement.lean#L38 \"ZarembaSeven.Statement\") `Statement`, [`Statement.lean:16`](lean/ZarembaSeven/Statement.lean#L16 \"ZarembaSeven.IsZaremba\") `IsZaremba`, [`Statement.lean:9`](lean/ZarembaSeven/Statement.lean#L9 \"ZarembaSeven.quotients\") `quotients`, [`Sanity.lean:43`](lean/ZarembaSeven/Sanity.lean#L43 \"ZarembaSeven.statement_iff_source\") `statement_iff_source` |\n| Theorem 5 | junction law: connector one and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$ | [`Junction.lean:203`](lean/ZarembaSeven/Junction.lean#L203 \"ZarembaSeven.junction_law\") `junction_law`, [`Junction.lean:34`](lean/ZarembaSeven/Junction.lean#L34 \"ZarembaSeven.junctionMat\") `junctionMat` |\n| Proposition 6 | a shaped fold of $`7^{2a+1}`$ from two halves with the junction relation | [`Doubling.lean:230`](lean/ZarembaSeven/Doubling.lean#L230 \"ZarembaSeven.shaped_odd_junction\") `shaped_odd_junction` |\n| Theorem 7 | level assembly from a base block, every level | [`CarriedBitsFrom.lean:19`](lean/ZarembaSeven/CarriedBitsFrom.lean#L19 \"ZarembaSeven.carried_levels_bits_from\") `carried_levels_bits_from`, [`CarriedBits.lean:184`](lean/ZarembaSeven/CarriedBits.lean#L184 \"ZarembaSeven.carried_levels_bits_witness\") `carried_levels_bits_witness` |\n| Proposition 8 | the balance identity and the production links follow from the fold equations | [`PureNameMinimal.lean:282`](lean/ZarembaSeven/PureNameMinimal.lean#L282 \"ZarembaSeven.prod_lam_link\") `prod_lam_link`, [`PureNameMinimal.lean:214`](lean/ZarembaSeven/PureNameMinimal.lean#L214 \"ZarembaSeven.prod_fold_identity\") `prod_fold_identity` |\n| Proposition 9 | height window $`13\\,s_Xs_Y\\le42\\,gs\\le(42x+29)\\,s_Xs_Y`$ and gcd closure | [`LetteredLaws.lean:213`](lean/ZarembaSeven/LetteredLaws.lean#L213 \"ZarembaSeven.fold_height_lower\") `fold_height_lower`, [`LetteredLaws.lean:328`](lean/ZarembaSeven/LetteredLaws.lean#L328 \"ZarembaSeven.fold_height_upper\") `fold_height_upper`, [`PureDemand.lean:84`](lean/ZarembaSeven/PureDemand.lean#L84 \"ZarembaSeven.even_row_data\") `even_row_data` |\n| Proposition 10 | the halves of a pure name; shaped windows | [`OddCoreSet.lean:165`](lean/ZarembaSeven/OddCoreSet.lean#L165 \"ZarembaSeven.odd_core_set\") `odd_core_set`, [`PureHalf.lean:48`](lean/ZarembaSeven/PureHalf.lean#L48 \"ZarembaSeven.pure_half_odd_demand\") `pure_half_odd_demand`, [`PureExchange.lean:283`](lean/ZarembaSeven/PureExchange.lean#L283 \"ZarembaSeven.pure_odd_shapes\") `pure_odd_shapes`, [`PureRowLaws.lean:104`](lean/ZarembaSeven/PureRowLaws.lean#L104 \"ZarembaSeven.prod_window\") `prod_window` |\n| Proposition 11 | half links: two-adic descent, no system on $`\\{0,\\pm\\frac12\\}`$ | [`OddRowHalf.lean:16`](lean/ZarembaSeven/OddRowHalf.lean#L16 \"ZarembaSeven.odd_row_half\") `odd_row_half`, [`HalfLinkTwoAdic.lean:20`](lean/ZarembaSeven/HalfLinkTwoAdic.lean#L20 \"ZarembaSeven.half_link_two_adic\") `half_link_two_adic`, [`TwoSheetLoc.lean:126`](lean/ZarembaSeven/TwoSheetLoc.lean#L126 \"ZarembaSeven.two_sheet_loc\") `two_sheet_loc`, [`TwoSheetLoc.lean:157`](lean/ZarembaSeven/TwoSheetLoc.lean#L157 \"ZarembaSeven.two_sheet_no\") `two_sheet_no` |\n| Proposition 12 | the exchange of the halves and the digit-blind class | [`PureExchange.lean:331`](lean/ZarembaSeven/PureExchange.lean#L331 \"ZarembaSeven.pure_odd_exchange\") `pure_odd_exchange`, [`LinkExchange.lean:179`](lean/ZarembaSeven/LinkExchange.lean#L179 \"ZarembaSeven.pure_second_level\") `pure_second_level`, [`PureRowLaws.lean:414`](lean/ZarembaSeven/PureRowLaws.lean#L414 \"ZarembaSeven.digit_blind_empty\") `digit_blind_empty` |\n| Theorem 13 | no system of productions with connectors at most five, the end window and shaped base words has a name of cofactor one | [`PureNameMinimal.lean:322`](lean/ZarembaSeven/PureNameMinimal.lean#L322 \"ZarembaSeven.pure_name_empty_prod\") `pure_name_empty_prod`, [`PureNameMinimal.lean:186`](lean/ZarembaSeven/PureNameMinimal.lean#L186 \"ZarembaSeven.pure_name_empty_core\") `pure_name_empty_core`, [`PureNameEmpty.lean:296`](lean/ZarembaSeven/PureNameEmpty.lean#L296 \"ZarembaSeven.pure_name_empty\") `pure_name_empty`, [`PureNameMinimal.lean:30`](lean/ZarembaSeven/PureNameMinimal.lean#L30 \"ZarembaSeven.three_half_dead\") `three_half_dead` |\n| Theorem 14 | six obstructions | [`Residues.lean:143`](lean/ZarembaSeven/Residues.lean#L143 \"ZarembaSeven.no_congruence_certificate\") `no_congruence_certificate`, [`Glue.lean:82`](lean/ZarembaSeven/Glue.lean#L82 \"ZarembaSeven.middle_word_wall\") `middle_word_wall`, [`OddOrbitNo.lean:27`](lean/ZarembaSeven/OddOrbitNo.lean#L27 \"ZarembaSeven.oddOrb_classical_even\") `oddOrb_classical_even`, [`SelfFoldBarrier.lean:34`](lean/ZarembaSeven/SelfFoldBarrier.lean#L34 \"ZarembaSeven.selfFold_junction_barrier\") `selfFold_junction_barrier`, [`Linkage.lean:208`](lean/ZarembaSeven/Linkage.lean#L208 \"ZarembaSeven.linkage_fold_blocked\") `linkage_fold_blocked`, [`LetteredLaws.lean:353`](lean/ZarembaSeven/LetteredLaws.lean#L353 \"ZarembaSeven.pure_prefix_exclusion\") `pure_prefix_exclusion` |\n| Proposition 15 | a calibration system with connectors $`1`$ and $`7`$ reaches every $`7^n`$ | [`LetteredLaws.lean:288`](lean/ZarembaSeven/LetteredLaws.lean#L288 \"ZarembaSeven.carried_levels_bits_seven\") `carried_levels_bits_seven`, [`LetteredLaws.lean:270`](lean/ZarembaSeven/LetteredLaws.lean#L270 \"ZarembaSeven.W7\") `W7` |\n| Theorem 16 | tower systems give infinitely many odd $`c`$ with $`7^c`$ $`5`$-Zaremba; the question implies this | [`OddOrbitTower.lean:106`](lean/ZarembaSeven/OddOrbitTower.lean#L106 \"ZarembaSeven.oddOrb_tower_of_sys\") `oddOrb_tower_of_sys`, [`OddOrbitSysYShift.lean:62`](lean/ZarembaSeven/OddOrbitSysYShift.lean#L62 \"ZarembaSeven.oddOrb_sysY_oddTower_of_shift\") `oddOrb_sysY_oddTower_of_shift`, [`Sanity.lean:61`](lean/ZarembaSeven/Sanity.lean#L61 \"ZarembaSeven.oddTower_of_statement\") `oddTower_of_statement` |\n| Theorem 17 | a fold of words of different levels has the valuation of the lower level; every carry vanishes; no name of cofactor one with carries | [`CarryVanish.lean:52`](lean/ZarembaSeven/CarryVanish.lean#L52 \"ZarembaSeven.fold_valuation_left\") `fold_valuation_left`, [`CarryVanish.lean:88`](lean/ZarembaSeven/CarryVanish.lean#L88 \"ZarembaSeven.carry_zero\") `carry_zero`, [`CarryVanish.lean:124`](lean/ZarembaSeven/CarryVanish.lean#L124 \"ZarembaSeven.carry_pure_empty\") `carry_pure_empty`, [`CarryFold.lean:154`](lean/ZarembaSeven/CarryFold.lean#L154 \"ZarembaSeven.carry_balance_split\") `carry_balance_split` |\n| Proposition 18 | three factors: a valuation above the least exponent forces it twice | [`ThreeFactorValuation.lean:182`](lean/ZarembaSeven/ThreeFactorValuation.lean#L182 \"ZarembaSeven.triple_least_twice\") `triple_least_twice`, [`ThreeFactorValuation.lean:61`](lean/ZarembaSeven/ThreeFactorValuation.lean#L61 \"ZarembaSeven.triple_least_left\") `triple_least_left`, [`ThreeFactorValuation.lean:28`](lean/ZarembaSeven/ThreeFactorValuation.lean#L28 \"ZarembaSeven.triple_q_entry\") `triple_q_entry` |\n\nOutside Lean, argued in the note: the induction on $`j`$ in Corollary 2 from `Shaped.sq`, `shaped_seven` and `shaped_seven_cube`, and the comparison of the formal statement with Hughes's wording (in Lean, `statement_iff_source` writes every clause out). Cited from the literature, not used in any proof: Hughes's Theorem 1 (odd parts up to $`41`$ and the exponents $`43`$, $`86`$), the witnesses of T. Correia for the odd parts $`43`$ and $`45`$ (Zenodo, doi:10.5281/zenodo.24867026), Komatsu's bound $`3`$ for $`7^{c\\cdot2^j}`$ with odd $`c\\le11`$ (Sarajevo J. Math. 1 (2005), 9–13), Dubno's bound $`5`$ for the powers of $`12`$ and $`18`$ (Amer. Math. Monthly 131 (2024), 530–535, [arXiv:2310.11279](https://arxiv.org/abs/2310.11279)), Shulga's bound $`\\mathrm{rad}(q)-1`$, which is $`6`$ for every $`7^n`$ (Bull. London Math. Soc. 56 (2024), 2615–2624, doi:10.1112/blms.13087), and Z. Wang's claim of bound $`5`$ for every exponent of odd part at most $`73`$ (Hexagon preprint 2612.03262v1, 2026, Theorem 1). No third-party code is copied or adapted. The doubling follows Hughes's Proposition 4, the twisted folds and the classical-fold obstruction follow his Lemma 3, and the middle-word statement follows the one written for the prime eleven in the README of the repository Svyable/zaremba-fold (commit 907cc4821c05); these sources were read, and the Lean proofs were written for this result.\n\n[Guide](GUIDE.pdf) · [Research note](zaremba-bound-five-powers-of-seven.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ZarembaSeven`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 22003,
+  "readme_lines": 90,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Powers of seven with partial quotients at most five: doubling, the odd junction and carried fold systems",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Our contribution",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 26
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 46
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 50
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 82
+    }
+  ],
+  "sections": {
+    "Powers of seven with partial quotients at most five: doubling, the odd junction and carried fold systems": {
+      "level": 1,
+      "line": 1,
+      "chars": 21894,
+      "text": "Zaremba's conjecture at bound $`5`$ for an integer $`q\\ge2`$ asks for a numerator $`a`$ prime to $`q`$ such that every partial quotient of $`a/q=[0;a_1,\\dots,a_L]`$ is at most $`5`$. T. B. Hughes asks: \"Prove (or refute) Zaremba's conjecture at bound 5 for every $`7^n`$ ($`n\\ge1`$) simultaneously\" ([T. B. Hughes, Conjecture 5, item 2](https://mathdiscoveries.org/results/zaremba-powers-of-7), Edition 7, 2026). This package proves new theorems on the authors' question, on the way to its answer: they govern the odd step $`7^{2c+1}`$ that the doubling cannot reach, and they close two methods of building all powers $`7^n`$ at once. Results claimed earlier and proved again here are credited after the list.\n\n## Our contribution\n\nTheorems proved here, each checked by the Lean kernel, and absent from the literature we searched (the bound-$`5`$ results on powers of seven, the uniform bounds, and the fold methods of Hughes and Wang):\n\n- **Theorem 5.** The junction law: if a fold of two words with letters at most five, of denominators $`s_u7^a`$ and $`s_v7^a`$ with $`a\\ge1`$, positive integral connector and cofactors at least $`2`$ and prime to $`7`$, has the denominator $`7^{2a+1}`$, then its connector is one and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$ (`junction_law`).\n- **Proposition 6.** The shaped odd fold: halves satisfying the relation of the junction law fold with connector one into an explicit shaped word of $`7^{2a+1}`$ (`shaped_odd_junction`).\n- **Theorem 7.** Level assembly: the denominator, determinant and link laws of a binary fold system hold at every level once they hold on a base block of levels (`carried_levels_bits_from`).\n- **Proposition 8.** The fold law: in a binary fold system with denominators $`s(U)7^n`$ and determinants $`\\pm1`$ at every level, the balance identities and the production links follow from the fold equations alone (`prod_lam_link`).\n- **Proposition 9.** The height window: a fold of halves in the end window satisfies $`13s_Xs_Y\\le42gs\\le(42x+29)s_Xs_Y`$, and a common divisor of two cofactors of a production divides the third (`fold_height_upper`).\n- **Proposition 10.** The odd production of a name of cofactor one has halves of cofactors $`(1,2)`$, $`(2,3)`$ or $`(3,4)`$ up to order (`pure_odd_shapes`).\n- **Proposition 11.** Half links: a link of value $`\\pm\\frac12`$ separates the $`2`$-adic valuations of the cofactors, and no system has every odd link value in $`\\{0,\\pm\\frac12\\}`$ (`half_link_two_adic`, `two_sheet_no`).\n- **Proposition 12.** Exchange: at a name of cofactor one the $`X`$-child of each odd half has cofactor one and its $`Y`$-child carries the cofactor of the other half, and the digit-blind class of systems is empty (`pure_odd_exchange`, `digit_blind_empty`).\n- **Theorem 13.** No binary fold system with connectors $`1,\\dots,5`$, words in the end window $`\\frac16\\le b/q\\le\\frac67`$ at every level and shaped base words has a name of cofactor one, so such systems never carry the powers $`7^n`$ themselves (`pure_name_empty_prod`).\n- **Theorem 14.** Five obstructions: no congruence on the denominator excludes a power of seven; a middle word gluing words of $`7^c`$ and $`7^{c_2}`$ into a word of $`7^{c+c_2+1}`$ is the single letter $`6`$ (the prime-seven form of a statement for the prime eleven in the README of Svyable/zaremba-fold); a junction of two self-folds of words of $`7^a`$, $`a\\ge2`$, onto $`7^N`$, $`N\\ge2a+2`$, has self-fold connectors one; a word of $`7^c`$, one letter and a classical fold word of $`2^b7^c`$ with $`4c<b`$ never glue to a power of seven; and no system has a pure name that is its own left half (`no_congruence_certificate`, `middle_word_wall`, `selfFold_junction_barrier`, `linkage_fold_blocked`, `pure_prefix_exclusion`).\n- **Proposition 15.** Calibration: with the connector seven the algebraic laws admit a name of cofactor one, so every obstruction must use the letter bound five (`carried_levels_bits_seven`).\n- **Theorem 16.** Tower systems: a tower system with connectors $`2,\\dots,5`$, shaped base words and a name of cofactor one gives infinitely many odd $`c`$ with $`7^c`$ $`5`$-Zaremba (`oddOrb_tower_of_sys`).\n- **Theorem 17.** Carries balance and vanish: a fold of words of different levels has the $`7`$-adic valuation of the lower level, so every carry of a system with a carry is zero and such systems have no name of cofactor one either (`carry_balance_split`, `fold_valuation_left`, `carry_zero`, `carry_pure_empty`).\n- **Proposition 18.** Three factors: if $`7^{k+1}`$ divides the upper left entry of $`M_1\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)M_2\\left(\\begin{smallmatrix}y&f\\\\1&0\\end{smallmatrix}\\right)M_3`$, where $`q(M_i)=s_i7^{k_i}`$, $`7\\nmid s_i`$, $`\\det M_i=\\pm1`$, the signs $`e`$ and $`f`$ are $`\\pm1`$ and $`k=\\min k_i`$, then the least exponent is attained at least twice (`triple_least_twice`).\n\nProved again here, with credit. This package also gives an independent proof, checked by the Lean kernel, of a result claimed earlier: T. B. Hughes, Theorem 1 of his preprint on powers of seven (mathdiscoveries.org, Edition 7, 2026). The powers $`7^{2^j}`$, $`7^{3\\cdot2^j}`$ ($`j\\ge0`$) and $`7^7`$ are $`5`$-Zaremba (Theorem 1, Corollary 2 and Theorem 3 here, `Shaped.sq`, `shaped_seven_cube`, `twisted_two_step_three`), through his doubling (Proposition 4) and his twisted fold (Lemma 3); for these exponents T. Komatsu proved the stronger bound $`3`$ (Sarajevo J. Math. 1 (2005), 9–13). The reduction to odd exponents (Theorem 4, `statement_of_odd_shaped`) is his Proposition 4 read as an induction, and the classical-fold obstruction (Theorem 14(c), `oddOrb_classical_even`) is his Lemma 3(2). The middle-word wall (`middle_word_wall`) is the prime-seven form of a statement written for the prime eleven in the README of Svyable/zaremba-fold (commit 907cc4821c05).\n\n## Result\n\nFor a word $`w=(k_1,\\dots,k_L)`$ let $`M(w)=\\prod_i\\left(\\begin{smallmatrix}k_i&1\\\\1&0\\end{smallmatrix}\\right)=\\left(\\begin{smallmatrix}q&b\\\\a&s\\end{smallmatrix}\\right)`$, so that $`a/q=[0;w]`$ and $`b/q=[0;k_L,\\dots,k_1]`$. A word with letters in $`\\{1,\\dots,5\\}`$ is *shaped* if it begins with a letter in $`\\{2,3,4\\}`$ or with $`1`$ followed by a letter in $`\\{1,2,3\\}`$, and ends with a letter in $`\\{2,3,4\\}`$ or with a letter in $`\\{1,2,3\\}`$ followed by $`1`$; an integer is shaped if it is the denominator of a shaped word.\n\n**Theorem 1.** A shaped integer is $`5`$-Zaremba; if $`q`$ is shaped, so is $`q^2`$; $`7`$ and $`7^3`$ are shaped. Hence $`7^{2^j}`$ and $`7^{3\\cdot2^j}`$ are $`5`$-Zaremba for every $`j\\ge0`$ (Corollary 2).\n\n**Theorem 3.** $`7^7`$ is $`5`$-Zaremba.\n\n**Theorem 4.** If $`7^{2c+1}`$ is shaped for every $`c\\ge1`$, then every $`7^n`$, $`n\\ge1`$, is $`5`$-Zaremba.\n\n**Theorem 5 (junction law).** Let $`a\\ge1`$, $`x\\ge1`$ and $`e=\\pm1`$. If $`u,v`$ have letters at most five and denominators $`s_u7^a`$, $`s_v7^b`$ with $`7\\nmid s_us_v`$, and $`M(u)\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)M(v)^{\\mathsf T}`$ has the denominator $`7^{2a+1}`$ with $`s_u,s_v\\ge2`$, then $`a=b`$, $`e=-1`$, $`x=1`$, $`b_us_v-s_ub_v=(7-s_us_v)7^a`$ and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$.\n\n**Theorem 13 (no pure name).** Let words $`W_n(U)`$, indexed by levels $`n\\ge N_0`$ and names $`U`$, satisfy $`M(W_{2n+\\beta}(U))=M(W_n(X_\\beta U))\\left(\\begin{smallmatrix}x_\\beta(U)&-1\\\\1&0\\end{smallmatrix}\\right)M(W_n(Y_\\beta U))^{\\mathsf T}`$, have denominators $`s(U)7^n`$ with $`s(U)>0`$ prime to $`7`$ and determinants $`\\varepsilon(U)=\\pm1`$, with $`1\\le x_\\beta\\le5`$, the end window $`\\frac16\\le b/q\\le\\frac67`$ at every level, and shaped words at the level $`N_0`$. Then no name has $`s(U)=1`$.\n\n**Theorem 17 (carries vanish).** A fold of words of different levels has the $`7`$-adic valuation of the lower level; so in a system with a carry, $`W_{2n+\\beta}(U)=\\mathrm J(W_n(X_\\beta U),x,-1,W_{n-\\rho_\\beta(U)}(Y_\\beta U))`$, with cofactors prime to $`7`$ and signs $`\\pm1`$, every carry is zero, and with connectors at most five, the end window and shaped base words no name has $`s(U)=1`$.\n\n**Proposition 18 (three factors).** If $`q(M_i)=s_i7^{k_i}`$ with $`7\\nmid s_i`$, $`\\det M_i=\\pm1`$, and $`7^{k+1}`$, $`k=\\min k_i`$, divides the upper left entry of $`M_1\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)M_2\\left(\\begin{smallmatrix}y&f\\\\1&0\\end{smallmatrix}\\right)M_3`$ with signs $`e`$ and $`f`$ equal to $`\\pm1`$, then the least exponent is attained at least twice.\n\nThe note adds Proposition 6 (a shaped odd fold), Theorem 7 (level assembly), Proposition 8 (the balance and link laws follow from the fold equations), Propositions 9 to 12 (windows, half links, exchange), Theorem 14 (six obstructions), Proposition 15 (a calibration system with the connector seven) and Theorem 16 (tower systems imply infinitely many odd exponents).\n\n## How the proof works\n\nThe junction $`\\mathrm J(X,x,e,Y)=X\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)Y^{\\mathsf T}`$ of two word matrices is the matrix of a word again, and its denominator is $`x\\,q_Xq_Y+b_Xq_Y+e\\,q_Xb_Y`$. With $`X=Y`$, $`x=1`$, $`e=-1`$ this is $`q^2`$: the fold of a word with itself squares its denominator, and the starts and ends of a shaped word keep the merged letters between one and five. Starting from $`2/7=[0;3,2]`$ and $`72/343=[0;4,1,3,4,4]`$, squaring gives Theorem 1, and strong induction on the exponent (even exponents by squaring, odd ones by hypothesis) gives Theorem 4. Theorem 3 uses two twisted folds that glue a word of $`7^3`$, one letter and a word of $`2\\cdot7^3`$ (or a tail) into a word of $`7^7`$. For the odd step, the denominator formula read $`7`$-adically gives the junction law, and the end bounds of words with letters at most five leave seven products of cofactors. Fold systems organize all levels at once. The fold equation two levels up writes the defect of each balance identity as $`7^{k+\\gamma}`$ times the defect of a production link at level $`k`$, for every $`k`$, so both vanish (Proposition 8). The height window then forces the halves of a name of cofactor one into three pairs, and $`2`$-adic and $`3`$-adic readings of the forced links exclude each pair (Theorem 13). Read modulo $`7^{k+1}`$, a fold of a word of level $`k+d`$ with a word of level $`k`$ is $`b_Xq_Y`$ with $`b_X`$ prime to seven, so its valuation is $`k`$; a carried word of level $`2n+\\beta`$ would need valuation $`2n+\\beta`$, so every carry vanishes (Theorem 17). The same reading of three factors gives Proposition 18.\n\n## Formal verification\n\nLean checks every numbered statement of the note; the one step argued only in the note is the induction on $`j`$ in Corollary 2. The table lists the main declarations; [the formalization notes](lean/README.md) match all eighteen numbered statements to their declarations. The question is the proposition [`Statement.lean:38`](lean/ZarembaSeven/Statement.lean#L38 \"ZarembaSeven.Statement\") `Statement`; Theorem 4 reduces it to the odd exponents.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1(a) | a shaped integer is $`5`$-Zaremba | [`Doubling.lean:123`](lean/ZarembaSeven/Doubling.lean#L123 \"ZarembaSeven.Shaped\") `Shaped`, [`Doubling.lean:138`](lean/ZarembaSeven/Doubling.lean#L138 \"ZarembaSeven.Shaped.isZaremba\") `Shaped.isZaremba` |\n| Theorem 1(b) | if $`q`$ is shaped, so is $`q^2`$ | [`Doubling.lean:183`](lean/ZarembaSeven/Doubling.lean#L183 \"ZarembaSeven.Shaped.sq\") `Shaped.sq`, [`Doubling.lean:65`](lean/ZarembaSeven/Doubling.lean#L65 \"ZarembaSeven.fold_word\") `fold_word` |\n| Theorem 1(c) | $`7`$ and $`7^3`$ are shaped: $`2/7=[0;3,2]`$, $`72/343=[0;4,1,3,4,4]`$ | [`Doubling.lean:187`](lean/ZarembaSeven/Doubling.lean#L187 \"ZarembaSeven.shaped_seven\") `shaped_seven`, [`Doubling.lean:275`](lean/ZarembaSeven/Doubling.lean#L275 \"ZarembaSeven.shaped_seven_cube\") `shaped_seven_cube` |\n| Corollary 2 | $`7^{2^j}`$ and $`7^{3\\cdot2^j}`$ are $`5`$-Zaremba | [`Doubling.lean:183`](lean/ZarembaSeven/Doubling.lean#L183 \"ZarembaSeven.Shaped.sq\") `Shaped.sq`, [`Doubling.lean:286`](lean/ZarembaSeven/Doubling.lean#L286 \"ZarembaSeven.shaped_seven_sq\") `shaped_seven_sq`, [`Doubling.lean:138`](lean/ZarembaSeven/Doubling.lean#L138 \"ZarembaSeven.Shaped.isZaremba\") `Shaped.isZaremba` |\n| Theorem 3 | $`7^7`$ is $`5`$-Zaremba (two twisted folds) | [`Twisted.lean:401`](lean/ZarembaSeven/Twisted.lean#L401 \"ZarembaSeven.twisted_two_step_three\") `twisted_two_step_three`, [`TwistedLayer.lean:634`](lean/ZarembaSeven/TwistedLayer.lean#L634 \"ZarembaSeven.twisted_five_step_three\") `twisted_five_step_three`, [`Twisted.lean:206`](lean/ZarembaSeven/Twisted.lean#L206 \"ZarembaSeven.twisted_two_step\") `twisted_two_step`, [`TwistedLayer.lean:42`](lean/ZarembaSeven/TwistedLayer.lean#L42 \"ZarembaSeven.twisted_step\") `twisted_step` |\n| Theorem 4 | if every $`7^{2c+1}`$, $`c\\ge1`$, is shaped, every $`7^n`$ is $`5`$-Zaremba | [`Doubling.lean:222`](lean/ZarembaSeven/Doubling.lean#L222 \"ZarembaSeven.statement_of_odd_shaped\") `statement_of_odd_shaped`, [`Doubling.lean:195`](lean/ZarembaSeven/Doubling.lean#L195 \"ZarembaSeven.shaped_pow_seven\") `shaped_pow_seven` |\n| The question | the formal statement and its clause-by-clause reading | [`Statement.lean:38`](lean/ZarembaSeven/Statement.lean#L38 \"ZarembaSeven.Statement\") `Statement`, [`Statement.lean:16`](lean/ZarembaSeven/Statement.lean#L16 \"ZarembaSeven.IsZaremba\") `IsZaremba`, [`Statement.lean:9`](lean/ZarembaSeven/Statement.lean#L9 \"ZarembaSeven.quotients\") `quotients`, [`Sanity.lean:43`](lean/ZarembaSeven/Sanity.lean#L43 \"ZarembaSeven.statement_iff_source\") `statement_iff_source` |\n| Theorem 5 | junction law: connector one and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$ | [`Junction.lean:203`](lean/ZarembaSeven/Junction.lean#L203 \"ZarembaSeven.junction_law\") `junction_law`, [`Junction.lean:34`](lean/ZarembaSeven/Junction.lean#L34 \"ZarembaSeven.junctionMat\") `junctionMat` |\n| Proposition 6 | a shaped fold of $`7^{2a+1}`$ from two halves with the junction relation | [`Doubling.lean:230`](lean/ZarembaSeven/Doubling.lean#L230 \"ZarembaSeven.shaped_odd_junction\") `shaped_odd_junction` |\n| Theorem 7 | level assembly from a base block, every level | [`CarriedBitsFrom.lean:19`](lean/ZarembaSeven/CarriedBitsFrom.lean#L19 \"ZarembaSeven.carried_levels_bits_from\") `carried_levels_bits_from`, [`CarriedBits.lean:184`](lean/ZarembaSeven/CarriedBits.lean#L184 \"ZarembaSeven.carried_levels_bits_witness\") `carried_levels_bits_witness` |\n| Proposition 8 | the balance identity and the production links follow from the fold equations | [`PureNameMinimal.lean:282`](lean/ZarembaSeven/PureNameMinimal.lean#L282 \"ZarembaSeven.prod_lam_link\") `prod_lam_link`, [`PureNameMinimal.lean:214`](lean/ZarembaSeven/PureNameMinimal.lean#L214 \"ZarembaSeven.prod_fold_identity\") `prod_fold_identity` |\n| Proposition 9 | height window $`13\\,s_Xs_Y\\le42\\,gs\\le(42x+29)\\,s_Xs_Y`$ and gcd closure | [`LetteredLaws.lean:213`](lean/ZarembaSeven/LetteredLaws.lean#L213 \"ZarembaSeven.fold_height_lower\") `fold_height_lower`, [`LetteredLaws.lean:328`](lean/ZarembaSeven/LetteredLaws.lean#L328 \"ZarembaSeven.fold_height_upper\") `fold_height_upper`, [`PureDemand.lean:84`](lean/ZarembaSeven/PureDemand.lean#L84 \"ZarembaSeven.even_row_data\") `even_row_data` |\n| Proposition 10 | the halves of a pure name; shaped windows | [`OddCoreSet.lean:165`](lean/ZarembaSeven/OddCoreSet.lean#L165 \"ZarembaSeven.odd_core_set\") `odd_core_set`, [`PureHalf.lean:48`](lean/ZarembaSeven/PureHalf.lean#L48 \"ZarembaSeven.pure_half_odd_demand\") `pure_half_odd_demand`, [`PureExchange.lean:283`](lean/ZarembaSeven/PureExchange.lean#L283 \"ZarembaSeven.pure_odd_shapes\") `pure_odd_shapes`, [`PureRowLaws.lean:104`](lean/ZarembaSeven/PureRowLaws.lean#L104 \"ZarembaSeven.prod_window\") `prod_window` |\n| Proposition 11 | half links: two-adic descent, no system on $`\\{0,\\pm\\frac12\\}`$ | [`OddRowHalf.lean:16`](lean/ZarembaSeven/OddRowHalf.lean#L16 \"ZarembaSeven.odd_row_half\") `odd_row_half`, [`HalfLinkTwoAdic.lean:20`](lean/ZarembaSeven/HalfLinkTwoAdic.lean#L20 \"ZarembaSeven.half_link_two_adic\") `half_link_two_adic`, [`TwoSheetLoc.lean:126`](lean/ZarembaSeven/TwoSheetLoc.lean#L126 \"ZarembaSeven.two_sheet_loc\") `two_sheet_loc`, [`TwoSheetLoc.lean:157`](lean/ZarembaSeven/TwoSheetLoc.lean#L157 \"ZarembaSeven.two_sheet_no\") `two_sheet_no` |\n| Proposition 12 | the exchange of the halves and the digit-blind class | [`PureExchange.lean:331`](lean/ZarembaSeven/PureExchange.lean#L331 \"ZarembaSeven.pure_odd_exchange\") `pure_odd_exchange`, [`LinkExchange.lean:179`](lean/ZarembaSeven/LinkExchange.lean#L179 \"ZarembaSeven.pure_second_level\") `pure_second_level`, [`PureRowLaws.lean:414`](lean/ZarembaSeven/PureRowLaws.lean#L414 \"ZarembaSeven.digit_blind_empty\") `digit_blind_empty` |\n| Theorem 13 | no system of productions with connectors at most five, the end window and shaped base words has a name of cofactor one | [`PureNameMinimal.lean:322`](lean/ZarembaSeven/PureNameMinimal.lean#L322 \"ZarembaSeven.pure_name_empty_prod\") `pure_name_empty_prod`, [`PureNameMinimal.lean:186`](lean/ZarembaSeven/PureNameMinimal.lean#L186 \"ZarembaSeven.pure_name_empty_core\") `pure_name_empty_core`, [`PureNameEmpty.lean:296`](lean/ZarembaSeven/PureNameEmpty.lean#L296 \"ZarembaSeven.pure_name_empty\") `pure_name_empty`, [`PureNameMinimal.lean:30`](lean/ZarembaSeven/PureNameMinimal.lean#L30 \"ZarembaSeven.three_half_dead\") `three_half_dead` |\n| Theorem 14 | six obstructions | [`Residues.lean:143`](lean/ZarembaSeven/Residues.lean#L143 \"ZarembaSeven.no_congruence_certificate\") `no_congruence_certificate`, [`Glue.lean:82`](lean/ZarembaSeven/Glue.lean#L82 \"ZarembaSeven.middle_word_wall\") `middle_word_wall`, [`OddOrbitNo.lean:27`](lean/ZarembaSeven/OddOrbitNo.lean#L27 \"ZarembaSeven.oddOrb_classical_even\") `oddOrb_classical_even`, [`SelfFoldBarrier.lean:34`](lean/ZarembaSeven/SelfFoldBarrier.lean#L34 \"ZarembaSeven.selfFold_junction_barrier\") `selfFold_junction_barrier`, [`Linkage.lean:208`](lean/ZarembaSeven/Linkage.lean#L208 \"ZarembaSeven.linkage_fold_blocked\") `linkage_fold_blocked`, [`LetteredLaws.lean:353`](lean/ZarembaSeven/LetteredLaws.lean#L353 \"ZarembaSeven.pure_prefix_exclusion\") `pure_prefix_exclusion` |\n| Proposition 15 | a calibration system with connectors $`1`$ and $`7`$ reaches every $`7^n`$ | [`LetteredLaws.lean:288`](lean/ZarembaSeven/LetteredLaws.lean#L288 \"ZarembaSeven.carried_levels_bits_seven\") `carried_levels_bits_seven`, [`LetteredLaws.lean:270`](lean/ZarembaSeven/LetteredLaws.lean#L270 \"ZarembaSeven.W7\") `W7` |\n| Theorem 16 | tower systems give infinitely many odd $`c`$ with $`7^c`$ $`5`$-Zaremba; the question implies this | [`OddOrbitTower.lean:106`](lean/ZarembaSeven/OddOrbitTower.lean#L106 \"ZarembaSeven.oddOrb_tower_of_sys\") `oddOrb_tower_of_sys`, [`OddOrbitSysYShift.lean:62`](lean/ZarembaSeven/OddOrbitSysYShift.lean#L62 \"ZarembaSeven.oddOrb_sysY_oddTower_of_shift\") `oddOrb_sysY_oddTower_of_shift`, [`Sanity.lean:61`](lean/ZarembaSeven/Sanity.lean#L61 \"ZarembaSeven.oddTower_of_statement\") `oddTower_of_statement` |\n| Theorem 17 | a fold of words of different levels has the valuation of the lower level; every carry vanishes; no name of cofactor one with carries | [`CarryVanish.lean:52`](lean/ZarembaSeven/CarryVanish.lean#L52 \"ZarembaSeven.fold_valuation_left\") `fold_valuation_left`, [`CarryVanish.lean:88`](lean/ZarembaSeven/CarryVanish.lean#L88 \"ZarembaSeven.carry_zero\") `carry_zero`, [`CarryVanish.lean:124`](lean/ZarembaSeven/CarryVanish.lean#L124 \"ZarembaSeven.carry_pure_empty\") `carry_pure_empty`, [`CarryFold.lean:154`](lean/ZarembaSeven/CarryFold.lean#L154 \"ZarembaSeven.carry_balance_split\") `carry_balance_split` |\n| Proposition 18 | three factors: a valuation above the least exponent forces it twice | [`ThreeFactorValuation.lean:182`](lean/ZarembaSeven/ThreeFactorValuation.lean#L182 \"ZarembaSeven.triple_least_twice\") `triple_least_twice`, [`ThreeFactorValuation.lean:61`](lean/ZarembaSeven/ThreeFactorValuation.lean#L61 \"ZarembaSeven.triple_least_left\") `triple_least_left`, [`ThreeFactorValuation.lean:28`](lean/ZarembaSeven/ThreeFactorValuation.lean#L28 \"ZarembaSeven.triple_q_entry\") `triple_q_entry` |\n\nOutside Lean, argued in the note: the induction on $`j`$ in Corollary 2 from `Shaped.sq`, `shaped_seven` and `shaped_seven_cube`, and the comparison of the formal statement with Hughes's wording (in Lean, `statement_iff_source` writes every clause out). Cited from the literature, not used in any proof: Hughes's Theorem 1 (odd parts up to $`41`$ and the exponents $`43`$, $`86`$), the witnesses of T. Correia for the odd parts $`43`$ and $`45`$ (Zenodo, doi:10.5281/zenodo.24867026), Komatsu's bound $`3`$ for $`7^{c\\cdot2^j}`$ with odd $`c\\le11`$ (Sarajevo J. Math. 1 (2005), 9–13), Dubno's bound $`5`$ for the powers of $`12`$ and $`18`$ (Amer. Math. Monthly 131 (2024), 530–535, [arXiv:2310.11279](https://arxiv.org/abs/2310.11279)), Shulga's bound $`\\mathrm{rad}(q)-1`$, which is $`6`$ for every $`7^n`$ (Bull. London Math. Soc. 56 (2024), 2615–2624, doi:10.1112/blms.13087), and Z. Wang's claim of bound $`5`$ for every exponent of odd part at most $`73`$ (Hexagon preprint 2612.03262v1, 2026, Theorem 1). No third-party code is copied or adapted. The doubling follows Hughes's Proposition 4, the twisted folds and the classical-fold obstruction follow his Lemma 3, and the middle-word statement follows the one written for the prime eleven in the README of the repository Svyable/zaremba-fold (commit 907cc4821c05); these sources were read, and the Lean proofs were written for this result.\n\n[Guide](GUIDE.pdf) · [Research note](zaremba-bound-five-powers-of-seven.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `ZarembaSeven`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Our contribution": {
+      "level": 2,
+      "line": 5,
+      "chars": 5109,
+      "text": "Theorems proved here, each checked by the Lean kernel, and absent from the literature we searched (the bound-$`5`$ results on powers of seven, the uniform bounds, and the fold methods of Hughes and Wang):\n\n- **Theorem 5.** The junction law: if a fold of two words with letters at most five, of denominators $`s_u7^a`$ and $`s_v7^a`$ with $`a\\ge1`$, positive integral connector and cofactors at least $`2`$ and prime to $`7`$, has the denominator $`7^{2a+1}`$, then its connector is one and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$ (`junction_law`).\n- **Proposition 6.** The shaped odd fold: halves satisfying the relation of the junction law fold with connector one into an explicit shaped word of $`7^{2a+1}`$ (`shaped_odd_junction`).\n- **Theorem 7.** Level assembly: the denominator, determinant and link laws of a binary fold system hold at every level once they hold on a base block of levels (`carried_levels_bits_from`).\n- **Proposition 8.** The fold law: in a binary fold system with denominators $`s(U)7^n`$ and determinants $`\\pm1`$ at every level, the balance identities and the production links follow from the fold equations alone (`prod_lam_link`).\n- **Proposition 9.** The height window: a fold of halves in the end window satisfies $`13s_Xs_Y\\le42gs\\le(42x+29)s_Xs_Y`$, and a common divisor of two cofactors of a production divides the third (`fold_height_upper`).\n- **Proposition 10.** The odd production of a name of cofactor one has halves of cofactors $`(1,2)`$, $`(2,3)`$ or $`(3,4)`$ up to order (`pure_odd_shapes`).\n- **Proposition 11.** Half links: a link of value $`\\pm\\frac12`$ separates the $`2`$-adic valuations of the cofactors, and no system has every odd link value in $`\\{0,\\pm\\frac12\\}`$ (`half_link_two_adic`, `two_sheet_no`).\n- **Proposition 12.** Exchange: at a name of cofactor one the $`X`$-child of each odd half has cofactor one and its $`Y`$-child carries the cofactor of the other half, and the digit-blind class of systems is empty (`pure_odd_exchange`, `digit_blind_empty`).\n- **Theorem 13.** No binary fold system with connectors $`1,\\dots,5`$, words in the end window $`\\frac16\\le b/q\\le\\frac67`$ at every level and shaped base words has a name of cofactor one, so such systems never carry the powers $`7^n`$ themselves (`pure_name_empty_prod`).\n- **Theorem 14.** Five obstructions: no congruence on the denominator excludes a power of seven; a middle word gluing words of $`7^c`$ and $`7^{c_2}`$ into a word of $`7^{c+c_2+1}`$ is the single letter $`6`$ (the prime-seven form of a statement for the prime eleven in the README of Svyable/zaremba-fold); a junction of two self-folds of words of $`7^a`$, $`a\\ge2`$, onto $`7^N`$, $`N\\ge2a+2`$, has self-fold connectors one; a word of $`7^c`$, one letter and a classical fold word of $`2^b7^c`$ with $`4c<b`$ never glue to a power of seven; and no system has a pure name that is its own left half (`no_congruence_certificate`, `middle_word_wall`, `selfFold_junction_barrier`, `linkage_fold_blocked`, `pure_prefix_exclusion`).\n- **Proposition 15.** Calibration: with the connector seven the algebraic laws admit a name of cofactor one, so every obstruction must use the letter bound five (`carried_levels_bits_seven`).\n- **Theorem 16.** Tower systems: a tower system with connectors $`2,\\dots,5`$, shaped base words and a name of cofactor one gives infinitely many odd $`c`$ with $`7^c`$ $`5`$-Zaremba (`oddOrb_tower_of_sys`).\n- **Theorem 17.** Carries balance and vanish: a fold of words of different levels has the $`7`$-adic valuation of the lower level, so every carry of a system with a carry is zero and such systems have no name of cofactor one either (`carry_balance_split`, `fold_valuation_left`, `carry_zero`, `carry_pure_empty`).\n- **Proposition 18.** Three factors: if $`7^{k+1}`$ divides the upper left entry of $`M_1\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)M_2\\left(\\begin{smallmatrix}y&f\\\\1&0\\end{smallmatrix}\\right)M_3`$, where $`q(M_i)=s_i7^{k_i}`$, $`7\\nmid s_i`$, $`\\det M_i=\\pm1`$, the signs $`e`$ and $`f`$ are $`\\pm1`$ and $`k=\\min k_i`$, then the least exponent is attained at least twice (`triple_least_twice`).\n\nProved again here, with credit. This package also gives an independent proof, checked by the Lean kernel, of a result claimed earlier: T. B. Hughes, Theorem 1 of his preprint on powers of seven (mathdiscoveries.org, Edition 7, 2026). The powers $`7^{2^j}`$, $`7^{3\\cdot2^j}`$ ($`j\\ge0`$) and $`7^7`$ are $`5`$-Zaremba (Theorem 1, Corollary 2 and Theorem 3 here, `Shaped.sq`, `shaped_seven_cube`, `twisted_two_step_three`), through his doubling (Proposition 4) and his twisted fold (Lemma 3); for these exponents T. Komatsu proved the stronger bound $`3`$ (Sarajevo J. Math. 1 (2005), 9–13). The reduction to odd exponents (Theorem 4, `statement_of_odd_shaped`) is his Proposition 4 read as an induction, and the classical-fold obstruction (Theorem 14(c), `oddOrb_classical_even`) is his Lemma 3(2). The middle-word wall (`middle_word_wall`) is the prime-seven form of a statement written for the prime eleven in the README of Svyable/zaremba-fold (commit 907cc4821c05)."
+    },
+    "Result": {
+      "level": 2,
+      "line": 26,
+      "chars": 2979,
+      "text": "For a word $`w=(k_1,\\dots,k_L)`$ let $`M(w)=\\prod_i\\left(\\begin{smallmatrix}k_i&1\\\\1&0\\end{smallmatrix}\\right)=\\left(\\begin{smallmatrix}q&b\\\\a&s\\end{smallmatrix}\\right)`$, so that $`a/q=[0;w]`$ and $`b/q=[0;k_L,\\dots,k_1]`$. A word with letters in $`\\{1,\\dots,5\\}`$ is *shaped* if it begins with a letter in $`\\{2,3,4\\}`$ or with $`1`$ followed by a letter in $`\\{1,2,3\\}`$, and ends with a letter in $`\\{2,3,4\\}`$ or with a letter in $`\\{1,2,3\\}`$ followed by $`1`$; an integer is shaped if it is the denominator of a shaped word.\n\n**Theorem 1.** A shaped integer is $`5`$-Zaremba; if $`q`$ is shaped, so is $`q^2`$; $`7`$ and $`7^3`$ are shaped. Hence $`7^{2^j}`$ and $`7^{3\\cdot2^j}`$ are $`5`$-Zaremba for every $`j\\ge0`$ (Corollary 2).\n\n**Theorem 3.** $`7^7`$ is $`5`$-Zaremba.\n\n**Theorem 4.** If $`7^{2c+1}`$ is shaped for every $`c\\ge1`$, then every $`7^n`$, $`n\\ge1`$, is $`5`$-Zaremba.\n\n**Theorem 5 (junction law).** Let $`a\\ge1`$, $`x\\ge1`$ and $`e=\\pm1`$. If $`u,v`$ have letters at most five and denominators $`s_u7^a`$, $`s_v7^b`$ with $`7\\nmid s_us_v`$, and $`M(u)\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)M(v)^{\\mathsf T}`$ has the denominator $`7^{2a+1}`$ with $`s_u,s_v\\ge2`$, then $`a=b`$, $`e=-1`$, $`x=1`$, $`b_us_v-s_ub_v=(7-s_us_v)7^a`$ and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$.\n\n**Theorem 13 (no pure name).** Let words $`W_n(U)`$, indexed by levels $`n\\ge N_0`$ and names $`U`$, satisfy $`M(W_{2n+\\beta}(U))=M(W_n(X_\\beta U))\\left(\\begin{smallmatrix}x_\\beta(U)&-1\\\\1&0\\end{smallmatrix}\\right)M(W_n(Y_\\beta U))^{\\mathsf T}`$, have denominators $`s(U)7^n`$ with $`s(U)>0`$ prime to $`7`$ and determinants $`\\varepsilon(U)=\\pm1`$, with $`1\\le x_\\beta\\le5`$, the end window $`\\frac16\\le b/q\\le\\frac67`$ at every level, and shaped words at the level $`N_0`$. Then no name has $`s(U)=1`$.\n\n**Theorem 17 (carries vanish).** A fold of words of different levels has the $`7`$-adic valuation of the lower level; so in a system with a carry, $`W_{2n+\\beta}(U)=\\mathrm J(W_n(X_\\beta U),x,-1,W_{n-\\rho_\\beta(U)}(Y_\\beta U))`$, with cofactors prime to $`7`$ and signs $`\\pm1`$, every carry is zero, and with connectors at most five, the end window and shaped base words no name has $`s(U)=1`$.\n\n**Proposition 18 (three factors).** If $`q(M_i)=s_i7^{k_i}`$ with $`7\\nmid s_i`$, $`\\det M_i=\\pm1`$, and $`7^{k+1}`$, $`k=\\min k_i`$, divides the upper left entry of $`M_1\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)M_2\\left(\\begin{smallmatrix}y&f\\\\1&0\\end{smallmatrix}\\right)M_3`$ with signs $`e`$ and $`f`$ equal to $`\\pm1`$, then the least exponent is attained at least twice.\n\nThe note adds Proposition 6 (a shaped odd fold), Theorem 7 (level assembly), Proposition 8 (the balance and link laws follow from the fold equations), Propositions 9 to 12 (windows, half links, exchange), Theorem 14 (six obstructions), Proposition 15 (a calibration system with the connector seven) and Theorem 16 (tower systems imply infinitely many odd exponents)."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 46,
+      "chars": 1649,
+      "text": "The junction $`\\mathrm J(X,x,e,Y)=X\\left(\\begin{smallmatrix}x&e\\\\1&0\\end{smallmatrix}\\right)Y^{\\mathsf T}`$ of two word matrices is the matrix of a word again, and its denominator is $`x\\,q_Xq_Y+b_Xq_Y+e\\,q_Xb_Y`$. With $`X=Y`$, $`x=1`$, $`e=-1`$ this is $`q^2`$: the fold of a word with itself squares its denominator, and the starts and ends of a shaped word keep the merged letters between one and five. Starting from $`2/7=[0;3,2]`$ and $`72/343=[0;4,1,3,4,4]`$, squaring gives Theorem 1, and strong induction on the exponent (even exponents by squaring, odd ones by hypothesis) gives Theorem 4. Theorem 3 uses two twisted folds that glue a word of $`7^3`$, one letter and a word of $`2\\cdot7^3`$ (or a tail) into a word of $`7^7`$. For the odd step, the denominator formula read $`7`$-adically gives the junction law, and the end bounds of words with letters at most five leave seven products of cofactors. Fold systems organize all levels at once. The fold equation two levels up writes the defect of each balance identity as $`7^{k+\\gamma}`$ times the defect of a production link at level $`k`$, for every $`k`$, so both vanish (Proposition 8). The height window then forces the halves of a name of cofactor one into three pairs, and $`2`$-adic and $`3`$-adic readings of the forced links exclude each pair (Theorem 13). Read modulo $`7^{k+1}`$, a fold of a word of level $`k+d`$ with a word of level $`k`$ is $`b_Xq_Y`$ with $`b_X`$ prime to seven, so its valuation is $`k`$; a carried word of level $`2n+\\beta`$ would need valuation $`2n+\\beta`$, so every carry vanishes (Theorem 17). The same reading of three factors gives Proposition 18."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 50,
+      "chars": 11127,
+      "text": "Lean checks every numbered statement of the note; the one step argued only in the note is the induction on $`j`$ in Corollary 2. The table lists the main declarations; [the formalization notes](lean/README.md) match all eighteen numbered statements to their declarations. The question is the proposition [`Statement.lean:38`](lean/ZarembaSeven/Statement.lean#L38 \"ZarembaSeven.Statement\") `Statement`; Theorem 4 reduces it to the odd exponents.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Theorem 1(a) | a shaped integer is $`5`$-Zaremba | [`Doubling.lean:123`](lean/ZarembaSeven/Doubling.lean#L123 \"ZarembaSeven.Shaped\") `Shaped`, [`Doubling.lean:138`](lean/ZarembaSeven/Doubling.lean#L138 \"ZarembaSeven.Shaped.isZaremba\") `Shaped.isZaremba` |\n| Theorem 1(b) | if $`q`$ is shaped, so is $`q^2`$ | [`Doubling.lean:183`](lean/ZarembaSeven/Doubling.lean#L183 \"ZarembaSeven.Shaped.sq\") `Shaped.sq`, [`Doubling.lean:65`](lean/ZarembaSeven/Doubling.lean#L65 \"ZarembaSeven.fold_word\") `fold_word` |\n| Theorem 1(c) | $`7`$ and $`7^3`$ are shaped: $`2/7=[0;3,2]`$, $`72/343=[0;4,1,3,4,4]`$ | [`Doubling.lean:187`](lean/ZarembaSeven/Doubling.lean#L187 \"ZarembaSeven.shaped_seven\") `shaped_seven`, [`Doubling.lean:275`](lean/ZarembaSeven/Doubling.lean#L275 \"ZarembaSeven.shaped_seven_cube\") `shaped_seven_cube` |\n| Corollary 2 | $`7^{2^j}`$ and $`7^{3\\cdot2^j}`$ are $`5`$-Zaremba | [`Doubling.lean:183`](lean/ZarembaSeven/Doubling.lean#L183 \"ZarembaSeven.Shaped.sq\") `Shaped.sq`, [`Doubling.lean:286`](lean/ZarembaSeven/Doubling.lean#L286 \"ZarembaSeven.shaped_seven_sq\") `shaped_seven_sq`, [`Doubling.lean:138`](lean/ZarembaSeven/Doubling.lean#L138 \"ZarembaSeven.Shaped.isZaremba\") `Shaped.isZaremba` |\n| Theorem 3 | $`7^7`$ is $`5`$-Zaremba (two twisted folds) | [`Twisted.lean:401`](lean/ZarembaSeven/Twisted.lean#L401 \"ZarembaSeven.twisted_two_step_three\") `twisted_two_step_three`, [`TwistedLayer.lean:634`](lean/ZarembaSeven/TwistedLayer.lean#L634 \"ZarembaSeven.twisted_five_step_three\") `twisted_five_step_three`, [`Twisted.lean:206`](lean/ZarembaSeven/Twisted.lean#L206 \"ZarembaSeven.twisted_two_step\") `twisted_two_step`, [`TwistedLayer.lean:42`](lean/ZarembaSeven/TwistedLayer.lean#L42 \"ZarembaSeven.twisted_step\") `twisted_step` |\n| Theorem 4 | if every $`7^{2c+1}`$, $`c\\ge1`$, is shaped, every $`7^n`$ is $`5`$-Zaremba | [`Doubling.lean:222`](lean/ZarembaSeven/Doubling.lean#L222 \"ZarembaSeven.statement_of_odd_shaped\") `statement_of_odd_shaped`, [`Doubling.lean:195`](lean/ZarembaSeven/Doubling.lean#L195 \"ZarembaSeven.shaped_pow_seven\") `shaped_pow_seven` |\n| The question | the formal statement and its clause-by-clause reading | [`Statement.lean:38`](lean/ZarembaSeven/Statement.lean#L38 \"ZarembaSeven.Statement\") `Statement`, [`Statement.lean:16`](lean/ZarembaSeven/Statement.lean#L16 \"ZarembaSeven.IsZaremba\") `IsZaremba`, [`Statement.lean:9`](lean/ZarembaSeven/Statement.lean#L9 \"ZarembaSeven.quotients\") `quotients`, [`Sanity.lean:43`](lean/ZarembaSeven/Sanity.lean#L43 \"ZarembaSeven.statement_iff_source\") `statement_iff_source` |\n| Theorem 5 | junction law: connector one and $`s_us_v\\in\\{6,10,12,15,18,20,22\\}`$ | [`Junction.lean:203`](lean/ZarembaSeven/Junction.lean#L203 \"ZarembaSeven.junction_law\") `junction_law`, [`Junction.lean:34`](lean/ZarembaSeven/Junction.lean#L34 \"ZarembaSeven.junctionMat\") `junctionMat` |\n| Proposition 6 | a shaped fold of $`7^{2a+1}`$ from two halves with the junction relation | [`Doubling.lean:230`](lean/ZarembaSeven/Doubling.lean#L230 \"ZarembaSeven.shaped_odd_junction\") `shaped_odd_junction` |\n| Theorem 7 | level assembly from a base block, every level | [`CarriedBitsFrom.lean:19`](lean/ZarembaSeven/CarriedBitsFrom.lean#L19 \"ZarembaSeven.carried_levels_bits_from\") `carried_levels_bits_from`, [`CarriedBits.lean:184`](lean/ZarembaSeven/CarriedBits.lean#L184 \"ZarembaSeven.carried_levels_bits_witness\") `carried_levels_bits_witness` |\n| Proposition 8 | the balance identity and the production links follow from the fold equations | [`PureNameMinimal.lean:282`](lean/ZarembaSeven/PureNameMinimal.lean#L282 \"ZarembaSeven.prod_lam_link\") `prod_lam_link`, [`PureNameMinimal.lean:214`](lean/ZarembaSeven/PureNameMinimal.lean#L214 \"ZarembaSeven.prod_fold_identity\") `prod_fold_identity` |\n| Proposition 9 | height window $`13\\,s_Xs_Y\\le42\\,gs\\le(42x+29)\\,s_Xs_Y`$ and gcd closure | [`LetteredLaws.lean:213`](lean/ZarembaSeven/LetteredLaws.lean#L213 \"ZarembaSeven.fold_height_lower\") `fold_height_lower`, [`LetteredLaws.lean:328`](lean/ZarembaSeven/LetteredLaws.lean#L328 \"ZarembaSeven.fold_height_upper\") `fold_height_upper`, [`PureDemand.lean:84`](lean/ZarembaSeven/PureDemand.lean#L84 \"ZarembaSeven.even_row_data\") `even_row_data` |\n| Proposition 10 | the halves of a pure name; shaped windows | [`OddCoreSet.lean:165`](lean/ZarembaSeven/OddCoreSet.lean#L165 \"ZarembaSeven.odd_core_set\") `odd_core_set`, [`PureHalf.lean:48`](lean/ZarembaSeven/PureHalf.lean#L48 \"ZarembaSeven.pure_half_odd_demand\") `pure_half_odd_demand`, [`PureExchange.lean:283`](lean/ZarembaSeven/PureExchange.lean#L283 \"ZarembaSeven.pure_odd_shapes\") `pure_odd_shapes`, [`PureRowLaws.lean:104`](lean/ZarembaSeven/PureRowLaws.lean#L104 \"ZarembaSeven.prod_window\") `prod_window` |\n| Proposition 11 | half links: two-adic descent, no system on $`\\{0,\\pm\\frac12\\}`$ | [`OddRowHalf.lean:16`](lean/ZarembaSeven/OddRowHalf.lean#L16 \"ZarembaSeven.odd_row_half\") `odd_row_half`, [`HalfLinkTwoAdic.lean:20`](lean/ZarembaSeven/HalfLinkTwoAdic.lean#L20 \"ZarembaSeven.half_link_two_adic\") `half_link_two_adic`, [`TwoSheetLoc.lean:126`](lean/ZarembaSeven/TwoSheetLoc.lean#L126 \"ZarembaSeven.two_sheet_loc\") `two_sheet_loc`, [`TwoSheetLoc.lean:157`](lean/ZarembaSeven/TwoSheetLoc.lean#L157 \"ZarembaSeven.two_sheet_no\") `two_sheet_no` |\n| Proposition 12 | the exchange of the halves and the digit-blind class | [`PureExchange.lean:331`](lean/ZarembaSeven/PureExchange.lean#L331 \"ZarembaSeven.pure_odd_exchange\") `pure_odd_exchange`, [`LinkExchange.lean:179`](lean/ZarembaSeven/LinkExchange.lean#L179 \"ZarembaSeven.pure_second_level\") `pure_second_level`, [`PureRowLaws.lean:414`](lean/ZarembaSeven/PureRowLaws.lean#L414 \"ZarembaSeven.digit_blind_empty\") `digit_blind_empty` |\n| Theorem 13 | no system of productions with connectors at most five, the end window and shaped base words has a name of cofactor one | [`PureNameMinimal.lean:322`](lean/ZarembaSeven/PureNameMinimal.lean#L322 \"ZarembaSeven.pure_name_empty_prod\") `pure_name_empty_prod`, [`PureNameMinimal.lean:186`](lean/ZarembaSeven/PureNameMinimal.lean#L186 \"ZarembaSeven.pure_name_empty_core\") `pure_name_empty_core`, [`PureNameEmpty.lean:296`](lean/ZarembaSeven/PureNameEmpty.lean#L296 \"ZarembaSeven.pure_name_empty\") `pure_name_empty`, [`PureNameMinimal.lean:30`](lean/ZarembaSeven/PureNameMinimal.lean#L30 \"ZarembaSeven.three_half_dead\") `three_half_dead` |\n| Theorem 14 | six obstructions | [`Residues.lean:143`](lean/ZarembaSeven/Residues.lean#L143 \"ZarembaSeven.no_congruence_certificate\") `no_congruence_certificate`, [`Glue.lean:82`](lean/ZarembaSeven/Glue.lean#L82 \"ZarembaSeven.middle_word_wall\") `middle_word_wall`, [`OddOrbitNo.lean:27`](lean/ZarembaSeven/OddOrbitNo.lean#L27 \"ZarembaSeven.oddOrb_classical_even\") `oddOrb_classical_even`, [`SelfFoldBarrier.lean:34`](lean/ZarembaSeven/SelfFoldBarrier.lean#L34 \"ZarembaSeven.selfFold_junction_barrier\") `selfFold_junction_barrier`, [`Linkage.lean:208`](lean/ZarembaSeven/Linkage.lean#L208 \"ZarembaSeven.linkage_fold_blocked\") `linkage_fold_blocked`, [`LetteredLaws.lean:353`](lean/ZarembaSeven/LetteredLaws.lean#L353 \"ZarembaSeven.pure_prefix_exclusion\") `pure_prefix_exclusion` |\n| Proposition 15 | a calibration system with connectors $`1`$ and $`7`$ reaches every $`7^n`$ | [`LetteredLaws.lean:288`](lean/ZarembaSeven/LetteredLaws.lean#L288 \"ZarembaSeven.carried_levels_bits_seven\") `carried_levels_bits_seven`, [`LetteredLaws.lean:270`](lean/ZarembaSeven/LetteredLaws.lean#L270 \"ZarembaSeven.W7\") `W7` |\n| Theorem 16 | tower systems give infinitely many odd $`c`$ with $`7^c`$ $`5`$-Zaremba; the question implies this | [`OddOrbitTower.lean:106`](lean/ZarembaSeven/OddOrbitTower.lean#L106 \"ZarembaSeven.oddOrb_tower_of_sys\") `oddOrb_tower_of_sys`, [`OddOrbitSysYShift.lean:62`](lean/ZarembaSeven/OddOrbitSysYShift.lean#L62 \"ZarembaSeven.oddOrb_sysY_oddTower_of_shift\") `oddOrb_sysY_oddTower_of_shift`, [`Sanity.lean:61`](lean/ZarembaSeven/Sanity.lean#L61 \"ZarembaSeven.oddTower_of_statement\") `oddTower_of_statement` |\n| Theorem 17 | a fold of words of different levels has the valuation of the lower level; every carry vanishes; no name of cofactor one with carries | [`CarryVanish.lean:52`](lean/ZarembaSeven/CarryVanish.lean#L52 \"ZarembaSeven.fold_valuation_left\") `fold_valuation_left`, [`CarryVanish.lean:88`](lean/ZarembaSeven/CarryVanish.lean#L88 \"ZarembaSeven.carry_zero\") `carry_zero`, [`CarryVanish.lean:124`](lean/ZarembaSeven/CarryVanish.lean#L124 \"ZarembaSeven.carry_pure_empty\") `carry_pure_empty`, [`CarryFold.lean:154`](lean/ZarembaSeven/CarryFold.lean#L154 \"ZarembaSeven.carry_balance_split\") `carry_balance_split` |\n| Proposition 18 | three factors: a valuation above the least exponent forces it twice | [`ThreeFactorValuation.lean:182`](lean/ZarembaSeven/ThreeFactorValuation.lean#L182 \"ZarembaSeven.triple_least_twice\") `triple_least_twice`, [`ThreeFactorValuation.lean:61`](lean/ZarembaSeven/ThreeFactorValuation.lean#L61 \"ZarembaSeven.triple_least_left\") `triple_least_left`, [`ThreeFactorValuation.lean:28`](lean/ZarembaSeven/ThreeFactorValuation.lean#L28 \"ZarembaSeven.triple_q_entry\") `triple_q_entry` |\n\nOutside Lean, argued in the note: the induction on $`j`$ in Corollary 2 from `Shaped.sq`, `shaped_seven` and `shaped_seven_cube`, and the comparison of the formal statement with Hughes's wording (in Lean, `statement_iff_source` writes every clause out). Cited from the literature, not used in any proof: Hughes's Theorem 1 (odd parts up to $`41`$ and the exponents $`43`$, $`86`$), the witnesses of T. Correia for the odd parts $`43`$ and $`45`$ (Zenodo, doi:10.5281/zenodo.24867026), Komatsu's bound $`3`$ for $`7^{c\\cdot2^j}`$ with odd $`c\\le11`$ (Sarajevo J. Math. 1 (2005), 9–13), Dubno's bound $`5`$ for the powers of $`12`$ and $`18`$ (Amer. Math. Monthly 131 (2024), 530–535, [arXiv:2310.11279](https://arxiv.org/abs/2310.11279)), Shulga's bound $`\\mathrm{rad}(q)-1`$, which is $`6`$ for every $`7^n`$ (Bull. London Math. Soc. 56 (2024), 2615–2624, doi:10.1112/blms.13087), and Z. Wang's claim of bound $`5`$ for every exponent of odd part at most $`73`$ (Hexagon preprint 2612.03262v1, 2026, Theorem 1). No third-party code is copied or adapted. The doubling follows Hughes's Proposition 4, the twisted folds and the classical-fold obstruction follow his Lemma 3, and the middle-word statement follows the one written for the prime eleven in the README of the repository Svyable/zaremba-fold (commit 907cc4821c05); these sources were read, and the Lean proofs were written for this result.\n\n[Guide](GUIDE.pdf) · [Research note](zaremba-bound-five-powers-of-seven.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 82,
+      "chars": 221,
+      "text": "The default Lake target is `ZarembaSeven`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "T. B. Hughes, Conjecture 5, item 2",
+      "target": "https://mathdiscoveries.org/results/zaremba-powers-of-7",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "the formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 52
+    },
+    {
+      "text": "`Statement.lean:38`",
+      "target": "lean/ZarembaSeven/Statement.lean#L38",
+      "kind": "declaration",
+      "line": 52
+    },
+    {
+      "text": "`Doubling.lean:123`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L123",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`Doubling.lean:138`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L138",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`Doubling.lean:183`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L183",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`Doubling.lean:65`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L65",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`Doubling.lean:187`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L187",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`Doubling.lean:275`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L275",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`Doubling.lean:183`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L183",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`Doubling.lean:286`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L286",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`Doubling.lean:138`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L138",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`Twisted.lean:401`",
+      "target": "lean/ZarembaSeven/Twisted.lean#L401",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`TwistedLayer.lean:634`",
+      "target": "lean/ZarembaSeven/TwistedLayer.lean#L634",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`Twisted.lean:206`",
+      "target": "lean/ZarembaSeven/Twisted.lean#L206",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`TwistedLayer.lean:42`",
+      "target": "lean/ZarembaSeven/TwistedLayer.lean#L42",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`Doubling.lean:222`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L222",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`Doubling.lean:195`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L195",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`Statement.lean:38`",
+      "target": "lean/ZarembaSeven/Statement.lean#L38",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`Statement.lean:16`",
+      "target": "lean/ZarembaSeven/Statement.lean#L16",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`Statement.lean:9`",
+      "target": "lean/ZarembaSeven/Statement.lean#L9",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`Sanity.lean:43`",
+      "target": "lean/ZarembaSeven/Sanity.lean#L43",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`Junction.lean:203`",
+      "target": "lean/ZarembaSeven/Junction.lean#L203",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`Junction.lean:34`",
+      "target": "lean/ZarembaSeven/Junction.lean#L34",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`Doubling.lean:230`",
+      "target": "lean/ZarembaSeven/Doubling.lean#L230",
+      "kind": "declaration",
+      "line": 64
+    },
+    {
+      "text": "`CarriedBitsFrom.lean:19`",
+      "target": "lean/ZarembaSeven/CarriedBitsFrom.lean#L19",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`CarriedBits.lean:184`",
+      "target": "lean/ZarembaSeven/CarriedBits.lean#L184",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`PureNameMinimal.lean:282`",
+      "target": "lean/ZarembaSeven/PureNameMinimal.lean#L282",
+      "kind": "declaration",
+      "line": 66
+    },
+    {
+      "text": "`PureNameMinimal.lean:214`",
+      "target": "lean/ZarembaSeven/PureNameMinimal.lean#L214",
+      "kind": "declaration",
+      "line": 66
+    },
+    {
+      "text": "`LetteredLaws.lean:213`",
+      "target": "lean/ZarembaSeven/LetteredLaws.lean#L213",
+      "kind": "declaration",
+      "line": 67
+    },
+    {
+      "text": "`LetteredLaws.lean:328`",
+      "target": "lean/ZarembaSeven/LetteredLaws.lean#L328",
+      "kind": "declaration",
+      "line": 67
+    },
+    {
+      "text": "`PureDemand.lean:84`",
+      "target": "lean/ZarembaSeven/PureDemand.lean#L84",
+      "kind": "declaration",
+      "line": 67
+    },
+    {
+      "text": "`OddCoreSet.lean:165`",
+      "target": "lean/ZarembaSeven/OddCoreSet.lean#L165",
+      "kind": "declaration",
+      "line": 68
+    },
+    {
+      "text": "`PureHalf.lean:48`",
+      "target": "lean/ZarembaSeven/PureHalf.lean#L48",
+      "kind": "declaration",
+      "line": 68
+    },
+    {
+      "text": "`PureExchange.lean:283`",
+      "target": "lean/ZarembaSeven/PureExchange.lean#L283",
+      "kind": "declaration",
+      "line": 68
+    },
+    {
+      "text": "`PureRowLaws.lean:104`",
+      "target": "lean/ZarembaSeven/PureRowLaws.lean#L104",
+      "kind": "declaration",
+      "line": 68
+    },
+    {
+      "text": "`OddRowHalf.lean:16`",
+      "target": "lean/ZarembaSeven/OddRowHalf.lean#L16",
+      "kind": "declaration",
+      "line": 69
+    },
+    {
+      "text": "`HalfLinkTwoAdic.lean:20`",
+      "target": "lean/ZarembaSeven/HalfLinkTwoAdic.lean#L20",
+      "kind": "declaration",
+      "line": 69
+    },
+    {
+      "text": "`TwoSheetLoc.lean:126`",
+      "target": "lean/ZarembaSeven/TwoSheetLoc.lean#L126",
+      "kind": "declaration",
+      "line": 69
+    },
+    {
+      "text": "`TwoSheetLoc.lean:157`",
+      "target": "lean/ZarembaSeven/TwoSheetLoc.lean#L157",
+      "kind": "declaration",
+      "line": 69
+    },
+    {
+      "text": "`PureExchange.lean:331`",
+      "target": "lean/ZarembaSeven/PureExchange.lean#L331",
+      "kind": "declaration",
+      "line": 70
+    },
+    {
+      "text": "`LinkExchange.lean:179`",
+      "target": "lean/ZarembaSeven/LinkExchange.lean#L179",
+      "kind": "declaration",
+      "line": 70
+    },
+    {
+      "text": "`PureRowLaws.lean:414`",
+      "target": "lean/ZarembaSeven/PureRowLaws.lean#L414",
+      "kind": "declaration",
+      "line": 70
+    },
+    {
+      "text": "`PureNameMinimal.lean:322`",
+      "target": "lean/ZarembaSeven/PureNameMinimal.lean#L322",
+      "kind": "declaration",
+      "line": 71
+    },
+    {
+      "text": "`PureNameMinimal.lean:186`",
+      "target": "lean/ZarembaSeven/PureNameMinimal.lean#L186",
+      "kind": "declaration",
+      "line": 71
+    },
+    {
+      "text": "`PureNameEmpty.lean:296`",
+      "target": "lean/ZarembaSeven/PureNameEmpty.lean#L296",
+      "kind": "declaration",
+      "line": 71
+    },
+    {
+      "text": "`PureNameMinimal.lean:30`",
+      "target": "lean/ZarembaSeven/PureNameMinimal.lean#L30",
+      "kind": "declaration",
+      "line": 71
+    },
+    {
+      "text": "`Residues.lean:143`",
+      "target": "lean/ZarembaSeven/Residues.lean#L143",
+      "kind": "declaration",
+      "line": 72
+    },
+    {
+      "text": "`Glue.lean:82`",
+      "target": "lean/ZarembaSeven/Glue.lean#L82",
+      "kind": "declaration",
+      "line": 72
+    },
+    {
+      "text": "`OddOrbitNo.lean:27`",
+      "target": "lean/ZarembaSeven/OddOrbitNo.lean#L27",
+      "kind": "declaration",
+      "line": 72
+    },
+    {
+      "text": "`SelfFoldBarrier.lean:34`",
+      "target": "lean/ZarembaSeven/SelfFoldBarrier.lean#L34",
+      "kind": "declaration",
+      "line": 72
+    },
+    {
+      "text": "`Linkage.lean:208`",
+      "target": "lean/ZarembaSeven/Linkage.lean#L208",
+      "kind": "declaration",
+      "line": 72
+    },
+    {
+      "text": "`LetteredLaws.lean:353`",
+      "target": "lean/ZarembaSeven/LetteredLaws.lean#L353",
+      "kind": "declaration",
+      "line": 72
+    },
+    {
+      "text": "`LetteredLaws.lean:288`",
+      "target": "lean/ZarembaSeven/LetteredLaws.lean#L288",
+      "kind": "declaration",
+      "line": 73
+    },
+    {
+      "text": "`LetteredLaws.lean:270`",
+      "target": "lean/ZarembaSeven/LetteredLaws.lean#L270",
+      "kind": "declaration",
+      "line": 73
+    },
+    {
+      "text": "`OddOrbitTower.lean:106`",
+      "target": "lean/ZarembaSeven/OddOrbitTower.lean#L106",
+      "kind": "declaration",
+      "line": 74
+    },
+    {
+      "text": "`OddOrbitSysYShift.lean:62`",
+      "target": "lean/ZarembaSeven/OddOrbitSysYShift.lean#L62",
+      "kind": "declaration",
+      "line": 74
+    },
+    {
+      "text": "`Sanity.lean:61`",
+      "target": "lean/ZarembaSeven/Sanity.lean#L61",
+      "kind": "declaration",
+      "line": 74
+    },
+    {
+      "text": "`CarryVanish.lean:52`",
+      "target": "lean/ZarembaSeven/CarryVanish.lean#L52",
+      "kind": "declaration",
+      "line": 75
+    },
+    {
+      "text": "`CarryVanish.lean:88`",
+      "target": "lean/ZarembaSeven/CarryVanish.lean#L88",
+      "kind": "declaration",
+      "line": 75
+    },
+    {
+      "text": "`CarryVanish.lean:124`",
+      "target": "lean/ZarembaSeven/CarryVanish.lean#L124",
+      "kind": "declaration",
+      "line": 75
+    },
+    {
+      "text": "`CarryFold.lean:154`",
+      "target": "lean/ZarembaSeven/CarryFold.lean#L154",
+      "kind": "declaration",
+      "line": 75
+    },
+    {
+      "text": "`ThreeFactorValuation.lean:182`",
+      "target": "lean/ZarembaSeven/ThreeFactorValuation.lean#L182",
+      "kind": "declaration",
+      "line": 76
+    },
+    {
+      "text": "`ThreeFactorValuation.lean:61`",
+      "target": "lean/ZarembaSeven/ThreeFactorValuation.lean#L61",
+      "kind": "declaration",
+      "line": 76
+    },
+    {
+      "text": "`ThreeFactorValuation.lean:28`",
+      "target": "lean/ZarembaSeven/ThreeFactorValuation.lean#L28",
+      "kind": "declaration",
+      "line": 76
+    },
+    {
+      "text": "arXiv:2310.11279",
+      "target": "https://arxiv.org/abs/2310.11279",
+      "kind": "arxiv",
+      "line": 78
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 80
+    },
+    {
+      "text": "Research note",
+      "target": "zaremba-bound-five-powers-of-seven.pdf",
+      "kind": "pdf",
+      "line": 80
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 80
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 80
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "`Statement.lean:38`",
+      "path": "lean/ZarembaSeven/Statement.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Statement.lean",
+      "line": 38,
+      "symbol": "ZarembaSeven.Statement",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:123`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 123,
+      "symbol": "ZarembaSeven.Shaped",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:138`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 138,
+      "symbol": "ZarembaSeven.Shaped.isZaremba",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:183`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 183,
+      "symbol": "ZarembaSeven.Shaped.sq",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:65`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 65,
+      "symbol": "ZarembaSeven.fold_word",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:187`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 187,
+      "symbol": "ZarembaSeven.shaped_seven",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:275`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 275,
+      "symbol": "ZarembaSeven.shaped_seven_cube",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:183`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 183,
+      "symbol": "ZarembaSeven.Shaped.sq",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:286`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 286,
+      "symbol": "ZarembaSeven.shaped_seven_sq",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:138`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 138,
+      "symbol": "ZarembaSeven.Shaped.isZaremba",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Twisted.lean:401`",
+      "path": "lean/ZarembaSeven/Twisted.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Twisted.lean",
+      "line": 401,
+      "symbol": "ZarembaSeven.twisted_two_step_three",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`TwistedLayer.lean:634`",
+      "path": "lean/ZarembaSeven/TwistedLayer.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwistedLayer.lean",
+      "line": 634,
+      "symbol": "ZarembaSeven.twisted_five_step_three",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Twisted.lean:206`",
+      "path": "lean/ZarembaSeven/Twisted.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Twisted.lean",
+      "line": 206,
+      "symbol": "ZarembaSeven.twisted_two_step",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`TwistedLayer.lean:42`",
+      "path": "lean/ZarembaSeven/TwistedLayer.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwistedLayer.lean",
+      "line": 42,
+      "symbol": "ZarembaSeven.twisted_step",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:222`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 222,
+      "symbol": "ZarembaSeven.statement_of_odd_shaped",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:195`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 195,
+      "symbol": "ZarembaSeven.shaped_pow_seven",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Statement.lean:38`",
+      "path": "lean/ZarembaSeven/Statement.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Statement.lean",
+      "line": 38,
+      "symbol": "ZarembaSeven.Statement",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Statement.lean:16`",
+      "path": "lean/ZarembaSeven/Statement.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Statement.lean",
+      "line": 16,
+      "symbol": "ZarembaSeven.IsZaremba",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Statement.lean:9`",
+      "path": "lean/ZarembaSeven/Statement.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Statement.lean",
+      "line": 9,
+      "symbol": "ZarembaSeven.quotients",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Sanity.lean:43`",
+      "path": "lean/ZarembaSeven/Sanity.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Sanity.lean",
+      "line": 43,
+      "symbol": "ZarembaSeven.statement_iff_source",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Junction.lean:203`",
+      "path": "lean/ZarembaSeven/Junction.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Junction.lean",
+      "line": 203,
+      "symbol": "ZarembaSeven.junction_law",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Junction.lean:34`",
+      "path": "lean/ZarembaSeven/Junction.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Junction.lean",
+      "line": 34,
+      "symbol": "ZarembaSeven.junctionMat",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Doubling.lean:230`",
+      "path": "lean/ZarembaSeven/Doubling.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "line": 230,
+      "symbol": "ZarembaSeven.shaped_odd_junction",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`CarriedBitsFrom.lean:19`",
+      "path": "lean/ZarembaSeven/CarriedBitsFrom.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarriedBitsFrom.lean",
+      "line": 19,
+      "symbol": "ZarembaSeven.carried_levels_bits_from",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`CarriedBits.lean:184`",
+      "path": "lean/ZarembaSeven/CarriedBits.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarriedBits.lean",
+      "line": 184,
+      "symbol": "ZarembaSeven.carried_levels_bits_witness",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureNameMinimal.lean:282`",
+      "path": "lean/ZarembaSeven/PureNameMinimal.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+      "line": 282,
+      "symbol": "ZarembaSeven.prod_lam_link",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureNameMinimal.lean:214`",
+      "path": "lean/ZarembaSeven/PureNameMinimal.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+      "line": 214,
+      "symbol": "ZarembaSeven.prod_fold_identity",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LetteredLaws.lean:213`",
+      "path": "lean/ZarembaSeven/LetteredLaws.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+      "line": 213,
+      "symbol": "ZarembaSeven.fold_height_lower",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LetteredLaws.lean:328`",
+      "path": "lean/ZarembaSeven/LetteredLaws.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+      "line": 328,
+      "symbol": "ZarembaSeven.fold_height_upper",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureDemand.lean:84`",
+      "path": "lean/ZarembaSeven/PureDemand.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureDemand.lean",
+      "line": 84,
+      "symbol": "ZarembaSeven.even_row_data",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`OddCoreSet.lean:165`",
+      "path": "lean/ZarembaSeven/OddCoreSet.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddCoreSet.lean",
+      "line": 165,
+      "symbol": "ZarembaSeven.odd_core_set",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureHalf.lean:48`",
+      "path": "lean/ZarembaSeven/PureHalf.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureHalf.lean",
+      "line": 48,
+      "symbol": "ZarembaSeven.pure_half_odd_demand",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureExchange.lean:283`",
+      "path": "lean/ZarembaSeven/PureExchange.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureExchange.lean",
+      "line": 283,
+      "symbol": "ZarembaSeven.pure_odd_shapes",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureRowLaws.lean:104`",
+      "path": "lean/ZarembaSeven/PureRowLaws.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureRowLaws.lean",
+      "line": 104,
+      "symbol": "ZarembaSeven.prod_window",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`OddRowHalf.lean:16`",
+      "path": "lean/ZarembaSeven/OddRowHalf.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddRowHalf.lean",
+      "line": 16,
+      "symbol": "ZarembaSeven.odd_row_half",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`HalfLinkTwoAdic.lean:20`",
+      "path": "lean/ZarembaSeven/HalfLinkTwoAdic.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/HalfLinkTwoAdic.lean",
+      "line": 20,
+      "symbol": "ZarembaSeven.half_link_two_adic",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`TwoSheetLoc.lean:126`",
+      "path": "lean/ZarembaSeven/TwoSheetLoc.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwoSheetLoc.lean",
+      "line": 126,
+      "symbol": "ZarembaSeven.two_sheet_loc",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`TwoSheetLoc.lean:157`",
+      "path": "lean/ZarembaSeven/TwoSheetLoc.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwoSheetLoc.lean",
+      "line": 157,
+      "symbol": "ZarembaSeven.two_sheet_no",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureExchange.lean:331`",
+      "path": "lean/ZarembaSeven/PureExchange.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureExchange.lean",
+      "line": 331,
+      "symbol": "ZarembaSeven.pure_odd_exchange",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LinkExchange.lean:179`",
+      "path": "lean/ZarembaSeven/LinkExchange.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LinkExchange.lean",
+      "line": 179,
+      "symbol": "ZarembaSeven.pure_second_level",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureRowLaws.lean:414`",
+      "path": "lean/ZarembaSeven/PureRowLaws.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureRowLaws.lean",
+      "line": 414,
+      "symbol": "ZarembaSeven.digit_blind_empty",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureNameMinimal.lean:322`",
+      "path": "lean/ZarembaSeven/PureNameMinimal.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+      "line": 322,
+      "symbol": "ZarembaSeven.pure_name_empty_prod",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureNameMinimal.lean:186`",
+      "path": "lean/ZarembaSeven/PureNameMinimal.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+      "line": 186,
+      "symbol": "ZarembaSeven.pure_name_empty_core",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureNameEmpty.lean:296`",
+      "path": "lean/ZarembaSeven/PureNameEmpty.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameEmpty.lean",
+      "line": 296,
+      "symbol": "ZarembaSeven.pure_name_empty",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PureNameMinimal.lean:30`",
+      "path": "lean/ZarembaSeven/PureNameMinimal.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+      "line": 30,
+      "symbol": "ZarembaSeven.three_half_dead",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Residues.lean:143`",
+      "path": "lean/ZarembaSeven/Residues.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Residues.lean",
+      "line": 143,
+      "symbol": "ZarembaSeven.no_congruence_certificate",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Glue.lean:82`",
+      "path": "lean/ZarembaSeven/Glue.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Glue.lean",
+      "line": 82,
+      "symbol": "ZarembaSeven.middle_word_wall",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`OddOrbitNo.lean:27`",
+      "path": "lean/ZarembaSeven/OddOrbitNo.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitNo.lean",
+      "line": 27,
+      "symbol": "ZarembaSeven.oddOrb_classical_even",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`SelfFoldBarrier.lean:34`",
+      "path": "lean/ZarembaSeven/SelfFoldBarrier.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/SelfFoldBarrier.lean",
+      "line": 34,
+      "symbol": "ZarembaSeven.selfFold_junction_barrier",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Linkage.lean:208`",
+      "path": "lean/ZarembaSeven/Linkage.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Linkage.lean",
+      "line": 208,
+      "symbol": "ZarembaSeven.linkage_fold_blocked",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LetteredLaws.lean:353`",
+      "path": "lean/ZarembaSeven/LetteredLaws.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+      "line": 353,
+      "symbol": "ZarembaSeven.pure_prefix_exclusion",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LetteredLaws.lean:288`",
+      "path": "lean/ZarembaSeven/LetteredLaws.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+      "line": 288,
+      "symbol": "ZarembaSeven.carried_levels_bits_seven",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LetteredLaws.lean:270`",
+      "path": "lean/ZarembaSeven/LetteredLaws.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+      "line": 270,
+      "symbol": "ZarembaSeven.W7",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`OddOrbitTower.lean:106`",
+      "path": "lean/ZarembaSeven/OddOrbitTower.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitTower.lean",
+      "line": 106,
+      "symbol": "ZarembaSeven.oddOrb_tower_of_sys",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`OddOrbitSysYShift.lean:62`",
+      "path": "lean/ZarembaSeven/OddOrbitSysYShift.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitSysYShift.lean",
+      "line": 62,
+      "symbol": "ZarembaSeven.oddOrb_sysY_oddTower_of_shift",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Sanity.lean:61`",
+      "path": "lean/ZarembaSeven/Sanity.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Sanity.lean",
+      "line": 61,
+      "symbol": "ZarembaSeven.oddTower_of_statement",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`CarryVanish.lean:52`",
+      "path": "lean/ZarembaSeven/CarryVanish.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryVanish.lean",
+      "line": 52,
+      "symbol": "ZarembaSeven.fold_valuation_left",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`CarryVanish.lean:88`",
+      "path": "lean/ZarembaSeven/CarryVanish.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryVanish.lean",
+      "line": 88,
+      "symbol": "ZarembaSeven.carry_zero",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`CarryVanish.lean:124`",
+      "path": "lean/ZarembaSeven/CarryVanish.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryVanish.lean",
+      "line": 124,
+      "symbol": "ZarembaSeven.carry_pure_empty",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`CarryFold.lean:154`",
+      "path": "lean/ZarembaSeven/CarryFold.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryFold.lean",
+      "line": 154,
+      "symbol": "ZarembaSeven.carry_balance_split",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ThreeFactorValuation.lean:182`",
+      "path": "lean/ZarembaSeven/ThreeFactorValuation.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/ThreeFactorValuation.lean",
+      "line": 182,
+      "symbol": "ZarembaSeven.triple_least_twice",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ThreeFactorValuation.lean:61`",
+      "path": "lean/ZarembaSeven/ThreeFactorValuation.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/ThreeFactorValuation.lean",
+      "line": 61,
+      "symbol": "ZarembaSeven.triple_least_left",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ThreeFactorValuation.lean:28`",
+      "path": "lean/ZarembaSeven/ThreeFactorValuation.lean",
+      "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/ThreeFactorValuation.lean",
+      "line": 28,
+      "symbol": "ZarembaSeven.triple_q_entry",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 2,
+      "arxiv_id": 1,
+      "url": 2
+    },
+    "dois": [
+      {
+        "value": "10.1112/blms.13087",
+        "line": 78
+      },
+      {
+        "value": "10.5281/zenodo.24867026",
+        "line": 78
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "2310.11279",
+        "base": "2310.11279",
+        "version": null,
+        "line": 78
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://mathdiscoveries.org/results/zaremba-powers-of-7",
+        "kind": "url",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2310.11279",
+        "kind": "arxiv",
+        "line": 78
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "T. B. Hughes",
+      "kind": "author",
+      "line": 3,
+      "link": "https://mathdiscoveries.org/results/zaremba-powers-of-7"
+    },
+    {
+      "text": "Conjecture 5",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://mathdiscoveries.org/results/zaremba-powers-of-7"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Zaremba's conjecture at bound $`5`$ for an integer $`q\\ge2`$ asks for a numerator $`a`$ prime to $`q`$ such that every partial quotient of $`a/q=[0;a_1,\\dots,a_L]`$ is at most $`5`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "T. B. Hughes asks: \"Prove (or refute) Zaremba's conjecture at bound 5 for every $`7^n`$ ($`n\\ge1`$) simultaneously\" ([T. B. Hughes, Conjecture 5, item 2](https://mathdiscoveries.org/results/zaremba-powers-of-7), Edition 7, 2026).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "This package proves new theorems on the authors' question, on the way to its answer: they govern the odd step $`7^{2c+1}`$ that the doubling cannot reach, and they close two methods of building all powers $`7^n`$ at once.",
+      "line": 3,
+      "triggers": [
+        "answer(s)",
+        "new"
+      ]
+    },
+    {
+      "sentence": "Outside Lean, argued in the note: the induction on $`j`$ in Corollary 2 from `Shaped.sq`, `shaped_seven` and `shaped_seven_cube`, and the comparison of the formal statement with Hughes's wording (in Lean, `statement_iff_source` writes every clause out).",
+      "line": 78,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature, not used in any proof: Hughes's Theorem 1 (odd parts up to $`41`$ and the exponents $`43`$, $`86`$), the witnesses of T. Correia for the odd parts $`43`$ and $`45`$ (Zenodo, doi:10.5281/zenodo.24867026), Komatsu's bound $`3`$ for $`7^{c\\cdot2^j}`$ with odd $`c\\le11`$ (Sarajevo J. Math. 1 (2005), 9–13), Dubno's bound $`5`$ for the powers of $`12`$ and $`18`$ (Amer.",
+      "line": 78,
+      "triggers": [
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean, argued in the note: the induction on $`j`$ in Corollary 2 from `Shaped.sq`, `shaped_seven` and `shaped_seven_cube`, and the comparison of the formal statement with Hughes's wording (in Lean, `statement_iff_source` writes every clause out).",
+      "line": 78
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/zaremba-bound-five-powers-of-seven/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/zaremba-bound-five-powers-of-seven/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/zaremba-bound-five-powers-of-seven/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/zaremba-bound-five-powers-of-seven/lean/lakefile.toml",
+        "format": "toml",
+        "package": "ZarembaSeven",
+        "default_targets": [
+          "ZarembaSeven"
+        ],
+        "lean_libs": [
+          "ZarembaSeven"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ZarembaSeven"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 81,
+    "lean_lines": 16245,
+    "lean_bytes": 871722,
+    "statement_files": 79,
+    "statement_file_paths": [
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Barriers.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Carried.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarriedBits.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarriedBitsFrom.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryFold.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryVanish.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Certificate.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/FiveFreeDemand.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Forbidden.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Glue.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/HalfLinkTwoAdic.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Junction.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Lifts.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Lineage.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LinkExchange.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Linkage.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Machine.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddCore.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddCoreSet.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddLaws.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbit.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitNo.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitSysLaws.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitSysYShift.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitTower.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddRow.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddRowHalf.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddRowShape.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddRowStep.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSide.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideCrossRows.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDefect.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDefectQK.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepth.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthForm.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthLinks.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthNo.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthSystem.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthThree.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthTwo.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthTwoEnds.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthTwoOdd.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthTwoOddEnds.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideDepthTwoOddEven.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideEvenPackage.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideGapClass.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideGapLaw.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideGapPackage.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideGapValuation.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideRatioReach.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideSizeLaw.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideSizeLawDepth.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideSizeLawDepthNo.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideSizeLawNo.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideSmooth.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideThreeAdic.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideThreeAdicClass.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideThreeAdicNo.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddSideThreeAdicSystem.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureDemand.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureExchange.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureHalf.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameEmpty.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureRowLaws.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Raney.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Residues.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/ReverseState.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/RowShape.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Runs.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Sanity.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/SelfFoldBarrier.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/ThreeFactorValuation.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Twisted.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwistedLayer.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwoSheetLoc.lean",
+      "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Words.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources",
+      "contribution"
+    ],
+    "text_chars": 27249,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/2310.11279",
+      "https://mathdiscoveries.org/results/zaremba-powers-of-7"
+    ],
+    "declarations": [
+      {
+        "kind": "def",
+        "name": "ZarembaSeven.Shaped",
+        "description": "The integer q is the denominator of a shaped word with letters from one to five: the word w = t ++ e begins with a letter from two to four or with a one and a letter from one to three, and its end e is a letter from two to four or a letter from one to three and a one.",
+        "path": "lean/ZarembaSeven/Doubling.lean#L123",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 123,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.Shaped.isZaremba",
+        "description": "A shaped denominator satisfies the conjecture with the constant five.",
+        "path": "lean/ZarembaSeven/Doubling.lean#L138",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 138,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.Shaped.sq",
+        "description": "The square of a shaped denominator is shaped (the doubling (D)).",
+        "path": "lean/ZarembaSeven/Doubling.lean#L183",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 183,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.fold_word",
+        "description": "A fold with a connector from two to five is a word which begins as u and ends as the reversal of v; the letters at the junction are at most five.",
+        "path": "lean/ZarembaSeven/Doubling.lean#L65",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 65,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.shaped_seven",
+        "description": "2 / 7 = [0; 3, 2]: seven is shaped.",
+        "path": "lean/ZarembaSeven/Doubling.lean#L187",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 187,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.shaped_seven_cube",
+        "description": "72 / 343 = [0; 4, 1, 3, 4, 4]: 7 ^ 3 is shaped, as the odd junction of [4, 1, 2] (2 · 7) and [4, 5] (3 · 7); a fixed instance of the hypotheses of shaped_odd_junction and of the subject of statement_of_odd_shaped at c = 1.",
+        "path": "lean/ZarembaSeven/Doubling.lean#L275",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 275,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.shaped_seven_sq",
+        "description": "Forty-nine is shaped: the doubling of 2 / 7 (a fixed instance of Shaped.sq).",
+        "path": "lean/ZarembaSeven/Doubling.lean#L286",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 286,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.twisted_two_step_three",
+        "description": "A fixed instance of twisted_two_step (one fixed certificate; the hypotheses are checked by norm_num on these words only): 72 / 343 = [0; 4, 1, 3, 4, 4], the letter 3 and 181 / 686 = [0; 3, 1, 3, 1, 3, 4, 2] glue to a witness for 7 ^ 7.",
+        "path": "lean/ZarembaSeven/Twisted.lean#L401",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Twisted.lean",
+        "line": 401,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.twisted_five_step_three",
+        "description": "A fixed instance of twisted_step with t = 5 (one fixed certificate): the word [3, 1, 2, 4, 1, 5] of 7 ^ 3 and the tail [1, 4, 2, 1, 1, 2, 3, 2, 1, 2] glue to a witness for 7 ^ 7.",
+        "path": "lean/ZarembaSeven/TwistedLayer.lean#L634",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwistedLayer.lean",
+        "line": 634,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.twisted_two_step",
+        "description": "One twisted fold with t = 2 over z = 7: a word w of 7 ^ c with letters at most five, a letter x ≤ 5 and a canonical word v of 2 * 7 ^ c with letters at most five whose numerator is (7 - 2 x) 7 ^ c - 2 r (r the denominator of w without its last letter) glue to a witness for 7 ^ (2 c + 1).",
+        "path": "lean/ZarembaSeven/Twisted.lean#L206",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Twisted.lean",
+        "line": 206,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.twisted_step",
+        "description": "One twisted fold T_t over z = 7 with any factor t: a word w of 7 ^ c and a canonical word of (7 · 7 ^ c - t r) / (t · 7 ^ c) (r the upper right entry of w), both with letters at most five, glue to a witness for 7 ^ (2 c + 1).",
+        "path": "lean/ZarembaSeven/TwistedLayer.lean#L42",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwistedLayer.lean",
+        "line": 42,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.statement_of_odd_shaped",
+        "description": "The statement from shaped odd powers: (D) reduces the question to the odd exponents.",
+        "path": "lean/ZarembaSeven/Doubling.lean#L222",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 222,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.shaped_pow_seven",
+        "description": "Assembly with the strong odd step: if every odd power 7 ^ (2 c + 1), c ≥ 1, is shaped as soon as all powers 7 ^ m with 1 ≤ m ≤ c are, then every power 7 ^ n, n ≥ 1, is shaped (induction on n: an even exponent by Shaped.sq, the exponent one by shaped_seven).",
+        "path": "lean/ZarembaSeven/Doubling.lean#L195",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 195,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "ZarembaSeven.Statement",
+        "description": "Every positive power of seven is the denominator of a reduced fraction with all partial quotients at most five.",
+        "path": "lean/ZarembaSeven/Statement.lean#L38",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Statement.lean",
+        "line": 38,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "ZarembaSeven.IsZaremba",
+        "description": "The integer q is the denominator of a reduced fraction whose partial quotients are at most A.",
+        "path": "lean/ZarembaSeven/Statement.lean#L16",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Statement.lean",
+        "line": 16,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "ZarembaSeven.quotients",
+        "description": "The partial quotients of a / q = [0; x₁, x₂, ...] for 0 ≤ a < q, by the Euclidean algorithm. The last one is at least two if 0 < a < q.",
+        "path": "lean/ZarembaSeven/Statement.lean#L9",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Statement.lean",
+        "line": 9,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.statement_iff_source",
+        "description": "Statement is the question of the source with every clause written out.",
+        "path": "lean/ZarembaSeven/Sanity.lean#L43",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Sanity.lean",
+        "line": 43,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.junction_law",
+        "description": "The junction law for folds onto powers of seven, with the connector and cofactor restrictions for odd exponents.",
+        "path": "lean/ZarembaSeven/Junction.lean#L203",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Junction.lean",
+        "line": 203,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "ZarembaSeven.junctionMat",
+        "description": "The junction X [[x, e], [1, 0]] Yᵀ of two matrices.",
+        "path": "lean/ZarembaSeven/Junction.lean#L34",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Junction.lean",
+        "line": 34,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.shaped_odd_junction",
+        "description": "The odd junction with shapes (sufficiency half of junction_law): halves u = u' ++ [p] of s_u 7 ^ a and v = (k₀ :: t₀) ++ [k] of s_v 7 ^ a, letters at most five, p ≤ 4, k ≥ 2, u' shaped at the start, k₀ from two to four, with b_u s_v - s_u b_v = (7 - s_u s_v) 7 ^ a, fold with the connector one into the shaped word u' ++ [p + 1, k - 1] ++ reverse t₀ ++ [k₀] of 7 ^ (2 a + 1).",
+        "path": "lean/ZarembaSeven/Doubling.lean#L230",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean",
+        "line": 230,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.carried_levels_bits_from",
+        "description": "The level assembly of a binary carried fold system from the base block N₀ ≤ n < 2 N₀.",
+        "path": "lean/ZarembaSeven/CarriedBitsFrom.lean#L19",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarriedBitsFrom.lean",
+        "line": 19,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.carried_levels_bits_witness",
+        "description": "The hypotheses of carried_levels_bits are satisfiable: one name, the cofactor one, the self-folds with the connectors 1 (β = 0) and 7 (β = 1), W n = [[7 ^ n, 0], [0, 0]], Λ = {(U, U, 0, 1)}. The matrices of this witness have the determinant zero; a system of words with the determinants ± 1 and letters at most five is the object asked for by the odd step.",
+        "path": "lean/ZarembaSeven/CarriedBits.lean#L184",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarriedBits.lean",
+        "line": 184,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.prod_lam_link",
+        "description": "(Fold law of a production) In a system of binary productions whose words have the denominators s U 7^n and the determinants ε U at every level n ≥ N₀, hlam holds at every production and the production link holds at every level n ≥ N₀.",
+        "path": "lean/ZarembaSeven/PureNameMinimal.lean#L282",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+        "line": 282,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.prod_fold_identity",
+        "description": "(Fold identity of one production at one level) The defect of hlam at (U, β, γ) equals 7^(k + γ) times the defect of the production link at the level k.",
+        "path": "lean/ZarembaSeven/PureNameMinimal.lean#L214",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+        "line": 214,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.fold_height_lower",
+        "description": "The height of a lettered fold: halves with the ends q ≤ 6 b (left) and 7 b ≤ 6 q (right) and a connector x ≥ 1 give 13 s_X s_Y ≤ 42 g s.",
+        "path": "lean/ZarembaSeven/LetteredLaws.lean#L213",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+        "line": 213,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.fold_height_upper",
+        "description": "The upper height of a lettered fold: halves with the ends 7 b ≤ 6 q (left) and q ≤ 6 b (right) give 42 g s ≤ (42 x + 29) s_X s_Y.",
+        "path": "lean/ZarembaSeven/LetteredLaws.lean#L328",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+        "line": 328,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.even_row_data",
+        "description": "The even production of a name at the base level: the height window of a lettered fold and the gcd-closed cofactor triple (s_U, s_(X 0 U), s_(Y 0 U)).",
+        "path": "lean/ZarembaSeven/PureDemand.lean#L84",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureDemand.lean",
+        "line": 84,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.odd_core_set",
+        "description": "(odd_core_set) The odd production * = F(P, x, Q) of a pure name with both cofactors at least two: {s_P, s_Q} is {2, 3} or {3, 4}.",
+        "path": "lean/ZarembaSeven/OddCoreSet.lean#L165",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddCoreSet.lean",
+        "line": 165,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.pure_half_odd_demand",
+        "description": "(pure half) The odd production * = F(P, x, Q) of a pure name: a pure half forces the other cofactor into {2, 3, 6}.",
+        "path": "lean/ZarembaSeven/PureHalf.lean#L48",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureHalf.lean",
+        "line": 48,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.pure_odd_shapes",
+        "description": "The odd production of a pure name has halves of cofactors (1, 2), (2, 1), (2, 3), (3, 2), (3, 4) or (4, 3).",
+        "path": "lean/ZarembaSeven/PureExchange.lean#L283",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureExchange.lean",
+        "line": 283,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.prod_window",
+        "description": "(systems) In a system whose words at the level N₀ are shaped lists, every production satisfies the shaped window 5 |7^b s U - x m| < 3 m.",
+        "path": "lean/ZarembaSeven/PureRowLaws.lean#L104",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureRowLaws.lean",
+        "line": 104,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.odd_row_half",
+        "description": "(odd_row_half) A link of value ± 1/2 at the odd production of V forces the connector 3 or 4 and the cofactor product 2 s_V.",
+        "path": "lean/ZarembaSeven/OddRowHalf.lean#L16",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddRowHalf.lean",
+        "line": 16,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.half_link_two_adic",
+        "description": "(half_link_two_adic) A link of value ± 1/2 between two words of determinant ± 1 and denominators s_A 7 ^ n, s_B 7 ^ n: the cofactors have different 2-adic valuations, or both are divisible by 4.",
+        "path": "lean/ZarembaSeven/HalfLinkTwoAdic.lean#L20",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/HalfLinkTwoAdic.lean",
+        "line": 20,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.two_sheet_loc",
+        "description": "(two_sheet_loc) The local two-sheet law of every binary carried system with cofactors prime to seven, odd connectors in 1..5 and signs ± 1: the step, and on every X 1-chain a name within v₂ (s (X 1 U)) + 1 steps (or the Y 1-sibling of one) whose odd link value is not ± 1/2.",
+        "path": "lean/ZarembaSeven/TwoSheetLoc.lean#L126",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwoSheetLoc.lean",
+        "line": 126,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.two_sheet_no",
+        "description": "(two_sheet_no) With every odd link value in {0, ± 1/2} and a nonempty name type, no binary carried system with cofactors prime to seven, odd connectors in 1..5 and signs ± 1 exists.",
+        "path": "lean/ZarembaSeven/TwoSheetLoc.lean#L157",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/TwoSheetLoc.lean",
+        "line": 157,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.pure_odd_exchange",
+        "description": "At a pure name the even rows of the two odd halves are the exchange rows: the X-child of each half is pure and the Y-child of each half carries the cofactor of the other half.",
+        "path": "lean/ZarembaSeven/PureExchange.lean#L331",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureExchange.lean",
+        "line": 331,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.pure_second_level",
+        "description": "At a pure name the Y-children A = Y 0 (X 1 star), B = Y 0 (Y 1 star) of the two halves, linked by the production link of star, have the exchange rows on the X side: the X-child of A carries the cofactor of X 1 star, the X-child of B that of Y 1 star, and their Y-children are pure.",
+        "path": "lean/ZarembaSeven/LinkExchange.lean#L179",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LinkExchange.lean",
+        "line": 179,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.digit_blind_empty",
+        "description": "The digit-blind class (X 0 U = X 1 U and Y 0 U = Y 1 U at every name) is empty at every level N₀ whose words are shaped lists.",
+        "path": "lean/ZarembaSeven/PureRowLaws.lean#L414",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureRowLaws.lean",
+        "line": 414,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.pure_name_empty_prod",
+        "description": "(No pure name from the productions alone) No system of binary productions whose words have the denominators s U 7^n, determinants ± 1, cofactors prime to seven, connectors in 1..5 and the end conditions at every level n ≥ N₀ and are shaped lists at the level N₀ has a name of cofactor 1: no link set, no hlam, no hkap and no hclosed is assumed.",
+        "path": "lean/ZarembaSeven/PureNameMinimal.lean#L322",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+        "line": 322,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.pure_name_empty_core",
+        "description": "(No pure name, without hkap and hclosed) In every system with the hypotheses of odd_core_set at every level n ≥ N₀ and shaped words at the level N₀, no name has cofactor 1.",
+        "path": "lean/ZarembaSeven/PureNameMinimal.lean#L186",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+        "line": 186,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.pure_name_empty",
+        "description": "In every system with the hypotheses of odd_core_set at every level n ≥ N₀, hkap, hclosed and shaped words at the level N₀, no name has cofactor 1.",
+        "path": "lean/ZarembaSeven/PureNameEmpty.lean#L296",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameEmpty.lean",
+        "line": 296,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.three_half_dead",
+        "description": "A name V with three prime to s V, a pure X-child and a Y-child of cofactor three does not exist.",
+        "path": "lean/ZarembaSeven/PureNameMinimal.lean#L30",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/PureNameMinimal.lean",
+        "line": 30,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.no_congruence_certificate",
+        "description": "No congruence certificate on the denominator excludes a power of seven: for every modulus m ≥ 1 and every n some word with letters one and two has a denominator ≡ 7 ^ n (mod m).",
+        "path": "lean/ZarembaSeven/Residues.lean#L143",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Residues.lean",
+        "line": 143,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.middle_word_wall",
+        "description": "The middle-word wall at seven (credit: Svyable/zaremba-fold, README at 907cc4821c05): if the denominators of w and w₂ are 7 ^ c and 7 ^ c₂ with c, c₂ ≥ 1, all letters are positive and the glued word w ++ m ++ reverse w₂ has the denominator 7 ^ (c + c₂ + 1), then the middle word is the single letter six.",
+        "path": "lean/ZarembaSeven/Glue.lean#L82",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Glue.lean",
+        "line": 82,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.oddOrb_classical_even",
+        "description": "A classical fold with letters at most five (1 ≤ z ≤ 6) landing on a power of seven is the doubling: z = 1 and the exponent is even.",
+        "path": "lean/ZarembaSeven/OddOrbitNo.lean#L27",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitNo.lean",
+        "line": 27,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.selfFold_junction_barrier",
+        "description": "For self-folds of determinant ±1 matrices at level a ≥ 2 with connectors from one to five, a junction onto a power of seven of exponent at least 2a + 2 forces both connectors to be one.",
+        "path": "lean/ZarembaSeven/SelfFoldBarrier.lean#L34",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/SelfFoldBarrier.lean",
+        "line": 34,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.linkage_fold_blocked",
+        "description": "Linkage obstruction for folds: no word of 7 ^ (2 c + j) is a word of 7 ^ c, one letter 1 ≤ x ≤ 5 and a classical fold word v of 2 ^ b 7 ^ c (read forward, or backward when backward holds) whose fold has the denominator q₀ = 2 ^ m o, o odd, and 2 x₀ - k ∈ {2, 7} (two fold shapes), once 4 c < b and m ≥ 8.",
+        "path": "lean/ZarembaSeven/Linkage.lean#L208",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Linkage.lean",
+        "line": 208,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.pure_prefix_exclusion",
+        "description": "A lettered binary carried system cannot have a name of cofactor one whose odd production keeps that name as its left half.",
+        "path": "lean/ZarembaSeven/LetteredLaws.lean#L353",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+        "line": 353,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.carried_levels_bits_seven",
+        "description": "Calibration object: the hypotheses of carried_levels_bits hold with determinant one (one name, s = ε = 1, connectors 1 + 6 β, Λ = {(*, *, 0, 1)}), so every level has q = 7 ^ n and det = 1. Its odd connector seven is a middle letter six: a law that excludes a lettered system (letters at most five) must use the connector bound.",
+        "path": "lean/ZarembaSeven/LetteredLaws.lean#L288",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+        "line": 288,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "ZarembaSeven.W7",
+        "description": "The words of the classical one-name system with the connectors one (even levels) and seven (odd levels): W7 1 = M([3, 2]), W7 (2 n + β) = F(W7 n, 1 + 6 β, W7 n).",
+        "path": "lean/ZarembaSeven/LetteredLaws.lean#L270",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/LetteredLaws.lean",
+        "line": 270,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.oddOrb_tower_of_sys",
+        "description": "A tower system with the hypotheses of carried_levels at R 0 = 7 ^ c₀, connectors from two to five, shaped base words and a name star of cofactor one gives OddOrbTower c₀.",
+        "path": "lean/ZarembaSeven/OddOrbitTower.lean#L106",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitTower.lean",
+        "line": 106,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.oddOrb_sysY_oddTower_of_shift",
+        "description": "The shift gives OddTower: a system as in oddOrb_sysY_shift gives OddTower.",
+        "path": "lean/ZarembaSeven/OddOrbitSysYShift.lean#L62",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/OddOrbitSysYShift.lean",
+        "line": 62,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.oddTower_of_statement",
+        "description": "The question implies the weaker statement (take c = 2 N + 1).",
+        "path": "lean/ZarembaSeven/Sanity.lean#L61",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Sanity.lean",
+        "line": 61,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.fold_valuation_left",
+        "description": "(Fold valuation law, deeper left factor) If MP.q = sP 7^(k + d) with d ≥ 1 and det MP = ± 1, and MQ.q = sQ 7^k with sQ prime to seven, then 7^(k + 1) does not divide the upper left entry of the fold junctionMat MP x (-1) MQ.",
+        "path": "lean/ZarembaSeven/CarryVanish.lean#L52",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryVanish.lean",
+        "line": 52,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.carry_zero",
+        "description": "(Carry vanishing) In a system of the carry class whose words have the denominators s U 7^n and the determinants ε U = ± 1 at every level n ≥ N₀, with cofactors prime to seven, every carry is zero: the fold at the level 2 (N₀ + ρ β U) + β contradicts the fold valuation law.",
+        "path": "lean/ZarembaSeven/CarryVanish.lean#L88",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryVanish.lean",
+        "line": 88,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.carry_pure_empty",
+        "description": "(Carried pure name) No system of the carry class whose words have the denominators s U 7^n, determinants ± 1, cofactors prime to seven, connectors in 1..5 and the end conditions at every level n ≥ N₀ and are shaped lists at the level N₀ has a name of cofactor 1.",
+        "path": "lean/ZarembaSeven/CarryVanish.lean#L124",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryVanish.lean",
+        "line": 124,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.carry_balance_split",
+        "description": "(Carry balance) In a system of the carry class with cofactors prime to seven and signs ± 1, every production (U, β) and digits γ, γ' with γ + 2 e = ρ β U + γ' satisfy the carry balance ρ γ (X β U) = ρ β U + ρ γ' (Y β U) and the mixed hlam.",
+        "path": "lean/ZarembaSeven/CarryFold.lean#L154",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/CarryFold.lean",
+        "line": 154,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.triple_least_twice",
+        "description": "(First law of the productions with three factors) Let Mᵢ.q = sᵢ 7^(kᵢ) with sᵢ prime to seven and det Mᵢ = ± 1, the connectors [[x, e], [1, 0]], [[y, f], [1, 0]] with e, f = ± 1, and k the least exponent. If 7^(k + 1) divides the upper left entry of M₁ [[x, e], [1, 0]] M₂ [[y, f], [1, 0]] M₃, the least exponent is attained by at least two of the three factors.",
+        "path": "lean/ZarembaSeven/ThreeFactorValuation.lean#L182",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/ThreeFactorValuation.lean",
+        "line": 182,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.triple_least_left",
+        "description": "(Least exponent on the left) If k₁ < k₂ and k₁ < k₃, the 7-adic valuation of the upper left entry of M₁ [[x, e], [1, 0]] M₂ [[y, f], [1, 0]] M₃ is k₁.",
+        "path": "lean/ZarembaSeven/ThreeFactorValuation.lean#L61",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/ThreeFactorValuation.lean",
+        "line": 61,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ZarembaSeven.triple_q_entry",
+        "description": "The upper left entry of a product of three matrices joined by two connectors.",
+        "path": "lean/ZarembaSeven/ThreeFactorValuation.lean#L28",
+        "repo_path": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/ThreeFactorValuation.lean",
+        "line": 28,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/zaremba-bound-five-powers-of-seven/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Is $`7^{75}`$ the denominator of a reduced fraction in $`(0,1)`$ whose partial quotients are all at most five?"
+    ],
+    "open_sources": [
+      "problems/zaremba-bound-five-powers-of-seven/GUIDE.pdf#page=5"
+    ],
+    "question_source": "problems/zaremba-bound-five-powers-of-seven/README.md",
+    "idea_source": "problems/zaremba-bound-five-powers-of-seven/README.md#how-the-proof-works",
+    "contribution_present": true,
+    "evidence_authors": [
+      {
+        "author": "T. B. Hughes",
+        "label": "Powers of seven · Conjecture 5(2)",
+        "url": "https://mathdiscoveries.org/results/zaremba-powers-of-7"
+      }
+    ],
+    "edges": [
+      {
+        "a": "zaremba-bound-five-powers-of-seven",
+        "b": "zaremba-powers-of-ten",
+        "other": "zaremba-powers-of-ten",
+        "reason": "Families of denominators in Zaremba’s conjecture",
+        "url": "https://arxiv.org/abs/2310.11279"
+      },
+      {
+        "a": "zaremba-bound-five-powers-of-seven",
+        "b": "zaremba-two-seven-family",
+        "other": "zaremba-two-seven-family",
+        "reason": "Families of denominators in Zaremba’s conjecture",
+        "url": "https://arxiv.org/abs/2310.11279"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "first_added_date": "2026-12-23",
+    "first_added_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "last_touched_commit": "37cdde57d04bec7bb63abf2ddce58439df2b06aa",
+    "last_touched_date": "2026-12-23",
+    "last_touched_subject": "Shorten Lean comments, restore certificate swap and retain verified build groups",
+    "commits_touching": 2,
+    "add_events": [
+      {
+        "commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+        "date": "2026-12-23",
+        "subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects"
+      }
+    ],
+    "present_at": {
+      "b520eda": false,
+      "e18ec6c": false,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-23",
+      "label": "23 December 2026",
+      "count": 18
+    },
+    "release_consistency": true,
+    "last_add_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

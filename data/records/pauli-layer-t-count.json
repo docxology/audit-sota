@@ -1,0 +1,625 @@
+{
+  "id": "pauli-layer-t-count",
+  "title": "T-count and T-depth of products of linked layers of Pauli rotations",
+  "field_index": 6,
+  "field": "Quantum information and computation",
+  "summary": "For a product of Pauli rotations $`\\exp(-i\\pi P/8)`$ on $`n`$ qubits written in layers of commuting independent operators, each layer linked to the preceding one in that every nontrivial product of its operators anticommutes with some operator before it, the ancilla-free T-count is the number $`N`$ of rotations, and with $`r`$ layers and $`N>n(r-1)`$ the T-depth is $`r`$. The lower bound tracks the residue modulo $`\\sqrt2`$ of a conjugated Pauli operator, which each rotation transforms by an explicit linear map over $`\\mathbb F_2`$ and which the linking keeps from vanishing; the same maps give an exact criterion for the denominator exponent of any word.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/pauli-layer-t-count/",
+  "paths": {
+    "readme": "problems/pauli-layer-t-count/README.md",
+    "research_pdf": "problems/pauli-layer-t-count/pauli-layer-t-count.pdf",
+    "guide_pdf": "problems/pauli-layer-t-count/GUIDE.pdf",
+    "lean_dir": "problems/pauli-layer-t-count/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/pauli-layer-t-count/README.md",
+      "exists": true,
+      "bytes": 9651,
+      "sha256": "9ed0bd93d0f54653f0b2959672529e4e4dd4e9a23411875d9ed2646afb6a50a6",
+      "git_blob_sha": "6853792fbee5db31174164b42a22c1a00849cecb"
+    },
+    "research_pdf": {
+      "path": "problems/pauli-layer-t-count/pauli-layer-t-count.pdf",
+      "exists": true,
+      "bytes": 330627,
+      "sha256": "3ea4e895b6fc2642ca5745215b97b4b5117b54fb424fbef74374e5f58e29033e",
+      "git_blob_sha": "dd63af789b52f3eff708b2c997fcf61fff9837e2"
+    },
+    "guide_pdf": {
+      "path": "problems/pauli-layer-t-count/GUIDE.pdf",
+      "exists": true,
+      "bytes": 101590,
+      "sha256": "fe57686e64898a6107baaa48d2c42c2e152311603bb24fcbea78284e3f7c2464",
+      "git_blob_sha": "bb83ba87e77bb6924538e9dd9176b855060563ea"
+    },
+    "lean_dir": {
+      "path": "problems/pauli-layer-t-count/lean",
+      "exists": true,
+      "entries": 14
+    }
+  },
+  "readme_text": "# T-count and T-depth of products of linked layers of Pauli rotations\n\nWe prove, in a precise form that we state, that the ancilla-free T-count of a product of Pauli rotations $`\\exp(-i\\pi P/8)`$ on $`n`$ qubits, written in layers of commuting independent Pauli operators such that every nontrivial product of operators of a layer anticommutes with some operator of the preceding layer, is the number $`N`$ of rotations, and that for $`r\\ge1`$ layers with $`N>n(r-1)`$ the T-depth is $`r`$. The problem comes from a list of open problems drawn from the research literature. For one qubit the T-count equals the denominator exponent of the channel representation, and Gosset, Kliuchnikov, Mosca and Russo note that this characterization \"does not appear to generalize to $`n>1`$ qubits\" [Related setting, Section 6](https://arxiv.org/abs/1308.4134v1); whether a closed characterization exists for $`n\\ge2`$ is asked in [a related question, Section IX](https://arxiv.org/abs/2608.22801v1), and is the next question beyond the class treated here. For one layer the T-count is Lemma 2.4 of [Kliuchnikov](https://arxiv.org/abs/2202.04163v1); for $`n\\ge2`$ and at least two nonempty layers the statement was not found in the sources read in a search of 24 November 2026.\n\n## Result\n\nThe $`n`$-qubit Pauli operators $`P_p`$ carry labels $`p\\in(\\mathbb F_2^2)^n`$ (at each qubit $`1,X,Z,Y`$ have labels $`(0,0),(1,0),(0,1),(1,1)`$), and $`P_p`$, $`P_q`$ anticommute exactly when $`\\omega(p,q)=\\sum_j(p_{j,1}q_{j,2}+p_{j,2}q_{j,1})=1`$. For a sign $`s`$ put $`R(sP_p)=\\cos\\frac\\pi8-i\\,s\\sin\\frac\\pi8\\,P_p`$. A Clifford unitary maps every Pauli operator by conjugation to a Pauli operator up to sign; phases are Clifford. The T-count of a unitary $`U`$ is the least $`m`$ with $`U=C_0T_{j_1}C_1\\cdots T_{j_m}C_m`$, $`C_i`$ Clifford and $`T=\\mathrm{diag}(1,e^{i\\pi/4})`$ on single qubits, without ancillas; the T-depth is the least $`d`$ with $`U=C_0L_1C_1\\cdots L_dC_d`$, each $`L_i`$ a product of gates $`T`$ on a set of qubits.\n\nA layer is a list of signed Pauli operators that commute pairwise and whose labels are linearly independent over $`\\mathbb F_2`$; $`\\langle L\\rangle`$ is the span of its labels. A layer $`L'`$ is linked to $`L`$ if every $`q\\in\\langle L'\\rangle`$, $`q\\ne0`$, has $`\\omega(p,q)=1`$ for some label $`p`$ of $`L`$. A word $`L_1,\\dots,L_r`$ is layered if every $`L_{i+1}`$ is linked to $`L_i`$; its product is the product of its rotations in the order of writing.\n\n**Theorem 1.** Let $`L_1,\\dots,L_r`$ be a word of layers on $`n`$ qubits that is layered, or becomes layered when read in the reversed order, with $`N`$ rotations and product $`U`$. (a) The T-count of $`U`$ is $`N`$. (b) If $`r\\ge1`$ and $`N>n(r-1)`$, the T-depth of $`U`$ is $`r`$; this holds whenever $`r,n\\ge1`$ and every layer has $`n`$ operators.\n\n**Corollary 2.** If $`P_1,\\dots,P_N`$ are nonidentity Pauli operators and $`P_i`$, $`P_{i+1}`$ anticommute for all $`i<N`$, then for all signs $`R(\\pm P_1)\\cdots R(\\pm P_N)`$ has T-count $`N`$; if also $`P_N`$, $`P_1`$ anticommute, or $`N=0`$, its $`m`$-th power has T-count $`mN`$.\n\n**Proposition 3.** For $`n\\ge1`$ the product of $`R(X_1),\\dots,R(X_n),R(Z_1),\\dots,R(Z_n)`$ has T-count $`2n`$ and T-depth $`2`$.\n\nFor an arbitrary word there is an exact criterion for the exponent. Let $`\\sigma_p`$ act on functions $`v:(\\mathbb F_2^2)^n\\to\\mathbb F_2`$ by $`(\\sigma_pv)(q)=v(q)+v(q+p)`$ if $`\\omega(p,q)=1`$ and $`0`$ otherwise, and say that $`X`$ has exponent at most $`k`$ if $`\\sqrt2^{\\,k}X=\\sum_q(a_q+b_q\\sqrt2)P_q`$ with integers $`a_q,b_q`$.\n\n**Theorem 4.** Let $`U=R(s_1P_{p_1})\\cdots R(s_NP_{p_N})`$, $`N\\ge1`$. All $`U^*P_qU`$ have exponent at most $`N`$; they all have exponent at most $`N-1`$ if and only if $`\\sigma_{p_N}\\cdots\\sigma_{p_1}=0`$. If this product is not zero, the T-count of $`U`$ is $`N`$.\n\nThe linking condition cannot be dropped: $`R(P)R(-P)=1`$. Theorem 4 is exact for the exponent and only sufficient for the T-count; the note does not claim it as a new criterion (see below).\n\n## How the proof works\n\n- **One rotation on Pauli operators.** Conjugation by $`R(sP_p)`$ fixes $`P_q`$ if $`\\omega(p,q)=0`$, and maps it to $`(P_q\\pm P_{q+p})/\\sqrt2`$ if $`\\omega(p,q)=1`$.\n- **Residues modulo $`\\sqrt2`$.** Write an operator as $`\\sqrt2^{-k}\\sum_qc_qP_q`$ with $`c_q\\in\\mathbb Z[\\sqrt2]`$ and reduce the coefficients modulo $`\\sqrt2`$ to a function $`\\rho:(\\mathbb F_2^2)^n\\to\\mathbb F_2`$. One rotation raises $`k`$ by one and maps $`\\rho`$ to $`\\sigma_p\\rho`$; a nonzero residue means that the exponent is exactly $`k`$. Clifford unitaries keep the exponent and a gate $`T`$ is $`R(Z)`$ up to a phase, so a circuit with $`m`$ gates $`T`$ raises it by at most $`m`$. Starting from one $`P_q`$ this proves Theorem 4 and the lower bound T-count $`\\ge N`$ whenever $`\\sigma_{p_N}\\cdots\\sigma_{p_1}\\ne0`$.\n- **The residue survives a layer.** If $`v(q)=1`$, $`v`$ vanishes on $`q+g`$ for $`0\\ne g\\in\\langle L\\rangle`$, and $`\\omega(p,q)=1`$ for all labels $`p`$ of $`L`$, then after the maps $`\\sigma_p`$ of $`L`$ the value at $`q`$ is still $`1`$, and the image is invariant under the shifts by labels of $`L`$.\n- **The residue passes to the next layer.** By linear algebra over $`\\mathbb F_2`$, linking of $`L'`$ to $`L`$ lets one move from a point $`q_0`$ with value $`1`$ to a point $`q_0+g`$, $`g\\in\\langle L\\rangle`$, that anticommutes with every operator of $`L'`$ and still has value $`1`$, while linking makes the residue vanish at $`q_0+g+h`$, $`0\\ne h\\in\\langle L'\\rangle`$. So for a layered word the product of the maps $`\\sigma_p`$ is not zero. For a word layered in reverse one applies this to $`U^*`$.\n- **Upper bounds.** A Clifford unitary maps the operators of one layer to $`\\pm Z_{j}`$ on distinct qubits, so the product of a layer is a product of $`|L|`$ gates $`T`$ between Clifford unitaries. A word of $`r`$ layers thus has a circuit with $`N`$ gates $`T`$ in $`r`$ layers.\n- **T-depth.** A circuit of T-depth $`d`$ has at most $`nd`$ gates $`T`$, so $`d\\le r-1`$ would give $`N\\le n(r-1)`$.\n\nFor $`n=2`$ and the word $`\\{X_1,X_2\\},\\{Z_1,Z_2\\}`$ of Proposition 3 (a substitution into the definition of $`\\sigma_p`$, not printed in the note), start from the residue of $`P_{Z_1Z_2}`$. The maps of $`X_1`$, $`X_2`$, $`Z_1`$, $`Z_2`$ give the supports $`\\{Z_1Z_2,Y_1Z_2\\}`$, then $`\\{Z_1Z_2,Z_1Y_2,Y_1Z_2,Y_1Y_2\\}`$, then $`\\{X_1Z_2,X_1Y_2,Y_1Z_2,Y_1Y_2\\}`$, then $`\\{X_1X_2,X_1Y_2,Y_1X_2,Y_1Y_2\\}`$, never empty, so $`U^*P_{Z_1Z_2}U`$ has exponent $`4`$ and the T-count is $`4`$. Two layers of two gates $`T`$ between Hadamard gates realize the product, and a circuit of T-depth one has at most two gates $`T`$, so the T-depth is $`2`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 4, Corollary 2, Proposition 3, all lemmas and propositions behind them, and $`R(P)R(-P)=1`$, for Clifford unitaries defined by their action on Pauli operators and for ancilla-free circuits in which Clifford unitaries and global phases are free. Argued in the note, outside Lean: that a gate $`T^*`$ is $`T`$ times a Clifford unitary and counts as one gate $`T`$, and that the T-count $`2n`$ of Proposition 3 also follows from the stabilizer-nullity bound of Jiang and Wang, whose value is two per qubit here. Reading of the source: that Corollary 2 for $`n=1`$ is the induction in the proof of Theorem 1 of Gosset, Kliuchnikov, Mosca and Russo, that Theorem 4 is the iteration of the proved half of Lemma 8 of Kam, Mahasinghe, De Silva, Cadet and Wang together with the bound T-count $`\\ge`$ exponent, and that Theorem 1(a) for one layer and the second part of the diagonalization are Lemma 2.4 and Proposition 2.2 of Kliuchnikov. Cited from the literature: the channel representation, exponent and Theorem 1 of Gosset, Kliuchnikov, Mosca and Russo; the bounds T-count $`\\ge`$ exponent and T-depth $`\\ge`$ T-count$`/n`$ of Gheorghiu, Mosca and Mukhopadhyay and Corollary 2 of Kam et al., with their Lemmas 7 and 8 and Sections VII and IX; Lemma 2.4, Proposition 2.2 and Theorem 4.2 of Kliuchnikov; Theorems 7 and 11 of Jiang and Wang; the exact T-counts of layers of CCZ gates, by a different bound and for circuits without Hadamard gates, of [Mazumder, Sections 3 and 4](https://arxiv.org/abs/2610.01024v3); and [Gottesman, Section 3](https://arxiv.org/abs/quant-ph/9807006v1): \"R, P, and CNOT, applied to arbitrary qubits or pairs of qubits, generate the full Clifford group C\", where $`R`$ is the Hadamard matrix, $`P=\\mathrm{diag}(1,i)`$ and $`C`$ is the normalizer of the Pauli group. Gottesman leaves global phases implicit there (reading of the source); with the phases this is the group of Clifford unitaries defined above (argued in the note). The proofs do not use this fact: the lower bounds hold for the group defined above, and the upper bounds use explicit Clifford matrices and phases.\n\n[Exact T-count and T-depth of layered words](lean/PauliLayers/Main.lean#L192 \"PauliLayers.main\") · [Exponent criterion for arbitrary words](lean/PauliLayers/Main.lean#L301 \"PauliLayers.main_criterion\") · [Residues of a layered word never vanish](lean/PauliLayers/Growth.lean#L242 \"PauliLayers.run_layered_ne_zero\") · [Anticommuting chains of rotations](lean/PauliLayers/Sanity.lean#L54 \"PauliLayers.tCount_chain\")\n\n[Guide](GUIDE.pdf) · [Research note](pauli-layer-t-count.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `PauliLayers`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 9645,
+  "readme_lines": 50,
+  "headings": [
+    {
+      "level": 1,
+      "text": "T-count and T-depth of products of linked layers of Pauli rotations",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 34
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 42
+    }
+  ],
+  "sections": {
+    "T-count and T-depth of products of linked layers of Pauli rotations": {
+      "level": 1,
+      "line": 1,
+      "chars": 9573,
+      "text": "We prove, in a precise form that we state, that the ancilla-free T-count of a product of Pauli rotations $`\\exp(-i\\pi P/8)`$ on $`n`$ qubits, written in layers of commuting independent Pauli operators such that every nontrivial product of operators of a layer anticommutes with some operator of the preceding layer, is the number $`N`$ of rotations, and that for $`r\\ge1`$ layers with $`N>n(r-1)`$ the T-depth is $`r`$. The problem comes from a list of open problems drawn from the research literature. For one qubit the T-count equals the denominator exponent of the channel representation, and Gosset, Kliuchnikov, Mosca and Russo note that this characterization \"does not appear to generalize to $`n>1`$ qubits\" [Related setting, Section 6](https://arxiv.org/abs/1308.4134v1); whether a closed characterization exists for $`n\\ge2`$ is asked in [a related question, Section IX](https://arxiv.org/abs/2608.22801v1), and is the next question beyond the class treated here. For one layer the T-count is Lemma 2.4 of [Kliuchnikov](https://arxiv.org/abs/2202.04163v1); for $`n\\ge2`$ and at least two nonempty layers the statement was not found in the sources read in a search of 24 November 2026.\n\n## Result\n\nThe $`n`$-qubit Pauli operators $`P_p`$ carry labels $`p\\in(\\mathbb F_2^2)^n`$ (at each qubit $`1,X,Z,Y`$ have labels $`(0,0),(1,0),(0,1),(1,1)`$), and $`P_p`$, $`P_q`$ anticommute exactly when $`\\omega(p,q)=\\sum_j(p_{j,1}q_{j,2}+p_{j,2}q_{j,1})=1`$. For a sign $`s`$ put $`R(sP_p)=\\cos\\frac\\pi8-i\\,s\\sin\\frac\\pi8\\,P_p`$. A Clifford unitary maps every Pauli operator by conjugation to a Pauli operator up to sign; phases are Clifford. The T-count of a unitary $`U`$ is the least $`m`$ with $`U=C_0T_{j_1}C_1\\cdots T_{j_m}C_m`$, $`C_i`$ Clifford and $`T=\\mathrm{diag}(1,e^{i\\pi/4})`$ on single qubits, without ancillas; the T-depth is the least $`d`$ with $`U=C_0L_1C_1\\cdots L_dC_d`$, each $`L_i`$ a product of gates $`T`$ on a set of qubits.\n\nA layer is a list of signed Pauli operators that commute pairwise and whose labels are linearly independent over $`\\mathbb F_2`$; $`\\langle L\\rangle`$ is the span of its labels. A layer $`L'`$ is linked to $`L`$ if every $`q\\in\\langle L'\\rangle`$, $`q\\ne0`$, has $`\\omega(p,q)=1`$ for some label $`p`$ of $`L`$. A word $`L_1,\\dots,L_r`$ is layered if every $`L_{i+1}`$ is linked to $`L_i`$; its product is the product of its rotations in the order of writing.\n\n**Theorem 1.** Let $`L_1,\\dots,L_r`$ be a word of layers on $`n`$ qubits that is layered, or becomes layered when read in the reversed order, with $`N`$ rotations and product $`U`$. (a) The T-count of $`U`$ is $`N`$. (b) If $`r\\ge1`$ and $`N>n(r-1)`$, the T-depth of $`U`$ is $`r`$; this holds whenever $`r,n\\ge1`$ and every layer has $`n`$ operators.\n\n**Corollary 2.** If $`P_1,\\dots,P_N`$ are nonidentity Pauli operators and $`P_i`$, $`P_{i+1}`$ anticommute for all $`i<N`$, then for all signs $`R(\\pm P_1)\\cdots R(\\pm P_N)`$ has T-count $`N`$; if also $`P_N`$, $`P_1`$ anticommute, or $`N=0`$, its $`m`$-th power has T-count $`mN`$.\n\n**Proposition 3.** For $`n\\ge1`$ the product of $`R(X_1),\\dots,R(X_n),R(Z_1),\\dots,R(Z_n)`$ has T-count $`2n`$ and T-depth $`2`$.\n\nFor an arbitrary word there is an exact criterion for the exponent. Let $`\\sigma_p`$ act on functions $`v:(\\mathbb F_2^2)^n\\to\\mathbb F_2`$ by $`(\\sigma_pv)(q)=v(q)+v(q+p)`$ if $`\\omega(p,q)=1`$ and $`0`$ otherwise, and say that $`X`$ has exponent at most $`k`$ if $`\\sqrt2^{\\,k}X=\\sum_q(a_q+b_q\\sqrt2)P_q`$ with integers $`a_q,b_q`$.\n\n**Theorem 4.** Let $`U=R(s_1P_{p_1})\\cdots R(s_NP_{p_N})`$, $`N\\ge1`$. All $`U^*P_qU`$ have exponent at most $`N`$; they all have exponent at most $`N-1`$ if and only if $`\\sigma_{p_N}\\cdots\\sigma_{p_1}=0`$. If this product is not zero, the T-count of $`U`$ is $`N`$.\n\nThe linking condition cannot be dropped: $`R(P)R(-P)=1`$. Theorem 4 is exact for the exponent and only sufficient for the T-count; the note does not claim it as a new criterion (see below).\n\n## How the proof works\n\n- **One rotation on Pauli operators.** Conjugation by $`R(sP_p)`$ fixes $`P_q`$ if $`\\omega(p,q)=0`$, and maps it to $`(P_q\\pm P_{q+p})/\\sqrt2`$ if $`\\omega(p,q)=1`$.\n- **Residues modulo $`\\sqrt2`$.** Write an operator as $`\\sqrt2^{-k}\\sum_qc_qP_q`$ with $`c_q\\in\\mathbb Z[\\sqrt2]`$ and reduce the coefficients modulo $`\\sqrt2`$ to a function $`\\rho:(\\mathbb F_2^2)^n\\to\\mathbb F_2`$. One rotation raises $`k`$ by one and maps $`\\rho`$ to $`\\sigma_p\\rho`$; a nonzero residue means that the exponent is exactly $`k`$. Clifford unitaries keep the exponent and a gate $`T`$ is $`R(Z)`$ up to a phase, so a circuit with $`m`$ gates $`T`$ raises it by at most $`m`$. Starting from one $`P_q`$ this proves Theorem 4 and the lower bound T-count $`\\ge N`$ whenever $`\\sigma_{p_N}\\cdots\\sigma_{p_1}\\ne0`$.\n- **The residue survives a layer.** If $`v(q)=1`$, $`v`$ vanishes on $`q+g`$ for $`0\\ne g\\in\\langle L\\rangle`$, and $`\\omega(p,q)=1`$ for all labels $`p`$ of $`L`$, then after the maps $`\\sigma_p`$ of $`L`$ the value at $`q`$ is still $`1`$, and the image is invariant under the shifts by labels of $`L`$.\n- **The residue passes to the next layer.** By linear algebra over $`\\mathbb F_2`$, linking of $`L'`$ to $`L`$ lets one move from a point $`q_0`$ with value $`1`$ to a point $`q_0+g`$, $`g\\in\\langle L\\rangle`$, that anticommutes with every operator of $`L'`$ and still has value $`1`$, while linking makes the residue vanish at $`q_0+g+h`$, $`0\\ne h\\in\\langle L'\\rangle`$. So for a layered word the product of the maps $`\\sigma_p`$ is not zero. For a word layered in reverse one applies this to $`U^*`$.\n- **Upper bounds.** A Clifford unitary maps the operators of one layer to $`\\pm Z_{j}`$ on distinct qubits, so the product of a layer is a product of $`|L|`$ gates $`T`$ between Clifford unitaries. A word of $`r`$ layers thus has a circuit with $`N`$ gates $`T`$ in $`r`$ layers.\n- **T-depth.** A circuit of T-depth $`d`$ has at most $`nd`$ gates $`T`$, so $`d\\le r-1`$ would give $`N\\le n(r-1)`$.\n\nFor $`n=2`$ and the word $`\\{X_1,X_2\\},\\{Z_1,Z_2\\}`$ of Proposition 3 (a substitution into the definition of $`\\sigma_p`$, not printed in the note), start from the residue of $`P_{Z_1Z_2}`$. The maps of $`X_1`$, $`X_2`$, $`Z_1`$, $`Z_2`$ give the supports $`\\{Z_1Z_2,Y_1Z_2\\}`$, then $`\\{Z_1Z_2,Z_1Y_2,Y_1Z_2,Y_1Y_2\\}`$, then $`\\{X_1Z_2,X_1Y_2,Y_1Z_2,Y_1Y_2\\}`$, then $`\\{X_1X_2,X_1Y_2,Y_1X_2,Y_1Y_2\\}`$, never empty, so $`U^*P_{Z_1Z_2}U`$ has exponent $`4`$ and the T-count is $`4`$. Two layers of two gates $`T`$ between Hadamard gates realize the product, and a circuit of T-depth one has at most two gates $`T`$, so the T-depth is $`2`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 4, Corollary 2, Proposition 3, all lemmas and propositions behind them, and $`R(P)R(-P)=1`$, for Clifford unitaries defined by their action on Pauli operators and for ancilla-free circuits in which Clifford unitaries and global phases are free. Argued in the note, outside Lean: that a gate $`T^*`$ is $`T`$ times a Clifford unitary and counts as one gate $`T`$, and that the T-count $`2n`$ of Proposition 3 also follows from the stabilizer-nullity bound of Jiang and Wang, whose value is two per qubit here. Reading of the source: that Corollary 2 for $`n=1`$ is the induction in the proof of Theorem 1 of Gosset, Kliuchnikov, Mosca and Russo, that Theorem 4 is the iteration of the proved half of Lemma 8 of Kam, Mahasinghe, De Silva, Cadet and Wang together with the bound T-count $`\\ge`$ exponent, and that Theorem 1(a) for one layer and the second part of the diagonalization are Lemma 2.4 and Proposition 2.2 of Kliuchnikov. Cited from the literature: the channel representation, exponent and Theorem 1 of Gosset, Kliuchnikov, Mosca and Russo; the bounds T-count $`\\ge`$ exponent and T-depth $`\\ge`$ T-count$`/n`$ of Gheorghiu, Mosca and Mukhopadhyay and Corollary 2 of Kam et al., with their Lemmas 7 and 8 and Sections VII and IX; Lemma 2.4, Proposition 2.2 and Theorem 4.2 of Kliuchnikov; Theorems 7 and 11 of Jiang and Wang; the exact T-counts of layers of CCZ gates, by a different bound and for circuits without Hadamard gates, of [Mazumder, Sections 3 and 4](https://arxiv.org/abs/2610.01024v3); and [Gottesman, Section 3](https://arxiv.org/abs/quant-ph/9807006v1): \"R, P, and CNOT, applied to arbitrary qubits or pairs of qubits, generate the full Clifford group C\", where $`R`$ is the Hadamard matrix, $`P=\\mathrm{diag}(1,i)`$ and $`C`$ is the normalizer of the Pauli group. Gottesman leaves global phases implicit there (reading of the source); with the phases this is the group of Clifford unitaries defined above (argued in the note). The proofs do not use this fact: the lower bounds hold for the group defined above, and the upper bounds use explicit Clifford matrices and phases.\n\n[Exact T-count and T-depth of layered words](lean/PauliLayers/Main.lean#L192 \"PauliLayers.main\") · [Exponent criterion for arbitrary words](lean/PauliLayers/Main.lean#L301 \"PauliLayers.main_criterion\") · [Residues of a layered word never vanish](lean/PauliLayers/Growth.lean#L242 \"PauliLayers.run_layered_ne_zero\") · [Anticommuting chains of rotations](lean/PauliLayers/Sanity.lean#L54 \"PauliLayers.tCount_chain\")\n\n[Guide](GUIDE.pdf) · [Research note](pauli-layer-t-count.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `PauliLayers`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2767,
+      "text": "The $`n`$-qubit Pauli operators $`P_p`$ carry labels $`p\\in(\\mathbb F_2^2)^n`$ (at each qubit $`1,X,Z,Y`$ have labels $`(0,0),(1,0),(0,1),(1,1)`$), and $`P_p`$, $`P_q`$ anticommute exactly when $`\\omega(p,q)=\\sum_j(p_{j,1}q_{j,2}+p_{j,2}q_{j,1})=1`$. For a sign $`s`$ put $`R(sP_p)=\\cos\\frac\\pi8-i\\,s\\sin\\frac\\pi8\\,P_p`$. A Clifford unitary maps every Pauli operator by conjugation to a Pauli operator up to sign; phases are Clifford. The T-count of a unitary $`U`$ is the least $`m`$ with $`U=C_0T_{j_1}C_1\\cdots T_{j_m}C_m`$, $`C_i`$ Clifford and $`T=\\mathrm{diag}(1,e^{i\\pi/4})`$ on single qubits, without ancillas; the T-depth is the least $`d`$ with $`U=C_0L_1C_1\\cdots L_dC_d`$, each $`L_i`$ a product of gates $`T`$ on a set of qubits.\n\nA layer is a list of signed Pauli operators that commute pairwise and whose labels are linearly independent over $`\\mathbb F_2`$; $`\\langle L\\rangle`$ is the span of its labels. A layer $`L'`$ is linked to $`L`$ if every $`q\\in\\langle L'\\rangle`$, $`q\\ne0`$, has $`\\omega(p,q)=1`$ for some label $`p`$ of $`L`$. A word $`L_1,\\dots,L_r`$ is layered if every $`L_{i+1}`$ is linked to $`L_i`$; its product is the product of its rotations in the order of writing.\n\n**Theorem 1.** Let $`L_1,\\dots,L_r`$ be a word of layers on $`n`$ qubits that is layered, or becomes layered when read in the reversed order, with $`N`$ rotations and product $`U`$. (a) The T-count of $`U`$ is $`N`$. (b) If $`r\\ge1`$ and $`N>n(r-1)`$, the T-depth of $`U`$ is $`r`$; this holds whenever $`r,n\\ge1`$ and every layer has $`n`$ operators.\n\n**Corollary 2.** If $`P_1,\\dots,P_N`$ are nonidentity Pauli operators and $`P_i`$, $`P_{i+1}`$ anticommute for all $`i<N`$, then for all signs $`R(\\pm P_1)\\cdots R(\\pm P_N)`$ has T-count $`N`$; if also $`P_N`$, $`P_1`$ anticommute, or $`N=0`$, its $`m`$-th power has T-count $`mN`$.\n\n**Proposition 3.** For $`n\\ge1`$ the product of $`R(X_1),\\dots,R(X_n),R(Z_1),\\dots,R(Z_n)`$ has T-count $`2n`$ and T-depth $`2`$.\n\nFor an arbitrary word there is an exact criterion for the exponent. Let $`\\sigma_p`$ act on functions $`v:(\\mathbb F_2^2)^n\\to\\mathbb F_2`$ by $`(\\sigma_pv)(q)=v(q)+v(q+p)`$ if $`\\omega(p,q)=1`$ and $`0`$ otherwise, and say that $`X`$ has exponent at most $`k`$ if $`\\sqrt2^{\\,k}X=\\sum_q(a_q+b_q\\sqrt2)P_q`$ with integers $`a_q,b_q`$.\n\n**Theorem 4.** Let $`U=R(s_1P_{p_1})\\cdots R(s_NP_{p_N})`$, $`N\\ge1`$. All $`U^*P_qU`$ have exponent at most $`N`$; they all have exponent at most $`N-1`$ if and only if $`\\sigma_{p_N}\\cdots\\sigma_{p_1}=0`$. If this product is not zero, the T-count of $`U`$ is $`N`$.\n\nThe linking condition cannot be dropped: $`R(P)R(-P)=1`$. Theorem 4 is exact for the exponent and only sufficient for the T-count; the note does not claim it as a new criterion (see below)."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 23,
+      "chars": 2647,
+      "text": "- **One rotation on Pauli operators.** Conjugation by $`R(sP_p)`$ fixes $`P_q`$ if $`\\omega(p,q)=0`$, and maps it to $`(P_q\\pm P_{q+p})/\\sqrt2`$ if $`\\omega(p,q)=1`$.\n- **Residues modulo $`\\sqrt2`$.** Write an operator as $`\\sqrt2^{-k}\\sum_qc_qP_q`$ with $`c_q\\in\\mathbb Z[\\sqrt2]`$ and reduce the coefficients modulo $`\\sqrt2`$ to a function $`\\rho:(\\mathbb F_2^2)^n\\to\\mathbb F_2`$. One rotation raises $`k`$ by one and maps $`\\rho`$ to $`\\sigma_p\\rho`$; a nonzero residue means that the exponent is exactly $`k`$. Clifford unitaries keep the exponent and a gate $`T`$ is $`R(Z)`$ up to a phase, so a circuit with $`m`$ gates $`T`$ raises it by at most $`m`$. Starting from one $`P_q`$ this proves Theorem 4 and the lower bound T-count $`\\ge N`$ whenever $`\\sigma_{p_N}\\cdots\\sigma_{p_1}\\ne0`$.\n- **The residue survives a layer.** If $`v(q)=1`$, $`v`$ vanishes on $`q+g`$ for $`0\\ne g\\in\\langle L\\rangle`$, and $`\\omega(p,q)=1`$ for all labels $`p`$ of $`L`$, then after the maps $`\\sigma_p`$ of $`L`$ the value at $`q`$ is still $`1`$, and the image is invariant under the shifts by labels of $`L`$.\n- **The residue passes to the next layer.** By linear algebra over $`\\mathbb F_2`$, linking of $`L'`$ to $`L`$ lets one move from a point $`q_0`$ with value $`1`$ to a point $`q_0+g`$, $`g\\in\\langle L\\rangle`$, that anticommutes with every operator of $`L'`$ and still has value $`1`$, while linking makes the residue vanish at $`q_0+g+h`$, $`0\\ne h\\in\\langle L'\\rangle`$. So for a layered word the product of the maps $`\\sigma_p`$ is not zero. For a word layered in reverse one applies this to $`U^*`$.\n- **Upper bounds.** A Clifford unitary maps the operators of one layer to $`\\pm Z_{j}`$ on distinct qubits, so the product of a layer is a product of $`|L|`$ gates $`T`$ between Clifford unitaries. A word of $`r`$ layers thus has a circuit with $`N`$ gates $`T`$ in $`r`$ layers.\n- **T-depth.** A circuit of T-depth $`d`$ has at most $`nd`$ gates $`T`$, so $`d\\le r-1`$ would give $`N\\le n(r-1)`$.\n\nFor $`n=2`$ and the word $`\\{X_1,X_2\\},\\{Z_1,Z_2\\}`$ of Proposition 3 (a substitution into the definition of $`\\sigma_p`$, not printed in the note), start from the residue of $`P_{Z_1Z_2}`$. The maps of $`X_1`$, $`X_2`$, $`Z_1`$, $`Z_2`$ give the supports $`\\{Z_1Z_2,Y_1Z_2\\}`$, then $`\\{Z_1Z_2,Z_1Y_2,Y_1Z_2,Y_1Y_2\\}`$, then $`\\{X_1Z_2,X_1Y_2,Y_1Z_2,Y_1Y_2\\}`$, then $`\\{X_1X_2,X_1Y_2,Y_1X_2,Y_1Y_2\\}`$, never empty, so $`U^*P_{Z_1Z_2}U`$ has exponent $`4`$ and the T-count is $`4`$. Two layers of two gates $`T`$ between Hadamard gates realize the product, and a circuit of T-depth one has at most two gates $`T`$, so the T-depth is $`2`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 34,
+      "chars": 2669,
+      "text": "Lean proves Theorems 1 and 4, Corollary 2, Proposition 3, all lemmas and propositions behind them, and $`R(P)R(-P)=1`$, for Clifford unitaries defined by their action on Pauli operators and for ancilla-free circuits in which Clifford unitaries and global phases are free. Argued in the note, outside Lean: that a gate $`T^*`$ is $`T`$ times a Clifford unitary and counts as one gate $`T`$, and that the T-count $`2n`$ of Proposition 3 also follows from the stabilizer-nullity bound of Jiang and Wang, whose value is two per qubit here. Reading of the source: that Corollary 2 for $`n=1`$ is the induction in the proof of Theorem 1 of Gosset, Kliuchnikov, Mosca and Russo, that Theorem 4 is the iteration of the proved half of Lemma 8 of Kam, Mahasinghe, De Silva, Cadet and Wang together with the bound T-count $`\\ge`$ exponent, and that Theorem 1(a) for one layer and the second part of the diagonalization are Lemma 2.4 and Proposition 2.2 of Kliuchnikov. Cited from the literature: the channel representation, exponent and Theorem 1 of Gosset, Kliuchnikov, Mosca and Russo; the bounds T-count $`\\ge`$ exponent and T-depth $`\\ge`$ T-count$`/n`$ of Gheorghiu, Mosca and Mukhopadhyay and Corollary 2 of Kam et al., with their Lemmas 7 and 8 and Sections VII and IX; Lemma 2.4, Proposition 2.2 and Theorem 4.2 of Kliuchnikov; Theorems 7 and 11 of Jiang and Wang; the exact T-counts of layers of CCZ gates, by a different bound and for circuits without Hadamard gates, of [Mazumder, Sections 3 and 4](https://arxiv.org/abs/2610.01024v3); and [Gottesman, Section 3](https://arxiv.org/abs/quant-ph/9807006v1): \"R, P, and CNOT, applied to arbitrary qubits or pairs of qubits, generate the full Clifford group C\", where $`R`$ is the Hadamard matrix, $`P=\\mathrm{diag}(1,i)`$ and $`C`$ is the normalizer of the Pauli group. Gottesman leaves global phases implicit there (reading of the source); with the phases this is the group of Clifford unitaries defined above (argued in the note). The proofs do not use this fact: the lower bounds hold for the group defined above, and the upper bounds use explicit Clifford matrices and phases.\n\n[Exact T-count and T-depth of layered words](lean/PauliLayers/Main.lean#L192 \"PauliLayers.main\") · [Exponent criterion for arbitrary words](lean/PauliLayers/Main.lean#L301 \"PauliLayers.main_criterion\") · [Residues of a layered word never vanish](lean/PauliLayers/Growth.lean#L242 \"PauliLayers.run_layered_ne_zero\") · [Anticommuting chains of rotations](lean/PauliLayers/Sanity.lean#L54 \"PauliLayers.tCount_chain\")\n\n[Guide](GUIDE.pdf) · [Research note](pauli-layer-t-count.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 42,
+      "chars": 220,
+      "text": "The default Lake target is `PauliLayers`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Related setting, Section 6",
+      "target": "https://arxiv.org/abs/1308.4134v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "a related question, Section IX",
+      "target": "https://arxiv.org/abs/2608.22801v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Kliuchnikov",
+      "target": "https://arxiv.org/abs/2202.04163v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Mazumder, Sections 3 and 4",
+      "target": "https://arxiv.org/abs/2610.01024v3",
+      "kind": "arxiv",
+      "line": 36
+    },
+    {
+      "text": "Gottesman, Section 3",
+      "target": "https://arxiv.org/abs/quant-ph/9807006v1",
+      "kind": "arxiv",
+      "line": 36
+    },
+    {
+      "text": "Exact T-count and T-depth of layered words",
+      "target": "lean/PauliLayers/Main.lean#L192",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Exponent criterion for arbitrary words",
+      "target": "lean/PauliLayers/Main.lean#L301",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Residues of a layered word never vanish",
+      "target": "lean/PauliLayers/Growth.lean#L242",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Anticommuting chains of rotations",
+      "target": "lean/PauliLayers/Sanity.lean#L54",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Research note",
+      "target": "pauli-layer-t-count.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 40
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 40
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exact T-count and T-depth of layered words",
+      "path": "lean/PauliLayers/Main.lean",
+      "repo_path": "problems/pauli-layer-t-count/lean/PauliLayers/Main.lean",
+      "line": 192,
+      "symbol": "PauliLayers.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Exponent criterion for arbitrary words",
+      "path": "lean/PauliLayers/Main.lean",
+      "repo_path": "problems/pauli-layer-t-count/lean/PauliLayers/Main.lean",
+      "line": 301,
+      "symbol": "PauliLayers.main_criterion",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Residues of a layered word never vanish",
+      "path": "lean/PauliLayers/Growth.lean",
+      "repo_path": "problems/pauli-layer-t-count/lean/PauliLayers/Growth.lean",
+      "line": 242,
+      "symbol": "PauliLayers.run_layered_ne_zero",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Anticommuting chains of rotations",
+      "path": "lean/PauliLayers/Sanity.lean",
+      "repo_path": "problems/pauli-layer-t-count/lean/PauliLayers/Sanity.lean",
+      "line": 54,
+      "symbol": "PauliLayers.tCount_chain",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 5,
+      "url": 5
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1308.4134v1",
+        "base": "1308.4134",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2202.04163v1",
+        "base": "2202.04163",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2608.22801v1",
+        "base": "2608.22801",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2610.01024v3",
+        "base": "2610.01024",
+        "version": "v3",
+        "line": 36
+      },
+      {
+        "value": "quant-ph/9807006v1",
+        "base": "quant-ph/9807006",
+        "version": "v1",
+        "line": 36
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1308.4134v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2202.04163v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2608.22801v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2610.01024v3",
+        "kind": "arxiv",
+        "line": 36
+      },
+      {
+        "value": "https://arxiv.org/abs/quant-ph/9807006v1",
+        "kind": "arxiv",
+        "line": 36
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Gosset, Kliuchnikov, Mosca and Russo",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1308.4134v1"
+    },
+    {
+      "text": "Lemma 2.4",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2202.04163v1"
+    },
+    {
+      "text": "Section 6",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1308.4134v1"
+    },
+    {
+      "text": "Gheorghiu, Mosca and Mukhopadhyay and Corollary",
+      "kind": "author",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "Gosset, Kliuchnikov, Mosca and Russo",
+      "kind": "author",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "Jiang and Wang",
+      "kind": "author",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "Mazumder, Sections",
+      "kind": "author",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "VII and IX",
+      "kind": "author",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "Corollary 2 of Kam",
+      "kind": "reference",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "Lemma 2.4",
+      "kind": "reference",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "Proposition 2.2",
+      "kind": "reference",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "Section 3",
+      "kind": "reference",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "Theorem 1 of Gosset",
+      "kind": "reference",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    },
+    {
+      "text": "Theorem 4.2 of Kliuchnikov",
+      "kind": "reference",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.01024v3"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form that we state, that the ancilla-free T-count of a product of Pauli rotations $`\\exp(-i\\pi P/8)`$ on $`n`$ qubits, written in layers of commuting independent Pauli operators such that every nontrivial product of operators of a layer anticommutes with some operator of the preceding layer, is the number $`N`$ of rotations, and that for $`r\\ge1`$ layers with $`N>n(r-1)`$ the T-depth is $`r`$.",
+      "line": 3,
+      "triggers": [
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "Theorem 4 is exact for the exponent and only sufficient for the T-count; the note does not claim it as a new criterion (see below).",
+      "line": 21,
+      "triggers": [
+        "new"
+      ]
+    },
+    {
+      "sentence": "Argued in the note, outside Lean: that a gate $`T^*`$ is $`T`$ times a Clifford unitary and counts as one gate $`T`$, and that the T-count $`2n`$ of Proposition 3 also follows from the stabilizer-nullity bound of Jiang and Wang, whose value is two per qubit here.",
+      "line": 36,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Cited from the literature: the channel representation, exponent and Theorem 1 of Gosset, Kliuchnikov, Mosca and Russo; the bounds T-count $`\\ge`$ exponent and T-depth $`\\ge`$ T-count$`/n`$ of Gheorghiu, Mosca and Mukhopadhyay and Corollary 2 of Kam et al., with their Lemmas 7 and 8 and Sections VII and IX; Lemma 2.4, Proposition 2.2 and Theorem 4.2 of Kliuchnikov; Theorems 7 and 11 of Jiang and Wang; the exact T-counts of layers of CCZ gates, by a different bound and for circuits without Hadamard gates, of [Mazumder, Sections 3 and 4](https://arxiv.org/abs/2610.01024v3); and [Gottesman, Section 3](https://arxiv.org/abs/quant-ph/9807006v1): \"R, P, and CNOT, applied to arbitrary qubits or pairs of qubits, generate the full Clifford group C\", where $`R`$ is the Hadamard matrix, $`P=\\mathrm{diag}(1,i)`$ and $`C`$ is the normalizer of the Pauli group. Gottesman leaves global phases implicit there (reading of the source); with the phases this is the group of Clifford unitaries defined above (argued in the note).",
+      "line": 36,
+      "triggers": [
+        "cited"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Argued in the note, outside Lean: that a gate $`T^*`$ is $`T`$ times a Clifford unitary and counts as one gate $`T`$, and that the T-count $`2n`$ of Proposition 3 also follows from the stabilizer-nullity bound of Jiang and Wang, whose value is two per qubit here.",
+      "line": 36
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/pauli-layer-t-count/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/pauli-layer-t-count/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/pauli-layer-t-count/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/pauli-layer-t-count/lean/lakefile.toml",
+        "format": "toml",
+        "package": "PauliLayers",
+        "default_targets": [
+          "PauliLayers"
+        ],
+        "lean_libs": [
+          "PauliLayers"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "PauliLayers"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 10,
+    "lean_lines": 2178,
+    "lean_bytes": 94943,
+    "statement_files": 8,
+    "statement_file_paths": [
+      "problems/pauli-layer-t-count/lean/PauliLayers/Basic.lean",
+      "problems/pauli-layer-t-count/lean/PauliLayers/Clifford.lean",
+      "problems/pauli-layer-t-count/lean/PauliLayers/Growth.lean",
+      "problems/pauli-layer-t-count/lean/PauliLayers/Lattice.lean",
+      "problems/pauli-layer-t-count/lean/PauliLayers/Main.lean",
+      "problems/pauli-layer-t-count/lean/PauliLayers/Sanity.lean",
+      "problems/pauli-layer-t-count/lean/PauliLayers/Steps.lean",
+      "problems/pauli-layer-t-count/lean/PauliLayers/Upper.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 9442,
+    "link_count": 5,
+    "links": [
+      "https://arxiv.org/abs/2610.01024v3",
+      "https://arxiv.org/abs/quant-ph/9807006v1",
+      "https://arxiv.org/abs/1308.4134v1",
+      "https://arxiv.org/abs/2608.22801v1",
+      "https://arxiv.org/abs/2202.04163v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "PauliLayers.main",
+        "description": "Exact T-count and T-depth of layered words",
+        "path": "lean/PauliLayers/Main.lean#L192",
+        "repo_path": "problems/pauli-layer-t-count/lean/PauliLayers/Main.lean",
+        "line": 192,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PauliLayers.main_criterion",
+        "description": "Exponent criterion for arbitrary words",
+        "path": "lean/PauliLayers/Main.lean#L301",
+        "repo_path": "problems/pauli-layer-t-count/lean/PauliLayers/Main.lean",
+        "line": 301,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PauliLayers.run_layered_ne_zero",
+        "description": "Residues of a layered word never vanish",
+        "path": "lean/PauliLayers/Growth.lean#L242",
+        "repo_path": "problems/pauli-layer-t-count/lean/PauliLayers/Growth.lean",
+        "line": 242,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "PauliLayers.tCount_chain",
+        "description": "Anticommuting chains of rotations",
+        "path": "lean/PauliLayers/Sanity.lean#L54",
+        "repo_path": "problems/pauli-layer-t-count/lean/PauliLayers/Sanity.lean",
+        "line": 54,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/pauli-layer-t-count/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Is there a closed characterization of the T-count for $`n\\ge2`$?"
+    ],
+    "open_sources": [
+      "problems/pauli-layer-t-count/pauli-layer-t-count.pdf#page=2"
+    ],
+    "question_source": "problems/pauli-layer-t-count/README.md",
+    "idea_source": "problems/pauli-layer-t-count/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Mahasinghe",
+        "label": "T-count question · §IX",
+        "url": "https://arxiv.org/abs/2608.22801v1"
+      },
+      {
+        "author": "C.-F. Kam",
+        "label": "T-count question · §IX",
+        "url": "https://arxiv.org/abs/2608.22801v1"
+      },
+      {
+        "author": "F. Cadet",
+        "label": "T-count question · §IX",
+        "url": "https://arxiv.org/abs/2608.22801v1"
+      },
+      {
+        "author": "J. Wang",
+        "label": "T-count question · §IX",
+        "url": "https://arxiv.org/abs/2608.22801v1"
+      },
+      {
+        "author": "K. De Silva",
+        "label": "T-count question · §IX",
+        "url": "https://arxiv.org/abs/2608.22801v1"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

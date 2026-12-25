@@ -1,0 +1,1101 @@
+{
+  "chunk": "chunk-19",
+  "audited_at": "2026-12-24",
+  "methods_applied": [
+    "critical_review.claim_evidence_audit",
+    "critical_review.citation_integrity_review",
+    "critical_review.reproducibility_assessment",
+    "critical_review.logical_coherence_review",
+    "osint_integrity.claim_provenance_verification",
+    "research_methods.evidence_grading",
+    "research_methods.analytic_confidence_assessment"
+  ],
+  "records": [
+    {
+      "id": "two-colour-rado-numbers",
+      "title": "Two conjectures on two-colour Rado numbers of three-term equations",
+      "field": "Number theory and additive combinatorics",
+      "date": "2026-12-04",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "info",
+      "confidence": "medium",
+      "one_line": "Lean declarations match both theorems and priority is anchored to the named conjectures; no kernel build or external source retrieval was performed.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:3,9-20 and papers.result: Theorem 1 value q*ceil(q^2/2) for q>=2, exactness in both directions, Theorem 2 family a=mb with b>=m^2+m+1, and smallest pair (14,7) on {1,...,196}. Attribution to Gasarch, Moriarty and Tumma is consistent with the linked arXiv:1206.4885v1."
+      },
+      "claims": [
+        {
+          "claim": "For every q>=2, R(x+qy=q^2z)=q*ceil(q^2/2), with a colouring below the value and a forced monochromatic solution at the value (Theorem 1).",
+          "evidence_offered": "Lean declarations TwoColourRado.main_square (Main.lean#L70) and TwoColourRado.forces_square (Main.lean#L48), plus README proof sketch and research PDF.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static check confirms StatementSquare is ∀q>=2, IsRadoNumber q (q^2) (if Even q then q^3/2 else (q^3+q)/2); no sorry/admit/axiom/native_decide. Mathematical truth not kernel-checked here."
+        },
+        {
+          "claim": "For m>=2, b>=m^2+m+1 and a=mb, {1,...,a^2} has a two-colouring with no monochromatic solution of x+ay=abz, so R(x+ay=abz) != a^2 (Theorem 2).",
+          "evidence_offered": "Lean declarations TwoColourRado.main_product (Product.lean#L88) and TwoColourRado.not_forces_product (Product.lean#L8); README:18-29 colouring construction.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static check confirms StatementProduct is ∀m b, 2<=m -> m^2+m+1<=b -> 2b-1<=mb ∧ ¬Forces (mb)(mb*b)((mb)^2) ∧ ¬IsRadoNumber (mb)(mb*b)((mb)^2)."
+        },
+        {
+          "claim": "The record proves Conjecture 6.1 and refutes Conjecture 3.7 of Gasarch, Moriarty and Tumma exactly as posed; literature statements (Theorems 3.5, 3.6, Banerjee bound) lie outside Lean.",
+          "evidence_offered": "arXiv:1206.4885v1 link at README:3; README:33 explicitly labels literature statements as outside Lean; README:20 cites source Theorems 3.5/3.6.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Source and conjecture numbers are named and linked, but the external paper was not retrieved in this audit; the README explicitly separates literature claims from formal ones."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All four declaration links resolve to matching theorem lines in problems/two-colour-rado-numbers/lean/TwoColourRado/{Main,Product}.lean (main_square L70, forces_square L48, main_product L88, not_forces_product L8); symbol names in links match. Statement.lean defines StatementSquare and StatementProduct. Static scan shows no sorry/admit/axiom/opaque/unsafe/native_decide. CI at pinned commit fa9259a was cancelled; no kernel re-check was run."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One external link: arXiv:1206.4885v1 (source paper for Conjectures 3.7/6.1). Theorems 3.5 and 3.6 and Banerjee's a^3-a^2 bound are text-only mentions without separate identifiers (README:20,33). Dataset link resolution not attempted; no cited-not-read language flagged."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "README build instructions include `lake exe cache get` and `lake build` for default target TwoColourRado; 8 Lean files, 1045 lines, mathlib pinned at rev 0df444a360eaa60ab8c11dca51a86af692955474. Literature statements outside Lean are disclosed at README:33."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove Conjecture 6.1 of Gasarch, Moriarty and Tumma and refute their Conjecture 3.7, each exactly as they posed it",
+          "The smallest pair of this family is $`a=14`$, $`b=7`$"
+        ],
+        "assessment": "well-supported",
+        "notes": "Named conjectures and source link anchor the claim; no priority adverb such as 'first'. README:20 notes Pairs a>=2b-1 outside the family are not treated; README:20 explains the q=1 boundary caveat."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve to matching Lean theorems; StatementSquare and StatementProduct formalize the two theorems; static scan finds no proof-bypass tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/two-colour-rado-numbers/lean/TwoColourRado/Main.lean:70; problems/two-colour-rado-numbers/lean/TwoColourRado/Product.lean:88; problems/two-colour-rado-numbers/lean/TwoColourRado/Statement.lean:18-28",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Priority is precise and source-anchored: the README names the conjectures and authors, discloses the q>=2 caveat, and marks literature statements as outside Lean.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/two-colour-rado-numbers/README.md:3,18-20,33",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "Pinned-commit CI run 51438228280 was cancelled and this audit did not execute lake build; verification rests on static declaration and statement checks.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json (ci.runs id 51438228280; per_project static scan for two-colour-rado-numbers)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Both main theorems are formalized with statements matching the README and with no sorry/admit/axiom/native_decide tokens.",
+        "Explicit scope limits (q>=2; pairs outside a=mb family untested) and clear separation of literature from Lean claims.",
+        "Build instructions include pinned Lean 4.33.1 and cache retrieval for the default Lake target."
+      ],
+      "gaps": [
+        "No independent kernel build or axiom check at the pinned commit.",
+        "External source paper and exact conjecture wording were not retrieved.",
+        "Specialist proof validity was not independently assessed beyond static statement inspection."
+      ],
+      "next_check": "Run `lake exe cache get && lake build` under pinned v4.33.1 at fa9259a and inspect `#print axioms` for TwoColourRado.main_square and main_product."
+    },
+    {
+      "id": "two-column-equality",
+      "title": "Volume sampling and the worst matrix with a given spectrum: equality for two columns",
+      "field": "Optimal recovery, approximation and numerical linear algebra",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Statements match the n>=5 equality theorem and priority is carefully hedged; unlinked earlier-work names and absent kernel verification are the caveats.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:3,9-11 and papers.result: for every n>=5 there are n distinct positive λ with x2(λ)=y2(λ); construction uses a second-order perturbation I+εB+ε^2 diag(s) and inverse function theorem from Seidel matrices with entries (-1)^max(i,j) off the diagonal."
+      },
+      "claims": [
+        {
+          "claim": "For every n>=5 there exist n distinct positive numbers λ with x2(λ)=y2(λ), so the strict inequality x2<y2 fails at some distinct spectrum.",
+          "evidence_offered": "Lean Statement (TwoColumnEquality/Statement.lean:64-66) and main theorem (Main.lean#L222), plus even_case L76, odd_case L188, exists_of_base (Base.lean#L66).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static check confirms Statement is ∀ n>=5, ∃ lam : Fin n → ℝ, positive ∧ injective ∧ x 2 lam = y 2 lam; no sorry/admit/axiom/native_decide; mathematical truth not kernel-checked here."
+        },
+        {
+          "claim": "Equality is achieved by a second-order perturbation of the identity, with inverse function theorem and Seidel base matrices (even and odd n).",
+          "evidence_offered": "README:15-21 proof sketch; Lean even_case, odd_case and exists_of_base; 15 Lean files / 2370 lines.",
+          "evidence_type": "proof-sketch",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Structure is consistent across README, Lean statements and linked PDF; detailed analytic estimates were not independently reproved."
+        },
+        {
+          "claim": "The result is a precise form, stated by the authors, of a question in Problem 4.7 of the Simons workshop report; neither report nor OpenProblemsInNLA TR-03 asks for equality at distinct spectra, and the theorem was not found in sources read.",
+          "evidence_offered": "arXiv:2602.05394v3 link at README:3; README:25 says quotation, relation to earlier work and literature search are outside Lean.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Priority wording is explicitly limited to sources read and attributes the question to the linked report; external report and TR-03 entry were not retrieved."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All four declaration links resolve: Main.lean L222 main, Base.lean L66 exists_of_base, Main.lean L76 even_case, Main.lean L188 odd_case; symbols match titles from papers metadata. Statement.lean:64 defines the injective positive λ and x2=y2 statement. Static scan clean (no sorry/admit/axiom/native_decide). Two Lean libraries (SeidelVolumeSampling, TwoColumnEquality); default target TwoColumnEquality. CI at pinned commit cancelled; no kernel re-check."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One external link: arXiv:2602.05394v3 (Simons workshop report §4.2, Problem 4.7). README:25 mentions Holden x1=y1, report x_{n-1}=y_{n-1}, a companion note and Mandal–Mehatari without identifiers. Link resolution not attempted; no cited-not-read claim flagged."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "README build uses pinned Lean 4.33.1, `lake exe cache get` and `lake build`; lakefile has two libraries (SeidelVolumeSampling, TwoColumnEquality) with default target TwoColumnEquality; 15 Lean files / 2370 lines. Quotation, earlier-work relation and literature search are explicitly outside Lean (README:25)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of a question about two columns in Problem 4.7 of the Simons workshop report",
+          "We did not find the theorem in the sources we read."
+        ],
+        "assessment": "hedged",
+        "notes": "Priority is carefully qualified ('stated by us', 'we did not find') and the question source is named and linked. No assertion that the report or TR-03 asks the equality question; literature search is outside Lean."
+      },
+      "findings": [
+        {
+          "finding": "All four Lean links resolve to statements matching their labels; Statement.lean encodes injective positive λ with x2=y2 for every n>=5, and static scan finds no proof-bypass tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/two-column-equality/lean/TwoColumnEquality/Main.lean:222; problems/two-column-equality/lean/TwoColumnEquality/Statement.lean:64-66; problems/two-column-equality/README.md:27",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Priority is appropriately hedged and the report question is linked, but earlier-work mentions (Holden, Mandal–Mehatari, companion note) are text-only without bibliographic identifiers (README:25).",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/two-column-equality/README.md:3,25",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "Pinned-commit CI run 51438228280 was cancelled and no kernel build was performed; verification is static.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json (ci.runs id 51438228280; per_project static scan for two-column-equality)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Exact theorem formalized for every n>=5 with injective positivity and two parity cases.",
+        "Question source is linked and priority language avoids an unsupported first-claim.",
+        "Build instructions are complete with cache retrieval and pinned toolchain."
+      ],
+      "gaps": [
+        "Unlinked earlier-work mentions limit independent checking of novelty positioning.",
+        "No kernel build at pinned commit; report and TR-03 not independently fetched.",
+        "Detailed inverse-function and perturbation proof not independently rechecked."
+      ],
+      "next_check": "Retrieve arXiv:2602.05394v3 §4.2/Problem 4.7 to confirm the question wording, and run the TwoColumnEquality Lean build at fa9259a."
+    },
+    {
+      "id": "two-moves-on-bipartite-polytopes",
+      "title": "Shortest routes of at most two edges on bipartite independent-set polytopes",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Correctness and complexity claims are formalized and scope is explicit; README links omit timing theorems, build recipe skips cache retrieval, and no kernel check ran.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:7-9 and papers.result: adjacency-list algorithm decides distance <=2 and returns shortest route or negative answer; O(n(n+m)) time and O(n+m) space; comparable flipped endpoints O(n+m)."
+      },
+      "claims": [
+        {
+          "claim": "For any finite simple bipartite graph, the algorithm returns a shortest route when the polytope distance is 0, 1 or 2, and reports distance >2 otherwise.",
+          "evidence_offered": "Lean RouteCorrectness.lean#L45 listedShortestAtMostTwo_sound and #L103 listedShortestAtMostTwo_none_iff; README:21-23.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static check confirms soundness gives a realized route and shortest walk length; none_iff gives equivalence to no walk of length <=2. No sorry/admit/axiom/native_decide."
+        },
+        {
+          "claim": "The full procedure takes O(n(n+m)) time and O(n+m) space; comparable flipped endpoints take O(n+m) time.",
+          "evidence_offered": "README:9; Lean Timing.lean:92 route_comparable_scan_bound, :102 route_general_scan_bound (<=256*n*(n+m)), :139 route_storage_bound (<=40*(n+m)).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Timing/storage theorems exist and match the asymptotic claims, though README:23 links only the two RouteCorrectness declarations, not the Timing declarations."
+        },
+        {
+          "claim": "Cardinal and coauthors ask about shortest-path complexity on bipartite and distance-hereditary graphs; this note decides only the two-edge threshold for every bipartite graph, leaving longer routes and distance-hereditary graphs beyond scope.",
+          "evidence_offered": "arXiv:2604.24132v2 §6 link at README:3; scope statement README:3.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Source question is named/linked and scope is explicitly narrowed; external paper not retrieved."
+        }
+      ],
+      "lean": {
+        "declaration_links": 2,
+        "links_checked": 2,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Both links resolve: RouteCorrectness.lean L45 listedShortestAtMostTwo_sound and L103 listedShortestAtMostTwo_none_iff; README link titles omit symbol names but papers metadata supplies matching names. Static scan clean (decide only; no sorry/admit/axiom/native_decide). README:21 scopes Lean to Chvatal edge criterion, route shortestness, negative certificate and measured operation/storage bounds; README:3 excludes longer routes and distance-hereditary graphs. CI at pinned commit cancelled."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One link: arXiv:2604.24132v2 §6 (Cardinal et al. question). Link resolution not attempted; no cited-not-read language flagged."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "27 Lean files / 4066 lines; default Lake target TwoMoveBipartite. README build recipe is only `lake build` (no `lake exe cache get`), so Mathlib cache retrieval is left to the user. Complexity claims are formalized in Timing.lean rather than linked directly."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "Cardinal and coauthors ask about the complexity of shortest paths in independent-set polytopes on general bipartite and distance-hereditary graphs.",
+          "This note decides the threshold of two polytope edges for every bipartite graph. Longer shortest routes and the distance-hereditary class are beyond this result."
+        ],
+        "assessment": "hedged",
+        "notes": "Named open question is addressed only for the two-edge threshold, with explicit scope exclusion and no priority adverb."
+      },
+      "findings": [
+        {
+          "finding": "Two declaration links resolve to matching Lean correctness theorems; the negative certificate is an iff theorem and static scan finds no proof-bypass tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/RouteCorrectness.lean:45,103; problems/two-moves-on-bipartite-polytopes/README.md:21-23",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Timing and storage bounds matching README:9 are formalized at Timing.lean:92,102,139 but are not among README's declaration links; scope exclusions are explicit in README:3.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Timing.lean:92,102,139; problems/two-moves-on-bipartite-polytopes/README.md:3,9,23",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "README build omits `lake exe cache get` and pinned-commit CI was cancelled; no kernel build was rerun.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/two-moves-on-bipartite-polytopes/README.md:29-33; data/lean_static_audit.json (ci.runs id 51438228280)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Algorithm soundness and negative certificate are both formalized with exact statements.",
+        "Time and storage bounds are formalized in Timing.lean and match the README claim.",
+        "Scope relative to the source question is explicit."
+      ],
+      "gaps": [
+        "No kernel build at pinned commit and build recipe lacks cache retrieval.",
+        "Complexity theorems are not linked from the README formal-verification list.",
+        "Source paper not independently retrieved."
+      ],
+      "next_check": "Run `lake exe cache get && lake build` at fa9259a and read Timing.lean statements alongside the O(n(n+m))/O(n+m) claims."
+    },
+    {
+      "id": "unitary-evolution-dilations",
+      "title": "A criterion for unitary dilation of contractive evolution families",
+      "field": "Operator theory, evolution equations and quantum dynamics",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "info",
+      "confidence": "medium",
+      "one_line": "Criterion and counterexample are formalized with matching statements and a benign axiom-audit run_cmd; named question is clear, but no kernel build was performed.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:7-9 and papers.result: fixed-isometry unitary dilation exists iff every final-time adjoint slice is norm continuous; translation/projection gives obstruction; finite-dimensional source always dilates, and finite-dimensional dilation space is possible iff transitions are unitary. Summary's compressed phrasing stays faithful."
+      },
+      "claims": [
+        {
+          "claim": "A jointly strongly continuous contractive evolution family has a strongly continuous unitary dilation with one fixed isometric embedding iff each final-time adjoint slice s -> T(c,s)*x is norm continuous.",
+          "evidence_offered": "Lean Criterion.lean#L188 hasUnitaryDilation_iff_continuousAdjointSlices; README:7; research note.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static check confirms theorem has type HasUnitaryDilation ↔ HasContinuousAdjointSlices under IsEvolutionFamily and IsContractiveOn hypotheses; no sorry/admit/axiom/native_decide."
+        },
+        {
+          "claim": "For every b>0, translations and a half-line projection on L^2(R) give a contractive evolution family without unitary dilation, giving a negative answer to Dahya's existence question.",
+          "evidence_offered": "Lean Counterexample/Witness.lean#L153 exists_contractive_evolutionFamily_without_unitaryDilation; arXiv:2501.16314v4 §7.2; README:9.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Counterexample theorem exists at the linked line; static check only."
+        },
+        {
+          "claim": "Every finite-dimensional source admits a dilation; finite-dimensional dilation space exists iff all transitions are unitary; research note also treats Banach-space, unital C*-algebra and a smooth indivisible unitary-channel family.",
+          "evidence_offered": "README:9,20; Lean Criterion.lean:195 hasUnitaryDilation_of_finiteDimensional and FiniteTarget.lean:162 exists_finiteDimensional_unitaryDilation_iff; note-only extensions.",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Finite-dimensional claims are formalized; README:20 places Banach/C*-algebra and smooth-family results in the research note, so they are not claimed as Lean-verified."
+        }
+      ],
+      "lean": {
+        "declaration_links": 2,
+        "links_checked": 2,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["run_cmd"],
+        "notes": "Links resolve: Criterion.lean L188 hasUnitaryDilation_iff_continuousAdjointSlices; Counterexample/Witness.lean L153 exists_contractive_evolutionFamily_without_unitaryDilation. Static scan shows one run_cmd at UnitaryDilation.lean:12, which collects axioms and rejects anything outside propext/Classical.choice/Quot.sound; it is a verification audit, not a proof bypass. No sorry/admit/axiom/native_decide. RESEARCH NOTE results (Banach/C*-algebra, smooth indivisible family) are outside Lean. CI at pinned commit cancelled."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One link: arXiv:2501.16314v4 §7.2 as source of Dahya's question. Link resolution not attempted; no cited-not-read language flagged."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "README build uses pinned Lean 4.33.1, `lake exe cache get` and `lake build`; 15 Lean files / 1652 lines; default target UnitaryDilation. Root UnitaryDilation.lean performs an axiom audit via run_cmd. Banach/C*-algebra and smooth-family results are in the research note, not Lean (README:20)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "Dahya asks whether a single fixed embedding can realize every jointly strongly continuous contractive evolution on a Hilbert space as a compression of a strongly continuous unitary evolution.",
+          "This gives a negative answer to Dahya's existence question."
+        ],
+        "assessment": "well-supported",
+        "notes": "Named question is linked and answered by an explicit formalized counterexample; no unsupported priority adverb."
+      },
+      "findings": [
+        {
+          "finding": "Both declaration links resolve to matching Lean theorems; the criterion is an iff theorem and the counterexample is formalized; static scan finds no sorry/admit/axiom/native_decide.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/unitary-evolution-dilations/lean/UnitaryDilation/Criterion.lean:188; problems/unitary-evolution-dilations/lean/UnitaryDilation/Counterexample/Witness.lean:153",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "The single run_cmd flag at UnitaryDilation.lean:12 is a benign transitive-axiom audit (allowed: propext, Classical.choice, Quot.sound), strengthening rather than bypassing verification; Banach/C*-algebra and smooth-family results are disclosed as research-note material (README:20).",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/unitary-evolution-dilations/lean/UnitaryDilation.lean:12-31; problems/unitary-evolution-dilations/README.md:20",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "Pinned-commit CI run 51438228280 was cancelled and no kernel build was executed in this audit; verification is static.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json (ci.runs id 51438228280; per_project run_cmd flag for unitary-evolution-dilations)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Criterion, counterexample and finite-dimensional characterizations are formalized with matching statements.",
+        "Root module performs an explicit transitive-axiom audit.",
+        "Scope split between Lean and research-note extensions is disclosed."
+      ],
+      "gaps": [
+        "No kernel execution at pinned commit; the axiom audit output was not observed.",
+        "Research-note Banach/C*-algebra and smooth-family results are outside Lean and were not audited.",
+        "Source paper not independently retrieved."
+      ],
+      "next_check": "Build UnitaryDilation at fa9259a and confirm the run_cmd axiom audit prints only propext, Classical.choice and Quot.sound."
+    },
+    {
+      "id": "varopoulos-quadratic-constant",
+      "title": "The quadratic von Neumann constant of triples of real Varopoulos operators",
+      "field": "Operator theory, evolution equations and quantum dynamics",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Three-part constant theorem matches formal statements and prior attribution is transparent; the cited Gupta–Ray version conflict and no kernel build remain open.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:3,15-17,21-27 and papers.result: three forms of the least constant equal c*=sqrt((35+13*sqrt(13))/54)=1.2313..., attained on 4x4; credits Grinshpan et al. for number/extremal data and describes upper bound via three torus point pairs. It omits the README:17 note about Gupta–Ray v3 Remark 3.6 reporting 1.2323 vs v2 printing 1.2313, which does not change the record's claim."
+      },
+      "claims": [
+        {
+          "claim": "The least c for all triples of real Varopoulos operators, for m=2 (4x4 matrices), and for the polarization form is c*=sqrt((35+13*sqrt(13))/54)=1.2313..., with the maximum attained.",
+          "evidence_offered": "Lean Main.lean#L13 main; Statement.lean:78 IsLeast for vonNeumannConstants all m, vonNeumannConstants 2, and polarizationConstants; gram_bound Upper.lean#L105, three_pairs Core.lean#L65, extremal_boundedBy Sharp.lean#L94.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static statement match across all three parts; no sorry/admit/axiom/native_decide; kernel not rerun."
+        },
+        {
+          "claim": "The number, extremal polynomial and extremal triple are from Grinshpan, Kaliuzhnyi-Verbovetskyi and Woerdeman Remark 6.2 (printed without proof); upper bound is added here; Gupta–Ray prove 1.2<=C2(δ3)<=3*sqrt(3)/4, and their v3 Remark 3.6 reports an incompatible lower bound 1.2323 while v2 prints 1.2313.",
+          "evidence_offered": "arXiv:1208.2288v1 and arXiv:1611.06726v3 links; README:3,17.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Attribution and version conflict are transparently stated; external papers were not retrieved, so the 1.2323/1.2313 discrepancy remains unresolved."
+        },
+        {
+          "claim": "Scope excludes other operator triples, complex vectors, C(3,2), nonhomogeneous polynomials, more than three variables, and literature remarks.",
+          "evidence_offered": "README:31 'Not claimed' paragraph; README:3 attributions and open source statement.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scope limitations are explicit and consistent with the formal statement."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All four links resolve: Main.lean L13 main; Upper.lean L105 gram_bound; Core.lean L65 three_pairs (lemma); Sharp.lean L94 extremal_boundedBy. Statement.lean:78 defines Statement as three IsLeast conjuncts. Static scan clean (no sorry/admit/axiom/native_decide). README:31 lists non-claims and literature remarks outside Lean. CI at pinned commit cancelled."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Two arXiv links: arXiv:1611.06726v3 (Gupta–Ray Section 3.1/Theorem 3.5) and arXiv:1208.2288v1 (Grinshpan–Kaliuzhnyi-Verbovetskyi–Woerdeman Remark 6.2). README:17 also mentions Gupta–Ray v2/v3 remarks and Dimant–Galicer–Rodríguez for the polarization constant without separate links. Link resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "README build uses pinned Lean 4.33.1, `lake exe cache get` and `lake build`; 8 Lean files / 1105 lines; default target VaropoulosConstant. Literature remarks and non-claimed variants are outside Lean (README:31)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of the value of the constant $`C_2(\\boldsymbol\\delta_3)`$ of Gupta and Ray",
+          "we found no sentence in the sources read that asks for the value.",
+          "The number, the extremal polynomial and the extremal triple, hence the lower bound, are in [Grinshpan, Kaliuzhnyi-Verbovetskyi and Woerdeman, Remark 6.2]"
+        ],
+        "assessment": "hedged",
+        "notes": "Priority is carefully bounded: the number/lower bound is credited to prior literature, the upper bound is claimed as added, and novelty is limited to sources read. The phrase 'stated by us' refers to the precise formulation."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve to matching Lean statements; main proves all three least-constant forms and static scan finds no proof-bypass tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Main.lean:13; problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Statement.lean:78-81; problems/varopoulos-quadratic-constant/README.md:33",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Attribution is transparent: lower-bound number/polynomial/triple credited to Grinshpan et al., upper bound claimed as added, and README:17 flags an unresolved conflict with Gupta–Ray v3 Remark 3.6 (1.2323) vs v2 (1.2313); external citations were not retrieved.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/varopoulos-quadratic-constant/README.md:3,17",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Pinned-commit CI run 51438228280 was cancelled and no kernel build was performed; verification is static.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json (ci.runs id 51438228280; per_project static scan for varopoulos-quadratic-constant)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "All three theorem parts formalized in one main statement matching the README.",
+        "Prior attribution is explicit and the upper-bound contribution is clearly delimited.",
+        "README proactively flags a version discrepancy in the cited source."
+      ],
+      "gaps": [
+        "Cited paper versions were not retrieved; 1.2323-vs-1.2313 conflict remains externally unverified.",
+        "No kernel build at pinned commit.",
+        "Specialist analysis (torus bounds, discriminant identity) not independently rechecked."
+      ],
+      "next_check": "Retrieve arXiv:1611.06726 versions 2/3 and arXiv:1208.2288 Remark 6.2 to verify attribution and the 1.2323/1.2313 discrepancy, then build VaropoulosConstant at fa9259a."
+    },
+    {
+      "id": "vertex-cover-reconfiguration-kernel",
+      "title": "A linear vertex kernel preserving vertex-cover reconfiguration distance",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Kernel theorem formalizes both move rules and exact bounds; open-problem framing is explicit, but DOI source was not retrieved and verification is static.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:7-9 and papers.result: matching reduction gives induced G[R] with |R|<=2k'<=2k preserving exact token-jumping distance, and preserves TAR distances after capacity shift K-h including unequal endpoint sizes."
+      },
+      "claims": [
+        {
+          "claim": "A polynomial-time matching construction selects induced G[R] with S∩R and T∩R of equal size k'<=k and |R|<=2k', preserving minimum token-jumping distance including infinite distance.",
+          "evidence_offered": "Lean Kernel.lean#L255 joint_kernel; ConstructKernel.lean#L24 constructKernel_correct; README:7,21.; 27 Lean files.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static check confirms joint_kernel includes CoverOn for S∩R and T∩R, equal removed count h, |R|<=|S∩R|+|T∩R|, and TJ equivalence for equal-size endpoints."
+        },
+        {
+          "claim": "The same subgraph preserves token addition/removal distances with reduced capacity K-h for every K>=max(|S|,|T|), including unequal-size endpoints.",
+          "evidence_offered": "Lean joint_kernel lines 261-263: ∀ K n, h<=K -> (Within (CapCover G V0 K) TAR n S T ↔ Within (CapCover G R (K-h)) TAR n (S∩R)(T∩R)); README:9.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "TAR equivalence is part of the same formal theorem; static only."
+        },
+        {
+          "claim": "Bousquet and Cranston identify the existence of a linear vertex kernel for token-jumping vertex cover reconfiguration on arbitrary graphs as open, following a quadratic bound of Mouawad et al.",
+          "evidence_offered": "DOI 10.4230/LIPIcs.STACS.2026.19 (STACS 2026) §1; README:3.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Open-problem framing and source are named/linked; DOI not resolved in this audit; README states result without explicit priority adverb."
+        }
+      ],
+      "lean": {
+        "declaration_links": 2,
+        "links_checked": 2,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Both links resolve: Kernel.lean L255 joint_kernel and ConstructKernel.lean L24 constructKernel_correct; statements match labels and README bounds. Static scan clean (decide only; no sorry/admit/axiom/native_decide). Two Lean libraries in lakefile: ResidualFlow and VertexCoverKernel; default target VertexCoverKernel. README:21 scopes Lean to residual-augmentation implementation, polynomial bound and path equivalences; README:17 notes reduction does not compute a shortest route. CI at pinned commit cancelled."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["doi"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One DOI link: 10.4230/LIPIcs.STACS.2026.19 (source paper §1, attributed as Bousquet and Cranston). Link resolution not attempted; no cited-not-read language flagged."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "27 Lean files / 2795 lines; two libraries ResidualFlow and VertexCoverKernel; default target VertexCoverKernel. README build recipe is only `lake build` (no `lake exe cache get`). README:17 notes the reduction does not compute a shortest reconfiguration route."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "Bousquet and Cranston identify the existence of a linear vertex kernel for token-jumping vertex cover reconfiguration on arbitrary graphs as open, following a quadratic bound of Mouawad and coauthors.",
+          "A polynomial-time matching construction selects an induced subgraph G[R] such that S∩R,T∩R have equal size k'<=k, and |R|<=2k'."
+        ],
+        "assessment": "hedged",
+        "notes": "Frames an identified open problem and states a matching linear-kernel result without 'first' or priority adverbs; source DOI is given. Answer is implicit rather than explicitly worded as resolving the open question."
+      },
+      "findings": [
+        {
+          "finding": "Two declaration links resolve to matching Lean theorems; joint_kernel covers both token-jumping and TAR equivalences with the size bound and capacity shift; static scan finds no proof-bypass tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/Kernel.lean:255-266; problems/vertex-cover-reconfiguration-kernel/lean/VertexCoverKernel/ConstructKernel.lean:24; problems/vertex-cover-reconfiguration-kernel/README.md:23",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Open-problem attribution relies on a single DOI link (10.4230/LIPIcs.STACS.2026.19) that was not retrieved; the README does not overclaim priority and the exact kernel bound is formalized.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/vertex-cover-reconfiguration-kernel/README.md:3,7-9",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "Project defines two Lean libraries (ResidualFlow, VertexCoverKernel), README build omits `lake exe cache get`, and pinned-commit CI was cancelled; no kernel build was rerun.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/vertex-cover-reconfiguration-kernel/lean/lakefile.toml; problems/vertex-cover-reconfiguration-kernel/README.md:29-33; data/lean_static_audit.json (ci.runs id 51438228280)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Formal theorem covers both reconfiguration rules, exact size bound and capacity shift.",
+        "Scope (no shortest-route computation) and open-problem context are stated clearly.",
+        "No proof-bypass tokens in static scan."
+      ],
+      "gaps": [
+        "DOI source not retrieved; attribution and open status rest on the README.",
+        "Build recipe lacks cache retrieval; no kernel build at pinned commit.",
+        "Direct token-jumping projection/padding proof not independently rechecked."
+      ],
+      "next_check": "Resolve DOI 10.4230/LIPIcs.STACS.2026.19 §1 and run `lake exe cache get && lake build` for VertexCoverKernel at fa9259a."
+    },
+    {
+      "id": "vicinal-prefix-counting",
+      "title": "Counting maximal vicinal prefixes for token jumping",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Upper bound, exact count and single-component attainment are formalized and the FPT question is left open; build skips cache retrieval and no kernel check ran.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:7-13 and papers.result: at most d^d(n+1)^(floor(d/2)) maximal independent prefix vectors; half-graph products of even Dilworth width d=2r on n=2rL have exactly (L+1)^r maximal vectors in one token-jumping component, attaining the exponent."
+      },
+      "claims": [
+        {
+          "claim": "With a partition into d vicinal chains, the number of maximal independent prefix vectors is at most d^d(n+1)^(floor(d/2)).",
+          "evidence_offered": "Lean Model.lean#L179 capacity_count_upper: Fintype.card (Cap G n) <= d^d * (n+1)^(d/2).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static statement matches README:7-11; no sorry/admit/axiom/native_decide; kernel not rerun."
+        },
+        {
+          "claim": "For r>=1, L>=2, half-graph products with d=2r and n=2rL have exactly (L+1)^r maximal vectors, all in one token-jumping component, so the exponent is attained for even width.",
+          "evidence_offered": "Lean Exponent.lean:22 half_component_card (component card = (L+1)^r), :31 half_exponent_attained, :41 no_uniform_polynomial_bound; README:13,19.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Exact count and connectivity statements confirmed at source lines; README links only half_exponent_attained at L31, not the exact-count theorem at L22."
+        },
+        {
+          "claim": "The note measures representation size and does not settle Ismaili Alaoui's FPT question; a lower bound on representation size leaves room for algorithms avoiding enumeration.",
+          "evidence_offered": "README:3 scope statement; no claim of FPT algorithm.",
+          "evidence_type": "inference",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Explicit non-answer and limitation are stated, avoiding overclaim."
+        }
+      ],
+      "lean": {
+        "declaration_links": 2,
+        "links_checked": 2,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Both links resolve: Model.lean L179 capacity_count_upper and Exponent.lean L31 half_exponent_attained; source also has half_component_card L22 and no_uniform_polynomial_bound L41 supporting exact count/connectivity. Static scan clean (decide only; no sorry/admit/axiom/native_decide). README:25 scopes Lean to encoding, upper bound, exact width/count/connectivity, normalization and crossing criterion; endpoint reachability composition is written proof. CI at pinned commit cancelled."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One link: arXiv:2607.10629v2 §5 (source paper). Link resolution not attempted; no cited-not-read language flagged."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "7 Lean files / 1144 lines; default target VicinalCapacity. README build recipe is only `lake build` (no `lake exe cache get`). Written proof of Proposition 1 composes formal ingredients for endpoint reachability (README:25)."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "No priority or novelty claim; README:3 explicitly says the note measures representation size and leaves room for algorithms, not answering the FPT question. Dataset priority triggers ('first' in proof text) are lexical false positives."
+      },
+      "findings": [
+        {
+          "finding": "Both declaration links resolve and statements match; exact count and single-component attainment are formalized in half_component_card and half_exponent_attained; static scan finds no proof-bypass tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/vicinal-prefix-counting/lean/VicinalCapacity/Model.lean:179; problems/vicinal-prefix-counting/lean/VicinalCapacity/Exponent.lean:22,31; problems/vicinal-prefix-counting/README.md:27",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Scope is honest: the note explicitly does not claim an FPT algorithm and leaves the source question open; README:27 links only the exponent theorem while exact count/connectivity sits at Exponent.lean:22.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/vicinal-prefix-counting/README.md:3,25-27; problems/vicinal-prefix-counting/lean/VicinalCapacity/Exponent.lean:22",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "README build omits `lake exe cache get` and pinned-commit CI was cancelled; no kernel build was rerun.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/vicinal-prefix-counting/README.md:31-38; data/lean_static_audit.json (ci.runs id 51438228280)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Upper bound, exact count and single-component attainment are formalized and statically clean.",
+        "Scope relative to the source FPT question is explicit and non-overclaiming.",
+        "Exact count/connectivity support in Exponent.lean goes beyond the linked theorem."
+      ],
+      "gaps": [
+        "No kernel build at pinned commit; build recipe omits cache retrieval.",
+        "Endpoint reachability characterization is written proof only (README:25).",
+        "Source paper not independently retrieved."
+      ],
+      "next_check": "Run `lake exe cache get && lake build` at fa9259a and inspect Exponent.lean half_component_card and half_exponent_attained against README:13."
+    },
+    {
+      "id": "volume-sampling-gap",
+      "title": "Best two-column Nyström approximation for a double spectrum",
+      "field": "Optimal recovery, approximation and numerical linear algebra",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Exact double-spectrum formula and strict gap are formalized with matching statements; summary numbers check out, but outside-Lean metadata is incomplete and no kernel build ran.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:7-16 and papers.result: for spectrum (a,a,b,b), 0<a<b, explicit orientation attains worst best-pair Nyström error, strictly below volume-sampling mean; at (1/3,1/3,1,1) values are 2(3+sqrt(3))/9 and 12/11."
+      },
+      "claims": [
+        {
+          "claim": "For spectrum (a,a,b,b), with q=b/a-1, the exact threshold s* yields x2=b/s* < y2=6b(q+2)/(q^2+6q+6), and an explicit orthogonal matrix attains the maximum.",
+          "evidence_offered": "Lean Scaling.lean#L124 general_spectrum (IsGreatest of error set = b*(threshold...)⁻¹ and strict inequality with volumeExpectationOf for all orthogonal V); Extremum.lean#L103 attainingMatrix_bestPairError.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static check confirms the general-spectrum theorem and attaining-matrix theorem; no sorry/admit/axiom/native_decide; kernel not rerun."
+        },
+        {
+          "claim": "For eigenvalues (1/3,1/3,1,1), the two values are 2(3+sqrt(3))/9 and 12/11.",
+          "evidence_offered": "README:16 substituting q=2 into formulas at README:12-13; Lean general_spectrum.",
+          "evidence_type": "inference",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Arithmetic check: q=2 gives s*=(3/4)(3-sqrt(3)), x2=1/s*≈1.0516, y2=24/22=12/11≈1.0909, matching 2(3+sqrt(3))/9≈1.0516."
+        },
+        {
+          "claim": "The general determinant-weighted identity y_k=(k+1)e_{k+1}/e_k is classical and derived in the research note; spectra with other multiplicities or column counts lie outside the formula.",
+          "evidence_offered": "README:25,29; research note supplied as PDF.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scope limitation and note-only identity are stated explicitly; the note's derivation was not independently rechecked."
+        }
+      ],
+      "lean": {
+        "declaration_links": 2,
+        "links_checked": 2,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Links resolve: Scaling.lean L124 general_spectrum and Extremum.lean L103 attainingMatrix_bestPairError (statements match titles). Static scan clean (decide only; no sorry/admit/axiom/native_decide). README:25,29 discloses that the arbitrary-dimensional identity is supplied in the research note and scopes other spectra outside the formula. CI at pinned commit cancelled."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One link: arXiv:2602.05394v3 §4.2 (Simons workshop report). Text mentions Amsel and coauthors; no separate source for the classical identity. Link resolution not attempted; no cited-not-read language flagged."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "6 Lean files / 1043 lines; default target VolumeSamplingGap. README build recipe is only `lake build` (no `lake exe cache get`). Arbitrary-dimensional identity is in research note only (README:25,29)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "Amsel and coauthors ask how the largest best-column Nyström error at a prescribed spectrum compares with the expected error under volume sampling.",
+          "Here both values are computed for four eigenvalues with two equal pairs and two selected columns."
+        ],
+        "assessment": "hedged",
+        "notes": "Source question is named and linked; the result is explicitly scoped to four eigenvalues and two selected columns, without novelty adverbs."
+      },
+      "findings": [
+        {
+          "finding": "Both declaration links resolve to matching Lean theorems; general_spectrum encodes both the attainable maximum and strict inequality against the volume-sampling mean; static scan clean.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/volume-sampling-gap/lean/VolumeSamplingGap/Scaling.lean:124-131; problems/volume-sampling-gap/lean/VolumeSamplingGap/Extremum.lean:103; problems/volume-sampling-gap/README.md:31",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.citation_integrity_review", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "README:25,29 explicitly places the arbitrary-dimensional identity in the research note and scopes other spectra outside the formula, but structured outside_lean_notes in chunk data is empty — a metadata extraction gap, not a record defect.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/volume-sampling-gap/README.md:25,29; data/chunks/chunk-19.json (volume-sampling-gap outside_lean_notes)",
+          "method_ids": ["critical_review.reproducibility_assessment", "osint_integrity.claim_provenance_verification", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "README build omits `lake exe cache get` and pinned-commit CI was cancelled; no kernel build was rerun.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/volume-sampling-gap/README.md:35-42; data/lean_static_audit.json (ci.runs id 51438228280)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Exact closed-form comparison and attaining orientation are formalized with matching statements.",
+        "Numerical specialization checked by independent arithmetic.",
+        "Formula scope and note-only general identity are disclosed."
+      ],
+      "gaps": [
+        "Structured outside_lean_notes failed to capture the README disclosure.",
+        "No kernel build at pinned commit; build recipe lacks cache retrieval.",
+        "Research-note determinant-weighted derivation not independently checked."
+      ],
+      "next_check": "Run the VolumeSamplingGap Lean build at fa9259a and verify Scaling.lean general_spectrum against the displayed closed forms."
+    },
+    {
+      "id": "weyl-divisible-not-generated",
+      "title": "A divisible Weyl-diagonal qutrit channel that is not generated by Weyl-covariant dynamics",
+      "field": "Operator theory, evolution equations and quantum dynamics",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Theorems and explicit channel are formalized and attribution is carefully bounded; external literature and a mis-mapped derived mention are minor caveats.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:15-29,35-39 and papers.result: explicit Weyl-diagonal Φ with τ=sqrt(2)-1 is a product of five GKSL exponentials but adU Φ adV lies outside Weyl-covariant closure for all unitaries; proof uses eigenvalues of covariant dynamics and a rotated Weyl basis."
+      },
+      "claims": [
+        {
+          "claim": "There is an explicit Weyl-diagonal channel Φ (τ=sqrt(2)-1) in Div such that adU∘Φ∘adV is outside WG for all unitaries U,V (Theorem 1); the explicit weights and five S-factor product are given (Theorem 2).",
+          "evidence_offered": "Lean Main.lean#L258 main; Statement.lean:79 ∃Φ IsWeylDiagonal ∧ Φ∈divisible ∧ ∀U,V adU*Φ*adV∉weylGenerated; Witness.lean#L134 witness_eq_product; Cov.lean#L160; Remarks.lean#L138.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static check confirms main statement and witness decomposition theorem; no sorry/admit/axiom/native_decide; kernel not rerun."
+        },
+        {
+          "claim": "Covariant GKSL dynamics act on each Weyl matrix by a good eigenvalue in a closed cone defined by two quadratic inequalities; a rotated Weyl basis must contain a diagonal matrix whose eigenvalue lies outside it; Φ is not one exponential, and populations give a circulant Markov counterexample.",
+          "evidence_offered": "README:35-39 proof sketch; Lean Cov.lean, Witness.lean, Remarks.lean; explicit numerical weights at README:39.",
+          "evidence_type": "proof-sketch",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Core lemmas formalized; detailed analytic proof not independently rechecked."
+        },
+        {
+          "claim": "The question treated is stated by the authors; the Caro–Graswald question is not answered; the treated question was not found in sources read; Davalos, Ziman and Pineda prove the qubit analogue.",
+          "evidence_offered": "arXiv:2009.06666v3 §5 and arXiv:1812.11437v4 Theorem 4 links at README:3; README:43 lists cited literature remarks outside Lean.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Attribution and disclaimers are explicit; external sources were not retrieved. Derived mention metadata mis-links some names to the wrong arXiv URL despite correct README links."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "All four links resolve: Main.lean L258 main, Witness.lean L134 witness_eq_product, Cov.lean L160 weylGenerated_eigen, Remarks.lean L138 not_markovian; statements match labels. Statement.lean:79 defines existence of Weyl-diagonal Φ in divisible outside weylGenerated under all adU/adV. Static scan clean (no sorry/admit/axiom/native_decide). README:43 marks literature remarks outside Lean. CI at pinned commit cancelled."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Two arXiv links: arXiv:2009.06666v3 (Caro and Graswald, Section 5) and arXiv:1812.11437v4 (Davalos, Ziman and Pineda, Theorem 4). README:43 also names Johansen and Ramsey, Robert, Baake and Sumner, Sadri et al., Shahbeigi et al. without links. Derived cited_author_mentions assigns Davalos et al./Theorem 4 to 2009.06666v3 instead of 1812.11437v4. Link resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "README build uses pinned Lean 4.33.1, `lake exe cache get` and `lake build`; 13 Lean files / 2147 lines; default target WeylDivisible. Literature remarks and non-claimed regimes are listed as outside Lean at README:43."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of a question on divisible Weyl-diagonal channels of $`M_3(\\mathbb C)`$",
+          "The question of Caro and Graswald is not answered here",
+          "the question treated here was not found in the sources read."
+        ],
+        "assessment": "hedged",
+        "notes": "Priority is explicitly bounded: 'stated by us', the cited authors' question is disclaimed as unanswered, and novelty is limited to sources read."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve to matching Lean theorems, including existence statement and separate explicit witness/product/non-membership theorems; static scan finds no proof-bypass tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/weyl-divisible-not-generated/lean/WeylDivisible/Main.lean:258; .../Witness.lean:134; .../Cov.lean:160; .../Remarks.lean:138; problems/weyl-divisible-not-generated/README.md:45",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Provenance handling is strong, but derived citation metadata mis-assigns Davalos–Ziman–Pineda/Theorem 4 to arXiv:2009.06666v3 while README correctly links arXiv:1812.11437v4; five further literature names at README:43 lack identifiers.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/weyl-divisible-not-generated/README.md:3,43; data/chunks/chunk-19.json (cited_author_mentions for weyl-divisible-not-generated)",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "Pinned-commit CI run 51438228280 was cancelled and no kernel build was performed; verification is static.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json (ci.runs id 51438228280; per_project static scan for weyl-divisible-not-generated)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Main theorem and explicit witness/product results separately formalized with matching statements.",
+        "Priority and literature limitations are exceptionally explicit.",
+        "Build instructions complete with pinned toolchain and cache retrieval."
+      ],
+      "gaps": [
+        "Derived mention metadata contains a wrong URL assignment; several literature names lack identifiers.",
+        "No kernel build at pinned commit.",
+        "External papers and proof details not independently checked."
+      ],
+      "next_check": "Build WeylDivisible at fa9259a, inspect axioms for main/witness_eq_product, and resolve arXiv:2009.06666v3 §5 plus arXiv:1812.11437v4 Theorem 4."
+    },
+    {
+      "id": "wigner-dilation-bounds",
+      "title": "Commuting dilation bounds for Gaussian random matrix tuples",
+      "field": "Operator theory, evolution equations and quantum dynamics",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Almost-sure interval, d>=17 separation and fixed-level convergence are formalized; summary's directed-gap formula is from note/Lean, and no kernel build ran.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README:7-14 and papers.result for the interval and d>=17 exclusion of convergence to one. The directed-gap lower bound (sqrt(d)/4 - 1)/sqrt(d) is not in README Result but appears in research note Theorem 3 and Lean GUEExactInterval.lean:30-31; verified consistent."
+      },
+      "claims": [
+        {
+          "claim": "Almost surely, sqrt(d)/4 <= liminf c_N <= limsup c_N <= (1+sqrt(d))/2 for normalized GUE tuples.",
+          "evidence_offered": "Lean GUEExactInterval.lean#L20 ae_gue_exact_dilation_interval, lines 23-26; README:9-11.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Static check confirms interval conjunct in theorem; no sorry/admit/axiom/native_decide; kernel not rerun."
+        },
+        {
+          "claim": "For d>=17 the lower bound rules out convergence to the semicircular dilation constant 1, and liminf of directed distance is at least (sqrt(d)/4 - 1)/sqrt(d).",
+          "evidence_offered": "Lean GUEExactInterval.lean:27-31 (non-tendsto and directedSemicircularDistance lower bound); research note Theorem 3; README:14.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Formula confirmed in both Lean statement and note PDF; not present in README Result."
+        },
+        {
+          "claim": "At each fixed matrix level matrix ranges converge in Hausdorff distance; written proof cites strong convergence of Gaussian matrix polynomials and Gerhold–Shalit's fixed-level theorem.",
+          "evidence_offered": "Lean GUEApplications.lean#L36 ae_half_gue_matrixRange_hausdorff; arXiv:1911.12102 link at README:22; README:14,26.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Fixed-level convergence formalized in compression formulation; cited external theorem not independently retrieved."
+        }
+      ],
+      "lean": {
+        "declaration_links": 2,
+        "links_checked": 2,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "Both links resolve: GUEExactInterval.lean L20 ae_gue_exact_dilation_interval (interval, non-tendsto for d>=17, directed gap) and GUEApplications.lean L36 ae_half_gue_matrixRange_hausdorff. Statement matches labels. 251 Lean files / 22,574 lines; static scan clean (decide/maxHeartbeats/set_option only; no sorry/admit/axiom/native_decide). README:26 scopes Lean to semicircular value, interval and fixed-level convergence; README:22 distinguishes the written proof. CI at pinned commit cancelled."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Two arXiv links: arXiv:2510.12540v2 Remark 2.8 (Gerhold, Scherer, Shalit proposed limit) and arXiv:1911.12102 (Gerhold and Shalit on matrix ranges). Link resolution not attempted; no cited-not-read language flagged."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "no success evidence at pinned commit; run 51438228280 at fa9259a was cancelled; earlier repo-level successes exist; kernel not re-run",
+        "notes": "Large project: 251 Lean files / 22,574 lines; default target WignerDilation. README build recipe is only `lake build` (no `lake exe cache get`). Written proof cites external strong-convergence results; formal development starts from Gaussian coordinates (README:22)."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "No priority or novelty claim; README:3 attributes the proposed limit to Gerhold, Scherer and Shalit and describes the note as examining the Gaussian ensemble. Dataset priority triggers ('first moments', 'first row') are lexical false positives."
+      },
+      "findings": [
+        {
+          "finding": "Both declaration links resolve; the Lean theorem includes the almost-sure interval, d>=17 non-convergence and directed-gap bound; static scan over 251 files finds no proof-bypass tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEExactInterval.lean:20-31; problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEApplications.lean:36; problems/wigner-dilation-bounds/README.md:28",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "The catalogue summary's directed-gap formula is absent from README/papers.result but matches research note Theorem 3 and Lean lines 30-31; summary is accurate and 'first' priority triggers are false positives.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/wigner-dilation-bounds/wigner-dilation-bounds.pdf (Theorem 3, directed distance); problems/wigner-dilation-bounds/lean/WignerDilation/OperatorProofs/GUEExactInterval.lean:30-31; problems/wigner-dilation-bounds/README.md:14",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification"]
+        },
+        {
+          "finding": "Large 251-file/22,574-line project; README build omits `lake exe cache get` and pinned-commit CI was cancelled, so no kernel build was rerun.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/wigner-dilation-bounds/README.md:32-39; data/lean_static_audit.json (ci.runs id 51438228280; per_project wigner-dilation-bounds maxHeartbeats/decide counts)",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Lean theorem formalizes interval, d>=17 non-convergence and directed-gap bound in one statement.",
+        "Summary's extra directed-gap detail is traceable to research note and Lean statement.",
+        "Source question and external fixed-level theorem are named and linked."
+      ],
+      "gaps": [
+        "No kernel build at pinned commit; build recipe lacks cache retrieval.",
+        "External cited theorem and source paper not independently retrieved.",
+        "Large formal development not manually inspected beyond linked statements."
+      ],
+      "next_check": "Run `lake exe cache get && lake build` for WignerDilation at fa9259a and inspect axioms for ae_gue_exact_dilation_interval and ae_half_gue_matrixRange_hausdorff."
+    }
+  ]
+}

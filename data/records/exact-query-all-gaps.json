@@ -1,0 +1,1437 @@
+{
+  "id": "exact-query-all-gaps",
+  "title": "Finite reductions for exact quantum queries at even Hamming-weight gaps",
+  "field_index": 6,
+  "field": "Quantum information and computation",
+  "summary": "For every even gap $`d\\ge4`$, the conjectured upper bound for distinguishing the two accepted Hamming weights of $`\\mathrm{EXACT}^n_{k,k+d}`$ from all other weights reduces to finitely many promise problems on at most $`d^2/2`$ signs. A closed formula controls the recursion beyond that size.",
+  "date": "2026-12-23",
+  "catalogue_release": {
+    "date": "2026-12-23",
+    "label": "23 December 2026",
+    "count": 18
+  },
+  "site_url": "https://sotaresearch.org/research/exact-query-all-gaps/",
+  "paths": {
+    "readme": "problems/exact-query-all-gaps/README.md",
+    "research_pdf": "problems/exact-query-all-gaps/exact-query-all-gaps.pdf",
+    "guide_pdf": "problems/exact-query-all-gaps/GUIDE.pdf",
+    "lean_dir": "problems/exact-query-all-gaps/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/exact-query-all-gaps/README.md",
+      "exists": true,
+      "bytes": 16568,
+      "sha256": "ce77a7cd20dca35059108dd5f1bcb41c20bec0ee26cc7bbbb5f7f425aeb9063c",
+      "git_blob_sha": "04f8d6146b9b18afea64519547a713deb7b45d7b"
+    },
+    "research_pdf": {
+      "path": "problems/exact-query-all-gaps/exact-query-all-gaps.pdf",
+      "exists": true,
+      "bytes": 459078,
+      "sha256": "b2907ba81d59aad35379a374abf694b1b5f58378feaea705f6a51cd88b2786ce",
+      "git_blob_sha": "2088b0c8ba18f01ca98501afc79fa81c542f7580"
+    },
+    "guide_pdf": {
+      "path": "problems/exact-query-all-gaps/GUIDE.pdf",
+      "exists": true,
+      "bytes": 103827,
+      "sha256": "0745db40d3cd47e4276ae2ea94c1ea9d8211a27881aaeed22f1ee6fbae9c3a38",
+      "git_blob_sha": "1f1c7e30af0ba888ba08e5f04384600227de9e7b"
+    },
+    "lean_dir": {
+      "path": "problems/exact-query-all-gaps/lean",
+      "exists": true,
+      "entries": 120
+    }
+  },
+  "readme_text": "# Toward the exact quantum query complexity of EXACT at every gap: laws of the recursion of Ambainis, Iraids and Nagaj, in Lean\n\nAmbainis, Iraids and Nagaj study the symmetric function $`\\mathrm{EXACT}^n_{k,l}`$, which is $`1`$ exactly when an $`n`$-bit input has $`k`$ or $`l`$ ones, and write $`d=l-k`$; their Conjecture 1 reads: \"If $`d\\ge2`$, then $`Q_E(\\mathrm{EXACT}^n_{k,l})=\\max\\{n-k,l\\}-1`$\" [A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2). They prove it for $`d\\in\\{2,3\\}`$, the lower bound for every $`d\\ge1`$ and the upper bound $`\\max\\{n-k,l\\}+1`$ for $`d\\ge4`$; Yao and Ye prove the cases $`k=0`$ and $`(k,l)=(1,n-1)`$ [P. Yao and Z. Ye, arXiv:2303.10935v5](https://arxiv.org/abs/2303.10935v5). This package proves laws of the recursion of Ambainis, Iraids and Nagaj that reduce the column of every even gap $`d\\ge4`$ to finitely many promise problems, and reduces the family $`k=2`$, $`l=n-2`$ to two rows. It states the conjecture for every gap as one Lean proposition; the case $`d=8`$, for all $`n`$ and $`k`$, proved in an earlier note of the same authors ([Exact quantum query complexity of EXACT with gap eight, for all n and k](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight)), is included with its Lean proof.\n\n## Our contribution\n\nTheorems proved here, each checked by the Lean kernel:\n\n- **The envelope law (Proposition 9).** For every $`d\\ge2`$ and $`m\\ge2d^2`$, $`0\\le\\gamma\\le2/(m-2+d^2)`$ implies $`\\mathrm{next}(d,m,\\gamma)\\le2/(m+d^2)`$; a closed form for every $`d`$ of the envelope device of Ambainis, Iraids and Nagaj (Section 3.1 there). `ExactGapFamilyTwo.next_le_envelope`\n- **The block law (Proposition 10).** One query over a block $`B`$ reduces the main routine $`U(d+2j,d+j-1)`$ to the promise problem $`\\mathrm{Prom}(d,j,b)`$ under $`s_B\\ne0`$; one block per size gives the whole column; an odd block is the main routine itself. `ExactGapFamilyTwo.U_of_baseYb`, `ExactGapFamilyTwo.column_of_prom`, `ExactGapFamilyTwo.prom_odd_iff`\n- **No small blocks (Proposition 10(f)).** For $`d\\ge1`$ and $`1\\le b<2j`$, $`\\mathrm{Prom}(d,j,b)`$ fails in the model of $`\\mathrm{EXACT}^{d+2j}_{j,j+d}`$; a block size that serves every model has $`b\\ge2j`$. `ExactGapFamilyTwo.not_promAll_lt`\n- **The separatrix (Proposition 11).** For $`d\\ge4`$ and $`d^2+4\\le2m\\le3d^2`$, $`\\gamma\\le(2(m-2)-d^2)/(m-2)^2`$ implies $`\\mathrm{next}(d,m,\\gamma)\\le(2m-d^2)/m^2`$; the recursion is linear in $`Q`$ with $`\\gamma=1-Q'/Q`$. `ExactGapFamilyTwo.riccati_step`, `ExactGapFamilyTwo.column_sep`, `ExactGapFamilyTwo.column_linear`\n- **The exact tail (Proposition 12).** The chain from $`\\gamma=0`$ at $`m_0>d`$ is $`Q=P(1-KS)`$ in closed form and stays below $`1`$ for ever if and only if $`KW\\le2d`$; at $`m_0=d^2/2`$ this holds for every $`d\\ge4`$, so for even $`d\\ge4`$ the column follows from the promise problems on at most $`d^2/2`$ signs. `ExactGapFamilyTwo.tailQ_pos_iff`, `ExactGapFamilyTwo.tailQ_pos_onset`, `ExactGapFamilyTwo.column_onset`\n- **The top step (Proposition 13).** For $`d\\ge4`$, the base $`G(d)`$ gives $`U(d+4,d+1)`$. `ExactGapFamilyTwo.U_top_of_G`\n- **The family $`k=2`$, $`l=n-2`$ (Theorem 14).** If two degree-two rows hold for every $`d\\ge9`$, then $`Q_E(\\mathrm{EXACT}^n_{2,n-2})=n-3`$ for every $`n\\ge6`$; an exact dual certificate refutes the row $`\\mathrm{ESD}_1(4;a)`$ at every $`a\\ge0`$. `ExactGapFamilyTwo.statement_of_ESD_weight_one`, `ExactGapFamilyTwo.NoESD.not_baseESDAll_one_four`\n\nThe case $`d=8`$ for all $`n`$ and $`k`$ (Theorem 3) is proved in an earlier note of the same authors, [Exact quantum query complexity of EXACT with gap eight, for all n and k](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight). Proved again here, with credit: the lower bound for every gap (Theorem 2; A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2, Theorem 5), their two recursive steps (Proposition 6; Lemmas 4 and 5 there), their gaps $`d\\in\\{2,3\\}`$ at the level of the main routine (Theorem 8; Theorem 2 there), the case $`(k,l)=(1,n-1)`$ of P. Yao and Z. Ye (Theorem 7(b); arXiv:2303.10935v5, Theorem 2 with Lemma 2), and the semidefinite characterization of exact algorithms of H. Barnum, M. Saks and M. Szegedy, CCC 2003, in the form with an explicit algorithm of A. Montanaro, R. Jozsa and G. Mitchison, arXiv:1111.0475v2, Theorem 4 and Section 4.1 (Proposition 5).\n\n## Result\n\nPut $`j=\\max\\{k,n-l\\}`$ and $`m=d+2j`$; then $`\\max\\{n-k,l\\}-1=d+j-1`$, and after padding the question is whether $`m`$ signs have sum $`\\pm d`$. $`U(m,T)`$ is the main routine and $`R(m,\\gamma,T)`$ the subroutine of the recursion, with $`T`$ queries (Definition 4 of the note).\n\n**Theorem 2 (lower bound for every gap).** If an algorithm with $`T`$ queries computes $`\\mathrm{EXACT}^n_{k,k+d}`$ exactly, $`d\\ge1`$, then $`T\\ge n-k-1`$ and $`T\\ge k+d-1`$.\n\n**Theorem 3 (the gap eight, from the earlier note above).** For all $`n,k`$ with $`k+8\\le n`$: $`Q_E(\\mathrm{EXACT}^n_{k,k+8})=\\max\\{n-k,k+8\\}-1`$.\n\n**Proposition 5.** A solvable kernel $`\\mathrm{Solv}(T,1)`$ gives an exact algorithm with $`T`$ queries; a dual chain of kernels bounds every solvable kernel from below.\n\n**Proposition 6, Theorems 7 and 8.** The two recursive steps of Ambainis, Iraids and Nagaj; $`U(d,d-1)`$ for $`d\\ge1`$ and $`U(d+2,d)`$ for $`d\\ge2`$; $`U(d+2j,d+j-1)`$ for every $`j`$ at $`d=2`$ and at $`d=3`$.\n\n**Propositions 9 to 13.** The envelope law for $`m\\ge2d^2`$; the block law, which reduces the column of a gap to one promise problem per size, every odd block being the main routine itself, and no block of size $`b<2j`$ serving every model; the separatrix $`(2m-d^2)/m^2`$; the exact tail: the chain from $`\\gamma=0`$ at $`m_0`$ is $`Q=P(1-KS)`$ in closed form, it stays below $`1`$ for ever if and only if $`KW\\le2d`$, and this holds at $`m_0=d^2/2`$ for every $`d\\ge4`$, so for even $`d\\ge4`$ the whole column follows from the promise problems on at most $`d^2/2`$ signs; and the top step from one base $`G(d)`$ to $`U(d+4,d+1)`$.\n\n**Theorem 14 (the family $`k=2`$, $`l=n-2`$).** Two degree-two rows for $`d\\ge9`$ give $`Q_E(\\mathrm{EXACT}^n_{2,n-2})=n-3`$ for every $`n\\ge6`$; an exact dual certificate refutes the row $`\\mathrm{ESD}_1(4;a)`$ at every weight $`a\\ge0`$.\n\nOf the two demands of the conjecture, the lower bound holds for every gap in the two halves of Theorem 2, and the matching algorithm is Theorem 3 at $`d=8`$; Section 5 of the note states, for the other gaps, the column statements from which the conjecture follows, each with its opening step.\n\n## How the proof works\n\n- **Lower bound.** After $`T`$ queries every amplitude is a polynomial of degree at most $`T`$; an alternating sum over the subsets of a set $`C`$ of variables kills every monomial of degree below $`|C|-1`$ and does not kill the amplitude of an accepting state, so $`T\\ge|C|-1`$. Two choices of $`C`$, of sizes $`n-k`$ and $`l`$, give the two halves.\n- **Kernels.** An algorithm is replaced by the Gram kernels of its states: one query splits a kernel into Gram parts $`M_i`$ and multiplies the part of index $`i`$ by $`x_iy_i`$. Two families of vectors with the same Gram matrix differ by a unitary, so a solvable kernel is an algorithm (Proposition 5).\n- **The recursion.** One query in the uniform superposition over a set $`A`$ of $`m`$ signs splits the kernel into a sum part and pair parts; the pair parts are instances on $`m-2`$ signs, and the sum part is decided by the subroutine $`R`$ with the constant $`\\mathrm{next}(d,m,\\gamma)`$ (Proposition 6). The columns of Theorems 7 and 8 climb from explicit bases.\n- **The gap eight.** Thirteen starting subroutines $`R(m,0,\\frac m2+2)`$, $`m=8,\\dots,32`$, are given by exact rational data; the recursion carries rational bounds to $`m=130`$ and the envelope $`2/(m+53)`$ beyond, which gives $`U(m,\\frac m2+3)`$ for every even $`m\\ge8`$; padding with $`|n-2k-8|`$ constant bits and Theorem 2 give Theorem 3.\n- **Laws.** The envelope numerator is a polynomial in $`(t,u)`$ with $`24`$ nonnegative terms; the block law splits one query over a block $`B`$; the recursion is a Möbius map, whose linear form has the hypergeometric solution $`P`$ and, by reduction of order, the second solution $`PS`$; a telescoping identity and the bound $`1/x\\le\\frac14(\\log(x+2)-\\log(x-2))`$ settle the tail.\n\nThe exact rational data of the starting subroutines, of the bases behind Theorem 14 and of its dual certificate were located with floating-point semidefinite programs and completed exactly over the rationals; no floating-point number enters a proof.\n\n## Formal verification\n\nLean proves every numbered statement of the note; the [formalization notes](lean/README.md) match each of them to its declarations. The three projects use only the axioms `propext`, `Classical.choice` and `Quot.sound`.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Definition 1 | Conjecture 1 for every gap `d ≥ 2` as one Lean proposition (`IsLeast` of the exact query counts) | [`Statement.lean:67`](lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean#L67 \"ExactQueryAllGaps.Statement\") `Statement` |\n| Theorem 2 | every exact algorithm for `EXACT^n_{k,k+d}`, `d ≥ 1`, makes at least `n − k − 1` and at least `k + d − 1` queries | [`Lower.lean:204`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L204 \"ExactGapFamilyTwo.lower_left\") `lower_left`, [`Lower.lean:234`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L234 \"ExactGapFamilyTwo.lower_right\") `lower_right` |\n| Theorem 3 | `Q_E(EXACT^n_{k,k+8}) = max{n − k, k + 8} − 1` for all `n, k` with `k + 8 ≤ n` | [`Main.lean:79`](lean/ExactUnbalanceEight/ExactUnbalanceEight/Main.lean#L79 \"ExactUnbalanceEight.main\") `main`, [`Statement.lean:50`](lean/ExactUnbalanceEight/ExactUnbalanceEight/Statement.lean#L50 \"ExactUnbalanceEight.Statement\") `Statement` |\n| Proposition 5 | a solvable kernel `Solv(T, 1)` gives an exact algorithm with `T` queries; a dual chain bounds every solvable kernel | [`Realize.lean:223`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Realize.lean#L223 \"ExactGapFamilyTwo.computesExactly_of_solv\") `computesExactly_of_solv`, [`NoESD.lean:659`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L659 \"ExactGapFamilyTwo.NoESD.le_pairK_of_dual_noesd\") `NoESD.le_pairK_of_dual_noesd` |\n| Proposition 6 | the two recursive steps of Ambainis, Iraids and Nagaj (their Lemmas 4 and 5) | [`Family.lean:94`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L94 \"ExactGapFamilyTwo.R_succ\") `R_succ`, [`Family.lean:199`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L199 \"ExactGapFamilyTwo.U_succ\") `U_succ` |\n| Theorem 7 | `U(d, d − 1)` for `d ≥ 1` and `U(d + 2, d)` for `d ≥ 2` | [`Equality.lean:130`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Equality.lean#L130 \"ExactGapFamilyTwo.U_equality\") `U_equality`, [`Odd.lean:357`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Odd.lean#L357 \"ExactGapFamilyTwo.U_minority_all\") `U_minority_all` |\n| Theorem 8 | the columns of the gaps two and three, every `j` | [`SmallTwo.lean:80`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallTwo.lean#L80 \"ExactGapFamilyTwo.U_column_two\") `U_column_two`, [`SmallThree.lean:324`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallThree.lean#L324 \"ExactGapFamilyTwo.U_column_three\") `U_column_three` |\n| Proposition 9 | the envelope `γ ≤ 2/(m − 2 + d²)` passes to `next ≤ 2/(m + d²)` for `m ≥ 2d²` | [`EnvLaw.lean:43`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EnvLaw.lean#L43 \"ExactGapFamilyTwo.next_le_envelope\") `next_le_envelope` |\n| Proposition 10 | the block law; an odd block is the main routine; no block `b < 2j` serves every model; no `γ = 0` start at odd size in the family `k = 2` | [`LawBlock.lean:150`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L150 \"ExactGapFamilyTwo.U_of_baseYb\") `U_of_baseYb`, [`LawBlock.lean:207`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L207 \"ExactGapFamilyTwo.column_of_prom\") `column_of_prom`, [`LawBlock.lean:104`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L104 \"ExactGapFamilyTwo.prom_odd_iff\") `prom_odd_iff`, [`PromCube.lean:173`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PromCube.lean#L173 \"ExactGapFamilyTwo.not_promAll_lt\") `not_promAll_lt`, [`LawBlock.lean:248`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L248 \"ExactGapFamilyTwo.not_R_zero_odd\") `not_R_zero_odd` |\n| Proposition 11 | the separatrix `(2m − d²)/m²` and the linear form of the recursion | [`RiccatiStrip.lean:78`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L78 \"ExactGapFamilyTwo.riccati_step\") `riccati_step`, [`RiccatiStrip.lean:217`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L217 \"ExactGapFamilyTwo.column_sep\") `column_sep`, [`RiccatiLinear.lean:34`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L34 \"ExactGapFamilyTwo.next_mobius\") `next_mobius`, [`RiccatiLinear.lean:125`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L125 \"ExactGapFamilyTwo.column_linear\") `column_linear` |\n| Proposition 12 | the exact tail of the chain from `γ = 0`: below `1` for ever iff `K W ≤ 2d`; true at `m₀ = d²/2` for `d ≥ 4`; the column from that window | [`TailExact.lean:255`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L255 \"ExactGapFamilyTwo.tailQ_pos_iff\") `tailQ_pos_iff`, [`TailExact.lean:214`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L214 \"ExactGapFamilyTwo.tailQ_neg_of_gt\") `tailQ_neg_of_gt`, [`TailExact.lean:396`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L396 \"ExactGapFamilyTwo.tailQ_pos_onset\") `tailQ_pos_onset`, [`TailExact.lean:422`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L422 \"ExactGapFamilyTwo.column_onset\") `column_onset` |\n| Proposition 13 | the top step `G(d) ⇒ U(d + 4, d + 1)` | [`ReductionToBaseG.lean:233`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ReductionToBaseG.lean#L233 \"ExactGapFamilyTwo.U_top_of_G\") `U_top_of_G` |\n| Theorem 14 | the family `k = 2`, `l = n − 2` from two degree-two rows; the row `ESD_1(4)` fails at every weight | [`StatementWeightOne.lean:21`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/StatementWeightOne.lean#L21 \"ExactGapFamilyTwo.statement_of_ESD_weight_one\") `statement_of_ESD_weight_one`, [`NoESD.lean:810`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L810 \"ExactGapFamilyTwo.NoESD.not_baseESDAll_one_four\") `NoESD.not_baseESDAll_one_four` |\n\nOutside Lean, argued in the note: the reading of the query model of Ambainis, Iraids and Nagaj as the Lean definition `ComputesExactly` (Definition 1); the identification of $`U`$ and $`R`$ with their main routine and subroutine; the passage from the columns of Theorem 8 to the functions $`\\mathrm{EXACT}^n_{k,k+d}`$ for $`d\\in\\{2,3\\}`$, which is their Theorem 2; and the statements of Section 5. The lower bound of Theorem 2 is proved on the definitions of `ExactGapFamilyTwo`, identical up to the namespace with those of `ExactQueryAllGaps.Statement`.\n\nCredits: the recursion and its two steps are those of A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2 (Lemmas 3 to 6, Theorems 2, 3 and 5); the invariant of Theorem 7(b) is that of P. Yao and Z. Ye, arXiv:2303.10935v5 (Lemma 2). Both papers were read; no third-party code is copied or adapted. Also cited: the Lean formalization of Yao and Ye in google-deepmind/formal-papers-2023, and the rational certificates for nine triples in doi:10.5281/zenodo.23509172; D. Deutsch, Proc. R. Soc. Lond. A 400 (1985), cited, not read, for the one-query algorithm that checks the definitions; H. Barnum, M. Saks and M. Szegedy, Proc. 18th IEEE CCC (2003), for the semidefinite characterization behind Proposition 5, read in the restatement of A. Montanaro, R. Jozsa and G. Mitchison, arXiv:1111.0475v2 (Theorem 4, Section 4.1).\n\n[Guide](GUIDE.pdf) · [Research note](exact-query-all-gaps.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nEach of the three Lean projects builds on its own with the pinned Lean 4.33.1 toolchain and dependency manifest. With Git and Elan installed, from this directory:\n\n```sh\ncd lean/ExactGapFamilyTwo\nlake exe cache get\nlake build\n```\n\nand the same in `lean/ExactQueryAllGaps` and `lean/ExactUnbalanceEight`. The default targets are `ExactQueryAllGaps`, `ExactGapFamilyTwo` and `ExactUnbalanceEight`.\n",
+  "readme_chars": 16513,
+  "readme_lines": 83,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Toward the exact quantum query complexity of EXACT at every gap: laws of the recursion of Ambainis, Iraids and Nagaj, in Lean",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Our contribution",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 37
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 47
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 73
+    }
+  ],
+  "sections": {
+    "Toward the exact quantum query complexity of EXACT at every gap: laws of the recursion of Ambainis, Iraids and Nagaj, in Lean": {
+      "level": 1,
+      "line": 1,
+      "chars": 16383,
+      "text": "Ambainis, Iraids and Nagaj study the symmetric function $`\\mathrm{EXACT}^n_{k,l}`$, which is $`1`$ exactly when an $`n`$-bit input has $`k`$ or $`l`$ ones, and write $`d=l-k`$; their Conjecture 1 reads: \"If $`d\\ge2`$, then $`Q_E(\\mathrm{EXACT}^n_{k,l})=\\max\\{n-k,l\\}-1`$\" [A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2). They prove it for $`d\\in\\{2,3\\}`$, the lower bound for every $`d\\ge1`$ and the upper bound $`\\max\\{n-k,l\\}+1`$ for $`d\\ge4`$; Yao and Ye prove the cases $`k=0`$ and $`(k,l)=(1,n-1)`$ [P. Yao and Z. Ye, arXiv:2303.10935v5](https://arxiv.org/abs/2303.10935v5). This package proves laws of the recursion of Ambainis, Iraids and Nagaj that reduce the column of every even gap $`d\\ge4`$ to finitely many promise problems, and reduces the family $`k=2`$, $`l=n-2`$ to two rows. It states the conjecture for every gap as one Lean proposition; the case $`d=8`$, for all $`n`$ and $`k`$, proved in an earlier note of the same authors ([Exact quantum query complexity of EXACT with gap eight, for all n and k](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight)), is included with its Lean proof.\n\n## Our contribution\n\nTheorems proved here, each checked by the Lean kernel:\n\n- **The envelope law (Proposition 9).** For every $`d\\ge2`$ and $`m\\ge2d^2`$, $`0\\le\\gamma\\le2/(m-2+d^2)`$ implies $`\\mathrm{next}(d,m,\\gamma)\\le2/(m+d^2)`$; a closed form for every $`d`$ of the envelope device of Ambainis, Iraids and Nagaj (Section 3.1 there). `ExactGapFamilyTwo.next_le_envelope`\n- **The block law (Proposition 10).** One query over a block $`B`$ reduces the main routine $`U(d+2j,d+j-1)`$ to the promise problem $`\\mathrm{Prom}(d,j,b)`$ under $`s_B\\ne0`$; one block per size gives the whole column; an odd block is the main routine itself. `ExactGapFamilyTwo.U_of_baseYb`, `ExactGapFamilyTwo.column_of_prom`, `ExactGapFamilyTwo.prom_odd_iff`\n- **No small blocks (Proposition 10(f)).** For $`d\\ge1`$ and $`1\\le b<2j`$, $`\\mathrm{Prom}(d,j,b)`$ fails in the model of $`\\mathrm{EXACT}^{d+2j}_{j,j+d}`$; a block size that serves every model has $`b\\ge2j`$. `ExactGapFamilyTwo.not_promAll_lt`\n- **The separatrix (Proposition 11).** For $`d\\ge4`$ and $`d^2+4\\le2m\\le3d^2`$, $`\\gamma\\le(2(m-2)-d^2)/(m-2)^2`$ implies $`\\mathrm{next}(d,m,\\gamma)\\le(2m-d^2)/m^2`$; the recursion is linear in $`Q`$ with $`\\gamma=1-Q'/Q`$. `ExactGapFamilyTwo.riccati_step`, `ExactGapFamilyTwo.column_sep`, `ExactGapFamilyTwo.column_linear`\n- **The exact tail (Proposition 12).** The chain from $`\\gamma=0`$ at $`m_0>d`$ is $`Q=P(1-KS)`$ in closed form and stays below $`1`$ for ever if and only if $`KW\\le2d`$; at $`m_0=d^2/2`$ this holds for every $`d\\ge4`$, so for even $`d\\ge4`$ the column follows from the promise problems on at most $`d^2/2`$ signs. `ExactGapFamilyTwo.tailQ_pos_iff`, `ExactGapFamilyTwo.tailQ_pos_onset`, `ExactGapFamilyTwo.column_onset`\n- **The top step (Proposition 13).** For $`d\\ge4`$, the base $`G(d)`$ gives $`U(d+4,d+1)`$. `ExactGapFamilyTwo.U_top_of_G`\n- **The family $`k=2`$, $`l=n-2`$ (Theorem 14).** If two degree-two rows hold for every $`d\\ge9`$, then $`Q_E(\\mathrm{EXACT}^n_{2,n-2})=n-3`$ for every $`n\\ge6`$; an exact dual certificate refutes the row $`\\mathrm{ESD}_1(4;a)`$ at every $`a\\ge0`$. `ExactGapFamilyTwo.statement_of_ESD_weight_one`, `ExactGapFamilyTwo.NoESD.not_baseESDAll_one_four`\n\nThe case $`d=8`$ for all $`n`$ and $`k`$ (Theorem 3) is proved in an earlier note of the same authors, [Exact quantum query complexity of EXACT with gap eight, for all n and k](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight). Proved again here, with credit: the lower bound for every gap (Theorem 2; A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2, Theorem 5), their two recursive steps (Proposition 6; Lemmas 4 and 5 there), their gaps $`d\\in\\{2,3\\}`$ at the level of the main routine (Theorem 8; Theorem 2 there), the case $`(k,l)=(1,n-1)`$ of P. Yao and Z. Ye (Theorem 7(b); arXiv:2303.10935v5, Theorem 2 with Lemma 2), and the semidefinite characterization of exact algorithms of H. Barnum, M. Saks and M. Szegedy, CCC 2003, in the form with an explicit algorithm of A. Montanaro, R. Jozsa and G. Mitchison, arXiv:1111.0475v2, Theorem 4 and Section 4.1 (Proposition 5).\n\n## Result\n\nPut $`j=\\max\\{k,n-l\\}`$ and $`m=d+2j`$; then $`\\max\\{n-k,l\\}-1=d+j-1`$, and after padding the question is whether $`m`$ signs have sum $`\\pm d`$. $`U(m,T)`$ is the main routine and $`R(m,\\gamma,T)`$ the subroutine of the recursion, with $`T`$ queries (Definition 4 of the note).\n\n**Theorem 2 (lower bound for every gap).** If an algorithm with $`T`$ queries computes $`\\mathrm{EXACT}^n_{k,k+d}`$ exactly, $`d\\ge1`$, then $`T\\ge n-k-1`$ and $`T\\ge k+d-1`$.\n\n**Theorem 3 (the gap eight, from the earlier note above).** For all $`n,k`$ with $`k+8\\le n`$: $`Q_E(\\mathrm{EXACT}^n_{k,k+8})=\\max\\{n-k,k+8\\}-1`$.\n\n**Proposition 5.** A solvable kernel $`\\mathrm{Solv}(T,1)`$ gives an exact algorithm with $`T`$ queries; a dual chain of kernels bounds every solvable kernel from below.\n\n**Proposition 6, Theorems 7 and 8.** The two recursive steps of Ambainis, Iraids and Nagaj; $`U(d,d-1)`$ for $`d\\ge1`$ and $`U(d+2,d)`$ for $`d\\ge2`$; $`U(d+2j,d+j-1)`$ for every $`j`$ at $`d=2`$ and at $`d=3`$.\n\n**Propositions 9 to 13.** The envelope law for $`m\\ge2d^2`$; the block law, which reduces the column of a gap to one promise problem per size, every odd block being the main routine itself, and no block of size $`b<2j`$ serving every model; the separatrix $`(2m-d^2)/m^2`$; the exact tail: the chain from $`\\gamma=0`$ at $`m_0`$ is $`Q=P(1-KS)`$ in closed form, it stays below $`1`$ for ever if and only if $`KW\\le2d`$, and this holds at $`m_0=d^2/2`$ for every $`d\\ge4`$, so for even $`d\\ge4`$ the whole column follows from the promise problems on at most $`d^2/2`$ signs; and the top step from one base $`G(d)`$ to $`U(d+4,d+1)`$.\n\n**Theorem 14 (the family $`k=2`$, $`l=n-2`$).** Two degree-two rows for $`d\\ge9`$ give $`Q_E(\\mathrm{EXACT}^n_{2,n-2})=n-3`$ for every $`n\\ge6`$; an exact dual certificate refutes the row $`\\mathrm{ESD}_1(4;a)`$ at every weight $`a\\ge0`$.\n\nOf the two demands of the conjecture, the lower bound holds for every gap in the two halves of Theorem 2, and the matching algorithm is Theorem 3 at $`d=8`$; Section 5 of the note states, for the other gaps, the column statements from which the conjecture follows, each with its opening step.\n\n## How the proof works\n\n- **Lower bound.** After $`T`$ queries every amplitude is a polynomial of degree at most $`T`$; an alternating sum over the subsets of a set $`C`$ of variables kills every monomial of degree below $`|C|-1`$ and does not kill the amplitude of an accepting state, so $`T\\ge|C|-1`$. Two choices of $`C`$, of sizes $`n-k`$ and $`l`$, give the two halves.\n- **Kernels.** An algorithm is replaced by the Gram kernels of its states: one query splits a kernel into Gram parts $`M_i`$ and multiplies the part of index $`i`$ by $`x_iy_i`$. Two families of vectors with the same Gram matrix differ by a unitary, so a solvable kernel is an algorithm (Proposition 5).\n- **The recursion.** One query in the uniform superposition over a set $`A`$ of $`m`$ signs splits the kernel into a sum part and pair parts; the pair parts are instances on $`m-2`$ signs, and the sum part is decided by the subroutine $`R`$ with the constant $`\\mathrm{next}(d,m,\\gamma)`$ (Proposition 6). The columns of Theorems 7 and 8 climb from explicit bases.\n- **The gap eight.** Thirteen starting subroutines $`R(m,0,\\frac m2+2)`$, $`m=8,\\dots,32`$, are given by exact rational data; the recursion carries rational bounds to $`m=130`$ and the envelope $`2/(m+53)`$ beyond, which gives $`U(m,\\frac m2+3)`$ for every even $`m\\ge8`$; padding with $`|n-2k-8|`$ constant bits and Theorem 2 give Theorem 3.\n- **Laws.** The envelope numerator is a polynomial in $`(t,u)`$ with $`24`$ nonnegative terms; the block law splits one query over a block $`B`$; the recursion is a Möbius map, whose linear form has the hypergeometric solution $`P`$ and, by reduction of order, the second solution $`PS`$; a telescoping identity and the bound $`1/x\\le\\frac14(\\log(x+2)-\\log(x-2))`$ settle the tail.\n\nThe exact rational data of the starting subroutines, of the bases behind Theorem 14 and of its dual certificate were located with floating-point semidefinite programs and completed exactly over the rationals; no floating-point number enters a proof.\n\n## Formal verification\n\nLean proves every numbered statement of the note; the [formalization notes](lean/README.md) match each of them to its declarations. The three projects use only the axioms `propext`, `Classical.choice` and `Quot.sound`.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Definition 1 | Conjecture 1 for every gap `d ≥ 2` as one Lean proposition (`IsLeast` of the exact query counts) | [`Statement.lean:67`](lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean#L67 \"ExactQueryAllGaps.Statement\") `Statement` |\n| Theorem 2 | every exact algorithm for `EXACT^n_{k,k+d}`, `d ≥ 1`, makes at least `n − k − 1` and at least `k + d − 1` queries | [`Lower.lean:204`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L204 \"ExactGapFamilyTwo.lower_left\") `lower_left`, [`Lower.lean:234`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L234 \"ExactGapFamilyTwo.lower_right\") `lower_right` |\n| Theorem 3 | `Q_E(EXACT^n_{k,k+8}) = max{n − k, k + 8} − 1` for all `n, k` with `k + 8 ≤ n` | [`Main.lean:79`](lean/ExactUnbalanceEight/ExactUnbalanceEight/Main.lean#L79 \"ExactUnbalanceEight.main\") `main`, [`Statement.lean:50`](lean/ExactUnbalanceEight/ExactUnbalanceEight/Statement.lean#L50 \"ExactUnbalanceEight.Statement\") `Statement` |\n| Proposition 5 | a solvable kernel `Solv(T, 1)` gives an exact algorithm with `T` queries; a dual chain bounds every solvable kernel | [`Realize.lean:223`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Realize.lean#L223 \"ExactGapFamilyTwo.computesExactly_of_solv\") `computesExactly_of_solv`, [`NoESD.lean:659`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L659 \"ExactGapFamilyTwo.NoESD.le_pairK_of_dual_noesd\") `NoESD.le_pairK_of_dual_noesd` |\n| Proposition 6 | the two recursive steps of Ambainis, Iraids and Nagaj (their Lemmas 4 and 5) | [`Family.lean:94`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L94 \"ExactGapFamilyTwo.R_succ\") `R_succ`, [`Family.lean:199`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L199 \"ExactGapFamilyTwo.U_succ\") `U_succ` |\n| Theorem 7 | `U(d, d − 1)` for `d ≥ 1` and `U(d + 2, d)` for `d ≥ 2` | [`Equality.lean:130`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Equality.lean#L130 \"ExactGapFamilyTwo.U_equality\") `U_equality`, [`Odd.lean:357`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Odd.lean#L357 \"ExactGapFamilyTwo.U_minority_all\") `U_minority_all` |\n| Theorem 8 | the columns of the gaps two and three, every `j` | [`SmallTwo.lean:80`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallTwo.lean#L80 \"ExactGapFamilyTwo.U_column_two\") `U_column_two`, [`SmallThree.lean:324`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallThree.lean#L324 \"ExactGapFamilyTwo.U_column_three\") `U_column_three` |\n| Proposition 9 | the envelope `γ ≤ 2/(m − 2 + d²)` passes to `next ≤ 2/(m + d²)` for `m ≥ 2d²` | [`EnvLaw.lean:43`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EnvLaw.lean#L43 \"ExactGapFamilyTwo.next_le_envelope\") `next_le_envelope` |\n| Proposition 10 | the block law; an odd block is the main routine; no block `b < 2j` serves every model; no `γ = 0` start at odd size in the family `k = 2` | [`LawBlock.lean:150`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L150 \"ExactGapFamilyTwo.U_of_baseYb\") `U_of_baseYb`, [`LawBlock.lean:207`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L207 \"ExactGapFamilyTwo.column_of_prom\") `column_of_prom`, [`LawBlock.lean:104`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L104 \"ExactGapFamilyTwo.prom_odd_iff\") `prom_odd_iff`, [`PromCube.lean:173`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PromCube.lean#L173 \"ExactGapFamilyTwo.not_promAll_lt\") `not_promAll_lt`, [`LawBlock.lean:248`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L248 \"ExactGapFamilyTwo.not_R_zero_odd\") `not_R_zero_odd` |\n| Proposition 11 | the separatrix `(2m − d²)/m²` and the linear form of the recursion | [`RiccatiStrip.lean:78`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L78 \"ExactGapFamilyTwo.riccati_step\") `riccati_step`, [`RiccatiStrip.lean:217`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L217 \"ExactGapFamilyTwo.column_sep\") `column_sep`, [`RiccatiLinear.lean:34`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L34 \"ExactGapFamilyTwo.next_mobius\") `next_mobius`, [`RiccatiLinear.lean:125`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L125 \"ExactGapFamilyTwo.column_linear\") `column_linear` |\n| Proposition 12 | the exact tail of the chain from `γ = 0`: below `1` for ever iff `K W ≤ 2d`; true at `m₀ = d²/2` for `d ≥ 4`; the column from that window | [`TailExact.lean:255`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L255 \"ExactGapFamilyTwo.tailQ_pos_iff\") `tailQ_pos_iff`, [`TailExact.lean:214`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L214 \"ExactGapFamilyTwo.tailQ_neg_of_gt\") `tailQ_neg_of_gt`, [`TailExact.lean:396`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L396 \"ExactGapFamilyTwo.tailQ_pos_onset\") `tailQ_pos_onset`, [`TailExact.lean:422`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L422 \"ExactGapFamilyTwo.column_onset\") `column_onset` |\n| Proposition 13 | the top step `G(d) ⇒ U(d + 4, d + 1)` | [`ReductionToBaseG.lean:233`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ReductionToBaseG.lean#L233 \"ExactGapFamilyTwo.U_top_of_G\") `U_top_of_G` |\n| Theorem 14 | the family `k = 2`, `l = n − 2` from two degree-two rows; the row `ESD_1(4)` fails at every weight | [`StatementWeightOne.lean:21`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/StatementWeightOne.lean#L21 \"ExactGapFamilyTwo.statement_of_ESD_weight_one\") `statement_of_ESD_weight_one`, [`NoESD.lean:810`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L810 \"ExactGapFamilyTwo.NoESD.not_baseESDAll_one_four\") `NoESD.not_baseESDAll_one_four` |\n\nOutside Lean, argued in the note: the reading of the query model of Ambainis, Iraids and Nagaj as the Lean definition `ComputesExactly` (Definition 1); the identification of $`U`$ and $`R`$ with their main routine and subroutine; the passage from the columns of Theorem 8 to the functions $`\\mathrm{EXACT}^n_{k,k+d}`$ for $`d\\in\\{2,3\\}`$, which is their Theorem 2; and the statements of Section 5. The lower bound of Theorem 2 is proved on the definitions of `ExactGapFamilyTwo`, identical up to the namespace with those of `ExactQueryAllGaps.Statement`.\n\nCredits: the recursion and its two steps are those of A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2 (Lemmas 3 to 6, Theorems 2, 3 and 5); the invariant of Theorem 7(b) is that of P. Yao and Z. Ye, arXiv:2303.10935v5 (Lemma 2). Both papers were read; no third-party code is copied or adapted. Also cited: the Lean formalization of Yao and Ye in google-deepmind/formal-papers-2023, and the rational certificates for nine triples in doi:10.5281/zenodo.23509172; D. Deutsch, Proc. R. Soc. Lond. A 400 (1985), cited, not read, for the one-query algorithm that checks the definitions; H. Barnum, M. Saks and M. Szegedy, Proc. 18th IEEE CCC (2003), for the semidefinite characterization behind Proposition 5, read in the restatement of A. Montanaro, R. Jozsa and G. Mitchison, arXiv:1111.0475v2 (Theorem 4, Section 4.1).\n\n[Guide](GUIDE.pdf) · [Research note](exact-query-all-gaps.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nEach of the three Lean projects builds on its own with the pinned Lean 4.33.1 toolchain and dependency manifest. With Git and Elan installed, from this directory:\n\n```sh\ncd lean/ExactGapFamilyTwo\nlake exe cache get\nlake build\n```\n\nand the same in `lean/ExactQueryAllGaps` and `lean/ExactUnbalanceEight`. The default targets are `ExactQueryAllGaps`, `ExactGapFamilyTwo` and `ExactUnbalanceEight`."
+    },
+    "Our contribution": {
+      "level": 2,
+      "line": 5,
+      "chars": 3188,
+      "text": "Theorems proved here, each checked by the Lean kernel:\n\n- **The envelope law (Proposition 9).** For every $`d\\ge2`$ and $`m\\ge2d^2`$, $`0\\le\\gamma\\le2/(m-2+d^2)`$ implies $`\\mathrm{next}(d,m,\\gamma)\\le2/(m+d^2)`$; a closed form for every $`d`$ of the envelope device of Ambainis, Iraids and Nagaj (Section 3.1 there). `ExactGapFamilyTwo.next_le_envelope`\n- **The block law (Proposition 10).** One query over a block $`B`$ reduces the main routine $`U(d+2j,d+j-1)`$ to the promise problem $`\\mathrm{Prom}(d,j,b)`$ under $`s_B\\ne0`$; one block per size gives the whole column; an odd block is the main routine itself. `ExactGapFamilyTwo.U_of_baseYb`, `ExactGapFamilyTwo.column_of_prom`, `ExactGapFamilyTwo.prom_odd_iff`\n- **No small blocks (Proposition 10(f)).** For $`d\\ge1`$ and $`1\\le b<2j`$, $`\\mathrm{Prom}(d,j,b)`$ fails in the model of $`\\mathrm{EXACT}^{d+2j}_{j,j+d}`$; a block size that serves every model has $`b\\ge2j`$. `ExactGapFamilyTwo.not_promAll_lt`\n- **The separatrix (Proposition 11).** For $`d\\ge4`$ and $`d^2+4\\le2m\\le3d^2`$, $`\\gamma\\le(2(m-2)-d^2)/(m-2)^2`$ implies $`\\mathrm{next}(d,m,\\gamma)\\le(2m-d^2)/m^2`$; the recursion is linear in $`Q`$ with $`\\gamma=1-Q'/Q`$. `ExactGapFamilyTwo.riccati_step`, `ExactGapFamilyTwo.column_sep`, `ExactGapFamilyTwo.column_linear`\n- **The exact tail (Proposition 12).** The chain from $`\\gamma=0`$ at $`m_0>d`$ is $`Q=P(1-KS)`$ in closed form and stays below $`1`$ for ever if and only if $`KW\\le2d`$; at $`m_0=d^2/2`$ this holds for every $`d\\ge4`$, so for even $`d\\ge4`$ the column follows from the promise problems on at most $`d^2/2`$ signs. `ExactGapFamilyTwo.tailQ_pos_iff`, `ExactGapFamilyTwo.tailQ_pos_onset`, `ExactGapFamilyTwo.column_onset`\n- **The top step (Proposition 13).** For $`d\\ge4`$, the base $`G(d)`$ gives $`U(d+4,d+1)`$. `ExactGapFamilyTwo.U_top_of_G`\n- **The family $`k=2`$, $`l=n-2`$ (Theorem 14).** If two degree-two rows hold for every $`d\\ge9`$, then $`Q_E(\\mathrm{EXACT}^n_{2,n-2})=n-3`$ for every $`n\\ge6`$; an exact dual certificate refutes the row $`\\mathrm{ESD}_1(4;a)`$ at every $`a\\ge0`$. `ExactGapFamilyTwo.statement_of_ESD_weight_one`, `ExactGapFamilyTwo.NoESD.not_baseESDAll_one_four`\n\nThe case $`d=8`$ for all $`n`$ and $`k`$ (Theorem 3) is proved in an earlier note of the same authors, [Exact quantum query complexity of EXACT with gap eight, for all n and k](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight). Proved again here, with credit: the lower bound for every gap (Theorem 2; A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2, Theorem 5), their two recursive steps (Proposition 6; Lemmas 4 and 5 there), their gaps $`d\\in\\{2,3\\}`$ at the level of the main routine (Theorem 8; Theorem 2 there), the case $`(k,l)=(1,n-1)`$ of P. Yao and Z. Ye (Theorem 7(b); arXiv:2303.10935v5, Theorem 2 with Lemma 2), and the semidefinite characterization of exact algorithms of H. Barnum, M. Saks and M. Szegedy, CCC 2003, in the form with an explicit algorithm of A. Montanaro, R. Jozsa and G. Mitchison, arXiv:1111.0475v2, Theorem 4 and Section 4.1 (Proposition 5)."
+    },
+    "Result": {
+      "level": 2,
+      "line": 19,
+      "chars": 2156,
+      "text": "Put $`j=\\max\\{k,n-l\\}`$ and $`m=d+2j`$; then $`\\max\\{n-k,l\\}-1=d+j-1`$, and after padding the question is whether $`m`$ signs have sum $`\\pm d`$. $`U(m,T)`$ is the main routine and $`R(m,\\gamma,T)`$ the subroutine of the recursion, with $`T`$ queries (Definition 4 of the note).\n\n**Theorem 2 (lower bound for every gap).** If an algorithm with $`T`$ queries computes $`\\mathrm{EXACT}^n_{k,k+d}`$ exactly, $`d\\ge1`$, then $`T\\ge n-k-1`$ and $`T\\ge k+d-1`$.\n\n**Theorem 3 (the gap eight, from the earlier note above).** For all $`n,k`$ with $`k+8\\le n`$: $`Q_E(\\mathrm{EXACT}^n_{k,k+8})=\\max\\{n-k,k+8\\}-1`$.\n\n**Proposition 5.** A solvable kernel $`\\mathrm{Solv}(T,1)`$ gives an exact algorithm with $`T`$ queries; a dual chain of kernels bounds every solvable kernel from below.\n\n**Proposition 6, Theorems 7 and 8.** The two recursive steps of Ambainis, Iraids and Nagaj; $`U(d,d-1)`$ for $`d\\ge1`$ and $`U(d+2,d)`$ for $`d\\ge2`$; $`U(d+2j,d+j-1)`$ for every $`j`$ at $`d=2`$ and at $`d=3`$.\n\n**Propositions 9 to 13.** The envelope law for $`m\\ge2d^2`$; the block law, which reduces the column of a gap to one promise problem per size, every odd block being the main routine itself, and no block of size $`b<2j`$ serving every model; the separatrix $`(2m-d^2)/m^2`$; the exact tail: the chain from $`\\gamma=0`$ at $`m_0`$ is $`Q=P(1-KS)`$ in closed form, it stays below $`1`$ for ever if and only if $`KW\\le2d`$, and this holds at $`m_0=d^2/2`$ for every $`d\\ge4`$, so for even $`d\\ge4`$ the whole column follows from the promise problems on at most $`d^2/2`$ signs; and the top step from one base $`G(d)`$ to $`U(d+4,d+1)`$.\n\n**Theorem 14 (the family $`k=2`$, $`l=n-2`$).** Two degree-two rows for $`d\\ge9`$ give $`Q_E(\\mathrm{EXACT}^n_{2,n-2})=n-3`$ for every $`n\\ge6`$; an exact dual certificate refutes the row $`\\mathrm{ESD}_1(4;a)`$ at every weight $`a\\ge0`$.\n\nOf the two demands of the conjecture, the lower bound holds for every gap in the two halves of Theorem 2, and the matching algorithm is Theorem 3 at $`d=8`$; Section 5 of the note states, for the other gaps, the column statements from which the conjecture follows, each with its opening step."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 37,
+      "chars": 1995,
+      "text": "- **Lower bound.** After $`T`$ queries every amplitude is a polynomial of degree at most $`T`$; an alternating sum over the subsets of a set $`C`$ of variables kills every monomial of degree below $`|C|-1`$ and does not kill the amplitude of an accepting state, so $`T\\ge|C|-1`$. Two choices of $`C`$, of sizes $`n-k`$ and $`l`$, give the two halves.\n- **Kernels.** An algorithm is replaced by the Gram kernels of its states: one query splits a kernel into Gram parts $`M_i`$ and multiplies the part of index $`i`$ by $`x_iy_i`$. Two families of vectors with the same Gram matrix differ by a unitary, so a solvable kernel is an algorithm (Proposition 5).\n- **The recursion.** One query in the uniform superposition over a set $`A`$ of $`m`$ signs splits the kernel into a sum part and pair parts; the pair parts are instances on $`m-2`$ signs, and the sum part is decided by the subroutine $`R`$ with the constant $`\\mathrm{next}(d,m,\\gamma)`$ (Proposition 6). The columns of Theorems 7 and 8 climb from explicit bases.\n- **The gap eight.** Thirteen starting subroutines $`R(m,0,\\frac m2+2)`$, $`m=8,\\dots,32`$, are given by exact rational data; the recursion carries rational bounds to $`m=130`$ and the envelope $`2/(m+53)`$ beyond, which gives $`U(m,\\frac m2+3)`$ for every even $`m\\ge8`$; padding with $`|n-2k-8|`$ constant bits and Theorem 2 give Theorem 3.\n- **Laws.** The envelope numerator is a polynomial in $`(t,u)`$ with $`24`$ nonnegative terms; the block law splits one query over a block $`B`$; the recursion is a Möbius map, whose linear form has the hypergeometric solution $`P`$ and, by reduction of order, the second solution $`PS`$; a telescoping identity and the bound $`1/x\\le\\frac14(\\log(x+2)-\\log(x-2))`$ settle the tail.\n\nThe exact rational data of the starting subroutines, of the bases behind Theorem 14 and of its dual certificate were located with floating-point semidefinite programs and completed exactly over the rationals; no floating-point number enters a proof."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 47,
+      "chars": 7274,
+      "text": "Lean proves every numbered statement of the note; the [formalization notes](lean/README.md) match each of them to its declarations. The three projects use only the axioms `propext`, `Classical.choice` and `Quot.sound`.\n\n| Statement | What it says | Lean declaration |\n| --- | --- | --- |\n| Definition 1 | Conjecture 1 for every gap `d ≥ 2` as one Lean proposition (`IsLeast` of the exact query counts) | [`Statement.lean:67`](lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean#L67 \"ExactQueryAllGaps.Statement\") `Statement` |\n| Theorem 2 | every exact algorithm for `EXACT^n_{k,k+d}`, `d ≥ 1`, makes at least `n − k − 1` and at least `k + d − 1` queries | [`Lower.lean:204`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L204 \"ExactGapFamilyTwo.lower_left\") `lower_left`, [`Lower.lean:234`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L234 \"ExactGapFamilyTwo.lower_right\") `lower_right` |\n| Theorem 3 | `Q_E(EXACT^n_{k,k+8}) = max{n − k, k + 8} − 1` for all `n, k` with `k + 8 ≤ n` | [`Main.lean:79`](lean/ExactUnbalanceEight/ExactUnbalanceEight/Main.lean#L79 \"ExactUnbalanceEight.main\") `main`, [`Statement.lean:50`](lean/ExactUnbalanceEight/ExactUnbalanceEight/Statement.lean#L50 \"ExactUnbalanceEight.Statement\") `Statement` |\n| Proposition 5 | a solvable kernel `Solv(T, 1)` gives an exact algorithm with `T` queries; a dual chain bounds every solvable kernel | [`Realize.lean:223`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Realize.lean#L223 \"ExactGapFamilyTwo.computesExactly_of_solv\") `computesExactly_of_solv`, [`NoESD.lean:659`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L659 \"ExactGapFamilyTwo.NoESD.le_pairK_of_dual_noesd\") `NoESD.le_pairK_of_dual_noesd` |\n| Proposition 6 | the two recursive steps of Ambainis, Iraids and Nagaj (their Lemmas 4 and 5) | [`Family.lean:94`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L94 \"ExactGapFamilyTwo.R_succ\") `R_succ`, [`Family.lean:199`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L199 \"ExactGapFamilyTwo.U_succ\") `U_succ` |\n| Theorem 7 | `U(d, d − 1)` for `d ≥ 1` and `U(d + 2, d)` for `d ≥ 2` | [`Equality.lean:130`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Equality.lean#L130 \"ExactGapFamilyTwo.U_equality\") `U_equality`, [`Odd.lean:357`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Odd.lean#L357 \"ExactGapFamilyTwo.U_minority_all\") `U_minority_all` |\n| Theorem 8 | the columns of the gaps two and three, every `j` | [`SmallTwo.lean:80`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallTwo.lean#L80 \"ExactGapFamilyTwo.U_column_two\") `U_column_two`, [`SmallThree.lean:324`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallThree.lean#L324 \"ExactGapFamilyTwo.U_column_three\") `U_column_three` |\n| Proposition 9 | the envelope `γ ≤ 2/(m − 2 + d²)` passes to `next ≤ 2/(m + d²)` for `m ≥ 2d²` | [`EnvLaw.lean:43`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EnvLaw.lean#L43 \"ExactGapFamilyTwo.next_le_envelope\") `next_le_envelope` |\n| Proposition 10 | the block law; an odd block is the main routine; no block `b < 2j` serves every model; no `γ = 0` start at odd size in the family `k = 2` | [`LawBlock.lean:150`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L150 \"ExactGapFamilyTwo.U_of_baseYb\") `U_of_baseYb`, [`LawBlock.lean:207`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L207 \"ExactGapFamilyTwo.column_of_prom\") `column_of_prom`, [`LawBlock.lean:104`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L104 \"ExactGapFamilyTwo.prom_odd_iff\") `prom_odd_iff`, [`PromCube.lean:173`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PromCube.lean#L173 \"ExactGapFamilyTwo.not_promAll_lt\") `not_promAll_lt`, [`LawBlock.lean:248`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L248 \"ExactGapFamilyTwo.not_R_zero_odd\") `not_R_zero_odd` |\n| Proposition 11 | the separatrix `(2m − d²)/m²` and the linear form of the recursion | [`RiccatiStrip.lean:78`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L78 \"ExactGapFamilyTwo.riccati_step\") `riccati_step`, [`RiccatiStrip.lean:217`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L217 \"ExactGapFamilyTwo.column_sep\") `column_sep`, [`RiccatiLinear.lean:34`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L34 \"ExactGapFamilyTwo.next_mobius\") `next_mobius`, [`RiccatiLinear.lean:125`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L125 \"ExactGapFamilyTwo.column_linear\") `column_linear` |\n| Proposition 12 | the exact tail of the chain from `γ = 0`: below `1` for ever iff `K W ≤ 2d`; true at `m₀ = d²/2` for `d ≥ 4`; the column from that window | [`TailExact.lean:255`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L255 \"ExactGapFamilyTwo.tailQ_pos_iff\") `tailQ_pos_iff`, [`TailExact.lean:214`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L214 \"ExactGapFamilyTwo.tailQ_neg_of_gt\") `tailQ_neg_of_gt`, [`TailExact.lean:396`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L396 \"ExactGapFamilyTwo.tailQ_pos_onset\") `tailQ_pos_onset`, [`TailExact.lean:422`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L422 \"ExactGapFamilyTwo.column_onset\") `column_onset` |\n| Proposition 13 | the top step `G(d) ⇒ U(d + 4, d + 1)` | [`ReductionToBaseG.lean:233`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ReductionToBaseG.lean#L233 \"ExactGapFamilyTwo.U_top_of_G\") `U_top_of_G` |\n| Theorem 14 | the family `k = 2`, `l = n − 2` from two degree-two rows; the row `ESD_1(4)` fails at every weight | [`StatementWeightOne.lean:21`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/StatementWeightOne.lean#L21 \"ExactGapFamilyTwo.statement_of_ESD_weight_one\") `statement_of_ESD_weight_one`, [`NoESD.lean:810`](lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L810 \"ExactGapFamilyTwo.NoESD.not_baseESDAll_one_four\") `NoESD.not_baseESDAll_one_four` |\n\nOutside Lean, argued in the note: the reading of the query model of Ambainis, Iraids and Nagaj as the Lean definition `ComputesExactly` (Definition 1); the identification of $`U`$ and $`R`$ with their main routine and subroutine; the passage from the columns of Theorem 8 to the functions $`\\mathrm{EXACT}^n_{k,k+d}`$ for $`d\\in\\{2,3\\}`$, which is their Theorem 2; and the statements of Section 5. The lower bound of Theorem 2 is proved on the definitions of `ExactGapFamilyTwo`, identical up to the namespace with those of `ExactQueryAllGaps.Statement`.\n\nCredits: the recursion and its two steps are those of A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2 (Lemmas 3 to 6, Theorems 2, 3 and 5); the invariant of Theorem 7(b) is that of P. Yao and Z. Ye, arXiv:2303.10935v5 (Lemma 2). Both papers were read; no third-party code is copied or adapted. Also cited: the Lean formalization of Yao and Ye in google-deepmind/formal-papers-2023, and the rational certificates for nine triples in doi:10.5281/zenodo.23509172; D. Deutsch, Proc. R. Soc. Lond. A 400 (1985), cited, not read, for the one-query algorithm that checks the definitions; H. Barnum, M. Saks and M. Szegedy, Proc. 18th IEEE CCC (2003), for the semidefinite characterization behind Proposition 5, read in the restatement of A. Montanaro, R. Jozsa and G. Mitchison, arXiv:1111.0475v2 (Theorem 4, Section 4.1).\n\n[Guide](GUIDE.pdf) · [Research note](exact-query-all-gaps.pdf) · [Lean projects](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 73,
+      "chars": 395,
+      "text": "Each of the three Lean projects builds on its own with the pinned Lean 4.33.1 toolchain and dependency manifest. With Git and Elan installed, from this directory:\n\n```sh\ncd lean/ExactGapFamilyTwo\nlake exe cache get\nlake build\n```\n\nand the same in `lean/ExactQueryAllGaps` and `lean/ExactUnbalanceEight`. The default targets are `ExactQueryAllGaps`, `ExactGapFamilyTwo` and `ExactUnbalanceEight`."
+    }
+  },
+  "links": [
+    {
+      "text": "A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2",
+      "target": "https://arxiv.org/abs/1608.02374v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "P. Yao and Z. Ye, arXiv:2303.10935v5",
+      "target": "https://arxiv.org/abs/2303.10935v5",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Exact quantum query complexity of EXACT with gap eight, for all n and k",
+      "target": "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight",
+      "kind": "url",
+      "line": 3
+    },
+    {
+      "text": "Exact quantum query complexity of EXACT with gap eight, for all n and k",
+      "target": "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight",
+      "kind": "url",
+      "line": 17
+    },
+    {
+      "text": "formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 49
+    },
+    {
+      "text": "`Statement.lean:67`",
+      "target": "lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean#L67",
+      "kind": "declaration",
+      "line": 53
+    },
+    {
+      "text": "`Lower.lean:204`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L204",
+      "kind": "declaration",
+      "line": 54
+    },
+    {
+      "text": "`Lower.lean:234`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L234",
+      "kind": "declaration",
+      "line": 54
+    },
+    {
+      "text": "`Main.lean:79`",
+      "target": "lean/ExactUnbalanceEight/ExactUnbalanceEight/Main.lean#L79",
+      "kind": "declaration",
+      "line": 55
+    },
+    {
+      "text": "`Statement.lean:50`",
+      "target": "lean/ExactUnbalanceEight/ExactUnbalanceEight/Statement.lean#L50",
+      "kind": "declaration",
+      "line": 55
+    },
+    {
+      "text": "`Realize.lean:223`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Realize.lean#L223",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`NoESD.lean:659`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L659",
+      "kind": "declaration",
+      "line": 56
+    },
+    {
+      "text": "`Family.lean:94`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L94",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`Family.lean:199`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L199",
+      "kind": "declaration",
+      "line": 57
+    },
+    {
+      "text": "`Equality.lean:130`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Equality.lean#L130",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`Odd.lean:357`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Odd.lean#L357",
+      "kind": "declaration",
+      "line": 58
+    },
+    {
+      "text": "`SmallTwo.lean:80`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallTwo.lean#L80",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`SmallThree.lean:324`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallThree.lean#L324",
+      "kind": "declaration",
+      "line": 59
+    },
+    {
+      "text": "`EnvLaw.lean:43`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EnvLaw.lean#L43",
+      "kind": "declaration",
+      "line": 60
+    },
+    {
+      "text": "`LawBlock.lean:150`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L150",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`LawBlock.lean:207`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L207",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`LawBlock.lean:104`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L104",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`PromCube.lean:173`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PromCube.lean#L173",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`LawBlock.lean:248`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L248",
+      "kind": "declaration",
+      "line": 61
+    },
+    {
+      "text": "`RiccatiStrip.lean:78`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L78",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RiccatiStrip.lean:217`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L217",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RiccatiLinear.lean:34`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L34",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`RiccatiLinear.lean:125`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L125",
+      "kind": "declaration",
+      "line": 62
+    },
+    {
+      "text": "`TailExact.lean:255`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L255",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`TailExact.lean:214`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L214",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`TailExact.lean:396`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L396",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`TailExact.lean:422`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L422",
+      "kind": "declaration",
+      "line": 63
+    },
+    {
+      "text": "`ReductionToBaseG.lean:233`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ReductionToBaseG.lean#L233",
+      "kind": "declaration",
+      "line": 64
+    },
+    {
+      "text": "`StatementWeightOne.lean:21`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/StatementWeightOne.lean#L21",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "`NoESD.lean:810`",
+      "target": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L810",
+      "kind": "declaration",
+      "line": 65
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 71
+    },
+    {
+      "text": "Research note",
+      "target": "exact-query-all-gaps.pdf",
+      "kind": "pdf",
+      "line": 71
+    },
+    {
+      "text": "Lean projects",
+      "target": "lean/",
+      "kind": "url",
+      "line": 71
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 71
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "`Statement.lean:67`",
+      "path": "lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean",
+      "line": 67,
+      "symbol": "ExactQueryAllGaps.Statement",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Lower.lean:204`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean",
+      "line": 204,
+      "symbol": "ExactGapFamilyTwo.lower_left",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Lower.lean:234`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean",
+      "line": 234,
+      "symbol": "ExactGapFamilyTwo.lower_right",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Main.lean:79`",
+      "path": "lean/ExactUnbalanceEight/ExactUnbalanceEight/Main.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Main.lean",
+      "line": 79,
+      "symbol": "ExactUnbalanceEight.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Statement.lean:50`",
+      "path": "lean/ExactUnbalanceEight/ExactUnbalanceEight/Statement.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Statement.lean",
+      "line": 50,
+      "symbol": "ExactUnbalanceEight.Statement",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Realize.lean:223`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Realize.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Realize.lean",
+      "line": 223,
+      "symbol": "ExactGapFamilyTwo.computesExactly_of_solv",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`NoESD.lean:659`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean",
+      "line": 659,
+      "symbol": "ExactGapFamilyTwo.NoESD.le_pairK_of_dual_noesd",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Family.lean:94`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean",
+      "line": 94,
+      "symbol": "ExactGapFamilyTwo.R_succ",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Family.lean:199`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean",
+      "line": 199,
+      "symbol": "ExactGapFamilyTwo.U_succ",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Equality.lean:130`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Equality.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Equality.lean",
+      "line": 130,
+      "symbol": "ExactGapFamilyTwo.U_equality",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`Odd.lean:357`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Odd.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Odd.lean",
+      "line": 357,
+      "symbol": "ExactGapFamilyTwo.U_minority_all",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`SmallTwo.lean:80`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallTwo.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallTwo.lean",
+      "line": 80,
+      "symbol": "ExactGapFamilyTwo.U_column_two",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`SmallThree.lean:324`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallThree.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallThree.lean",
+      "line": 324,
+      "symbol": "ExactGapFamilyTwo.U_column_three",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`EnvLaw.lean:43`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EnvLaw.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EnvLaw.lean",
+      "line": 43,
+      "symbol": "ExactGapFamilyTwo.next_le_envelope",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LawBlock.lean:150`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+      "line": 150,
+      "symbol": "ExactGapFamilyTwo.U_of_baseYb",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LawBlock.lean:207`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+      "line": 207,
+      "symbol": "ExactGapFamilyTwo.column_of_prom",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LawBlock.lean:104`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+      "line": 104,
+      "symbol": "ExactGapFamilyTwo.prom_odd_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`PromCube.lean:173`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PromCube.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PromCube.lean",
+      "line": 173,
+      "symbol": "ExactGapFamilyTwo.not_promAll_lt",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`LawBlock.lean:248`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+      "line": 248,
+      "symbol": "ExactGapFamilyTwo.not_R_zero_odd",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RiccatiStrip.lean:78`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean",
+      "line": 78,
+      "symbol": "ExactGapFamilyTwo.riccati_step",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RiccatiStrip.lean:217`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean",
+      "line": 217,
+      "symbol": "ExactGapFamilyTwo.column_sep",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RiccatiLinear.lean:34`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean",
+      "line": 34,
+      "symbol": "ExactGapFamilyTwo.next_mobius",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`RiccatiLinear.lean:125`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean",
+      "line": 125,
+      "symbol": "ExactGapFamilyTwo.column_linear",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`TailExact.lean:255`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+      "line": 255,
+      "symbol": "ExactGapFamilyTwo.tailQ_pos_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`TailExact.lean:214`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+      "line": 214,
+      "symbol": "ExactGapFamilyTwo.tailQ_neg_of_gt",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`TailExact.lean:396`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+      "line": 396,
+      "symbol": "ExactGapFamilyTwo.tailQ_pos_onset",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`TailExact.lean:422`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+      "line": 422,
+      "symbol": "ExactGapFamilyTwo.column_onset",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`ReductionToBaseG.lean:233`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ReductionToBaseG.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ReductionToBaseG.lean",
+      "line": 233,
+      "symbol": "ExactGapFamilyTwo.U_top_of_G",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`StatementWeightOne.lean:21`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/StatementWeightOne.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/StatementWeightOne.lean",
+      "line": 21,
+      "symbol": "ExactGapFamilyTwo.statement_of_ESD_weight_one",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "`NoESD.lean:810`",
+      "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean",
+      "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean",
+      "line": 810,
+      "symbol": "ExactGapFamilyTwo.NoESD.not_baseESDAll_one_four",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 3,
+      "url": 3
+    },
+    "dois": [
+      {
+        "value": "10.5281/zenodo.23509172",
+        "line": 69
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "1608.02374v2",
+        "base": "1608.02374",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "2303.10935v5",
+        "base": "2303.10935",
+        "version": "v5",
+        "line": 3
+      },
+      {
+        "value": "1111.0475v2",
+        "base": "1111.0475",
+        "version": "v2",
+        "line": 17
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1608.02374v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2303.10935v5",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight",
+        "kind": "url",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "A. Ambainis",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1608.02374v2"
+    },
+    {
+      "text": "Ambainis, Iraids and Nagaj",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1608.02374v2"
+    },
+    {
+      "text": "D. Nagaj",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1608.02374v2"
+    },
+    {
+      "text": "J. Iraids",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1608.02374v2"
+    },
+    {
+      "text": "P. Yao",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2303.10935v5"
+    },
+    {
+      "text": "Yao and Ye",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2303.10935v5"
+    },
+    {
+      "text": "Z. Ye",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2303.10935v5"
+    },
+    {
+      "text": "Conjecture 1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1608.02374v2"
+    },
+    {
+      "text": "Theorem 3",
+      "kind": "reference",
+      "line": 17,
+      "link": "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Ambainis, Iraids and Nagaj study the symmetric function $`\\mathrm{EXACT}^n_{k,l}`$, which is $`1`$ exactly when an $`n`$-bit input has $`k`$ or $`l`$ ones, and write $`d=l-k`$; their Conjecture 1 reads: \"If $`d\\ge2`$, then $`Q_E(\\mathrm{EXACT}^n_{k,l})=\\max\\{n-k,l\\}-1`$\" [A. Ambainis, J. Iraids and D. Nagaj, arXiv:1608.02374v2](https://arxiv.org/abs/1608.02374v2).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "It states the conjecture for every gap as one Lean proposition; the case $`d=8`$, for all $`n`$ and $`k`$, proved in an earlier note of the same authors ([Exact quantum query complexity of EXACT with gap eight, for all n and k](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight)), is included with its Lean proof.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Of the two demands of the conjecture, the lower bound holds for every gap in the two halves of Theorem 2, and the matching algorithm is Theorem 3 at $`d=8`$; Section 5 of the note states, for the other gaps, the column statements from which the conjecture follows, each with its opening step.",
+      "line": 35,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The columns of Theorems 7 and 8 climb from explicit bases.\n- **The gap eight.** Thirteen starting subroutines $`R(m,0,\\frac m2+2)`$, $`m=8,\\dots,32`$, are given by exact rational data; the recursion carries rational bounds to $`m=130`$ and the envelope $`2/(m+53)`$ beyond, which gives $`U(m,\\frac m2+3)`$ for every even $`m\\ge8`$; padding with $`|n-2k-8|`$ constant bits and Theorem 2 give Theorem 3.\n- **Laws.** The envelope numerator is a polynomial in $`(t,u)`$ with $`24`$ nonnegative terms; the block law splits one query over a block $`B`$; the recursion is a Möbius map, whose linear form has the hypergeometric solution $`P`$ and, by reduction of order, the second solution $`PS`$; a telescoping identity and the bound $`1/x\\le\\frac14(\\log(x+2)-\\log(x-2))`$ settle the tail.",
+      "line": 41,
+      "triggers": [
+        "settles"
+      ]
+    },
+    {
+      "sentence": "| Definition 1 | Conjecture 1 for every gap `d ≥ 2` as one Lean proposition (`IsLeast` of the exact query counts) | [`Statement.lean:67`](lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean#L67 \"ExactQueryAllGaps.Statement\") `Statement` |",
+      "line": 53,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Outside Lean, argued in the note: the reading of the query model of Ambainis, Iraids and Nagaj as the Lean definition `ComputesExactly` (Definition 1); the identification of $`U`$ and $`R`$ with their main routine and subroutine; the passage from the columns of Theorem 8 to the functions $`\\mathrm{EXACT}^n_{k,k+d}`$ for $`d\\in\\{2,3\\}`$, which is their Theorem 2; and the statements of Section 5.",
+      "line": 67,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Also cited: the Lean formalization of Yao and Ye in google-deepmind/formal-papers-2023, and the rational certificates for nine triples in doi:10.5281/zenodo.23509172; D. Deutsch, Proc. R. Soc.",
+      "line": 69,
+      "triggers": [
+        "cited"
+      ]
+    },
+    {
+      "sentence": "A 400 (1985), cited, not read, for the one-query algorithm that checks the definitions; H. Barnum, M. Saks and M. Szegedy, Proc. 18th IEEE CCC (2003), for the semidefinite characterization behind Proposition 5, read in the restatement of A. Montanaro, R. Jozsa and G. Mitchison, arXiv:1111.0475v2 (Theorem 4, Section 4.1).",
+      "line": 69,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean, argued in the note: the reading of the query model of Ambainis, Iraids and Nagaj as the Lean definition `ComputesExactly` (Definition 1); the identification of $`U`$ and $`R`$ with their main routine and subroutine; the passage from the columns of Theorem 8 to the functions $`\\mathrm{EXACT}^n_{k,k+d}`$ for $`d\\in\\{2,3\\}`$, which is their Theorem 2; and the statements of Section 5.",
+      "line": 67
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/exact-query-all-gaps/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/lakefile.toml",
+      "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/lakefile.toml",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      },
+      {
+        "path": "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      },
+      {
+        "path": "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/lakefile.toml",
+        "format": "toml",
+        "package": "ExactGapFamilyTwo",
+        "default_targets": [
+          "ExactGapFamilyTwo"
+        ],
+        "lean_libs": [
+          "ExactGapFamilyTwo"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      },
+      {
+        "path": "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/lakefile.toml",
+        "format": "toml",
+        "package": "ExactQueryAllGaps",
+        "default_targets": [
+          "ExactQueryAllGaps"
+        ],
+        "lean_libs": [
+          "ExactQueryAllGaps"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      },
+      {
+        "path": "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/lakefile.toml",
+        "format": "toml",
+        "package": "ExactUnbalanceEight",
+        "default_targets": [
+          "ExactUnbalanceEight"
+        ],
+        "lean_libs": [
+          "ExactUnbalanceEight"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ExactGapFamilyTwo",
+      "ExactQueryAllGaps",
+      "ExactUnbalanceEight"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 107,
+    "lean_lines": 294512,
+    "lean_bytes": 32609157,
+    "statement_files": 101,
+    "statement_file_paths": [
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ActFast.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ActRow.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Assembly.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/AssemblyQ.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseAC4.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseAC5.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseCoefH3.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseESD03.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseESD15.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseESD16.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseESD17.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseESD27.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseESD28.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseFour.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseGS6.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseH3.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseH4.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BasePackG5.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BasePackH3.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Cert.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/CertAC.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/CertESD.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/CertTag.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/CertTagAC.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/CertTagESD.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Coef.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/CoefAsm.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/CoefCheck.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/CoefData.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ColLamLe.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ColLamW27.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Contr.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ContrOdd.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Diag.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/DiagLam.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/DiagObs.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ESplit.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Eight.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EnvLaw.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Equality.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EsdZeroTag.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Fast.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Minority.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Nested.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NestedTag.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NestedTagGS.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Odd.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Pack.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PqLast.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PromCube.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Realize.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Reduction.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ReductionToBaseG.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Relative.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RowChain.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RowExact.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RowKGrid.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RowOdd.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RowPoly.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RowVLS.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Sanity.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Small.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallThree.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallTwo.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Solv.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/StatementWeightOne.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/UnbFour.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/UnivariateSOS/Lukacs.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/UnivariateSOS/TwoSquares.lean",
+      "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Virtual.lean",
+      "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/ExactQueryAllGaps/Sanity.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base10.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base12.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base14.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base16.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base18.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base20.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base22.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base24.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base26.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base28.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base30.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base32.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Base8.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Chain.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Ends.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/EnvelopeConstant.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Family.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Lower.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Main.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Nested.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Realize.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Sanity.lean",
+      "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Solv.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources",
+      "contribution"
+    ],
+    "text_chars": 16880,
+    "link_count": 3,
+    "links": [
+      "https://arxiv.org/abs/1608.02374v2",
+      "https://arxiv.org/abs/2303.10935v5",
+      "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/7ee92fce9b747dcb22562c5665475d63b4ad2e0e/problems/exact-query-unbalance-eight"
+    ],
+    "declarations": [
+      {
+        "kind": "def",
+        "name": "ExactQueryAllGaps.Statement",
+        "description": "Conjecture 1 of Ambainis, Iraids and Nagaj, for every gap d = l - k ≥ 2: the exact quantum query complexity of EXACT^n_{k,l} is max {n - k, l} - 1.",
+        "path": "lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean#L67",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean",
+        "line": 67,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.lower_left",
+        "description": "The lower bound n - k - 1.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L204",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean",
+        "line": 204,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.lower_right",
+        "description": "The lower bound k + d - 1.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean#L234",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Lower.lean",
+        "line": 234,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactUnbalanceEight.main",
+        "description": "Q_E(EXACT^n_{k,k+8}) = max{n − k, k + 8} − 1 for all n, k with k + 8 ≤ n",
+        "path": "lean/ExactUnbalanceEight/ExactUnbalanceEight/Main.lean#L79",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Main.lean",
+        "line": 79,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "def",
+        "name": "ExactUnbalanceEight.Statement",
+        "description": "For l - k = 8 the exact quantum query complexity of EXACT^n_{k,l} is max {n - k, l} - 1.",
+        "path": "lean/ExactUnbalanceEight/ExactUnbalanceEight/Statement.lean#L50",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactUnbalanceEight/ExactUnbalanceEight/Statement.lean",
+        "line": 50,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.computesExactly_of_solv",
+        "description": "From kernels to algorithms.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Realize.lean#L223",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Realize.lean",
+        "line": 223,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.NoESD.le_pairK_of_dual_noesd",
+        "description": "The dual law. A chain Y 0, ..., Y T with Y 0 supported on pairs f x ≠ f y and every step Y (n + 1) - D_i (Y n) D_i a Gram kernel bounds every solvable kernel: Solv n K → 0 ≤ ⟪Y n, K⟫ for n ≤ T.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L659",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean",
+        "line": 659,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.R_succ",
+        "description": "The recursive step of the subroutine (Lemma 4 of the source).",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L94",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean",
+        "line": 94,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.U_succ",
+        "description": "The step of the main routine (Lemma 5 of the source).",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean#L199",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Family.lean",
+        "line": 199,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.U_equality",
+        "description": "The base U(d, d - 1): equality of d signs with d - 1 queries, for every d ≥ 1.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Equality.lean#L130",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Equality.lean",
+        "line": 130,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.U_minority_all",
+        "description": "U(d + 2, d) for every gap d ≥ 2.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Odd.lean#L357",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Odd.lean",
+        "line": 357,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.U_column_two",
+        "description": "The column d = 2: the main routine U(2 + 2 j, 2 + j - 1) for every j.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallTwo.lean#L80",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallTwo.lean",
+        "line": 80,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.U_column_three",
+        "description": "The column d = 3: the main routine U(3 + 2 j, 3 + j - 1) for every j.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallThree.lean#L324",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/SmallThree.lean",
+        "line": 324,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.next_le_envelope",
+        "description": "The envelope step: the envelope γ ≤ 2 / (m - 2 + d²) passes through one step of the recursion to next d m γ ≤ 2 / (m + d²), for every gap d ≥ 2 and every m ≥ 2 d².",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EnvLaw.lean#L43",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/EnvLaw.lean",
+        "line": 43,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.U_of_baseYb",
+        "description": "The block step at any block size (AIN Lemma 5.1 for every block B ⊆ A, 1 ≤ |B| = b ≤ m).",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L150",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+        "line": 150,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.column_of_prom",
+        "description": "The column from one block per size (block steps by induction on j): for a gap d ≥ 2, a promise problem PROM(d, j, b) with some block size 1 ≤ b ≤ d + 2j at every j ≥ 2 gives the main routine U(d + 2j, d + j - 1) at every j ≥ 1.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L207",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+        "line": 207,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.prom_odd_iff",
+        "description": "An odd block is no promise: PROM(d, j, b) with b odd is U(d + 2j, d + j - 2).",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L104",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+        "line": 104,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.not_promAll_lt",
+        "description": "The class b < 2j is refuted for every model: the formula ∀ χ f, IsSign χ → IsUnb χ f d → Prom χ f d j b fails for every 1 ≤ b < 2j.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PromCube.lean#L173",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/PromCube.lean",
+        "line": 173,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.not_R_zero_odd",
+        "description": "No γ = 0 base at odd size in the model of EXACT^n_{2,n-2}: for odd n (odd gap d = n - 4) the subroutine R(n, 0, n - 4) is refuted by the lower bound.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean#L248",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/LawBlock.lean",
+        "line": 248,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.riccati_step",
+        "description": "One step under the separatrix (d ≥ 4, d² + 4 ≤ 2m ≤ 3d²).",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L78",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean",
+        "line": 78,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.column_sep",
+        "description": "The strip from the γ = 0 promise at the onset (d ≥ 4): promise problems for 2 ≤ j ≤ j₀ and PROM(d, j₀, m₀) with m₀ = d + 2j₀ ≥ d²/2 give the main routine U(d + 2j, d + j - 1) for every j ≥ 1 with 2(d + 2j) ≤ 3d².",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean#L217",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiStrip.lean",
+        "line": 217,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.next_mobius",
+        "description": "The step in linear coordinates: γ = 1 - Q'/Q goes to 1 - Q''/Q' with Q'' = (1 + a - b) Q' - a Q.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L34",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean",
+        "line": 34,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.column_linear",
+        "description": "The column from the γ = 0 promise and the positivity of the linear recurrence.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean#L125",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/RiccatiLinear.lean",
+        "line": 125,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.tailQ_pos_iff",
+        "description": "The exact law of the γ = 0 start: the chain from γ = 0 at m₀ > d stays below 1 for ever if and only if K W(0) ≤ 2d.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L255",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+        "line": 255,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.tailQ_neg_of_gt",
+        "description": "The negative side: K W(0) > 2d sends the chain to γ ≥ 1 after finitely many steps.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L214",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+        "line": 214,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.tailQ_pos_onset",
+        "description": "The exact tail at the onset: for d ≥ 4 the chain from γ = 0 at m₀ = d²/2 stays in [0, 1) for ever.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L396",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+        "line": 396,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.column_onset",
+        "description": "The column from the window: for d ≥ 4 with d + 2j₀ = d²/2, the promise problems for 2 ≤ j ≤ j₀ and the γ = 0 promise at d + 2j₀ give U(d + 2j, d + j - 1) for every j ≥ 1.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean#L422",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/TailExact.lean",
+        "line": 422,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.U_top_of_G",
+        "description": "The top step from G(d): for every gap d ≥ 4, the main routine U(d + 4, d + 1) follows from U(d + 2, d) (U_minority_all), the invariant V d and the base G(d).",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ReductionToBaseG.lean#L233",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/ReductionToBaseG.lean",
+        "line": 233,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.statement_of_ESD_weight_one",
+        "description": "Statement from the rows ESD_2(d), ESD_1(d - 2) at the weight 1 (ESD_0 at the weight 1 supplied by RowOdd.esd0_one).",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/StatementWeightOne.lean#L21",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/StatementWeightOne.lean",
+        "line": 21,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ExactGapFamilyTwo.NoESD.not_baseESDAll_one_four",
+        "description": "NOESD. The degree-two row ESD_1(4) fails at every weight a ≥ 0.",
+        "path": "lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean#L810",
+        "repo_path": "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/NoESD.lean",
+        "line": 810,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/exact-query-all-gaps/lean\n(cd ExactGapFamilyTwo && lake exe cache get && lake build)\n(cd ExactQueryAllGaps && lake exe cache get && lake build)\n(cd ExactUnbalanceEight && lake exe cache get && lake build)",
+    "open_questions": [
+      "For each even $`d\\ge10`$ and each integer $`j\\ge2`$ with $`2(d+2j)\\le d^2`$, does the subroutine $`R(d+2j,0,d+j-2)`$ exist in every sign model of $`\\mathrm{UNB}_d`$?",
+      "Do both degree-two conditions $`\\mathrm{ESD}_2(d;1)`$ and $`\\mathrm{ESD}_1(d-2;1)`$ of Theorem 14 hold for every $`d\\ge9`$?"
+    ],
+    "open_sources": [
+      "problems/exact-query-all-gaps/GUIDE.pdf#page=5",
+      "problems/exact-query-all-gaps/GUIDE.pdf#page=5"
+    ],
+    "question_source": "problems/exact-query-all-gaps/README.md",
+    "idea_source": "problems/exact-query-all-gaps/README.md#how-the-proof-works",
+    "contribution_present": true,
+    "evidence_authors": [
+      {
+        "author": "A. Ambainis",
+        "label": "Exact quantum query complexity · Conjecture 1",
+        "url": "https://arxiv.org/abs/1608.02374v2"
+      },
+      {
+        "author": "D. Nagaj",
+        "label": "Exact quantum query complexity · Conjecture 1",
+        "url": "https://arxiv.org/abs/1608.02374v2"
+      },
+      {
+        "author": "J. Iraids",
+        "label": "Exact quantum query complexity · Conjecture 1",
+        "url": "https://arxiv.org/abs/1608.02374v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "exact-query-all-gaps",
+        "b": "exact-query-unbalance-five",
+        "other": "exact-query-unbalance-five",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-all-gaps",
+        "b": "exact-query-unbalance-four",
+        "other": "exact-query-unbalance-four",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-all-gaps",
+        "b": "exact-query-unbalance-eight",
+        "other": "exact-query-unbalance-eight",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-all-gaps",
+        "b": "exact-query-unbalance-seven",
+        "other": "exact-query-unbalance-seven",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      },
+      {
+        "a": "exact-query-all-gaps",
+        "b": "exact-query-unbalance-six",
+        "other": "exact-query-unbalance-six",
+        "reason": "The EXACT query conjecture of Ambainis, Iraids and Nagaj",
+        "url": "https://arxiv.org/abs/1608.02374"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "first_added_date": "2026-12-23",
+    "first_added_subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects",
+    "last_touched_commit": "37cdde57d04bec7bb63abf2ddce58439df2b06aa",
+    "last_touched_date": "2026-12-23",
+    "last_touched_subject": "Shorten Lean comments, restore certificate swap and retain verified build groups",
+    "commits_touching": 2,
+    "add_events": [
+      {
+        "commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+        "date": "2026-12-23",
+        "subject": "Publish 10 results on 23 December 2026 and verify only new Lean projects"
+      }
+    ],
+    "present_at": {
+      "b520eda": false,
+      "e18ec6c": false,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-23",
+      "label": "23 December 2026",
+      "count": 18
+    },
+    "release_consistency": true,
+    "last_add_commit": "00d80073cfca4105c8cda9444ce2077ce1e87243",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

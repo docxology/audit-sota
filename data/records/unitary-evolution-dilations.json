@@ -1,0 +1,413 @@
+{
+  "id": "unitary-evolution-dilations",
+  "title": "A criterion for unitary dilation of contractive evolution families",
+  "field_index": 0,
+  "field": "Operator theory, evolution equations and quantum dynamics",
+  "summary": "For a jointly strongly continuous contractive Hilbert evolution on a compact interval, strong continuity of every final-time adjoint slice is equivalent to a strongly continuous unitary dilation with a fixed isometric embedding. Translations and a projection give an explicit obstruction, and a finite-dimensional dilation exists exactly for finite-dimensional sources with unitary transitions.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/unitary-evolution-dilations/",
+  "paths": {
+    "readme": "problems/unitary-evolution-dilations/README.md",
+    "research_pdf": "problems/unitary-evolution-dilations/unitary-evolution-dilations.pdf",
+    "guide_pdf": "problems/unitary-evolution-dilations/GUIDE.pdf",
+    "lean_dir": "problems/unitary-evolution-dilations/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/unitary-evolution-dilations/README.md",
+      "exists": true,
+      "bytes": 4012,
+      "sha256": "e222c7f7c2e6ef2f7aadb16bfdfaf2f31db80ea2eb9fff1a3574387d891a8e78",
+      "git_blob_sha": "e123ec323bd3b2145f4502f495ed82cde2d8d0e1"
+    },
+    "research_pdf": {
+      "path": "problems/unitary-evolution-dilations/unitary-evolution-dilations.pdf",
+      "exists": true,
+      "bytes": 247528,
+      "sha256": "fadb5dd3a161e3b114b724c647088a793e84f748d47377fa9aa79583aa8f84a9",
+      "git_blob_sha": "84ccc38f1071b68c40fef9f3d1e078db59117c83"
+    },
+    "guide_pdf": {
+      "path": "problems/unitary-evolution-dilations/GUIDE.pdf",
+      "exists": true,
+      "bytes": 105646,
+      "sha256": "184df2bf9857c4825870b794dfbfacf295dd558e5a12a02790ff32dd5a6cd935",
+      "git_blob_sha": "c0fecb8389f91c67de18e15858064ca6fe30af16"
+    },
+    "lean_dir": {
+      "path": "problems/unitary-evolution-dilations/lean",
+      "exists": true,
+      "entries": 18
+    }
+  },
+  "readme_text": "# A criterion for unitary dilation of contractive evolution families\n\nDahya asks whether a single fixed embedding can realize every jointly strongly continuous contractive evolution on a Hilbert space as a compression of a strongly continuous unitary evolution. The criterion below gives the exact additional continuity forced by this representation. [Source paper, §7.2](https://arxiv.org/abs/2501.16314v4)\n\n## Result\n\nLet $`T(t,s)`$ be a jointly strongly continuous contractive evolution family on a real or complex Hilbert space, with $`0\\le s\\le t\\le b`$. A representation $`T(t,s)=r^*U(t,s)r`$ by one fixed isometric embedding $`r`$ and a strongly continuous unitary evolution family $`U`$ exists exactly when, for every $`0\\lt c\\le b`$ and every vector $`x`$, the map $`s\\mapsto T(c,s)^*x`$ is norm continuous on $`[0,c]`$.\n\nFor every $`b\\gt 0`$, translations and a half-line projection on $`L^2(\\mathbb R)`$ give a contractive evolution family whose final-time adjoint slice is discontinuous at zero. This gives a negative answer to Dahya's existence question. Every finite-dimensional source admits a dilation. For such a source, a finite-dimensional dilation space is possible exactly when every transition is already unitary.\n\n## Why adjoint continuity is the criterion\n\n- **Necessity.** Strong continuity of a unitary family implies strong continuity of its adjoints. Indeed, for unitaries $`V,V_0`$, the norms of $`(V^*-V_0^*)y`$ and $`(V_0-V)V_0^*y`$ agree. Compressing with the same isometry at every time gives joint strong continuity of the adjoints of $`T`$, hence continuity of each final-time slice.\n- **Build a positive kernel.** Extend $`T`$ to the full time square by reflecting across the diagonal and taking adjoints. On an ordered time grid put $`F_i=T(t_i,t_{i-1})`$. A lower bidiagonal change of variables transforms its block Gram matrix into the diagonal blocks $`I`$ and $`I-F_iF_i^*`$. Contractivity makes each block positive, so the reflected kernel factors as $`f_t^*f_s`$ for isometries into a Hilbert space $`K`$.\n- **Recover a continuous unitary family.** The slice assumption gives continuity of $`f_t^*`$ on the dense span of the feature vectors $`f_sx`$. Uniform boundedness extends it to $`K`$. The Gram identity also gives continuity of $`f_t`$. On $`H\\oplus K`$ the block matrix with rows $`(0,f_t^*)`$ and $`(f_t,I-f_tf_t^*)`$ is a self-adjoint unitary $`W_t`$. The products $`W_tW_s`$ compose and compress to $`T(t,s)`$.\n- **Separate the two continuity conditions.** In the translation example, a translated indicator of $`[0,1]`$ gives a fixed unit vector $`v_b`$ with $`\\|T(b,s)^*v_b\\|=1`$ for $`s\\gt 0`$ and $`T(b,0)^*v_b=0`$. The original family remains jointly strongly continuous, including at the origin.\n\n## Formal verification\n\nLean verifies the Hilbert-space criterion in both directions, its equivalent joint strong-adjoint formulation and the explicit counterexample. It checks existence for finite-dimensional sources and the characterization of when the dilation space can also be finite-dimensional. The formal proof of kernel positivity uses a norm decomposition. In the research note, the bidiagonal Gram identity gives a second proof of positivity. The note also establishes continuous Banach-space and unital C*-algebra dilation results and constructs a smooth indivisible family of unitary channels that admits no continuous unitary evolution dilation in the fixed-environment model.\n\n[Unitary dilation criterion via continuous adjoint slices](lean/UnitaryDilation/Criterion.lean#L188) · [Translation counterexample](lean/UnitaryDilation/Counterexample/Witness.lean#L153)\n\n[Guide](GUIDE.pdf) · [Research note](unitary-evolution-dilations.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `UnitaryDilation`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 4007,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A criterion for unitary dilation of contractive evolution families",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "Why adjoint continuity is the criterion",
+      "line": 11
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 18
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 26
+    }
+  ],
+  "sections": {
+    "A criterion for unitary dilation of contractive evolution families": {
+      "level": 1,
+      "line": 1,
+      "chars": 3936,
+      "text": "Dahya asks whether a single fixed embedding can realize every jointly strongly continuous contractive evolution on a Hilbert space as a compression of a strongly continuous unitary evolution. The criterion below gives the exact additional continuity forced by this representation. [Source paper, §7.2](https://arxiv.org/abs/2501.16314v4)\n\n## Result\n\nLet $`T(t,s)`$ be a jointly strongly continuous contractive evolution family on a real or complex Hilbert space, with $`0\\le s\\le t\\le b`$. A representation $`T(t,s)=r^*U(t,s)r`$ by one fixed isometric embedding $`r`$ and a strongly continuous unitary evolution family $`U`$ exists exactly when, for every $`0\\lt c\\le b`$ and every vector $`x`$, the map $`s\\mapsto T(c,s)^*x`$ is norm continuous on $`[0,c]`$.\n\nFor every $`b\\gt 0`$, translations and a half-line projection on $`L^2(\\mathbb R)`$ give a contractive evolution family whose final-time adjoint slice is discontinuous at zero. This gives a negative answer to Dahya's existence question. Every finite-dimensional source admits a dilation. For such a source, a finite-dimensional dilation space is possible exactly when every transition is already unitary.\n\n## Why adjoint continuity is the criterion\n\n- **Necessity.** Strong continuity of a unitary family implies strong continuity of its adjoints. Indeed, for unitaries $`V,V_0`$, the norms of $`(V^*-V_0^*)y`$ and $`(V_0-V)V_0^*y`$ agree. Compressing with the same isometry at every time gives joint strong continuity of the adjoints of $`T`$, hence continuity of each final-time slice.\n- **Build a positive kernel.** Extend $`T`$ to the full time square by reflecting across the diagonal and taking adjoints. On an ordered time grid put $`F_i=T(t_i,t_{i-1})`$. A lower bidiagonal change of variables transforms its block Gram matrix into the diagonal blocks $`I`$ and $`I-F_iF_i^*`$. Contractivity makes each block positive, so the reflected kernel factors as $`f_t^*f_s`$ for isometries into a Hilbert space $`K`$.\n- **Recover a continuous unitary family.** The slice assumption gives continuity of $`f_t^*`$ on the dense span of the feature vectors $`f_sx`$. Uniform boundedness extends it to $`K`$. The Gram identity also gives continuity of $`f_t`$. On $`H\\oplus K`$ the block matrix with rows $`(0,f_t^*)`$ and $`(f_t,I-f_tf_t^*)`$ is a self-adjoint unitary $`W_t`$. The products $`W_tW_s`$ compose and compress to $`T(t,s)`$.\n- **Separate the two continuity conditions.** In the translation example, a translated indicator of $`[0,1]`$ gives a fixed unit vector $`v_b`$ with $`\\|T(b,s)^*v_b\\|=1`$ for $`s\\gt 0`$ and $`T(b,0)^*v_b=0`$. The original family remains jointly strongly continuous, including at the origin.\n\n## Formal verification\n\nLean verifies the Hilbert-space criterion in both directions, its equivalent joint strong-adjoint formulation and the explicit counterexample. It checks existence for finite-dimensional sources and the characterization of when the dilation space can also be finite-dimensional. The formal proof of kernel positivity uses a norm decomposition. In the research note, the bidiagonal Gram identity gives a second proof of positivity. The note also establishes continuous Banach-space and unital C*-algebra dilation results and constructs a smooth indivisible family of unitary channels that admits no continuous unitary evolution dilation in the fixed-environment model.\n\n[Unitary dilation criterion via continuous adjoint slices](lean/UnitaryDilation/Criterion.lean#L188) · [Translation counterexample](lean/UnitaryDilation/Counterexample/Witness.lean#L153)\n\n[Guide](GUIDE.pdf) · [Research note](unitary-evolution-dilations.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `UnitaryDilation`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 815,
+      "text": "Let $`T(t,s)`$ be a jointly strongly continuous contractive evolution family on a real or complex Hilbert space, with $`0\\le s\\le t\\le b`$. A representation $`T(t,s)=r^*U(t,s)r`$ by one fixed isometric embedding $`r`$ and a strongly continuous unitary evolution family $`U`$ exists exactly when, for every $`0\\lt c\\le b`$ and every vector $`x`$, the map $`s\\mapsto T(c,s)^*x`$ is norm continuous on $`[0,c]`$.\n\nFor every $`b\\gt 0`$, translations and a half-line projection on $`L^2(\\mathbb R)`$ give a contractive evolution family whose final-time adjoint slice is discontinuous at zero. This gives a negative answer to Dahya's existence question. Every finite-dimensional source admits a dilation. For such a source, a finite-dimensional dilation space is possible exactly when every transition is already unitary."
+    },
+    "Why adjoint continuity is the criterion": {
+      "level": 2,
+      "line": 11,
+      "chars": 1474,
+      "text": "- **Necessity.** Strong continuity of a unitary family implies strong continuity of its adjoints. Indeed, for unitaries $`V,V_0`$, the norms of $`(V^*-V_0^*)y`$ and $`(V_0-V)V_0^*y`$ agree. Compressing with the same isometry at every time gives joint strong continuity of the adjoints of $`T`$, hence continuity of each final-time slice.\n- **Build a positive kernel.** Extend $`T`$ to the full time square by reflecting across the diagonal and taking adjoints. On an ordered time grid put $`F_i=T(t_i,t_{i-1})`$. A lower bidiagonal change of variables transforms its block Gram matrix into the diagonal blocks $`I`$ and $`I-F_iF_i^*`$. Contractivity makes each block positive, so the reflected kernel factors as $`f_t^*f_s`$ for isometries into a Hilbert space $`K`$.\n- **Recover a continuous unitary family.** The slice assumption gives continuity of $`f_t^*`$ on the dense span of the feature vectors $`f_sx`$. Uniform boundedness extends it to $`K`$. The Gram identity also gives continuity of $`f_t`$. On $`H\\oplus K`$ the block matrix with rows $`(0,f_t^*)`$ and $`(f_t,I-f_tf_t^*)`$ is a self-adjoint unitary $`W_t`$. The products $`W_tW_s`$ compose and compress to $`T(t,s)`$.\n- **Separate the two continuity conditions.** In the translation example, a translated indicator of $`[0,1]`$ gives a fixed unit vector $`v_b`$ with $`\\|T(b,s)^*v_b\\|=1`$ for $`s\\gt 0`$ and $`T(b,0)^*v_b=0`$. The original family remains jointly strongly continuous, including at the origin."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 18,
+      "chars": 989,
+      "text": "Lean verifies the Hilbert-space criterion in both directions, its equivalent joint strong-adjoint formulation and the explicit counterexample. It checks existence for finite-dimensional sources and the characterization of when the dilation space can also be finite-dimensional. The formal proof of kernel positivity uses a norm decomposition. In the research note, the bidiagonal Gram identity gives a second proof of positivity. The note also establishes continuous Banach-space and unital C*-algebra dilation results and constructs a smooth indivisible family of unitary channels that admits no continuous unitary evolution dilation in the fixed-environment model.\n\n[Unitary dilation criterion via continuous adjoint slices](lean/UnitaryDilation/Criterion.lean#L188) · [Translation counterexample](lean/UnitaryDilation/Counterexample/Witness.lean#L153)\n\n[Guide](GUIDE.pdf) · [Research note](unitary-evolution-dilations.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 26,
+      "chars": 224,
+      "text": "The default Lake target is `UnitaryDilation`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §7.2",
+      "target": "https://arxiv.org/abs/2501.16314v4",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Unitary dilation criterion via continuous adjoint slices",
+      "target": "lean/UnitaryDilation/Criterion.lean#L188",
+      "kind": "declaration",
+      "line": 22
+    },
+    {
+      "text": "Translation counterexample",
+      "target": "lean/UnitaryDilation/Counterexample/Witness.lean#L153",
+      "kind": "declaration",
+      "line": 22
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 24
+    },
+    {
+      "text": "Research note",
+      "target": "unitary-evolution-dilations.pdf",
+      "kind": "pdf",
+      "line": 24
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 24
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 24
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Unitary dilation criterion via continuous adjoint slices",
+      "path": "lean/UnitaryDilation/Criterion.lean",
+      "repo_path": "problems/unitary-evolution-dilations/lean/UnitaryDilation/Criterion.lean",
+      "line": 188,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Translation counterexample",
+      "path": "lean/UnitaryDilation/Counterexample/Witness.lean",
+      "repo_path": "problems/unitary-evolution-dilations/lean/UnitaryDilation/Counterexample/Witness.lean",
+      "line": 153,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2501.16314v4",
+        "base": "2501.16314",
+        "version": "v4",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2501.16314v4",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "This gives a negative answer to Dahya's existence question.",
+      "line": 9,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Lean verifies the Hilbert-space criterion in both directions, its equivalent joint strong-adjoint formulation and the explicit counterexample.",
+      "line": 20,
+      "triggers": [
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "[Unitary dilation criterion via continuous adjoint slices](lean/UnitaryDilation/Criterion.lean#L188) · [Translation counterexample](lean/UnitaryDilation/Counterexample/Witness.lean#L153)",
+      "line": 22,
+      "triggers": [
+        "counterexample"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/unitary-evolution-dilations/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/unitary-evolution-dilations/lean/lakefile.lean"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/unitary-evolution-dilations/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/unitary-evolution-dilations/lean/lakefile.lean",
+        "format": "lean",
+        "package": "UnitaryDilation",
+        "default_targets": [
+          "UnitaryDilation"
+        ],
+        "lean_libs": [
+          "UnitaryDilation"
+        ],
+        "lean_exes": [],
+        "requires": []
+      }
+    ],
+    "lake_targets": [
+      "UnitaryDilation"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 15,
+    "lean_lines": 1652,
+    "lean_bytes": 77154,
+    "statement_files": 13,
+    "statement_file_paths": [
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/AdjointContinuity.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/ChronologicalGram.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/Completion.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/Counterexample/IncomingFamily.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/Counterexample/Projection.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/Counterexample/Translation.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/Counterexample/Witness.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/Criterion.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/Evolution.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/FiniteKernel.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/FiniteTarget.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/KernelFeatures.lean",
+      "problems/unitary-evolution-dilations/lean/UnitaryDilation/StrongStar.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 1,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 1,
+    "forbidden_token_hits": [
+      {
+        "token": "run_cmd",
+        "file": "problems/unitary-evolution-dilations/lean/UnitaryDilation.lean",
+        "line": 12,
+        "context": "run_cmd do"
+      }
+    ]
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 4057,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2501.16314v4"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "UnitaryDilation.hasUnitaryDilation_iff_continuousAdjointSlices",
+        "description": "Unitary dilation criterion via continuous adjoint slices",
+        "path": "lean/UnitaryDilation/Criterion.lean#L188",
+        "repo_path": "problems/unitary-evolution-dilations/lean/UnitaryDilation/Criterion.lean",
+        "line": 188,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "UnitaryDilation.exists_contractive_evolutionFamily_without_unitaryDilation",
+        "description": "Translation counterexample",
+        "path": "lean/UnitaryDilation/Counterexample/Witness.lean#L153",
+        "repo_path": "problems/unitary-evolution-dilations/lean/UnitaryDilation/Counterexample/Witness.lean",
+        "line": 153,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/unitary-evolution-dilations/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does a divisible family of channels admit a continuous unitary dilation with a fixed environment state under the geometric growth condition?"
+    ],
+    "open_sources": [
+      "problems/unitary-evolution-dilations/unitary-evolution-dilations.pdf#page=4"
+    ],
+    "question_source": "problems/unitary-evolution-dilations/README.md",
+    "idea_source": "problems/unitary-evolution-dilations/README.md#why-adjoint-continuity-is-the-criterion",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "R. Dahya",
+        "label": "Unitary dilation question · §7.2",
+        "url": "https://arxiv.org/abs/2501.16314v4"
+      }
+    ],
+    "edges": [
+      {
+        "a": "passive-projection-products",
+        "b": "unitary-evolution-dilations",
+        "other": "passive-projection-products",
+        "reason": "Dahya’s questions on evolution families and operator products",
+        "url": "https://arxiv.org/abs/2501.16314"
+      },
+      {
+        "a": "frozen-semigroup-products",
+        "b": "unitary-evolution-dilations",
+        "other": "frozen-semigroup-products",
+        "reason": "Dahya’s questions on evolution families and operator products",
+        "url": "https://arxiv.org/abs/2501.16314"
+      },
+      {
+        "a": "evolution-dilations",
+        "b": "unitary-evolution-dilations",
+        "other": "evolution-dilations",
+        "reason": "Exact and approximate dilations of contractive Hilbert evolution families",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "id": "kalman-discrete-period-three",
+  "title": "A period-three orbit at the slope 73/34 for a discrete-time Lur'e system",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "For Kharitenko's second-order plant $`G_1(z)=(1.1z+0.6)/(z^2+1.8z+0.9)`$ in positive feedback, a slope-restricted nonlinearity with a nonzero solution of period three exists exactly when the slope bound is at least $`73/34`$, and a clipped ramp of slope $`73/34`$ makes the loop unbounded, so the absolute-stability margin of $`G_1`$ is at most $`73/34`$, below the Nyquist value $`2.17`$ reported by Kharitenko and Scherer. Below $`73/34`$ the increments of a periodic solution would have to alternate in sign around a cycle of length three.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/kalman-discrete-period-three/",
+  "paths": {
+    "readme": "problems/kalman-discrete-period-three/README.md",
+    "research_pdf": "problems/kalman-discrete-period-three/kalman-discrete-period-three.pdf",
+    "guide_pdf": "problems/kalman-discrete-period-three/GUIDE.pdf",
+    "lean_dir": "problems/kalman-discrete-period-three/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/kalman-discrete-period-three/README.md",
+      "exists": true,
+      "bytes": 8041,
+      "sha256": "8ab49114ba92810740af31c3163addc15774a1a09e32ef685d296123cb28ea9f",
+      "git_blob_sha": "714197dbac743baa07c2e1d248b8c90b517f4852"
+    },
+    "research_pdf": {
+      "path": "problems/kalman-discrete-period-three/kalman-discrete-period-three.pdf",
+      "exists": true,
+      "bytes": 326169,
+      "sha256": "de354152e5fcd32056fc999898b86c8d62a76138739ddbcf9b2c2562ec11e6dc",
+      "git_blob_sha": "b9445c3f86336178ce529c2e5c7bbcba7d1195a2"
+    },
+    "guide_pdf": {
+      "path": "problems/kalman-discrete-period-three/GUIDE.pdf",
+      "exists": true,
+      "bytes": 103786,
+      "sha256": "f17fd619ce34ec72b19f0e61f6fca225cedbc264c5b3134451f81180f57b5b9c",
+      "git_blob_sha": "83c103bf3f95ca7cb65cf09fffc30be3c195b129"
+    },
+    "lean_dir": {
+      "path": "problems/kalman-discrete-period-three/lean",
+      "exists": true,
+      "entries": 12
+    }
+  },
+  "readme_text": "# A period-three orbit at the slope 73/34 for a discrete-time Lur'e system\n\nWe settle the period-three case of the problem of a sharp low-dimensional discrete-time Lur'e counterexample to Kalman's conjecture for Kharitenko's second-order plant $`G_1(z)=(1.1z+0.6)/(z^2+1.8z+0.9)`$: a slope-restricted nonlinearity with a nonzero periodic solution of period three exists exactly when the slope bound $`\\kappa`$ is at least $`73/34`$, and for every such $`\\kappa`$ one of them, a clipped ramp, makes the loop unbounded, so the absolute-stability margin of $`G_1`$ is at most $`73/34`$. The problem comes from a list of 100 open problems drawn from the research literature, and the plant is [Example 2 of Kharitenko](https://arxiv.org/abs/2607.23599), whose numerical tests give robust stability up to $`2.1466`$; Kharitenko and Scherer report the Nyquist value $`2.17`$ for it. Counterexamples of order two are known since Heath, Carrasco and de la Sen (cited, not read; known after its abstract and Seiler and Carrasco), and, as the note argues, the number $`73/34`$ together with a destabilizing nonlinearity of period three for every $`\\kappa\\ge73/34`$ also follows from Proposition 1 of [Seiler and Carrasco](https://arxiv.org/abs/2009.02468) applied to $`G_1`$ at the frequency $`2\\pi/3`$.\n\n## Result\n\nSignals are indexed by $`t\\ge0`$. The plant acts by\n\n```math\nx_t+1.8\\,x_{t-1}+0.9\\,x_{t-2}=1.1\\,v_{t-1}+0.6\\,v_{t-2}\n```\n\nwith zero initial values. A nonlinearity $`\\varphi:\\mathbb R\\to\\mathbb R`$ is admissible for $`\\kappa`$ if $`\\varphi(0)=0`$ and $`0\\le(\\varphi(a)-\\varphi(b))/(a-b)\\le\\kappa`$ for $`a\\ne b`$. The loop is $`e_2=G_1e_1+u_2`$, $`e_1=u_1+\\varphi(e_2)`$, with positive feedback as in Kharitenko's paper. It is robustly stable for $`\\kappa`$ if for every admissible $`\\varphi`$ it has exactly one solution for every input and $`\\|P_Ne\\|\\le\\gamma\\|P_Nu\\|+\\beta`$ for all $`N`$, with constants depending on $`\\varphi`$; $`\\kappa_{\\rm abs}`$ is the supremum of the $`\\kappa>0`$ for which it is robustly stable. A periodic solution (of period dividing three) for $`\\varphi`$ is a pair of three-periodic sequences $`x,y`$, not both zero, with $`x_t+1.8x_{t-1}+0.9x_{t-2}=1.1y_{t-1}+0.6y_{t-2}`$ for all $`t`$, indices read modulo three, and $`y=\\varphi(x)`$; it is the autonomous loop started from a suitable initial state of $`G_1`$.\n\n**Theorem.** (1) For every $`\\kappa\\ge73/34`$ the nonlinearity\n\n```math\n\\varphi^*(x)=\\tfrac{73}{34}\\,\\min\\bigl(\\max(x-2166,0),\\,3774\\bigr)\n```\n\nis admissible for $`\\kappa`$, its loop has exactly one solution for every input, and it is not bounded: the loop has the periodic solution $`x=(2166,-4383,5940)`$, $`y=\\varphi^*(x)=(0,0,8103)`$, and the input $`u_1=(-2970,1674,0,0,\\dots)`$, $`u_2=0`$ has a nonzero response of period three from $`t=2`$ on, of unbounded energy. (2) If the loop is robustly stable for $`\\kappa`$, then $`\\kappa<73/34`$; hence $`\\kappa_{\\rm abs}\\le73/34`$. (3) For every real $`\\kappa`$, a periodic solution exists for some admissible $`\\varphi`$ if and only if $`\\kappa\\ge73/34`$.\n\nThe threshold in (3) is exact: below $`73/34`$ no admissible nonlinearity has a nonzero periodic solution of period dividing three, and from $`73/34`$ on the single function $`\\varphi^*`$ has one. The notion of robust stability used here lets the constants depend on $`\\varphi`$, so it is weaker than the one of Kharitenko, where the gain is uniform over the class; its failure is therefore the failure of Kharitenko's notion as well. In addition the loop is robustly stable for $`\\kappa=1/60`$, and the $`\\ell_2`$ gain of $`G_1`$ is at most $`30`$.\n\n## How the proof works\n\n- **Well-posedness.** $`G_1`$ is strictly proper: $`e_2`$ at time $`t`$ depends on $`e_1`$ up to time $`t-1`$, so the loop is solved forward in time, for every function $`\\varphi`$.\n- **The orbit.** The slopes of $`\\varphi^*`$ are $`0`$ and $`73/34`$, so it is admissible for every $`\\kappa\\ge73/34`$. It vanishes at $`2166`$ and $`-4383`$, and $`\\varphi^*(5940)=\\tfrac{73}{34}\\cdot3774=8103`$. The three periodic equations hold, for example $`5940+1.8\\cdot(-4383)+0.9\\cdot2166=0=1.1\\cdot0+0.6\\cdot0`$.\n- **Unboundedness.** The input $`(-2970,1674)`$ drives the zero state onto the orbit at $`t=2`$: the response is $`e_2=(0,-3267,5940,2166,-4383,\\dots)`$ and $`e_1=(-2970,1674,8103,0,0,\\dots)`$, periodic from $`t=2`$ on. The input has finite energy while the energy of $`e_1`$ over the first $`3k+2`$ samples is at least $`k\\cdot8103^2`$. No bound $`\\|P_Ne\\|\\le\\gamma\\|P_Nu\\|+\\beta`$ survives, which gives (2).\n- **Increments of a periodic solution.** Put $`a_i=y_i-y_{i+1}`$, so $`a_0+a_1+a_2=0`$. The periodic equation is linear and gives $`x_i-x_{i+1}=(34a_i-59a_{i+1})/73`$. Admissibility in the form $`(\\Delta y)^2\\le\\kappa\\,\\Delta x\\,\\Delta y`$ becomes $`(73-34\\kappa)a_i^2\\le-59\\kappa\\,a_ia_{i+1}`$ for each $`i`$.\n- **The threshold.** Let $`0<\\kappa<73/34`$; for $`\\kappa<0`$ no $`\\varphi`$ is admissible, and for $`\\kappa=0`$ the inequality gives $`a_i=0`$. If some $`a_i\\ne0`$, then $`a_ia_{i+1}<0`$ for every nonzero $`a_i`$, and a zero increment forces its neighbour to vanish. So all three increments are nonzero and alternate in sign around a cycle of length three, which is impossible. Hence $`y`$ is constant and $`x=\\tfrac{17}{37}y`$. Since $`\\varphi(0)=0`$, a nonzero constant solution needs $`\\kappa\\ge37/17>73/34`$.\n- **Small slopes.** A quadratic storage function with an exact $`LDL^{\\mathsf T}`$ certificate bounds the $`\\ell_2`$ gain of $`G_1`$ by $`30`$, and the small-gain argument gives robust stability for $`\\kappa=1/60`$.\n\nOn the orbit the increments are $`a=(0,-8103,8103)`$, and the formula gives $`x_0-x_1=59\\cdot8103/73=6549`$, $`x_1-x_2=-93\\cdot8103/73=-10323`$ and $`x_2-x_0=34\\cdot8103/73=3774`$. At $`\\kappa=73/34`$ the coefficient $`73-34\\kappa`$ vanishes, and the pair of orbit points $`(2166,0)`$ and $`(5940,8103)`$ has slope exactly $`8103/3774=73/34`$.\n\n## Formal verification\n\nLean verifies all three parts of the theorem for every real $`\\kappa`$: the admissibility of $`\\varphi^*`$, the well-posedness of the loop for every function $`\\varphi`$, the periodic solution, the transient input with its response and unbounded energy, the failure of the bound, $`\\kappa_{\\rm abs}\\le73/34`$, and both directions of the threshold. It also verifies the increment formula, the robust stability for $`\\kappa=1/60`$ and the $`\\ell_2`$ gain bound $`30`$ through the exact storage certificate. A periodic solution is stated in Lean as a pair of functions on the integers modulo three; the companion-state computation of the note is a hand check, and Lean checks the output recursion directly. The note argues outside Lean that Kharitenko's uniform notion of robust stability implies the one used here. The facts from the literature in the lead (Proposition 1 of Seiler and Carrasco, the Nyquist value reported by Kharitenko and Scherer and Kharitenko's numerical tests) are cited, not formalized, and the order-two counterexamples of Heath, Carrasco and de la Sen are cited, not read; the application of Proposition 1 of Seiler and Carrasco to $`G_1`$ is argued in the note.\n\n[Main theorem: the orbit, the margin bound and the exact period-three threshold](lean/KalmanPeriodThree/Main.lean#L41 \"KalmanPeriodThree.main\") · [No periodic solution below 73/34](lean/KalmanPeriodThree/Threshold.lean#L149 \"KalmanPeriodThree.period_three_threshold\") · [The loop of the clipped ramp is not bounded](lean/KalmanPeriodThree/Orbit.lean#L174 \"KalmanPeriodThree.not_bounded_phiStar\") · [Robust stability at slope 1/60](lean/KalmanPeriodThree/SmallGain.lean#L142 \"KalmanPeriodThree.robustlyStable_small\")\n\n[Guide](GUIDE.pdf) · [Research note](kalman-discrete-period-three.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `KalmanPeriodThree`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 8035,
+  "readme_lines": 52,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A period-three orbit at the slope 73/34 for a discrete-time Lur'e system",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 25
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 36
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 44
+    }
+  ],
+  "sections": {
+    "A period-three orbit at the slope 73/34 for a discrete-time Lur'e system": {
+      "level": 1,
+      "line": 1,
+      "chars": 7958,
+      "text": "We settle the period-three case of the problem of a sharp low-dimensional discrete-time Lur'e counterexample to Kalman's conjecture for Kharitenko's second-order plant $`G_1(z)=(1.1z+0.6)/(z^2+1.8z+0.9)`$: a slope-restricted nonlinearity with a nonzero periodic solution of period three exists exactly when the slope bound $`\\kappa`$ is at least $`73/34`$, and for every such $`\\kappa`$ one of them, a clipped ramp, makes the loop unbounded, so the absolute-stability margin of $`G_1`$ is at most $`73/34`$. The problem comes from a list of 100 open problems drawn from the research literature, and the plant is [Example 2 of Kharitenko](https://arxiv.org/abs/2607.23599), whose numerical tests give robust stability up to $`2.1466`$; Kharitenko and Scherer report the Nyquist value $`2.17`$ for it. Counterexamples of order two are known since Heath, Carrasco and de la Sen (cited, not read; known after its abstract and Seiler and Carrasco), and, as the note argues, the number $`73/34`$ together with a destabilizing nonlinearity of period three for every $`\\kappa\\ge73/34`$ also follows from Proposition 1 of [Seiler and Carrasco](https://arxiv.org/abs/2009.02468) applied to $`G_1`$ at the frequency $`2\\pi/3`$.\n\n## Result\n\nSignals are indexed by $`t\\ge0`$. The plant acts by\n\n```math\nx_t+1.8\\,x_{t-1}+0.9\\,x_{t-2}=1.1\\,v_{t-1}+0.6\\,v_{t-2}\n```\n\nwith zero initial values. A nonlinearity $`\\varphi:\\mathbb R\\to\\mathbb R`$ is admissible for $`\\kappa`$ if $`\\varphi(0)=0`$ and $`0\\le(\\varphi(a)-\\varphi(b))/(a-b)\\le\\kappa`$ for $`a\\ne b`$. The loop is $`e_2=G_1e_1+u_2`$, $`e_1=u_1+\\varphi(e_2)`$, with positive feedback as in Kharitenko's paper. It is robustly stable for $`\\kappa`$ if for every admissible $`\\varphi`$ it has exactly one solution for every input and $`\\|P_Ne\\|\\le\\gamma\\|P_Nu\\|+\\beta`$ for all $`N`$, with constants depending on $`\\varphi`$; $`\\kappa_{\\rm abs}`$ is the supremum of the $`\\kappa>0`$ for which it is robustly stable. A periodic solution (of period dividing three) for $`\\varphi`$ is a pair of three-periodic sequences $`x,y`$, not both zero, with $`x_t+1.8x_{t-1}+0.9x_{t-2}=1.1y_{t-1}+0.6y_{t-2}`$ for all $`t`$, indices read modulo three, and $`y=\\varphi(x)`$; it is the autonomous loop started from a suitable initial state of $`G_1`$.\n\n**Theorem.** (1) For every $`\\kappa\\ge73/34`$ the nonlinearity\n\n```math\n\\varphi^*(x)=\\tfrac{73}{34}\\,\\min\\bigl(\\max(x-2166,0),\\,3774\\bigr)\n```\n\nis admissible for $`\\kappa`$, its loop has exactly one solution for every input, and it is not bounded: the loop has the periodic solution $`x=(2166,-4383,5940)`$, $`y=\\varphi^*(x)=(0,0,8103)`$, and the input $`u_1=(-2970,1674,0,0,\\dots)`$, $`u_2=0`$ has a nonzero response of period three from $`t=2`$ on, of unbounded energy. (2) If the loop is robustly stable for $`\\kappa`$, then $`\\kappa<73/34`$; hence $`\\kappa_{\\rm abs}\\le73/34`$. (3) For every real $`\\kappa`$, a periodic solution exists for some admissible $`\\varphi`$ if and only if $`\\kappa\\ge73/34`$.\n\nThe threshold in (3) is exact: below $`73/34`$ no admissible nonlinearity has a nonzero periodic solution of period dividing three, and from $`73/34`$ on the single function $`\\varphi^*`$ has one. The notion of robust stability used here lets the constants depend on $`\\varphi`$, so it is weaker than the one of Kharitenko, where the gain is uniform over the class; its failure is therefore the failure of Kharitenko's notion as well. In addition the loop is robustly stable for $`\\kappa=1/60`$, and the $`\\ell_2`$ gain of $`G_1`$ is at most $`30`$.\n\n## How the proof works\n\n- **Well-posedness.** $`G_1`$ is strictly proper: $`e_2`$ at time $`t`$ depends on $`e_1`$ up to time $`t-1`$, so the loop is solved forward in time, for every function $`\\varphi`$.\n- **The orbit.** The slopes of $`\\varphi^*`$ are $`0`$ and $`73/34`$, so it is admissible for every $`\\kappa\\ge73/34`$. It vanishes at $`2166`$ and $`-4383`$, and $`\\varphi^*(5940)=\\tfrac{73}{34}\\cdot3774=8103`$. The three periodic equations hold, for example $`5940+1.8\\cdot(-4383)+0.9\\cdot2166=0=1.1\\cdot0+0.6\\cdot0`$.\n- **Unboundedness.** The input $`(-2970,1674)`$ drives the zero state onto the orbit at $`t=2`$: the response is $`e_2=(0,-3267,5940,2166,-4383,\\dots)`$ and $`e_1=(-2970,1674,8103,0,0,\\dots)`$, periodic from $`t=2`$ on. The input has finite energy while the energy of $`e_1`$ over the first $`3k+2`$ samples is at least $`k\\cdot8103^2`$. No bound $`\\|P_Ne\\|\\le\\gamma\\|P_Nu\\|+\\beta`$ survives, which gives (2).\n- **Increments of a periodic solution.** Put $`a_i=y_i-y_{i+1}`$, so $`a_0+a_1+a_2=0`$. The periodic equation is linear and gives $`x_i-x_{i+1}=(34a_i-59a_{i+1})/73`$. Admissibility in the form $`(\\Delta y)^2\\le\\kappa\\,\\Delta x\\,\\Delta y`$ becomes $`(73-34\\kappa)a_i^2\\le-59\\kappa\\,a_ia_{i+1}`$ for each $`i`$.\n- **The threshold.** Let $`0<\\kappa<73/34`$; for $`\\kappa<0`$ no $`\\varphi`$ is admissible, and for $`\\kappa=0`$ the inequality gives $`a_i=0`$. If some $`a_i\\ne0`$, then $`a_ia_{i+1}<0`$ for every nonzero $`a_i`$, and a zero increment forces its neighbour to vanish. So all three increments are nonzero and alternate in sign around a cycle of length three, which is impossible. Hence $`y`$ is constant and $`x=\\tfrac{17}{37}y`$. Since $`\\varphi(0)=0`$, a nonzero constant solution needs $`\\kappa\\ge37/17>73/34`$.\n- **Small slopes.** A quadratic storage function with an exact $`LDL^{\\mathsf T}`$ certificate bounds the $`\\ell_2`$ gain of $`G_1`$ by $`30`$, and the small-gain argument gives robust stability for $`\\kappa=1/60`$.\n\nOn the orbit the increments are $`a=(0,-8103,8103)`$, and the formula gives $`x_0-x_1=59\\cdot8103/73=6549`$, $`x_1-x_2=-93\\cdot8103/73=-10323`$ and $`x_2-x_0=34\\cdot8103/73=3774`$. At $`\\kappa=73/34`$ the coefficient $`73-34\\kappa`$ vanishes, and the pair of orbit points $`(2166,0)`$ and $`(5940,8103)`$ has slope exactly $`8103/3774=73/34`$.\n\n## Formal verification\n\nLean verifies all three parts of the theorem for every real $`\\kappa`$: the admissibility of $`\\varphi^*`$, the well-posedness of the loop for every function $`\\varphi`$, the periodic solution, the transient input with its response and unbounded energy, the failure of the bound, $`\\kappa_{\\rm abs}\\le73/34`$, and both directions of the threshold. It also verifies the increment formula, the robust stability for $`\\kappa=1/60`$ and the $`\\ell_2`$ gain bound $`30`$ through the exact storage certificate. A periodic solution is stated in Lean as a pair of functions on the integers modulo three; the companion-state computation of the note is a hand check, and Lean checks the output recursion directly. The note argues outside Lean that Kharitenko's uniform notion of robust stability implies the one used here. The facts from the literature in the lead (Proposition 1 of Seiler and Carrasco, the Nyquist value reported by Kharitenko and Scherer and Kharitenko's numerical tests) are cited, not formalized, and the order-two counterexamples of Heath, Carrasco and de la Sen are cited, not read; the application of Proposition 1 of Seiler and Carrasco to $`G_1`$ is argued in the note.\n\n[Main theorem: the orbit, the margin bound and the exact period-three threshold](lean/KalmanPeriodThree/Main.lean#L41 \"KalmanPeriodThree.main\") · [No periodic solution below 73/34](lean/KalmanPeriodThree/Threshold.lean#L149 \"KalmanPeriodThree.period_three_threshold\") · [The loop of the clipped ramp is not bounded](lean/KalmanPeriodThree/Orbit.lean#L174 \"KalmanPeriodThree.not_bounded_phiStar\") · [Robust stability at slope 1/60](lean/KalmanPeriodThree/SmallGain.lean#L142 \"KalmanPeriodThree.robustlyStable_small\")\n\n[Guide](GUIDE.pdf) · [Research note](kalman-discrete-period-three.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `KalmanPeriodThree`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2303,
+      "text": "Signals are indexed by $`t\\ge0`$. The plant acts by\n\n```math\nx_t+1.8\\,x_{t-1}+0.9\\,x_{t-2}=1.1\\,v_{t-1}+0.6\\,v_{t-2}\n```\n\nwith zero initial values. A nonlinearity $`\\varphi:\\mathbb R\\to\\mathbb R`$ is admissible for $`\\kappa`$ if $`\\varphi(0)=0`$ and $`0\\le(\\varphi(a)-\\varphi(b))/(a-b)\\le\\kappa`$ for $`a\\ne b`$. The loop is $`e_2=G_1e_1+u_2`$, $`e_1=u_1+\\varphi(e_2)`$, with positive feedback as in Kharitenko's paper. It is robustly stable for $`\\kappa`$ if for every admissible $`\\varphi`$ it has exactly one solution for every input and $`\\|P_Ne\\|\\le\\gamma\\|P_Nu\\|+\\beta`$ for all $`N`$, with constants depending on $`\\varphi`$; $`\\kappa_{\\rm abs}`$ is the supremum of the $`\\kappa>0`$ for which it is robustly stable. A periodic solution (of period dividing three) for $`\\varphi`$ is a pair of three-periodic sequences $`x,y`$, not both zero, with $`x_t+1.8x_{t-1}+0.9x_{t-2}=1.1y_{t-1}+0.6y_{t-2}`$ for all $`t`$, indices read modulo three, and $`y=\\varphi(x)`$; it is the autonomous loop started from a suitable initial state of $`G_1`$.\n\n**Theorem.** (1) For every $`\\kappa\\ge73/34`$ the nonlinearity\n\n```math\n\\varphi^*(x)=\\tfrac{73}{34}\\,\\min\\bigl(\\max(x-2166,0),\\,3774\\bigr)\n```\n\nis admissible for $`\\kappa`$, its loop has exactly one solution for every input, and it is not bounded: the loop has the periodic solution $`x=(2166,-4383,5940)`$, $`y=\\varphi^*(x)=(0,0,8103)`$, and the input $`u_1=(-2970,1674,0,0,\\dots)`$, $`u_2=0`$ has a nonzero response of period three from $`t=2`$ on, of unbounded energy. (2) If the loop is robustly stable for $`\\kappa`$, then $`\\kappa<73/34`$; hence $`\\kappa_{\\rm abs}\\le73/34`$. (3) For every real $`\\kappa`$, a periodic solution exists for some admissible $`\\varphi`$ if and only if $`\\kappa\\ge73/34`$.\n\nThe threshold in (3) is exact: below $`73/34`$ no admissible nonlinearity has a nonzero periodic solution of period dividing three, and from $`73/34`$ on the single function $`\\varphi^*`$ has one. The notion of robust stability used here lets the constants depend on $`\\varphi`$, so it is weaker than the one of Kharitenko, where the gain is uniform over the class; its failure is therefore the failure of Kharitenko's notion as well. In addition the loop is robustly stable for $`\\kappa=1/60`$, and the $`\\ell_2`$ gain of $`G_1`$ is at most $`30`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 25,
+      "chars": 2298,
+      "text": "- **Well-posedness.** $`G_1`$ is strictly proper: $`e_2`$ at time $`t`$ depends on $`e_1`$ up to time $`t-1`$, so the loop is solved forward in time, for every function $`\\varphi`$.\n- **The orbit.** The slopes of $`\\varphi^*`$ are $`0`$ and $`73/34`$, so it is admissible for every $`\\kappa\\ge73/34`$. It vanishes at $`2166`$ and $`-4383`$, and $`\\varphi^*(5940)=\\tfrac{73}{34}\\cdot3774=8103`$. The three periodic equations hold, for example $`5940+1.8\\cdot(-4383)+0.9\\cdot2166=0=1.1\\cdot0+0.6\\cdot0`$.\n- **Unboundedness.** The input $`(-2970,1674)`$ drives the zero state onto the orbit at $`t=2`$: the response is $`e_2=(0,-3267,5940,2166,-4383,\\dots)`$ and $`e_1=(-2970,1674,8103,0,0,\\dots)`$, periodic from $`t=2`$ on. The input has finite energy while the energy of $`e_1`$ over the first $`3k+2`$ samples is at least $`k\\cdot8103^2`$. No bound $`\\|P_Ne\\|\\le\\gamma\\|P_Nu\\|+\\beta`$ survives, which gives (2).\n- **Increments of a periodic solution.** Put $`a_i=y_i-y_{i+1}`$, so $`a_0+a_1+a_2=0`$. The periodic equation is linear and gives $`x_i-x_{i+1}=(34a_i-59a_{i+1})/73`$. Admissibility in the form $`(\\Delta y)^2\\le\\kappa\\,\\Delta x\\,\\Delta y`$ becomes $`(73-34\\kappa)a_i^2\\le-59\\kappa\\,a_ia_{i+1}`$ for each $`i`$.\n- **The threshold.** Let $`0<\\kappa<73/34`$; for $`\\kappa<0`$ no $`\\varphi`$ is admissible, and for $`\\kappa=0`$ the inequality gives $`a_i=0`$. If some $`a_i\\ne0`$, then $`a_ia_{i+1}<0`$ for every nonzero $`a_i`$, and a zero increment forces its neighbour to vanish. So all three increments are nonzero and alternate in sign around a cycle of length three, which is impossible. Hence $`y`$ is constant and $`x=\\tfrac{17}{37}y`$. Since $`\\varphi(0)=0`$, a nonzero constant solution needs $`\\kappa\\ge37/17>73/34`$.\n- **Small slopes.** A quadratic storage function with an exact $`LDL^{\\mathsf T}`$ certificate bounds the $`\\ell_2`$ gain of $`G_1`$ by $`30`$, and the small-gain argument gives robust stability for $`\\kappa=1/60`$.\n\nOn the orbit the increments are $`a=(0,-8103,8103)`$, and the formula gives $`x_0-x_1=59\\cdot8103/73=6549`$, $`x_1-x_2=-93\\cdot8103/73=-10323`$ and $`x_2-x_0=34\\cdot8103/73=3774`$. At $`\\kappa=73/34`$ the coefficient $`73-34\\kappa`$ vanishes, and the pair of orbit points $`(2166,0)`$ and $`(5940,8103)`$ has slope exactly $`8103/3774=73/34`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 36,
+      "chars": 1838,
+      "text": "Lean verifies all three parts of the theorem for every real $`\\kappa`$: the admissibility of $`\\varphi^*`$, the well-posedness of the loop for every function $`\\varphi`$, the periodic solution, the transient input with its response and unbounded energy, the failure of the bound, $`\\kappa_{\\rm abs}\\le73/34`$, and both directions of the threshold. It also verifies the increment formula, the robust stability for $`\\kappa=1/60`$ and the $`\\ell_2`$ gain bound $`30`$ through the exact storage certificate. A periodic solution is stated in Lean as a pair of functions on the integers modulo three; the companion-state computation of the note is a hand check, and Lean checks the output recursion directly. The note argues outside Lean that Kharitenko's uniform notion of robust stability implies the one used here. The facts from the literature in the lead (Proposition 1 of Seiler and Carrasco, the Nyquist value reported by Kharitenko and Scherer and Kharitenko's numerical tests) are cited, not formalized, and the order-two counterexamples of Heath, Carrasco and de la Sen are cited, not read; the application of Proposition 1 of Seiler and Carrasco to $`G_1`$ is argued in the note.\n\n[Main theorem: the orbit, the margin bound and the exact period-three threshold](lean/KalmanPeriodThree/Main.lean#L41 \"KalmanPeriodThree.main\") · [No periodic solution below 73/34](lean/KalmanPeriodThree/Threshold.lean#L149 \"KalmanPeriodThree.period_three_threshold\") · [The loop of the clipped ramp is not bounded](lean/KalmanPeriodThree/Orbit.lean#L174 \"KalmanPeriodThree.not_bounded_phiStar\") · [Robust stability at slope 1/60](lean/KalmanPeriodThree/SmallGain.lean#L142 \"KalmanPeriodThree.robustlyStable_small\")\n\n[Guide](GUIDE.pdf) · [Research note](kalman-discrete-period-three.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 44,
+      "chars": 226,
+      "text": "The default Lake target is `KalmanPeriodThree`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Example 2 of Kharitenko",
+      "target": "https://arxiv.org/abs/2607.23599",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Seiler and Carrasco",
+      "target": "https://arxiv.org/abs/2009.02468",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Main theorem: the orbit, the margin bound and the exact period-three threshold",
+      "target": "lean/KalmanPeriodThree/Main.lean#L41",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "No periodic solution below 73/34",
+      "target": "lean/KalmanPeriodThree/Threshold.lean#L149",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "The loop of the clipped ramp is not bounded",
+      "target": "lean/KalmanPeriodThree/Orbit.lean#L174",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Robust stability at slope 1/60",
+      "target": "lean/KalmanPeriodThree/SmallGain.lean#L142",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Research note",
+      "target": "kalman-discrete-period-three.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 42
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 42
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Main theorem: the orbit, the margin bound and the exact period-three threshold",
+      "path": "lean/KalmanPeriodThree/Main.lean",
+      "repo_path": "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Main.lean",
+      "line": 41,
+      "symbol": "KalmanPeriodThree.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "No periodic solution below 73/34",
+      "path": "lean/KalmanPeriodThree/Threshold.lean",
+      "repo_path": "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Threshold.lean",
+      "line": 149,
+      "symbol": "KalmanPeriodThree.period_three_threshold",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The loop of the clipped ramp is not bounded",
+      "path": "lean/KalmanPeriodThree/Orbit.lean",
+      "repo_path": "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Orbit.lean",
+      "line": 174,
+      "symbol": "KalmanPeriodThree.not_bounded_phiStar",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Robust stability at slope 1/60",
+      "path": "lean/KalmanPeriodThree/SmallGain.lean",
+      "repo_path": "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/SmallGain.lean",
+      "line": 142,
+      "symbol": "KalmanPeriodThree.robustlyStable_small",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2009.02468",
+        "base": "2009.02468",
+        "version": null,
+        "line": 3
+      },
+      {
+        "value": "2607.23599",
+        "base": "2607.23599",
+        "version": null,
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2009.02468",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2607.23599",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Heath, Carrasco",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2009.02468"
+    },
+    {
+      "text": "Kharitenko and Scherer",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2607.23599"
+    },
+    {
+      "text": "Seiler and Carrasco",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2009.02468"
+    },
+    {
+      "text": "Example 2 of Kharitenko",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2607.23599"
+    },
+    {
+      "text": "Proposition 1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2009.02468"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the period-three case of the problem of a sharp low-dimensional discrete-time Lur'e counterexample to Kalman's conjecture for Kharitenko's second-order plant $`G_1(z)=(1.1z+0.6)/(z^2+1.8z+0.9)`$: a slope-restricted nonlinearity with a nonzero periodic solution of period three exists exactly when the slope bound $`\\kappa`$ is at least $`73/34`$, and for every such $`\\kappa`$ one of them, a clipped ramp, makes the loop unbounded, so the absolute-stability margin of $`G_1`$ is at most $`73/34`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "counterexample",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "Counterexamples of order two are known since Heath, Carrasco and de la Sen (cited, not read; known after its abstract and Seiler and Carrasco), and, as the note argues, the number $`73/34`$ together with a destabilizing nonlinearity of period three for every $`\\kappa\\ge73/34`$ also follows from Proposition 1 of [Seiler and Carrasco](https://arxiv.org/abs/2009.02468) applied to $`G_1`$ at the frequency $`2\\pi/3`$.",
+      "line": 3,
+      "triggers": [
+        "counterexample",
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "The input has finite energy while the energy of $`e_1`$ over the first $`3k+2`$ samples is at least $`k\\cdot8103^2`$.",
+      "line": 29,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The note argues outside Lean that Kharitenko's uniform notion of robust stability implies the one used here.",
+      "line": 38,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "The facts from the literature in the lead (Proposition 1 of Seiler and Carrasco, the Nyquist value reported by Kharitenko and Scherer and Kharitenko's numerical tests) are cited, not formalized, and the order-two counterexamples of Heath, Carrasco and de la Sen are cited, not read; the application of Proposition 1 of Seiler and Carrasco to $`G_1`$ is argued in the note.",
+      "line": 38,
+      "triggers": [
+        "counterexample",
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The note argues outside Lean that Kharitenko's uniform notion of robust stability implies the one used here.",
+      "line": 38
+    },
+    {
+      "sentence": "The facts from the literature in the lead (Proposition 1 of Seiler and Carrasco, the Nyquist value reported by Kharitenko and Scherer and Kharitenko's numerical tests) are cited, not formalized, and the order-two counterexamples of Heath, Carrasco and de la Sen are cited, not read; the application of Proposition 1 of Seiler and Carrasco to $`G_1`$ is argued in the note.",
+      "line": 38
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/kalman-discrete-period-three/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/kalman-discrete-period-three/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/kalman-discrete-period-three/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/kalman-discrete-period-three/lean/lakefile.toml",
+        "format": "toml",
+        "package": "KalmanPeriodThree",
+        "default_targets": [
+          "KalmanPeriodThree"
+        ],
+        "lean_libs": [
+          "KalmanPeriodThree"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "KalmanPeriodThree"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 8,
+    "lean_lines": 804,
+    "lean_bytes": 35003,
+    "statement_files": 6,
+    "statement_file_paths": [
+      "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Main.lean",
+      "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Orbit.lean",
+      "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Sanity.lean",
+      "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/SmallGain.lean",
+      "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Threshold.lean",
+      "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/WellPosed.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7900,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/2607.23599",
+      "https://arxiv.org/abs/2009.02468"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "KalmanPeriodThree.main",
+        "description": "Main theorem: the orbit, the margin bound and the exact period-three threshold",
+        "path": "lean/KalmanPeriodThree/Main.lean#L41",
+        "repo_path": "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Main.lean",
+        "line": 41,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "KalmanPeriodThree.period_three_threshold",
+        "description": "No periodic solution below 73/34",
+        "path": "lean/KalmanPeriodThree/Threshold.lean#L149",
+        "repo_path": "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Threshold.lean",
+        "line": 149,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "KalmanPeriodThree.not_bounded_phiStar",
+        "description": "The loop of the clipped ramp is not bounded",
+        "path": "lean/KalmanPeriodThree/Orbit.lean#L174",
+        "repo_path": "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Orbit.lean",
+        "line": 174,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "KalmanPeriodThree.robustlyStable_small",
+        "description": "Robust stability at slope 1/60",
+        "path": "lean/KalmanPeriodThree/SmallGain.lean#L142",
+        "repo_path": "problems/kalman-discrete-period-three/lean/KalmanPeriodThree/SmallGain.lean",
+        "line": 142,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/kalman-discrete-period-three/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Does robust stability hold for every $`\\kappa<73/34`$ with a gain uniform over the class of nonlinearities?"
+    ],
+    "open_sources": [
+      "problems/kalman-discrete-period-three/kalman-discrete-period-three.pdf#page=2"
+    ],
+    "question_source": "problems/kalman-discrete-period-three/README.md",
+    "idea_source": "problems/kalman-discrete-period-three/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Kharitenko",
+        "label": "Second-order plant · Example 2",
+        "url": "https://arxiv.org/abs/2607.23599"
+      },
+      {
+        "author": "C. W. Scherer",
+        "label": "Nyquist value for G₁",
+        "url": "https://arxiv.org/abs/2210.14992"
+      },
+      {
+        "author": "J. Carrasco",
+        "label": "Periodic solutions · Proposition 1",
+        "url": "https://arxiv.org/abs/2009.02468"
+      },
+      {
+        "author": "P. Seiler",
+        "label": "Periodic solutions · Proposition 1",
+        "url": "https://arxiv.org/abs/2009.02468"
+      }
+    ],
+    "edges": [
+      {
+        "a": "g1-stability-and-zames-falb",
+        "b": "kalman-discrete-period-three",
+        "other": "g1-stability-and-zames-falb",
+        "reason": "Slope bounds for Kharitenko’s discrete-time plant G₁",
+        "url": "https://arxiv.org/abs/2607.23599"
+      },
+      {
+        "a": "g1-absolute-stability-interval",
+        "b": "kalman-discrete-period-three",
+        "other": "g1-absolute-stability-interval",
+        "reason": "The period-three orbit gives the upper bound on G₁’s stability interval",
+        "url": "https://arxiv.org/abs/2607.23599"
+      },
+      {
+        "a": "kalman-discrete-period-three",
+        "b": "zames-falb-discrete-no-multiplier",
+        "other": "zames-falb-discrete-no-multiplier",
+        "reason": "Slope bounds for Kharitenko’s discrete-time plant G₁",
+        "url": "https://arxiv.org/abs/2607.23599"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

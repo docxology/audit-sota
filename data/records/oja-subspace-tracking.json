@@ -1,0 +1,361 @@
+{
+  "id": "oja-subspace-tracking",
+  "title": "Tracking a moving dominant subspace by Oja’s flow",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "With explicit gap, frame-motion and initialization bounds, Oja’s flow tracks the dominant subspace uniformly in time with a varying eigenframe Gram matrix. A persistent graph coordinate gives a decaying transient and an explicit $`O(\\varepsilon)`$ upper bound on the limiting superior of the largest principal-angle sine for fixed frame data.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/oja-subspace-tracking/",
+  "paths": {
+    "readme": "problems/oja-subspace-tracking/README.md",
+    "research_pdf": "problems/oja-subspace-tracking/oja-subspace-tracking.pdf",
+    "guide_pdf": "problems/oja-subspace-tracking/GUIDE.pdf",
+    "lean_dir": "problems/oja-subspace-tracking/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/oja-subspace-tracking/README.md",
+      "exists": true,
+      "bytes": 3562,
+      "sha256": "41713b73a83b6bc72f312e9cf744f585411143fab01677beb1c8a1f1015215eb",
+      "git_blob_sha": "35f44aaa3ceae5f5be69b3681ac0917ee9db8c11"
+    },
+    "research_pdf": {
+      "path": "problems/oja-subspace-tracking/oja-subspace-tracking.pdf",
+      "exists": true,
+      "bytes": 262662,
+      "sha256": "66528e6e43b26eb19dcd2bf0422bf64aaa6db244ff5b675c46d828ad2c39b475",
+      "git_blob_sha": "0f6ef7c56c5afa816e5fae2ad06f421f92d16f0b"
+    },
+    "guide_pdf": {
+      "path": "problems/oja-subspace-tracking/GUIDE.pdf",
+      "exists": true,
+      "bytes": 123323,
+      "sha256": "59da4385c27fbb1eac4f9dc53ee724ced60024696835c9ff8f66d34d1391f421",
+      "git_blob_sha": "f09791cd110cb40cf7570f464885c8202f3772f9"
+    },
+    "lean_dir": {
+      "path": "problems/oja-subspace-tracking/lean",
+      "exists": true,
+      "entries": 39
+    }
+  },
+  "readme_text": "# Tracking a moving dominant subspace by Oja’s flow\n\nK. Ohki’s frame-tracking theorem assumes a constant eigenframe Gram matrix (arXiv:2607.29034v1, §3). This note treats tracking of the leading $`r`$-dimensional subspace when the Gram matrix can vary. [Source paper](https://arxiv.org/abs/2607.29034v1)\n\nSuppose a continuous complex matrix has an invertible $`C^1`$ eigenframe $`\\Psi`$ with uniformly bounded frame, inverse and derivative, and a uniform real-part spectral gap $`g\\gt 0`$. In leading/trailing block coordinates for $`K=\\Psi^{-1}\\Psi'`$, let $`b`$ bound $`\\lVert K_{21}\\rVert_F`$ and $`k`$ bound the other three block norms. Choose a graph radius $`R\\gt 0`$ and a flow parameter $`\\varepsilon\\gt 0`$ with $`\\mu=g/\\varepsilon-k(2+R)\\gt 0`$ and $`b\\lt \\mu R`$.\n\nIf the initial orthonormal frame spans a graph with $`\\lVert Z_0\\rVert_F\\le R`$ in these coordinates, the trajectory stays a graph on the whole half-line. For $`s=t-t_0`$ it satisfies\n\n```math\n\\lVert Z(t)\\rVert_F\\le e^{-\\mu s}\\lVert Z_0\\rVert_F+\n\\frac b\\mu(1-e^{-\\mu s}).\n```\n\nMultiplying this bound by the uniform condition number of $`\\Psi`$ bounds the sine of the largest angle to the leading subspace. Lean verifies global existence and the tracking estimate. The note supplies the uniqueness argument.\n\n## Why the graph chart persists\n\nThe Oja equation is $`\\varepsilon U'=(I-UU^*)AU`$. An invertible right factor turns its solution into a linear evolution with the same column space. Conjugate that linear evolution by $`\\Psi(t)`$ and split it into leading and trailing blocks. The top and bottom diagonal blocks contain $`\\Lambda_+/\\varepsilon`$ and $`\\Lambda_-/\\varepsilon`$, while the moving frame contributes $`-K`$. Where the top block is invertible, the bottom block times its inverse is the graph coordinate $`Z`$.\n\nInstead of assuming that this inverse stays available, solve the graph Riccati equation from $`Z_0`$. The diagonal part of the derivative of $`\\lVert Z\\rVert_F^2`$ contributes at most $`-2(g/\\varepsilon)\\lVert Z\\rVert_F^2`$. The remaining terms have norm at most $`b+2k\\lVert Z\\rVert_F+k\\lVert Z\\rVert_F^2`$. On the sphere $`\\lVert Z\\rVert_F=R`$, the derivative is at most $`2R(b-\\mu R)\\lt 0`$. This excludes a first exit and allows continuation on the full half-line.\n\nInside the ball a scalar comparison gives the displayed exponential bound. Applying it first to $`\\sqrt{\\lVert Z\\rVert_F^2+\\delta^2}`$ and then sending $`\\delta`$ to zero handles exact alignment as well. Finally, reconstruct the leading linear block and solve its inverse equation. Uniqueness of the resulting linear evolution identifies the reconstructed graph with the original moving subspace.\n\n## Formal scope\n\nThe code checks the global trajectory, chart reconstruction, invariant radius and physical principal-angle estimate. With exact initial alignment the angle sine is at most $`\\kappa b/\\mu`$, of order $`\\varepsilon`$ for fixed frame bounds and gap, where $`\\kappa=\\sup_t\\|\\Psi(t)\\|_{\\rm op}\\|\\Psi(t)^{-1}\\|_{\\rm op}`$. The conclusion controls the column space, allowing rotations of the frame within that space. The note explains uniqueness for the Oja initial-value problem and illustrates the role of eigenframe conditioning with nonnormal examples.\n\n[Uniform tracking theorem in Lean](lean/OjaSubspaceTracking/UniformTracking.lean#L106)\n\n[Guide](GUIDE.pdf) · [Research note](oja-subspace-tracking.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3554,
+  "readme_lines": 37,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Tracking a moving dominant subspace by Oja’s flow",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Why the graph chart persists",
+      "line": 16
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 24
+    }
+  ],
+  "sections": {
+    "Tracking a moving dominant subspace by Oja’s flow": {
+      "level": 1,
+      "line": 1,
+      "chars": 3500,
+      "text": "K. Ohki’s frame-tracking theorem assumes a constant eigenframe Gram matrix (arXiv:2607.29034v1, §3). This note treats tracking of the leading $`r`$-dimensional subspace when the Gram matrix can vary. [Source paper](https://arxiv.org/abs/2607.29034v1)\n\nSuppose a continuous complex matrix has an invertible $`C^1`$ eigenframe $`\\Psi`$ with uniformly bounded frame, inverse and derivative, and a uniform real-part spectral gap $`g\\gt 0`$. In leading/trailing block coordinates for $`K=\\Psi^{-1}\\Psi'`$, let $`b`$ bound $`\\lVert K_{21}\\rVert_F`$ and $`k`$ bound the other three block norms. Choose a graph radius $`R\\gt 0`$ and a flow parameter $`\\varepsilon\\gt 0`$ with $`\\mu=g/\\varepsilon-k(2+R)\\gt 0`$ and $`b\\lt \\mu R`$.\n\nIf the initial orthonormal frame spans a graph with $`\\lVert Z_0\\rVert_F\\le R`$ in these coordinates, the trajectory stays a graph on the whole half-line. For $`s=t-t_0`$ it satisfies\n\n```math\n\\lVert Z(t)\\rVert_F\\le e^{-\\mu s}\\lVert Z_0\\rVert_F+\n\\frac b\\mu(1-e^{-\\mu s}).\n```\n\nMultiplying this bound by the uniform condition number of $`\\Psi`$ bounds the sine of the largest angle to the leading subspace. Lean verifies global existence and the tracking estimate. The note supplies the uniqueness argument.\n\n## Why the graph chart persists\n\nThe Oja equation is $`\\varepsilon U'=(I-UU^*)AU`$. An invertible right factor turns its solution into a linear evolution with the same column space. Conjugate that linear evolution by $`\\Psi(t)`$ and split it into leading and trailing blocks. The top and bottom diagonal blocks contain $`\\Lambda_+/\\varepsilon`$ and $`\\Lambda_-/\\varepsilon`$, while the moving frame contributes $`-K`$. Where the top block is invertible, the bottom block times its inverse is the graph coordinate $`Z`$.\n\nInstead of assuming that this inverse stays available, solve the graph Riccati equation from $`Z_0`$. The diagonal part of the derivative of $`\\lVert Z\\rVert_F^2`$ contributes at most $`-2(g/\\varepsilon)\\lVert Z\\rVert_F^2`$. The remaining terms have norm at most $`b+2k\\lVert Z\\rVert_F+k\\lVert Z\\rVert_F^2`$. On the sphere $`\\lVert Z\\rVert_F=R`$, the derivative is at most $`2R(b-\\mu R)\\lt 0`$. This excludes a first exit and allows continuation on the full half-line.\n\nInside the ball a scalar comparison gives the displayed exponential bound. Applying it first to $`\\sqrt{\\lVert Z\\rVert_F^2+\\delta^2}`$ and then sending $`\\delta`$ to zero handles exact alignment as well. Finally, reconstruct the leading linear block and solve its inverse equation. Uniqueness of the resulting linear evolution identifies the reconstructed graph with the original moving subspace.\n\n## Formal scope\n\nThe code checks the global trajectory, chart reconstruction, invariant radius and physical principal-angle estimate. With exact initial alignment the angle sine is at most $`\\kappa b/\\mu`$, of order $`\\varepsilon`$ for fixed frame bounds and gap, where $`\\kappa=\\sup_t\\|\\Psi(t)\\|_{\\rm op}\\|\\Psi(t)^{-1}\\|_{\\rm op}`$. The conclusion controls the column space, allowing rotations of the frame within that space. The note explains uniqueness for the Oja initial-value problem and illustrates the role of eigenframe conditioning with nonnormal examples.\n\n[Uniform tracking theorem in Lean](lean/OjaSubspaceTracking/UniformTracking.lean#L106)\n\n[Guide](GUIDE.pdf) · [Research note](oja-subspace-tracking.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Why the graph chart persists": {
+      "level": 2,
+      "line": 16,
+      "chars": 1354,
+      "text": "The Oja equation is $`\\varepsilon U'=(I-UU^*)AU`$. An invertible right factor turns its solution into a linear evolution with the same column space. Conjugate that linear evolution by $`\\Psi(t)`$ and split it into leading and trailing blocks. The top and bottom diagonal blocks contain $`\\Lambda_+/\\varepsilon`$ and $`\\Lambda_-/\\varepsilon`$, while the moving frame contributes $`-K`$. Where the top block is invertible, the bottom block times its inverse is the graph coordinate $`Z`$.\n\nInstead of assuming that this inverse stays available, solve the graph Riccati equation from $`Z_0`$. The diagonal part of the derivative of $`\\lVert Z\\rVert_F^2`$ contributes at most $`-2(g/\\varepsilon)\\lVert Z\\rVert_F^2`$. The remaining terms have norm at most $`b+2k\\lVert Z\\rVert_F+k\\lVert Z\\rVert_F^2`$. On the sphere $`\\lVert Z\\rVert_F=R`$, the derivative is at most $`2R(b-\\mu R)\\lt 0`$. This excludes a first exit and allows continuation on the full half-line.\n\nInside the ball a scalar comparison gives the displayed exponential bound. Applying it first to $`\\sqrt{\\lVert Z\\rVert_F^2+\\delta^2}`$ and then sending $`\\delta`$ to zero handles exact alignment as well. Finally, reconstruct the leading linear block and solve its inverse equation. Uniqueness of the resulting linear evolution identifies the reconstructed graph with the original moving subspace."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 24,
+      "chars": 863,
+      "text": "The code checks the global trajectory, chart reconstruction, invariant radius and physical principal-angle estimate. With exact initial alignment the angle sine is at most $`\\kappa b/\\mu`$, of order $`\\varepsilon`$ for fixed frame bounds and gap, where $`\\kappa=\\sup_t\\|\\Psi(t)\\|_{\\rm op}\\|\\Psi(t)^{-1}\\|_{\\rm op}`$. The conclusion controls the column space, allowing rotations of the frame within that space. The note explains uniqueness for the Oja initial-value problem and illustrates the role of eigenframe conditioning with nonnormal examples.\n\n[Uniform tracking theorem in Lean](lean/OjaSubspaceTracking/UniformTracking.lean#L106)\n\n[Guide](GUIDE.pdf) · [Research note](oja-subspace-tracking.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://arxiv.org/abs/2607.29034v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Uniform tracking theorem in Lean",
+      "target": "lean/OjaSubspaceTracking/UniformTracking.lean#L106",
+      "kind": "declaration",
+      "line": 28
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 30
+    },
+    {
+      "text": "Research note",
+      "target": "oja-subspace-tracking.pdf",
+      "kind": "pdf",
+      "line": 30
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 30
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 30
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Uniform tracking theorem in Lean",
+      "path": "lean/OjaSubspaceTracking/UniformTracking.lean",
+      "repo_path": "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/UniformTracking.lean",
+      "line": 106,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2607.29034v1",
+        "base": "2607.29034",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2607.29034v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "K. Ohki",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2607.29034v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "This excludes a first exit and allows continuation on the full half-line.",
+      "line": 20,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Applying it first to $`\\sqrt{\\lVert Z\\rVert_F^2+\\delta^2}`$ and then sending $`\\delta`$ to zero handles exact alignment as well.",
+      "line": 22,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/oja-subspace-tracking/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/oja-subspace-tracking/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/oja-subspace-tracking/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/oja-subspace-tracking/lean/lakefile.toml",
+        "format": "toml",
+        "package": "OjaTrackingAndFiltering",
+        "default_targets": [
+          "OjaSubspaceTracking"
+        ],
+        "lean_libs": [
+          "OjaSubspaceTracking"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "OjaSubspaceTracking"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 35,
+    "lean_lines": 4244,
+    "lean_bytes": 209820,
+    "statement_files": 33,
+    "statement_file_paths": [
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/AlignedCompression.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/AngleTransport.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/ChartAssembly.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/Continuation.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/Coordinates.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/Energy.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/ExactAlignment.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/Examples.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/FiniteFlow.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/FrameCoefficients.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/FramePullback.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/FundSol.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/Geometry.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/GlobalFlow.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/GraphSine.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/LinearPair.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/MatrixField.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/MatrixFlows.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/OscillatoryShear.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/Persistence.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/PhysicalRadii.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/PlaneAngle.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/PlaneProjection.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/PrincipalFrames.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/PulledBackChart.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/RadialClip.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/ScalarAngle.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/ShearFailure.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/ShearFlow.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/Tracking.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/TransientSine.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/TransientSpectrum.lean",
+      "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/UniformTracking.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3569,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2607.29034v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "OjaSubspaceTracking.uniform_tracking_of_moving_dominant_subspace",
+        "description": "Uniform tracking theorem",
+        "path": "lean/OjaSubspaceTracking/UniformTracking.lean#L106",
+        "repo_path": "problems/oja-subspace-tracking/lean/OjaSubspaceTracking/UniformTracking.lean",
+        "line": 106,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/oja-subspace-tracking/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/oja-subspace-tracking/README.md",
+    "idea_source": "problems/oja-subspace-tracking/README.md#why-the-graph-chart-persists",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "low-rank-kalman-bucy",
+        "b": "oja-subspace-tracking",
+        "other": "low-rank-kalman-bucy",
+        "reason": "Tracking a dominant subspace with Oja’s flow in Ohki’s model",
+        "url": "https://arxiv.org/abs/2607.29034"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

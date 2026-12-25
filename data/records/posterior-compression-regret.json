@@ -1,0 +1,304 @@
+{
+  "id": "posterior-compression-regret",
+  "title": "The regret cost of Lipschitz posterior responses",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "In Tang and coauthors’ signaling game, posterior-only responses can approach zero regret. A finite Lipschitz bound $`L`$ forces positive worst unilateral regret against full-history deviations, and the infimum is asymptotic to $`3c(1/3-c)/L`$ as $`L`$ grows, for $`0\\lt c\\lt 1/3`$.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/posterior-compression-regret/",
+  "paths": {
+    "readme": "problems/posterior-compression-regret/README.md",
+    "research_pdf": "problems/posterior-compression-regret/posterior-compression-regret.pdf",
+    "guide_pdf": "problems/posterior-compression-regret/GUIDE.pdf",
+    "lean_dir": "problems/posterior-compression-regret/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/posterior-compression-regret/README.md",
+      "exists": true,
+      "bytes": 3482,
+      "sha256": "a65f102a5a36a138a649d77417353e5ceae87d229db9c69eeac10ecf5fd7c978",
+      "git_blob_sha": "f89fcd928bc164235f55d93eb13e3b1ad30c6c31"
+    },
+    "research_pdf": {
+      "path": "problems/posterior-compression-regret/posterior-compression-regret.pdf",
+      "exists": true,
+      "bytes": 226800,
+      "sha256": "8b07d34afaaa0450a9936497c4a10ef5cdbc44f5f596f6911fd6d72e09d79a40",
+      "git_blob_sha": "9de1fec21252cd3ae79c39c23458d51cc09d8fd3"
+    },
+    "guide_pdf": {
+      "path": "problems/posterior-compression-regret/GUIDE.pdf",
+      "exists": true,
+      "bytes": 108396,
+      "sha256": "67cc8c9938fd9e0e50a85e72d4277619534f05096df2a43c31995147ff826525",
+      "git_blob_sha": "43e3fd32f91b4b2c9853f6404205809d6cfe153e"
+    },
+    "lean_dir": {
+      "path": "problems/posterior-compression-regret/lean",
+      "exists": true,
+      "entries": 5
+    }
+  },
+  "readme_text": "# The regret cost of Lipschitz posterior responses\n\nTang, Subramanian and Teneketzis give a two-stage zero-sum signaling game whose unique equilibrium requires different reactions to two signals inducing the same posterior (*Information Compression in Dynamic Games*, Example 8). This note quantifies the cost of requiring the receiver’s mixed action to depend only on that posterior. [Source paper](https://doi.org/10.1007/s13235-025-00663-1)\n\nFor a signaling reward $`0\\lt c\\lt 1/3`$, let $`\\rho_c(L)`$ be the infimum, over profiles admitting an $`L`$-Lipschitz posterior response, of the maximum of the two players’ unilateral regrets, where each player may deviate using the full history. With unrestricted posterior responses the infimum is zero and is approached by profiles converging to the equilibrium. For every finite $`L\\ge0`$ the constrained infimum is positive, and its sharp asymptotic coefficient is\n\n```math\n\\lim_{L\\to\\infty}L\\rho_c(L)=3c(1/3-c).\n```\n\nThe proof gives lower bounds for every admissible profile and constructs a response attaining regret $`3c(1/3-c)/(L-6c)`$ for $`L\\gt 12c`$.\n\n## Proof of the upper and lower bounds\n\nLet $`a,b`$ be the two sender probabilities and $`r,s`$ the receiver’s action probabilities after the two signals. The unique equilibrium has $`(a,b)=(1/3,2/3)`$ and $`(r,s)=(1/3-c,1/3+c)`$. Both signals induce the same posterior $`1/3`$, yet their actions are separated by $`2c`$. A posterior response assigns a single value to that common input, which excludes the equilibrium from the restricted class.\n\nTo approximate it, keep the receiver’s two equilibrium actions and move the sender to $`(1/3+t,2/3+t/2)`$ with $`0\\lt t\\lt 2/3`$. Bayes’ rule gives posteriors $`1/3`$ and $`1/3+t/(2+3t)`$. A straight line between the required actions, clamped outside the interval, has the least possible slope magnitude $`4c/t+6c`$. The sender has zero regret and the receiver’s regret is $`3(1/3-c)t/4`$. Solving the slope constraint for $`t`$ gives the explicit upper bound quoted above.\n\nFor the reverse estimate, maximizing unilateral deviations on the full strategy squares yields linear bounds on each player’s distance from the unique saddle in terms of the maximum regret. Small regret forces the two responses close to their separated equilibrium values and the Bayes posteriors close together. An $`L`$-Lipschitz map can bridge that output gap only if $`L`$ times the posterior separation is large enough. Applying this estimate on the scale of the constructed upper bound gives the same limiting coefficient from below. For any finite $`L`$, writing $`\\delta=1/3-c`$, the explicit lower estimate is\n\n```math\n\\rho_c(L)\\ge \\min\\left\\{\\frac{\\delta}{16},\\frac{2c}{12+16L/(9\\delta)}\\right\\}.\n```\n\n## Formal scope\n\nLean derives the payoff and Bayes posteriors, computes the exact best deviations, and identifies the infimum with actual achievable profile regrets before taking its limit. Posterior constraints apply on signals of positive probability. The result gives an ex ante unilateral-regret law for this game. Existence questions for information compression in general dynamic games have a wider scope.\n\n[Sharp limit for the least regret in Lean](lean/PosteriorRegret.lean#L870)\n\n[Guide](GUIDE.pdf) · [Research note](posterior-compression-regret.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3465,
+  "readme_lines": 38,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The regret cost of Lipschitz posterior responses",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Proof of the upper and lower bounds",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 25
+    }
+  ],
+  "sections": {
+    "The regret cost of Lipschitz posterior responses": {
+      "level": 1,
+      "line": 1,
+      "chars": 3412,
+      "text": "Tang, Subramanian and Teneketzis give a two-stage zero-sum signaling game whose unique equilibrium requires different reactions to two signals inducing the same posterior (*Information Compression in Dynamic Games*, Example 8). This note quantifies the cost of requiring the receiver’s mixed action to depend only on that posterior. [Source paper](https://doi.org/10.1007/s13235-025-00663-1)\n\nFor a signaling reward $`0\\lt c\\lt 1/3`$, let $`\\rho_c(L)`$ be the infimum, over profiles admitting an $`L`$-Lipschitz posterior response, of the maximum of the two players’ unilateral regrets, where each player may deviate using the full history. With unrestricted posterior responses the infimum is zero and is approached by profiles converging to the equilibrium. For every finite $`L\\ge0`$ the constrained infimum is positive, and its sharp asymptotic coefficient is\n\n```math\n\\lim_{L\\to\\infty}L\\rho_c(L)=3c(1/3-c).\n```\n\nThe proof gives lower bounds for every admissible profile and constructs a response attaining regret $`3c(1/3-c)/(L-6c)`$ for $`L\\gt 12c`$.\n\n## Proof of the upper and lower bounds\n\nLet $`a,b`$ be the two sender probabilities and $`r,s`$ the receiver’s action probabilities after the two signals. The unique equilibrium has $`(a,b)=(1/3,2/3)`$ and $`(r,s)=(1/3-c,1/3+c)`$. Both signals induce the same posterior $`1/3`$, yet their actions are separated by $`2c`$. A posterior response assigns a single value to that common input, which excludes the equilibrium from the restricted class.\n\nTo approximate it, keep the receiver’s two equilibrium actions and move the sender to $`(1/3+t,2/3+t/2)`$ with $`0\\lt t\\lt 2/3`$. Bayes’ rule gives posteriors $`1/3`$ and $`1/3+t/(2+3t)`$. A straight line between the required actions, clamped outside the interval, has the least possible slope magnitude $`4c/t+6c`$. The sender has zero regret and the receiver’s regret is $`3(1/3-c)t/4`$. Solving the slope constraint for $`t`$ gives the explicit upper bound quoted above.\n\nFor the reverse estimate, maximizing unilateral deviations on the full strategy squares yields linear bounds on each player’s distance from the unique saddle in terms of the maximum regret. Small regret forces the two responses close to their separated equilibrium values and the Bayes posteriors close together. An $`L`$-Lipschitz map can bridge that output gap only if $`L`$ times the posterior separation is large enough. Applying this estimate on the scale of the constructed upper bound gives the same limiting coefficient from below. For any finite $`L`$, writing $`\\delta=1/3-c`$, the explicit lower estimate is\n\n```math\n\\rho_c(L)\\ge \\min\\left\\{\\frac{\\delta}{16},\\frac{2c}{12+16L/(9\\delta)}\\right\\}.\n```\n\n## Formal scope\n\nLean derives the payoff and Bayes posteriors, computes the exact best deviations, and identifies the infimum with actual achievable profile regrets before taking its limit. Posterior constraints apply on signals of positive probability. The result gives an ex ante unilateral-regret law for this game. Existence questions for information compression in general dynamic games have a wider scope.\n\n[Sharp limit for the least regret in Lean](lean/PosteriorRegret.lean#L870)\n\n[Guide](GUIDE.pdf) · [Research note](posterior-compression-regret.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Proof of the upper and lower bounds": {
+      "level": 2,
+      "line": 13,
+      "chars": 1592,
+      "text": "Let $`a,b`$ be the two sender probabilities and $`r,s`$ the receiver’s action probabilities after the two signals. The unique equilibrium has $`(a,b)=(1/3,2/3)`$ and $`(r,s)=(1/3-c,1/3+c)`$. Both signals induce the same posterior $`1/3`$, yet their actions are separated by $`2c`$. A posterior response assigns a single value to that common input, which excludes the equilibrium from the restricted class.\n\nTo approximate it, keep the receiver’s two equilibrium actions and move the sender to $`(1/3+t,2/3+t/2)`$ with $`0\\lt t\\lt 2/3`$. Bayes’ rule gives posteriors $`1/3`$ and $`1/3+t/(2+3t)`$. A straight line between the required actions, clamped outside the interval, has the least possible slope magnitude $`4c/t+6c`$. The sender has zero regret and the receiver’s regret is $`3(1/3-c)t/4`$. Solving the slope constraint for $`t`$ gives the explicit upper bound quoted above.\n\nFor the reverse estimate, maximizing unilateral deviations on the full strategy squares yields linear bounds on each player’s distance from the unique saddle in terms of the maximum regret. Small regret forces the two responses close to their separated equilibrium values and the Bayes posteriors close together. An $`L`$-Lipschitz map can bridge that output gap only if $`L`$ times the posterior separation is large enough. Applying this estimate on the scale of the constructed upper bound gives the same limiting coefficient from below. For any finite $`L`$, writing $`\\delta=1/3-c`$, the explicit lower estimate is\n\n```math\n\\rho_c(L)\\ge \\min\\left\\{\\frac{\\delta}{16},\\frac{2c}{12+16L/(9\\delta)}\\right\\}.\n```"
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 25,
+      "chars": 703,
+      "text": "Lean derives the payoff and Bayes posteriors, computes the exact best deviations, and identifies the infimum with actual achievable profile regrets before taking its limit. Posterior constraints apply on signals of positive probability. The result gives an ex ante unilateral-regret law for this game. Existence questions for information compression in general dynamic games have a wider scope.\n\n[Sharp limit for the least regret in Lean](lean/PosteriorRegret.lean#L870)\n\n[Guide](GUIDE.pdf) · [Research note](posterior-compression-regret.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://doi.org/10.1007/s13235-025-00663-1",
+      "kind": "doi",
+      "line": 3
+    },
+    {
+      "text": "Sharp limit for the least regret in Lean",
+      "target": "lean/PosteriorRegret.lean#L870",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Research note",
+      "target": "posterior-compression-regret.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 31
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 31
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Sharp limit for the least regret in Lean",
+      "path": "lean/PosteriorRegret.lean",
+      "repo_path": "problems/posterior-compression-regret/lean/PosteriorRegret.lean",
+      "line": 870,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [
+      {
+        "value": "10.1007/s13235-025-00663-1",
+        "line": 3
+      }
+    ],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://doi.org/10.1007/s13235-025-00663-1",
+        "kind": "doi",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Example 8",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://doi.org/10.1007/s13235-025-00663-1"
+    }
+  ],
+  "priority_claim_sentences": [],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/posterior-compression-regret/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/posterior-compression-regret/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/posterior-compression-regret/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/posterior-compression-regret/lean/lakefile.toml",
+        "format": "toml",
+        "package": "PosteriorRegret",
+        "default_targets": [
+          "PosteriorRegret"
+        ],
+        "lean_libs": [
+          "PosteriorRegret"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "PosteriorRegret"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 1,
+    "lean_lines": 999,
+    "lean_bytes": 48067,
+    "statement_files": 1,
+    "statement_file_paths": [
+      "problems/posterior-compression-regret/lean/PosteriorRegret.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3447,
+    "link_count": 1,
+    "links": [
+      "https://doi.org/10.1007/s13235-025-00663-1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "PosteriorRegret.optimal_regret_sharp_limit",
+        "description": "Sharp limit for the least regret",
+        "path": "lean/PosteriorRegret.lean#L870",
+        "repo_path": "problems/posterior-compression-regret/lean/PosteriorRegret.lean",
+        "line": 870,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/posterior-compression-regret/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/posterior-compression-regret/README.md",
+    "idea_source": "problems/posterior-compression-regret/README.md#proof-of-the-upper-and-lower-bounds",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

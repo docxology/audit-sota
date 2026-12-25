@@ -1,0 +1,334 @@
+{
+  "id": "positive-realization-order",
+  "title": "Minimum positive realization order at quarter-turn poles",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "At the quarter-turn spectral boundary $`r^2=1/3`$, three explicit inequalities in the initial Markov parameters decide whether three positive states suffice. With the poles fixed, changing the numerator amplitude across $`2/9`$ raises the minimum realization order from three to four in an explicit family.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/positive-realization-order/",
+  "paths": {
+    "readme": "problems/positive-realization-order/README.md",
+    "research_pdf": "problems/positive-realization-order/positive-realization-order.pdf",
+    "guide_pdf": "problems/positive-realization-order/GUIDE.pdf",
+    "lean_dir": "problems/positive-realization-order/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/positive-realization-order/README.md",
+      "exists": true,
+      "bytes": 3332,
+      "sha256": "c9dac5f181a5e0f39606e32b984202d78ee2be5840617e27af2151b06f644772",
+      "git_blob_sha": "37e78b706cde8d3e387f8afef08b3e9c925b308c"
+    },
+    "research_pdf": {
+      "path": "problems/positive-realization-order/positive-realization-order.pdf",
+      "exists": true,
+      "bytes": 237754,
+      "sha256": "4d56cfb2af1c07f22bc1ad0e53b5c895058786b25b1bae62ef1ef0ba82fc0a24",
+      "git_blob_sha": "63b85ba2fd6103433b5a0ac79cd5b0a2775b8e0a"
+    },
+    "guide_pdf": {
+      "path": "problems/positive-realization-order/GUIDE.pdf",
+      "exists": true,
+      "bytes": 112671,
+      "sha256": "7a6f9c24fb0ede49a5b71b007e088eb20d81240e6aff7225ed555a5b4d88e689",
+      "git_blob_sha": "df2504832582337fd73f12789e6dd68964a0534f"
+    },
+    "lean_dir": {
+      "path": "problems/positive-realization-order/lean",
+      "exists": true,
+      "entries": 19
+    }
+  },
+  "readme_text": "# Minimum positive realization order at quarter-turn poles\n\nH. Taghavian and J. Sjölund study minimum-size positive Markov realizations (CDC 2025, arXiv:2502.21102v3). This note treats sequences with reduced transfer denominator $`(z-1)(z^2+r^2)`$. A positive realization of size $`n`$ writes the sequence as $`h_j=c^{\\mathsf T}A^j b`$ with entrywise nonnegative $`A,b,c`$ and $`n`$ states. [Source paper](https://arxiv.org/abs/2502.21102v3)\n\nAt $`r^2=1/3`$, a three-state positive realization exists exactly when all three quantities\n\n```math\nh_0,\\qquad (3h_1-h_0)/2,\\qquad (9h_2-6h_1+h_0)/4\n```\n\nare nonnegative. The poles can thus stay fixed while the minimum positive order changes. For the family with transfer function $`G_{r,a}(z)=1/(z-1)+(a/r^2)/(z^2+r^2)`$, $`0\\lt a\\le1`$, at this same radius the minimum is three when $`a\\le2/9`$ and four when $`a\\gt 2/9`$. The note also computes the order for a cosine family and supplies a nonnegative-rank certificate for four states.\n\n## From poles to a realization\n\nA realization factors each finite Hankel block $`H_{ij}=h_{i+j}`$ into rows $`c^{\\mathsf T}A^i`$ and columns $`A^j b`$. With the stated reduced denominator the leading three-by-three block is nonsingular, so three states are necessary. If a three-state realization exists, Cayley–Hamilton supplies a monic recurrence. The nonsingular block forces that recurrence to coincide with the reduced denominator. In particular $`\\mathop{\\mathrm{tr}}\\nolimits A=1`$ and $`\\mathop{\\mathrm{tr}}\\nolimits(A^2)=1-2r^2`$.\n\nFor entrywise nonnegative $`A`$, expanding the trace gives $`\\mathop{\\mathrm{tr}}\\nolimits(A^2)\\ge\\sum_i A_{ii}^2\\ge(\\mathop{\\mathrm{tr}}\\nolimits A)^2/3`$. Hence $`r^2\\le1/3`$. At the boundary equality forces the three diagonal entries to be $`1/3`$. The matrix $`P=(3A-I)/2`$ is then nonnegative, and its first three input–output moments must be nonnegative. Expanding them in powers of $`A`$ produces the three quantities displayed above.\n\nConversely, call those quantities $`m_0,m_1,m_2`$. Take $`P`$ to be the cyclic permutation of the three coordinate vectors, take $`A=(I+2P)/3`$, and set $`b=e_1`$, $`c=(m_0,m_1,m_2)^{\\mathsf T}`$. This is an explicit positive realization. Matching the first three moments and the recurrence proves equality at every subsequent index.\n\n## Formal scope\n\nLean starts the criterion from the reduced Laurent denominator and checks the all-index witnesses. For $`G_{r,a}`$ on the boundary the three test values are $`1`$, $`1+9a/2`$ and $`1-9a/2`$, which gives the jump quoted above once the four-state companion is included. Its least Markov companion order stays four on either side. The paper’s earlier pole criterion applies outside the three-state spectral region. The present coefficient criterion resolves the boundary, and its interior conclusions concern the explicit families in the note. The code also proves that a common positive rescaling of the poles into the open unit disk preserves the relevant orders.\n\n[Three-state criterion at the boundary radius in Lean](lean/PositiveRealizationOrder/Reciprocal.lean#L117)\n\n[Guide](GUIDE.pdf) · [Research note](positive-realization-order.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3322,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Minimum positive realization order at quarter-turn poles",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "From poles to a realization",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 21
+    }
+  ],
+  "sections": {
+    "Minimum positive realization order at quarter-turn poles": {
+      "level": 1,
+      "line": 1,
+      "chars": 3261,
+      "text": "H. Taghavian and J. Sjölund study minimum-size positive Markov realizations (CDC 2025, arXiv:2502.21102v3). This note treats sequences with reduced transfer denominator $`(z-1)(z^2+r^2)`$. A positive realization of size $`n`$ writes the sequence as $`h_j=c^{\\mathsf T}A^j b`$ with entrywise nonnegative $`A,b,c`$ and $`n`$ states. [Source paper](https://arxiv.org/abs/2502.21102v3)\n\nAt $`r^2=1/3`$, a three-state positive realization exists exactly when all three quantities\n\n```math\nh_0,\\qquad (3h_1-h_0)/2,\\qquad (9h_2-6h_1+h_0)/4\n```\n\nare nonnegative. The poles can thus stay fixed while the minimum positive order changes. For the family with transfer function $`G_{r,a}(z)=1/(z-1)+(a/r^2)/(z^2+r^2)`$, $`0\\lt a\\le1`$, at this same radius the minimum is three when $`a\\le2/9`$ and four when $`a\\gt 2/9`$. The note also computes the order for a cosine family and supplies a nonnegative-rank certificate for four states.\n\n## From poles to a realization\n\nA realization factors each finite Hankel block $`H_{ij}=h_{i+j}`$ into rows $`c^{\\mathsf T}A^i`$ and columns $`A^j b`$. With the stated reduced denominator the leading three-by-three block is nonsingular, so three states are necessary. If a three-state realization exists, Cayley–Hamilton supplies a monic recurrence. The nonsingular block forces that recurrence to coincide with the reduced denominator. In particular $`\\mathop{\\mathrm{tr}}\\nolimits A=1`$ and $`\\mathop{\\mathrm{tr}}\\nolimits(A^2)=1-2r^2`$.\n\nFor entrywise nonnegative $`A`$, expanding the trace gives $`\\mathop{\\mathrm{tr}}\\nolimits(A^2)\\ge\\sum_i A_{ii}^2\\ge(\\mathop{\\mathrm{tr}}\\nolimits A)^2/3`$. Hence $`r^2\\le1/3`$. At the boundary equality forces the three diagonal entries to be $`1/3`$. The matrix $`P=(3A-I)/2`$ is then nonnegative, and its first three input–output moments must be nonnegative. Expanding them in powers of $`A`$ produces the three quantities displayed above.\n\nConversely, call those quantities $`m_0,m_1,m_2`$. Take $`P`$ to be the cyclic permutation of the three coordinate vectors, take $`A=(I+2P)/3`$, and set $`b=e_1`$, $`c=(m_0,m_1,m_2)^{\\mathsf T}`$. This is an explicit positive realization. Matching the first three moments and the recurrence proves equality at every subsequent index.\n\n## Formal scope\n\nLean starts the criterion from the reduced Laurent denominator and checks the all-index witnesses. For $`G_{r,a}`$ on the boundary the three test values are $`1`$, $`1+9a/2`$ and $`1-9a/2`$, which gives the jump quoted above once the four-state companion is included. Its least Markov companion order stays four on either side. The paper’s earlier pole criterion applies outside the three-state spectral region. The present coefficient criterion resolves the boundary, and its interior conclusions concern the explicit families in the note. The code also proves that a common positive rescaling of the poles into the open unit disk preserves the relevant orders.\n\n[Three-state criterion at the boundary radius in Lean](lean/PositiveRealizationOrder/Reciprocal.lean#L117)\n\n[Guide](GUIDE.pdf) · [Research note](positive-realization-order.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "From poles to a realization": {
+      "level": 2,
+      "line": 13,
+      "chars": 1285,
+      "text": "A realization factors each finite Hankel block $`H_{ij}=h_{i+j}`$ into rows $`c^{\\mathsf T}A^i`$ and columns $`A^j b`$. With the stated reduced denominator the leading three-by-three block is nonsingular, so three states are necessary. If a three-state realization exists, Cayley–Hamilton supplies a monic recurrence. The nonsingular block forces that recurrence to coincide with the reduced denominator. In particular $`\\mathop{\\mathrm{tr}}\\nolimits A=1`$ and $`\\mathop{\\mathrm{tr}}\\nolimits(A^2)=1-2r^2`$.\n\nFor entrywise nonnegative $`A`$, expanding the trace gives $`\\mathop{\\mathrm{tr}}\\nolimits(A^2)\\ge\\sum_i A_{ii}^2\\ge(\\mathop{\\mathrm{tr}}\\nolimits A)^2/3`$. Hence $`r^2\\le1/3`$. At the boundary equality forces the three diagonal entries to be $`1/3`$. The matrix $`P=(3A-I)/2`$ is then nonnegative, and its first three input–output moments must be nonnegative. Expanding them in powers of $`A`$ produces the three quantities displayed above.\n\nConversely, call those quantities $`m_0,m_1,m_2`$. Take $`P`$ to be the cyclic permutation of the three coordinate vectors, take $`A=(I+2P)/3`$, and set $`b=e_1`$, $`c=(m_0,m_1,m_2)^{\\mathsf T}`$. This is an explicit positive realization. Matching the first three moments and the recurrence proves equality at every subsequent index."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 21,
+      "chars": 1001,
+      "text": "Lean starts the criterion from the reduced Laurent denominator and checks the all-index witnesses. For $`G_{r,a}`$ on the boundary the three test values are $`1`$, $`1+9a/2`$ and $`1-9a/2`$, which gives the jump quoted above once the four-state companion is included. Its least Markov companion order stays four on either side. The paper’s earlier pole criterion applies outside the three-state spectral region. The present coefficient criterion resolves the boundary, and its interior conclusions concern the explicit families in the note. The code also proves that a common positive rescaling of the poles into the open unit disk preserves the relevant orders.\n\n[Three-state criterion at the boundary radius in Lean](lean/PositiveRealizationOrder/Reciprocal.lean#L117)\n\n[Guide](GUIDE.pdf) · [Research note](positive-realization-order.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://arxiv.org/abs/2502.21102v3",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Three-state criterion at the boundary radius in Lean",
+      "target": "lean/PositiveRealizationOrder/Reciprocal.lean#L117",
+      "kind": "declaration",
+      "line": 25
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Research note",
+      "target": "positive-realization-order.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 27
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Three-state criterion at the boundary radius in Lean",
+      "path": "lean/PositiveRealizationOrder/Reciprocal.lean",
+      "repo_path": "problems/positive-realization-order/lean/PositiveRealizationOrder/Reciprocal.lean",
+      "line": 117,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2502.21102v3",
+        "base": "2502.21102",
+        "version": "v3",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2502.21102v3",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "The matrix $`P=(3A-I)/2`$ is then nonnegative, and its first three input–output moments must be nonnegative.",
+      "line": 17,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Matching the first three moments and the recurrence proves equality at every subsequent index.",
+      "line": 19,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The present coefficient criterion resolves the boundary, and its interior conclusions concern the explicit families in the note.",
+      "line": 23,
+      "triggers": [
+        "resolves"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/positive-realization-order/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/positive-realization-order/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/positive-realization-order/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/positive-realization-order/lean/lakefile.toml",
+        "format": "toml",
+        "package": "PositiveRealizationOrder",
+        "default_targets": [
+          "PositiveRealizationOrder"
+        ],
+        "lean_libs": [
+          "PositiveRealizationOrder"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "PositiveRealizationOrder"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 15,
+    "lean_lines": 1967,
+    "lean_bytes": 87581,
+    "statement_files": 14,
+    "statement_file_paths": [
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/Basic.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/Construction.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/Families.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/Hankel.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/LiteralCompanion.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/Markov.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/NonnegativeRank.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/QuarterTurn.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/QuarterTurnPoles.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/RankBridges.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/Reciprocal.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/ReducedDenominator.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/Spectral.lean",
+      "problems/positive-realization-order/lean/PositiveRealizationOrder/StableRescaling.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3291,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2502.21102v3"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "PositiveRealizationOrder.boundary_order_three_iff_of_laurent_denominator",
+        "description": "Three-state criterion at the boundary radius",
+        "path": "lean/PositiveRealizationOrder/Reciprocal.lean#L117",
+        "repo_path": "problems/positive-realization-order/lean/PositiveRealizationOrder/Reciprocal.lean",
+        "line": 117,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/positive-realization-order/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/positive-realization-order/README.md",
+    "idea_source": "problems/positive-realization-order/README.md#from-poles-to-a-realization",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

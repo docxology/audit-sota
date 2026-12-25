@@ -1,0 +1,360 @@
+{
+  "id": "projected-competitive-spectral-radius",
+  "title": "Nearest-neighbor projection for the competitive spectral radius",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "Nearest-grid rounding on a Hilbert-distance mesh of radius $`h`$ gives a certified error after $`n`$ rounds of at most $`h+\\mathop{\\mathrm{diam}}\\nolimits_{\\mathrm{Hil}}(X)/n`$ for the original log growth rate. A positive two-dimensional matrix game produces different projected slopes from different starting points on arbitrarily fine grids.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/projected-competitive-spectral-radius/",
+  "paths": {
+    "readme": "problems/projected-competitive-spectral-radius/README.md",
+    "research_pdf": "problems/projected-competitive-spectral-radius/projected-competitive-spectral-radius.pdf",
+    "guide_pdf": "problems/projected-competitive-spectral-radius/GUIDE.pdf",
+    "lean_dir": "problems/projected-competitive-spectral-radius/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/projected-competitive-spectral-radius/README.md",
+      "exists": true,
+      "bytes": 3494,
+      "sha256": "e7babb53acf1ff17aa173695d9a88e8e86b529e496e15664194dafc0c098b855",
+      "git_blob_sha": "6f7bdd8c641cd5233fde1829b4db2cafc021c560"
+    },
+    "research_pdf": {
+      "path": "problems/projected-competitive-spectral-radius/projected-competitive-spectral-radius.pdf",
+      "exists": true,
+      "bytes": 225929,
+      "sha256": "e424334c5d9c5838eb0aa771b04d58d8365568b5f450993ab7c69ed46a1b2455",
+      "git_blob_sha": "f4ef018e8f8b6ece7ce44c2e2fbd111ed5b2813b"
+    },
+    "guide_pdf": {
+      "path": "problems/projected-competitive-spectral-radius/GUIDE.pdf",
+      "exists": true,
+      "bytes": 102229,
+      "sha256": "4c52bde8ca5330d7a4e65bcb807cc43a1d11c349e357b140c6e58e1f6d44b91f",
+      "git_blob_sha": "0b482a163491d2e2264cbcb23a12f627a30531c3"
+    },
+    "lean_dir": {
+      "path": "problems/projected-competitive-spectral-radius/lean",
+      "exists": true,
+      "entries": 29
+    }
+  },
+  "readme_text": "# Nearest-neighbor projection for the competitive spectral radius\n\nAkian, Gaubert, Marchesini and Morris ask whether their numerical scheme for competitive spectral radii can avoid full interpolation. In the projected game studied here, Min and Max choose matrices in succession. Each round keeps the true log gain and rounds the normalized successor to its nearest grid point.\n\nTake finite action sets and interior-preserving transitions on a proper cone with a compact invariant normalized section $`X`$ in the interior. Let $`X_h`$ be a Hilbert-metric $`h`$-net, $`G`$ the projected game operator, and $`\\rho`$ the logarithm of the original competitive spectral radius. If $`v`$ is the directed Funk-Lipschitz additive eigenfunction furnished by the theorem, then, for every $`n\\ge 1`$ and $`x\\in X_h`$,\n\n```math\n\\left|G^n 0(x)/n-\\rho\\right|\\le h+\\frac{\\max_{X_h} v-\\min_{X_h}v}{n}.\n```\n\nThe right-hand side is bounded by $`h+\\mathop{\\mathrm{diam}}\\nolimits_{\\mathrm{Hil}}(X)/n`$. An explicit positive two-dimensional example yields distinct limiting slopes at different grid points on arbitrarily fine grids. A single asymptotic rate for the projected game can therefore fail to exist.\n\n## Comparison of the two games\n\nThe stage reward at normalized state $`x`$ is $`\\log e^*(xAB)`$, where $`e^*`$ is the strictly positive normalizing functional. In the original game the next state is $`xAB/e^*(xAB)`$. Products are taken in chronological order. Their normalized log rewards telescope to the log mass of the product. On the compact section the difference between this sum and the cone escape payoff stays bounded, so division by the horizon gives the same rate.\n\nRestrict the continuous eigenfunction $`v`$ to the grid and call the restriction $`u`$. Its directed Lipschitz bound controls the two errors made by replacing each successor by the nearest grid point. If $`L`$ bounds forward Funk distances and $`U`$ the reverse distances, applying the ordered minimum and maximum gives $`u+\\rho-L\\le Gu\\le u+\\rho+U`$. Monotonicity and translation by constants iterate this inequality. Comparing constant terminal payoff zero with the maximum and minimum of $`u`$ accounts for the oscillation term. The same reasoning certifies $`\\rho\\in[a-U,b+L]`$ from componentwise bounds $`a\\le Gw-w\\le b`$ on a trial grid vector $`w`$.\n\n## Complexity and scope\n\nWith $`N`$ grid points and $`q`$ action pairs, a direct scan performs exactly $`qN^2`$ distance evaluations once and stores $`qN`$ rows of chosen successors and gains. Each backward sweep forms $`qN`$ continuation candidates and takes $`O(qN)`$ table operations.\n\nThe Lean project treats the cone eigenfunction, chronological payoff, directional bounds, compact-action approximation and both counterexamples. In one example two absorbing grid points have the exact mean gains $`\\log 136`$ and $`\\log 129`$ at every positive horizon. [Akian, Gaubert, Marchesini and Morris, §VI](https://arxiv.org/abs/2505.22468v1)\n\n[Guide](GUIDE.pdf) · [Research note](projected-competitive-spectral-radius.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Finite-horizon Hilbert-metric bound for the matrix game](lean/ProjectedShapley/MatrixGame.lean#L139).\n\nThe default build target is `ProjectedShapley`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3490,
+  "readme_lines": 36,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Nearest-neighbor projection for the competitive spectral radius",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Comparison of the two games",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Complexity and scope",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 27
+    }
+  ],
+  "sections": {
+    "Nearest-neighbor projection for the competitive spectral radius": {
+      "level": 1,
+      "line": 1,
+      "chars": 3422,
+      "text": "Akian, Gaubert, Marchesini and Morris ask whether their numerical scheme for competitive spectral radii can avoid full interpolation. In the projected game studied here, Min and Max choose matrices in succession. Each round keeps the true log gain and rounds the normalized successor to its nearest grid point.\n\nTake finite action sets and interior-preserving transitions on a proper cone with a compact invariant normalized section $`X`$ in the interior. Let $`X_h`$ be a Hilbert-metric $`h`$-net, $`G`$ the projected game operator, and $`\\rho`$ the logarithm of the original competitive spectral radius. If $`v`$ is the directed Funk-Lipschitz additive eigenfunction furnished by the theorem, then, for every $`n\\ge 1`$ and $`x\\in X_h`$,\n\n```math\n\\left|G^n 0(x)/n-\\rho\\right|\\le h+\\frac{\\max_{X_h} v-\\min_{X_h}v}{n}.\n```\n\nThe right-hand side is bounded by $`h+\\mathop{\\mathrm{diam}}\\nolimits_{\\mathrm{Hil}}(X)/n`$. An explicit positive two-dimensional example yields distinct limiting slopes at different grid points on arbitrarily fine grids. A single asymptotic rate for the projected game can therefore fail to exist.\n\n## Comparison of the two games\n\nThe stage reward at normalized state $`x`$ is $`\\log e^*(xAB)`$, where $`e^*`$ is the strictly positive normalizing functional. In the original game the next state is $`xAB/e^*(xAB)`$. Products are taken in chronological order. Their normalized log rewards telescope to the log mass of the product. On the compact section the difference between this sum and the cone escape payoff stays bounded, so division by the horizon gives the same rate.\n\nRestrict the continuous eigenfunction $`v`$ to the grid and call the restriction $`u`$. Its directed Lipschitz bound controls the two errors made by replacing each successor by the nearest grid point. If $`L`$ bounds forward Funk distances and $`U`$ the reverse distances, applying the ordered minimum and maximum gives $`u+\\rho-L\\le Gu\\le u+\\rho+U`$. Monotonicity and translation by constants iterate this inequality. Comparing constant terminal payoff zero with the maximum and minimum of $`u`$ accounts for the oscillation term. The same reasoning certifies $`\\rho\\in[a-U,b+L]`$ from componentwise bounds $`a\\le Gw-w\\le b`$ on a trial grid vector $`w`$.\n\n## Complexity and scope\n\nWith $`N`$ grid points and $`q`$ action pairs, a direct scan performs exactly $`qN^2`$ distance evaluations once and stores $`qN`$ rows of chosen successors and gains. Each backward sweep forms $`qN`$ continuation candidates and takes $`O(qN)`$ table operations.\n\nThe Lean project treats the cone eigenfunction, chronological payoff, directional bounds, compact-action approximation and both counterexamples. In one example two absorbing grid points have the exact mean gains $`\\log 136`$ and $`\\log 129`$ at every positive horizon. [Akian, Gaubert, Marchesini and Morris, §VI](https://arxiv.org/abs/2505.22468v1)\n\n[Guide](GUIDE.pdf) · [Research note](projected-competitive-spectral-radius.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Finite-horizon Hilbert-metric bound for the matrix game](lean/ProjectedShapley/MatrixGame.lean#L139).\n\nThe default build target is `ProjectedShapley`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Comparison of the two games": {
+      "level": 2,
+      "line": 13,
+      "chars": 1101,
+      "text": "The stage reward at normalized state $`x`$ is $`\\log e^*(xAB)`$, where $`e^*`$ is the strictly positive normalizing functional. In the original game the next state is $`xAB/e^*(xAB)`$. Products are taken in chronological order. Their normalized log rewards telescope to the log mass of the product. On the compact section the difference between this sum and the cone escape payoff stays bounded, so division by the horizon gives the same rate.\n\nRestrict the continuous eigenfunction $`v`$ to the grid and call the restriction $`u`$. Its directed Lipschitz bound controls the two errors made by replacing each successor by the nearest grid point. If $`L`$ bounds forward Funk distances and $`U`$ the reverse distances, applying the ordered minimum and maximum gives $`u+\\rho-L\\le Gu\\le u+\\rho+U`$. Monotonicity and translation by constants iterate this inequality. Comparing constant terminal payoff zero with the maximum and minimum of $`u`$ accounts for the oscillation term. The same reasoning certifies $`\\rho\\in[a-U,b+L]`$ from componentwise bounds $`a\\le Gw-w\\le b`$ on a trial grid vector $`w`$."
+    },
+    "Complexity and scope": {
+      "level": 2,
+      "line": 19,
+      "chars": 758,
+      "text": "With $`N`$ grid points and $`q`$ action pairs, a direct scan performs exactly $`qN^2`$ distance evaluations once and stores $`qN`$ rows of chosen successors and gains. Each backward sweep forms $`qN`$ continuation candidates and takes $`O(qN)`$ table operations.\n\nThe Lean project treats the cone eigenfunction, chronological payoff, directional bounds, compact-action approximation and both counterexamples. In one example two absorbing grid points have the exact mean gains $`\\log 136`$ and $`\\log 129`$ at every positive horizon. [Akian, Gaubert, Marchesini and Morris, §VI](https://arxiv.org/abs/2505.22468v1)\n\n[Guide](GUIDE.pdf) · [Research note](projected-competitive-spectral-radius.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 27,
+      "chars": 358,
+      "text": "[Finite-horizon Hilbert-metric bound for the matrix game](lean/ProjectedShapley/MatrixGame.lean#L139).\n\nThe default build target is `ProjectedShapley`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Akian, Gaubert, Marchesini and Morris, §VI",
+      "target": "https://arxiv.org/abs/2505.22468v1",
+      "kind": "arxiv",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Research note",
+      "target": "projected-competitive-spectral-radius.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Finite-horizon Hilbert-metric bound for the matrix game",
+      "target": "lean/ProjectedShapley/MatrixGame.lean#L139",
+      "kind": "declaration",
+      "line": 29
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Finite-horizon Hilbert-metric bound for the matrix game",
+      "path": "lean/ProjectedShapley/MatrixGame.lean",
+      "repo_path": "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/MatrixGame.lean",
+      "line": 139,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2505.22468v1",
+        "base": "2505.22468",
+        "version": "v1",
+        "line": 23
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2505.22468v1",
+        "kind": "arxiv",
+        "line": 23
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Akian, Gaubert, Marchesini and Morris",
+      "kind": "author",
+      "line": 23,
+      "link": "https://arxiv.org/abs/2505.22468v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "The Lean project treats the cone eigenfunction, chronological payoff, directional bounds, compact-action approximation and both counterexamples.",
+      "line": 23,
+      "triggers": [
+        "counterexample"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/projected-competitive-spectral-radius/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/projected-competitive-spectral-radius/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/projected-competitive-spectral-radius/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/projected-competitive-spectral-radius/lean/lakefile.toml",
+        "format": "toml",
+        "package": "CompetitiveSpectralRadius",
+        "default_targets": [
+          "ProjectedShapley"
+        ],
+        "lean_libs": [
+          "ProjectedShapley"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ProjectedShapley"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 25,
+    "lean_lines": 3004,
+    "lean_bytes": 143112,
+    "statement_files": 24,
+    "statement_file_paths": [
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ActionNetValue.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/BoundedCompactGame.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ChronologicalValue.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/CompactConeDistance.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/CompactNetRate.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/CompactWordRate.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/Comparison.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ConeCompactRate.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ConeFiniteRate.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ConeProjection.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ConeSection.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ConeTransition.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/DirectedClass.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/DiscountedGame.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/Eigenfunction.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/EscapeRate.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/FineGrid.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/GridScans.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/MatrixGame.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/Projection.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ProperGauge.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ThompsonComparison.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/ThompsonDistance.lean",
+      "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/Witness.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3475,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2505.22468v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "ProjectedShapley.matrix_hilbert_bound",
+        "description": "Finite-horizon Hilbert-metric bound for the matrix game",
+        "path": "lean/ProjectedShapley/MatrixGame.lean#L139",
+        "repo_path": "problems/projected-competitive-spectral-radius/lean/ProjectedShapley/MatrixGame.lean",
+        "line": 139,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Complexity and scope",
+    "command": "cd problems/projected-competitive-spectral-radius/lean\nlake build",
+    "open_questions": [
+      "How do the projected method and full interpolation compare in runtime on the population benchmark?"
+    ],
+    "open_sources": [
+      "problems/projected-competitive-spectral-radius/projected-competitive-spectral-radius.pdf#page=2"
+    ],
+    "question_source": "problems/projected-competitive-spectral-radius/README.md",
+    "idea_source": "problems/projected-competitive-spectral-radius/README.md#comparison-of-the-two-games",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "dominated-competitive-spectral-radius",
+        "b": "projected-competitive-spectral-radius",
+        "other": "dominated-competitive-spectral-radius",
+        "reason": "The competitive spectral radius of a matrix game",
+        "url": "https://arxiv.org/abs/2505.22468"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

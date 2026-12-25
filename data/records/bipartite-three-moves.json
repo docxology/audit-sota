@@ -1,0 +1,496 @@
+{
+  "id": "bipartite-three-moves",
+  "title": "Routes of at most three moves on bipartite independent-set polytopes",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "For finite bipartite graphs, interval and greatest-feasible-set tests decide whether two vertices of the independent-set polytope are at most three moves apart. The explicit procedure uses at most $`46|V|^4`$ declared rounds.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/bipartite-three-moves/",
+  "paths": {
+    "readme": "problems/bipartite-three-moves/README.md",
+    "research_pdf": "problems/bipartite-three-moves/bipartite-three-moves.pdf",
+    "guide_pdf": "problems/bipartite-three-moves/GUIDE.pdf",
+    "lean_dir": "problems/bipartite-three-moves/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/bipartite-three-moves/README.md",
+      "exists": true,
+      "bytes": 8348,
+      "sha256": "bfdb9397a98c11f50a80e26536520cf397788194e0b27d88173cb939a88ac374",
+      "git_blob_sha": "4e2c30cd128c45de4024dab128ae3b4c95895cd0"
+    },
+    "research_pdf": {
+      "path": "problems/bipartite-three-moves/bipartite-three-moves.pdf",
+      "exists": true,
+      "bytes": 436790,
+      "sha256": "9303b871d9c1e2c13ee847a22ee81a45b2971ff157f97119af05978948914cc2",
+      "git_blob_sha": "1dd486a52861faa818bc87a0e817b139bbcb21f8"
+    },
+    "guide_pdf": {
+      "path": "problems/bipartite-three-moves/GUIDE.pdf",
+      "exists": true,
+      "bytes": 104570,
+      "sha256": "0bdf93ee6bb559847243eb1b26195f582ee59f8a767d68a2e65be2d5c7317a8f",
+      "git_blob_sha": "6cee50341b2dc5d2b0d16c7c269bf3dce08eeeba"
+    },
+    "lean_dir": {
+      "path": "problems/bipartite-three-moves/lean",
+      "exists": true,
+      "entries": 14
+    }
+  },
+  "readme_text": "# Routes of at most three moves on bipartite independent-set polytopes\n\nWe settle the case of threshold three on bipartite graphs of the question of Cardinal, Mann, A. Suzuki, T. Suzuki, Tamura and Zhou whether their algorithmic result on shortest reconfiguration sequences of independent sets extends to bipartite graphs: for two independent sets of a finite bipartite graph we give an exact criterion for distance at most three on the independent set polytope, made of an interval test and two kinds of tests that inspect one set for each pair of vertices, and an explicit procedure that evaluates it with at most $`46|V|^4`$ declared rounds. The source writes in Section 6: \"Third, it is worth investigating whether our algorithmic result can be extended to broader graph classes, such as bipartite graphs and distance-hereditary graphs.\" The threshold three is our choice; the threshold as part of the input and every fixed threshold above three are the next cases. The problem comes from a list of open problems drawn from the research literature. [Source paper, §6](https://arxiv.org/abs/2604.24132v2)\n\n## Result\n\nLet $`G=(V,E)`$ be a finite simple graph. Two independent sets $`I,J`$ are adjacent if the graph induced by $`I\\triangle J`$ is connected (and so nonempty); by a theorem of Chvátal (cited, not read; as stated in Theorem 1 of the source), this is adjacency of vertices of the independent set polytope. The distance of $`I`$ and $`J`$ is the least number of such moves between them.\n\nLet $`G`$ be bipartite with classes $`V\\setminus R`$ and $`R`$. A set $`X`$ is upper if it contains the neighbours in $`R`$ of each of its members outside $`R`$. The map $`I\\mapsto I\\triangle R`$ carries independent sets to upper sets and keeps symmetric differences. For upper $`P,Q`$ put $`A=Q\\setminus P`$, $`B=P\\setminus Q`$, and for anchors $`u,w\\in V`$ put $`b=(B\\cup\\{u,w\\})\\setminus A`$.\n\n- **Interval test** $`\\mathrm{Int}(P,Q)`$: $`P\\subseteq Q`$, and for some $`u,w\\in A`$ any two vertices of $`A`$ not joined in $`G[A]`$ to $`u`$ or $`w`$ are joined in $`G[A]`$.\n- **Roof test**: for some anchors $`u,w`$, a set $`X`$ disjoint from $`P\\cup Q`$ with $`P\\cup Q\\cup X`$ upper, $`u,w\\in A\\cup X`$ with every vertex of $`A\\cup X`$ joined in $`G[A\\cup X]`$ to $`u`$ or $`w`$, $`G[B\\cup X]`$ connected and $`b\\ne\\emptyset`$.\n- **Zigzag test**: for some anchors $`u,w`$, a set $`X`$ disjoint from $`P\\triangle Q`$ satisfying the four clauses (Z1)–(Z4) of the note, with the up part $`C_{A\\cup(X\\setminus P)}(u)`$, the down part $`C_{A\\cup(X\\cap P)}(w)`$ and a core that must induce a connected graph.\n\n**Theorem 1.** With $`P=I\\triangle R`$ and $`Q=J\\triangle R`$, the distance of $`I`$ and $`J`$ is at most three if and only if $`P=Q`$, or $`\\mathrm{Int}(P,Q)`$, or $`\\mathrm{Int}(Q,P)`$, or one of the four roof tests $`\\mathrm{Roof}_{G,R}(P,Q)`$, $`\\mathrm{Roof}_{G,R}(Q,P)`$, $`\\mathrm{Roof}_{G,R^c}(P^c,Q^c)`$, $`\\mathrm{Roof}_{G,R^c}(Q^c,P^c)`$, or one of the two zigzag tests $`\\mathrm{Zig}_{G,R}(P,Q)`$, $`\\mathrm{Zig}_{G,R}(Q,P)`$ holds.\n\n**Theorem 2.** For every finite graph, every $`R`$, upper $`P,Q`$ and anchors $`u,w`$, the roof-feasible sets are closed under union, and if there is one, the result of $`|V|`$ deletion rounds from $`V\\setminus(P\\cup Q)`$ is the greatest of them and is unchanged by one more round; the same holds for zigzag. Bipartiteness is not used.\n\n**Theorem 3.** The procedure answers \"true\" if and only if the distance is at most three, and its declared number of rounds is at most $`46|V|^4`$.\n\nA round stands for one pass over the pairs of vertices; the count is a definition beside the answer, it does not count the work inside a round, set operations or storage, and the procedure returns no sequence. The criterion holds exactly when the two indicator vectors are joined by a walk of at most three edges of the polytope.\n\n## How the proof works\n\n- **Lazy steps.** In upper coordinates, two upper sets are adjacent exactly when one contains the other and their difference induces a connected graph, because no edge joins $`P\\setminus Q`$ to $`Q\\setminus P`$. So a route of at most three moves is a word of three steps up (U) or down (D), with repetitions allowed.\n- **Eight words, three tests.** Reading a route backwards reverses the word and swaps U and D; passing to complements with $`R^c`$ in place of $`R`$ swaps U and D only. The words UUU and DDD give the interval tests, UUD, UDD, DDU and DUU the four roof tests, UDU and DUD the two zigzag tests. In each case the intermediate upper sets are rebuilt from one set $`X`$ and two anchors.\n- **Greatest feasible sets.** A deletion round keeps the vertices of $`X`$ that the clauses still allow; it is monotone and only deletes. Every feasible set is fixed by the round, a fixed set containing a feasible one is feasible, so the union of two feasible sets is feasible and the fixed point reached from the largest candidate contains them all. The clause $`b\\ne\\emptyset`$ cannot be dropped: on a path of three vertices with an isolated fourth vertex, $`\\{0\\}`$ and $`\\{2\\}`$ satisfy the other clauses and their union does not.\n- **Counting rounds.** A growth inside $`X`$ needs at most $`|V|`$ rounds; adding the counts over two interval, four roof and two zigzag tests and all pairs of anchors gives $`22n^4+16n^3+8n^2\\le46n^4`$.\n\nOn the path $`0,1,2,3,4`$ with $`R=\\{1,3\\}`$, the sets $`\\{0,4\\}`$ and $`\\{2\\}`$ are at distance exactly three, through $`\\{4\\}`$ and $`\\emptyset`$; the weight $`[0\\in I]-[2\\in I]+[4\\in I]`$ drops by at most one per move and falls from $`2`$ to $`-1`$. Their upper sets $`\\{0,1,3,4\\}`$ and $`\\{1,2,3\\}`$ are incomparable, and the route has the word DDU. For $`P=\\{1\\}`$ and $`Q=\\{3\\}`$ with $`u=w=3`$, the set $`X=\\{2\\}`$ is roof-feasible: $`P\\cup Q\\cup X=\\{1,2,3\\}`$ is upper, $`A\\cup X=\\{2,3\\}`$ and $`B\\cup X=\\{1,2\\}`$ are connected, and $`b=\\{1\\}`$.\n\n## Formal verification\n\nLean proves the criterion, the union closure and greatest feasible sets, the correctness of the procedure with the bound $`46|V|^4`$ on its declared rounds, the isomorphism of the graph of independent sets with the graph of exposed edges of the real polytope, and every lemma and proposition of the note; the examples on the five-vertex path and on the path with an isolated vertex are checked on these fixed graphs by evaluation. Outside Lean lie the results quoted from the literature: the theorems and observations of Cardinal and coauthors (chain graphs in time $`O(n^2)`$, NP-completeness of length two on planar graphs of bounded degree, distances on paths and cycles), the results of Lee on chain and order polytopes, the diameter bound of Aliniaeifard and coauthors, and distance at most two from the authors' earlier result, proved in its own Lean project. Cited, not read: Stanley's transfer, through the authors' earlier result and Remark 13 of Lee; the edge criterion of Ikebe and Tamura and of Hibi and Li, as reported by Lee; and Chvátal's theorem, as Theorem 1 of the source. Our reading of the sources: that the source states the complexity on bipartite and distance-hereditary graphs as open; that its Theorem 30 also gives the distances of the examples on paths; that its Observation 27 is the comparability of adjacent upper sets in these coordinates; and that the coordinates, the interval test with one anchor, the deletion operator and the treatment of the polytope come from the authors' earlier result on distance at most two, length three being the part added here.\n\n[Criterion for distance at most three](lean/BipartiteThreeMoves/Main.lean#L141 \"BipartiteThreeMoves.main\") · [Greatest feasible sets and union closure](lean/BipartiteThreeMoves/Greatest.lean#L284 \"BipartiteThreeMoves.greatest\") · [The procedure and its 46|V|⁴ rounds](lean/BipartiteThreeMoves/Decision.lean#L232 \"BipartiteThreeMoves.decision\") · [The polytope form](lean/BipartiteThreeMoves/Polytope.lean#L571 \"BipartiteThreeMoves.Polytope.criterion_polytope\")\n\n[Guide](GUIDE.pdf) · [Research note](bipartite-three-moves.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BipartiteThreeMoves`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 8335,
+  "readme_lines": 48,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Routes of at most three moves on bipartite independent-set polytopes",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 32
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 40
+    }
+  ],
+  "sections": {
+    "Routes of at most three moves on bipartite independent-set polytopes": {
+      "level": 1,
+      "line": 1,
+      "chars": 8262,
+      "text": "We settle the case of threshold three on bipartite graphs of the question of Cardinal, Mann, A. Suzuki, T. Suzuki, Tamura and Zhou whether their algorithmic result on shortest reconfiguration sequences of independent sets extends to bipartite graphs: for two independent sets of a finite bipartite graph we give an exact criterion for distance at most three on the independent set polytope, made of an interval test and two kinds of tests that inspect one set for each pair of vertices, and an explicit procedure that evaluates it with at most $`46|V|^4`$ declared rounds. The source writes in Section 6: \"Third, it is worth investigating whether our algorithmic result can be extended to broader graph classes, such as bipartite graphs and distance-hereditary graphs.\" The threshold three is our choice; the threshold as part of the input and every fixed threshold above three are the next cases. The problem comes from a list of open problems drawn from the research literature. [Source paper, §6](https://arxiv.org/abs/2604.24132v2)\n\n## Result\n\nLet $`G=(V,E)`$ be a finite simple graph. Two independent sets $`I,J`$ are adjacent if the graph induced by $`I\\triangle J`$ is connected (and so nonempty); by a theorem of Chvátal (cited, not read; as stated in Theorem 1 of the source), this is adjacency of vertices of the independent set polytope. The distance of $`I`$ and $`J`$ is the least number of such moves between them.\n\nLet $`G`$ be bipartite with classes $`V\\setminus R`$ and $`R`$. A set $`X`$ is upper if it contains the neighbours in $`R`$ of each of its members outside $`R`$. The map $`I\\mapsto I\\triangle R`$ carries independent sets to upper sets and keeps symmetric differences. For upper $`P,Q`$ put $`A=Q\\setminus P`$, $`B=P\\setminus Q`$, and for anchors $`u,w\\in V`$ put $`b=(B\\cup\\{u,w\\})\\setminus A`$.\n\n- **Interval test** $`\\mathrm{Int}(P,Q)`$: $`P\\subseteq Q`$, and for some $`u,w\\in A`$ any two vertices of $`A`$ not joined in $`G[A]`$ to $`u`$ or $`w`$ are joined in $`G[A]`$.\n- **Roof test**: for some anchors $`u,w`$, a set $`X`$ disjoint from $`P\\cup Q`$ with $`P\\cup Q\\cup X`$ upper, $`u,w\\in A\\cup X`$ with every vertex of $`A\\cup X`$ joined in $`G[A\\cup X]`$ to $`u`$ or $`w`$, $`G[B\\cup X]`$ connected and $`b\\ne\\emptyset`$.\n- **Zigzag test**: for some anchors $`u,w`$, a set $`X`$ disjoint from $`P\\triangle Q`$ satisfying the four clauses (Z1)–(Z4) of the note, with the up part $`C_{A\\cup(X\\setminus P)}(u)`$, the down part $`C_{A\\cup(X\\cap P)}(w)`$ and a core that must induce a connected graph.\n\n**Theorem 1.** With $`P=I\\triangle R`$ and $`Q=J\\triangle R`$, the distance of $`I`$ and $`J`$ is at most three if and only if $`P=Q`$, or $`\\mathrm{Int}(P,Q)`$, or $`\\mathrm{Int}(Q,P)`$, or one of the four roof tests $`\\mathrm{Roof}_{G,R}(P,Q)`$, $`\\mathrm{Roof}_{G,R}(Q,P)`$, $`\\mathrm{Roof}_{G,R^c}(P^c,Q^c)`$, $`\\mathrm{Roof}_{G,R^c}(Q^c,P^c)`$, or one of the two zigzag tests $`\\mathrm{Zig}_{G,R}(P,Q)`$, $`\\mathrm{Zig}_{G,R}(Q,P)`$ holds.\n\n**Theorem 2.** For every finite graph, every $`R`$, upper $`P,Q`$ and anchors $`u,w`$, the roof-feasible sets are closed under union, and if there is one, the result of $`|V|`$ deletion rounds from $`V\\setminus(P\\cup Q)`$ is the greatest of them and is unchanged by one more round; the same holds for zigzag. Bipartiteness is not used.\n\n**Theorem 3.** The procedure answers \"true\" if and only if the distance is at most three, and its declared number of rounds is at most $`46|V|^4`$.\n\nA round stands for one pass over the pairs of vertices; the count is a definition beside the answer, it does not count the work inside a round, set operations or storage, and the procedure returns no sequence. The criterion holds exactly when the two indicator vectors are joined by a walk of at most three edges of the polytope.\n\n## How the proof works\n\n- **Lazy steps.** In upper coordinates, two upper sets are adjacent exactly when one contains the other and their difference induces a connected graph, because no edge joins $`P\\setminus Q`$ to $`Q\\setminus P`$. So a route of at most three moves is a word of three steps up (U) or down (D), with repetitions allowed.\n- **Eight words, three tests.** Reading a route backwards reverses the word and swaps U and D; passing to complements with $`R^c`$ in place of $`R`$ swaps U and D only. The words UUU and DDD give the interval tests, UUD, UDD, DDU and DUU the four roof tests, UDU and DUD the two zigzag tests. In each case the intermediate upper sets are rebuilt from one set $`X`$ and two anchors.\n- **Greatest feasible sets.** A deletion round keeps the vertices of $`X`$ that the clauses still allow; it is monotone and only deletes. Every feasible set is fixed by the round, a fixed set containing a feasible one is feasible, so the union of two feasible sets is feasible and the fixed point reached from the largest candidate contains them all. The clause $`b\\ne\\emptyset`$ cannot be dropped: on a path of three vertices with an isolated fourth vertex, $`\\{0\\}`$ and $`\\{2\\}`$ satisfy the other clauses and their union does not.\n- **Counting rounds.** A growth inside $`X`$ needs at most $`|V|`$ rounds; adding the counts over two interval, four roof and two zigzag tests and all pairs of anchors gives $`22n^4+16n^3+8n^2\\le46n^4`$.\n\nOn the path $`0,1,2,3,4`$ with $`R=\\{1,3\\}`$, the sets $`\\{0,4\\}`$ and $`\\{2\\}`$ are at distance exactly three, through $`\\{4\\}`$ and $`\\emptyset`$; the weight $`[0\\in I]-[2\\in I]+[4\\in I]`$ drops by at most one per move and falls from $`2`$ to $`-1`$. Their upper sets $`\\{0,1,3,4\\}`$ and $`\\{1,2,3\\}`$ are incomparable, and the route has the word DDU. For $`P=\\{1\\}`$ and $`Q=\\{3\\}`$ with $`u=w=3`$, the set $`X=\\{2\\}`$ is roof-feasible: $`P\\cup Q\\cup X=\\{1,2,3\\}`$ is upper, $`A\\cup X=\\{2,3\\}`$ and $`B\\cup X=\\{1,2\\}`$ are connected, and $`b=\\{1\\}`$.\n\n## Formal verification\n\nLean proves the criterion, the union closure and greatest feasible sets, the correctness of the procedure with the bound $`46|V|^4`$ on its declared rounds, the isomorphism of the graph of independent sets with the graph of exposed edges of the real polytope, and every lemma and proposition of the note; the examples on the five-vertex path and on the path with an isolated vertex are checked on these fixed graphs by evaluation. Outside Lean lie the results quoted from the literature: the theorems and observations of Cardinal and coauthors (chain graphs in time $`O(n^2)`$, NP-completeness of length two on planar graphs of bounded degree, distances on paths and cycles), the results of Lee on chain and order polytopes, the diameter bound of Aliniaeifard and coauthors, and distance at most two from the authors' earlier result, proved in its own Lean project. Cited, not read: Stanley's transfer, through the authors' earlier result and Remark 13 of Lee; the edge criterion of Ikebe and Tamura and of Hibi and Li, as reported by Lee; and Chvátal's theorem, as Theorem 1 of the source. Our reading of the sources: that the source states the complexity on bipartite and distance-hereditary graphs as open; that its Theorem 30 also gives the distances of the examples on paths; that its Observation 27 is the comparability of adjacent upper sets in these coordinates; and that the coordinates, the interval test with one anchor, the deletion operator and the treatment of the polytope come from the authors' earlier result on distance at most two, length three being the part added here.\n\n[Criterion for distance at most three](lean/BipartiteThreeMoves/Main.lean#L141 \"BipartiteThreeMoves.main\") · [Greatest feasible sets and union closure](lean/BipartiteThreeMoves/Greatest.lean#L284 \"BipartiteThreeMoves.greatest\") · [The procedure and its 46|V|⁴ rounds](lean/BipartiteThreeMoves/Decision.lean#L232 \"BipartiteThreeMoves.decision\") · [The polytope form](lean/BipartiteThreeMoves/Polytope.lean#L571 \"BipartiteThreeMoves.Polytope.criterion_polytope\")\n\n[Guide](GUIDE.pdf) · [Research note](bipartite-three-moves.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `BipartiteThreeMoves`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2749,
+      "text": "Let $`G=(V,E)`$ be a finite simple graph. Two independent sets $`I,J`$ are adjacent if the graph induced by $`I\\triangle J`$ is connected (and so nonempty); by a theorem of Chvátal (cited, not read; as stated in Theorem 1 of the source), this is adjacency of vertices of the independent set polytope. The distance of $`I`$ and $`J`$ is the least number of such moves between them.\n\nLet $`G`$ be bipartite with classes $`V\\setminus R`$ and $`R`$. A set $`X`$ is upper if it contains the neighbours in $`R`$ of each of its members outside $`R`$. The map $`I\\mapsto I\\triangle R`$ carries independent sets to upper sets and keeps symmetric differences. For upper $`P,Q`$ put $`A=Q\\setminus P`$, $`B=P\\setminus Q`$, and for anchors $`u,w\\in V`$ put $`b=(B\\cup\\{u,w\\})\\setminus A`$.\n\n- **Interval test** $`\\mathrm{Int}(P,Q)`$: $`P\\subseteq Q`$, and for some $`u,w\\in A`$ any two vertices of $`A`$ not joined in $`G[A]`$ to $`u`$ or $`w`$ are joined in $`G[A]`$.\n- **Roof test**: for some anchors $`u,w`$, a set $`X`$ disjoint from $`P\\cup Q`$ with $`P\\cup Q\\cup X`$ upper, $`u,w\\in A\\cup X`$ with every vertex of $`A\\cup X`$ joined in $`G[A\\cup X]`$ to $`u`$ or $`w`$, $`G[B\\cup X]`$ connected and $`b\\ne\\emptyset`$.\n- **Zigzag test**: for some anchors $`u,w`$, a set $`X`$ disjoint from $`P\\triangle Q`$ satisfying the four clauses (Z1)–(Z4) of the note, with the up part $`C_{A\\cup(X\\setminus P)}(u)`$, the down part $`C_{A\\cup(X\\cap P)}(w)`$ and a core that must induce a connected graph.\n\n**Theorem 1.** With $`P=I\\triangle R`$ and $`Q=J\\triangle R`$, the distance of $`I`$ and $`J`$ is at most three if and only if $`P=Q`$, or $`\\mathrm{Int}(P,Q)`$, or $`\\mathrm{Int}(Q,P)`$, or one of the four roof tests $`\\mathrm{Roof}_{G,R}(P,Q)`$, $`\\mathrm{Roof}_{G,R}(Q,P)`$, $`\\mathrm{Roof}_{G,R^c}(P^c,Q^c)`$, $`\\mathrm{Roof}_{G,R^c}(Q^c,P^c)`$, or one of the two zigzag tests $`\\mathrm{Zig}_{G,R}(P,Q)`$, $`\\mathrm{Zig}_{G,R}(Q,P)`$ holds.\n\n**Theorem 2.** For every finite graph, every $`R`$, upper $`P,Q`$ and anchors $`u,w`$, the roof-feasible sets are closed under union, and if there is one, the result of $`|V|`$ deletion rounds from $`V\\setminus(P\\cup Q)`$ is the greatest of them and is unchanged by one more round; the same holds for zigzag. Bipartiteness is not used.\n\n**Theorem 3.** The procedure answers \"true\" if and only if the distance is at most three, and its declared number of rounds is at most $`46|V|^4`$.\n\nA round stands for one pass over the pairs of vertices; the count is a definition beside the answer, it does not count the work inside a round, set operations or storage, and the procedure returns no sequence. The criterion holds exactly when the two indicator vectors are joined by a walk of at most three edges of the polytope."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 23,
+      "chars": 1992,
+      "text": "- **Lazy steps.** In upper coordinates, two upper sets are adjacent exactly when one contains the other and their difference induces a connected graph, because no edge joins $`P\\setminus Q`$ to $`Q\\setminus P`$. So a route of at most three moves is a word of three steps up (U) or down (D), with repetitions allowed.\n- **Eight words, three tests.** Reading a route backwards reverses the word and swaps U and D; passing to complements with $`R^c`$ in place of $`R`$ swaps U and D only. The words UUU and DDD give the interval tests, UUD, UDD, DDU and DUU the four roof tests, UDU and DUD the two zigzag tests. In each case the intermediate upper sets are rebuilt from one set $`X`$ and two anchors.\n- **Greatest feasible sets.** A deletion round keeps the vertices of $`X`$ that the clauses still allow; it is monotone and only deletes. Every feasible set is fixed by the round, a fixed set containing a feasible one is feasible, so the union of two feasible sets is feasible and the fixed point reached from the largest candidate contains them all. The clause $`b\\ne\\emptyset`$ cannot be dropped: on a path of three vertices with an isolated fourth vertex, $`\\{0\\}`$ and $`\\{2\\}`$ satisfy the other clauses and their union does not.\n- **Counting rounds.** A growth inside $`X`$ needs at most $`|V|`$ rounds; adding the counts over two interval, four roof and two zigzag tests and all pairs of anchors gives $`22n^4+16n^3+8n^2\\le46n^4`$.\n\nOn the path $`0,1,2,3,4`$ with $`R=\\{1,3\\}`$, the sets $`\\{0,4\\}`$ and $`\\{2\\}`$ are at distance exactly three, through $`\\{4\\}`$ and $`\\emptyset`$; the weight $`[0\\in I]-[2\\in I]+[4\\in I]`$ drops by at most one per move and falls from $`2`$ to $`-1`$. Their upper sets $`\\{0,1,3,4\\}`$ and $`\\{1,2,3\\}`$ are incomparable, and the route has the word DDU. For $`P=\\{1\\}`$ and $`Q=\\{3\\}`$ with $`u=w=3`$, the set $`X=\\{2\\}`$ is roof-feasible: $`P\\cup Q\\cup X=\\{1,2,3\\}`$ is upper, $`A\\cup X=\\{2,3\\}`$ and $`B\\cup X=\\{1,2\\}`$ are connected, and $`b=\\{1\\}`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 32,
+      "chars": 2181,
+      "text": "Lean proves the criterion, the union closure and greatest feasible sets, the correctness of the procedure with the bound $`46|V|^4`$ on its declared rounds, the isomorphism of the graph of independent sets with the graph of exposed edges of the real polytope, and every lemma and proposition of the note; the examples on the five-vertex path and on the path with an isolated vertex are checked on these fixed graphs by evaluation. Outside Lean lie the results quoted from the literature: the theorems and observations of Cardinal and coauthors (chain graphs in time $`O(n^2)`$, NP-completeness of length two on planar graphs of bounded degree, distances on paths and cycles), the results of Lee on chain and order polytopes, the diameter bound of Aliniaeifard and coauthors, and distance at most two from the authors' earlier result, proved in its own Lean project. Cited, not read: Stanley's transfer, through the authors' earlier result and Remark 13 of Lee; the edge criterion of Ikebe and Tamura and of Hibi and Li, as reported by Lee; and Chvátal's theorem, as Theorem 1 of the source. Our reading of the sources: that the source states the complexity on bipartite and distance-hereditary graphs as open; that its Theorem 30 also gives the distances of the examples on paths; that its Observation 27 is the comparability of adjacent upper sets in these coordinates; and that the coordinates, the interval test with one anchor, the deletion operator and the treatment of the polytope come from the authors' earlier result on distance at most two, length three being the part added here.\n\n[Criterion for distance at most three](lean/BipartiteThreeMoves/Main.lean#L141 \"BipartiteThreeMoves.main\") · [Greatest feasible sets and union closure](lean/BipartiteThreeMoves/Greatest.lean#L284 \"BipartiteThreeMoves.greatest\") · [The procedure and its 46|V|⁴ rounds](lean/BipartiteThreeMoves/Decision.lean#L232 \"BipartiteThreeMoves.decision\") · [The polytope form](lean/BipartiteThreeMoves/Polytope.lean#L571 \"BipartiteThreeMoves.Polytope.criterion_polytope\")\n\n[Guide](GUIDE.pdf) · [Research note](bipartite-three-moves.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 40,
+      "chars": 228,
+      "text": "The default Lake target is `BipartiteThreeMoves`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §6",
+      "target": "https://arxiv.org/abs/2604.24132v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Criterion for distance at most three",
+      "target": "lean/BipartiteThreeMoves/Main.lean#L141",
+      "kind": "declaration",
+      "line": 36
+    },
+    {
+      "text": "Greatest feasible sets and union closure",
+      "target": "lean/BipartiteThreeMoves/Greatest.lean#L284",
+      "kind": "declaration",
+      "line": 36
+    },
+    {
+      "text": "The procedure and its 46|V|⁴ rounds",
+      "target": "lean/BipartiteThreeMoves/Decision.lean#L232",
+      "kind": "declaration",
+      "line": 36
+    },
+    {
+      "text": "The polytope form",
+      "target": "lean/BipartiteThreeMoves/Polytope.lean#L571",
+      "kind": "declaration",
+      "line": 36
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 38
+    },
+    {
+      "text": "Research note",
+      "target": "bipartite-three-moves.pdf",
+      "kind": "pdf",
+      "line": 38
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 38
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 38
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Criterion for distance at most three",
+      "path": "lean/BipartiteThreeMoves/Main.lean",
+      "repo_path": "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Main.lean",
+      "line": 141,
+      "symbol": "BipartiteThreeMoves.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Greatest feasible sets and union closure",
+      "path": "lean/BipartiteThreeMoves/Greatest.lean",
+      "repo_path": "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Greatest.lean",
+      "line": 284,
+      "symbol": "BipartiteThreeMoves.greatest",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The procedure and its 46|V|⁴ rounds",
+      "path": "lean/BipartiteThreeMoves/Decision.lean",
+      "repo_path": "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Decision.lean",
+      "line": 232,
+      "symbol": "BipartiteThreeMoves.decision",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The polytope form",
+      "path": "lean/BipartiteThreeMoves/Polytope.lean",
+      "repo_path": "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Polytope.lean",
+      "line": 571,
+      "symbol": "BipartiteThreeMoves.Polytope.criterion_polytope",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2604.24132v2",
+        "base": "2604.24132",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2604.24132v2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case of threshold three on bipartite graphs of the question of Cardinal, Mann, A. Suzuki, T. Suzuki, Tamura and Zhou whether their algorithmic result on shortest reconfiguration sequences of independent sets extends to bipartite graphs: for two independent sets of a finite bipartite graph we give an exact criterion for distance at most three on the independent set polytope, made of an interval test and two kinds of tests that inspect one set for each pair of vertices, and an explicit procedure that evaluates it with at most $`46|V|^4`$ declared rounds.",
+      "line": 3,
+      "triggers": [
+        "settles"
+      ]
+    },
+    {
+      "sentence": "Two independent sets $`I,J`$ are adjacent if the graph induced by $`I\\triangle J`$ is connected (and so nonempty); by a theorem of Chvátal (cited, not read; as stated in Theorem 1 of the source), this is adjacency of vertices of the independent set polytope.",
+      "line": 7,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "**Theorem 3.** The procedure answers \"true\" if and only if the distance is at most three, and its declared number of rounds is at most $`46|V|^4`$.",
+      "line": 19,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "A round stands for one pass over the pairs of vertices; the count is a definition beside the answer, it does not count the work inside a round, set operations or storage, and the procedure returns no sequence.",
+      "line": 21,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Outside Lean lie the results quoted from the literature: the theorems and observations of Cardinal and coauthors (chain graphs in time $`O(n^2)`$, NP-completeness of length two on planar graphs of bounded degree, distances on paths and cycles), the results of Lee on chain and order polytopes, the diameter bound of Aliniaeifard and coauthors, and distance at most two from the authors' earlier result, proved in its own Lean project.",
+      "line": 34,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: Stanley's transfer, through the authors' earlier result and Remark 13 of Lee; the edge criterion of Ikebe and Tamura and of Hibi and Li, as reported by Lee; and Chvátal's theorem, as Theorem 1 of the source.",
+      "line": 34,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean lie the results quoted from the literature: the theorems and observations of Cardinal and coauthors (chain graphs in time $`O(n^2)`$, NP-completeness of length two on planar graphs of bounded degree, distances on paths and cycles), the results of Lee on chain and order polytopes, the diameter bound of Aliniaeifard and coauthors, and distance at most two from the authors' earlier result, proved in its own Lean project.",
+      "line": 34
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/bipartite-three-moves/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/bipartite-three-moves/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/bipartite-three-moves/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/bipartite-three-moves/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BipartiteThreeMoves",
+        "default_targets": [
+          "BipartiteThreeMoves"
+        ],
+        "lean_libs": [
+          "BipartiteThreeMoves"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BipartiteThreeMoves"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 10,
+    "lean_lines": 2959,
+    "lean_bytes": 127939,
+    "statement_files": 8,
+    "statement_file_paths": [
+      "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Anchors.lean",
+      "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Basic.lean",
+      "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Decision.lean",
+      "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Greatest.lean",
+      "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Main.lean",
+      "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Polytope.lean",
+      "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Routes.lean",
+      "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Sanity.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 8262,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2604.24132v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BipartiteThreeMoves.main",
+        "description": "Criterion for distance at most three",
+        "path": "lean/BipartiteThreeMoves/Main.lean#L141",
+        "repo_path": "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Main.lean",
+        "line": 141,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BipartiteThreeMoves.greatest",
+        "description": "Greatest feasible sets and union closure",
+        "path": "lean/BipartiteThreeMoves/Greatest.lean#L284",
+        "repo_path": "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Greatest.lean",
+        "line": 284,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BipartiteThreeMoves.decision",
+        "description": "The procedure and its 46|V|⁴ rounds",
+        "path": "lean/BipartiteThreeMoves/Decision.lean#L232",
+        "repo_path": "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Decision.lean",
+        "line": 232,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BipartiteThreeMoves.Polytope.criterion_polytope",
+        "description": "The criterion for walks of at most three edges of the real independent-set polytope.",
+        "path": "lean/BipartiteThreeMoves/Polytope.lean#L571",
+        "repo_path": "problems/bipartite-three-moves/lean/BipartiteThreeMoves/Polytope.lean",
+        "line": 571,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/bipartite-three-moves/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "What is the complexity of SymISR on bipartite graphs when the threshold $`k`$ is part of the input, or for each fixed $`k\\ge4`$?"
+    ],
+    "open_sources": [
+      "problems/bipartite-three-moves/bipartite-three-moves.pdf#page=6"
+    ],
+    "question_source": "problems/bipartite-three-moves/README.md",
+    "idea_source": "problems/bipartite-three-moves/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Suzuki",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "J. Cardinal",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "K. Mann",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "T. Suzuki",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "X. Zhou",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "Y. Tamura",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "bipartite-three-moves",
+        "b": "two-moves-on-bipartite-polytopes",
+        "other": "two-moves-on-bipartite-polytopes",
+        "reason": "Shortest paths in bipartite independent-set polytopes",
+        "url": "https://arxiv.org/abs/2604.24132"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

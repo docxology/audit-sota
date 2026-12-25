@@ -1,0 +1,1312 @@
+{
+  "chunk": "chunk-17",
+  "audited_at": "2026-12-24",
+  "methods_applied": [
+    "critical_review.claim_evidence_audit",
+    "critical_review.citation_integrity_review",
+    "critical_review.reproducibility_assessment",
+    "critical_review.logical_coherence_review",
+    "osint_integrity.claim_provenance_verification",
+    "research_methods.evidence_grading",
+    "research_methods.analytic_confidence_assessment"
+  ],
+  "records": [
+    {
+      "id": "subsampled-gaussian-privacy",
+      "title": "Privacy curves of the subsampled Gaussian mechanism: one crossing and the order of remove and add",
+      "field": "Learning theory and privacy",
+      "date": "2026-12-04",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Both conjectures match source statements and four resolved Lean declarations; mechanism-to-pair reduction and cited-not-read Ehrhard literature are explicitly outside Lean.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README Result (README:5-24) and papers.json result: crossing of deterministic and Poisson batch curves in Theorem 1, remove dominance in Theorem 2, and angle-halving proof of Ehrhard concavity in Theorem 3. The 'for the pairs of measures' qualifier preserves the disclosed unformalized mechanism-to-pair bridge."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: for sigma>0 and integer T>=2 the deterministic and Poisson batch curves cross exactly once, with Conjecture 4.3 holding for epsilon_0=epsilon_1=epsilon_* (and coincident curves for T=1).",
+          "evidence_offered": "Lean theorems SubsampledGaussian.main_crossing (Main.lean:13) and existsUnique_crossing (Main.lean:26); source arXiv:2403.17673v2 Theorem 4.2 and Conjecture 4.3.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declarations and stated lines verified in the source clone; live arXiv PDF confirms Theorem 4.2 (p.~10) and Conjecture 4.3 (p.~12) wording. No kernel rebuild was run."
+        },
+        {
+          "claim": "Theorem 2: under k-fold composition the remove curve dominates the add curve for all sigma>0, k>=1, gamma in [0,1], epsilon>=0, settling Conjecture 12 of Lebeda et al.",
+          "evidence_offered": "Lean theorem SubsampledGaussian.main_addRemove (Main.lean:17); source arXiv:2405.20769v2 Conjecture 12.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration resolves at stated line; README Theorem 2 matches source Conjecture 12 text located in the live PDF (p.~14)."
+        },
+        {
+          "claim": "Theorem 3: Ehrhard concavity for sublevel sets of convex functions (and hence the sign-change argument) is proved from Mathlib by angle halving.",
+          "evidence_offered": "Lean theorem Ehrhard.ehrhard_sublevel (Ehrhard/Multi.lean:91); proof sketch README:26-34 and Ehrhard/ files.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration resolves at stated line; angle-halving route described in README and Lean README; other Ehrhard Lean developments are disclosed as not used."
+        },
+        {
+          "claim": "The passage from the Gaussian mechanism to the tightly dominating pairs is a theorem of the sources and is not formalized.",
+          "evidence_offered": "Explicit disclosure README:36-38; Chua et al. and Lebeda et al. arXiv links; Zhu-Dong-Wang attribution in lean/README.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Scope boundary is clearly stated: Lean proves the measure-pair theorems, while the mechanism application rests on an unformalized published reduction."
+        },
+        {
+          "claim": "No earlier answer to either conjecture was found in a search of 24 November 2026.",
+          "evidence_offered": "None beyond the dated statement (README:3); no search log supplied.",
+          "evidence_type": "none",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Priority wording is time-stamped and qualified; it was not independently re-searched."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 links resolve at stated lines in clone: SubsampledGaussian/Main.lean:13 main_crossing, :17 main_addRemove, :26 existsUnique_crossing, Ehrhard/Multi.lean:91 ehrhard_sublevel. 21 Lean files/3102 lines, 18 statement-bearing files, 1 Lake root (targets SubsampledGaussian, Ehrhard), toolchain leanprover/lean4:v4.33.1, mathlib 0df444a360ea. Forbidden token total 0 (no sorry/admit/axiom/native_decide). CI: ancestor-reused from successful direct run 48877345746 at 7ee92fc (group 3), inputs unchanged since 99d5fe0; pinned run 51438228280 cancelled overall. No local kernel recheck."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 2,
+        "attribution_flags": [],
+        "notes": "Live checks (2026-12-24) returned HTTP 200 for both arXiv links with matching titles: arXiv:2403.17673v2 'How Private are DP-SGD Implementations?' (Chua et al.) and arXiv:2405.20769v2 'Avoiding Pitfalls for Privacy Accounting of Subsampled Mechanisms under Composition' (Lebeda et al.). Ehrhard, Latala, Borell, van Handel and Fernandez-Unzueta et al. are explicitly cited-not-read; additional sources (Zhu-Dong-Wang, Mironov-Talwar-Zhang) appear in lean/README without main-README links."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused (successful direct run 48877345746 at 7ee92fc, group 3); pinned run 51438228280 cancelled overall",
+        "notes": "README build instructions: cd problems/subsampled-gaussian-privacy/lean; lake exe cache get; lake build. Default target SubsampledGaussian; pure Mathlib dependency pinned 0df444a360ea; research note, guide and lean/README present. Mechanism-to-pair passage and cited literature remain outside Lean."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove two conjectures on the Poisson subsampled Gaussian mechanism exactly as their authors posed them, for the pairs of measures that the sources show to describe the mechanism",
+          "No earlier answer to either conjecture was found in a search of 24 November 2026."
+        ],
+        "assessment": "hedged",
+        "notes": "Both source conjectures are named and linked (Chua et al. Conjecture 4.3; Lebeda et al. Conjecture 12), and both live PDFs confirm the question statements. Novelty rests on an unreported dated search and is not independently verified."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve at stated lines and match README Theorems 1-3; live arXiv PDFs confirm Conjecture 4.3, Theorem 4.2 and Conjecture 12 wording.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/subsampled-gaussian-privacy/README.md:40",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.citation_integrity_review", "critical_review.logical_coherence_review", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "The mechanism-to-pairs reduction is unformalized and Ehrhard-related literature is cited-not-read; both limitations are explicitly disclosed in the formal-verification section.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/subsampled-gaussian-privacy/README.md:38",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Novelty rests on an unreported search of 24 November 2026; no external novelty check was performed.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/subsampled-gaussian-privacy/README.md:3",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment", "critical_review.claim_evidence_audit"]
+        },
+        {
+          "finding": "No local kernel build; CI evidence is ancestor reuse at 7ee92fc while the pinned run at fa9259a was cancelled overall.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:405",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Both conjectures are formalized on the exact measure pairs, with Ehrhard proved from Mathlib rather than assumed.",
+        "Clear separation between Lean-proved measure theorems and the unformalized mechanism reduction; cited-not-read literature is labeled.",
+        "Source conjectures are named and linked, and both live arXiv versions match the claimed statements."
+      ],
+      "gaps": [
+        "Mechanism-to-pair reduction relies on a cited theorem outside Lean.",
+        "No independent kernel rebuild or independent novelty search was performed."
+      ],
+      "next_check": "Build problems/subsampled-gaussian-privacy/lean with Lean 4.33.1 and confirm the kernel accepts main_crossing, main_addRemove and ehrhard_sublevel."
+    },
+    {
+      "id": "switched-lyapunov-pieces",
+      "title": "Quadratic pieces against fewer quadratic pieces for switched linear systems",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Sharp piece-to-piece factor theorems match four resolved Lean declarations; problem-source list is unnamed and novelty rests on an unverified dated search.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README Result Theorems 1-3 and proof sketch (README:5-30): sharp ceil(m/m') factor for m<=n, duration threshold log ceil(m/m')/(2a) at a>0, and two-matrix sharpness. It omits only the N>=2 and m'>=1 parameter bounds without distortion."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: for 1<=m<=n, m'>=1, N>=2 and real a, the least factor converting an m-piece quadratic certificate into an m'-piece certificate is ceil(m/m').",
+          "evidence_offered": "Lean theorem SwitchedLyapunovPieces.pieces_main (Pieces.lean:125) and Statement PiecesStatement (Statement.lean:35-39); proof sketch README:23-27.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration and line verified; grouped-sum upper bound and pigeonhole lower bound in README match the formal statement. No kernel rebuild performed."
+        },
+        {
+          "claim": "Theorem 2: for a>0 the least time span tau over which some maximum of m' quadratic forms satisfies V'(Phi x)<=V'(x) is log ceil(m/m')/(2a).",
+          "evidence_offered": "Lean theorem SwitchedLyapunovPieces.pieces_span_main (Pieces.lean:133) and PiecesSpanStatement (Statement.lean:41-43).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration resolves at stated line and statement uses IsLeast with 0<=tau; matches README Theorem 2."
+        },
+        {
+          "claim": "Theorem 3 / corollary: universal factors ceil(m/m') and n apply, no factor below ceil(min(m,n)/m') works, and in R^3 two pieces against three pieces has least factor 2; two-matrix systems attain both bounds.",
+          "evidence_offered": "Lean theorems pieces_bounds (Pieces.lean:108) and pieces_three_two (SanityMore.lean:46); proof sketch README:25-30.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declarations resolve and cover the dimension-three corollary; two-matrix test systems described in proof sketch."
+        },
+        {
+          "claim": "The problem comes from a list of open problems in the literature, the statements are formulated by the authors, and no source read asks them (search dated 24 November 2026).",
+          "evidence_offered": "No linked open-problem list; only one related-setting arXiv link (Ahmadi-Jungers 1504.03761v1) at README:3, plus dated search statement README:34.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Wording is qualified ('no source we read asks') and the related setting is cited, but the motivating 'list of open problems' is unnamed and untraceable."
+        },
+        {
+          "claim": "The literature remark and measurable switching signals are outside the Lean formal proof.",
+          "evidence_offered": "Lean README 'Not claimed in Lean' (lean/README.md:46-49) and README:34.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Disclosed explicitly; formal scope is restricted to finite products of matrix exponentials and the proven theorems."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "decide", "set_option"],
+        "notes": "All 4 links resolve at stated lines: Pieces.lean:125 pieces_main, :133 pieces_span_main, :108 pieces_bounds, SanityMore.lean:46 pieces_three_two. 15 Lean files/2260 lines, 12 statement-bearing files, 1 Lake root (target SwitchedLyapunovPieces), toolchain v4.33.1, mathlib 0df444a360ea. Forbidden token total 0; static scan has benign autoImplicit/decide/set_option only. CI: ancestor-reused from successful direct run 48877345746 at 7ee92fc (group 4), inputs unchanged since 13e636e; pinned run fa9259a cancelled overall. No local kernel recheck."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Single external link arXiv:1504.03761v1 (live HTTP 200; title 'Lower Bounds on Complexity of Lyapunov Functions for Switched Linear Systems', Ahmadi and Jungers) matches the Related setting label. Formal-verification prose also names Ahmadi, Jungers, Parrilo and Roozbehani without links. No cited-not-read statements."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused (successful direct run 48877345746 at 7ee92fc, group 4); pinned run fa9259a cancelled overall",
+        "notes": "README build instructions include lake exe cache get and lake build; default target SwitchedLyapunovPieces; definitions/test systems copied from companion Lean project as disclosed; 15 files/2260 lines; PDFs and lean/README present."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "The problem comes from a list of open problems drawn from the research literature; the statements are formulated by us, and no source we read asks them.",
+          "A search dated 24 November 2026 did not find a factor between m and m' pieces stated."
+        ],
+        "assessment": "hedged",
+        "notes": "Novelty is explicitly bounded by 'no source we read' and a dated search, so it is not an overclaim; the underlying open-problem list is not named or linked and the search is not independently reproducible."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve at stated lines and the Lean statements match Theorems 1-3 and the R^3 corollary.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/switched-lyapunov-pieces/README.md:36",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "The 'list of open problems' motivating the question is unnamed and unlinked; only a related-setting arXiv paper is cited.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/switched-lyapunov-pieces/README.md:3",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Novelty rests on a dated search (24 November 2026) without a search log, though worded as 'no source we read asks'.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/switched-lyapunov-pieces/README.md:34",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment", "critical_review.claim_evidence_audit"]
+        },
+        {
+          "finding": "No local kernel build; CI evidence is ancestor reuse at 7ee92fc while the pinned run was cancelled overall.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:406",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Sharp bounds with explicit two-matrix extremal constructions, all stated in a dedicated Statement.lean.",
+        "Companion-result dependencies and the unformalized literature remark are disclosed.",
+        "Lean static scan is clean and declaration links are exact."
+      ],
+      "gaps": [
+        "The motivating open-problem list is unnamed and unlinked.",
+        "Novelty and literature remarks are not independently verified; no local kernel rebuild."
+      ],
+      "next_check": "Identify or obtain the cited open-problem list (or search the literature for the ceil(m/m') factor) to substantiate the provenance claim, and rebuild the Lean project."
+    },
+    {
+      "id": "switched-lyapunov-ratio",
+      "title": "One quadratic form against m quadratic pieces for switched linear systems",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Sharp single-form factor theorems match four resolved Lean declarations; problem list is unnamed, novelty search unverified, and cited literature mostly unlinked.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README Result Theorems 1-2 and sharpness (README:5-30): least factor min(m,n) and duration log min(m,n)/(2a), attained by two-mode systems. Theorem 3 (exponential-bound factor n) is omitted from the summary but not contradicted."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: for n,m>=1, N>=2 and real a, the least factor replacing an m-piece quadratic certificate by one quadratic form is min(m,n).",
+          "evidence_offered": "Lean theorem SwitchedLyapunovRatio.ratio_main (Main.lean:214) and Statement RatioStatement (Statement.lean:67-69).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration and line verified; sum bound m and determinant/John bound n match README proof sketch."
+        },
+        {
+          "claim": "Theorem 2: for a>0 the least time span tau for nonincrease is log min(m,n)/(2a).",
+          "evidence_offered": "Lean theorem SwitchedLyapunovRatio.dwell_main (Main.lean:225) and DwellStatement (Statement.lean:73-77).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration resolves at stated line; README Theorem 2 matches IsLeast formulation over tau>=0."
+        },
+        {
+          "claim": "Theorem 3: if transitions only satisfy an exponential decay bound ||Phi x||<=C e^{-at}||x||, the least factor is n.",
+          "evidence_offered": "Lean theorem SwitchedLyapunovRatio.stable_main (Main.lean:256) and StableStatement (Statement.lean:82-85).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration resolves at stated line; matches README Theorem 3."
+        },
+        {
+          "claim": "In R^3 with two matrices the least factor is 2 for two pieces and 3 for every m>=3.",
+          "evidence_offered": "Lean theorem SwitchedLyapunovRatio.ratio_dim_three (Sanity.lean:111).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration resolves at stated line and matches README corollary."
+        },
+        {
+          "claim": "The problem comes from an open-problem list in the literature, statements are formulated by the authors, and a search dated 24 November 2026 found no dependence on m, no Theorem 2 and no two-matrix sufficiency in dimension >=3.",
+          "evidence_offered": "No linked open-problem list; one related-setting arXiv link (1504.03761v1) and dated search sentence (README:34).",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Dated and bounded wording avoids overclaiming, but the open-problem list is untraceable and the search is not reproducible."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "decide", "set_option"],
+        "notes": "All 4 links resolve at stated lines: Main.lean:214 ratio_main, :225 dwell_main, :256 stable_main, Sanity.lean:111 ratio_dim_three. 11 Lean files/1875 lines, 9 statement-bearing files, 1 Lake root (target SwitchedLyapunovRatio), toolchain v4.33.1, mathlib 0df444a360ea. Forbidden token total 0; benign decide/autoImplicit/set_option only. CI: ancestor-reused from successful direct run 48877345746 at 7ee92fc (group 4), inputs unchanged since 13e636e; pinned run fa9259a cancelled overall. No local kernel recheck."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Single external link arXiv:1504.03761v1 resolves live (HTTP 200) with matching title and authors; it supports the related setting only. Ahmadi and Jungers are credited for maxima of quadratic forms; Parrilo-Jadbabaie and Gurvits-Samorodnitsky are named without links. No cited-not-read language."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused (successful direct run 48877345746 at 7ee92fc, group 4); pinned run fa9259a cancelled overall",
+        "notes": "README build instructions include lake exe cache get and lake build; default target SwitchedLyapunovRatio; transitions defined inductively; open question recorded from note PDF page 3; 11 files/1875 lines; PDFs and lean/README present."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "The problem comes from a list of open problems drawn from the research literature; the statements are formulated by us, and no source we read asks them.",
+          "A search dated 24 November 2026 did not find the dependence on m, Theorem 2, or the sufficiency of two matrices in dimension at least three."
+        ],
+        "assessment": "hedged",
+        "notes": "The quoted open question ('exact factor between m and m' pieces for 2<=m'<m') is preserved in papers.json; priority is bounded by 'no source we read' and a dated search, which is not independently verified."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve at stated lines and match Theorems 1-3 and the dimension-three corollary.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/switched-lyapunov-ratio/README.md:36",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "The motivating open-problem list is unnamed; only the Ahmadi-Jungers related-setting paper is linked, while other literature names are unlinked.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/switched-lyapunov-ratio/README.md:3",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Dated novelty search and open question lack external substantiation, though wording is appropriately hedged.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/switched-lyapunov-ratio/README.md:34",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment", "critical_review.claim_evidence_audit"]
+        },
+        {
+          "finding": "No local kernel build; CI evidence is ancestor reuse at 7ee92fc while the pinned run was cancelled overall.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:407",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Three sharp constants with explicit extremal constructions and a dedicated Statement.lean.",
+        "Open question and scope exclusions (literature remark, measurable switching) are recorded.",
+        "Lean static scan is clean and links are exact."
+      ],
+      "gaps": [
+        "Open-problem list and priority search are not traceable externally.",
+        "Several named literature results have no links; no local kernel rebuild."
+      ],
+      "next_check": "Search the literature for a min(m,n) factor or locate the cited open-problem list, and rebuild SwitchedLyapunovRatio under Lean 4.33.1."
+    },
+    {
+      "id": "switched-minimal-generic",
+      "title": "The minimal dimensions of a switched linear system for almost all switching times",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Generic-dimension dichotomy and Example 19 match four resolved Lean declarations; source quotations and priority search remain unverified.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary accurately condenses README Result and generic-dimensions section (README:5-27): minimal dimensions constant off a nonzero real analytic zero set, dichotomy for the Hossain-Trenn reduction, and Example 19 in the second case with cos(s2-s1)=0 exceptions."
+      },
+      "claims": [
+        {
+          "claim": "For every switched linear system with jumps, there are generic numbers g_k that are the minimal realization dimensions for almost all signals; the Hossain-Trenn reduction is either minimal for almost all signals or not for almost all signals.",
+          "evidence_offered": "Lean theorem SwitchedGeneric.main (Main.lean:213) and Statement (Statement.lean:188-197).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration and line verified; Statement formalizes both definitions of AlmostAllSignals and the dichotomy. No kernel rebuild performed."
+        },
+        {
+          "claim": "There is a nonzero real analytic f such that minimal dimensions are constant off its zero set; one switch lies in the first case and Example 19 of Hossain-Trenn lies in the second case, with exceptional signals at cos(s2-s1)=0.",
+          "evidence_offered": "Lean theorems exists_generic_isMinimalProfile (Sanity.lean:564), example19_second_case (Sanity.lean:501), one_switch_first_case (Sanity.lean:494).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All three declarations resolve at stated lines; statement/proof sketch align with README."
+        },
+        {
+          "claim": "Hossain and Trenn write that they believe their method gives a minimal realization for almost all switching times but that a definite answer is still ongoing research.",
+          "evidence_offered": "Quoted sentence at README:5-6 with DOI link 10.1016/j.automatica.2023.111065 to Section 6.",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "DOI resolves live (HTTP 200; OpenAlex confirms Hossain and Trenn, Automatica 2023, 'Reduced realization for switched linear systems with known mode sequence'), but full text was not retrieved, so the exact quotation is unverified."
+        },
+        {
+          "claim": "The comparison with the Tanwani-Shim-Liberzon observability dichotomy and other literature statements are not part of the formal proof.",
+          "evidence_offered": "Explicit disclosure README:30 and lean/README.md:45-49.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scope boundary is clear; the minimal-dimension formula of the earlier note is copied with its proof."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 links resolve at stated lines: Main.lean:213 main, Sanity.lean:564 exists_generic_isMinimalProfile, :501 example19_second_case, :494 one_switch_first_case. 14 Lean files/3342 lines, 12 statement-bearing files, 1 Lake root (target SwitchedGeneric), toolchain v4.33.1, mathlib 0df444a360ea. Forbidden token total 0. CI: ancestor-reused from successful direct run 48877345746 at 7ee92fc (group 4), unchanged since 13e636e; pinned run fa9259a cancelled overall. No local kernel recheck."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["doi"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One DOI link resolves live (HTTP 200 to Elsevier); OpenAlex metadata confirms title/authors/year (Hossain, Trenn; Automatica 2023). Full text was not accessible, so quoted sentences (README:5-6) remain unverified. Tanwani-Shim-Liberzon and Hossain-Trenn theorem references in prose have no separate links."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused (successful direct run 48877345746 at 7ee92fc, group 4); pinned run fa9259a cancelled overall",
+        "notes": "README build instructions include lake exe cache get and lake build; default target SwitchedGeneric; statement file and prior-note formula included in Lean; 14 files/3342 lines; open question recorded; PDFs and lean/README present."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove, in a precise form stated by us, a dichotomy for the switching-time reduction of Hossain and Trenn",
+          "The problem comes from a list of open problems drawn from the research literature. Hossain and Trenn write that they \"believe, that our method results in a minimal realization for almost all switching times, however, a definite answer to this question is still ongoing research\"."
+        ],
+        "assessment": "hedged",
+        "notes": "The source paper is named and DOI-linked and metadata is confirmed; the exact quote is unverified without full text. No external novelty search was performed."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve at stated lines and match the dichotomy, generic analytic function, one-switch and Example 19 statements.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/switched-minimal-generic/README.md:32",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "DOI metadata for Hossain-Trenn is confirmed via live resolution and OpenAlex, but full text and the exact quoted sentences were not verified.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/switched-minimal-generic/README.md:5",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Priority framing is bounded by the named source and 'stated by us', but the open-problem list and literature comparisons are unlinked.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/switched-minimal-generic/README.md:3",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "critical_review.citation_integrity_review", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "No local kernel build; CI evidence is ancestor reuse at 7ee92fc while the pinned run was cancelled overall.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:408",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Complete formalization of the dichotomy, analytic function, one-switch case and Example 19.",
+        "Both definitions of 'almost all signals' are spelled out in Lean and match the prose.",
+        "Earlier-note minimal-dimension formula is copied with its proof; scope exclusions are explicit."
+      ],
+      "gaps": [
+        "Quoted source sentences and literature comparisons are not independently verified.",
+        "No local kernel rebuild; no independent novelty search."
+      ],
+      "next_check": "Retrieve the Hossain-Trenn Section 6 full text to confirm the quoted belief and Example 19 context."
+    },
+    {
+      "id": "switched-minimal-realization",
+      "title": "Minimal realizations of a switched linear system with a known switching signal",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "medium",
+      "one_line": "Explicit fixed-signal dimensions and open-box theorem match four resolved Lean declarations; Hossain-Trenn quotations unverified and prior-note self-citation unlinked.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorems 1-2 and Example 19 (README:5-36): explicit invariant-subspace formula for least dimensions, simultaneous attainment and uniqueness, open-box reduction dimensions, and (1,2,1) or (1,1,1) below the reduction's middle dimension 3."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: explicit numbers d_k give a lower bound for every realization in each mode and one realization attains them all, so minimal realization dimensions are unique.",
+          "evidence_offered": "Lean theorem SwitchedMinimal.main (Main.lean:12) and Statement (Statement.lean); proof sketch README:38-44.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration and line verified; Statement encodes d_k, lower bound and existence of a realizing system. No kernel rebuild performed."
+        },
+        {
+          "claim": "Theorem 2: for an open box of dwell times, the least mode dimensions are the reduction dimensions overline d_k of Hossain and Trenn, and some system attains them.",
+          "evidence_offered": "Lean theorem SwitchedMinimal.uniform_main (Main.lean:28) and UniformStatement.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration resolves at stated line; matches README Theorem 2."
+        },
+        {
+          "claim": "For one switch d_k=overline d_k for all dwell times; in Example 19 the fixed-signal dimensions are (1,2,1) or (1,1,1) while the reduction keeps 3 in the middle mode, so the reduction is not minimal there.",
+          "evidence_offered": "Lean theorems minDim_one_switch (Extras.lean:80) and example19_not_minimal (Extras.lean:92).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Both declarations resolve at stated lines and match the README statements."
+        },
+        {
+          "claim": "Hossain and Trenn write that the sequence of reduced state dimensions is not clearly unique for a minimal realization and believe their reduction is minimal for almost all switching times.",
+          "evidence_offered": "Quoted sentences at README:5-7 with DOI link 10.1016/j.automatica.2023.111065 (Sections 2.1 and 6).",
+          "evidence_type": "citation",
+          "verdict": "not-assessable",
+          "severity": "low",
+          "note": "DOI resolves live and OpenAlex metadata confirms the Hossain-Trenn Automatica 2023 paper, but full text was not retrieved, so exact quotations are unverified."
+        },
+        {
+          "claim": "A search dated 24 November 2026 did not find the formula for d_k, uniqueness of dimensions, or the box case; Example 19 fixed-signal dimensions appeared in an earlier note of the authors.",
+          "evidence_offered": "Dated search sentence README:47; earlier-note mention README:47 and 21; no link or identifier for the earlier note.",
+          "evidence_type": "none",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Priority wording is bounded, but neither the earlier note nor the search is traceable."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 links resolve at stated lines: Main.lean:12 main, :28 uniform_main, Extras.lean:80 minDim_one_switch, :92 example19_not_minimal. 12 Lean files/2486 lines, 10 statement-bearing files, 1 Lake root (target SwitchedMinimal), toolchain v4.33.1, mathlib 0df444a360ea. Forbidden token total 0. CI: ancestor-reused from successful direct run 48877345746 at 7ee92fc (group 3), unchanged since 13e636e; pinned run fa9259a cancelled overall. No local kernel recheck."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["doi"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One DOI link resolves live (HTTP 200); OpenAlex confirms Hossain-Trenn, Automatica 2023. Quoted sentences unverified without full text. Prose also cites Petreczky-van Schuppen, Woerdeman, Hossain-Trenn PAMM/ECC papers and 'an earlier note of ours' without links."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused (successful direct run 48877345746 at 7ee92fc, group 3); pinned run fa9259a cancelled overall",
+        "notes": "README build instructions include lake exe cache get and lake build; default target SwitchedMinimal; statement file and all lemmas included; 12 files/2486 lines; open question recorded (uniqueness beyond dimensions); PDFs and lean/README present."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove, in a precise form stated by us, that the dimensions of a minimal realization of a switched linear system with jumps, mode-dependent state dimensions and a fixed switching signal are unique",
+          "A search dated 24 November 2026 did not find the formula for d_k, the uniqueness of the dimensions, or the case of a box."
+        ],
+        "assessment": "hedged",
+        "notes": "Priority is bounded and the Hossain-Trenn source is linked; but the earlier note and open-problem list are unlinked and the exact source quotations are unverified."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve at stated lines and match Theorems 1-2 and the Example 19/one-switch corollaries.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/switched-minimal-realization/README.md:49",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "DOI metadata for Hossain-Trenn is confirmed, but quoted sentences in Sections 2.1/6 and comparisons to Petreczky-van Schuppen/Woerdeman are unverified and mostly unlinked.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/switched-minimal-realization/README.md:5",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Priority rests on an unreported search and an unlinked 'earlier note of ours' for the Example 19 dimensions.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/switched-minimal-realization/README.md:47",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "critical_review.citation_integrity_review", "research_methods.analytic_confidence_assessment", "critical_review.claim_evidence_audit"]
+        },
+        {
+          "finding": "No local kernel build; CI evidence is ancestor reuse at 7ee92fc while the pinned run was cancelled overall.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:409",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Explicit closed-form d_k and uniqueness theorem, plus an open-box reduction theorem, all in Lean.",
+        "Example 19 and one-switch special cases are proved and aligned with the prose.",
+        "Scope exclusions and open question are stated transparently."
+      ],
+      "gaps": [
+        "Source quotations and several prior-literature attributions are unverified or unlinked.",
+        "Earlier authors' note is not identified; no local kernel rebuild."
+      ],
+      "next_check": "Confirm the Hossain-Trenn quotations in published Sections 2.1/6 and identify the earlier note cited for Example 19."
+    },
+    {
+      "id": "switched-observability-conjecture",
+      "title": "Minimality and observability of switched linear systems with a fixed switching signal",
+      "field": "Control, realization and filtering",
+      "date": "2026-12-04",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Both counterexamples refute Engelaar Conjecture 5.4.9, match four resolved Lean declarations, and the thesis text was live-confirmed.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result and counterexamples (README:5-21): system (a) has l=2 and dimensions (0,2,1), is minimal while Sigma^1 is not observable; system (b) has l=1 and all tails observable yet is not minimal; kernel 1-s is forced in any realization of (a)."
+      },
+      "claims": [
+        {
+          "claim": "Both directions of Engelaar's Conjecture 5.4.9 fail: a minimal fixed switched system can have an unobservable tail, and a system with all tails observable need not be minimal.",
+          "evidence_offered": "Lean theorem SwitchedObservability.main (Main.lean:600), sysA_minimal (:437), sysA_tail_not_observable (:449), sysB_not_minimal (:594); source thesis Conjecture 5.4.9.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All four declarations resolve at stated lines; live thesis PDF confirms Conjecture 5.4.9 wording and records that no proof or counterexample had been found (Engelaar thesis pp. 46-47)."
+        },
+        {
+          "claim": "In system (a) every realization satisfies n1>=2 and n2>=1, because the kernel C2 J2 exp((1-s)A1) B1 must equal 1-s, which no scalar exponential can match.",
+          "evidence_offered": "Lean lower-bound theorems within Main.lean (sysA_minimal and dimension lemmas) and proof sketch README:13-21.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "The determinant argument is reproduced in the README and encoded in the Lean minimality proof; no kernel rebuild performed."
+        },
+        {
+          "claim": "The thesis refutes Conjectures 5.4.1 and 5.4.4 by examples, Example 5.4.3 contradicts the 'if' part for l=1, and Remark 2.4.6(iii) allows zero-dimensional modes; the thesis has no example against the 'only if' part.",
+          "evidence_offered": "Live thesis PDF (fse.studenttheses.ub.rug.nl/25519) and README:21.",
+          "evidence_type": "citation",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Live thesis PDF confirms Conjectures 5.4.1/5.4.4, Examples 5.4.3/5.4.6, and Remark 2.4.6(iii); wording matches the README description."
+        },
+        {
+          "claim": "The remark quoting the thesis and the neighbouring Hossain-Trenn example for zero initial state are not part of the formal proof; Lean inputs may have discontinuities accumulating at -infinity.",
+          "evidence_offered": "Explicit disclosure README:25 and lean/README.md:23.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scope is bounded clearly; the strengthened input class is a mild generalization, not an overclaim."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 links resolve at stated lines: Main.lean:600 main, :437 sysA_minimal, :449 sysA_tail_not_observable, :594 sysB_not_minimal. 5 Lean files/923 lines, 3 statement-bearing files, 1 Lake root (target SwitchedObservability), toolchain v4.33.1, mathlib 0df444a360ea. Forbidden token total 0. CI: ancestor-reused from successful direct run 48877345746 at 7ee92fc (group 4), unchanged since 99d5fe0; pinned run fa9259a cancelled overall. No local kernel recheck."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["url"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Single publisher link to the Engelaar master's thesis resolves live (HTTP 200; title 'Realization Theory for Fixed Switched Linear Systems'). Live PDF confirms Conjecture 5.4.9, prior conjectures, Examples 5.4.3/5.4.6 and Remark 2.4.6(iii). No cited-not-read language."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused (successful direct run 48877345746 at 7ee92fc, group 4); pinned run fa9259a cancelled overall",
+        "notes": "README build instructions include lake exe cache get and lake build; default target SwitchedObservability; 5 files/923 lines; statement file present; PDFs and lean/README present; remark/literature not formalized."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We answer Conjecture 5.4.9 of Engelaar's thesis on fixed switched linear systems exactly as it was posed: both directions are false"
+        ],
+        "assessment": "well-supported",
+        "notes": "The question is named and linked, the live thesis PDF confirms the exact conjecture and that no proof or counterexample was then known, and the answer is a direct two-part counterexample. No later-priority literature search was performed."
+      },
+      "findings": [
+        {
+          "finding": "All four declaration links resolve at stated lines and formalize both counterexamples plus the dimension lower bounds.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/switched-observability-conjecture/README.md:27",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Live thesis PDF confirms Conjecture 5.4.9 wording, the stated absence of proof/counterexample, and the prior conjectures/examples cited in the README.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "https://fse.studenttheses.ub.rug.nl/25519/1/mAppM_2021_EngelaarM.pdf",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "No local kernel build; CI evidence is ancestor reuse at 7ee92fc while the pinned run was cancelled overall.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:410",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Compact 5-file formalization with explicit counterexamples and dimension lower bounds.",
+        "The quoted source conjecture and prior thesis context were verified directly in the live thesis PDF.",
+        "Scope and strengthened input class are disclosed clearly."
+      ],
+      "gaps": [
+        "No local kernel rebuild was performed.",
+        "No search for later or independent refutations of Conjecture 5.4.9."
+      ],
+      "next_check": "Search citation indexes for any earlier refutation of Engelaar Conjecture 5.4.9, then rebuild SwitchedObservability under Lean 4.33.1."
+    },
+    {
+      "id": "ternary-cone-filtrations",
+      "title": "Strict inclusions between cones of ternary forms along a monomial order",
+      "field": "Moment problems and real algebraic geometry",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Cone-filtration theorem and decic example match four resolved Lean declarations and the live source; remaining case and general count are outside Lean.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorem 1, Corollary 2 and proof sketch (README:5-35): equality before v=x0^{d-2}x2^2, strict inclusions afterward and at v when x1^3>x0x2^2; ten of eighteen example inclusions strict; separating forms from triangles, Chebyshev and an explicit nonnegative form."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 1: for every degree d>=3 and monomial order x0>x1>x2, cones of initial segments equal the sums of squares above v, later monomials enlarge the cone strictly, and v does so when x1^3>x0x2^2.",
+          "evidence_offered": "Lean theorem TernaryCones.main (Main.lean:175) and Statement (Statement.lean:95-107).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration and line verified; Statement formalizes all three parts with source definitions. No kernel rebuild performed."
+        },
+        {
+          "claim": "Corollary 2: in the d=5 monomial-order example of the source, C0=...=C8=sums of squares and the ten inclusions C8 through C18 are strict.",
+          "evidence_offered": "Lean theorem TernaryCones.example_main (Example.lean:174) and ExampleStatement (Statement.lean:134-138).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration resolves at stated line; live source arXiv:2411.06468v1 Example 3.2 confirms the filtration and open question."
+        },
+        {
+          "claim": "Separating forms come from lattice triangles of Motzkin type, a Chebyshev construction, and an explicit nonnegative form for the remaining rows.",
+          "evidence_offered": "Lean theorems triangle_notMem (Triangle.lean:150), cone_eq_sumsOfSquares (Equality.lean:62) and five lemmas; proof sketch README:25-35.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Linked declarations resolve; README describes elimination, SOS, triangle, row b=1 Chebyshev and row b=0 constructions."
+        },
+        {
+          "claim": "The case x1^3<x0x2^2 at v and the general count of strict inclusions are argued in the note outside Lean from the elimination lemma and Hilbert's theorem on ternary quartics (cited, not read).",
+          "evidence_offered": "Explicit disclosure README:23,39 and lean/README.md:31-34.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Disclosure is precise: these parts are not in Lean; the example count is formalized while the general count formula is not part of the Lean statement."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 links resolve at stated lines: Main.lean:175 main, Example.lean:174 example_main, Triangle.lean:150 triangle_notMem, Equality.lean:62 cone_eq_sumsOfSquares. 14 Lean files/3184 lines, 12 statement-bearing files, 1 Lake root (target TernaryCones), toolchain v4.33.1, mathlib 0df444a360ea. Forbidden token total 0. CI: ancestor-reused from successful direct run 48877345746 at 7ee92fc (group 3), unchanged since 13e636e; pinned run fa9259a cancelled overall. No local kernel recheck."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 2,
+        "attribution_flags": [],
+        "notes": "Single arXiv link arXiv:2411.06468v1 resolves live (HTTP 200; title 'Separating Cones defined by Toric Varieties: Some Properties and Open Problems', Goel-Hess-Kuhlmann) and its Example 3.2 matches the README question. Hilbert's theorem on ternary quartics is explicitly cited-not-read; Goel-Hess-Kuhlmann and Blekherman-Smith-Velasco are named in prose without separate links."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused (successful direct run 48877345746 at 7ee92fc, group 3); pinned run fa9259a cancelled overall",
+        "notes": "README build instructions include lake exe cache get and lake build; default target TernaryCones; statement file and five lemmas present; 14 files/3184 lines; PDFs and lean/README present; remaining case and general count outside Lean."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We settle the case of ternary forms of degree 2d>=6 of the question of Goel, Hess and Kuhlmann",
+          "This answers in full the question of their Example 3.2 on ternary decics ... exactly ten of the eighteen inclusions are strict, namely the last ten."
+        ],
+        "assessment": "hedged",
+        "notes": "Source and exact question are named and verified in the live paper; prior lexicographic strictness result is credited in the README. 'Answers in full' includes the remaining-case/general-count argument that is note-only, so priority is qualified rather than fully formalized."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve at stated lines and match Theorem 1, Corollary 2 and the supporting constructions.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/ternary-cone-filtrations/README.md:41",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Live arXiv:2411.06468v1 confirms Example 3.2 and its open question, matching the cited source and README framing.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "https://arxiv.org/abs/2411.06468v1",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "The x1^3<x0x2^2 case at v and the general strict-inclusion count are argued only in the research note relying on Hilbert's cited-not-read theorem; this is explicitly disclosed.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/ternary-cone-filtrations/README.md:39",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.citation_integrity_review", "research_methods.evidence_grading", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "No local kernel build; CI evidence is ancestor reuse at 7ee92fc while the pinned run was cancelled overall.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:411",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Source definitions are formalized literally, including Zariski-closure real points and Gram-matrix cones.",
+        "Exact count of 10 strict inclusions in the decic example is proved in Lean.",
+        "Unformalized remaining case and Hilbert citation are disclosed and prior lexicographic results are credited."
+      ],
+      "gaps": [
+        "The remaining-case equality and general strict-inclusion count are not formalized and rely on an unread theorem.",
+        "No local kernel rebuild or independent novelty check."
+      ],
+      "next_check": "Build TernaryCones under Lean 4.33.1 and inspect the note-only Hilbert argument for the x1^3<x0x2^2 case."
+    },
+    {
+      "id": "tetrablock-parrott-four-by-four",
+      "title": "A 4 × 4 Parrott triple separating spectral and complete spectral sets",
+      "field": "Operator theory, evolution equations and quantum dynamics",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Explicit 4x4 Parrott triple and all clauses match resolved Lean declarations; operator-space equivalence and several cited works remain outside Lean.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorem 1 clauses 1-2 and 4 (README:5-22): explicit commuting triple of 4x4 matrices has the closed tetrablock as spectral set, and complete spectrality plus commuting-normal dilation fail. Clause 3 (no dilation with spectrum in bE) is omitted from the summary but is in the full theorem."
+      },
+      "claims": [
+        {
+          "claim": "There are explicit A1,A2,A3 in M2(C), e.g. A=(3/4 E12, 3/4 E21, 1/2 I), such that the commuting triple T_j=[[0,A_j],[0,0]] on C^2+C^2 has the closed tetrablock as a spectral set but not as a complete spectral set.",
+          "evidence_offered": "Lean theorems TetrablockParrott.main (YesMain.lean:158), isRationalSpectralSet_witness (YesSpectral.lean:301), not_isCompleteRationalSpectralSet_witness (YesComplete.lean:138).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All three declarations resolve at stated lines; Statement.lean:197-217 encodes the five-part existential statement for 2x2 blocks. No kernel rebuild performed."
+        },
+        {
+          "claim": "The triple has no normal dilation with joint spectrum in the distinguished boundary bE and no dilation to the restriction of a commuting normal triple with joint spectrum in the closed tetrablock.",
+          "evidence_offered": "Lean Statement clauses in Statement.lean:210-216, lemma/proposition proofs, and proof sketch README:24-44.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declarations main and yes-clause theorems resolve; README explains polynomial-only dilation and smallest joint-spectrum convention, matching the Lean definitions."
+        },
+        {
+          "claim": "A single 2x2 matrix polynomial P=NS satisfies the operator bound ||P(z)||<=1+(9/16)^4 while the induced block operator has norm at least 9/8, proving failure of complete spectrality.",
+          "evidence_offered": "Lean theorem norm_pPoly_le (YesComplete.lean:42) and not_isCompleteRationalSpectralSet_witness (:138); proof sketch README:39-44.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration norm_pPoly_le resolves at stated line; explicit rational constants appear in README and Lean README."
+        },
+        {
+          "claim": "Mandal and Ray prove existence in some size n and rational-dilation failure via Theorem 0.1; the explicit 2x2-block size and statement are the authors' contribution, with no priority search finding an explicit tetrablock Parrott triple as of 10 December 2026.",
+          "evidence_offered": "arXiv:2609.37698v1 Theorem 0.1 link; cited-not-read Pisier theorem as cited by Mandal and Ray; recorded search sentence README:3.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Live arXiv PDF confirms Theorem 0.1 and rational-dilation consequence; the size/statement claim is bounded by a recorded search and properly attributed as authors' own."
+        },
+        {
+          "claim": "Cited-not-read Pisier/Paulsen/Abouhajar-White-Young results and the operator-space form of Proposition 2 are outside Lean.",
+          "evidence_offered": "Explicit disclosure README:46-48 and lean/README.md:69-94.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "Disclosed precisely; the inequalities used in the formal proof are re-proved from the tetrablock definition."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 links resolve at stated lines: YesMain.lean:158 main, YesSpectral.lean:301 isRationalSpectralSet_witness, YesComplete.lean:138 not_isCompleteRationalSpectralSet_witness, :42 norm_pPoly_le. 13 Lean files/2202 lines, 11 statement-bearing files, 1 Lake root (target TetrablockParrott), toolchain v4.33.1, mathlib 0df444a360ea. Forbidden token total 0. Lean main statement quantifies dilation and normal-extension spaces over independent universes. CI: ancestor-reused from successful direct run 48877345746 at 7ee92fc (group 5), unchanged since 13e636e; pinned run fa9259a cancelled overall. No local kernel recheck."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 2,
+        "attribution_flags": [],
+        "notes": "Single arXiv link arXiv:2609.37698v1 resolves live (HTTP 200; Mandal-Rey, 'Failure of Rational Dilation on the Tetrablock via Parrott Homomorphisms') and Theorem 0.1 is located in the PDF. Pisier Corollary 3.9, Paulsen's theorem and Abouhajar-White-Young inequalities/boundary are cited-not-read as cited by Mandal and Ray; Pal, Ball-Sau, Gupta et al., and Pal-Tomar are cited in lean/README with identifiers."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused (successful direct run 48877345746 at 7ee92fc, group 5); pinned run fa9259a cancelled overall",
+        "notes": "README build instructions include lake exe cache get and lake build; default target TetrablockParrott; 13 files/2202 lines; all numbered note statements claimed formalized; operator-space form and literature exclusions outside Lean; PDFs and lean/README present."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "No source we read asks for the size, and the statement with 2x2 blocks is ours.",
+          "An explicit Parrott triple for the tetrablock was not found by the recorded search of 10 December 2026"
+        ],
+        "assessment": "hedged",
+        "notes": "Mandal-Ray source and Theorem 0.1 are named and verified live; size claim is qualified by a recorded search that is not independently reproducible. Prior explicit examples for other domains are credited."
+      },
+      "findings": [
+        {
+          "finding": "Four declaration links resolve at stated lines and match the explicit witness, spectral/complete-spectral clauses, dilation failures and quantitative polynomial bound.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/tetrablock-parrott-four-by-four/README.md:50",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Live arXiv:2609.37698v1 confirms Mandal-Ray Theorem 0.1 and rational-dilation consequence; README's attribution and stronger 2x2-block claim are accurate.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "https://arxiv.org/abs/2609.37698v1",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Operator-space identification and several literature results (Pisier, Paulsen, Abouhajar-White-Young) are outside Lean and cited-not-read; both limits are disclosed.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/tetrablock-parrott-four-by-four/README.md:48",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.citation_integrity_review", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Recorded priority search and some named literature references in README lack links, though lean/README supplies arXiv identifiers.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/tetrablock-parrott-four-by-four/README.md:3",
+          "method_ids": ["osint_integrity.claim_provenance_verification", "critical_review.citation_integrity_review", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "No local kernel build; CI evidence is ancestor reuse at 7ee92fc while the pinned run was cancelled overall.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:412",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Explicit 4x4 witness with full quantitative bounds, proving a stronger statement than the source's existential result.",
+        "Every numbered statement of the note is claimed formalized, with clear separation of note-only operator-space remarks.",
+        "Source Theorem 0.1 verified live and cited-not-read literature labeled."
+      ],
+      "gaps": [
+        "Operator-space form of Proposition 2 and several cited works remain outside Lean/not read.",
+        "Priority search is not independently reproducible; no local kernel rebuild."
+      ],
+      "next_check": "Build TetrablockParrott under Lean 4.33.1 and compare the note-only operator-space remark with Mandal-Ray (2.25) and Corollary 2.7."
+    },
+    {
+      "id": "thrackle-pattern-laws-even-eight",
+      "title": "Parity obstructions for thrackle patterns and a reduction for even figure-eights",
+      "field": "Combinatorics, graph reconfiguration and polytopes",
+      "date": "2026-12-23",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Fifty-three declarations resolve for parity laws and figure-eight reduction; source question and direct pinned build are verified, with minor literature caveats.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result Theorems 3 and 5 (README:32-40): no (K2) pattern on graphs with two vertex-disjoint odd cycles (all sizes), and for even figure-eights the touching-rotation exclusion is equivalent to no-block and no-switch laws on block tables."
+      },
+      "claims": [
+        {
+          "claim": "Theorem 3: for (K)-patterns, two disjoint cycles force pq even, a figure-eight gives pq=beta1+beta2 mod 2, a theta graph gives ab+bc+ca+[rho=rho0]=0 mod 2, and (K2) excludes 4-cycles.",
+          "evidence_offered": "Lean theorems ConwayThrackle.Gen.dumbbell_law (GenLaws.lean:165), figureEight_law (GenEight.lean:94), theta_law (GenTheta.lean:205), no_four_cycle (GenFour.lean:36).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declarations and lines verified in clone; match README theorem list. No kernel rebuild performed."
+        },
+        {
+          "claim": "Theorem 5: on C_{2p} join C_{2q} every (K)-pattern has equal hub bits, and exclusion of (K)-patterns with the touching rotation for all p,q>=3 is equivalent to the no-block law plus the no-switch law, implying Filkovic's figure-eight question.",
+          "evidence_offered": "Lean theorems xfc_hub_par (EightXFCons.lean:77), nb3_XF_iff (EightNoBlock3.lean:66), nb3_eightQuestion (:76) and related split lemmas.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declarations resolve at stated lines and match README Theorem 5 subclauses (a)-(c)."
+        },
+        {
+          "claim": "Theorem 1 and 2: thrackles restrict to subgraphs, (K) pulls back along embeddings, |E|>|V| yields two cycles/figure-eight/theta, and a thrackled C_n without triple points satisfies (K) with the rank-parity congruence.",
+          "evidence_offered": "Lean declarations Statement.lean:55, O6Restrict.lean:34, GenRestrict.lean:170, GenBicyclic.lean:269, DrawO6.lean:16, :29.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All listed declarations resolve at stated lines; README Theorem 1/2 entries align."
+        },
+        {
+          "claim": "Propositions 6-16, Theorem 4, Theorem 12 and Theorem 14 provide closed forms, sign laws and block-table laws, with N3H as a non-implication witness.",
+          "evidence_offered": "53 declaration links covering all numbered statements (README:66-119) and Lean README tables.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All 53 links resolve at stated lines; statement names match descriptions. Representative declarations checked at source."
+        },
+        {
+          "claim": "The proofs use only propext, Classical.choice and Quot.sound, and decide runs only on fixed constant-size tables.",
+          "evidence_offered": "README:59-61 and lean/README.md:14-17; static scan reports 304 decide tokens, 0 sorry/admit/axiom/native_decide, and 1 tactic macro.",
+          "evidence_type": "lean",
+          "verdict": "not-assessable",
+          "severity": "info",
+          "note": "Static scan confirms no axiom declarations or native_decide and one benign tactic macro (cyc, RankParitySum.lean:228); kernel axiom dependency was not independently re-run with #print axioms."
+        },
+        {
+          "claim": "State of the question: the best refereed bound is |E|<=1.393(|V|-1) (Xu 2021), and 24|E|<=29|V|-30 for |V|>=6 is claimed without refereeing (Houlberg, Zenodo, 17 December 2026).",
+          "evidence_offered": "Textual citations at README:14-16 and Zenodo DOI link; the cited Filkovic paper also discusses 2026 4/3 announcements by Simon and Tomar.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "The refereed/unreviewed distinction is explicit, but README omits Simon and Tomar's 4/3 announcements present in arXiv:2612.01414v1; Zenodo link returned HTTP 403 to the live probe."
+        }
+      ],
+      "lean": {
+        "declaration_links": 53,
+        "links_checked": 53,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "decide", "macro", "set_option"],
+        "notes": "All 53 declaration links resolve at stated lines in clone, including Statement.lean:55, GenLaws.lean:165, GenEight.lean:94, GenTheta.lean:205, EightNoBlock3.lean:66/76, EightOmegaEdgeSum.lean:215, EightHubMixed.lean:64. 143 Lean files/31386 lines, 140 statement-bearing files, 1 Lake root (libraries ConwayThrackle, CurveIndex), toolchain v4.33.1, mathlib 0df444a360ea. Forbidden token scan: no sorry/admit/axiom/native_decide; 304 kernel decide, 1 tactical macro (cyc) in ConwayThrackle/RankParitySum.lean:228. CI: direct pinned success for thrackle at fa9259a, run 51438228280 group 3 succeeded; overall run cancelled only because group 1 timed out. No local kernel recheck or #print axioms run."
+      },
+      "citations": {
+        "count_external": 5,
+        "kinds": ["arxiv", "doi", "url"],
+        "not_read_mentions": 0,
+        "attribution_flags": ["duplicate_link: https://arxiv.org/abs/2612.01414v1 repeated at README lines 5 and 31"],
+        "notes": "Live checks: arXiv:1002.3904 (Fulek-Pach) 200; arXiv:2612.01414v1 (Filkovic) 200, title 'Conway's thrackle conjecture: an upper bound of 5n/4'; GitHub trivial-si/ctc 200 (repo described as read as text for definitions only); Zenodo DOI 10.5281/zenodo.25348903 returned HTTP 403. Source PDF confirms Filkovic Theorem 1.1 (<=16 vertices), Lemma 3.1, Lemma 3.3 parity law, and Section 5 item 2 question; also discusses Simon/Tomar 4/3 announcements and Xu 2021. Lovasz-Pach-Szegedy, Xu, Fulek-Pach 2011 are named in prose without links."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "direct pinned success: run 51438228280 at fa9259a, group 3 job success (overall run cancelled due group 1 timeout)",
+        "notes": "README build instructions include lake exe cache get and lake build; default target ConwayThrackle importing both ConwayThrackle and CurveIndex; 143 files/31386 lines; research/guide PDFs and lean/README present; outside-Lean literature and definition sources disclosed."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "This package answers the case of dumbbells with two odd cycles: for all odd p,q>=3, every graph containing vertex-disjoint cycles of lengths p and q, at every size, admits no abstract pattern satisfying (K2)",
+          "The package also proves new laws toward the even figure-eights C_{2p} vee C_{2q}, the core of the question from 17 vertices on"
+        ],
+        "assessment": "hedged",
+        "notes": "Filkovic's question is named and linked, and the live source PDF confirms it; 'new laws' priority is not independently searched, and the state-of-question omits some 2026 4/3 announcements while labeling one unreviewed claim."
+      },
+      "findings": [
+        {
+          "finding": "All 53 declaration links resolve at stated lines and match the 16 numbered statements; 143 Lean files and 31,386 lines form a large, clean formalization.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/thrackle-pattern-laws-even-eight/README.md:67",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "This record has direct pinned CI build success: run 51438228280 at fa9259a group 3 succeeded, though the overall run was cancelled by group 1 timeout.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:242",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Static scan shows no sorry/admit/axiom/native_decide; decide (304) and one tactic macro (cyc) are benign, but the claimed propext/choice/Quot.sound axiom set was not independently re-run.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/RankParitySum.lean:228",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Live Filkovic source confirms the Section 5 item 2 question, Theorem 1.1 (<=16 vertices) and Lemma 3.3; definitions and parity literature are attributed and disclosed as outside Lean.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "https://arxiv.org/abs/2612.01414v1",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "State-of-question omits Simon and Tomar's 2026 4/3 announcements that Filkovic's cited paper discusses; the Houlberg Zenodo claim returned HTTP 403 live. Duplicate arXiv link flag is benign.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/thrackle-pattern-laws-even-eight/README.md:14",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "critical_review.claim_evidence_audit", "research_methods.analytic_confidence_assessment"]
+        }
+      ],
+      "strengths": [
+        "Large formalization with 53 resolved declarations covering all 16 numbered statements and explicit witnesses.",
+        "Direct pinned CI success for the project at fa9259a (group 3).",
+        "Source question and definitions are verified live, prior authors are credited, and unreviewed external claims are labeled."
+      ],
+      "gaps": [
+        "State-of-question literature framing omits 2026 4/3 announcements discussed by the cited source.",
+        "Outside-Lean definitions/literature and the axiom-dependency claim are not independently kernel-checked."
+      ],
+      "next_check": "Build ConwayThrackle under Lean 4.33.1 and run #print axioms on the main declarations to confirm the claimed propext/Classical.choice/Quot.sound dependency."
+    },
+    {
+      "id": "three-position-memory",
+      "title": "The exact cost of one-bit memory in three-position tracking",
+      "field": "Games, decisions and memory",
+      "date": "2026-11-27",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Exact one-bit gap, optimality, and sharp 2/3 contraction match resolved Lean declarations and the live source; statements are inline without a dedicated Statement.lean.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary matches README Result and proof sketch (README:5-24): exact optimal discounted value gap among one-bit controllers, attained by a stationary deterministic controller; sharp 2/3 oscillation contraction per clean odometry step; closed-form loss and gap beyond counting bound."
+      },
+      "claims": [
+        {
+          "claim": "For p,q in [0,1] and 0<=gamma<1, the exact gap V_full-V_bit equals (1+gamma b/(1-gamma)) * x(1-x/3)/(3(1-x)(1-2x/3)) with b=q(1-p), x=gamma(1-q)(1-p), and both optima are attained.",
+          "evidence_offered": "Lean theorem ThreePositionMemory.exact_gap_with_past_actions (PastActions.lean:180), exact_gap (ExactGap.lean:184); proof sketch README:19-24.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration and line verified; both optima are expressed as IsGreatest; Sensor carries p,q in [0,1] and gamma in [0,1). No kernel rebuild performed."
+        },
+        {
+          "claim": "The one-bit class allows time-dependent randomized guesses and memory updates, yet a stationary deterministic controller attains the optimum.",
+          "evidence_offered": "Lean definitions/ theorems optimal and optimal_initialChannel (History.lean:163,173), optimal_value (Discount.lean:190), exact_gap_with_past_actions (PastActions.lean:180); README:15-17.",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Linked declarations resolve; Lean README maps the deterministic controller claims to declarations."
+        },
+        {
+          "claim": "Each clean odometry step contracts the oscillation by a sharp factor 2/3; the kth clean step success is [1+(2/3)^{k-1}]/3, and the excess over the source counting bound has the stated closed form.",
+          "evidence_offered": "Lean theorems clean_contraction, optimal_run_success (Attainment.lean:187), excess_over_countingBound (Discount.lean:376).",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declarations resolve in source files; sharpness and excess formula are stated in README and Lean README; no kernel rebuild."
+        },
+        {
+          "claim": "The source paper's beacon-odometry model and Appendix C Proposition 3 counting bound motivate the K=3 one-bit instance, and K=3 is the smallest alphabet that neither divides nor covers the position alphabet.",
+          "evidence_offered": "arXiv:2611.03414v1 Appendix C link; Lean theorem three_smallest_one_bit (Smallest.lean:16); README:3-5.",
+          "evidence_type": "citation",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Live arXiv PDF confirms Kutay-Eryilmaz-Shroff paper, model description and Appendix C Proposition 3 equation (22); Lean theorem proves the smallest-case claim."
+        },
+        {
+          "claim": "Lean proves the result on full endpoints p,q in [0,1], 0<=gamma<1, while the note is stated on the source's interior range; other walk sizes and memory budgets require separate analysis.",
+          "evidence_offered": "Explicit disclosure README:28 and lean/README.md:46-58.",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Scope and parameter-range strength are disclosed clearly."
+        }
+      ],
+      "lean": {
+        "declaration_links": 2,
+        "links_checked": 2,
+        "broken_links": [],
+        "statement_file": false,
+        "outside_lean_disclosed": true,
+        "static_flags": ["decide"],
+        "notes": "Both links resolve at stated lines: PastActions.lean:180 exact_gap_with_past_actions and Attainment.lean:187 optimal_run_success. No dedicated Statement.lean (one of 45 problems proving inline); 9 statement-bearing modules listed by Lean README, which maps 16 statements to declarations; README links lack symbol titles (dataset symbol null). 10 Lean files/1859 lines, 1 Lake root (target ThreePositionMemory), toolchain v4.33.1, mathlib manifest revision 0df444a360ea (lakefile inputRev v4.33.1). Forbidden token total 0; benign decide=11. CI: ancestor-reused from successful direct run 48877345746 at 7ee92fc (group 5), unchanged since dc2042a; pinned run fa9259a cancelled overall. No local kernel recheck."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Live check of arXiv:2611.03414v1 returned HTTP 200 with matching title 'Finite-Memory Control of POMDPs: Fundamental Limits and Efficient Design' (Kutay, Eryilmaz, Shroff); Appendix C Proposition 3 and equation (22) located in the PDF. No cited-not-read mentions."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused (successful direct run 48877345746 at 7ee92fc, group 5); pinned run fa9259a cancelled overall",
+        "notes": "README build instructions: cd problems/three-position-memory/lean; lake build (no cache-get step in main README, though lean/README documents it as optional). Default target ThreePositionMemory; 10 files/1859 lines; statements inline without dedicated Statement.lean; PDFs and lean/README present."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "No priority or novelty wording; the source paper and Appendix C are named and linked. The result is framed as one point on the memory-performance curve."
+      },
+      "findings": [
+        {
+          "finding": "Both declaration links resolve at stated lines and match the exact gap, optimality and sharp clean-step claims; 10 Lean files, 1859 lines, no forbidden tokens.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/three-position-memory/README.md:30",
+          "method_ids": ["critical_review.claim_evidence_audit", "critical_review.logical_coherence_review", "critical_review.reproducibility_assessment", "research_methods.evidence_grading"]
+        },
+        {
+          "finding": "Live arXiv:2611.03414v1 confirms the source authors, beacon-odometry model and Appendix C Proposition 3 equation (22), matching the README attribution.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "https://arxiv.org/abs/2611.03414v1",
+          "method_ids": ["critical_review.citation_integrity_review", "osint_integrity.claim_provenance_verification", "research_methods.analytic_confidence_assessment"]
+        },
+        {
+          "finding": "Packaging observations: no dedicated Statement.lean (statements inline and mapped by lean/README), README declaration links lack symbol titles, and lakefile inputRev v4.33.1 resolves to manifest revision 0df444a360ea.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/three-position-memory/lean/README.md:24",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "critical_review.claim_evidence_audit"]
+        },
+        {
+          "finding": "No local kernel build; CI evidence is ancestor reuse at 7ee92fc while the pinned run was cancelled overall.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "audits/lean-verification.md:413",
+          "method_ids": ["critical_review.reproducibility_assessment", "research_methods.analytic_confidence_assessment", "research_methods.evidence_grading"]
+        }
+      ],
+      "strengths": [
+        "Closed-form optimal gap proved on the full parameter range including degenerate endpoints.",
+        "Deterministic stationary optimal controller and sharp 2/3 contraction are both formalized.",
+        "Source paper and Appendix C counting bound verified live; scope as one point on the memory-performance curve is explicit."
+      ],
+      "gaps": [
+        "No dedicated Statement.lean and no symbol titles on the two README declaration links, reducing link discoverability.",
+        "No local kernel rebuild; broader walk sizes and memory budgets are outside scope."
+      ],
+      "next_check": "Build ThreePositionMemory under Lean 4.33.1 and confirm the kernel accepts exact_gap_with_past_actions and optimal_run_success."
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+  "id": "nuclear-bias-pairs",
+  "title": "The nuclear norm conjecture for gradient flow: number of measurements and matrix completion",
+  "field_index": 8,
+  "field": "Learning theory and privacy",
+  "summary": "For independent measurements of symmetric $`n\\times n`$ matrices, the uniform nuclear-norm conjecture holds exactly when $`n\\le2`$, $`m\\le1`$, or the $`m`$ measurements span the full symmetric space. For matrix completion the uniform cutoff is size two.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/nuclear-bias-pairs/",
+  "paths": {
+    "readme": "problems/nuclear-bias-pairs/README.md",
+    "research_pdf": "problems/nuclear-bias-pairs/nuclear-bias-pairs.pdf",
+    "guide_pdf": "problems/nuclear-bias-pairs/GUIDE.pdf",
+    "lean_dir": "problems/nuclear-bias-pairs/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/nuclear-bias-pairs/README.md",
+      "exists": true,
+      "bytes": 7683,
+      "sha256": "3ae81d95dc11a49977b17386f3fba533622f7f3f83c64ffeddaca4feda0cb86a",
+      "git_blob_sha": "ee90aa5a8a215c8bc8fed8f71311c10a92a9b777"
+    },
+    "research_pdf": {
+      "path": "problems/nuclear-bias-pairs/nuclear-bias-pairs.pdf",
+      "exists": true,
+      "bytes": 365234,
+      "sha256": "9cf56a12471c1b104ea5a3f984f1c0bb42659f107d84708a4c4d9bcc32ffaa13",
+      "git_blob_sha": "7e6f41ccf53c6a22783fb421344aabb415d507cb"
+    },
+    "guide_pdf": {
+      "path": "problems/nuclear-bias-pairs/GUIDE.pdf",
+      "exists": true,
+      "bytes": 96195,
+      "sha256": "57f43175c6a973dec5457d78ef5aa09004b6498ffc2453ffbdf75bff1144b80d",
+      "git_blob_sha": "ded15f0657419c35d95088ea6f06b771bf70e9f7"
+    },
+    "lean_dir": {
+      "path": "problems/nuclear-bias-pairs/lean",
+      "exists": true,
+      "entries": 43
+    }
+  },
+  "readme_text": "# The nuclear norm conjecture for gradient flow: number of measurements and matrix completion\n\nWe prove a precise form, stated by us, of the question for which numbers of measurements and for which matrix completion problems the nuclear norm conjecture of Gunasekar, Woodworth, Bhojanapalli, Neyshabur and Srebro holds: for $`m`$ linearly independent measurements of symmetric $`n\\times n`$ matrices it is true for all families exactly when $`n\\le2`$, $`m\\le1`$ or $`m\\ge n(n+1)/2`$, and for matrix completion exactly when $`n\\le2`$. The conjecture says that gradient flow on a symmetric factorisation, started at $`\\alpha X_{\\mathrm{init}}`$ with $`\\alpha\\to0`$, selects a feasible matrix of least nuclear norm whenever the limits exist and fit the measurements [Source paper, §3](https://arxiv.org/abs/1705.09280v1). Gunasekar et al. prove it for commuting measurements and $`X_{\\mathrm{init}}=I`$, and Li, Luo and Lyu refute it by a matrix completion problem of size four [Counterexample](https://arxiv.org/abs/2012.09839v2). The companion result of this collection, \"The nuclear norm conjecture for gradient flow holds exactly up to size two\", decides the sizes for all measurements; we read no source that asks the questions answered here.\n\n## Result\n\nLet $`A_1,\\dots,A_m`$ be symmetric real $`n\\times n`$ matrices, $`y\\in\\mathbb R^m`$, $`\\langle A,X\\rangle=\\mathop{\\mathrm{tr}}\\nolimits (AX)`$, and\n\n```math\nM(X)=\\sum_i(y_i-\\langle A_i,X\\rangle)A_i,\\qquad f(X)=\\tfrac12\\sum_i(\\langle A_i,X\\rangle-y_i)^2,\\qquad X'=M(X)X+XM(X).\n```\n\nThe conjecture for $`(A_i)`$, $`y`$ is the statement of Section 3 of Gunasekar et al.: for every positive definite $`X_{\\mathrm{init}}`$ let $`X_\\alpha`$ be the solution of $`X'=M(X)X+XM(X)`$ on $`[0,\\infty)`$ with $`X_\\alpha(0)=\\alpha X_{\\mathrm{init}}`$; if $`X_\\infty(\\alpha)=\\lim_{t\\to\\infty}X_\\alpha(t)`$ exists for all small $`\\alpha\\gt 0`$, if $`\\widehat X=\\lim_{\\alpha\\to0}X_\\infty(\\alpha)`$ exists and $`\\langle A_i,\\widehat X\\rangle=y_i`$ for all $`i`$, then $`\\widehat X`$ has the least nuclear norm among the positive semidefinite $`Z`$ with $`\\langle A_i,Z\\rangle=y_i`$ (the feasible matrices).\n\n**Theorem 1.** The conjecture is true for all families of $`m`$ linearly independent symmetric $`n\\times n`$ matrices and all $`y`$ if and only if $`n\\le2`$, or $`m\\le1`$, or $`m\\ge n(n+1)/2`$.\n\n**Theorem 2.** The conjecture is true for all families of $`m`$ symmetric $`n\\times n`$ matrices and all $`y`$ if and only if $`n\\le2`$ or $`m\\le1`$.\n\n**Theorem 3.** In a matrix completion problem the measurements are entries of $`X`$ at different positions on or above the diagonal, $`A_i=\\frac12(E_{ab}+E_{ba})`$ with $`a\\le b`$. The conjecture is true for all matrix completion problems of size $`n`$ if and only if $`n\\le2`$.\n\nThe negative halves are witnessed with $`X_{\\mathrm{init}}=I`$: there the limits exist, fit the measurements, and have larger trace than another feasible matrix. For a positive semidefinite matrix the nuclear norm is the trace.\n\n## How the proof works\n\n- **A recipe for counterexamples (Lemma 6).** By the first phase theorem (which goes back to Li, Luo and Lyu), the solutions from $`\\alpha I`$, shifted in time, follow a trajectory $`x(s)x(s)^{\\mathsf T}`$ that leaves the origin along the leading eigenvector of $`M(0)`$. If every such trajectory inside a closed invariant set $`P`$ tends to a feasible $`E`$, flows near $`E`$ converge to feasible matrices near $`E`$, and a feasible $`Z`$ has $`\\mathop{\\mathrm{tr}}\\nolimits Z\\lt \\mathop{\\mathrm{tr}}\\nolimits E`$, then the limits exist, tend to $`E`$, and the conjecture fails.\n- **Attraction of a rank-one point (Lemma 7).** If $`xx^{\\mathsf T}`$ is feasible and $`\\bigl(\\sum_ir_iA_i\\bigr)x=0`$ forces $`\\sum_ir_iA_i=0`$, then near $`xx^{\\mathsf T}`$ one has $`2f(X)\\le c\\,|M(X)x|^2`$; the loss decays exponentially along the flow, which moves only by a multiple of $`\\sqrt{f}`$ and converges.\n- **Two measurements in size three (Proposition 4).** For the measurements $`X_{11}+2X_{22}=1`$ and $`X_{22}+\\frac12X_{12}-2X_{33}=0`$, the sign change of the third coordinate keeps the trajectory in a plane $`x=(a,b,0)`$; the region $`a\\lt 0`$, $`b+\\frac a2\\gt 0`$, $`1-a^2-2b^2\\gt 0`$ is invariant (Lemma 8), and its only critical point with smaller loss is $`z=(-2k,k,0)`$, $`k=1/\\sqrt6`$, of trace $`\\frac56`$, while $`Z=\\mathop{\\mathrm{diag}}\\nolimits (0,\\frac12,\\frac14)`$ has trace $`\\frac34`$.\n- **Matrix completion in size three (Proposition 5).** With $`X_{12}=3`$, $`X_{13}=3`$, $`X_{23}=1`$ observed, exchanging the second and third coordinates is a symmetry, so the trajectory is $`x=(u,v,v)`$ with $`u'=(3-uv)v`$, $`v'=\\frac12\\bigl((3-uv)u+(1-v^2)v\\bigr)`$ (Lemma 9). Its only critical points are the origin and $`\\pm(3,1)`$, the trajectory stays bounded, and it tends to $`z=(3,1,1)`$.\n- **All sizes and numbers (Lemmas 10, 11).** A measurement that vanishes along the flow and at $`E`$ and $`Z`$ can be added with the value $`0`$; so Proposition 4 with the entries $`X_{13}`$, $`X_{23}`$ measured gives $`m=2,3,4`$ in size three, and an example of the companion result gives $`m=5`$. A zero row and column, and a measured new diagonal entry with the value $`0`$, carry a counterexample of size $`n`$ to size $`n+1`$ with any number from $`0`$ to $`n+1`$ of new measurements; so every $`m`$ with $`2\\le m\\lt n(n+1)/2`$ occurs for every $`n\\ge3`$. If $`m\\ge n(n+1)/2`$ independent measurements are given, they span the identity and all feasible matrices have the same trace. The cases $`m\\le1`$ and $`n\\le2`$ are theorems of the companion result.\n\nIn Proposition 5, $`zz^{\\mathsf T}`$ has diagonal $`9,1,1`$ and trace $`11`$, while the completion with diagonal $`6,2,2`$ is positive semidefinite (eigenvalues $`9,1,0`$) and has trace $`10`$: the flow from small $`\\alpha I`$ selects the completion of rank one, not the one of least nuclear norm.\n\n## Formal verification\n\nLean proves Theorems 1, 2 and 3, Propositions 4 and 5 and Lemmas 6 to 11, for all $`n`$ and $`m`$, with the flow, its limits and the nuclear norm defined from Mathlib. The first phase theorem, the case of multiples of one matrix and the theorem for size two are proved in the companion Lean project and copied into this one. Outside Lean are the remarks on the literature: the theorem of Gunasekar et al. for commuting measurements and their grid search over $`3\\times3`$ completion problems with four observed entries, the counterexample of size four of Li, Luo and Lyu, and the study of nonsymmetric factorisations by Bai, Zhao and Zhang. The note argues that Theorem 2 is contained in Theorem 1 except for dependent families, and that with the loss of Li, Luo and Lyu, in which an off-diagonal observation counts twice, the positive half of Theorem 3 and Proposition 5 hold after a change of weights or of time scale.\n\n[Theorem 1: independent measurements](lean/NuclearBiasPairs/IndepMain.lean#L201 \"NuclearBiasPairs.independent_main\") · [Theorem 2: all measurements](lean/NuclearBiasPairs/MainMore.lean#L59 \"NuclearBiasPairs.measurement_main\") · [Theorem 3: matrix completion](lean/NuclearBiasPairs/MainMore.lean#L105 \"NuclearBiasPairs.completion_main\") · [Proposition 5: the 3 × 3 completion counterexample](lean/NuclearBiasPairs/Completion3.lean#L419 \"NuclearBiasPairs.Completion3.not_conjecture\")\n\n[Guide](GUIDE.pdf) · [Research note](nuclear-bias-pairs.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `NuclearBiasPairs`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7675,
+  "readme_lines": 49,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The nuclear norm conjecture for gradient flow: number of measurements and matrix completion",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 33
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 41
+    }
+  ],
+  "sections": {
+    "The nuclear norm conjecture for gradient flow: number of measurements and matrix completion": {
+      "level": 1,
+      "line": 1,
+      "chars": 7579,
+      "text": "We prove a precise form, stated by us, of the question for which numbers of measurements and for which matrix completion problems the nuclear norm conjecture of Gunasekar, Woodworth, Bhojanapalli, Neyshabur and Srebro holds: for $`m`$ linearly independent measurements of symmetric $`n\\times n`$ matrices it is true for all families exactly when $`n\\le2`$, $`m\\le1`$ or $`m\\ge n(n+1)/2`$, and for matrix completion exactly when $`n\\le2`$. The conjecture says that gradient flow on a symmetric factorisation, started at $`\\alpha X_{\\mathrm{init}}`$ with $`\\alpha\\to0`$, selects a feasible matrix of least nuclear norm whenever the limits exist and fit the measurements [Source paper, §3](https://arxiv.org/abs/1705.09280v1). Gunasekar et al. prove it for commuting measurements and $`X_{\\mathrm{init}}=I`$, and Li, Luo and Lyu refute it by a matrix completion problem of size four [Counterexample](https://arxiv.org/abs/2012.09839v2). The companion result of this collection, \"The nuclear norm conjecture for gradient flow holds exactly up to size two\", decides the sizes for all measurements; we read no source that asks the questions answered here.\n\n## Result\n\nLet $`A_1,\\dots,A_m`$ be symmetric real $`n\\times n`$ matrices, $`y\\in\\mathbb R^m`$, $`\\langle A,X\\rangle=\\mathop{\\mathrm{tr}}\\nolimits (AX)`$, and\n\n```math\nM(X)=\\sum_i(y_i-\\langle A_i,X\\rangle)A_i,\\qquad f(X)=\\tfrac12\\sum_i(\\langle A_i,X\\rangle-y_i)^2,\\qquad X'=M(X)X+XM(X).\n```\n\nThe conjecture for $`(A_i)`$, $`y`$ is the statement of Section 3 of Gunasekar et al.: for every positive definite $`X_{\\mathrm{init}}`$ let $`X_\\alpha`$ be the solution of $`X'=M(X)X+XM(X)`$ on $`[0,\\infty)`$ with $`X_\\alpha(0)=\\alpha X_{\\mathrm{init}}`$; if $`X_\\infty(\\alpha)=\\lim_{t\\to\\infty}X_\\alpha(t)`$ exists for all small $`\\alpha\\gt 0`$, if $`\\widehat X=\\lim_{\\alpha\\to0}X_\\infty(\\alpha)`$ exists and $`\\langle A_i,\\widehat X\\rangle=y_i`$ for all $`i`$, then $`\\widehat X`$ has the least nuclear norm among the positive semidefinite $`Z`$ with $`\\langle A_i,Z\\rangle=y_i`$ (the feasible matrices).\n\n**Theorem 1.** The conjecture is true for all families of $`m`$ linearly independent symmetric $`n\\times n`$ matrices and all $`y`$ if and only if $`n\\le2`$, or $`m\\le1`$, or $`m\\ge n(n+1)/2`$.\n\n**Theorem 2.** The conjecture is true for all families of $`m`$ symmetric $`n\\times n`$ matrices and all $`y`$ if and only if $`n\\le2`$ or $`m\\le1`$.\n\n**Theorem 3.** In a matrix completion problem the measurements are entries of $`X`$ at different positions on or above the diagonal, $`A_i=\\frac12(E_{ab}+E_{ba})`$ with $`a\\le b`$. The conjecture is true for all matrix completion problems of size $`n`$ if and only if $`n\\le2`$.\n\nThe negative halves are witnessed with $`X_{\\mathrm{init}}=I`$: there the limits exist, fit the measurements, and have larger trace than another feasible matrix. For a positive semidefinite matrix the nuclear norm is the trace.\n\n## How the proof works\n\n- **A recipe for counterexamples (Lemma 6).** By the first phase theorem (which goes back to Li, Luo and Lyu), the solutions from $`\\alpha I`$, shifted in time, follow a trajectory $`x(s)x(s)^{\\mathsf T}`$ that leaves the origin along the leading eigenvector of $`M(0)`$. If every such trajectory inside a closed invariant set $`P`$ tends to a feasible $`E`$, flows near $`E`$ converge to feasible matrices near $`E`$, and a feasible $`Z`$ has $`\\mathop{\\mathrm{tr}}\\nolimits Z\\lt \\mathop{\\mathrm{tr}}\\nolimits E`$, then the limits exist, tend to $`E`$, and the conjecture fails.\n- **Attraction of a rank-one point (Lemma 7).** If $`xx^{\\mathsf T}`$ is feasible and $`\\bigl(\\sum_ir_iA_i\\bigr)x=0`$ forces $`\\sum_ir_iA_i=0`$, then near $`xx^{\\mathsf T}`$ one has $`2f(X)\\le c\\,|M(X)x|^2`$; the loss decays exponentially along the flow, which moves only by a multiple of $`\\sqrt{f}`$ and converges.\n- **Two measurements in size three (Proposition 4).** For the measurements $`X_{11}+2X_{22}=1`$ and $`X_{22}+\\frac12X_{12}-2X_{33}=0`$, the sign change of the third coordinate keeps the trajectory in a plane $`x=(a,b,0)`$; the region $`a\\lt 0`$, $`b+\\frac a2\\gt 0`$, $`1-a^2-2b^2\\gt 0`$ is invariant (Lemma 8), and its only critical point with smaller loss is $`z=(-2k,k,0)`$, $`k=1/\\sqrt6`$, of trace $`\\frac56`$, while $`Z=\\mathop{\\mathrm{diag}}\\nolimits (0,\\frac12,\\frac14)`$ has trace $`\\frac34`$.\n- **Matrix completion in size three (Proposition 5).** With $`X_{12}=3`$, $`X_{13}=3`$, $`X_{23}=1`$ observed, exchanging the second and third coordinates is a symmetry, so the trajectory is $`x=(u,v,v)`$ with $`u'=(3-uv)v`$, $`v'=\\frac12\\bigl((3-uv)u+(1-v^2)v\\bigr)`$ (Lemma 9). Its only critical points are the origin and $`\\pm(3,1)`$, the trajectory stays bounded, and it tends to $`z=(3,1,1)`$.\n- **All sizes and numbers (Lemmas 10, 11).** A measurement that vanishes along the flow and at $`E`$ and $`Z`$ can be added with the value $`0`$; so Proposition 4 with the entries $`X_{13}`$, $`X_{23}`$ measured gives $`m=2,3,4`$ in size three, and an example of the companion result gives $`m=5`$. A zero row and column, and a measured new diagonal entry with the value $`0`$, carry a counterexample of size $`n`$ to size $`n+1`$ with any number from $`0`$ to $`n+1`$ of new measurements; so every $`m`$ with $`2\\le m\\lt n(n+1)/2`$ occurs for every $`n\\ge3`$. If $`m\\ge n(n+1)/2`$ independent measurements are given, they span the identity and all feasible matrices have the same trace. The cases $`m\\le1`$ and $`n\\le2`$ are theorems of the companion result.\n\nIn Proposition 5, $`zz^{\\mathsf T}`$ has diagonal $`9,1,1`$ and trace $`11`$, while the completion with diagonal $`6,2,2`$ is positive semidefinite (eigenvalues $`9,1,0`$) and has trace $`10`$: the flow from small $`\\alpha I`$ selects the completion of rank one, not the one of least nuclear norm.\n\n## Formal verification\n\nLean proves Theorems 1, 2 and 3, Propositions 4 and 5 and Lemmas 6 to 11, for all $`n`$ and $`m`$, with the flow, its limits and the nuclear norm defined from Mathlib. The first phase theorem, the case of multiples of one matrix and the theorem for size two are proved in the companion Lean project and copied into this one. Outside Lean are the remarks on the literature: the theorem of Gunasekar et al. for commuting measurements and their grid search over $`3\\times3`$ completion problems with four observed entries, the counterexample of size four of Li, Luo and Lyu, and the study of nonsymmetric factorisations by Bai, Zhao and Zhang. The note argues that Theorem 2 is contained in Theorem 1 except for dependent families, and that with the loss of Li, Luo and Lyu, in which an off-diagonal observation counts twice, the positive half of Theorem 3 and Proposition 5 hold after a change of weights or of time scale.\n\n[Theorem 1: independent measurements](lean/NuclearBiasPairs/IndepMain.lean#L201 \"NuclearBiasPairs.independent_main\") · [Theorem 2: all measurements](lean/NuclearBiasPairs/MainMore.lean#L59 \"NuclearBiasPairs.measurement_main\") · [Theorem 3: matrix completion](lean/NuclearBiasPairs/MainMore.lean#L105 \"NuclearBiasPairs.completion_main\") · [Proposition 5: the 3 × 3 completion counterexample](lean/NuclearBiasPairs/Completion3.lean#L419 \"NuclearBiasPairs.Completion3.not_conjecture\")\n\n[Guide](GUIDE.pdf) · [Research note](nuclear-bias-pairs.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `NuclearBiasPairs`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1743,
+      "text": "Let $`A_1,\\dots,A_m`$ be symmetric real $`n\\times n`$ matrices, $`y\\in\\mathbb R^m`$, $`\\langle A,X\\rangle=\\mathop{\\mathrm{tr}}\\nolimits (AX)`$, and\n\n```math\nM(X)=\\sum_i(y_i-\\langle A_i,X\\rangle)A_i,\\qquad f(X)=\\tfrac12\\sum_i(\\langle A_i,X\\rangle-y_i)^2,\\qquad X'=M(X)X+XM(X).\n```\n\nThe conjecture for $`(A_i)`$, $`y`$ is the statement of Section 3 of Gunasekar et al.: for every positive definite $`X_{\\mathrm{init}}`$ let $`X_\\alpha`$ be the solution of $`X'=M(X)X+XM(X)`$ on $`[0,\\infty)`$ with $`X_\\alpha(0)=\\alpha X_{\\mathrm{init}}`$; if $`X_\\infty(\\alpha)=\\lim_{t\\to\\infty}X_\\alpha(t)`$ exists for all small $`\\alpha\\gt 0`$, if $`\\widehat X=\\lim_{\\alpha\\to0}X_\\infty(\\alpha)`$ exists and $`\\langle A_i,\\widehat X\\rangle=y_i`$ for all $`i`$, then $`\\widehat X`$ has the least nuclear norm among the positive semidefinite $`Z`$ with $`\\langle A_i,Z\\rangle=y_i`$ (the feasible matrices).\n\n**Theorem 1.** The conjecture is true for all families of $`m`$ linearly independent symmetric $`n\\times n`$ matrices and all $`y`$ if and only if $`n\\le2`$, or $`m\\le1`$, or $`m\\ge n(n+1)/2`$.\n\n**Theorem 2.** The conjecture is true for all families of $`m`$ symmetric $`n\\times n`$ matrices and all $`y`$ if and only if $`n\\le2`$ or $`m\\le1`$.\n\n**Theorem 3.** In a matrix completion problem the measurements are entries of $`X`$ at different positions on or above the diagonal, $`A_i=\\frac12(E_{ab}+E_{ba})`$ with $`a\\le b`$. The conjecture is true for all matrix completion problems of size $`n`$ if and only if $`n\\le2`$.\n\nThe negative halves are witnessed with $`X_{\\mathrm{init}}=I`$: there the limits exist, fit the measurements, and have larger trace than another feasible matrix. For a positive semidefinite matrix the nuclear norm is the trace."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 23,
+      "chars": 2856,
+      "text": "- **A recipe for counterexamples (Lemma 6).** By the first phase theorem (which goes back to Li, Luo and Lyu), the solutions from $`\\alpha I`$, shifted in time, follow a trajectory $`x(s)x(s)^{\\mathsf T}`$ that leaves the origin along the leading eigenvector of $`M(0)`$. If every such trajectory inside a closed invariant set $`P`$ tends to a feasible $`E`$, flows near $`E`$ converge to feasible matrices near $`E`$, and a feasible $`Z`$ has $`\\mathop{\\mathrm{tr}}\\nolimits Z\\lt \\mathop{\\mathrm{tr}}\\nolimits E`$, then the limits exist, tend to $`E`$, and the conjecture fails.\n- **Attraction of a rank-one point (Lemma 7).** If $`xx^{\\mathsf T}`$ is feasible and $`\\bigl(\\sum_ir_iA_i\\bigr)x=0`$ forces $`\\sum_ir_iA_i=0`$, then near $`xx^{\\mathsf T}`$ one has $`2f(X)\\le c\\,|M(X)x|^2`$; the loss decays exponentially along the flow, which moves only by a multiple of $`\\sqrt{f}`$ and converges.\n- **Two measurements in size three (Proposition 4).** For the measurements $`X_{11}+2X_{22}=1`$ and $`X_{22}+\\frac12X_{12}-2X_{33}=0`$, the sign change of the third coordinate keeps the trajectory in a plane $`x=(a,b,0)`$; the region $`a\\lt 0`$, $`b+\\frac a2\\gt 0`$, $`1-a^2-2b^2\\gt 0`$ is invariant (Lemma 8), and its only critical point with smaller loss is $`z=(-2k,k,0)`$, $`k=1/\\sqrt6`$, of trace $`\\frac56`$, while $`Z=\\mathop{\\mathrm{diag}}\\nolimits (0,\\frac12,\\frac14)`$ has trace $`\\frac34`$.\n- **Matrix completion in size three (Proposition 5).** With $`X_{12}=3`$, $`X_{13}=3`$, $`X_{23}=1`$ observed, exchanging the second and third coordinates is a symmetry, so the trajectory is $`x=(u,v,v)`$ with $`u'=(3-uv)v`$, $`v'=\\frac12\\bigl((3-uv)u+(1-v^2)v\\bigr)`$ (Lemma 9). Its only critical points are the origin and $`\\pm(3,1)`$, the trajectory stays bounded, and it tends to $`z=(3,1,1)`$.\n- **All sizes and numbers (Lemmas 10, 11).** A measurement that vanishes along the flow and at $`E`$ and $`Z`$ can be added with the value $`0`$; so Proposition 4 with the entries $`X_{13}`$, $`X_{23}`$ measured gives $`m=2,3,4`$ in size three, and an example of the companion result gives $`m=5`$. A zero row and column, and a measured new diagonal entry with the value $`0`$, carry a counterexample of size $`n`$ to size $`n+1`$ with any number from $`0`$ to $`n+1`$ of new measurements; so every $`m`$ with $`2\\le m\\lt n(n+1)/2`$ occurs for every $`n\\ge3`$. If $`m\\ge n(n+1)/2`$ independent measurements are given, they span the identity and all feasible matrices have the same trace. The cases $`m\\le1`$ and $`n\\le2`$ are theorems of the companion result.\n\nIn Proposition 5, $`zz^{\\mathsf T}`$ has diagonal $`9,1,1`$ and trace $`11`$, while the completion with diagonal $`6,2,2`$ is positive semidefinite (eigenvalues $`9,1,0`$) and has trace $`10`$: the flow from small $`\\alpha I`$ selects the completion of rank one, not the one of least nuclear norm."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 33,
+      "chars": 1529,
+      "text": "Lean proves Theorems 1, 2 and 3, Propositions 4 and 5 and Lemmas 6 to 11, for all $`n`$ and $`m`$, with the flow, its limits and the nuclear norm defined from Mathlib. The first phase theorem, the case of multiples of one matrix and the theorem for size two are proved in the companion Lean project and copied into this one. Outside Lean are the remarks on the literature: the theorem of Gunasekar et al. for commuting measurements and their grid search over $`3\\times3`$ completion problems with four observed entries, the counterexample of size four of Li, Luo and Lyu, and the study of nonsymmetric factorisations by Bai, Zhao and Zhang. The note argues that Theorem 2 is contained in Theorem 1 except for dependent families, and that with the loss of Li, Luo and Lyu, in which an off-diagonal observation counts twice, the positive half of Theorem 3 and Proposition 5 hold after a change of weights or of time scale.\n\n[Theorem 1: independent measurements](lean/NuclearBiasPairs/IndepMain.lean#L201 \"NuclearBiasPairs.independent_main\") · [Theorem 2: all measurements](lean/NuclearBiasPairs/MainMore.lean#L59 \"NuclearBiasPairs.measurement_main\") · [Theorem 3: matrix completion](lean/NuclearBiasPairs/MainMore.lean#L105 \"NuclearBiasPairs.completion_main\") · [Proposition 5: the 3 × 3 completion counterexample](lean/NuclearBiasPairs/Completion3.lean#L419 \"NuclearBiasPairs.Completion3.not_conjecture\")\n\n[Guide](GUIDE.pdf) · [Research note](nuclear-bias-pairs.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 41,
+      "chars": 225,
+      "text": "The default Lake target is `NuclearBiasPairs`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §3",
+      "target": "https://arxiv.org/abs/1705.09280v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Counterexample",
+      "target": "https://arxiv.org/abs/2012.09839v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Theorem 1: independent measurements",
+      "target": "lean/NuclearBiasPairs/IndepMain.lean#L201",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Theorem 2: all measurements",
+      "target": "lean/NuclearBiasPairs/MainMore.lean#L59",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Theorem 3: matrix completion",
+      "target": "lean/NuclearBiasPairs/MainMore.lean#L105",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Proposition 5: the 3 × 3 completion counterexample",
+      "target": "lean/NuclearBiasPairs/Completion3.lean#L419",
+      "kind": "declaration",
+      "line": 37
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Research note",
+      "target": "nuclear-bias-pairs.pdf",
+      "kind": "pdf",
+      "line": 39
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 39
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 39
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Theorem 1: independent measurements",
+      "path": "lean/NuclearBiasPairs/IndepMain.lean",
+      "repo_path": "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/IndepMain.lean",
+      "line": 201,
+      "symbol": "NuclearBiasPairs.independent_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 2: all measurements",
+      "path": "lean/NuclearBiasPairs/MainMore.lean",
+      "repo_path": "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/MainMore.lean",
+      "line": 59,
+      "symbol": "NuclearBiasPairs.measurement_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 3: matrix completion",
+      "path": "lean/NuclearBiasPairs/MainMore.lean",
+      "repo_path": "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/MainMore.lean",
+      "line": 105,
+      "symbol": "NuclearBiasPairs.completion_main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Proposition 5: the 3 × 3 completion counterexample",
+      "path": "lean/NuclearBiasPairs/Completion3.lean",
+      "repo_path": "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/Completion3.lean",
+      "line": 419,
+      "symbol": "NuclearBiasPairs.Completion3.not_conjecture",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1705.09280v1",
+        "base": "1705.09280",
+        "version": "v1",
+        "line": 3
+      },
+      {
+        "value": "2012.09839v2",
+        "base": "2012.09839",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1705.09280v1",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2012.09839v2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Li, Luo and Lyu",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2012.09839v2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "# The nuclear norm conjecture for gradient flow: number of measurements and matrix completion",
+      "line": 1,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "We prove a precise form, stated by us, of the question for which numbers of measurements and for which matrix completion problems the nuclear norm conjecture of Gunasekar, Woodworth, Bhojanapalli, Neyshabur and Srebro holds: for $`m`$ linearly independent measurements of symmetric $`n\\times n`$ matrices it is true for all families exactly when $`n\\le2`$, $`m\\le1`$ or $`m\\ge n(n+1)/2`$, and for matrix completion exactly when $`n\\le2`$.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "conjecture",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "The conjecture says that gradient flow on a symmetric factorisation, started at $`\\alpha X_{\\mathrm{init}}`$ with $`\\alpha\\to0`$, selects a feasible matrix of least nuclear norm whenever the limits exist and fit the measurements [Source paper, §3](https://arxiv.org/abs/1705.09280v1).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Gunasekar et al. prove it for commuting measurements and $`X_{\\mathrm{init}}=I`$, and Li, Luo and Lyu refute it by a matrix completion problem of size four [Counterexample](https://arxiv.org/abs/2012.09839v2).",
+      "line": 3,
+      "triggers": [
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "The companion result of this collection, \"The nuclear norm conjecture for gradient flow holds exactly up to size two\", decides the sizes for all measurements; we read no source that asks the questions answered here.",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The conjecture for $`(A_i)`$, $`y`$ is the statement of Section 3 of Gunasekar et al.: for every positive definite $`X_{\\mathrm{init}}`$ let $`X_\\alpha`$ be the solution of $`X'=M(X)X+XM(X)`$ on $`[0,\\infty)`$ with $`X_\\alpha(0)=\\alpha X_{\\mathrm{init}}`$; if $`X_\\infty(\\alpha)=\\lim_{t\\to\\infty}X_\\alpha(t)`$ exists for all small $`\\alpha\\gt 0`$, if $`\\widehat X=\\lim_{\\alpha\\to0}X_\\infty(\\alpha)`$ exists and $`\\langle A_i,\\widehat X\\rangle=y_i`$ for all $`i`$, then $`\\widehat X`$ has the least nuclear norm among the positive semidefinite $`Z`$ with $`\\langle A_i,Z\\rangle=y_i`$ (the feasible matrices).",
+      "line": 13,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "**Theorem 1.** The conjecture is true for all families of $`m`$ linearly independent symmetric $`n\\times n`$ matrices and all $`y`$ if and only if $`n\\le2`$, or $`m\\le1`$, or $`m\\ge n(n+1)/2`$.",
+      "line": 15,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "**Theorem 2.** The conjecture is true for all families of $`m`$ symmetric $`n\\times n`$ matrices and all $`y`$ if and only if $`n\\le2`$ or $`m\\le1`$.",
+      "line": 17,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The conjecture is true for all matrix completion problems of size $`n`$ if and only if $`n\\le2`$.",
+      "line": 19,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "- **A recipe for counterexamples (Lemma 6).** By the first phase theorem (which goes back to Li, Luo and Lyu), the solutions from $`\\alpha I`$, shifted in time, follow a trajectory $`x(s)x(s)^{\\mathsf T}`$ that leaves the origin along the leading eigenvector of $`M(0)`$.",
+      "line": 25,
+      "triggers": [
+        "first",
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "If every such trajectory inside a closed invariant set $`P`$ tends to a feasible $`E`$, flows near $`E`$ converge to feasible matrices near $`E`$, and a feasible $`Z`$ has $`\\mathop{\\mathrm{tr}}\\nolimits Z\\lt \\mathop{\\mathrm{tr}}\\nolimits E`$, then the limits exist, tend to $`E`$, and the conjecture fails.\n- **Attraction of a rank-one point (Lemma 7).** If $`xx^{\\mathsf T}`$ is feasible and $`\\bigl(\\sum_ir_iA_i\\bigr)x=0`$ forces $`\\sum_ir_iA_i=0`$, then near $`xx^{\\mathsf T}`$ one has $`2f(X)\\le c\\,|M(X)x|^2`$; the loss decays exponentially along the flow, which moves only by a multiple of $`\\sqrt{f}`$ and converges.\n- **Two measurements in size three (Proposition 4).** For the measurements $`X_{11}+2X_{22}=1`$ and $`X_{22}+\\frac12X_{12}-2X_{33}=0`$, the sign change of the third coordinate keeps the trajectory in a plane $`x=(a,b,0)`$; the region $`a\\lt 0`$, $`b+\\frac a2\\gt 0`$, $`1-a^2-2b^2\\gt 0`$ is invariant (Lemma 8), and its only critical point with smaller loss is $`z=(-2k,k,0)`$, $`k=1/\\sqrt6`$, of trace $`\\frac56`$, while $`Z=\\mathop{\\mathrm{diag}}\\nolimits (0,\\frac12,\\frac14)`$ has trace $`\\frac34`$.\n- **Matrix completion in size three (Proposition 5).** With $`X_{12}=3`$, $`X_{13}=3`$, $`X_{23}=1`$ observed, exchanging the second and third coordinates is a symmetry, so the trajectory is $`x=(u,v,v)`$ with $`u'=(3-uv)v`$, $`v'=\\frac12\\bigl((3-uv)u+(1-v^2)v\\bigr)`$ (Lemma 9).",
+      "line": 25,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "A zero row and column, and a measured new diagonal entry with the value $`0`$, carry a counterexample of size $`n`$ to size $`n+1`$ with any number from $`0`$ to $`n+1`$ of new measurements; so every $`m`$ with $`2\\le m\\lt n(n+1)/2`$ occurs for every $`n\\ge3`$.",
+      "line": 29,
+      "triggers": [
+        "new",
+        "counterexample"
+      ]
+    },
+    {
+      "sentence": "The first phase theorem, the case of multiples of one matrix and the theorem for size two are proved in the companion Lean project and copied into this one.",
+      "line": 35,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Outside Lean are the remarks on the literature: the theorem of Gunasekar et al. for commuting measurements and their grid search over $`3\\times3`$ completion problems with four observed entries, the counterexample of size four of Li, Luo and Lyu, and the study of nonsymmetric factorisations by Bai, Zhao and Zhang.",
+      "line": 35,
+      "triggers": [
+        "counterexample",
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "[Theorem 1: independent measurements](lean/NuclearBiasPairs/IndepMain.lean#L201 \"NuclearBiasPairs.independent_main\") · [Theorem 2: all measurements](lean/NuclearBiasPairs/MainMore.lean#L59 \"NuclearBiasPairs.measurement_main\") · [Theorem 3: matrix completion](lean/NuclearBiasPairs/MainMore.lean#L105 \"NuclearBiasPairs.completion_main\") · [Proposition 5: the 3 × 3 completion counterexample](lean/NuclearBiasPairs/Completion3.lean#L419 \"NuclearBiasPairs.Completion3.not_conjecture\")",
+      "line": 37,
+      "triggers": [
+        "counterexample"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean are the remarks on the literature: the theorem of Gunasekar et al. for commuting measurements and their grid search over $`3\\times3`$ completion problems with four observed entries, the counterexample of size four of Li, Luo and Lyu, and the study of nonsymmetric factorisations by Bai, Zhao and Zhang.",
+      "line": 35
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/nuclear-bias-pairs/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/nuclear-bias-pairs/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/nuclear-bias-pairs/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/nuclear-bias-pairs/lean/lakefile.toml",
+        "format": "toml",
+        "package": "NuclearBiasPairs",
+        "default_targets": [
+          "NuclearBiasPairs"
+        ],
+        "lean_libs": [
+          "NuclearBiasPairs"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "NuclearBiasPairs"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 39,
+    "lean_lines": 9712,
+    "lean_bytes": 449954,
+    "statement_files": 36,
+    "statement_file_paths": [
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/Completion3.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/Counter3.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/CounterTools.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/Embed.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/Example3.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/ExampleTwo.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/FirstPhase.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/FirstPhaseEst.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/FirstPhaseLimit.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/FirstPhaseMain.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/FirstPhaseRank.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/FlowMat.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/FlowOde.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/GradLimit.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/IndepMain.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/IndepTools.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/MainMore.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlanarFlow.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlanarKey.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlanarLimit.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlanarVel.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlaneAlg.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlaneIndef.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlaneIndefLimit.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlaneSemi.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlaneSemiLimit.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/PlaneTwo.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/Sanity.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/SemiBound.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/StabilityBlock.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/StabilityBlockLim.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/StabilityConv.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/StabilityE11.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/StabilityRank.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/TrivialCases.lean",
+      "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/TrivialLine.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7493,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/1705.09280v1",
+      "https://arxiv.org/abs/2012.09839v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "NuclearBiasPairs.independent_main",
+        "description": "Theorem 1: independent measurements",
+        "path": "lean/NuclearBiasPairs/IndepMain.lean#L201",
+        "repo_path": "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/IndepMain.lean",
+        "line": 201,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "NuclearBiasPairs.measurement_main",
+        "description": "Theorem 2: all measurements",
+        "path": "lean/NuclearBiasPairs/MainMore.lean#L59",
+        "repo_path": "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/MainMore.lean",
+        "line": 59,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "NuclearBiasPairs.completion_main",
+        "description": "Theorem 3: matrix completion",
+        "path": "lean/NuclearBiasPairs/MainMore.lean#L105",
+        "repo_path": "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/MainMore.lean",
+        "line": 105,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "NuclearBiasPairs.Completion3.not_conjecture",
+        "description": "Proposition 5: the 3 × 3 completion counterexample",
+        "path": "lean/NuclearBiasPairs/Completion3.lean#L419",
+        "repo_path": "problems/nuclear-bias-pairs/lean/NuclearBiasPairs/Completion3.lean",
+        "line": 419,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/nuclear-bias-pairs/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "Which matrix completion masks satisfy the nuclear norm conjecture, particularly those of size three with four entries?"
+    ],
+    "open_sources": [
+      "problems/nuclear-bias-pairs/nuclear-bias-pairs.pdf#page=3"
+    ],
+    "question_source": "problems/nuclear-bias-pairs/README.md",
+    "idea_source": "problems/nuclear-bias-pairs/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "B. Neyshabur",
+        "label": "Nuclear norm conjecture · §3",
+        "url": "https://arxiv.org/abs/1705.09280v1"
+      },
+      {
+        "author": "B. Woodworth",
+        "label": "Nuclear norm conjecture · §3",
+        "url": "https://arxiv.org/abs/1705.09280v1"
+      },
+      {
+        "author": "N. Srebro",
+        "label": "Nuclear norm conjecture · §3",
+        "url": "https://arxiv.org/abs/1705.09280v1"
+      },
+      {
+        "author": "S. Bhojanapalli",
+        "label": "Nuclear norm conjecture · §3",
+        "url": "https://arxiv.org/abs/1705.09280v1"
+      },
+      {
+        "author": "S. Gunasekar",
+        "label": "Nuclear norm conjecture · §3",
+        "url": "https://arxiv.org/abs/1705.09280v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "nuclear-bias-dimension",
+        "b": "nuclear-bias-pairs",
+        "other": "nuclear-bias-dimension",
+        "reason": "The nuclear norm conjecture for matrix factorization by gradient flow",
+        "url": "https://arxiv.org/abs/1705.09280"
+      },
+      {
+        "a": "matrix-completion-threshold",
+        "b": "nuclear-bias-pairs",
+        "other": "matrix-completion-threshold",
+        "reason": "Matrix completion by factorization, from critical points to gradient flow",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "id": "inexact-gradient-worst-case",
+  "title": "The worst-case error of one relatively inexact gradient step at the best stepsize",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "For one gradient step with relative gradient error $`0<\\delta<1`$ on smooth convex functions, the best stepsize $`h_*`$ is the same for the decrease and the gap criteria and is given by a cubic equation, and at every worst case the error $`d_0-\\nabla f(x_0)`$ is orthogonal to the direction $`d_0`$ exactly when $`h=h_*`$, while its inner product with the true gradient there is $`-\\delta^2\\|\\nabla f(x_0)\\|^2\\ne0`$. Explicit certificates in three regimes and one quadratic-plus-Huber function in the plane pin down the worst case up to scale.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/inexact-gradient-worst-case/",
+  "paths": {
+    "readme": "problems/inexact-gradient-worst-case/README.md",
+    "research_pdf": "problems/inexact-gradient-worst-case/inexact-gradient-worst-case.pdf",
+    "guide_pdf": "problems/inexact-gradient-worst-case/GUIDE.pdf",
+    "lean_dir": "problems/inexact-gradient-worst-case/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/inexact-gradient-worst-case/README.md",
+      "exists": true,
+      "bytes": 8038,
+      "sha256": "4667b2e3cf4c548f3990adb3eac50370e8a3f4746fc868dfaa46c59a51ac52fe",
+      "git_blob_sha": "4a9fdd529e9074322d48b0646127a809293af9f7"
+    },
+    "research_pdf": {
+      "path": "problems/inexact-gradient-worst-case/inexact-gradient-worst-case.pdf",
+      "exists": true,
+      "bytes": 352806,
+      "sha256": "b31e61815feef16c1cffd03c6ca406197361a31a71859623a57a5af8e36509b7",
+      "git_blob_sha": "956e822ba145159e97888393c83ac301a7a9b130"
+    },
+    "guide_pdf": {
+      "path": "problems/inexact-gradient-worst-case/GUIDE.pdf",
+      "exists": true,
+      "bytes": 114412,
+      "sha256": "bb47aa5af2baae1f4c502dd95abbd0b28cc6ed02f5680e3819d1a1fb0dcbdf17",
+      "git_blob_sha": "9e4184749e51a3d638442efba6ccb85123c72f1b"
+    },
+    "lean_dir": {
+      "path": "problems/inexact-gradient-worst-case/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# The worst-case error of one relatively inexact gradient step at the best stepsize\n\nWe answer the question of Vernimmen and Glineur on the worst-case error of one relatively inexact gradient step exactly as they posed it: for every relative error level $`0<\\delta<1`$, the worst-case error $`d_0-\\nabla f(x_0)`$ is not orthogonal to the true gradient $`\\nabla f(x_0)`$ at the best stepsize, while it is orthogonal to the direction $`d_0`$ at the best stepsize and at no other stepsize in $`(0,2/(1+\\delta))`$. Vernimmen and Glineur observed in PEP experiments that the worst-case error becomes orthogonal to the true gradient \"precisely at the optimal (best) stepsize\" and asked whether this always holds and how it depends on $`\\delta`$ [Source paper, end of §2.4 and §4](https://arxiv.org/abs/2506.17145v2). The bivariate vector they display satisfies the second condition, not the first, and the theorem decides both; the best stepsize is the root of a cubic equation, and the worst case is unique up to scale.\n\n## Result\n\nFix $`0<\\delta<1`$ and $`L>0`$. An instance is a convex differentiable function $`f`$ on $`\\mathbb R^n`$, $`n`$ arbitrary, with an $`L`$-Lipschitz gradient and a minimizer, a point $`x_0`$ and a direction $`d_0`$ with $`\\|d_0-\\nabla f(x_0)\\|\\le\\delta\\|\\nabla f(x_0)\\|`$; one step is $`x_1=x_0-(h/L)d_0`$. A number $`C`$ is valid at $`h`$ for the decrease criterion if $`\\tfrac1L\\|\\nabla f(x_1)\\|^2\\le C\\,(f(x_0)-f(x_1))`$ for all instances in all dimensions, and for the gap criterion if the same holds with $`f(x_0)-f_*`$, where $`f_*`$ is the minimal value. A stepsize $`h_*`$ is the unique best one for a criterion if there is a least valid number $`C_*`$ at $`h_*`$ and every number valid at any other $`h\\ge0`$ is larger than $`C_*`$. A worst case at $`h`$ is an instance with $`\\nabla f(x_1)\\ne0`$ that gives equality in one of the criteria with its least valid number. Write $`g_0=\\nabla f(x_0)`$, $`g_1=\\nabla f(x_1)`$, $`d=d_0`$, $`e=d_0-\\nabla f(x_0)`$ and $`c=1-\\delta^2`$.\n\n**Theorem.** Let $`0<\\delta<1`$. The equation $`1-u=cu^2(1-cu)`$ has exactly one root $`u`$ in $`(0,1)`$. Put\n\n```math\nh_*=\\frac{u\\,(2-u-cu^2)}{1-cu^2}.\n```\n\nThen $`0<h_*<2/(1+\\delta)`$, and for every $`L>0`$:\n\n- (a) $`h_*`$ is the unique best stepsize for the decrease criterion and for the gap criterion;\n- (b) for every $`0<h<2/(1+\\delta)`$ some instance on $`\\mathbb R^2`$ is a worst case at $`h`$ for both criteria;\n- (c) for every $`0<h<2/(1+\\delta)`$ and every worst case at $`h`$, $`\\|e\\|=\\delta\\|g_0\\|`$, and $`\\langle e,d\\rangle`$ is negative, zero or positive according as $`h<h_*`$, $`h=h_*`$ or $`h>h_*`$;\n- (d) every worst case at $`h_*`$ has $`\\langle e,g_0\\rangle=-\\delta^2\\|g_0\\|^2\\ne0`$;\n- (e) for every $`0<h<2/(1+\\delta)`$, the Gram matrices $`G,G'`$ of $`(g_0,g_1,d)`$ of two worst cases at $`h`$, in any dimensions, satisfy $`\\|g_0'\\|^2G=\\|g_0\\|^2G'`$.\n\nSo the condition written in the source, $`\\langle d_0-\\nabla f(x_0),\\nabla f(x_0)\\rangle=0`$, fails at the best stepsize for every $`\\delta\\in(0,1)`$ and every worst case, and $`\\langle d_0-\\nabla f(x_0),d_0\\rangle=0`$ holds exactly at the best stepsize. The dependence on $`\\delta`$ is $`\\|e\\|=\\delta\\|g_0\\|`$ and $`\\langle e,g_0\\rangle=-\\delta\\|e\\|\\|g_0\\|`$ at $`h_*`$, with the cubic equation for $`h_*`$. Equivalently, $`h=h_*`$ exactly when $`\\delta^2=(1-\\lambda)^2(1+\\lambda)`$ and $`h=(1+2\\lambda)/((1+\\lambda)(1+\\lambda-\\lambda^2))`$ for some $`\\lambda\\in(0,1)`$.\n\n## How the proof works\n\n- **Three certificates.** With $`\\Delta=L(f(x_0)-f(x_1))`$, the two-point inequalities of smooth convex functions and the error bound give three nonnegative quantities $`A`$, $`B`$, $`E`$. For small stepsizes $`\\Delta-h(1-\\delta)\\|g_1\\|^2`$, for large ones $`\\Delta-\\tfrac{1-\\tau^2}{2\\tau^2}\\|g_1\\|^2`$ with $`\\tau=h(1+\\delta)-1`$, and in the middle regime $`\\Delta-\\rho(u)\\|g_1\\|^2`$ at $`h=h(u)`$ are explicit nonnegative combinations of $`A`$, $`B`$, $`E`$ and squared norms. The outer multipliers are those of Vernimmen and Glineur; the middle certificate is Zhao's in another parameter, in which his cubic in $`z`$ becomes linear.\n- **The gap criterion follows.** Since $`\\tfrac12\\|g_1\\|^2\\le L(f(x_1)-f_*)`$, a bound $`\\rho\\|g_1\\|^2\\le\\Delta`$ gives $`(\\rho+\\tfrac12)\\|g_1\\|^2\\le L(f(x_0)-f_*)`$, with equality inherited.\n- **One extremal function.** $`f(a,b)=L(\\tfrac12a^2+H(b))`$, with $`H`$ the Huber function ($`\\tfrac12b^2`$ for $`b\\le1`$, $`b-\\tfrac12`$ for $`b\\ge1`$), attains every bound with explicit $`x_0,d_0`$ in each regime, for every $`\\delta`$ and $`h`$; so the least valid numbers are $`1/\\rho`$ and $`1/(\\rho+\\tfrac12)`$.\n- **Equality pins the worst case.** At equality every term of the certificate vanishes: $`\\|e\\|=\\delta\\|g_0\\|`$ and $`g_1`$ is a fixed combination of $`g_0`$ and $`e`$. This fixes the Gram matrix up to scale, which is (e), and gives $`\\langle e,d\\rangle/\\|g_0\\|^2`$ equal to $`\\delta^2-\\delta<0`$, $`-cF(u)/(F(u)+1-u)`$, $`\\delta^2+\\delta>0`$ in the three regimes, with $`F(u)=1-u-cu^2(1-cu)`$.\n- **The sign changes at the root.** $`F`$ is strictly decreasing and $`h(u)`$ strictly increasing on the middle regime, so the sign of $`\\langle e,d\\rangle`$ is that of $`h-h_*`$, which is (c). At $`h_*`$, $`\\langle e,g_0\\rangle=\\langle e,d\\rangle-\\|e\\|^2=-\\delta^2\\|g_0\\|^2`$, and $`g_0\\ne0`$ in a worst case, which is (d).\n- **The best stepsize.** The explicit formula $`\\rho(v)-\\rho(u)=c(v-u)^2(1+cu+2cv)/(2(1-cu))`$ at the root $`v`$ of $`F`$, with monotonicity in the outer regimes, shows that $`\\rho`$ has a strict maximum at $`h_*`$; one instance excludes $`h=0`$ and $`h\\ge2/(1+\\delta)`$. This is (a).\n\n## Formal verification\n\nLean verifies the theorem with all its quantifiers: the uniqueness of the root, the bounds on $`h_*`$, the unique best stepsize for both criteria compared with every $`h\\ge0`$, the worst cases on $`\\mathbb R^2`$ for both criteria, the three-way sign of $`\\langle e,d\\rangle`$, the value $`\\langle e,g_0\\rangle=-\\delta^2\\|g_0\\|^2\\ne0`$ at $`h_*`$ and the uniqueness of the Gram matrix up to scale. It also verifies every lemma and proposition of the note: the displayed vector of the source, the three certificates with their equality cases, the relation to Zhao's parameter, the extremal function, the parametrization by $`\\lambda`$, and its identity with the formula $`t^2(2-t)/(-t^2+3t-1)`$, $`(2t-1)^2=\\delta^2t^3`$, at $`t=1/(1+\\lambda)`$. From the literature, read in the sources: the rates and upper bounds of the three regimes and the univariate worst cases of the outer regimes (Vernimmen and Glineur, Theorems 2.3 and 2.4), the proof of their Conjecture 2.6 on the tightness of the middle regime and the extremal function of the sum of a quadratic and a Huber function (J. Zhao, [arXiv:2610.00156](https://arxiv.org/abs/2610.00156v1)), and the formula and uniqueness of the best stepsize for the gap criterion, read in the code archive of M. M. Hassan (Zenodo, doi:10.5281/zenodo.23539836), whose article was not read. The remark that the admissibility of the step vector at larger stepsizes explains why $`d`$, and not $`\\nabla f(x_0)`$, appears in (c) is argued in the note and is not used in the proof.\n\n[Main theorem: best stepsize, worst cases and the orthogonality to the direction](lean/InexactGradient/Main.lean#L206 \"InexactGradient.main\") · [The middle-regime certificate](lean/InexactGradient/Certificates.lean#L174 \"InexactGradient.middle_bound\") · [The Huber model attains the bounds](lean/InexactGradient/Extras.lean#L94 \"InexactGradient.model_worst\") · [The parametrization of the best stepsize](lean/InexactGradient/Sanity.lean#L63 \"InexactGradient.isCubicStep_iff_param\")\n\n[Guide](GUIDE.pdf) · [Research note](inexact-gradient-worst-case.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `InexactGradient`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 8030,
+  "readme_lines": 50,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The worst-case error of one relatively inexact gradient step at the best stepsize",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 25
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 34
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 42
+    }
+  ],
+  "sections": {
+    "The worst-case error of one relatively inexact gradient step at the best stepsize": {
+      "level": 1,
+      "line": 1,
+      "chars": 7944,
+      "text": "We answer the question of Vernimmen and Glineur on the worst-case error of one relatively inexact gradient step exactly as they posed it: for every relative error level $`0<\\delta<1`$, the worst-case error $`d_0-\\nabla f(x_0)`$ is not orthogonal to the true gradient $`\\nabla f(x_0)`$ at the best stepsize, while it is orthogonal to the direction $`d_0`$ at the best stepsize and at no other stepsize in $`(0,2/(1+\\delta))`$. Vernimmen and Glineur observed in PEP experiments that the worst-case error becomes orthogonal to the true gradient \"precisely at the optimal (best) stepsize\" and asked whether this always holds and how it depends on $`\\delta`$ [Source paper, end of §2.4 and §4](https://arxiv.org/abs/2506.17145v2). The bivariate vector they display satisfies the second condition, not the first, and the theorem decides both; the best stepsize is the root of a cubic equation, and the worst case is unique up to scale.\n\n## Result\n\nFix $`0<\\delta<1`$ and $`L>0`$. An instance is a convex differentiable function $`f`$ on $`\\mathbb R^n`$, $`n`$ arbitrary, with an $`L`$-Lipschitz gradient and a minimizer, a point $`x_0`$ and a direction $`d_0`$ with $`\\|d_0-\\nabla f(x_0)\\|\\le\\delta\\|\\nabla f(x_0)\\|`$; one step is $`x_1=x_0-(h/L)d_0`$. A number $`C`$ is valid at $`h`$ for the decrease criterion if $`\\tfrac1L\\|\\nabla f(x_1)\\|^2\\le C\\,(f(x_0)-f(x_1))`$ for all instances in all dimensions, and for the gap criterion if the same holds with $`f(x_0)-f_*`$, where $`f_*`$ is the minimal value. A stepsize $`h_*`$ is the unique best one for a criterion if there is a least valid number $`C_*`$ at $`h_*`$ and every number valid at any other $`h\\ge0`$ is larger than $`C_*`$. A worst case at $`h`$ is an instance with $`\\nabla f(x_1)\\ne0`$ that gives equality in one of the criteria with its least valid number. Write $`g_0=\\nabla f(x_0)`$, $`g_1=\\nabla f(x_1)`$, $`d=d_0`$, $`e=d_0-\\nabla f(x_0)`$ and $`c=1-\\delta^2`$.\n\n**Theorem.** Let $`0<\\delta<1`$. The equation $`1-u=cu^2(1-cu)`$ has exactly one root $`u`$ in $`(0,1)`$. Put\n\n```math\nh_*=\\frac{u\\,(2-u-cu^2)}{1-cu^2}.\n```\n\nThen $`0<h_*<2/(1+\\delta)`$, and for every $`L>0`$:\n\n- (a) $`h_*`$ is the unique best stepsize for the decrease criterion and for the gap criterion;\n- (b) for every $`0<h<2/(1+\\delta)`$ some instance on $`\\mathbb R^2`$ is a worst case at $`h`$ for both criteria;\n- (c) for every $`0<h<2/(1+\\delta)`$ and every worst case at $`h`$, $`\\|e\\|=\\delta\\|g_0\\|`$, and $`\\langle e,d\\rangle`$ is negative, zero or positive according as $`h<h_*`$, $`h=h_*`$ or $`h>h_*`$;\n- (d) every worst case at $`h_*`$ has $`\\langle e,g_0\\rangle=-\\delta^2\\|g_0\\|^2\\ne0`$;\n- (e) for every $`0<h<2/(1+\\delta)`$, the Gram matrices $`G,G'`$ of $`(g_0,g_1,d)`$ of two worst cases at $`h`$, in any dimensions, satisfy $`\\|g_0'\\|^2G=\\|g_0\\|^2G'`$.\n\nSo the condition written in the source, $`\\langle d_0-\\nabla f(x_0),\\nabla f(x_0)\\rangle=0`$, fails at the best stepsize for every $`\\delta\\in(0,1)`$ and every worst case, and $`\\langle d_0-\\nabla f(x_0),d_0\\rangle=0`$ holds exactly at the best stepsize. The dependence on $`\\delta`$ is $`\\|e\\|=\\delta\\|g_0\\|`$ and $`\\langle e,g_0\\rangle=-\\delta\\|e\\|\\|g_0\\|`$ at $`h_*`$, with the cubic equation for $`h_*`$. Equivalently, $`h=h_*`$ exactly when $`\\delta^2=(1-\\lambda)^2(1+\\lambda)`$ and $`h=(1+2\\lambda)/((1+\\lambda)(1+\\lambda-\\lambda^2))`$ for some $`\\lambda\\in(0,1)`$.\n\n## How the proof works\n\n- **Three certificates.** With $`\\Delta=L(f(x_0)-f(x_1))`$, the two-point inequalities of smooth convex functions and the error bound give three nonnegative quantities $`A`$, $`B`$, $`E`$. For small stepsizes $`\\Delta-h(1-\\delta)\\|g_1\\|^2`$, for large ones $`\\Delta-\\tfrac{1-\\tau^2}{2\\tau^2}\\|g_1\\|^2`$ with $`\\tau=h(1+\\delta)-1`$, and in the middle regime $`\\Delta-\\rho(u)\\|g_1\\|^2`$ at $`h=h(u)`$ are explicit nonnegative combinations of $`A`$, $`B`$, $`E`$ and squared norms. The outer multipliers are those of Vernimmen and Glineur; the middle certificate is Zhao's in another parameter, in which his cubic in $`z`$ becomes linear.\n- **The gap criterion follows.** Since $`\\tfrac12\\|g_1\\|^2\\le L(f(x_1)-f_*)`$, a bound $`\\rho\\|g_1\\|^2\\le\\Delta`$ gives $`(\\rho+\\tfrac12)\\|g_1\\|^2\\le L(f(x_0)-f_*)`$, with equality inherited.\n- **One extremal function.** $`f(a,b)=L(\\tfrac12a^2+H(b))`$, with $`H`$ the Huber function ($`\\tfrac12b^2`$ for $`b\\le1`$, $`b-\\tfrac12`$ for $`b\\ge1`$), attains every bound with explicit $`x_0,d_0`$ in each regime, for every $`\\delta`$ and $`h`$; so the least valid numbers are $`1/\\rho`$ and $`1/(\\rho+\\tfrac12)`$.\n- **Equality pins the worst case.** At equality every term of the certificate vanishes: $`\\|e\\|=\\delta\\|g_0\\|`$ and $`g_1`$ is a fixed combination of $`g_0`$ and $`e`$. This fixes the Gram matrix up to scale, which is (e), and gives $`\\langle e,d\\rangle/\\|g_0\\|^2`$ equal to $`\\delta^2-\\delta<0`$, $`-cF(u)/(F(u)+1-u)`$, $`\\delta^2+\\delta>0`$ in the three regimes, with $`F(u)=1-u-cu^2(1-cu)`$.\n- **The sign changes at the root.** $`F`$ is strictly decreasing and $`h(u)`$ strictly increasing on the middle regime, so the sign of $`\\langle e,d\\rangle`$ is that of $`h-h_*`$, which is (c). At $`h_*`$, $`\\langle e,g_0\\rangle=\\langle e,d\\rangle-\\|e\\|^2=-\\delta^2\\|g_0\\|^2`$, and $`g_0\\ne0`$ in a worst case, which is (d).\n- **The best stepsize.** The explicit formula $`\\rho(v)-\\rho(u)=c(v-u)^2(1+cu+2cv)/(2(1-cu))`$ at the root $`v`$ of $`F`$, with monotonicity in the outer regimes, shows that $`\\rho`$ has a strict maximum at $`h_*`$; one instance excludes $`h=0`$ and $`h\\ge2/(1+\\delta)`$. This is (a).\n\n## Formal verification\n\nLean verifies the theorem with all its quantifiers: the uniqueness of the root, the bounds on $`h_*`$, the unique best stepsize for both criteria compared with every $`h\\ge0`$, the worst cases on $`\\mathbb R^2`$ for both criteria, the three-way sign of $`\\langle e,d\\rangle`$, the value $`\\langle e,g_0\\rangle=-\\delta^2\\|g_0\\|^2\\ne0`$ at $`h_*`$ and the uniqueness of the Gram matrix up to scale. It also verifies every lemma and proposition of the note: the displayed vector of the source, the three certificates with their equality cases, the relation to Zhao's parameter, the extremal function, the parametrization by $`\\lambda`$, and its identity with the formula $`t^2(2-t)/(-t^2+3t-1)`$, $`(2t-1)^2=\\delta^2t^3`$, at $`t=1/(1+\\lambda)`$. From the literature, read in the sources: the rates and upper bounds of the three regimes and the univariate worst cases of the outer regimes (Vernimmen and Glineur, Theorems 2.3 and 2.4), the proof of their Conjecture 2.6 on the tightness of the middle regime and the extremal function of the sum of a quadratic and a Huber function (J. Zhao, [arXiv:2610.00156](https://arxiv.org/abs/2610.00156v1)), and the formula and uniqueness of the best stepsize for the gap criterion, read in the code archive of M. M. Hassan (Zenodo, doi:10.5281/zenodo.23539836), whose article was not read. The remark that the admissibility of the step vector at larger stepsizes explains why $`d`$, and not $`\\nabla f(x_0)`$, appears in (c) is argued in the note and is not used in the proof.\n\n[Main theorem: best stepsize, worst cases and the orthogonality to the direction](lean/InexactGradient/Main.lean#L206 \"InexactGradient.main\") · [The middle-regime certificate](lean/InexactGradient/Certificates.lean#L174 \"InexactGradient.middle_bound\") · [The Huber model attains the bounds](lean/InexactGradient/Extras.lean#L94 \"InexactGradient.model_worst\") · [The parametrization of the best stepsize](lean/InexactGradient/Sanity.lean#L63 \"InexactGradient.isCubicStep_iff_param\")\n\n[Guide](GUIDE.pdf) · [Research note](inexact-gradient-worst-case.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `InexactGradient`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2433,
+      "text": "Fix $`0<\\delta<1`$ and $`L>0`$. An instance is a convex differentiable function $`f`$ on $`\\mathbb R^n`$, $`n`$ arbitrary, with an $`L`$-Lipschitz gradient and a minimizer, a point $`x_0`$ and a direction $`d_0`$ with $`\\|d_0-\\nabla f(x_0)\\|\\le\\delta\\|\\nabla f(x_0)\\|`$; one step is $`x_1=x_0-(h/L)d_0`$. A number $`C`$ is valid at $`h`$ for the decrease criterion if $`\\tfrac1L\\|\\nabla f(x_1)\\|^2\\le C\\,(f(x_0)-f(x_1))`$ for all instances in all dimensions, and for the gap criterion if the same holds with $`f(x_0)-f_*`$, where $`f_*`$ is the minimal value. A stepsize $`h_*`$ is the unique best one for a criterion if there is a least valid number $`C_*`$ at $`h_*`$ and every number valid at any other $`h\\ge0`$ is larger than $`C_*`$. A worst case at $`h`$ is an instance with $`\\nabla f(x_1)\\ne0`$ that gives equality in one of the criteria with its least valid number. Write $`g_0=\\nabla f(x_0)`$, $`g_1=\\nabla f(x_1)`$, $`d=d_0`$, $`e=d_0-\\nabla f(x_0)`$ and $`c=1-\\delta^2`$.\n\n**Theorem.** Let $`0<\\delta<1`$. The equation $`1-u=cu^2(1-cu)`$ has exactly one root $`u`$ in $`(0,1)`$. Put\n\n```math\nh_*=\\frac{u\\,(2-u-cu^2)}{1-cu^2}.\n```\n\nThen $`0<h_*<2/(1+\\delta)`$, and for every $`L>0`$:\n\n- (a) $`h_*`$ is the unique best stepsize for the decrease criterion and for the gap criterion;\n- (b) for every $`0<h<2/(1+\\delta)`$ some instance on $`\\mathbb R^2`$ is a worst case at $`h`$ for both criteria;\n- (c) for every $`0<h<2/(1+\\delta)`$ and every worst case at $`h`$, $`\\|e\\|=\\delta\\|g_0\\|`$, and $`\\langle e,d\\rangle`$ is negative, zero or positive according as $`h<h_*`$, $`h=h_*`$ or $`h>h_*`$;\n- (d) every worst case at $`h_*`$ has $`\\langle e,g_0\\rangle=-\\delta^2\\|g_0\\|^2\\ne0`$;\n- (e) for every $`0<h<2/(1+\\delta)`$, the Gram matrices $`G,G'`$ of $`(g_0,g_1,d)`$ of two worst cases at $`h`$, in any dimensions, satisfy $`\\|g_0'\\|^2G=\\|g_0\\|^2G'`$.\n\nSo the condition written in the source, $`\\langle d_0-\\nabla f(x_0),\\nabla f(x_0)\\rangle=0`$, fails at the best stepsize for every $`\\delta\\in(0,1)`$ and every worst case, and $`\\langle d_0-\\nabla f(x_0),d_0\\rangle=0`$ holds exactly at the best stepsize. The dependence on $`\\delta`$ is $`\\|e\\|=\\delta\\|g_0\\|`$ and $`\\langle e,g_0\\rangle=-\\delta\\|e\\|\\|g_0\\|`$ at $`h_*`$, with the cubic equation for $`h_*`$. Equivalently, $`h=h_*`$ exactly when $`\\delta^2=(1-\\lambda)^2(1+\\lambda)`$ and $`h=(1+2\\lambda)/((1+\\lambda)(1+\\lambda-\\lambda^2))`$ for some $`\\lambda\\in(0,1)`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 25,
+      "chars": 2149,
+      "text": "- **Three certificates.** With $`\\Delta=L(f(x_0)-f(x_1))`$, the two-point inequalities of smooth convex functions and the error bound give three nonnegative quantities $`A`$, $`B`$, $`E`$. For small stepsizes $`\\Delta-h(1-\\delta)\\|g_1\\|^2`$, for large ones $`\\Delta-\\tfrac{1-\\tau^2}{2\\tau^2}\\|g_1\\|^2`$ with $`\\tau=h(1+\\delta)-1`$, and in the middle regime $`\\Delta-\\rho(u)\\|g_1\\|^2`$ at $`h=h(u)`$ are explicit nonnegative combinations of $`A`$, $`B`$, $`E`$ and squared norms. The outer multipliers are those of Vernimmen and Glineur; the middle certificate is Zhao's in another parameter, in which his cubic in $`z`$ becomes linear.\n- **The gap criterion follows.** Since $`\\tfrac12\\|g_1\\|^2\\le L(f(x_1)-f_*)`$, a bound $`\\rho\\|g_1\\|^2\\le\\Delta`$ gives $`(\\rho+\\tfrac12)\\|g_1\\|^2\\le L(f(x_0)-f_*)`$, with equality inherited.\n- **One extremal function.** $`f(a,b)=L(\\tfrac12a^2+H(b))`$, with $`H`$ the Huber function ($`\\tfrac12b^2`$ for $`b\\le1`$, $`b-\\tfrac12`$ for $`b\\ge1`$), attains every bound with explicit $`x_0,d_0`$ in each regime, for every $`\\delta`$ and $`h`$; so the least valid numbers are $`1/\\rho`$ and $`1/(\\rho+\\tfrac12)`$.\n- **Equality pins the worst case.** At equality every term of the certificate vanishes: $`\\|e\\|=\\delta\\|g_0\\|`$ and $`g_1`$ is a fixed combination of $`g_0`$ and $`e`$. This fixes the Gram matrix up to scale, which is (e), and gives $`\\langle e,d\\rangle/\\|g_0\\|^2`$ equal to $`\\delta^2-\\delta<0`$, $`-cF(u)/(F(u)+1-u)`$, $`\\delta^2+\\delta>0`$ in the three regimes, with $`F(u)=1-u-cu^2(1-cu)`$.\n- **The sign changes at the root.** $`F`$ is strictly decreasing and $`h(u)`$ strictly increasing on the middle regime, so the sign of $`\\langle e,d\\rangle`$ is that of $`h-h_*`$, which is (c). At $`h_*`$, $`\\langle e,g_0\\rangle=\\langle e,d\\rangle-\\|e\\|^2=-\\delta^2\\|g_0\\|^2`$, and $`g_0\\ne0`$ in a worst case, which is (d).\n- **The best stepsize.** The explicit formula $`\\rho(v)-\\rho(u)=c(v-u)^2(1+cu+2cv)/(2(1-cu))`$ at the root $`v`$ of $`F`$, with monotonicity in the outer regimes, shows that $`\\rho`$ has a strict maximum at $`h_*`$; one instance excludes $`h=0`$ and $`h\\ge2/(1+\\delta)`$. This is (a)."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 34,
+      "chars": 2132,
+      "text": "Lean verifies the theorem with all its quantifiers: the uniqueness of the root, the bounds on $`h_*`$, the unique best stepsize for both criteria compared with every $`h\\ge0`$, the worst cases on $`\\mathbb R^2`$ for both criteria, the three-way sign of $`\\langle e,d\\rangle`$, the value $`\\langle e,g_0\\rangle=-\\delta^2\\|g_0\\|^2\\ne0`$ at $`h_*`$ and the uniqueness of the Gram matrix up to scale. It also verifies every lemma and proposition of the note: the displayed vector of the source, the three certificates with their equality cases, the relation to Zhao's parameter, the extremal function, the parametrization by $`\\lambda`$, and its identity with the formula $`t^2(2-t)/(-t^2+3t-1)`$, $`(2t-1)^2=\\delta^2t^3`$, at $`t=1/(1+\\lambda)`$. From the literature, read in the sources: the rates and upper bounds of the three regimes and the univariate worst cases of the outer regimes (Vernimmen and Glineur, Theorems 2.3 and 2.4), the proof of their Conjecture 2.6 on the tightness of the middle regime and the extremal function of the sum of a quadratic and a Huber function (J. Zhao, [arXiv:2610.00156](https://arxiv.org/abs/2610.00156v1)), and the formula and uniqueness of the best stepsize for the gap criterion, read in the code archive of M. M. Hassan (Zenodo, doi:10.5281/zenodo.23539836), whose article was not read. The remark that the admissibility of the step vector at larger stepsizes explains why $`d`$, and not $`\\nabla f(x_0)`$, appears in (c) is argued in the note and is not used in the proof.\n\n[Main theorem: best stepsize, worst cases and the orthogonality to the direction](lean/InexactGradient/Main.lean#L206 \"InexactGradient.main\") · [The middle-regime certificate](lean/InexactGradient/Certificates.lean#L174 \"InexactGradient.middle_bound\") · [The Huber model attains the bounds](lean/InexactGradient/Extras.lean#L94 \"InexactGradient.model_worst\") · [The parametrization of the best stepsize](lean/InexactGradient/Sanity.lean#L63 \"InexactGradient.isCubicStep_iff_param\")\n\n[Guide](GUIDE.pdf) · [Research note](inexact-gradient-worst-case.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 42,
+      "chars": 224,
+      "text": "The default Lake target is `InexactGradient`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, end of §2.4 and §4",
+      "target": "https://arxiv.org/abs/2506.17145v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "arXiv:2610.00156",
+      "target": "https://arxiv.org/abs/2610.00156v1",
+      "kind": "arxiv",
+      "line": 36
+    },
+    {
+      "text": "Main theorem: best stepsize, worst cases and the orthogonality to the direction",
+      "target": "lean/InexactGradient/Main.lean#L206",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "The middle-regime certificate",
+      "target": "lean/InexactGradient/Certificates.lean#L174",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "The Huber model attains the bounds",
+      "target": "lean/InexactGradient/Extras.lean#L94",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "The parametrization of the best stepsize",
+      "target": "lean/InexactGradient/Sanity.lean#L63",
+      "kind": "declaration",
+      "line": 38
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Research note",
+      "target": "inexact-gradient-worst-case.pdf",
+      "kind": "pdf",
+      "line": 40
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 40
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 40
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Main theorem: best stepsize, worst cases and the orthogonality to the direction",
+      "path": "lean/InexactGradient/Main.lean",
+      "repo_path": "problems/inexact-gradient-worst-case/lean/InexactGradient/Main.lean",
+      "line": 206,
+      "symbol": "InexactGradient.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The middle-regime certificate",
+      "path": "lean/InexactGradient/Certificates.lean",
+      "repo_path": "problems/inexact-gradient-worst-case/lean/InexactGradient/Certificates.lean",
+      "line": 174,
+      "symbol": "InexactGradient.middle_bound",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The Huber model attains the bounds",
+      "path": "lean/InexactGradient/Extras.lean",
+      "repo_path": "problems/inexact-gradient-worst-case/lean/InexactGradient/Extras.lean",
+      "line": 94,
+      "symbol": "InexactGradient.model_worst",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The parametrization of the best stepsize",
+      "path": "lean/InexactGradient/Sanity.lean",
+      "repo_path": "problems/inexact-gradient-worst-case/lean/InexactGradient/Sanity.lean",
+      "line": 63,
+      "symbol": "InexactGradient.isCubicStep_iff_param",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 3,
+      "url": 2
+    },
+    "dois": [
+      {
+        "value": "10.5281/zenodo.23539836",
+        "line": 36
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "2506.17145v2",
+        "base": "2506.17145",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "2610.00156",
+        "base": "2610.00156",
+        "version": null,
+        "line": 36
+      },
+      {
+        "value": "2610.00156v1",
+        "base": "2610.00156",
+        "version": "v1",
+        "line": 36
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2506.17145v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2610.00156v1",
+        "kind": "arxiv",
+        "line": 36
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Vernimmen and Glineur",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2506.17145v2"
+    },
+    {
+      "text": "Glineur, Theorems",
+      "kind": "author",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.00156v1"
+    },
+    {
+      "text": "J. Zhao",
+      "kind": "author",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.00156v1"
+    },
+    {
+      "text": "M. M. Hassan",
+      "kind": "author",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.00156v1"
+    },
+    {
+      "text": "Vernimmen and Glineur, Theorems",
+      "kind": "author",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.00156v1"
+    },
+    {
+      "text": "Conjecture 2.6",
+      "kind": "reference",
+      "line": 36,
+      "link": "https://arxiv.org/abs/2610.00156v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We answer the question of Vernimmen and Glineur on the worst-case error of one relatively inexact gradient step exactly as they posed it: for every relative error level $`0<\\delta<1`$, the worst-case error $`d_0-\\nabla f(x_0)`$ is not orthogonal to the true gradient $`\\nabla f(x_0)`$ at the best stepsize, while it is orthogonal to the direction $`d_0`$ at the best stepsize and at no other stepsize in $`(0,2/(1+\\delta))`$.",
+      "line": 3,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "The bivariate vector they display satisfies the second condition, not the first, and the theorem decides both; the best stepsize is the root of a cubic equation, and the worst case is unique up to scale.",
+      "line": 3,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "From the literature, read in the sources: the rates and upper bounds of the three regimes and the univariate worst cases of the outer regimes (Vernimmen and Glineur, Theorems 2.3 and 2.4), the proof of their Conjecture 2.6 on the tightness of the middle regime and the extremal function of the sum of a quadratic and a Huber function (J. Zhao, [arXiv:2610.00156](https://arxiv.org/abs/2610.00156v1)), and the formula and uniqueness of the best stepsize for the gap criterion, read in the code archive of M. M. Hassan (Zenodo, doi:10.5281/zenodo.23539836), whose article was not read.",
+      "line": 36,
+      "triggers": [
+        "conjecture",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/inexact-gradient-worst-case/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/inexact-gradient-worst-case/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/inexact-gradient-worst-case/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/inexact-gradient-worst-case/lean/lakefile.toml",
+        "format": "toml",
+        "package": "InexactGradient",
+        "default_targets": [
+          "InexactGradient"
+        ],
+        "lean_libs": [
+          "InexactGradient"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "InexactGradient"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 2020,
+    "lean_bytes": 97649,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/inexact-gradient-worst-case/lean/InexactGradient/Best.lean",
+      "problems/inexact-gradient-worst-case/lean/InexactGradient/Certificates.lean",
+      "problems/inexact-gradient-worst-case/lean/InexactGradient/Extras.lean",
+      "problems/inexact-gradient-worst-case/lean/InexactGradient/Main.lean",
+      "problems/inexact-gradient-worst-case/lean/InexactGradient/Middle.lean",
+      "problems/inexact-gradient-worst-case/lean/InexactGradient/Model.lean",
+      "problems/inexact-gradient-worst-case/lean/InexactGradient/Regimes.lean",
+      "problems/inexact-gradient-worst-case/lean/InexactGradient/Sanity.lean",
+      "problems/inexact-gradient-worst-case/lean/InexactGradient/Smooth.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7879,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/2610.00156v1",
+      "https://arxiv.org/abs/2506.17145v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "InexactGradient.main",
+        "description": "Main theorem: best stepsize, worst cases and the orthogonality to the direction",
+        "path": "lean/InexactGradient/Main.lean#L206",
+        "repo_path": "problems/inexact-gradient-worst-case/lean/InexactGradient/Main.lean",
+        "line": 206,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "InexactGradient.middle_bound",
+        "description": "The middle-regime certificate",
+        "path": "lean/InexactGradient/Certificates.lean#L174",
+        "repo_path": "problems/inexact-gradient-worst-case/lean/InexactGradient/Certificates.lean",
+        "line": 174,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "InexactGradient.model_worst",
+        "description": "The Huber model attains the bounds",
+        "path": "lean/InexactGradient/Extras.lean#L94",
+        "repo_path": "problems/inexact-gradient-worst-case/lean/InexactGradient/Extras.lean",
+        "line": 94,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "InexactGradient.isCubicStep_iff_param",
+        "description": "The parametrization of the best stepsize",
+        "path": "lean/InexactGradient/Sanity.lean#L63",
+        "repo_path": "problems/inexact-gradient-worst-case/lean/InexactGradient/Sanity.lean",
+        "line": 63,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/inexact-gradient-worst-case/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "What is the sharp multistep constant in the middle regime and the unresolved part of the right regime?"
+    ],
+    "open_sources": [
+      "problems/inexact-gradient-worst-case/inexact-gradient-worst-case.pdf#page=5"
+    ],
+    "question_source": "problems/inexact-gradient-worst-case/README.md",
+    "idea_source": "problems/inexact-gradient-worst-case/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "F. Glineur",
+        "label": "Worst-case question · §§2.4, 4",
+        "url": "https://arxiv.org/abs/2506.17145v2"
+      },
+      {
+        "author": "P. Vernimmen",
+        "label": "Worst-case question · §§2.4, 4",
+        "url": "https://arxiv.org/abs/2506.17145v2"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,1335 @@
+{
+  "chunk": "chunk-11",
+  "audited_at": "2026-12-24",
+  "methods_applied": [
+    "critical_review.claim_evidence_audit",
+    "critical_review.citation_integrity_review",
+    "critical_review.reproducibility_assessment",
+    "critical_review.logical_coherence_review",
+    "osint_integrity.claim_provenance_verification",
+    "research_methods.evidence_grading",
+    "research_methods.analytic_confidence_assessment"
+  ],
+  "records": [
+    {
+      "id": "lipsdp-exactness",
+      "title": "LipSDP-Neuron on ReLU networks with nonnegative or sign-balanced weights",
+      "field": "Learning theory and privacy",
+      "date": "2026-12-04",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Lean-backed exactness theorem for LipSDP-Neuron on balanced weights matches the catalogue summary; all four declaration links resolve.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary tracks README Result Theorem 1(i)-(iv) and the supersolution/Neumann-series proof mechanism (README.md:15-27). It omits the attainment hypothesis 'no zero rows' but does not misstate the theorem."
+      },
+      "claims": [
+        {
+          "claim": "For balanced weights the optimal LipSDP-Neuron value equals the spectral norm of the product of the weight matrices.",
+          "evidence_offered": "Four Lean declaration links to theorem statements plus a structured proof sketch in README.md:15-27",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Main.lean:12 and Value.lean:172 are line-exact theorem declarations; static scan shows no sorry/admit/axiom (forbidden_token_total 0)."
+        },
+        {
+          "claim": "For nonnegative weights the Lipschitz constant equals the product norm for every choice of biases; for balanced weights bounds hold for every bias and equality occurs for some bias.",
+          "evidence_offered": "Lean Theorem 1 statement and the rx scaling argument in README.md:15,27",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Parts (ii)-(iii) are stated in the linked theorem and proof sketch; Proposition 2(b) gap is separately formalized at Sanity.lean:411."
+        },
+        {
+          "claim": "The question of which weights make LipSDP-Neuron exact is stated by the authors and was not found in the sources they read.",
+          "evidence_offered": "Named source arXiv:1906.04893v2 (Theorem 2) and literature comparisons; explicit hedged phrasing in README.md:3",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Priority language is explicitly limited to the sources read and credits Combettes-Pesquet and others; novelty was not independently searched in this audit."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "decide", "set_option"],
+        "notes": "All 4 declaration links resolve at exact lines in the source clone; namespaces LipSDPExactness.* match; body_has_sorry false. Static scan: autoImplicit 9, set_option 9, decide 1 (kernel-checked, not native_decide); zero sorry/admit/axiom. CI caveat: run at pinned HEAD fa9259a was cancelled; latest success e18ec6c6a4 is an ancestor, so no direct HEAD build evidence."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "One external link to arXiv:1906.04893v2 for the source program and Theorem 2. Several comparative works (Combettes-Pesquet, Wang et al., Hong et al., Laurent-Poljak, Koonce) are named in prose without links; resolution not attempted in the citation audit."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions include lake exe cache get and lake build; 10 Lean files, 8 statement files. Outside Lean are literature remarks only (README.md:33)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of the question for which weights the semidefinite Lipschitz bound LipSDP-Neuron ... is exact",
+          "In the sources we have read we did not find the question for which weights LipSDP is exact."
+        ],
+        "assessment": "hedged",
+        "notes": "Novelty is scoped to sources read and prior constructions are credited; appropriate hedging."
+      },
+      "findings": [
+        {
+          "finding": "Main theorem and optimal-value claim are bound to line-exact Lean declarations with no sorry or custom-axiom tokens; README Result and catalogue summary agree.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/lipsdp-exactness/README.md:15",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Static scan shows only autoImplicit, set_option and one kernel-checked decide; no proof escapes were detected.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json#static_scan.per_project.lipsdp-exactness",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Novelty language is properly hedged and the source arXiv:1906.04893v2 is named; no overclaim of priority was found.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/lipsdp-exactness/README.md:3",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "CI run at pinned HEAD was cancelled; no per-record build success evidence exists at fa9259a.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/catalogue_integrity.json#CI-03",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Line-exact Lean declarations with zero forbidden tokens",
+        "Explicitly hedged priority and named source",
+        "Clear outside-Lean disclosure and complete build instructions"
+      ],
+      "gaps": [
+        "No direct CI success at pinned HEAD",
+        "Several comparative literature items are named without links"
+      ],
+      "next_check": "Build lean/LipSDPExactness at fa9259a and run #print axioms on LipSDPExactness.main to confirm no nonstandard axioms."
+    },
+    {
+      "id": "low-rank-kalman-bucy",
+      "title": "Exact subspace tracking and estimation error in a low-rank Kalman–Bucy filter",
+      "field": "Control, realization and filtering",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Lean-backed counterexample and covariance certificate match the summary; the unformalized decay estimate is disclosed only in Formal scope, and the source link is duplicated.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README paragraphs on the three-dimensional plant, ||V(t)|| >= e^{2t}, bounded lifted/optimal covariance, and the finite-horizon Riccati certificate (README.md:5-7,15,19). README has no '## Result' heading, but the content agrees."
+      },
+      "claims": [
+        {
+          "claim": "An explicit three-dimensional periodic plant has a rank-one Oja filter tracking the dominant direction exactly, while the actual error covariance satisfies ||V(t)|| >= e^{2t} and the lifted/optimal covariance stays bounded.",
+          "evidence_offered": "Lean declaration StochasticWitness.lean:95 and proof sketch README.md:11-13",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration link resolves at line 95 with theorem stochastic_witness_actual_divergence; static scan has no sorry/admit/axiom."
+        },
+        {
+          "claim": "A finite-horizon certificate bounds the covariance excess given an exponential decay estimate, a Riccati residual test and equal initial covariances.",
+          "evidence_offered": "Explicit scalar-barrier formula in README.md:7,15; residual certificate mentioned in README.md:19",
+          "evidence_type": "proof-sketch",
+          "verdict": "hedged-adequately",
+          "severity": "low",
+          "note": "README states the transition estimate 'must be established for the implemented gain on the specified horizon'; outside_lean_notes is empty, so this non-formalized dependency is disclosed only in Formal scope."
+        },
+        {
+          "claim": "The counterexample answers the tracking implication for this filter.",
+          "evidence_offered": "Source arXiv:2607.29034v1 §5 and explicit counterexample",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Framing is limited to Ohki's filter; no broad priority claim."
+        }
+      ],
+      "lean": {
+        "declaration_links": 1,
+        "links_checked": 1,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["maxHeartbeats", "set_option"],
+        "notes": "The single declaration link has no symbol title but resolves at StochasticWitness.lean:95 to theorem stochastic_witness_actual_divergence; 63 statement files; scan shows only maxHeartbeats/set_option, no sorry/admit/axiom. CI caveat: HEAD run cancelled; latest success at ancestor e18ec6c6a4."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": ["duplicate_link"],
+        "notes": "Same arXiv:2607.29034v1 linked twice in the README; citation audit flags duplicate_link. Ohki is named. No cited-not-read mentions."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build uses lake build only (no cache get); 64 Lean files, 63 statement files. The transition estimate for the finite-horizon certificate remains to be established in Formal scope (README.md:19)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "The counterexample answers the tracking implication for this filter."
+        ],
+        "assessment": "hedged",
+        "notes": "Narrow, source-bound claim; no unsupported novelty amplification."
+      },
+      "findings": [
+        {
+          "finding": "The central counterexample (exact tracking with exponentially growing actual error covariance) is line-linked to a Lean theorem and matches the summary.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/low-rank-kalman-bucy/README.md:5",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "The certificate depends on an exponential decay estimate that README says must be established separately; outside_lean_notes does not list it.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "problems/low-rank-kalman-bucy/README.md:19",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "The same arXiv source URL is linked twice, producing a duplicate-link citation flag.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/low-rank-kalman-bucy/README.md:3",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Catalogue release date 2026-11-27 precedes the repository first-add date 2026-12-02, indicating editorial release grouping rather than repo history.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "data/chunks/chunk-11.json#records[low-rank-kalman-bucy].publication_history",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Line-exact Lean theorem for the main divergence claim",
+        "Explicit formal-scope statement of the remaining decay estimate",
+        "Concrete plant and explicit formulas make the counterexample auditable"
+      ],
+      "gaps": [
+        "Transition estimate required by the certificate is not formalized",
+        "Duplicate source link and release-date mismatch",
+        "No direct CI success at pinned HEAD"
+      ],
+      "next_check": "Inspect the Lean residual-certificate statement in LowRankFiltering to confirm the decay estimate is an explicit premise, then build at fa9259a."
+    },
+    {
+      "id": "matrix-completion-threshold",
+      "title": "The threshold for spurious solutions in a family of matrix completion problems",
+      "field": "Optimal recovery, approximation and numerical linear algebra",
+      "date": "2026-12-04",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Threshold theorem and Conjecture 1 decision are line-linked in Lean and match the catalogue summary; only literature remarks sit outside Lean.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary reproduces README Result Theorem 1 and the Conjecture 1 decision: threshold tau(m), even/odd formulas, two-value spurious points, and epsilon > 1/2 for the printed conjecture (README.md:9-21)."
+      },
+      "claims": [
+        {
+          "claim": "A spurious second-order critical point exists exactly when epsilon <= tau(m), with tau(m)=1/(m+1) for even m and the stated cubic root for odd m >= 3.",
+          "evidence_offered": "Lean declarations Main.lean:155, Reduce.lean:220, Main.lean:17 plus proof sketch README.md:23-31",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All four declaration links resolve at exact lines; static scan shows no sorry/admit/axiom."
+        },
+        {
+          "claim": "Conjecture 1 as printed holds exactly for epsilon > 1/2.",
+          "evidence_offered": "Lean Complexity.lean:311 and note examples in README.md:21,33",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "The stronger-form theorem is formalized; README.md:35 discloses that transfer to the printed condition is argued in the note."
+        },
+        {
+          "claim": "The result proves the threshold conjecture of Zhang, Yalcin, Lavaei and Sojoudi exactly as posed.",
+          "evidence_offered": "Named source arXiv:2204.02364 and Lean theorem",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Source conjecture is explicitly identified and the claim is scoped 'exactly as they posed it'."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 links line-exact with matching namespaces CompletionThreshold.*; body_has_sorry false; no sorry/admit/axiom/native_decide. Static scan: autoImplicit 9, set_option 9. Theorem 8(a) transfer to the printed condition is explicitly note-only. CI caveat: HEAD run cancelled, ancestor success at e18ec6c6a4."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Single source link arXiv:2204.02364, referenced for the conjecture and Theorem 3.5. No cited-not-read mentions; resolution not attempted in the citation audit."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions include lake exe cache get and lake build; 10 Lean files, 7 statement files. Outside Lean are literature remarks and the note's transfer argument (README.md:35)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove the threshold conjecture of Zhang, Yalcin, Lavaei and Sojoudi ... exactly as they posed it, and we decide their Conjecture 1 as printed."
+        ],
+        "assessment": "hedged",
+        "notes": "Priority is tied to a named conjecture and its exact statement; appropriate."
+      },
+      "findings": [
+        {
+          "finding": "The threshold and Conjecture 1 theorems are bound to four line-exact Lean declarations; README and catalogue summary agree.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/matrix-completion-threshold/README.md:9",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "The transfer of Theorem 8(a) to the printed condition D_C(u*) >= Gamma is explicitly note-only and not in Lean, which limits formal coverage without overclaiming.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/matrix-completion-threshold/README.md:35",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Source attribution is clean: arXiv:2204.02364 is named and the conjecture scope is quoted accurately.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/matrix-completion-threshold/README.md:3",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "No direct CI build success exists at pinned HEAD; latest success is an ancestor four commits earlier.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/catalogue_integrity.json#CI-03",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Four line-exact Lean theorem links with no forbidden tokens",
+        "Explicit conjecture attribution and scope",
+        "Clear separation of Lean-proved statements from note-argued transfer"
+      ],
+      "gaps": [
+        "Printed-condition transfer is note-only",
+        "No direct HEAD CI success"
+      ],
+      "next_check": "Build lean/CompletionThreshold at fa9259a and check mainComplexity against the exact printed Conjecture 1 formulation."
+    },
+    {
+      "id": "matrix-moments-crossed-lines",
+      "title": "The matrix truncated moment problem on two crossing lines",
+      "field": "Moment problems and real algebraic geometry",
+      "date": "2026-12-11",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Existence and least-rank theorems are line-linked in Lean and match the summary; cited-not-read background is disclosed.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README Theorems 1 and 2 (README.md:15-17): positive semidefinite plus recursive kernel condition, and the positive-definite least-rank formula. Summary compresses the formula but keeps the qualifier."
+      },
+      "claims": [
+        {
+          "claim": "A finitely atomic representation exists exactly when the moment matrix is positive semidefinite and recursive along both axes.",
+          "evidence_offered": "Lean declaration Main.lean:382 and representation model in README.md:13-15",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Link resolves at Main.lean:382 theorem CrossMoments.main; proof sketch in README.md:25-31."
+        },
+        {
+          "claim": "For positive definite moment matrices the least total rank is (2k+1)q + max(0, dim ker A + dim ker B - q).",
+          "evidence_offered": "Lean RankMain.lean:10 and proof sketch README.md:29-31",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "RankMain.lean:10 line-exact; examples least_four and not_represented also line-linked and resolve."
+        },
+        {
+          "claim": "The formulation on xy=0 is stated by the authors; Zalar and Zobovič only pose a related aim.",
+          "evidence_offered": "Quoted aim with arXiv:2608.28227v1 link and explicit search limitation",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "README.md:3 says no sentence asking for xy=0 was read and the statements are theirs; scope is appropriately hedged."
+        },
+        {
+          "claim": "Outside Lean, the scalar case follows Curto-Fialkow and Bhardwaj-Zalar, and Bakonyi-Woerdeman is cited but not read.",
+          "evidence_offered": "Explicit outside-Lean paragraph with attribution (README.md:35)",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Cited-not-read status is disclosed for Bakonyi-Woerdeman; the Lean project copies its own definitions as stated."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 declaration links resolve at exact lines with namespaces CrossMoments.*; no sorry/admit/axiom/native_decide. Static scan: autoImplicit 9, set_option 9. 10 Lean files, 8 statement files. CI caveat: HEAD run cancelled; latest success at ancestor e18ec6c6a4."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 1,
+        "attribution_flags": [],
+        "notes": "Links to arXiv:2608.28227v1 (Zalar-Zobovič) and math/0507069v1 (Curto-Fialkow). Bakonyi-Woerdeman is explicitly cited-not-read via Zalar-Zobovič; resolution not attempted in the citation audit."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build uses lake exe cache get and lake build; 10 Lean files, 8 statement files. Outside Lean are literature remarks only (README.md:35)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of the matrix-valued truncated moment problem on the curve xy=0"
+        ],
+        "assessment": "hedged",
+        "notes": "The related aim of Zalar-Zobovič is quoted and the record explicitly says no matching question was read; priority is bounded."
+      },
+      "findings": [
+        {
+          "finding": "Existence and least-rank theorems are bound to line-exact Lean declarations and agree with the catalogue summary.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/matrix-moments-crossed-lines/README.md:15",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Prior work and cited-not-read status (Bakonyi-Woerdeman) are explicitly disclosed, with the proof strategy credited to Bhardwaj-Zalar.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/matrix-moments-crossed-lines/README.md:35",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "All four Lean links resolve with no sorry or custom-axiom tokens; no build escape was found statically.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json#readme_links.per_problem.matrix-moments-crossed-lines",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "No direct CI success at pinned HEAD; ancestor success covers e18ec6c6a4 only.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/catalogue_integrity.json#CI-03",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Line-exact Lean statements for both main theorems and both examples",
+        "Priority carefully bounded against a related but distinct source",
+        "Transparent cited-not-read attribution"
+      ],
+      "gaps": [
+        "Catalogue summary compresses the rank formula",
+        "No direct HEAD CI success"
+      ],
+      "next_check": "Build lean/CrossMoments at fa9259a and inspect CrossMoments.main's exact hypotheses for zero degrees/sizes."
+    },
+    {
+      "id": "matrix-moments-least-rank",
+      "title": "The least total rank of a representing matrix measure on two crossing lines",
+      "field": "Moment problems and real algebraic geometry",
+      "date": "2026-12-11",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Least-total-rank formula for singular and positive-definite moment matrices is fully line-linked in Lean and matches the summary.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README Theorem 1 (README.md:15): least total rank equals rank M plus explicit excess e for all solvable moment matrices, including singular cases."
+      },
+      "claims": [
+        {
+          "claim": "For every positive semidefinite recursive moment matrix, the least total rank of a representation is rank M + e, with e defined from block Hankel kernels and moment-form ranks, and it is attained.",
+          "evidence_offered": "Lean declaration Main.lean:10 and detailed definitions/proof sketch in README.md:7-21,23-30",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Link resolves at CrossRank.main; Solvable.lean:84 gives the existence criterion; no sorry/admit/axiom."
+        },
+        {
+          "claim": "The positive definite case gives the earlier formula and the singular q=2,k=1 example has rank 4 and least total rank 4.",
+          "evidence_offered": "Lean Sanity.lean:87 and Sanity.lean:279 plus explicit substitution in README.md:30",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Both examples are line-exact declarations; the singular example's defect computation is given explicitly."
+        },
+        {
+          "claim": "The result is stated by the authors and extends their earlier positive-definite/crossing-lines result.",
+          "evidence_offered": "Named Zalar-Zobovič source and disclosure that definitions/lemmas are copied from the companion Lean project",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "README.md:3 bounds priority to the question read; README.md:34 discloses reuse from the companion result."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 links resolve at exact lines with namespaces CrossRank.*; no sorry/admit/axiom/native_decide. Static scan: autoImplicit 13, set_option 13. 14 Lean files, 13 statement files. CI caveat: HEAD run cancelled; ancestor success at e18ec6c6a4."
+      },
+      "citations": {
+        "count_external": 1,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 1,
+        "attribution_flags": [],
+        "notes": "One external source arXiv:2608.28227v1 (Zalar-Zobovič). Scalar-case background by Curto-Fialkow and Bhardwaj-Zalar is cited; cited-not-read indication appears in the literature remarks. Resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build uses lake exe cache get and lake build; 14 Lean files, 13 statement files. Definitions and parts of the one-axis construction are copied/adapted from the companion Lean project, disclosed at README.md:34."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of the least-rank question for matrix-valued moments on the curve xy=0"
+        ],
+        "assessment": "hedged",
+        "notes": "Novelty is scoped to the question and prior scalar/positive-definite results are credited."
+      },
+      "findings": [
+        {
+          "finding": "The general least-rank theorem and both sanity examples are bound to four line-exact Lean declarations; summary matches.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/matrix-moments-least-rank/README.md:15",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Companion-project reuse and literature dependencies are explicitly disclosed, supporting coherence and reproducibility.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/matrix-moments-least-rank/README.md:34",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Static scan confirms no sorry/admit/axiom/native_decide and all declaration links resolve at the stated lines.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json#readme_links.per_problem.matrix-moments-least-rank",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "No direct CI success at pinned HEAD; latest ancestor success only.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/catalogue_integrity.json#CI-03",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Line-exact Lean statement of the full singular-case formula and examples",
+        "Explicit reuse credit to the companion project",
+        "Clear proof sketch of upper and lower bounds"
+      ],
+      "gaps": [
+        "No formalized comparison to the companion result inside the same project",
+        "No direct HEAD CI success"
+      ],
+      "next_check": "Build lean/CrossRank at fa9259a and check the exact excess definition in CrossRank.main against the README formula."
+    },
+    {
+      "id": "metzler-reachable-reduction",
+      "title": "Positive reachable reduction for continuous-time Metzler systems",
+      "field": "Control, realization and filtering",
+      "date": "2026-11-27",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Row-test criterion and perturbation obstruction are line-linked in Lean; metadata date and duplicate-link caveats are minor.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README criterion, reduced-generator formula and perturbation discussion (README.md:5-11,23); the row test is stated as necessary and sufficient."
+      },
+      "claims": [
+        {
+          "claim": "A nonnegative reachable retraction exists exactly when a selector S of q rows makes S V invertible and V(SV)^(-1) entrywise nonnegative.",
+          "evidence_offered": "Lean declaration ExactCriterion.lean:116 and proof sketch README.md:15-19",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration link resolves at line 116 to theorem positive_reachable_reduction_criterion; static scan has no forbidden tokens."
+        },
+        {
+          "claim": "The reduced generator D=EAJ is Metzler and the reduction preserves the impulse response exactly.",
+          "evidence_offered": "Raw formula in README.md:7-9 and Lean formal scope README.md:23",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:23 says Lean checks forced and initial-state responses and reduced reachability."
+        },
+        {
+          "claim": "An arbitrarily small admissible perturbation can introduce a double transfer pole requiring an additional state, even after refitting.",
+          "evidence_offered": "Formal scope note and claim that both resolvent and one-state obstruction appear in Lean (README.md:23)",
+          "evidence_type": "proof-sketch",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Stated as formalized in the Lean project; no separate declaration link for this component, so direct line binding was not checked."
+        },
+        {
+          "claim": "The question extends the reachable-space reduction of Cortese, Grigoletto, Ticozzi and Ferrante to general Metzler generators.",
+          "evidence_offered": "Named source arXiv:2406.11696v4 §V",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Priority is tied to the named source question; no overclaim."
+        }
+      ],
+      "lean": {
+        "declaration_links": 1,
+        "links_checked": 1,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": [],
+        "notes": "One declaration link resolves at ExactCriterion.lean:116 to theorem positive_reachable_reduction_criterion (no symbol tooltip in README). 5 Lean files, 4 statement files; static scan per_project is null (no flagged tokens). CI caveat: HEAD run cancelled; latest success at ancestor e18ec6c6a4."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": ["duplicate_link"],
+        "notes": "arXiv:2406.11696v4 is linked twice, flagged duplicate_link. Four authors are named. No cited-not-read mentions; resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build uses lake build only; 5 Lean files, 4 statement files. The guide is said to explain additional invariance conditions for perturbed exactness (README.md:11,23)."
+      },
+      "priority_claims": {
+        "present": false,
+        "quotes": [],
+        "assessment": "none",
+        "notes": "The only trigger was the adjective 'new' in 'new generator' (README.md:23), not a novelty claim."
+      },
+      "findings": [
+        {
+          "finding": "The main row-test equivalence is bound to a line-exact Lean theorem and matches the catalogue summary and proof sketch.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/metzler-reachable-reduction/README.md:5",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "The source article is linked twice, producing a duplicate-link citation flag.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/metzler-reachable-reduction/README.md:3",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Catalogue release date 2026-11-27 precedes the repository first-add date 2026-12-02, indicating editorial release grouping.",
+          "severity": "low",
+          "confidence": "medium",
+          "evidence_ref": "data/chunks/chunk-11.json#records[metzler-reachable-reduction].publication_history",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Static scan found no flagged proof tokens and the single declaration link resolves; no direct HEAD CI success exists.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json#readme_links.per_problem.metzler-reachable-reduction",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Line-exact Lean theorem for the central criterion",
+        "Compact, explicit proof sketch for necessity",
+        "Clear formal-scope statement"
+      ],
+      "gaps": [
+        "Perturbation/double-pole claim has no declaration link",
+        "Duplicate source link and release-date mismatch",
+        "No direct HEAD CI success"
+      ],
+      "next_check": "Build lean/MetzlerReachableReduction at fa9259a and locate the Lean declarations for the double-pole perturbation and one-state obstruction."
+    },
+    {
+      "id": "mub-ten-six-parity-classes",
+      "title": "Arithmetic obstructions to four mutually unbiased bases in dimensions six and ten",
+      "field": "Quantum information and computation",
+      "date": "2026-12-23",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Extensive MUB parity theorems resolve in 26 Lean links; catalogue title differs from README heading, with prior work credited.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Summary accurately condenses Theorems 4(d), 5 and 11 (README.md:27-28,34): no four MUBs with transitions in Q(i)/sqrt(2m), no pairwise-unbiased triple over Q(sqrt(-2))/sqrt(d), and the Q(sqrt(-15))/sqrt(10) exclusion. Catalogue/site title differs from README H1 (README.md:1), but content matches."
+      },
+      "claims": [
+        {
+          "claim": "For d=2m with m odd, no four mutually unbiased bases have all three transition matrices from the first basis in Q(i)/sqrt(d).",
+          "evidence_offered": "Lean declarations no_three_gaussRational, no_four_qi, no_four_qi_ten and detailed proof sketch README.md:27,36-38",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration links resolve at TwoAdicParity.lean:407,560,582; proof sketch states the two-step parity argument explicitly."
+        },
+        {
+          "claim": "The same exclusion holds over Q(sqrt(-2))/sqrt(d) and, in dimension ten, over Q(sqrt(-15))/sqrt(10).",
+          "evidence_offered": "Lean declarations no_three_sqrtNegTwo, U10_sqrtNegFifteen, no_four_frames_mod_five and integral_of_embEntries",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Links resolve at RamifiedParity.lean:414 and SqrtNegFifteenFrames.lean:322; the abstract's 'same exclusion' matches the pairwise-unbiased triple statements."
+        },
+        {
+          "claim": "For d in {6,10}, N(d) >= 3 via identity, Fourier and chirp matrices, and N(d)=3 is equivalent to U_d.",
+          "evidence_offered": "Lean declarations three_mem, gauss_sq, statement_iff_U10/U6, plus explicit credit to Klappenecker-Rotteler and standard reduction",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "README.md:7-15 labels the lower bound 'Proved again, with credit'; Lean links resolve at ChirpBasis.lean and Reduction.lean."
+        },
+        {
+          "claim": "The paper's original contribution is the parity laws and arithmetic classes; prior results are credited.",
+          "evidence_offered": "Contribution list with theorem names and credit section",
+          "evidence_type": "lean",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Credit to Best-Kharaghani, Klappenecker-Rotteler, Sylvester rank inequality and others is explicit (README.md:7-15)."
+        }
+      ],
+      "lean": {
+        "declaration_links": 26,
+        "links_checked": 26,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "decide", "maxHeartbeats", "set_option"],
+        "notes": "All 26 declaration links resolve at exact lines across both MubSixMaximum and MubTenMaximum roots; namespaces match; no sorry/admit/axiom/native_decide. Static scan: decide 185 (kernel-checked), autoImplicit 33, set_option 47, maxHeartbeats 14. README claims axiom dependency only on propext/Classical.choice/Quot.sound; #print axioms was not executed here. CI caveat: HEAD fa9259a run cancelled; latest success e18ec6c6a4 is an ancestor."
+      },
+      "citations": {
+        "count_external": 8,
+        "kinds": ["arxiv", "url"],
+        "not_read_mentions": 1,
+        "attribution_flags": ["duplicate_link"],
+        "notes": "6 arXiv links and 2 GitHub repository links; two duplicate-link flags (repository/arXiv repetition). Cited-not-read items (Klappenecker-Rotteler, Wootters-Fields and others) are explicitly disclosed at README.md:67; resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 2,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Two independent Lake projects (MubSixMaximum, MubTenMaximum), both pinned to Lean 4.33.1; build instructions include lake exe cache get and lake build for each. 38 Lean files, 34 statement files. README says no third-party code is copied."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "For d=6 and d=10 we prove N(d)>=3 with the identity, the Fourier matrix and a chirp matrix, and that N(d)=3 is equivalent to the statement U_d",
+          "For every d=2m with m odd we prove parity laws at the prime 2 ... and at d=10 a five-adic law settles U_10 on a fourth class"
+        ],
+        "assessment": "hedged",
+        "notes": "Original claims are scoped in 'Our contribution', while previously known results are explicitly marked 'Proved again, with credit'."
+      },
+      "findings": [
+        {
+          "finding": "All 26 Lean declaration links resolve at exact lines and match the stated theorem table; no sorry or custom axiom tokens are present.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/mub-ten-six-parity-classes/README.md:44",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Catalogue/site title ('Arithmetic obstructions to four mutually unbiased bases...') differs from the repository README heading ('Mutually unbiased bases in dimensions 10 and 6...'); this is an editorial-title mismatch, not a content error.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/mub-ten-six-parity-classes/README.md:1",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "Attribution is careful: the lower bound and reduction are credited to named prior authors, and cited-not-read literature is disclosed.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/mub-ten-six-parity-classes/README.md:7",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Two duplicate external link forms appear and CI at pinned HEAD was cancelled; both are metadata/platform caveats rather than proof defects.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/catalogue_integrity.json#CI-03",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "26 line-exact Lean declarations across two Lake projects",
+        "Explicit separation of original contributions from credited prior results",
+        "Detailed formalization table and cited-not-read disclosure"
+      ],
+      "gaps": [
+        "Axiom-dependency claim was not runtime-verified with #print axioms",
+        "Catalogue title differs from README heading",
+        "No direct HEAD CI success"
+      ],
+      "next_check": "Build both Lake projects at fa9259a and run #print axioms on the three main exclusion theorems to confirm the stated axiom base."
+    },
+    {
+      "id": "nuclear-bias-dimension",
+      "title": "The nuclear norm conjecture for gradient flow holds exactly up to size two",
+      "field": "Learning theory and privacy",
+      "date": "2026-12-11",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Size-two threshold for the nuclear-norm conjecture is line-linked in Lean and matches the catalogue summary.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README Theorem 1 and Proposition 2 (README.md:15-17): conjecture true uniformly iff n <= 2, with a 3x3 failing example. The summary's 'whenever required limits exist and fit the data' reflects the stated conjecture."
+      },
+      "claims": [
+        {
+          "claim": "The nuclear norm conjecture for symmetric matrix factorization is true for all measurements and positive definite initializations iff n <= 2, and false for every n >= 3.",
+          "evidence_offered": "Lean declarations Main.lean:13,26 and proof sketch README.md:23-27",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Main.lean:13 is line-exact for the theorem; Main.lean:26 formalizes '3 is least failing size'."
+        },
+        {
+          "claim": "A 3x3 example (Proposition 2) has feasible E of trace 1 and Z of trace 3/4, while gradient flow from alpha I converges to E.",
+          "evidence_offered": "Explicit matrices and Lyapunov argument in README.md:17,27; Lean formalization in project",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "The 3x3 example is part of formalized Theorem 1/Proposition 2; no separate declaration link, but the linked main theorem covers it."
+        },
+        {
+          "claim": "Priority: the precise size question is stated by the authors; the original conjecture is attributed to Gunasekar et al.",
+          "evidence_offered": "Source arXiv:1705.09280v1 §3 and named counterexample arXiv:2012.09839v2",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Conjecture attribution and earlier results (Li-Luo-Lyu, Belabbas, Razin-Cohen) are explicit."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 links resolve at exact lines with namespaces NuclearBiasDimension.*; no sorry/admit/axiom/native_decide. Static scan: autoImplicit 33, set_option 33. 34 Lean files, 31 statement files. CI caveat: HEAD run cancelled; latest success at ancestor e18ec6c6a4."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Links to arXiv:1705.09280v1 (Gunasekar et al.) and arXiv:2012.09839v2 (Li-Luo-Lyu counterexample). Other literature is named without links; resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions include lake exe cache get and lake build; 34 Lean files, 31 statement files. Literature remarks are outside Lean (README.md:33)."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of the question in which matrix sizes the nuclear norm conjecture ... holds"
+        ],
+        "assessment": "hedged",
+        "notes": "Priority is scoped to a named conjecture and the precise all-measurements/all-initializations question; appropriate."
+      },
+      "findings": [
+        {
+          "finding": "The size-two threshold and least-failing-size theorem are line-exact Lean declarations and match the catalogue summary.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/nuclear-bias-dimension/README.md:15",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Conjecture attribution and earlier literature are explicitly named; outside-Lean literature remarks are disclosed.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/nuclear-bias-dimension/README.md:3",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Static scan finds no forbidden proof tokens and all four links resolve; no overclaim was detected in priority phrasing.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json#readme_links.per_problem.nuclear-bias-dimension",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "No direct CI success at pinned HEAD; latest success is an ancestor.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/catalogue_integrity.json#CI-03",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Line-exact Lean theorem and least-failing-size corollary",
+        "Concrete 3x3 witness with flow behavior described",
+        "Clear attribution to the original conjecture"
+      ],
+      "gaps": [
+        "Proposition 2 has no standalone declaration link",
+        "No direct HEAD CI success"
+      ],
+      "next_check": "Build lean/NuclearBiasDimension at fa9259a and verify the formal statement of Proposition 2's 3x3 example."
+    },
+    {
+      "id": "nuclear-bias-pairs",
+      "title": "The nuclear norm conjecture for gradient flow: number of measurements and matrix completion",
+      "field": "Learning theory and privacy",
+      "date": "2026-12-11",
+      "audit_verdict": "supported",
+      "severity": "info",
+      "confidence": "high",
+      "one_line": "Measurement-number and matrix-completion thresholds are line-linked in Lean and match the catalogue summary.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README Theorems 1-3 (README.md:15-19): independent measurements true exactly for n<=2, m<=1 or m >= n(n+1)/2; matrix completion true exactly for n<=2."
+      },
+      "claims": [
+        {
+          "claim": "For m linearly independent symmetric measurements the conjecture holds for all families iff n<=2, m<=1, or m >= n(n+1)/2.",
+          "evidence_offered": "Lean declaration IndepMain.lean:201 and proof sketch README.md:23-29",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Declaration link resolves at line 201 theorem independent_main; no sorry/axiom."
+        },
+        {
+          "claim": "For all (possibly dependent) measurements it holds iff n<=2 or m<=1, and for matrix completion iff n<=2.",
+          "evidence_offered": "Lean declarations MainMore.lean:59,105 and Completion3.lean:419 counterexample",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "All three links resolve line-exact; the 3x3 completion counterexample is explicit and Lean-linked."
+        },
+        {
+          "claim": "Negative halves use X_init=I where all limits exist and fit the data.",
+          "evidence_offered": "Explicit explanation README.md:21 and proof sketch",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Counterexample construction is described in README.md:25-31 and formalized in the linked theorems."
+        },
+        {
+          "claim": "Priority: the measurement-number and completion questions are stated by the authors, building on Gunasekar et al.",
+          "evidence_offered": "Named sources arXiv:1705.09280v1 and arXiv:2012.09839v2",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Companion-project reuse and literature context are disclosed at README.md:35."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "set_option"],
+        "notes": "All 4 declaration links resolve at exact lines with namespaces NuclearBiasPairs.*; no sorry/admit/axiom/native_decide. Static scan: autoImplicit 38, set_option 38. 39 Lean files, 36 statement files. CI caveat: HEAD run cancelled; latest success at ancestor e18ec6c6a4."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["arxiv"],
+        "not_read_mentions": 0,
+        "attribution_flags": [],
+        "notes": "Links to arXiv:1705.09280v1 and arXiv:2012.09839v2. Other literature (Bai-Zhao-Zhang and companion results) is named in prose; resolution not attempted."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions include lake exe cache get and lake build; 39 Lean files, 36 statement files. First phase theorem, size-two case and multiples case are copied from the companion Lean project, disclosed at README.md:35."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove a precise form, stated by us, of the question for which numbers of measurements and for which matrix completion problems the nuclear norm conjecture ... holds"
+        ],
+        "assessment": "hedged",
+        "notes": "Priority is scoped to named conjecture and precise parameter ranges; companion and prior work credited."
+      },
+      "findings": [
+        {
+          "finding": "The three classification theorems and the 3x3 completion counterexample are line-exact Lean declarations matching the catalogue summary.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/nuclear-bias-pairs/README.md:15",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "Companion-project reuse and the literature context are explicitly disclosed, supporting reproducibility and coherence.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/nuclear-bias-pairs/README.md:35",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Static scan found no forbidden proof tokens and all four declaration links resolve.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/lean_static_audit.json#readme_links.per_problem.nuclear-bias-pairs",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "No direct CI success at pinned HEAD; latest success is an ancestor.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/catalogue_integrity.json#CI-03",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Line-exact Lean theorems for all three classification results",
+        "Explicit 3x3 matrix-completion counterexample",
+        "Transparent statement of reused companion proofs"
+      ],
+      "gaps": [
+        "Some copied companion proofs are not re-checked in an independent development",
+        "No direct HEAD CI success"
+      ],
+      "next_check": "Build lean/NuclearBiasPairs at fa9259a and inspect the exact quantifier over dependent families in independent_main."
+    },
+    {
+      "id": "odd-coefficient-lehmer-constant",
+      "title": "A rational Mahler-measure bound for odd-coefficient polynomials",
+      "field": "Polynomials, potential theory and Mahler measure",
+      "date": "2026-12-11",
+      "audit_verdict": "supported_with_caveats",
+      "severity": "low",
+      "confidence": "high",
+      "one_line": "Mahler-measure bound is line-linked in Lean and matches the summary; DOI metadata and catalogue title need minor correction.",
+      "summary_accuracy": {
+        "verdict": "match",
+        "notes": "Catalogue summary matches README Theorem and certificate description (README.md:15-21,50-65): log M(f) >= (2649/6180) n/(n+1), degree-1545 auxiliary polynomial, exact interval estimates. Catalogue title differs from README H1 (README.md:1)."
+      },
+      "claims": [
+        {
+          "claim": "Every integer polynomial of degree n with all odd coefficients and no cyclotomic factor has log M(f) >= (2649/6180) n/(n+1).",
+          "evidence_offered": "Lean declarations Certificate.lean:897,913 and full proof sketch README.md:43-65",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "Both links resolve at exact theorem lines; no sorry/admit/axiom/native_decide; 14 kernel-checked decide uses."
+        },
+        {
+          "claim": "The formal statement establishes a constant above 0.42784 using a degree-1545 real-rooted auxiliary polynomial and rational bracket/tangent inequalities checked by the Lean kernel.",
+          "evidence_offered": "Lean declarations Instance.lean:19 and Certificate.lean:818,897,913; explicit factor polynomial and root order README.md:50-65",
+          "evidence_type": "lean",
+          "verdict": "well-supported",
+          "severity": "info",
+          "note": "The explicit constant 2649/6180 is proved in main_explicit; README says no floating point enters a proof."
+        },
+        {
+          "claim": "The bound extends the auxiliary-polynomial method of Borwein-Dobrowolski-Mossinghoff and Garza et al.; some cited works were not read.",
+          "evidence_offered": "Named sources with Annals and J. Théor. Nombres Bordeaux links; explicit not-read attributions README.md:31,71",
+          "evidence_type": "citation",
+          "verdict": "hedged-adequately",
+          "severity": "info",
+          "note": "Prior constants and the seven factor types are credited; 'not read' status for Borwein-Hare-Mossinghoff and Dubickas-Mossinghoff is disclosed."
+        }
+      ],
+      "lean": {
+        "declaration_links": 4,
+        "links_checked": 4,
+        "broken_links": [],
+        "statement_file": true,
+        "outside_lean_disclosed": true,
+        "static_flags": ["autoImplicit", "decide", "set_option"],
+        "notes": "All 4 links resolve at exact lines with namespaces OddCoeffLehmer.*; no sorry/admit/axiom/native_decide. Static scan: autoImplicit 9, set_option 9, decide 14. The lattice-reduction/LP search that found Q and exponents is outside Lean and disclosed as a guide only (README.md:65). CI caveat: HEAD run cancelled; latest success at ancestor e18ec6c6a4."
+      },
+      "citations": {
+        "count_external": 2,
+        "kinds": ["url", "doi"],
+        "not_read_mentions": 2,
+        "attribution_flags": [],
+        "notes": "Two publisher links (Annals PDF; J. Théor. Nombres Bordeaux item). The extracted DOI field '10.5802/jtnb.721.pdf' includes a .pdf suffix and is malformed as a DOI; the URL itself is the journal item. Two cited-not-read mentions are disclosed. Resolution not attempted in the citation audit."
+      },
+      "reproducibility": {
+        "readme": true,
+        "research_pdf": true,
+        "guide_pdf": true,
+        "lean_dir": true,
+        "lake_roots": 1,
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "ci_note": "ancestor-reused",
+        "notes": "Build instructions include lake exe cache get and lake build; 10 Lean files, 8 statement files. Outside Lean: literature remarks and the search guide for Q/exponents (README.md:65,71); all certificate inequalities are stated to be kernel-checked."
+      },
+      "priority_claims": {
+        "present": true,
+        "quotes": [
+          "We prove, in a precise form that we state, a lower bound for the Mahler measure of integer polynomials with odd coefficients"
+        ],
+        "assessment": "hedged",
+        "notes": "Priority is hedged against explicit prior constants from Borwein-Dobrowolski-Mossinghoff and Garza et al.; improvements over prior constants are quantified."
+      },
+      "findings": [
+        {
+          "finding": "The explicit Mahler-measure bound and the formal constant-below-certificate theorem are bound to line-exact Lean declarations and match the summary.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/odd-coefficient-lehmer-constant/README.md:15",
+          "method_ids": [
+            "critical_review.claim_evidence_audit",
+            "critical_review.logical_coherence_review",
+            "research_methods.evidence_grading"
+          ]
+        },
+        {
+          "finding": "The lattice-reduction/LP origin of the auxiliary polynomial is disclosed as non-proof guidance, while certificate inequalities are kernel-checked.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "problems/odd-coefficient-lehmer-constant/README.md:65",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.evidence_grading",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "The extracted DOI metadata '10.5802/jtnb.721.pdf' carries a file suffix and is malformed as a DOI; the publisher URL is usable.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "data/chunks/chunk-11.json#records[odd-coefficient-lehmer-constant].external_citations",
+          "method_ids": [
+            "critical_review.citation_integrity_review",
+            "osint_integrity.claim_provenance_verification"
+          ]
+        },
+        {
+          "finding": "Catalogue title ('A rational Mahler-measure bound...') differs from README H1 ('The lower bound...'); content and summary still agree.",
+          "severity": "low",
+          "confidence": "high",
+          "evidence_ref": "problems/odd-coefficient-lehmer-constant/README.md:1",
+          "method_ids": [
+            "osint_integrity.claim_provenance_verification",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        },
+        {
+          "finding": "No direct CI success at pinned HEAD; latest success is an ancestor.",
+          "severity": "info",
+          "confidence": "high",
+          "evidence_ref": "data/catalogue_integrity.json#CI-03",
+          "method_ids": [
+            "critical_review.reproducibility_assessment",
+            "research_methods.analytic_confidence_assessment"
+          ]
+        }
+      ],
+      "strengths": [
+        "Line-exact Lean theorem with explicit rational constant",
+        "Kernel-checked certificate for the degree-1545 auxiliary polynomial",
+        "Explicit prior-work comparison and cited-not-read disclosure"
+      ],
+      "gaps": [
+        "Malformed DOI suffix in extracted metadata",
+        "Catalogue title differs from README heading",
+        "No direct HEAD CI success"
+      ],
+      "next_check": "Build lean/OddCoeffLehmer at fa9259a and confirm Certificate.lean's bracket inequalities replay without native_decide."
+    }
+  ]
+}

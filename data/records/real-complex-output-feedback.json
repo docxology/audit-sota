@@ -1,0 +1,443 @@
+{
+  "id": "real-complex-output-feedback",
+  "title": "Real and complex static output feedback",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "A real linear plant with one input and one output can be stabilized by a complex static output feedback gain and by no real gain exactly when its state dimension is at least three, also among controllable and observable plants and for any numbers of inputs and outputs. The plant with $`(s+w)^n=a(s)+i\\,b(s)`$, $`w=e^{i\\pi/n}`$, is stabilized by the gain $`i`$, while $`a+kb`$ equals $`-1`$ at zero for every real $`k`$ and so has a positive root.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/real-complex-output-feedback/",
+  "paths": {
+    "readme": "problems/real-complex-output-feedback/README.md",
+    "research_pdf": "problems/real-complex-output-feedback/real-complex-output-feedback.pdf",
+    "guide_pdf": "problems/real-complex-output-feedback/GUIDE.pdf",
+    "lean_dir": "problems/real-complex-output-feedback/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/real-complex-output-feedback/README.md",
+      "exists": true,
+      "bytes": 5938,
+      "sha256": "a6c8cc3e61b45e873be94ae338ee552c82ca352d93039b7ed3e76ad4b3a60b11",
+      "git_blob_sha": "997c01dc369b2f583d5963538e86c215511e225f"
+    },
+    "research_pdf": {
+      "path": "problems/real-complex-output-feedback/real-complex-output-feedback.pdf",
+      "exists": true,
+      "bytes": 300637,
+      "sha256": "1e31aea2c666b0ff7288a267861c0b58561c763fad89eb896da175f4bf0d1f20",
+      "git_blob_sha": "b4872173c6cdf56f353871a1c0ed7744f8c52207"
+    },
+    "guide_pdf": {
+      "path": "problems/real-complex-output-feedback/GUIDE.pdf",
+      "exists": true,
+      "bytes": 93992,
+      "sha256": "ec573460502b437b252ee8c197070bdaefe2d4316c82fce0f197aa835fe46792",
+      "git_blob_sha": "a3bfc3da96fcb0e1ccd95705d9fcef758833ce21"
+    },
+    "lean_dir": {
+      "path": "problems/real-complex-output-feedback/lean",
+      "exists": true,
+      "entries": 13
+    }
+  },
+  "readme_text": "# Real and complex static output feedback\n\nWe prove, in a precise form stated by us, that a real linear plant with one input and one output can be stabilized by a complex static output feedback gain and by no real gain exactly in the state dimensions $`n\\ge3`$, also among controllable and observable plants, and the same for any numbers of inputs and outputs. The problem comes from a list of open problems drawn from the research literature; the question of which state dimensions admit such plants was not found in the sources we read, and the formulation is ours. Real and complex gains are compared in the theory of pole placement, for example by Rosenthal and Sottile. [Related setting: real and complex output feedback](https://arxiv.org/abs/math/9702218)\n\n## Result\n\nConsider the plant $`\\dot x=Ax+Bu`$, $`y=Cx`$ with real $`A\\in\\mathbb R^{n\\times n}`$, $`B\\in\\mathbb R^{n\\times1}`$, $`C\\in\\mathbb R^{1\\times n}`$, and the static output feedback $`u=ky`$. A gain $`k`$, real or complex, stabilizes the plant if every eigenvalue of $`A+kBC`$ has negative real part. With $`a(s)=\\det(sI-A)`$ and $`b(s)=-C\\mathop{\\mathrm{adj}}\\nolimits (sI-A)B`$, the closed-loop characteristic polynomial is $`a(s)+k\\,b(s)`$.\n\n**Theorem 1.** For $`n\\ge1`$ the following are equivalent: (i) some real plant with one input, one output and $`n`$ states is stabilized by a complex gain and by no real gain; (ii) some controllable and observable such plant is; (iii) $`n\\ge3`$.\n\n**Theorem 3.** For all $`n,m,p\\ge1`$, some real plant with $`m`$ inputs, $`p`$ outputs and $`n`$ states is stabilized by a complex gain matrix and by no real one if and only if $`n\\ge3`$; the same holds for controllable and observable plants.\n\nA complex gain has a real reading: $`k=\\xi+i\\eta`$ stabilizes the plant exactly when the coupled real feedback $`u_1=\\xi y_1-\\eta y_2`$, $`u_2=\\eta y_1+\\xi y_2`$ stabilizes two copies of it. The plants for $`n\\ge3`$ are not stabilized by real dynamic compensators with a stable state matrix either.\n\n## How the proof works\n\n- **One state.** The real part of $`A+kBC`$ is $`A+(\\mathop{\\mathrm{Re}}\\nolimits k)BC`$, so $`\\mathop{\\mathrm{Re}}\\nolimits k`$ stabilizes whenever $`k`$ does.\n- **Two states.** For a Hurwitz complex $`2\\times2`$ matrix with trace $`T`$ and determinant $`D`$, $`\\mathop{\\mathrm{Re}}\\nolimits T\\lt 0`$ and $`(\\mathop{\\mathrm{Re}}\\nolimits T)^2\\mathop{\\mathrm{Re}}\\nolimits D+\\mathop{\\mathrm{Re}}\\nolimits T\\mathop{\\mathrm{Im}}\\nolimits T\\mathop{\\mathrm{Im}}\\nolimits D-(\\mathop{\\mathrm{Im}}\\nolimits D)^2\\gt 0`$. The left side equals $`\\mathop{\\mathrm{Re}}\\nolimits u\\mathop{\\mathrm{Re}}\\nolimits v\\bigl((\\mathop{\\mathrm{Re}}\\nolimits u+\\mathop{\\mathrm{Re}}\\nolimits v)^2+(\\mathop{\\mathrm{Im}}\\nolimits u-\\mathop{\\mathrm{Im}}\\nolimits v)^2\\bigr)`$ for the eigenvalues $`u,v`$. Trace and determinant of $`A+kBC`$ are affine in $`k`$ with real coefficients $`t+k\\tau`$ and $`d+k\\delta`$. If $`\\tau\\delta\\ge0`$, the real part of the gain stabilizes. If $`\\tau\\delta\\lt 0`$, a large real gain of the sign of $`\\delta`$ does.\n- **Three or more states.** Let $`w=e^{i\\pi/n}`$, so $`w^n=-1`$ and $`\\mathop{\\mathrm{Re}}\\nolimits w=\\cos(\\pi/n)\\gt 0`$ exactly when $`n\\ge3`$. Define real $`a,b`$ by $`(s+w)^n=a(s)+i\\,b(s)`$, and take the companion realization. Then the gain $`i`$ gives the characteristic polynomial $`(s+w)^n`$, with all eigenvalues $`-w`$ in the open left half-plane. For real $`k`$, $`a+kb`$ is real, monic and equals $`-1`$ at $`0`$, so it has a positive root.\n- **Minimality.** The eigenvector tests give controllability at once, and observability because $`a(z)=b(z)=0`$ would make both $`-w`$ and $`-\\bar w`$ equal to $`z`$.\n- **Several inputs and outputs.** For $`n\\ge3`$, zero columns and rows pad the plant. For $`n=2`$ the two-state argument extends: a complex gain matrix $`K_1+iK_2`$ with $`\\det(BK_2C)\\ne0`$ is replaced by a real gain giving the closed loop $`-I`$.\n\nFor $`n=3`$, $`w=(1+i\\sqrt3)/2`$, $`a(s)=s^3+\\tfrac32s^2-\\tfrac32s-1`$ and $`b(s)=\\tfrac{3\\sqrt3}{2}(s^2+s)`$. The gain $`i`$ puts all three closed-loop eigenvalues at $`-(1+i\\sqrt3)/2`$, while every real gain leaves a positive root of $`a+kb`$, which equals $`-1`$ at $`s=0`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 3 and the lemma on $`2\\times2`$ Hurwitz matrices. It also proves the closed-loop polynomial and $`\\deg b\\le n-1`$ for every single-input single-output plant, and the construction with its spectrum. The remarks on the coupled copies, on the plants for $`n=3`$ and $`n=2`$, and on dynamic compensators are proved too. Only the remarks on the literature are outside Lean. The note observes that, for the plants above, the remark on dynamic compensators and the failure of real gains are special cases of the parity interlacing property, a necessary condition for stabilization by a stable real compensator (Faruqi and Chatterjee, Definition 1); the conditions of Youla, Bongiorno and Lu are cited, not read, as cited by Faruqi and Chatterjee. The complexity question of Blondel and Tsitsiklis and its recent NP-hardness proofs concern real gains and are not touched.\n\n[State dimensions with a complex-only stabilizable plant](lean/OutputFeedbackGap/Main.lean#L187 \"OutputFeedbackGap.main\") · [Several inputs and outputs](lean/OutputFeedbackGap/Several.lean#L200 \"OutputFeedbackGap.hasGapOf_iff\") · [The two-by-two Hurwitz inequality](lean/OutputFeedbackGap/Small.lean#L21 \"OutputFeedbackGap.IsHurwitz.two\") · [The plant for three states](lean/OutputFeedbackGap/Extras.lean#L324 \"OutputFeedbackGap.plant_three\")\n\n[Guide](GUIDE.pdf) · [Research note](real-complex-output-feedback.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `OutputFeedbackGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 5932,
+  "readme_lines": 41,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Real and complex static output feedback",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 25
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 33
+    }
+  ],
+  "sections": {
+    "Real and complex static output feedback": {
+      "level": 1,
+      "line": 1,
+      "chars": 5888,
+      "text": "We prove, in a precise form stated by us, that a real linear plant with one input and one output can be stabilized by a complex static output feedback gain and by no real gain exactly in the state dimensions $`n\\ge3`$, also among controllable and observable plants, and the same for any numbers of inputs and outputs. The problem comes from a list of open problems drawn from the research literature; the question of which state dimensions admit such plants was not found in the sources we read, and the formulation is ours. Real and complex gains are compared in the theory of pole placement, for example by Rosenthal and Sottile. [Related setting: real and complex output feedback](https://arxiv.org/abs/math/9702218)\n\n## Result\n\nConsider the plant $`\\dot x=Ax+Bu`$, $`y=Cx`$ with real $`A\\in\\mathbb R^{n\\times n}`$, $`B\\in\\mathbb R^{n\\times1}`$, $`C\\in\\mathbb R^{1\\times n}`$, and the static output feedback $`u=ky`$. A gain $`k`$, real or complex, stabilizes the plant if every eigenvalue of $`A+kBC`$ has negative real part. With $`a(s)=\\det(sI-A)`$ and $`b(s)=-C\\mathop{\\mathrm{adj}}\\nolimits (sI-A)B`$, the closed-loop characteristic polynomial is $`a(s)+k\\,b(s)`$.\n\n**Theorem 1.** For $`n\\ge1`$ the following are equivalent: (i) some real plant with one input, one output and $`n`$ states is stabilized by a complex gain and by no real gain; (ii) some controllable and observable such plant is; (iii) $`n\\ge3`$.\n\n**Theorem 3.** For all $`n,m,p\\ge1`$, some real plant with $`m`$ inputs, $`p`$ outputs and $`n`$ states is stabilized by a complex gain matrix and by no real one if and only if $`n\\ge3`$; the same holds for controllable and observable plants.\n\nA complex gain has a real reading: $`k=\\xi+i\\eta`$ stabilizes the plant exactly when the coupled real feedback $`u_1=\\xi y_1-\\eta y_2`$, $`u_2=\\eta y_1+\\xi y_2`$ stabilizes two copies of it. The plants for $`n\\ge3`$ are not stabilized by real dynamic compensators with a stable state matrix either.\n\n## How the proof works\n\n- **One state.** The real part of $`A+kBC`$ is $`A+(\\mathop{\\mathrm{Re}}\\nolimits k)BC`$, so $`\\mathop{\\mathrm{Re}}\\nolimits k`$ stabilizes whenever $`k`$ does.\n- **Two states.** For a Hurwitz complex $`2\\times2`$ matrix with trace $`T`$ and determinant $`D`$, $`\\mathop{\\mathrm{Re}}\\nolimits T\\lt 0`$ and $`(\\mathop{\\mathrm{Re}}\\nolimits T)^2\\mathop{\\mathrm{Re}}\\nolimits D+\\mathop{\\mathrm{Re}}\\nolimits T\\mathop{\\mathrm{Im}}\\nolimits T\\mathop{\\mathrm{Im}}\\nolimits D-(\\mathop{\\mathrm{Im}}\\nolimits D)^2\\gt 0`$. The left side equals $`\\mathop{\\mathrm{Re}}\\nolimits u\\mathop{\\mathrm{Re}}\\nolimits v\\bigl((\\mathop{\\mathrm{Re}}\\nolimits u+\\mathop{\\mathrm{Re}}\\nolimits v)^2+(\\mathop{\\mathrm{Im}}\\nolimits u-\\mathop{\\mathrm{Im}}\\nolimits v)^2\\bigr)`$ for the eigenvalues $`u,v`$. Trace and determinant of $`A+kBC`$ are affine in $`k`$ with real coefficients $`t+k\\tau`$ and $`d+k\\delta`$. If $`\\tau\\delta\\ge0`$, the real part of the gain stabilizes. If $`\\tau\\delta\\lt 0`$, a large real gain of the sign of $`\\delta`$ does.\n- **Three or more states.** Let $`w=e^{i\\pi/n}`$, so $`w^n=-1`$ and $`\\mathop{\\mathrm{Re}}\\nolimits w=\\cos(\\pi/n)\\gt 0`$ exactly when $`n\\ge3`$. Define real $`a,b`$ by $`(s+w)^n=a(s)+i\\,b(s)`$, and take the companion realization. Then the gain $`i`$ gives the characteristic polynomial $`(s+w)^n`$, with all eigenvalues $`-w`$ in the open left half-plane. For real $`k`$, $`a+kb`$ is real, monic and equals $`-1`$ at $`0`$, so it has a positive root.\n- **Minimality.** The eigenvector tests give controllability at once, and observability because $`a(z)=b(z)=0`$ would make both $`-w`$ and $`-\\bar w`$ equal to $`z`$.\n- **Several inputs and outputs.** For $`n\\ge3`$, zero columns and rows pad the plant. For $`n=2`$ the two-state argument extends: a complex gain matrix $`K_1+iK_2`$ with $`\\det(BK_2C)\\ne0`$ is replaced by a real gain giving the closed loop $`-I`$.\n\nFor $`n=3`$, $`w=(1+i\\sqrt3)/2`$, $`a(s)=s^3+\\tfrac32s^2-\\tfrac32s-1`$ and $`b(s)=\\tfrac{3\\sqrt3}{2}(s^2+s)`$. The gain $`i`$ puts all three closed-loop eigenvalues at $`-(1+i\\sqrt3)/2`$, while every real gain leaves a positive root of $`a+kb`$, which equals $`-1`$ at $`s=0`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 3 and the lemma on $`2\\times2`$ Hurwitz matrices. It also proves the closed-loop polynomial and $`\\deg b\\le n-1`$ for every single-input single-output plant, and the construction with its spectrum. The remarks on the coupled copies, on the plants for $`n=3`$ and $`n=2`$, and on dynamic compensators are proved too. Only the remarks on the literature are outside Lean. The note observes that, for the plants above, the remark on dynamic compensators and the failure of real gains are special cases of the parity interlacing property, a necessary condition for stabilization by a stable real compensator (Faruqi and Chatterjee, Definition 1); the conditions of Youla, Bongiorno and Lu are cited, not read, as cited by Faruqi and Chatterjee. The complexity question of Blondel and Tsitsiklis and its recent NP-hardness proofs concern real gains and are not touched.\n\n[State dimensions with a complex-only stabilizable plant](lean/OutputFeedbackGap/Main.lean#L187 \"OutputFeedbackGap.main\") · [Several inputs and outputs](lean/OutputFeedbackGap/Several.lean#L200 \"OutputFeedbackGap.hasGapOf_iff\") · [The two-by-two Hurwitz inequality](lean/OutputFeedbackGap/Small.lean#L21 \"OutputFeedbackGap.IsHurwitz.two\") · [The plant for three states](lean/OutputFeedbackGap/Extras.lean#L324 \"OutputFeedbackGap.plant_three\")\n\n[Guide](GUIDE.pdf) · [Research note](real-complex-output-feedback.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `OutputFeedbackGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1231,
+      "text": "Consider the plant $`\\dot x=Ax+Bu`$, $`y=Cx`$ with real $`A\\in\\mathbb R^{n\\times n}`$, $`B\\in\\mathbb R^{n\\times1}`$, $`C\\in\\mathbb R^{1\\times n}`$, and the static output feedback $`u=ky`$. A gain $`k`$, real or complex, stabilizes the plant if every eigenvalue of $`A+kBC`$ has negative real part. With $`a(s)=\\det(sI-A)`$ and $`b(s)=-C\\mathop{\\mathrm{adj}}\\nolimits (sI-A)B`$, the closed-loop characteristic polynomial is $`a(s)+k\\,b(s)`$.\n\n**Theorem 1.** For $`n\\ge1`$ the following are equivalent: (i) some real plant with one input, one output and $`n`$ states is stabilized by a complex gain and by no real gain; (ii) some controllable and observable such plant is; (iii) $`n\\ge3`$.\n\n**Theorem 3.** For all $`n,m,p\\ge1`$, some real plant with $`m`$ inputs, $`p`$ outputs and $`n`$ states is stabilized by a complex gain matrix and by no real one if and only if $`n\\ge3`$; the same holds for controllable and observable plants.\n\nA complex gain has a real reading: $`k=\\xi+i\\eta`$ stabilizes the plant exactly when the coupled real feedback $`u_1=\\xi y_1-\\eta y_2`$, $`u_2=\\eta y_1+\\xi y_2`$ stabilizes two copies of it. The plants for $`n\\ge3`$ are not stabilized by real dynamic compensators with a stable state matrix either."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 15,
+      "chars": 2165,
+      "text": "- **One state.** The real part of $`A+kBC`$ is $`A+(\\mathop{\\mathrm{Re}}\\nolimits k)BC`$, so $`\\mathop{\\mathrm{Re}}\\nolimits k`$ stabilizes whenever $`k`$ does.\n- **Two states.** For a Hurwitz complex $`2\\times2`$ matrix with trace $`T`$ and determinant $`D`$, $`\\mathop{\\mathrm{Re}}\\nolimits T\\lt 0`$ and $`(\\mathop{\\mathrm{Re}}\\nolimits T)^2\\mathop{\\mathrm{Re}}\\nolimits D+\\mathop{\\mathrm{Re}}\\nolimits T\\mathop{\\mathrm{Im}}\\nolimits T\\mathop{\\mathrm{Im}}\\nolimits D-(\\mathop{\\mathrm{Im}}\\nolimits D)^2\\gt 0`$. The left side equals $`\\mathop{\\mathrm{Re}}\\nolimits u\\mathop{\\mathrm{Re}}\\nolimits v\\bigl((\\mathop{\\mathrm{Re}}\\nolimits u+\\mathop{\\mathrm{Re}}\\nolimits v)^2+(\\mathop{\\mathrm{Im}}\\nolimits u-\\mathop{\\mathrm{Im}}\\nolimits v)^2\\bigr)`$ for the eigenvalues $`u,v`$. Trace and determinant of $`A+kBC`$ are affine in $`k`$ with real coefficients $`t+k\\tau`$ and $`d+k\\delta`$. If $`\\tau\\delta\\ge0`$, the real part of the gain stabilizes. If $`\\tau\\delta\\lt 0`$, a large real gain of the sign of $`\\delta`$ does.\n- **Three or more states.** Let $`w=e^{i\\pi/n}`$, so $`w^n=-1`$ and $`\\mathop{\\mathrm{Re}}\\nolimits w=\\cos(\\pi/n)\\gt 0`$ exactly when $`n\\ge3`$. Define real $`a,b`$ by $`(s+w)^n=a(s)+i\\,b(s)`$, and take the companion realization. Then the gain $`i`$ gives the characteristic polynomial $`(s+w)^n`$, with all eigenvalues $`-w`$ in the open left half-plane. For real $`k`$, $`a+kb`$ is real, monic and equals $`-1`$ at $`0`$, so it has a positive root.\n- **Minimality.** The eigenvector tests give controllability at once, and observability because $`a(z)=b(z)=0`$ would make both $`-w`$ and $`-\\bar w`$ equal to $`z`$.\n- **Several inputs and outputs.** For $`n\\ge3`$, zero columns and rows pad the plant. For $`n=2`$ the two-state argument extends: a complex gain matrix $`K_1+iK_2`$ with $`\\det(BK_2C)\\ne0`$ is replaced by a real gain giving the closed loop $`-I`$.\n\nFor $`n=3`$, $`w=(1+i\\sqrt3)/2`$, $`a(s)=s^3+\\tfrac32s^2-\\tfrac32s-1`$ and $`b(s)=\\tfrac{3\\sqrt3}{2}(s^2+s)`$. The gain $`i`$ puts all three closed-loop eigenvalues at $`-(1+i\\sqrt3)/2`$, while every real gain leaves a positive root of $`a+kb`$, which equals $`-1`$ at $`s=0`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 25,
+      "chars": 1470,
+      "text": "Lean proves Theorems 1 and 3 and the lemma on $`2\\times2`$ Hurwitz matrices. It also proves the closed-loop polynomial and $`\\deg b\\le n-1`$ for every single-input single-output plant, and the construction with its spectrum. The remarks on the coupled copies, on the plants for $`n=3`$ and $`n=2`$, and on dynamic compensators are proved too. Only the remarks on the literature are outside Lean. The note observes that, for the plants above, the remark on dynamic compensators and the failure of real gains are special cases of the parity interlacing property, a necessary condition for stabilization by a stable real compensator (Faruqi and Chatterjee, Definition 1); the conditions of Youla, Bongiorno and Lu are cited, not read, as cited by Faruqi and Chatterjee. The complexity question of Blondel and Tsitsiklis and its recent NP-hardness proofs concern real gains and are not touched.\n\n[State dimensions with a complex-only stabilizable plant](lean/OutputFeedbackGap/Main.lean#L187 \"OutputFeedbackGap.main\") · [Several inputs and outputs](lean/OutputFeedbackGap/Several.lean#L200 \"OutputFeedbackGap.hasGapOf_iff\") · [The two-by-two Hurwitz inequality](lean/OutputFeedbackGap/Small.lean#L21 \"OutputFeedbackGap.IsHurwitz.two\") · [The plant for three states](lean/OutputFeedbackGap/Extras.lean#L324 \"OutputFeedbackGap.plant_three\")\n\n[Guide](GUIDE.pdf) · [Research note](real-complex-output-feedback.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 33,
+      "chars": 226,
+      "text": "The default Lake target is `OutputFeedbackGap`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Related setting: real and complex output feedback",
+      "target": "https://arxiv.org/abs/math/9702218",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "State dimensions with a complex-only stabilizable plant",
+      "target": "lean/OutputFeedbackGap/Main.lean#L187",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Several inputs and outputs",
+      "target": "lean/OutputFeedbackGap/Several.lean#L200",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "The two-by-two Hurwitz inequality",
+      "target": "lean/OutputFeedbackGap/Small.lean#L21",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "The plant for three states",
+      "target": "lean/OutputFeedbackGap/Extras.lean#L324",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Research note",
+      "target": "real-complex-output-feedback.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 31
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 31
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "State dimensions with a complex-only stabilizable plant",
+      "path": "lean/OutputFeedbackGap/Main.lean",
+      "repo_path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Main.lean",
+      "line": 187,
+      "symbol": "OutputFeedbackGap.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Several inputs and outputs",
+      "path": "lean/OutputFeedbackGap/Several.lean",
+      "repo_path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Several.lean",
+      "line": 200,
+      "symbol": "OutputFeedbackGap.hasGapOf_iff",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The two-by-two Hurwitz inequality",
+      "path": "lean/OutputFeedbackGap/Small.lean",
+      "repo_path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Small.lean",
+      "line": 21,
+      "symbol": "OutputFeedbackGap.IsHurwitz.two",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The plant for three states",
+      "path": "lean/OutputFeedbackGap/Extras.lean",
+      "repo_path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Extras.lean",
+      "line": 324,
+      "symbol": "OutputFeedbackGap.plant_three",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "math/9702218",
+        "base": "math/9702218",
+        "version": null,
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/math/9702218",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Rosenthal and Sottile",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/math/9702218"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove, in a precise form stated by us, that a real linear plant with one input and one output can be stabilized by a complex static output feedback gain and by no real gain exactly in the state dimensions $`n\\ge3`$, also among controllable and observable plants, and the same for any numbers of inputs and outputs.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "Only the remarks on the literature are outside Lean.",
+      "line": 27,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "The note observes that, for the plants above, the remark on dynamic compensators and the failure of real gains are special cases of the parity interlacing property, a necessary condition for stabilization by a stable real compensator (Faruqi and Chatterjee, Definition 1); the conditions of Youla, Bongiorno and Lu are cited, not read, as cited by Faruqi and Chatterjee.",
+      "line": 27,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Only the remarks on the literature are outside Lean.",
+      "line": 27
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/real-complex-output-feedback/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/real-complex-output-feedback/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/real-complex-output-feedback/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/real-complex-output-feedback/lean/lakefile.toml",
+        "format": "toml",
+        "package": "OutputFeedbackGap",
+        "default_targets": [
+          "OutputFeedbackGap"
+        ],
+        "lean_libs": [
+          "OutputFeedbackGap"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "OutputFeedbackGap"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 9,
+    "lean_lines": 1680,
+    "lean_bytes": 76891,
+    "statement_files": 7,
+    "statement_file_paths": [
+      "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Companion.lean",
+      "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Extras.lean",
+      "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Hautus.lean",
+      "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Main.lean",
+      "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Sanity.lean",
+      "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Several.lean",
+      "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Small.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5875,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/math/9702218"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "OutputFeedbackGap.main",
+        "description": "State dimensions with a complex-only stabilizable plant",
+        "path": "lean/OutputFeedbackGap/Main.lean#L187",
+        "repo_path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Main.lean",
+        "line": 187,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "OutputFeedbackGap.hasGapOf_iff",
+        "description": "Several inputs and outputs",
+        "path": "lean/OutputFeedbackGap/Several.lean#L200",
+        "repo_path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Several.lean",
+        "line": 200,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "OutputFeedbackGap.IsHurwitz.two",
+        "description": "The two-by-two Hurwitz inequality",
+        "path": "lean/OutputFeedbackGap/Small.lean#L21",
+        "repo_path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Small.lean",
+        "line": 21,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "OutputFeedbackGap.plant_three",
+        "description": "The plant for three states",
+        "path": "lean/OutputFeedbackGap/Extras.lean#L324",
+        "repo_path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Extras.lean",
+        "line": 324,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/real-complex-output-feedback/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For $`n=3`$ and $`m=p=1`$, which conditions on the coefficients of $`a`$ and $`b`$ characterize plants stabilized by a complex gain and by no real gain?"
+    ],
+    "open_sources": [
+      "problems/real-complex-output-feedback/real-complex-output-feedback.pdf#page=4"
+    ],
+    "question_source": "problems/real-complex-output-feedback/README.md",
+    "idea_source": "problems/real-complex-output-feedback/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

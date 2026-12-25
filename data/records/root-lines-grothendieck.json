@@ -1,0 +1,509 @@
+{
+  "id": "root-lines-grothendieck",
+  "title": "The classical bound of the Fishburn–Reeds matrices",
+  "field_index": 6,
+  "field": "Quantum information and computation",
+  "summary": "For the Gram matrix $`P`$ of the root lines of $`D_k`$, $`k\\ge3`$, the sign optimum of $`P-\\tfrac23 I`$ is $`k(k-1)(2k-3)/3`$. Its vector optimum in dimension $`k`$ or higher is $`k(k-1)(3k-5)/3`$, with the same upper bound in every dimension. For $`k\\ge8`$ a slightly larger diagonal shift increases the ratio.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/root-lines-grothendieck/",
+  "paths": {
+    "readme": "problems/root-lines-grothendieck/README.md",
+    "research_pdf": "problems/root-lines-grothendieck/root-lines-grothendieck.pdf",
+    "guide_pdf": "problems/root-lines-grothendieck/GUIDE.pdf",
+    "lean_dir": "problems/root-lines-grothendieck/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/root-lines-grothendieck/README.md",
+      "exists": true,
+      "bytes": 6478,
+      "sha256": "cbcef9b649825fec7776cb5719e40235ea8a55632e8aa414f397099b37f8bba9",
+      "git_blob_sha": "d606c4d932d8e577c4f1d2f62fff22138a1fcbc4"
+    },
+    "research_pdf": {
+      "path": "problems/root-lines-grothendieck/root-lines-grothendieck.pdf",
+      "exists": true,
+      "bytes": 339511,
+      "sha256": "1e9768637cb64f00e5d5488ab893435f6b60326ceedf362cb97a5b54852a798b",
+      "git_blob_sha": "59a2df7f8f7c00cb3c852c7bfc4be829a01cea12"
+    },
+    "guide_pdf": {
+      "path": "problems/root-lines-grothendieck/GUIDE.pdf",
+      "exists": true,
+      "bytes": 100729,
+      "sha256": "1df6659f39261562827d330b1b7ef84601483c77556fa10b12d2ca9e445944d5",
+      "git_blob_sha": "371c96e36697fea64ae74f5aa496b6c927090b2b"
+    },
+    "lean_dir": {
+      "path": "problems/root-lines-grothendieck/lean",
+      "exists": true,
+      "entries": 12
+    }
+  },
+  "readme_text": "# The classical bound of the Fishburn–Reeds matrices\n\nWe prove the conjecture on the Fishburn–Reeds family recorded by Marton, Diviánszky, Bene and Vértesi exactly as they posed it: for the Gram matrix $`P`$ of the $`k(k-1)`$ lines of the root system $`D_k`$ and every $`k\\ge3`$, the ratio of the $`k`$-dimensional vector-strategy value of $`P-\\frac23I`$ to its classical bound is $`(3k-5)/(2k-3)`$. They write that for this family \"the ratio of the $`k`$-dimensional vector-strategy value to the classical bound is conjectured to be $`(3k-5)/(2k-3)`$\" [Source paper, Section 4.1](https://arxiv.org/abs/2611.22893v1); according to them and to Designolle, Vértesi and Pokutta, the cases $`k=3,\\dots,10`$ had been computed. We also prove that for every $`k\\ge8`$ the factor $`\\frac23`$ is not the best diagonal modification; for $`d=8`$ this contradicts a statement of [Designolle, Vértesi and Pokutta, Section III.B](https://arxiv.org/abs/2409.03739v4) on the matrices $`P-\\lambda\\mathbf 1`$, though not the values of their Table I.\n\n## Result\n\nFor $`k\\ge2`$ let $`\\Lambda_k`$ be the $`k(k-1)`$ pairs $`l=(\\{i\\lt j\\},\\pm)`$, let $`v_l=(e_i\\pm e_j)/\\sqrt2\\in\\mathbb R^k`$ and $`P_{lm}=\\langle v_l,v_m\\rangle`$. For a real square matrix $`M`$ the classical bound $`L_1(M)`$ is the largest value of $`\\sum_{l,m}M_{lm}a_lb_m`$ over signs $`a_l,b_m\\in\\{1,-1\\}`$, and $`Q_d(M)`$ is the supremum of $`\\sum_{l,m}M_{lm}\\langle x_l,y_m\\rangle`$ over unit vectors $`x_l,y_m`$ of $`\\mathbb R^d`$.\n\n**Theorem 1.** Let $`k\\ge3`$. Then\n\n```math\nL_1\\!\\left(P-\\tfrac23I\\right)=\\frac{k(k-1)(2k-3)}3,\\qquad Q_k\\!\\left(P-\\tfrac23I\\right)=\\frac{k(k-1)(3k-5)}3,\n```\n\nthe first attained by equal signs, the second by $`x_l=y_l=v_l`$, and unit vectors of $`\\mathbb R^d`$ give no larger value for any $`d`$. Hence the ratio is $`(3k-5)/(2k-3)`$.\n\n**Theorem 2.** For every $`k\\ge8`$ there is a $`t\\gt \\frac23`$ with $`Q_k(P-tI)/L_1(P-tI)\\gt (3k-5)/(2k-3)`$.\n\nBoth values in Theorem 1 are exact: the bounds hold for all signs and all unit vectors, and they are attained. The ratio $`Q_d(M)/L_1(M)`$ is the lower bound on the Grothendieck constant $`K_G(d)`$ that a matrix $`M`$ gives. Theorem 2 does not determine the best $`t`$, and the cases $`k\\le7`$ of it are not treated.\n\n## How the proof works\n\n- **Signed tournaments.** For signs $`a`$ and $`i\\lt j`$ put $`x_{ij}=\\frac12(a_{ij+}+a_{ij-})`$, $`x_{ji}=\\frac12(a_{ij+}-a_{ij-})`$; exactly one of them is nonzero, in $`\\{\\pm1\\}`$. With $`X_i=\\sum_jx_{ij}`$ and the same for $`b`$ (array $`y`$, sums $`Y_i`$), the value is $`2\\sum_iX_iY_i-2t\\sum_{i,j}x_{ij}y_{ij}`$, because $`\\sum_la_lv_l=\\sqrt2\\sum_iX_ie_i`$.\n- **Local states and a triangle inequality.** Each pair $`\\{i,j\\}`$ is a draw, a null or decisive according to the positions and signs of the nonzero entries of $`x`$ and $`y`$, and $`t_{ij}=|x_{ij}+y_{ij}|\\in\\{0,1,2\\}`$. For every triple of indices a weighted sum of the products $`t_{ij}t_{il}`$ and of penalties for draws and nulls is at most $`12`$; the proof is a check of the finitely many states of three pairs. For every vertex a quadratic expression $`s_i`$ in the numbers of draws and nulls at $`i`$ and $`V_i=X_i-Y_i`$ is nonnegative, by parity of $`V_i`$.\n- **Summing.** From $`4X_iY_i\\le T_i^2-V_i^2`$ with $`T_i=\\sum_jt_{ij}`$, summing the triangle inequality over ordered triples and adding the vertex terms gives $`24A-16B\\le4k(k-1)(2k-3)`$ for $`A=\\sum_iX_iY_i`$, $`B=\\sum_{i,j}x_{ij}y_{ij}`$, with slack equal to a nonnegative combination of the $`s_i`$ and of the triangle defects. At $`t=\\frac23`$ the value is $`2A-\\frac43B`$, which gives the classical bound; equal signs have $`X_i=Y_i=k-i`$ and attain it.\n- **Vectors.** The lines form a tight frame: $`\\sum_l\\langle v_l,s\\rangle^2=(k-1)|s|^2`$. Hence $`\\sum(P-tI)_{lm}\\langle x_l,y_m\\rangle\\le k(k-1)(k-1-t)`$ for unit vectors of every dimension when $`2t\\le k-1`$, with equality for $`x_l=y_l=v_l`$.\n- **Theorem 2.** If the classical bound is attained, the slack vanishes, which excludes nulls and puts every index in zero or two draws, so $`2B\\ge k(k-1)-2k`$. With $`K=k(k-1)`$ and $`t=\\frac23+1/(24K)`$, the classical value drops by at least $`(K-2k)/(24K)`$ while the vector value drops by exactly $`\\frac1{24}`$, and the ratio grows when $`(3k-5)(K-2k)\\gt K(2k-3)`$, that is $`k^2-9k+12\\gt 0`$, which holds for $`k\\ge8`$.\n\nFor $`k=3`$ there are six lines, the classical bound of $`P-\\frac23I`$ is $`6`$ and the vector value is $`8`$, so the ratio is $`4/3`$. Equal signs give the transitive tournament with $`X=(2,1,0)`$, $`A=5`$, $`B=3`$ and value $`2\\cdot5-\\frac43\\cdot3=6`$; the lines themselves give $`\\sum_{l,m}P_{lm}^2-\\frac23\\cdot6=12-4=8`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 with $`L_1`$ and $`Q_d`$ defined as suprema over signs and over unit vectors of every $`\\mathbb R^d`$, and all lemmas and propositions of the note; the finitely many states of three pairs in the triangle inequality are checked by case analysis of the states, a fixed list that does not grow with $`k`$. Argued in the note, outside Lean: that equality in the gap inequality holds for tournaments whose draws form disjoint triangles of consecutive indices. Reading of the source: Theorem 2 for $`d=8`$ contradicts the statement of Designolle, Vértesi and Pokutta on the matrices $`P-\\lambda\\mathbf 1`$ and not their Table I. Cited from the literature (read): the sentence of Marton, Diviánszky, Bene and Vértesi and their attribution of the cases $`k=9,10`$; the sentences of Designolle, Vértesi and Pokutta and their cases $`k=6,7,8`$. Cited, not read: the paper of Fishburn and Reeds, who used modified Gram matrices of root lines and computed $`k=3,4,5`$, known through the two works above.\n\n[Classical bound and ratio for every k ≥ 3](lean/RootLines/Main.lean#L105 \"RootLines.main\") · [A better diagonal modification for every k ≥ 8](lean/RootLines/Main.lean#L126 \"RootLines.main_parameter\") · [Gap inequality for signed tournaments](lean/RootLines/Count.lean#L287 \"RootLines.gap\") · [Vector value of the root lines](lean/RootLines/Vectors.lean#L152 \"RootLines.vector_le\")\n\n[Guide](GUIDE.pdf) · [Research note](root-lines-grothendieck.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `RootLines`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6456,
+  "readme_lines": 47,
+  "headings": [
+    {
+      "level": 1,
+      "text": "The classical bound of the Fishburn–Reeds matrices",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 21
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 31
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 39
+    }
+  ],
+  "sections": {
+    "The classical bound of the Fishburn–Reeds matrices": {
+      "level": 1,
+      "line": 1,
+      "chars": 6401,
+      "text": "We prove the conjecture on the Fishburn–Reeds family recorded by Marton, Diviánszky, Bene and Vértesi exactly as they posed it: for the Gram matrix $`P`$ of the $`k(k-1)`$ lines of the root system $`D_k`$ and every $`k\\ge3`$, the ratio of the $`k`$-dimensional vector-strategy value of $`P-\\frac23I`$ to its classical bound is $`(3k-5)/(2k-3)`$. They write that for this family \"the ratio of the $`k`$-dimensional vector-strategy value to the classical bound is conjectured to be $`(3k-5)/(2k-3)`$\" [Source paper, Section 4.1](https://arxiv.org/abs/2611.22893v1); according to them and to Designolle, Vértesi and Pokutta, the cases $`k=3,\\dots,10`$ had been computed. We also prove that for every $`k\\ge8`$ the factor $`\\frac23`$ is not the best diagonal modification; for $`d=8`$ this contradicts a statement of [Designolle, Vértesi and Pokutta, Section III.B](https://arxiv.org/abs/2409.03739v4) on the matrices $`P-\\lambda\\mathbf 1`$, though not the values of their Table I.\n\n## Result\n\nFor $`k\\ge2`$ let $`\\Lambda_k`$ be the $`k(k-1)`$ pairs $`l=(\\{i\\lt j\\},\\pm)`$, let $`v_l=(e_i\\pm e_j)/\\sqrt2\\in\\mathbb R^k`$ and $`P_{lm}=\\langle v_l,v_m\\rangle`$. For a real square matrix $`M`$ the classical bound $`L_1(M)`$ is the largest value of $`\\sum_{l,m}M_{lm}a_lb_m`$ over signs $`a_l,b_m\\in\\{1,-1\\}`$, and $`Q_d(M)`$ is the supremum of $`\\sum_{l,m}M_{lm}\\langle x_l,y_m\\rangle`$ over unit vectors $`x_l,y_m`$ of $`\\mathbb R^d`$.\n\n**Theorem 1.** Let $`k\\ge3`$. Then\n\n```math\nL_1\\!\\left(P-\\tfrac23I\\right)=\\frac{k(k-1)(2k-3)}3,\\qquad Q_k\\!\\left(P-\\tfrac23I\\right)=\\frac{k(k-1)(3k-5)}3,\n```\n\nthe first attained by equal signs, the second by $`x_l=y_l=v_l`$, and unit vectors of $`\\mathbb R^d`$ give no larger value for any $`d`$. Hence the ratio is $`(3k-5)/(2k-3)`$.\n\n**Theorem 2.** For every $`k\\ge8`$ there is a $`t\\gt \\frac23`$ with $`Q_k(P-tI)/L_1(P-tI)\\gt (3k-5)/(2k-3)`$.\n\nBoth values in Theorem 1 are exact: the bounds hold for all signs and all unit vectors, and they are attained. The ratio $`Q_d(M)/L_1(M)`$ is the lower bound on the Grothendieck constant $`K_G(d)`$ that a matrix $`M`$ gives. Theorem 2 does not determine the best $`t`$, and the cases $`k\\le7`$ of it are not treated.\n\n## How the proof works\n\n- **Signed tournaments.** For signs $`a`$ and $`i\\lt j`$ put $`x_{ij}=\\frac12(a_{ij+}+a_{ij-})`$, $`x_{ji}=\\frac12(a_{ij+}-a_{ij-})`$; exactly one of them is nonzero, in $`\\{\\pm1\\}`$. With $`X_i=\\sum_jx_{ij}`$ and the same for $`b`$ (array $`y`$, sums $`Y_i`$), the value is $`2\\sum_iX_iY_i-2t\\sum_{i,j}x_{ij}y_{ij}`$, because $`\\sum_la_lv_l=\\sqrt2\\sum_iX_ie_i`$.\n- **Local states and a triangle inequality.** Each pair $`\\{i,j\\}`$ is a draw, a null or decisive according to the positions and signs of the nonzero entries of $`x`$ and $`y`$, and $`t_{ij}=|x_{ij}+y_{ij}|\\in\\{0,1,2\\}`$. For every triple of indices a weighted sum of the products $`t_{ij}t_{il}`$ and of penalties for draws and nulls is at most $`12`$; the proof is a check of the finitely many states of three pairs. For every vertex a quadratic expression $`s_i`$ in the numbers of draws and nulls at $`i`$ and $`V_i=X_i-Y_i`$ is nonnegative, by parity of $`V_i`$.\n- **Summing.** From $`4X_iY_i\\le T_i^2-V_i^2`$ with $`T_i=\\sum_jt_{ij}`$, summing the triangle inequality over ordered triples and adding the vertex terms gives $`24A-16B\\le4k(k-1)(2k-3)`$ for $`A=\\sum_iX_iY_i`$, $`B=\\sum_{i,j}x_{ij}y_{ij}`$, with slack equal to a nonnegative combination of the $`s_i`$ and of the triangle defects. At $`t=\\frac23`$ the value is $`2A-\\frac43B`$, which gives the classical bound; equal signs have $`X_i=Y_i=k-i`$ and attain it.\n- **Vectors.** The lines form a tight frame: $`\\sum_l\\langle v_l,s\\rangle^2=(k-1)|s|^2`$. Hence $`\\sum(P-tI)_{lm}\\langle x_l,y_m\\rangle\\le k(k-1)(k-1-t)`$ for unit vectors of every dimension when $`2t\\le k-1`$, with equality for $`x_l=y_l=v_l`$.\n- **Theorem 2.** If the classical bound is attained, the slack vanishes, which excludes nulls and puts every index in zero or two draws, so $`2B\\ge k(k-1)-2k`$. With $`K=k(k-1)`$ and $`t=\\frac23+1/(24K)`$, the classical value drops by at least $`(K-2k)/(24K)`$ while the vector value drops by exactly $`\\frac1{24}`$, and the ratio grows when $`(3k-5)(K-2k)\\gt K(2k-3)`$, that is $`k^2-9k+12\\gt 0`$, which holds for $`k\\ge8`$.\n\nFor $`k=3`$ there are six lines, the classical bound of $`P-\\frac23I`$ is $`6`$ and the vector value is $`8`$, so the ratio is $`4/3`$. Equal signs give the transitive tournament with $`X=(2,1,0)`$, $`A=5`$, $`B=3`$ and value $`2\\cdot5-\\frac43\\cdot3=6`$; the lines themselves give $`\\sum_{l,m}P_{lm}^2-\\frac23\\cdot6=12-4=8`$.\n\n## Formal verification\n\nLean proves Theorems 1 and 2 with $`L_1`$ and $`Q_d`$ defined as suprema over signs and over unit vectors of every $`\\mathbb R^d`$, and all lemmas and propositions of the note; the finitely many states of three pairs in the triangle inequality are checked by case analysis of the states, a fixed list that does not grow with $`k`$. Argued in the note, outside Lean: that equality in the gap inequality holds for tournaments whose draws form disjoint triangles of consecutive indices. Reading of the source: Theorem 2 for $`d=8`$ contradicts the statement of Designolle, Vértesi and Pokutta on the matrices $`P-\\lambda\\mathbf 1`$ and not their Table I. Cited from the literature (read): the sentence of Marton, Diviánszky, Bene and Vértesi and their attribution of the cases $`k=9,10`$; the sentences of Designolle, Vértesi and Pokutta and their cases $`k=6,7,8`$. Cited, not read: the paper of Fishburn and Reeds, who used modified Gram matrices of root lines and computed $`k=3,4,5`$, known through the two works above.\n\n[Classical bound and ratio for every k ≥ 3](lean/RootLines/Main.lean#L105 \"RootLines.main\") · [A better diagonal modification for every k ≥ 8](lean/RootLines/Main.lean#L126 \"RootLines.main_parameter\") · [Gap inequality for signed tournaments](lean/RootLines/Count.lean#L287 \"RootLines.gap\") · [Vector value of the root lines](lean/RootLines/Vectors.lean#L152 \"RootLines.vector_le\")\n\n[Guide](GUIDE.pdf) · [Research note](root-lines-grothendieck.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `RootLines`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1204,
+      "text": "For $`k\\ge2`$ let $`\\Lambda_k`$ be the $`k(k-1)`$ pairs $`l=(\\{i\\lt j\\},\\pm)`$, let $`v_l=(e_i\\pm e_j)/\\sqrt2\\in\\mathbb R^k`$ and $`P_{lm}=\\langle v_l,v_m\\rangle`$. For a real square matrix $`M`$ the classical bound $`L_1(M)`$ is the largest value of $`\\sum_{l,m}M_{lm}a_lb_m`$ over signs $`a_l,b_m\\in\\{1,-1\\}`$, and $`Q_d(M)`$ is the supremum of $`\\sum_{l,m}M_{lm}\\langle x_l,y_m\\rangle`$ over unit vectors $`x_l,y_m`$ of $`\\mathbb R^d`$.\n\n**Theorem 1.** Let $`k\\ge3`$. Then\n\n```math\nL_1\\!\\left(P-\\tfrac23I\\right)=\\frac{k(k-1)(2k-3)}3,\\qquad Q_k\\!\\left(P-\\tfrac23I\\right)=\\frac{k(k-1)(3k-5)}3,\n```\n\nthe first attained by equal signs, the second by $`x_l=y_l=v_l`$, and unit vectors of $`\\mathbb R^d`$ give no larger value for any $`d`$. Hence the ratio is $`(3k-5)/(2k-3)`$.\n\n**Theorem 2.** For every $`k\\ge8`$ there is a $`t\\gt \\frac23`$ with $`Q_k(P-tI)/L_1(P-tI)\\gt (3k-5)/(2k-3)`$.\n\nBoth values in Theorem 1 are exact: the bounds hold for all signs and all unit vectors, and they are attained. The ratio $`Q_d(M)/L_1(M)`$ is the lower bound on the Grothendieck constant $`K_G(d)`$ that a matrix $`M`$ gives. Theorem 2 does not determine the best $`t`$, and the cases $`k\\le7`$ of it are not treated."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 21,
+      "chars": 2391,
+      "text": "- **Signed tournaments.** For signs $`a`$ and $`i\\lt j`$ put $`x_{ij}=\\frac12(a_{ij+}+a_{ij-})`$, $`x_{ji}=\\frac12(a_{ij+}-a_{ij-})`$; exactly one of them is nonzero, in $`\\{\\pm1\\}`$. With $`X_i=\\sum_jx_{ij}`$ and the same for $`b`$ (array $`y`$, sums $`Y_i`$), the value is $`2\\sum_iX_iY_i-2t\\sum_{i,j}x_{ij}y_{ij}`$, because $`\\sum_la_lv_l=\\sqrt2\\sum_iX_ie_i`$.\n- **Local states and a triangle inequality.** Each pair $`\\{i,j\\}`$ is a draw, a null or decisive according to the positions and signs of the nonzero entries of $`x`$ and $`y`$, and $`t_{ij}=|x_{ij}+y_{ij}|\\in\\{0,1,2\\}`$. For every triple of indices a weighted sum of the products $`t_{ij}t_{il}`$ and of penalties for draws and nulls is at most $`12`$; the proof is a check of the finitely many states of three pairs. For every vertex a quadratic expression $`s_i`$ in the numbers of draws and nulls at $`i`$ and $`V_i=X_i-Y_i`$ is nonnegative, by parity of $`V_i`$.\n- **Summing.** From $`4X_iY_i\\le T_i^2-V_i^2`$ with $`T_i=\\sum_jt_{ij}`$, summing the triangle inequality over ordered triples and adding the vertex terms gives $`24A-16B\\le4k(k-1)(2k-3)`$ for $`A=\\sum_iX_iY_i`$, $`B=\\sum_{i,j}x_{ij}y_{ij}`$, with slack equal to a nonnegative combination of the $`s_i`$ and of the triangle defects. At $`t=\\frac23`$ the value is $`2A-\\frac43B`$, which gives the classical bound; equal signs have $`X_i=Y_i=k-i`$ and attain it.\n- **Vectors.** The lines form a tight frame: $`\\sum_l\\langle v_l,s\\rangle^2=(k-1)|s|^2`$. Hence $`\\sum(P-tI)_{lm}\\langle x_l,y_m\\rangle\\le k(k-1)(k-1-t)`$ for unit vectors of every dimension when $`2t\\le k-1`$, with equality for $`x_l=y_l=v_l`$.\n- **Theorem 2.** If the classical bound is attained, the slack vanishes, which excludes nulls and puts every index in zero or two draws, so $`2B\\ge k(k-1)-2k`$. With $`K=k(k-1)`$ and $`t=\\frac23+1/(24K)`$, the classical value drops by at least $`(K-2k)/(24K)`$ while the vector value drops by exactly $`\\frac1{24}`$, and the ratio grows when $`(3k-5)(K-2k)\\gt K(2k-3)`$, that is $`k^2-9k+12\\gt 0`$, which holds for $`k\\ge8`$.\n\nFor $`k=3`$ there are six lines, the classical bound of $`P-\\frac23I`$ is $`6`$ and the vector value is $`8`$, so the ratio is $`4/3`$. Equal signs give the transitive tournament with $`X=(2,1,0)`$, $`A=5`$, $`B=3`$ and value $`2\\cdot5-\\frac43\\cdot3=6`$; the lines themselves give $`\\sum_{l,m}P_{lm}^2-\\frac23\\cdot6=12-4=8`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 31,
+      "chars": 1534,
+      "text": "Lean proves Theorems 1 and 2 with $`L_1`$ and $`Q_d`$ defined as suprema over signs and over unit vectors of every $`\\mathbb R^d`$, and all lemmas and propositions of the note; the finitely many states of three pairs in the triangle inequality are checked by case analysis of the states, a fixed list that does not grow with $`k`$. Argued in the note, outside Lean: that equality in the gap inequality holds for tournaments whose draws form disjoint triangles of consecutive indices. Reading of the source: Theorem 2 for $`d=8`$ contradicts the statement of Designolle, Vértesi and Pokutta on the matrices $`P-\\lambda\\mathbf 1`$ and not their Table I. Cited from the literature (read): the sentence of Marton, Diviánszky, Bene and Vértesi and their attribution of the cases $`k=9,10`$; the sentences of Designolle, Vértesi and Pokutta and their cases $`k=6,7,8`$. Cited, not read: the paper of Fishburn and Reeds, who used modified Gram matrices of root lines and computed $`k=3,4,5`$, known through the two works above.\n\n[Classical bound and ratio for every k ≥ 3](lean/RootLines/Main.lean#L105 \"RootLines.main\") · [A better diagonal modification for every k ≥ 8](lean/RootLines/Main.lean#L126 \"RootLines.main_parameter\") · [Gap inequality for signed tournaments](lean/RootLines/Count.lean#L287 \"RootLines.gap\") · [Vector value of the root lines](lean/RootLines/Vectors.lean#L152 \"RootLines.vector_le\")\n\n[Guide](GUIDE.pdf) · [Research note](root-lines-grothendieck.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 39,
+      "chars": 218,
+      "text": "The default Lake target is `RootLines`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Section 4.1",
+      "target": "https://arxiv.org/abs/2611.22893v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Designolle, Vértesi and Pokutta, Section III.B",
+      "target": "https://arxiv.org/abs/2409.03739v4",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Classical bound and ratio for every k ≥ 3",
+      "target": "lean/RootLines/Main.lean#L105",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "A better diagonal modification for every k ≥ 8",
+      "target": "lean/RootLines/Main.lean#L126",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Gap inequality for signed tournaments",
+      "target": "lean/RootLines/Count.lean#L287",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Vector value of the root lines",
+      "target": "lean/RootLines/Vectors.lean#L152",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 37
+    },
+    {
+      "text": "Research note",
+      "target": "root-lines-grothendieck.pdf",
+      "kind": "pdf",
+      "line": 37
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 37
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 37
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Classical bound and ratio for every k ≥ 3",
+      "path": "lean/RootLines/Main.lean",
+      "repo_path": "problems/root-lines-grothendieck/lean/RootLines/Main.lean",
+      "line": 105,
+      "symbol": "RootLines.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "A better diagonal modification for every k ≥ 8",
+      "path": "lean/RootLines/Main.lean",
+      "repo_path": "problems/root-lines-grothendieck/lean/RootLines/Main.lean",
+      "line": 126,
+      "symbol": "RootLines.main_parameter",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Gap inequality for signed tournaments",
+      "path": "lean/RootLines/Count.lean",
+      "repo_path": "problems/root-lines-grothendieck/lean/RootLines/Count.lean",
+      "line": 287,
+      "symbol": "RootLines.gap",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Vector value of the root lines",
+      "path": "lean/RootLines/Vectors.lean",
+      "repo_path": "problems/root-lines-grothendieck/lean/RootLines/Vectors.lean",
+      "line": 152,
+      "symbol": "RootLines.vector_le",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2409.03739v4",
+        "base": "2409.03739",
+        "version": "v4",
+        "line": 3
+      },
+      {
+        "value": "2611.22893v1",
+        "base": "2611.22893",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2409.03739v4",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2611.22893v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Designolle, Vértesi and Pokutta",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.22893v1"
+    },
+    {
+      "text": "Section 4.1",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2611.22893v1"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove the conjecture on the Fishburn–Reeds family recorded by Marton, Diviánszky, Bene and Vértesi exactly as they posed it: for the Gram matrix $`P`$ of the $`k(k-1)`$ lines of the root system $`D_k`$ and every $`k\\ge3`$, the ratio of the $`k`$-dimensional vector-strategy value of $`P-\\frac23I`$ to its classical bound is $`(3k-5)/(2k-3)`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "the first attained by equal signs, the second by $`x_l=y_l=v_l`$, and unit vectors of $`\\mathbb R^d`$ give no larger value for any $`d`$.",
+      "line": 15,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Argued in the note, outside Lean: that equality in the gap inequality holds for tournaments whose draws form disjoint triangles of consecutive indices.",
+      "line": 33,
+      "triggers": [
+        "outside Lean"
+      ]
+    },
+    {
+      "sentence": "Reading of the source: Theorem 2 for $`d=8`$ contradicts the statement of Designolle, Vértesi and Pokutta on the matrices $`P-\\lambda\\mathbf 1`$ and not their Table I. Cited from the literature (read): the sentence of Marton, Diviánszky, Bene and Vértesi and their attribution of the cases $`k=9,10`$; the sentences of Designolle, Vértesi and Pokutta and their cases $`k=6,7,8`$.",
+      "line": 33,
+      "triggers": [
+        "cited"
+      ]
+    },
+    {
+      "sentence": "Cited, not read: the paper of Fishburn and Reeds, who used modified Gram matrices of root lines and computed $`k=3,4,5`$, known through the two works above.",
+      "line": 33,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Argued in the note, outside Lean: that equality in the gap inequality holds for tournaments whose draws form disjoint triangles of consecutive indices.",
+      "line": 33
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/root-lines-grothendieck/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/root-lines-grothendieck/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/root-lines-grothendieck/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/root-lines-grothendieck/lean/lakefile.toml",
+        "format": "toml",
+        "package": "RootLines",
+        "default_targets": [
+          "RootLines"
+        ],
+        "lean_libs": [
+          "RootLines"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "RootLines"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 8,
+    "lean_lines": 1404,
+    "lean_bytes": 60837,
+    "statement_files": 6,
+    "statement_file_paths": [
+      "problems/root-lines-grothendieck/lean/RootLines/Combinatorics.lean",
+      "problems/root-lines-grothendieck/lean/RootLines/Count.lean",
+      "problems/root-lines-grothendieck/lean/RootLines/Lines.lean",
+      "problems/root-lines-grothendieck/lean/RootLines/Main.lean",
+      "problems/root-lines-grothendieck/lean/RootLines/Sanity.lean",
+      "problems/root-lines-grothendieck/lean/RootLines/Vectors.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 6157,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/2611.22893v1",
+      "https://arxiv.org/abs/2409.03739v4"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "RootLines.main",
+        "description": "Classical bound and ratio for every k ≥ 3",
+        "path": "lean/RootLines/Main.lean#L105",
+        "repo_path": "problems/root-lines-grothendieck/lean/RootLines/Main.lean",
+        "line": 105,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RootLines.main_parameter",
+        "description": "A better diagonal modification for every k ≥ 8",
+        "path": "lean/RootLines/Main.lean#L126",
+        "repo_path": "problems/root-lines-grothendieck/lean/RootLines/Main.lean",
+        "line": 126,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RootLines.gap",
+        "description": "Gap inequality for signed tournaments",
+        "path": "lean/RootLines/Count.lean#L287",
+        "repo_path": "problems/root-lines-grothendieck/lean/RootLines/Count.lean",
+        "line": 287,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "RootLines.vector_le",
+        "description": "Vector value of the root lines",
+        "path": "lean/RootLines/Vectors.lean#L152",
+        "repo_path": "problems/root-lines-grothendieck/lean/RootLines/Vectors.lean",
+        "line": 152,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/root-lines-grothendieck/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/root-lines-grothendieck/README.md",
+    "idea_source": "problems/root-lines-grothendieck/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "E. Bene",
+        "label": "Fishburn–Reeds conjecture · §4.1",
+        "url": "https://arxiv.org/abs/2611.22893v1"
+      },
+      {
+        "author": "I. Marton",
+        "label": "Fishburn–Reeds conjecture · §4.1",
+        "url": "https://arxiv.org/abs/2611.22893v1"
+      },
+      {
+        "author": "P. Diviánszky",
+        "label": "Fishburn–Reeds conjecture · §4.1",
+        "url": "https://arxiv.org/abs/2611.22893v1"
+      },
+      {
+        "author": "S. Designolle",
+        "label": "Diagonal modification · §III.B",
+        "url": "https://arxiv.org/abs/2409.03739v4"
+      },
+      {
+        "author": "T. Vértesi",
+        "label": "Fishburn–Reeds conjecture · §4.1",
+        "url": "https://arxiv.org/abs/2611.22893v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "e8-classical-bound",
+        "b": "root-lines-grothendieck",
+        "other": "e8-classical-bound",
+        "reason": "Classical bounds for Bell matrices built from root systems",
+        "url": "https://arxiv.org/abs/2611.22893"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,38 @@
+# Chunk 06 audit — 10 records
+
+Data: [chunk-06.json](../../data/chunks/chunk-06.json) · Structured result: [chunk-06.json](./chunk-06.json) · Audited 2026-12-24. All seven core CogSecSkills methods applied per record.
+
+| id | verdict | severity | confidence | one-line |
+|---|---|---|---|---|
+| dominated-competitive-spectral-radius | supported_with_caveats | info | medium | Summary matches README result; Lean link resolves statically with no forbidden tokens; citation and build not independently verified. |
+| drift-p-minimum-time | supported_with_caveats | low | medium | Theorems 1-2 match summary and four Lean links resolve; priority hedged; catalogue author credit and build verification are caveats. |
+| dual-mean-value-two-critical | supported_with_caveats | info | medium | Summary and non-strict scope match README; four Lean links resolve; four cited-not-read and three unbuilt repositories are disclosed; proof unverified. |
+| e8-classical-bound | supported_with_caveats | info | medium | Exact E8 Bell-matrix bounds and ratio match summary and four Lean links; prior-bound caveat and outside-Lean certification are disclosed; proof unverified. |
+| equiangular-seventh-triangle-free | supported_with_caveats | info | medium | Summary matches the class-restricted k=3 theorem; four Lean links resolve and scope is explicitly limited; proof and build unverified. |
+| evolution-dilations | supported_with_caveats | low | medium | Summary and requested-case framing match README; one Lean link resolves; catalogue omits van Neerven-Veraar credit and citation resolution is absent. |
+| exact-detours | supported_with_caveats | info | medium | Exact slide-distance formula matches summary; Lean link resolves; scope and open question stated; proof and build unverified. |
+| exact-mass-closure | supported_with_caveats | low | medium | Summary matches explicit mass/closure result; Lean link resolves; catalogue omits Mädler-Schmüdgen credit; proof and build unverified. |
+| exact-query-all-gaps | supported_with_caveats | medium | medium | Summary matches finite-reduction results; 30 Lean links resolve, but core ExactGapFamilyTwo root has no successful CI build and title differs from README H1. |
+| exact-query-unbalance-eight | minor_issues | low | medium | Summary and gap-eight theorem match README; four Lean links resolve; title differs from README H1 and the project is duplicated in exact-query-all-gaps. |
+
+## Coverage and evidence
+
+- Occurs exactly once: 10/10 record ids, titles preserved from the chunk. All 10 catalogue summaries match README result text and extracted `papers.result` (`summary_accuracy.verdict = match` for all).
+- Declaration-link audit: **54/54 links** resolve in the read-only source clone at the stated file and line; all targets are theorem declarations with matching namespaces where a symbol is named; no `body_has_sorry`. Static scan finds zero `sorry`, `admit`, `axiom`, `native_decide`, or other forbidden tokens across the 10 records; only benign `autoImplicit`, `set_option`, kernel `decide`, and `maxHeartbeats` options appear.
+- Packaging: all 10 records ship README, research PDF, GUIDE.pdf, Lean project and pinned `leanprover/lean4:v4.33.1` toolchain with Mathlib pin `0df444a360ea`. Nine records have one Lake root; `exact-query-all-gaps` has three (`ExactGapFamilyTwo`, `ExactQueryAllGaps`, `ExactUnbalanceEight`).
+- Statement files: dedicated `Statement.lean` files exist for six records (`drift-p-minimum-time`, `dual-mean-value-two-critical`, `e8-classical-bound`, `equiangular-seventh-triangle-free`, `exact-query-all-gaps`, `exact-query-unbalance-eight`); four (`dominated-competitive-spectral-radius`, `evolution-dilations`, `exact-detours`, `exact-mass-closure`) have inline main statements documented in `lean/README.md`.
+- Build caveat shared by the chunk: the CI run at pinned HEAD `fa9259a` was cancelled overall (and later tied to group-1 cancellation; catalogue-integrity CI-03). Nine records are ancestor-reused from successful run 7 at `7ee92fce` with identical input tuples; none were locally built or kernel/axiom-checked here.
+- Mathematical proof validity was not adjudicated: main theorem claims are marked `not-assessable`. External citation resolution was not populated in the current `citation_verification.json` snapshot (all links `not attempted`), so source-wording checks remain open.
+
+## Notable issues
+
+1. **Medium — `exact-query-all-gaps` core build evidence.** Of its three roots, `ExactQueryAllGaps` succeeded directly in pinned run `51438228280` (group 4) and `ExactUnbalanceEight` is ancestor-reused, but the new `ExactGapFamilyTwo` root (holding Propositions 9-14 / the new laws) had its pinned group-1 job cancelled and no prior successful run. Static links and token scan are clean, but its kernel acceptance is not evidenced by CI. Axiom claim (`propext`, `Classical.choice`, `Quot.sound`) was not independently checked.
+2. **Low — catalogue title drift for two records.** Catalogue/site titles for `exact-query-all-gaps` ("Finite reductions for exact quantum queries at even Hamming-weight gaps") and `exact-query-unbalance-eight` ("Exact quantum query complexity with a Hamming-weight gap of eight") differ from the in-repo README H1 headings ("Toward the exact quantum query complexity of EXACT at every gap..." and "Exact quantum query complexity of EXACT with gap eight, for all n and k"). Summaries and theorem content still match.
+3. **Low — catalogue attribution gaps (CI-04).** `drift-p-minimum-time`, `evolution-dilations`, and `exact-mass-closure` name source authors in their READMEs (D'Alessandro-Sheller-Zhu/Albertini; van Neerven-Veraar; Mädler-Schmüdgen) but have empty catalogue authors/evidence maps. Their records themselves correctly credit the sources.
+4. **Low — duplicated Lean project and record overlap.** `exact-query-all-gaps` contains an `ExactUnbalanceEight` copy identical to `exact-query-unbalance-eight` (same input-tuple hash in the static audit; repeated declaration `ExactUnbalanceEight.main` noted in CI-09). This is a consolidated/split-project relation rather than an accidental duplicate, but maintenance could diverge and two records reproduce the same gap-eight theorem.
+5. **Low — citation hygiene.** `exact-query-all-gaps` repeats arXiv URLs (five `duplicate_link` flags) and has a catalogue/README self-link extraction discrepancy (CP-07). `dual-mean-value-two-critical` relies on four cited-not-read secondary reports and three GitHub repositories read as text and not built; `e8-classical-bound` cites two Davie-Reeds not-read mentions and names Butler's repository without a URL. All are disclosed.
+6. **Info — priority framing is disciplined across the chunk.** Strong determinations (`e8-classical-bound`, `equiangular-seventh-triangle-free`, `exact-query-unbalance-eight`) are scoped and credit prior claims/conjectures; `dual-mean-value-two-critical` explicitly distinguishes its non-strict form from the earlier strict claim; `exact-query-all-gaps` uses "Toward" framing and keeps conditional rows open. No overclaim found.
+
+## Method notes
+
+Each record was assessed with `critical_review.claim_evidence_audit`, `critical_review.citation_integrity_review`, `critical_review.reproducibility_assessment`, `critical_review.logical_coherence_review`, `osint_integrity.claim_provenance_verification`, `research_methods.evidence_grading`, and `research_methods.analytic_confidence_assessment`. Verdicts rest on static evidence (README/PDF statements, declaration-link resolution, static token scan, citation metadata, publication/CI history); no Lean build, kernel recheck or specialist mathematical proof audit was performed by this chunk.

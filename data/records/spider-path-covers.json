@@ -1,0 +1,485 @@
+{
+  "id": "spider-path-covers",
+  "title": "A quadratic number of slides for k-path vertex covers of spiders",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "On spiders, the trees with at most one vertex of degree at least three, any two reachable $`k`$-path vertex covers are joined by at most $`3n^2`$ token slides, for every $`k\\ge2`$ with one constant. Packing each leg toward the centre and passing tokens through the centre one at a time gives the bound, and paths with $`2mk`$ vertices carry pairs that need $`k(k-1)m^2\\ge n^2/8`$ slides, so the exponent two is exact.",
+  "date": "2026-12-11",
+  "catalogue_release": {
+    "date": "2026-12-11",
+    "label": "11 December 2026",
+    "count": 89
+  },
+  "site_url": "https://sotaresearch.org/research/spider-path-covers/",
+  "paths": {
+    "readme": "problems/spider-path-covers/README.md",
+    "research_pdf": "problems/spider-path-covers/spider-path-covers.pdf",
+    "guide_pdf": "problems/spider-path-covers/GUIDE.pdf",
+    "lean_dir": "problems/spider-path-covers/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/spider-path-covers/README.md",
+      "exists": true,
+      "bytes": 6069,
+      "sha256": "fd3c32599e9b7694681d927be94d8ac2e7242a7932cc9a78e03c7fa5c9a44e83",
+      "git_blob_sha": "e64f417ed98d825cba6da69324eafa088b01bdc1"
+    },
+    "research_pdf": {
+      "path": "problems/spider-path-covers/spider-path-covers.pdf",
+      "exists": true,
+      "bytes": 372585,
+      "sha256": "df066b2ab47388603462b31d8384f1d0722e398c0b212edda183920a7d3ad914",
+      "git_blob_sha": "cf6fc1653a3e88eba8cccd722e7a9cca34d9cfe5"
+    },
+    "guide_pdf": {
+      "path": "problems/spider-path-covers/GUIDE.pdf",
+      "exists": true,
+      "bytes": 101027,
+      "sha256": "a3e500500e9af79d1f35181809c4e93671bfe016ecd02c96ea5b0f352730fc6b",
+      "git_blob_sha": "b38abe8bd3040b4b8212deff2aafbc14fecc22f0"
+    },
+    "lean_dir": {
+      "path": "problems/spider-path-covers/lean",
+      "exists": true,
+      "entries": 15
+    }
+  },
+  "readme_text": "# A quadratic number of slides for k-path vertex covers of spiders\n\nWe settle the case of spiders, the trees with at most one vertex of degree at least three, of the question of D. A. Hoang whether $`O(n^2)`$ token slides suffice between reachable $`k`$-path vertex covers of trees with $`n`$ vertices: on spiders $`3n^2`$ slides suffice, for every $`k\\ge2`$ with the same constant. Paths with $`2mk`$ vertices carry reachable pairs that need $`k(k-1)m^2\\ge n^2/8`$ slides, so the exponent $`2`$ cannot be lowered for any fixed $`k`$. The problem comes from a list of open problems drawn from the research literature; Hoang writes in Section 6 of his paper: \"It remains open whether $`O(n^2)`$ slides suffice for every fixed $`k\\geq 3`$.\" The class of spiders is our choice and is not singled out in the source; on all trees the answer is negative, as a companion result shows. [Source paper, §6](https://arxiv.org/abs/2610.31261v1)\n\n## Result\n\nLet $`k\\ge2`$. A $`k`$-path vertex cover ($`k`$-PVC) of a graph is a set of vertices that meets every path on $`k`$ vertices; its vertices carry tokens. A slide replaces a $`k`$-PVC $`S`$ by a $`k`$-PVC $`S-u+v`$ along an edge $`uv`$ with $`u\\in S`$, $`v\\notin S`$. A route is a sequence of $`k`$-PVCs in which consecutive members differ by a slide, and $`Y`$ is reachable from $`X`$ if a route leads from $`X`$ to $`Y`$. A spider is a tree with at most one vertex of degree at least three; paths are spiders.\n\n**Theorem 1.** Let $`k\\ge2`$, let $`T`$ be a spider with $`n`$ vertices, and let $`X,Y`$ be $`k`$-PVCs of $`T`$ with $`Y`$ reachable from $`X`$. Then a route from $`X`$ to $`Y`$ of length at most $`3n^2`$ exists.\n\n**Theorem 2.** Let $`k\\ge2`$ and $`m\\ge1`$. On the path with $`2mk`$ vertices there are $`k`$-PVCs $`X,Y`$ such that $`Y`$ is reachable from $`X`$ and every route from $`X`$ to $`Y`$ has length at least $`k(k-1)m^2`$.\n\nWith $`n=2mk`$ this is $`\\frac{k-1}{4k}n^2\\ge n^2/8`$, and no bound $`Cn^e`$ with real $`C`$ and $`e\\lt 2`$ holds on these paths. The constant $`3`$ does not depend on $`k`$; Theorem 1 asserts that a route exists and claims no running time, and nothing is claimed for path orders that are not multiples of $`2k`$.\n\n## How the proof works\n\n- **Coordinates.** A spider is a subdivided star: a centre $`c`$ and legs with positions $`1,\\dots,L_a`$. A set is a $`k`$-PVC exactly when on every leg each $`k`$ consecutive positions hold a token and, if $`c`$ is empty, the empty prefixes of the legs are short: each at most $`k-2`$ and any two together at most $`k-2`$. Moving a token of a leg one position toward the centre keeps a $`k`$-PVC as soon as the leg stays valid; such a move is a step.\n- **One leg.** If $`A\\le B`$ means that $`B`$ has at least as many tokens as $`A`$ in every prefix, a valid set $`A`$ is carried to a valid $`B\\ge A`$ of the same size by exactly $`\\sum_x(F_B(x)-F_A(x))`$ steps, where $`F`$ counts tokens in a prefix. The packed set $`P_t`$, with $`F_{P_t}(x)=\\min(x,\\,t-\\lfloor(L-x)/k\\rfloor)`$, lies above every valid set with $`t`$ tokens, so any leg packs in at most $`L^2`$ steps.\n- **Empty centre.** With all legs packed and $`c`$ empty, the state is a cover exactly when the vector $`t`$ of token numbers is good, a condition on the legs that sit at their minimum $`\\lfloor L_a/k\\rfloor`$. A token passes from leg $`a`$ to leg $`b`$ through the centre in at most $`n+1`$ slides, and an exchange lemma shows that two good vectors with the same sum are joined through good vectors, one token at a time.\n- **Assembly.** If the centre stays occupied along the given route, the numbers on the legs never change and packing joins $`X`$ and $`Y`$. Otherwise the first set with an empty centre gives a good vector, and the same holds from $`Y`$. The count is $`2(M^2+M+1)+M(M+2)\\le3(M+1)^2=3n^2`$, where $`M=n-1`$.\n- **The lower bound.** On the path $`1,\\dots,2mk`$ take the multiples of $`k`$, $`Q`$, the non-multiples $`R`$ in the first half, $`X=Q\\cup R`$ and $`Y=Q\\cup(R+mk)`$. Both are covers of the same size, so they pack to the same state, and every slide changes the sum of the occupied positions by one, which differ by $`mk\\cdot m(k-1)`$.\n\nFor $`k=3`$ and $`m=1`$ the path has $`6`$ vertices, $`X=\\{1,2,3,6\\}`$ and $`Y=\\{3,4,5,6\\}`$; their position sums are $`12`$ and $`18`$, so every route needs at least $`6=k(k-1)m^2`$ slides, while Theorem 1 allows $`3\\cdot36=108`$.\n\n## Formal verification\n\nLean proves Theorem 1 for every finite tree in which any two vertices of degree at least three coincide, in the explicit form with the constant $`3`$ and in the form with an existential constant chosen before $`k`$ and the tree, Theorem 2 on Mathlib's path graph, the bound $`n^2/8`$ on spiders, the statement that no exponent below $`2`$ works, and every lemma and proposition of the note. The note's remark on known results lies outside Lean: Hoang's reachability algorithm and route length on trees, the case $`k=2`$ of Demaine et al. and of Hoang, Khorramian and Uehara, and the distance formula of Hoang, Suzuki and Yagita on paths, which contains Theorem 1 on paths and gives Theorem 2 for this pair. The covering criterion comes from the authors' earlier note on subdivided stars, and its condition at the centre is a case of Hoang's slide criterion.\n\n[At most 3n² slides on every spider](lean/SpiderPathCovers/Tree.lean#L338 \"SpiderPathCovers.mainExplicit\") · [One quadratic constant for all k](lean/SpiderPathCovers/Tree.lean#L349 \"SpiderPathCovers.main\") · [k(k−1)m² slides on the path with 2mk vertices](lean/SpiderPathCovers/Lower.lean#L157 \"SpiderPathCovers.mainLower\") · [No exponent below two](lean/SpiderPathCovers/Paths.lean#L82 \"SpiderPathCovers.exponent\")\n\n[Guide](GUIDE.pdf) · [Research note](spider-path-covers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SpiderPathCovers`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 6058,
+  "readme_lines": 41,
+  "headings": [
+    {
+      "level": 1,
+      "text": "A quadratic number of slides for k-path vertex covers of spiders",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 25
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 33
+    }
+  ],
+  "sections": {
+    "A quadratic number of slides for k-path vertex covers of spiders": {
+      "level": 1,
+      "line": 1,
+      "chars": 5989,
+      "text": "We settle the case of spiders, the trees with at most one vertex of degree at least three, of the question of D. A. Hoang whether $`O(n^2)`$ token slides suffice between reachable $`k`$-path vertex covers of trees with $`n`$ vertices: on spiders $`3n^2`$ slides suffice, for every $`k\\ge2`$ with the same constant. Paths with $`2mk`$ vertices carry reachable pairs that need $`k(k-1)m^2\\ge n^2/8`$ slides, so the exponent $`2`$ cannot be lowered for any fixed $`k`$. The problem comes from a list of open problems drawn from the research literature; Hoang writes in Section 6 of his paper: \"It remains open whether $`O(n^2)`$ slides suffice for every fixed $`k\\geq 3`$.\" The class of spiders is our choice and is not singled out in the source; on all trees the answer is negative, as a companion result shows. [Source paper, §6](https://arxiv.org/abs/2610.31261v1)\n\n## Result\n\nLet $`k\\ge2`$. A $`k`$-path vertex cover ($`k`$-PVC) of a graph is a set of vertices that meets every path on $`k`$ vertices; its vertices carry tokens. A slide replaces a $`k`$-PVC $`S`$ by a $`k`$-PVC $`S-u+v`$ along an edge $`uv`$ with $`u\\in S`$, $`v\\notin S`$. A route is a sequence of $`k`$-PVCs in which consecutive members differ by a slide, and $`Y`$ is reachable from $`X`$ if a route leads from $`X`$ to $`Y`$. A spider is a tree with at most one vertex of degree at least three; paths are spiders.\n\n**Theorem 1.** Let $`k\\ge2`$, let $`T`$ be a spider with $`n`$ vertices, and let $`X,Y`$ be $`k`$-PVCs of $`T`$ with $`Y`$ reachable from $`X`$. Then a route from $`X`$ to $`Y`$ of length at most $`3n^2`$ exists.\n\n**Theorem 2.** Let $`k\\ge2`$ and $`m\\ge1`$. On the path with $`2mk`$ vertices there are $`k`$-PVCs $`X,Y`$ such that $`Y`$ is reachable from $`X`$ and every route from $`X`$ to $`Y`$ has length at least $`k(k-1)m^2`$.\n\nWith $`n=2mk`$ this is $`\\frac{k-1}{4k}n^2\\ge n^2/8`$, and no bound $`Cn^e`$ with real $`C`$ and $`e\\lt 2`$ holds on these paths. The constant $`3`$ does not depend on $`k`$; Theorem 1 asserts that a route exists and claims no running time, and nothing is claimed for path orders that are not multiples of $`2k`$.\n\n## How the proof works\n\n- **Coordinates.** A spider is a subdivided star: a centre $`c`$ and legs with positions $`1,\\dots,L_a`$. A set is a $`k`$-PVC exactly when on every leg each $`k`$ consecutive positions hold a token and, if $`c`$ is empty, the empty prefixes of the legs are short: each at most $`k-2`$ and any two together at most $`k-2`$. Moving a token of a leg one position toward the centre keeps a $`k`$-PVC as soon as the leg stays valid; such a move is a step.\n- **One leg.** If $`A\\le B`$ means that $`B`$ has at least as many tokens as $`A`$ in every prefix, a valid set $`A`$ is carried to a valid $`B\\ge A`$ of the same size by exactly $`\\sum_x(F_B(x)-F_A(x))`$ steps, where $`F`$ counts tokens in a prefix. The packed set $`P_t`$, with $`F_{P_t}(x)=\\min(x,\\,t-\\lfloor(L-x)/k\\rfloor)`$, lies above every valid set with $`t`$ tokens, so any leg packs in at most $`L^2`$ steps.\n- **Empty centre.** With all legs packed and $`c`$ empty, the state is a cover exactly when the vector $`t`$ of token numbers is good, a condition on the legs that sit at their minimum $`\\lfloor L_a/k\\rfloor`$. A token passes from leg $`a`$ to leg $`b`$ through the centre in at most $`n+1`$ slides, and an exchange lemma shows that two good vectors with the same sum are joined through good vectors, one token at a time.\n- **Assembly.** If the centre stays occupied along the given route, the numbers on the legs never change and packing joins $`X`$ and $`Y`$. Otherwise the first set with an empty centre gives a good vector, and the same holds from $`Y`$. The count is $`2(M^2+M+1)+M(M+2)\\le3(M+1)^2=3n^2`$, where $`M=n-1`$.\n- **The lower bound.** On the path $`1,\\dots,2mk`$ take the multiples of $`k`$, $`Q`$, the non-multiples $`R`$ in the first half, $`X=Q\\cup R`$ and $`Y=Q\\cup(R+mk)`$. Both are covers of the same size, so they pack to the same state, and every slide changes the sum of the occupied positions by one, which differ by $`mk\\cdot m(k-1)`$.\n\nFor $`k=3`$ and $`m=1`$ the path has $`6`$ vertices, $`X=\\{1,2,3,6\\}`$ and $`Y=\\{3,4,5,6\\}`$; their position sums are $`12`$ and $`18`$, so every route needs at least $`6=k(k-1)m^2`$ slides, while Theorem 1 allows $`3\\cdot36=108`$.\n\n## Formal verification\n\nLean proves Theorem 1 for every finite tree in which any two vertices of degree at least three coincide, in the explicit form with the constant $`3`$ and in the form with an existential constant chosen before $`k`$ and the tree, Theorem 2 on Mathlib's path graph, the bound $`n^2/8`$ on spiders, the statement that no exponent below $`2`$ works, and every lemma and proposition of the note. The note's remark on known results lies outside Lean: Hoang's reachability algorithm and route length on trees, the case $`k=2`$ of Demaine et al. and of Hoang, Khorramian and Uehara, and the distance formula of Hoang, Suzuki and Yagita on paths, which contains Theorem 1 on paths and gives Theorem 2 for this pair. The covering criterion comes from the authors' earlier note on subdivided stars, and its condition at the centre is a case of Hoang's slide criterion.\n\n[At most 3n² slides on every spider](lean/SpiderPathCovers/Tree.lean#L338 \"SpiderPathCovers.mainExplicit\") · [One quadratic constant for all k](lean/SpiderPathCovers/Tree.lean#L349 \"SpiderPathCovers.main\") · [k(k−1)m² slides on the path with 2mk vertices](lean/SpiderPathCovers/Lower.lean#L157 \"SpiderPathCovers.mainLower\") · [No exponent below two](lean/SpiderPathCovers/Paths.lean#L82 \"SpiderPathCovers.exponent\")\n\n[Guide](GUIDE.pdf) · [Research note](spider-path-covers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SpiderPathCovers`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1257,
+      "text": "Let $`k\\ge2`$. A $`k`$-path vertex cover ($`k`$-PVC) of a graph is a set of vertices that meets every path on $`k`$ vertices; its vertices carry tokens. A slide replaces a $`k`$-PVC $`S`$ by a $`k`$-PVC $`S-u+v`$ along an edge $`uv`$ with $`u\\in S`$, $`v\\notin S`$. A route is a sequence of $`k`$-PVCs in which consecutive members differ by a slide, and $`Y`$ is reachable from $`X`$ if a route leads from $`X`$ to $`Y`$. A spider is a tree with at most one vertex of degree at least three; paths are spiders.\n\n**Theorem 1.** Let $`k\\ge2`$, let $`T`$ be a spider with $`n`$ vertices, and let $`X,Y`$ be $`k`$-PVCs of $`T`$ with $`Y`$ reachable from $`X`$. Then a route from $`X`$ to $`Y`$ of length at most $`3n^2`$ exists.\n\n**Theorem 2.** Let $`k\\ge2`$ and $`m\\ge1`$. On the path with $`2mk`$ vertices there are $`k`$-PVCs $`X,Y`$ such that $`Y`$ is reachable from $`X`$ and every route from $`X`$ to $`Y`$ has length at least $`k(k-1)m^2`$.\n\nWith $`n=2mk`$ this is $`\\frac{k-1}{4k}n^2\\ge n^2/8`$, and no bound $`Cn^e`$ with real $`C`$ and $`e\\lt 2`$ holds on these paths. The constant $`3`$ does not depend on $`k`$; Theorem 1 asserts that a route exists and claims no running time, and nothing is claimed for path orders that are not multiples of $`2k`$."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 15,
+      "chars": 2166,
+      "text": "- **Coordinates.** A spider is a subdivided star: a centre $`c`$ and legs with positions $`1,\\dots,L_a`$. A set is a $`k`$-PVC exactly when on every leg each $`k`$ consecutive positions hold a token and, if $`c`$ is empty, the empty prefixes of the legs are short: each at most $`k-2`$ and any two together at most $`k-2`$. Moving a token of a leg one position toward the centre keeps a $`k`$-PVC as soon as the leg stays valid; such a move is a step.\n- **One leg.** If $`A\\le B`$ means that $`B`$ has at least as many tokens as $`A`$ in every prefix, a valid set $`A`$ is carried to a valid $`B\\ge A`$ of the same size by exactly $`\\sum_x(F_B(x)-F_A(x))`$ steps, where $`F`$ counts tokens in a prefix. The packed set $`P_t`$, with $`F_{P_t}(x)=\\min(x,\\,t-\\lfloor(L-x)/k\\rfloor)`$, lies above every valid set with $`t`$ tokens, so any leg packs in at most $`L^2`$ steps.\n- **Empty centre.** With all legs packed and $`c`$ empty, the state is a cover exactly when the vector $`t`$ of token numbers is good, a condition on the legs that sit at their minimum $`\\lfloor L_a/k\\rfloor`$. A token passes from leg $`a`$ to leg $`b`$ through the centre in at most $`n+1`$ slides, and an exchange lemma shows that two good vectors with the same sum are joined through good vectors, one token at a time.\n- **Assembly.** If the centre stays occupied along the given route, the numbers on the legs never change and packing joins $`X`$ and $`Y`$. Otherwise the first set with an empty centre gives a good vector, and the same holds from $`Y`$. The count is $`2(M^2+M+1)+M(M+2)\\le3(M+1)^2=3n^2`$, where $`M=n-1`$.\n- **The lower bound.** On the path $`1,\\dots,2mk`$ take the multiples of $`k`$, $`Q`$, the non-multiples $`R`$ in the first half, $`X=Q\\cup R`$ and $`Y=Q\\cup(R+mk)`$. Both are covers of the same size, so they pack to the same state, and every slide changes the sum of the occupied positions by one, which differ by $`mk\\cdot m(k-1)`$.\n\nFor $`k=3`$ and $`m=1`$ the path has $`6`$ vertices, $`X=\\{1,2,3,6\\}`$ and $`Y=\\{3,4,5,6\\}`$; their position sums are $`12`$ and $`18`$, so every route needs at least $`6=k(k-1)m^2`$ slides, while Theorem 1 allows $`3\\cdot36=108`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 25,
+      "chars": 1400,
+      "text": "Lean proves Theorem 1 for every finite tree in which any two vertices of degree at least three coincide, in the explicit form with the constant $`3`$ and in the form with an existential constant chosen before $`k`$ and the tree, Theorem 2 on Mathlib's path graph, the bound $`n^2/8`$ on spiders, the statement that no exponent below $`2`$ works, and every lemma and proposition of the note. The note's remark on known results lies outside Lean: Hoang's reachability algorithm and route length on trees, the case $`k=2`$ of Demaine et al. and of Hoang, Khorramian and Uehara, and the distance formula of Hoang, Suzuki and Yagita on paths, which contains Theorem 1 on paths and gives Theorem 2 for this pair. The covering criterion comes from the authors' earlier note on subdivided stars, and its condition at the centre is a case of Hoang's slide criterion.\n\n[At most 3n² slides on every spider](lean/SpiderPathCovers/Tree.lean#L338 \"SpiderPathCovers.mainExplicit\") · [One quadratic constant for all k](lean/SpiderPathCovers/Tree.lean#L349 \"SpiderPathCovers.main\") · [k(k−1)m² slides on the path with 2mk vertices](lean/SpiderPathCovers/Lower.lean#L157 \"SpiderPathCovers.mainLower\") · [No exponent below two](lean/SpiderPathCovers/Paths.lean#L82 \"SpiderPathCovers.exponent\")\n\n[Guide](GUIDE.pdf) · [Research note](spider-path-covers.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 33,
+      "chars": 225,
+      "text": "The default Lake target is `SpiderPathCovers`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §6",
+      "target": "https://arxiv.org/abs/2610.31261v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "At most 3n² slides on every spider",
+      "target": "lean/SpiderPathCovers/Tree.lean#L338",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "One quadratic constant for all k",
+      "target": "lean/SpiderPathCovers/Tree.lean#L349",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "k(k−1)m² slides on the path with 2mk vertices",
+      "target": "lean/SpiderPathCovers/Lower.lean#L157",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "No exponent below two",
+      "target": "lean/SpiderPathCovers/Paths.lean#L82",
+      "kind": "declaration",
+      "line": 29
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Research note",
+      "target": "spider-path-covers.pdf",
+      "kind": "pdf",
+      "line": 31
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 31
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 31
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "At most 3n² slides on every spider",
+      "path": "lean/SpiderPathCovers/Tree.lean",
+      "repo_path": "problems/spider-path-covers/lean/SpiderPathCovers/Tree.lean",
+      "line": 338,
+      "symbol": "SpiderPathCovers.mainExplicit",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "One quadratic constant for all k",
+      "path": "lean/SpiderPathCovers/Tree.lean",
+      "repo_path": "problems/spider-path-covers/lean/SpiderPathCovers/Tree.lean",
+      "line": 349,
+      "symbol": "SpiderPathCovers.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "k(k−1)m² slides on the path with 2mk vertices",
+      "path": "lean/SpiderPathCovers/Lower.lean",
+      "repo_path": "problems/spider-path-covers/lean/SpiderPathCovers/Lower.lean",
+      "line": 157,
+      "symbol": "SpiderPathCovers.mainLower",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "No exponent below two",
+      "path": "lean/SpiderPathCovers/Paths.lean",
+      "repo_path": "problems/spider-path-covers/lean/SpiderPathCovers/Paths.lean",
+      "line": 82,
+      "symbol": "SpiderPathCovers.exponent",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2610.31261v1",
+        "base": "2610.31261",
+        "version": "v1",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2610.31261v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We settle the case of spiders, the trees with at most one vertex of degree at least three, of the question of D. A. Hoang whether $`O(n^2)`$ token slides suffice between reachable $`k`$-path vertex covers of trees with $`n`$ vertices: on spiders $`3n^2`$ slides suffice, for every $`k\\ge2`$ with the same constant.",
+      "line": 3,
+      "triggers": [
+        "settles"
+      ]
+    },
+    {
+      "sentence": "The problem comes from a list of open problems drawn from the research literature; Hoang writes in Section 6 of his paper: \"It remains open whether $`O(n^2)`$ slides suffice for every fixed $`k\\geq 3`$.\" The class of spiders is our choice and is not singled out in the source; on all trees the answer is negative, as a companion result shows.",
+      "line": 3,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "Otherwise the first set with an empty centre gives a good vector, and the same holds from $`Y`$.",
+      "line": 20,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The count is $`2(M^2+M+1)+M(M+2)\\le3(M+1)^2=3n^2`$, where $`M=n-1`$.\n- **The lower bound.** On the path $`1,\\dots,2mk`$ take the multiples of $`k`$, $`Q`$, the non-multiples $`R`$ in the first half, $`X=Q\\cup R`$ and $`Y=Q\\cup(R+mk)`$.",
+      "line": 20,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The note's remark on known results lies outside Lean: Hoang's reachability algorithm and route length on trees, the case $`k=2`$ of Demaine et al. and of Hoang, Khorramian and Uehara, and the distance formula of Hoang, Suzuki and Yagita on paths, which contains Theorem 1 on paths and gives Theorem 2 for this pair.",
+      "line": 27,
+      "triggers": [
+        "outside Lean"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The note's remark on known results lies outside Lean: Hoang's reachability algorithm and route length on trees, the case $`k=2`$ of Demaine et al. and of Hoang, Khorramian and Uehara, and the distance formula of Hoang, Suzuki and Yagita on paths, which contains Theorem 1 on paths and gives Theorem 2 for this pair.",
+      "line": 27
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/spider-path-covers/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/spider-path-covers/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/spider-path-covers/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/spider-path-covers/lean/lakefile.toml",
+        "format": "toml",
+        "package": "SpiderPathCovers",
+        "default_targets": [
+          "SpiderPathCovers"
+        ],
+        "lean_libs": [
+          "SpiderPathCovers"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SpiderPathCovers"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 11,
+    "lean_lines": 2824,
+    "lean_bytes": 111132,
+    "statement_files": 9,
+    "statement_file_paths": [
+      "problems/spider-path-covers/lean/SpiderPathCovers/Encode.lean",
+      "problems/spider-path-covers/lean/SpiderPathCovers/Leg.lean",
+      "problems/spider-path-covers/lean/SpiderPathCovers/Lower.lean",
+      "problems/spider-path-covers/lean/SpiderPathCovers/Model.lean",
+      "problems/spider-path-covers/lean/SpiderPathCovers/Paths.lean",
+      "problems/spider-path-covers/lean/SpiderPathCovers/Sanity.lean",
+      "problems/spider-path-covers/lean/SpiderPathCovers/Spider.lean",
+      "problems/spider-path-covers/lean/SpiderPathCovers/Transfer.lean",
+      "problems/spider-path-covers/lean/SpiderPathCovers/Tree.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 5802,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2610.31261v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SpiderPathCovers.mainExplicit",
+        "description": "At most 3n² slides on every spider",
+        "path": "lean/SpiderPathCovers/Tree.lean#L338",
+        "repo_path": "problems/spider-path-covers/lean/SpiderPathCovers/Tree.lean",
+        "line": 338,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SpiderPathCovers.main",
+        "description": "One quadratic constant for all k",
+        "path": "lean/SpiderPathCovers/Tree.lean#L349",
+        "repo_path": "problems/spider-path-covers/lean/SpiderPathCovers/Tree.lean",
+        "line": 349,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SpiderPathCovers.mainLower",
+        "description": "k(k−1)m² slides on the path with 2mk vertices",
+        "path": "lean/SpiderPathCovers/Lower.lean#L157",
+        "repo_path": "problems/spider-path-covers/lean/SpiderPathCovers/Lower.lean",
+        "line": 157,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SpiderPathCovers.exponent",
+        "description": "For a fixed k ≥ 2 no bound C * n ^ e with e < 2 holds on the paths with n = 2 * m * k vertices.",
+        "path": "lean/SpiderPathCovers/Paths.lean#L82",
+        "repo_path": "problems/spider-path-covers/lean/SpiderPathCovers/Paths.lean",
+        "line": 82,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/spider-path-covers/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/spider-path-covers/README.md",
+    "idea_source": "problems/spider-path-covers/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Suzuki",
+        "label": "Earlier result on paths",
+        "url": "https://arxiv.org/abs/1911.03026v2"
+      },
+      {
+        "author": "D. A. Hoang",
+        "label": "Quadratic bound question · §6",
+        "url": "https://arxiv.org/abs/2610.31261v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "path-cover-route-search",
+        "b": "spider-path-covers",
+        "other": "path-cover-route-search",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "spider-path-covers",
+        "b": "tree-path-covers",
+        "other": "tree-path-covers",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "spider-path-covers",
+        "b": "tree-slides-not-quadratic",
+        "other": "tree-slides-not-quadratic",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      },
+      {
+        "a": "exact-detours",
+        "b": "spider-path-covers",
+        "other": "exact-detours",
+        "reason": "Hoang’s questions on token sliding for k-path vertex covers of trees",
+        "url": "https://arxiv.org/abs/2610.31261"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "first_added_date": "2026-12-11",
+    "first_added_subject": "Prepare 89 mathematical results for publication",
+    "last_touched_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "last_touched_date": "2026-12-11",
+    "last_touched_subject": "Prepare 89 mathematical results for publication",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+        "date": "2026-12-11",
+        "subject": "Prepare 89 mathematical results for publication"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-11",
+      "label": "11 December 2026",
+      "count": 89
+    },
+    "release_consistency": true,
+    "last_add_commit": "13e636ec9a7e695b98db112f79be6d94654793c5",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

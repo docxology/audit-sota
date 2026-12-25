@@ -1,0 +1,442 @@
+{
+  "id": "chromatic-memory-borel-games",
+  "title": "Chromatic memory bounds for restricted-observation tree games",
+  "field_index": 4,
+  "field": "Games, decisions and memory",
+  "summary": "Masking the input in a two-priority copying game makes the exact memory requirement equal to the chromatic number of a confusion graph. Every finite nonempty simple graph occurs with at most two compatible symbols per observation, and revealing the full address yields a positional strategy in the constructed arena.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/chromatic-memory-borel-games/",
+  "paths": {
+    "readme": "problems/chromatic-memory-borel-games/README.md",
+    "research_pdf": "problems/chromatic-memory-borel-games/chromatic-memory-borel-games.pdf",
+    "guide_pdf": "problems/chromatic-memory-borel-games/GUIDE.pdf",
+    "lean_dir": "problems/chromatic-memory-borel-games/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/chromatic-memory-borel-games/README.md",
+      "exists": true,
+      "bytes": 3584,
+      "sha256": "a69b7fa7465f5f8907142375360411a8cd119bd0acc7a464cd65faf4b1f54083",
+      "git_blob_sha": "3a38a8e5e03a136beb09a3941dd8a239239bdd04"
+    },
+    "research_pdf": {
+      "path": "problems/chromatic-memory-borel-games/chromatic-memory-borel-games.pdf",
+      "exists": true,
+      "bytes": 208762,
+      "sha256": "5aa8060607f04780e03bccda991cd96147734d3b92534a6db623a010a0f6cf8c",
+      "git_blob_sha": "92976626a260799522277d093b8a778ce292027f"
+    },
+    "guide_pdf": {
+      "path": "problems/chromatic-memory-borel-games/GUIDE.pdf",
+      "exists": true,
+      "bytes": 95484,
+      "sha256": "e4cf866b1bacd1106e443b9f179abe4e3f9972aeaf38c2893e1b0fa41401f8ce",
+      "git_blob_sha": "a7379bb6be126e40f85d99819f79abe7dce788c6"
+    },
+    "lean_dir": {
+      "path": "problems/chromatic-memory-borel-games/lean",
+      "exists": true,
+      "entries": 6
+    }
+  },
+  "readme_text": "# Chromatic memory bounds for restricted-observation tree games\n\nHow many memory states suffice to reproduce a hidden symbol on an infinite binary tree? We adapt the two-priority copying game in Bojańczyk, Casares, Manthe and Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches*. We encode the input symbol in the address and mask it from Eve’s decision at the copying step. Her memory receives the symbol once per round. [Source paper, Example 22](https://arxiv.org/html/2611.10136v1)\n\nLet $`R`$ be a compatibility relation between a finite nonempty symbol alphabet and a finite observation alphabet, with at least one compatible observation for every symbol. Its confusion graph $`G_R`$ joins two distinct symbols whenever they share a compatible observation. A deterministic controller with $`k`$ states, required to move legally on its own plays, wins exactly when $`k\\ge\\chi(G_R)`$. A proper coloring supplies the memory encoding and separates every pair the observation could confuse.\n\nEvery finite nonempty graph occurs as $`G_R`$ with at most two compatible symbols per observation. With the full address visible, a positional strategy wins.\n\n## Proof outline\n\n1. In one round Adam chooses a symbol $`a`$ and a compatible observation $`o`$. Eve stores a memory state on receipt of $`a`$, then chooses an echo after seeing $`o`$. With a proper coloring, storing the color of $`a`$ lets Eve recover it uniquely among the symbols compatible with $`o`$. This is the one-shot zero-error side-information coding criterion.\n2. Fix any public history and current memory. If the controller has too few states, its update on symbols identifies two adjacent vertices of $`G_R`$. Choose a common observation. Both symbols then induce the same echo. Adam can choose the symbol producing an incorrect echo and choose that symbol as his challenge. The construction applies anew after each public history, so he can repeat it indefinitely.\n3. Encode each symbol, observation, echo and challenge into a block of the binary-tree address. A fixed marker passes the symbol to the memory update. The ordinary report exposes the bit position and the permitted public history. The reduction from legal bitwise controllers to round controllers retains intermediate memory updates. In the other direction, the coloring controller can complete its bit choices legally on all its own plays. With the whole address visible, the correct echo bits are already in the current vertex label.\n\n## Formal scope\n\nLean checks the coding threshold, the all-history counterstrategy, the bitwise equivalence, measurability of the specified reports, and the positional strategy for our arena with the full address visible. The one-round coding criterion is classical and the note identifies it with Witsenhausen’s characteristic graph. Realizing a graph takes one two-symbol observation per edge, with singleton observations available for isolated symbols. The chromatic number measures the exact memory cost of the specified masking rule.\n\n[Exact chromatic threshold for legal bitwise controllers in Lean](lean/BorelVisibility/Bitwise.lean#L873) · [Full-address positional strategy](lean/BorelVisibility.lean#L650)\n\n[Guide](GUIDE.pdf) · [Research note](chromatic-memory-borel-games.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3573,
+  "readme_lines": 30,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Chromatic memory bounds for restricted-observation tree games",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Proof outline",
+      "line": 9
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 23
+    }
+  ],
+  "sections": {
+    "Chromatic memory bounds for restricted-observation tree games": {
+      "level": 1,
+      "line": 1,
+      "chars": 3507,
+      "text": "How many memory states suffice to reproduce a hidden symbol on an infinite binary tree? We adapt the two-priority copying game in Bojańczyk, Casares, Manthe and Parys, *Automata for MSO over Infinite Trees with Quantification over Borel Sets of Branches*. We encode the input symbol in the address and mask it from Eve’s decision at the copying step. Her memory receives the symbol once per round. [Source paper, Example 22](https://arxiv.org/html/2611.10136v1)\n\nLet $`R`$ be a compatibility relation between a finite nonempty symbol alphabet and a finite observation alphabet, with at least one compatible observation for every symbol. Its confusion graph $`G_R`$ joins two distinct symbols whenever they share a compatible observation. A deterministic controller with $`k`$ states, required to move legally on its own plays, wins exactly when $`k\\ge\\chi(G_R)`$. A proper coloring supplies the memory encoding and separates every pair the observation could confuse.\n\nEvery finite nonempty graph occurs as $`G_R`$ with at most two compatible symbols per observation. With the full address visible, a positional strategy wins.\n\n## Proof outline\n\n1. In one round Adam chooses a symbol $`a`$ and a compatible observation $`o`$. Eve stores a memory state on receipt of $`a`$, then chooses an echo after seeing $`o`$. With a proper coloring, storing the color of $`a`$ lets Eve recover it uniquely among the symbols compatible with $`o`$. This is the one-shot zero-error side-information coding criterion.\n2. Fix any public history and current memory. If the controller has too few states, its update on symbols identifies two adjacent vertices of $`G_R`$. Choose a common observation. Both symbols then induce the same echo. Adam can choose the symbol producing an incorrect echo and choose that symbol as his challenge. The construction applies anew after each public history, so he can repeat it indefinitely.\n3. Encode each symbol, observation, echo and challenge into a block of the binary-tree address. A fixed marker passes the symbol to the memory update. The ordinary report exposes the bit position and the permitted public history. The reduction from legal bitwise controllers to round controllers retains intermediate memory updates. In the other direction, the coloring controller can complete its bit choices legally on all its own plays. With the whole address visible, the correct echo bits are already in the current vertex label.\n\n## Formal scope\n\nLean checks the coding threshold, the all-history counterstrategy, the bitwise equivalence, measurability of the specified reports, and the positional strategy for our arena with the full address visible. The one-round coding criterion is classical and the note identifies it with Witsenhausen’s characteristic graph. Realizing a graph takes one two-symbol observation per edge, with singleton observations available for isolated symbols. The chromatic number measures the exact memory cost of the specified masking rule.\n\n[Exact chromatic threshold for legal bitwise controllers in Lean](lean/BorelVisibility/Bitwise.lean#L873) · [Full-address positional strategy](lean/BorelVisibility.lean#L650)\n\n[Guide](GUIDE.pdf) · [Research note](chromatic-memory-borel-games.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Proof outline": {
+      "level": 2,
+      "line": 9,
+      "chars": 1297,
+      "text": "1. In one round Adam chooses a symbol $`a`$ and a compatible observation $`o`$. Eve stores a memory state on receipt of $`a`$, then chooses an echo after seeing $`o`$. With a proper coloring, storing the color of $`a`$ lets Eve recover it uniquely among the symbols compatible with $`o`$. This is the one-shot zero-error side-information coding criterion.\n2. Fix any public history and current memory. If the controller has too few states, its update on symbols identifies two adjacent vertices of $`G_R`$. Choose a common observation. Both symbols then induce the same echo. Adam can choose the symbol producing an incorrect echo and choose that symbol as his challenge. The construction applies anew after each public history, so he can repeat it indefinitely.\n3. Encode each symbol, observation, echo and challenge into a block of the binary-tree address. A fixed marker passes the symbol to the memory update. The ordinary report exposes the bit position and the permitted public history. The reduction from legal bitwise controllers to round controllers retains intermediate memory updates. In the other direction, the coloring controller can complete its bit choices legally on all its own plays. With the whole address visible, the correct echo bits are already in the current vertex label."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 15,
+      "chars": 833,
+      "text": "Lean checks the coding threshold, the all-history counterstrategy, the bitwise equivalence, measurability of the specified reports, and the positional strategy for our arena with the full address visible. The one-round coding criterion is classical and the note identifies it with Witsenhausen’s characteristic graph. Realizing a graph takes one two-symbol observation per edge, with singleton observations available for isolated symbols. The chromatic number measures the exact memory cost of the specified masking rule.\n\n[Exact chromatic threshold for legal bitwise controllers in Lean](lean/BorelVisibility/Bitwise.lean#L873) · [Full-address positional strategy](lean/BorelVisibility.lean#L650)\n\n[Guide](GUIDE.pdf) · [Research note](chromatic-memory-borel-games.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 23,
+      "chars": 191,
+      "text": "With Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, Example 22",
+      "target": "https://arxiv.org/html/2611.10136v1",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Exact chromatic threshold for legal bitwise controllers in Lean",
+      "target": "lean/BorelVisibility/Bitwise.lean#L873",
+      "kind": "declaration",
+      "line": 19
+    },
+    {
+      "text": "Full-address positional strategy",
+      "target": "lean/BorelVisibility.lean#L650",
+      "kind": "declaration",
+      "line": 19
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 21
+    },
+    {
+      "text": "Research note",
+      "target": "chromatic-memory-borel-games.pdf",
+      "kind": "pdf",
+      "line": 21
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 21
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 21
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Exact chromatic threshold for legal bitwise controllers in Lean",
+      "path": "lean/BorelVisibility/Bitwise.lean",
+      "repo_path": "problems/chromatic-memory-borel-games/lean/BorelVisibility/Bitwise.lean",
+      "line": 873,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Full-address positional strategy",
+      "path": "lean/BorelVisibility.lean",
+      "repo_path": "problems/chromatic-memory-borel-games/lean/BorelVisibility.lean",
+      "line": 650,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://arxiv.org/html/2611.10136v1",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Example 22",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/html/2611.10136v1"
+    }
+  ],
+  "priority_claim_sentences": [],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/chromatic-memory-borel-games/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/chromatic-memory-borel-games/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/chromatic-memory-borel-games/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/chromatic-memory-borel-games/lean/lakefile.toml",
+        "format": "toml",
+        "package": "BorelVisibility",
+        "default_targets": [
+          "BorelVisibility"
+        ],
+        "lean_libs": [
+          "BorelVisibility"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "BorelVisibility"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 2,
+    "lean_lines": 1905,
+    "lean_bytes": 90680,
+    "statement_files": 2,
+    "statement_file_paths": [
+      "problems/chromatic-memory-borel-games/lean/BorelVisibility.lean",
+      "problems/chromatic-memory-borel-games/lean/BorelVisibility/Bitwise.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3747,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/html/2611.10136v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "BorelVisibility.winning_bitController_onItsPaths_iff_chromatic_le",
+        "description": "Exact chromatic threshold for legal bitwise controllers",
+        "path": "lean/BorelVisibility/Bitwise.lean#L873",
+        "repo_path": "problems/chromatic-memory-borel-games/lean/BorelVisibility/Bitwise.lean",
+        "line": 873,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "BorelVisibility.full_address_positional_win",
+        "description": "Full-address positional strategy",
+        "path": "lean/BorelVisibility.lean#L650",
+        "repo_path": "problems/chromatic-memory-borel-games/lean/BorelVisibility.lean",
+        "line": 650,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/chromatic-memory-borel-games/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/chromatic-memory-borel-games/README.md",
+    "idea_source": "problems/chromatic-memory-borel-games/README.md#proof-outline",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Casares",
+        "label": "Copying game · Example 22",
+        "url": "https://arxiv.org/html/2611.10136v1"
+      },
+      {
+        "author": "M. Bojańczyk",
+        "label": "Copying game · Example 22",
+        "url": "https://arxiv.org/html/2611.10136v1"
+      },
+      {
+        "author": "P. Parys",
+        "label": "Copying game · Example 22",
+        "url": "https://arxiv.org/html/2611.10136v1"
+      },
+      {
+        "author": "S. Manthe",
+        "label": "Copying game · Example 22",
+        "url": "https://arxiv.org/html/2611.10136v1"
+      }
+    ],
+    "edges": [
+      {
+        "a": "bcmp-k7-hs-memory",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k7-hs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k4-compressed-gs",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k4-compressed-gs",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k1-h1",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k1-h1",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k2-gs-memory",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k2-gs-memory",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k11-landing-ambiguity",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k11-landing-ambiguity",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k5-binary-simulation",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k5-binary-simulation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k3-theorem-r",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k3-theorem-r",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k10-reset-uniformisation",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k10-reset-uniformisation",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k12-segment-coherence",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k12-segment-coherence",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k6-profile-tower",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k6-profile-tower",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k14-public-bound",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k14-public-bound",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      },
+      {
+        "a": "bcmp-k8-residual-index",
+        "b": "chromatic-memory-borel-games",
+        "other": "bcmp-k8-residual-index",
+        "reason": "Strategy memory in the tree games of Bojańczyk, Casares, Manthe and Parys",
+        "url": "https://arxiv.org/abs/2611.10136"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

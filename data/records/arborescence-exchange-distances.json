@@ -1,0 +1,415 @@
+{
+  "id": "arborescence-exchange-distances",
+  "title": "Shortest exchanges between unions of arborescences",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "For unions of arborescences, shortest exchange distances add over strongly connected components. A parallel-arc compression makes a shortest route computable in polynomial time when component size is bounded, under either root convention.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/arborescence-exchange-distances/",
+  "paths": {
+    "readme": "problems/arborescence-exchange-distances/README.md",
+    "research_pdf": "problems/arborescence-exchange-distances/arborescence-exchange-distances.pdf",
+    "guide_pdf": "problems/arborescence-exchange-distances/GUIDE.pdf",
+    "lean_dir": "problems/arborescence-exchange-distances/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/arborescence-exchange-distances/README.md",
+      "exists": true,
+      "bytes": 3348,
+      "sha256": "683dbd90f887528556fa19f89da3843ffb988692ed8f79ed3ca6999b67799064",
+      "git_blob_sha": "8930136fc24b218b53f99b376ddc33223c6a3ab7"
+    },
+    "research_pdf": {
+      "path": "problems/arborescence-exchange-distances/arborescence-exchange-distances.pdf",
+      "exists": true,
+      "bytes": 227564,
+      "sha256": "dbeb6207f387e59e29664ee15917e0c846f834c8384c81c71f151ff5cbc5d64c",
+      "git_blob_sha": "5e591a7f8977554ed3f41adade2e4374812e5cd4"
+    },
+    "guide_pdf": {
+      "path": "problems/arborescence-exchange-distances/GUIDE.pdf",
+      "exists": true,
+      "bytes": 102470,
+      "sha256": "c61386556151e924a5704cae39efcc302ea85aadafc6a3e7de6d29695283ade8",
+      "git_blob_sha": "548f83cf7db3a8ee31f55ac612d196b48b3c56f7"
+    },
+    "lean_dir": {
+      "path": "problems/arborescence-exchange-distances/lean",
+      "exists": true,
+      "entries": 52
+    }
+  },
+  "readme_text": "# Shortest exchanges between unions of arborescences\n\nKobayashi, Mahara and Schwarcz ask whether a shortest sequence of single-arc exchanges between unions of $`k`$ arc-disjoint spanning out-arborescences can be found in polynomial time (*Reconfiguration of the union of arborescences*, Algorithmica, 2025, §9). This result treats the case of bounded strongly connected component size. [Source paper](https://doi.org/10.1007/s00453-025-01310-2).\n\nLet $`D=(V,A)`$ be a finite nonempty digraph whose strongly connected components have at most $`s`$ vertices. For $`k\\ge 1`$ and two feasible arc sets, the search returns a shortest feasible exchange sequence or establishes that the sets are disconnected. It handles both a prescribed common root and unrestricted roots. The exchange graph splits as a Cartesian product over components, so the global distance is the sum of local distances. Compressing parallel arcs while retaining their membership in both endpoints yields a bound of $`8(k+1)^{40s^2}(|V|+|A|+1)^4`$ probes in the search’s counting model.\n\n## Proof outline\n\n1. Group arcs by the strongly connected component of their heads. A feasible packing has all roots in the unique source component. In every other component, replace the tails of incoming arcs from outside by a dummy root, keeping each arc identifier. A packing restricts to local packings. Conversely, restoring the original tails and gluing in topological order reconstructs a global packing.\n2. Each component contributes a fixed number of selected arcs. A single exchange therefore changes just one component. To search a component, group parallel arcs by their local endpoints and by two bits recording membership in the specified initial and final sets. A state becomes a vector of counts. Permutations within classes preserve feasibility and lift adjacent count vectors to actual exchanges. Each endpoint vector has a unique representative, so compression preserves the distance between those endpoints.\n3. Breadth-first search on the count vectors uses minimum-cut tests for packing feasibility. Fixed roots give the rooted cut inequalities. For unrestricted roots, an auxiliary source accounts for the missing indegrees. The lifted local paths concatenate to a shortest path on the original arc identifiers. The bound counts charged probes, including the feasibility search.\n\n## Formal scope\n\nThe Lean development constructs the components, implements the quotient search, verifies shortest-path reconstruction and bounds charged probes. Edmonds’s rooted packing criterion and the super-root construction are identified with the source paper in the note. The result gives polynomial time for each fixed component-size bound. The general problem with unbounded component size and $`k\\gt 1`$ remains outside this theorem.\n\n[Probe bound for the search on an input digraph in Lean](lean/ArborescenceDistances/Timing.lean#L97) · [Additivity of factor distances](lean/ArborescenceDistances/Distance.lean#L160)\n\n[Guide](GUIDE.pdf) · [Research note](arborescence-exchange-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3337,
+  "readme_lines": 28,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Shortest exchanges between unions of arborescences",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Proof outline",
+      "line": 7
+    },
+    {
+      "level": 2,
+      "text": "Formal scope",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 21
+    }
+  ],
+  "sections": {
+    "Shortest exchanges between unions of arborescences": {
+      "level": 1,
+      "line": 1,
+      "chars": 3282,
+      "text": "Kobayashi, Mahara and Schwarcz ask whether a shortest sequence of single-arc exchanges between unions of $`k`$ arc-disjoint spanning out-arborescences can be found in polynomial time (*Reconfiguration of the union of arborescences*, Algorithmica, 2025, §9). This result treats the case of bounded strongly connected component size. [Source paper](https://doi.org/10.1007/s00453-025-01310-2).\n\nLet $`D=(V,A)`$ be a finite nonempty digraph whose strongly connected components have at most $`s`$ vertices. For $`k\\ge 1`$ and two feasible arc sets, the search returns a shortest feasible exchange sequence or establishes that the sets are disconnected. It handles both a prescribed common root and unrestricted roots. The exchange graph splits as a Cartesian product over components, so the global distance is the sum of local distances. Compressing parallel arcs while retaining their membership in both endpoints yields a bound of $`8(k+1)^{40s^2}(|V|+|A|+1)^4`$ probes in the search’s counting model.\n\n## Proof outline\n\n1. Group arcs by the strongly connected component of their heads. A feasible packing has all roots in the unique source component. In every other component, replace the tails of incoming arcs from outside by a dummy root, keeping each arc identifier. A packing restricts to local packings. Conversely, restoring the original tails and gluing in topological order reconstructs a global packing.\n2. Each component contributes a fixed number of selected arcs. A single exchange therefore changes just one component. To search a component, group parallel arcs by their local endpoints and by two bits recording membership in the specified initial and final sets. A state becomes a vector of counts. Permutations within classes preserve feasibility and lift adjacent count vectors to actual exchanges. Each endpoint vector has a unique representative, so compression preserves the distance between those endpoints.\n3. Breadth-first search on the count vectors uses minimum-cut tests for packing feasibility. Fixed roots give the rooted cut inequalities. For unrestricted roots, an auxiliary source accounts for the missing indegrees. The lifted local paths concatenate to a shortest path on the original arc identifiers. The bound counts charged probes, including the feasibility search.\n\n## Formal scope\n\nThe Lean development constructs the components, implements the quotient search, verifies shortest-path reconstruction and bounds charged probes. Edmonds’s rooted packing criterion and the super-root construction are identified with the source paper in the note. The result gives polynomial time for each fixed component-size bound. The general problem with unbounded component size and $`k\\gt 1`$ remains outside this theorem.\n\n[Probe bound for the search on an input digraph in Lean](lean/ArborescenceDistances/Timing.lean#L97) · [Additivity of factor distances](lean/ArborescenceDistances/Distance.lean#L160)\n\n[Guide](GUIDE.pdf) · [Research note](arborescence-exchange-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\nWith Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Proof outline": {
+      "level": 2,
+      "line": 7,
+      "chars": 1282,
+      "text": "1. Group arcs by the strongly connected component of their heads. A feasible packing has all roots in the unique source component. In every other component, replace the tails of incoming arcs from outside by a dummy root, keeping each arc identifier. A packing restricts to local packings. Conversely, restoring the original tails and gluing in topological order reconstructs a global packing.\n2. Each component contributes a fixed number of selected arcs. A single exchange therefore changes just one component. To search a component, group parallel arcs by their local endpoints and by two bits recording membership in the specified initial and final sets. A state becomes a vector of counts. Permutations within classes preserve feasibility and lift adjacent count vectors to actual exchanges. Each endpoint vector has a unique representative, so compression preserves the distance between those endpoints.\n3. Breadth-first search on the count vectors uses minimum-cut tests for packing feasibility. Fixed roots give the rooted cut inequalities. For unrestricted roots, an auxiliary source accounts for the missing indegrees. The lifted local paths concatenate to a shortest path on the original arc identifiers. The bound counts charged probes, including the feasibility search."
+    },
+    "Formal scope": {
+      "level": 2,
+      "line": 13,
+      "chars": 749,
+      "text": "The Lean development constructs the components, implements the quotient search, verifies shortest-path reconstruction and bounds charged probes. Edmonds’s rooted packing criterion and the super-root construction are identified with the source paper in the note. The result gives polynomial time for each fixed component-size bound. The general problem with unbounded component size and $`k\\gt 1`$ remains outside this theorem.\n\n[Probe bound for the search on an input digraph in Lean](lean/ArborescenceDistances/Timing.lean#L97) · [Additivity of factor distances](lean/ArborescenceDistances/Distance.lean#L160)\n\n[Guide](GUIDE.pdf) · [Research note](arborescence-exchange-distances.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 21,
+      "chars": 191,
+      "text": "With Elan and Git installed, run from this problem’s directory. Lake uses the toolchain in `lean-toolchain` and the dependency revisions in `lake-manifest.json`.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://doi.org/10.1007/s00453-025-01310-2",
+      "kind": "doi",
+      "line": 3
+    },
+    {
+      "text": "Probe bound for the search on an input digraph in Lean",
+      "target": "lean/ArborescenceDistances/Timing.lean#L97",
+      "kind": "declaration",
+      "line": 17
+    },
+    {
+      "text": "Additivity of factor distances",
+      "target": "lean/ArborescenceDistances/Distance.lean#L160",
+      "kind": "declaration",
+      "line": 17
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 19
+    },
+    {
+      "text": "Research note",
+      "target": "arborescence-exchange-distances.pdf",
+      "kind": "pdf",
+      "line": 19
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 19
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 19
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Probe bound for the search on an input digraph in Lean",
+      "path": "lean/ArborescenceDistances/Timing.lean",
+      "repo_path": "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Timing.lean",
+      "line": 97,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Additivity of factor distances",
+      "path": "lean/ArborescenceDistances/Distance.lean",
+      "repo_path": "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Distance.lean",
+      "line": 160,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 0,
+      "url": 1
+    },
+    "dois": [
+      {
+        "value": "10.1007/s00453-025-01310-2",
+        "line": 3
+      }
+    ],
+    "arxiv_ids": [],
+    "urls": [
+      {
+        "value": "https://doi.org/10.1007/s00453-025-01310-2",
+        "kind": "doi",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Breadth-first search on the count vectors uses minimum-cut tests for packing feasibility.",
+      "line": 11,
+      "triggers": [
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/arborescence-exchange-distances/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/arborescence-exchange-distances/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/arborescence-exchange-distances/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/arborescence-exchange-distances/lean/lakefile.toml",
+        "format": "toml",
+        "package": "ArborescenceDistances",
+        "default_targets": [
+          "ArborescenceDistances"
+        ],
+        "lean_libs": [
+          "ArborescenceDistances"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "ArborescenceDistances"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 48,
+    "lean_lines": 6454,
+    "lean_bytes": 284707,
+    "statement_files": 47,
+    "statement_file_paths": [
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/ActualSCC.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/AugmentFlow.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/AugmentPacking.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/AugmentTree.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Bounds.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/BreadthSearch.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/BreadthTrace.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Candidates.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/ComputedSCC.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/CutCost.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/CutFlow.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/CutGrowth.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Dag.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Distance.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Exchange.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/FlowCutTest.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/FlowWalk.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/FreeRootCheck.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/GlobalSearch.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/GlobalTrace.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/LocalCuts.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/LocalQuotient.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/LocalSearch.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Model.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Monotone.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Nonsource.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Packing.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/PolyLocalCheck.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Profiles.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Quotient.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/QuotientBounds.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/QuotientMoves.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/ResidualCutCost.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/ResidualSearchCost.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/RootedCheck.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/RootedPacking.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/SearchCost.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/SimpleCuts.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/SimpleQuotient.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/SmallFree.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/SmallGlobal.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/SmallMonotone.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/SmallSource.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/SourceBridge.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Timing.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/WalkModel.lean",
+      "problems/arborescence-exchange-distances/lean/ArborescenceDistances/WorkEnvelope.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3526,
+    "link_count": 1,
+    "links": [
+      "https://doi.org/10.1007/s00453-025-01310-2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "ArborescenceDistances.input_shortest_trace_fpt",
+        "description": "Probe bound for the search on an input digraph",
+        "path": "lean/ArborescenceDistances/Timing.lean#L97",
+        "repo_path": "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Timing.lean",
+        "line": 97,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ArborescenceDistances.Digraph.shortest_eq_sum",
+        "description": "A sum of factor shortest lengths is the original shortest length.",
+        "path": "lean/ArborescenceDistances/Distance.lean#L160",
+        "repo_path": "problems/arborescence-exchange-distances/lean/ArborescenceDistances/Distance.lean",
+        "line": 160,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope",
+    "command": "cd problems/arborescence-exchange-distances/lean\nlake build",
+    "open_questions": [
+      "How hard is it to find a shortest sequence for $`k>1`$ when strongly connected components have unbounded size?"
+    ],
+    "open_sources": [
+      "problems/arborescence-exchange-distances/arborescence-exchange-distances.pdf#page=3"
+    ],
+    "question_source": "problems/arborescence-exchange-distances/README.md",
+    "idea_source": "problems/arborescence-exchange-distances/README.md#proof-outline",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "R. Mahara",
+        "label": "Shortest exchanges · §9",
+        "url": "https://doi.org/10.1007/s00453-025-01310-2"
+      },
+      {
+        "author": "T. Schwarcz",
+        "label": "Shortest exchanges · §9",
+        "url": "https://doi.org/10.1007/s00453-025-01310-2"
+      },
+      {
+        "author": "Y. Kobayashi",
+        "label": "Shortest exchanges · §9",
+        "url": "https://doi.org/10.1007/s00453-025-01310-2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "arborescence-exchange-distances",
+        "b": "arborescence-packing-distances",
+        "other": "arborescence-packing-distances",
+        "reason": "Shortest exchanges between unions of arc-disjoint arborescences",
+        "url": null
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

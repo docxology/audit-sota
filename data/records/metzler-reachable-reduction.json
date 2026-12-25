@@ -1,0 +1,318 @@
+{
+  "id": "metzler-reachable-reduction",
+  "title": "Positive reachable reduction for continuous-time Metzler systems",
+  "field_index": 3,
+  "field": "Control, realization and filtering",
+  "summary": "A scalar shift extends the row-selection criterion for exact positive reachable reduction to every finite-dimensional Metzler generator. The reduction preserves positivity under perturbations that keep the full model positive, and an arbitrarily small perturbation can introduce a double transfer pole that forces an additional state even after refitting.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/metzler-reachable-reduction/",
+  "paths": {
+    "readme": "problems/metzler-reachable-reduction/README.md",
+    "research_pdf": "problems/metzler-reachable-reduction/metzler-reachable-reduction.pdf",
+    "guide_pdf": "problems/metzler-reachable-reduction/GUIDE.pdf",
+    "lean_dir": "problems/metzler-reachable-reduction/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/metzler-reachable-reduction/README.md",
+      "exists": true,
+      "bytes": 3327,
+      "sha256": "a724e62c9bcd690f9df3b6a587cb17988f498c5717895da84062d884af6d8015",
+      "git_blob_sha": "88f1e910645b59d623deb776762b9b78ccd909e6"
+    },
+    "research_pdf": {
+      "path": "problems/metzler-reachable-reduction/metzler-reachable-reduction.pdf",
+      "exists": true,
+      "bytes": 237481,
+      "sha256": "209b67e9a166cf9942086af7d92cf58f9d8a3c4f166d77eb309274ba6b79ec1b",
+      "git_blob_sha": "4b28f1ba66919b24689949c48cc3bc0583be2c4c"
+    },
+    "guide_pdf": {
+      "path": "problems/metzler-reachable-reduction/GUIDE.pdf",
+      "exists": true,
+      "bytes": 105184,
+      "sha256": "b779c62c8020e24362b3066dd79cd08c32089c526cffc6b5c41b9e6e57e21a5f",
+      "git_blob_sha": "5686429ae550fac56321a424959c2acacca3f1aa"
+    },
+    "lean_dir": {
+      "path": "problems/metzler-reachable-reduction/lean",
+      "exists": true,
+      "entries": 9
+    }
+  },
+  "readme_text": "# Positive reachable reduction for continuous-time Metzler systems\n\nCortese, Grigoletto, Ticozzi and Ferrante asked how to extend their reachable-space reduction to continuous-time systems with a general Metzler generator (arXiv:2406.11696v4, §V). Let $`A`$ have nonnegative off-diagonal entries, let $`B,C`$ be entrywise nonnegative, and let the columns of $`V`$ form a basis of the reachable space of $`(A,B)`$, of dimension $`q\\gt 0`$. [Source paper](https://arxiv.org/abs/2406.11696v4)\n\nA nonnegative reachable retraction exists exactly when a selector $`S`$ of $`q`$ rows makes $`SV`$ invertible and $`V(SV)^{-1}`$ entrywise nonnegative. In that case $`J=V(SV)^{-1}`$ and $`E=S`$ give $`EJ=I_q`$. The reduced generator $`D=EAJ`$ is Metzler and the reduction preserves the impulse response exactly,\n\n```math\nCe^{tA}B=(CJ)e^{tD}(EB).\n```\n\nUsing the same $`E,J`$ with any other Metzler generator and nonnegative input and output matrices still preserves the signs required for a positive system. The guide explains the additional invariance conditions under which the perturbed response is also exact.\n\n## Why the row test is necessary\n\nThe reachable space $`R`$ is the smallest $`A`$-invariant subspace containing the columns of $`B`$. Adding $`cI`$ with $`c`$ large enough makes the generator entrywise nonnegative and leaves $`R`$ unchanged. A nonnegative reachable retraction consists of nonnegative matrices $`J,E`$ such that $`EJ=I_q`$ and $`\\mathop{\\mathrm{im}}\\nolimits J=R`$.\n\nFor each index $`i`$, the positive diagonal entry $`(EJ)_{ii}`$ supplies an index $`s_i`$ with $`E_{i s_i}J_{s_i i}\\gt 0`$. Every off-diagonal entry $`(EJ)_{ij}`$ vanishes. Since all summands are nonnegative, $`J_{s_i j}=0`$ for $`j\\ne i`$. The selected rows of $`J`$ therefore form a positive diagonal matrix. Changing from this basis to $`V`$ gives exactly the row test in the statement. In the reverse direction the explicit $`E,J`$ obtained from a successful test already satisfy the retraction identities.\n\nThe projection $`JE`$ fixes $`R`$. Hence $`AJ=J(EAJ)`$ and $`B=J(EB)`$. Taking powers and summing the exponential series proves the impulse-response identity for every real $`t`$. Compressing $`A+cI`$ gives $`EAJ+cI_q\\ge0`$, which proves the required off-diagonal signs for the generator.\n\n## Formal scope and perturbations\n\nThe code proves the equivalence for a nonzero reachable space, including the full-dimensional case. It checks the forced and initial-state responses, reduced reachability, and inheritance of Hurwitz stability under exact restriction. For a perturbed system the same maps give an exact restriction whenever the new generator preserves $`R`$ and the new input range lies in $`R`$. The note exhibits arbitrarily small admissible perturbations for which the transfer function acquires a double pole. A one-state model cannot realize it, even after refitting its coefficients. Both the resolvent computation and the one-state obstruction appear in the Lean project.\n\n[Reachable-space retraction criterion in Lean](lean/MetzlerReachableReduction/ExactCriterion.lean#L116)\n\n[Guide](GUIDE.pdf) · [Research note](metzler-reachable-reduction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3323,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Positive reachable reduction for continuous-time Metzler systems",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Why the row test is necessary",
+      "line": 13
+    },
+    {
+      "level": 2,
+      "text": "Formal scope and perturbations",
+      "line": 21
+    }
+  ],
+  "sections": {
+    "Positive reachable reduction for continuous-time Metzler systems": {
+      "level": 1,
+      "line": 1,
+      "chars": 3254,
+      "text": "Cortese, Grigoletto, Ticozzi and Ferrante asked how to extend their reachable-space reduction to continuous-time systems with a general Metzler generator (arXiv:2406.11696v4, §V). Let $`A`$ have nonnegative off-diagonal entries, let $`B,C`$ be entrywise nonnegative, and let the columns of $`V`$ form a basis of the reachable space of $`(A,B)`$, of dimension $`q\\gt 0`$. [Source paper](https://arxiv.org/abs/2406.11696v4)\n\nA nonnegative reachable retraction exists exactly when a selector $`S`$ of $`q`$ rows makes $`SV`$ invertible and $`V(SV)^{-1}`$ entrywise nonnegative. In that case $`J=V(SV)^{-1}`$ and $`E=S`$ give $`EJ=I_q`$. The reduced generator $`D=EAJ`$ is Metzler and the reduction preserves the impulse response exactly,\n\n```math\nCe^{tA}B=(CJ)e^{tD}(EB).\n```\n\nUsing the same $`E,J`$ with any other Metzler generator and nonnegative input and output matrices still preserves the signs required for a positive system. The guide explains the additional invariance conditions under which the perturbed response is also exact.\n\n## Why the row test is necessary\n\nThe reachable space $`R`$ is the smallest $`A`$-invariant subspace containing the columns of $`B`$. Adding $`cI`$ with $`c`$ large enough makes the generator entrywise nonnegative and leaves $`R`$ unchanged. A nonnegative reachable retraction consists of nonnegative matrices $`J,E`$ such that $`EJ=I_q`$ and $`\\mathop{\\mathrm{im}}\\nolimits J=R`$.\n\nFor each index $`i`$, the positive diagonal entry $`(EJ)_{ii}`$ supplies an index $`s_i`$ with $`E_{i s_i}J_{s_i i}\\gt 0`$. Every off-diagonal entry $`(EJ)_{ij}`$ vanishes. Since all summands are nonnegative, $`J_{s_i j}=0`$ for $`j\\ne i`$. The selected rows of $`J`$ therefore form a positive diagonal matrix. Changing from this basis to $`V`$ gives exactly the row test in the statement. In the reverse direction the explicit $`E,J`$ obtained from a successful test already satisfy the retraction identities.\n\nThe projection $`JE`$ fixes $`R`$. Hence $`AJ=J(EAJ)`$ and $`B=J(EB)`$. Taking powers and summing the exponential series proves the impulse-response identity for every real $`t`$. Compressing $`A+cI`$ gives $`EAJ+cI_q\\ge0`$, which proves the required off-diagonal signs for the generator.\n\n## Formal scope and perturbations\n\nThe code proves the equivalence for a nonzero reachable space, including the full-dimensional case. It checks the forced and initial-state responses, reduced reachability, and inheritance of Hurwitz stability under exact restriction. For a perturbed system the same maps give an exact restriction whenever the new generator preserves $`R`$ and the new input range lies in $`R`$. The note exhibits arbitrarily small admissible perturbations for which the transfer function acquires a double pole. A one-state model cannot realize it, even after refitting its coefficients. Both the resolvent computation and the one-state obstruction appear in the Lean project.\n\n[Reachable-space retraction criterion in Lean](lean/MetzlerReachableReduction/ExactCriterion.lean#L116)\n\n[Guide](GUIDE.pdf) · [Research note](metzler-reachable-reduction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Why the row test is necessary": {
+      "level": 2,
+      "line": 13,
+      "chars": 1149,
+      "text": "The reachable space $`R`$ is the smallest $`A`$-invariant subspace containing the columns of $`B`$. Adding $`cI`$ with $`c`$ large enough makes the generator entrywise nonnegative and leaves $`R`$ unchanged. A nonnegative reachable retraction consists of nonnegative matrices $`J,E`$ such that $`EJ=I_q`$ and $`\\mathop{\\mathrm{im}}\\nolimits J=R`$.\n\nFor each index $`i`$, the positive diagonal entry $`(EJ)_{ii}`$ supplies an index $`s_i`$ with $`E_{i s_i}J_{s_i i}\\gt 0`$. Every off-diagonal entry $`(EJ)_{ij}`$ vanishes. Since all summands are nonnegative, $`J_{s_i j}=0`$ for $`j\\ne i`$. The selected rows of $`J`$ therefore form a positive diagonal matrix. Changing from this basis to $`V`$ gives exactly the row test in the statement. In the reverse direction the explicit $`E,J`$ obtained from a successful test already satisfy the retraction identities.\n\nThe projection $`JE`$ fixes $`R`$. Hence $`AJ=J(EAJ)`$ and $`B=J(EB)`$. Taking powers and summing the exponential series proves the impulse-response identity for every real $`t`$. Compressing $`A+cI`$ gives $`EAJ+cI_q\\ge0`$, which proves the required off-diagonal signs for the generator."
+    },
+    "Formal scope and perturbations": {
+      "level": 2,
+      "line": 21,
+      "chars": 997,
+      "text": "The code proves the equivalence for a nonzero reachable space, including the full-dimensional case. It checks the forced and initial-state responses, reduced reachability, and inheritance of Hurwitz stability under exact restriction. For a perturbed system the same maps give an exact restriction whenever the new generator preserves $`R`$ and the new input range lies in $`R`$. The note exhibits arbitrarily small admissible perturbations for which the transfer function acquires a double pole. A one-state model cannot realize it, even after refitting its coefficients. Both the resolvent computation and the one-state obstruction appear in the Lean project.\n\n[Reachable-space retraction criterion in Lean](lean/MetzlerReachableReduction/ExactCriterion.lean#L116)\n\n[Guide](GUIDE.pdf) · [Research note](metzler-reachable-reduction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\nWith Elan and Git installed, build the proof from this directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper",
+      "target": "https://arxiv.org/abs/2406.11696v4",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Reachable-space retraction criterion in Lean",
+      "target": "lean/MetzlerReachableReduction/ExactCriterion.lean#L116",
+      "kind": "declaration",
+      "line": 25
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Research note",
+      "target": "metzler-reachable-reduction.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 27
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Reachable-space retraction criterion in Lean",
+      "path": "lean/MetzlerReachableReduction/ExactCriterion.lean",
+      "repo_path": "problems/metzler-reachable-reduction/lean/MetzlerReachableReduction/ExactCriterion.lean",
+      "line": 116,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2406.11696v4",
+        "base": "2406.11696",
+        "version": "v4",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2406.11696v4",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "For a perturbed system the same maps give an exact restriction whenever the new generator preserves $`R`$ and the new input range lies in $`R`$.",
+      "line": 23,
+      "triggers": [
+        "new"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/metzler-reachable-reduction/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/metzler-reachable-reduction/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/metzler-reachable-reduction/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/metzler-reachable-reduction/lean/lakefile.toml",
+        "format": "toml",
+        "package": "PositiveModelReduction",
+        "default_targets": [
+          "MetzlerReachableReduction"
+        ],
+        "lean_libs": [
+          "MetzlerReachableReduction"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "MetzlerReachableReduction"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 5,
+    "lean_lines": 818,
+    "lean_bytes": 39846,
+    "statement_files": 4,
+    "statement_file_paths": [
+      "problems/metzler-reachable-reduction/lean/MetzlerReachableReduction/ExactCriterion.lean",
+      "problems/metzler-reachable-reduction/lean/MetzlerReachableReduction/Example.lean",
+      "problems/metzler-reachable-reduction/lean/MetzlerReachableReduction/Positivity.lean",
+      "problems/metzler-reachable-reduction/lean/MetzlerReachableReduction/Reachability.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3212,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2406.11696v4"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "MetzlerReachableReduction.positive_reachable_reduction_criterion",
+        "description": "Reachable-space retraction criterion",
+        "path": "lean/MetzlerReachableReduction/ExactCriterion.lean#L116",
+        "repo_path": "problems/metzler-reachable-reduction/lean/MetzlerReachableReduction/ExactCriterion.lean",
+        "line": 116,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope and perturbations",
+    "command": "cd problems/metzler-reachable-reduction/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/metzler-reachable-reduction/README.md",
+    "idea_source": "problems/metzler-reachable-reduction/README.md#why-the-row-test-is-necessary",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "metzler-reachable-reduction",
+        "b": "prescribed-unobservable-kernel",
+        "other": "prescribed-unobservable-kernel",
+        "reason": "Reduction of positive linear systems via reachable and unobservable subspaces",
+        "url": "https://arxiv.org/abs/2406.11696"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

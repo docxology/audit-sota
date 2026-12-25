@@ -1,0 +1,611 @@
+{
+  "id": "subsampled-gaussian-privacy",
+  "title": "Privacy curves of the subsampled Gaussian mechanism: one crossing and the order of remove and add",
+  "field_index": 8,
+  "field": "Learning theory and privacy",
+  "summary": "For the pairs of measures of the Poisson subsampled Gaussian mechanism, the privacy curves of deterministic and of Poisson batches in one epoch of $`T\\ge2`$ batches cross at exactly one $`\\varepsilon_*>0`$ (Conjecture 4.3 of Chua et al.), and under composition the remove curve dominates the add curve for all rates, noise levels and $`\\varepsilon\\ge0`$ (Conjecture 12 of Lebeda et al.). The log-likelihood ratio is a sum of convex functions of Gaussian coordinates, so Ehrhard's concavity, proved in Lean by angle halving, allows the tail difference to change sign only once.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/subsampled-gaussian-privacy/",
+  "paths": {
+    "readme": "problems/subsampled-gaussian-privacy/README.md",
+    "research_pdf": "problems/subsampled-gaussian-privacy/subsampled-gaussian-privacy.pdf",
+    "guide_pdf": "problems/subsampled-gaussian-privacy/GUIDE.pdf",
+    "lean_dir": "problems/subsampled-gaussian-privacy/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/subsampled-gaussian-privacy/README.md",
+      "exists": true,
+      "bytes": 8826,
+      "sha256": "8ce866dc64af2a04c70b3f1be53a013a2acec346b14c83c9c7df86fd15952ad8",
+      "git_blob_sha": "7fd37d6eeb9e9d082b2ffa435fe29457d5a20034"
+    },
+    "research_pdf": {
+      "path": "problems/subsampled-gaussian-privacy/subsampled-gaussian-privacy.pdf",
+      "exists": true,
+      "bytes": 459145,
+      "sha256": "e170a65a5c4b0cfb2d726e0001624dfbcd43c3cdf737915d11435475aaa59513",
+      "git_blob_sha": "6753bef4a1dd8447835a652921f5ed7628f5bbfb"
+    },
+    "guide_pdf": {
+      "path": "problems/subsampled-gaussian-privacy/GUIDE.pdf",
+      "exists": true,
+      "bytes": 113929,
+      "sha256": "eafde55d09da05356325c42747800c2552646cb18c26d955d081b70dde3c95e8",
+      "git_blob_sha": "0a83ded18e0fc905e8e04ece62ac96c7ad250a90"
+    },
+    "lean_dir": {
+      "path": "problems/subsampled-gaussian-privacy/lean",
+      "exists": true,
+      "entries": 25
+    }
+  },
+  "readme_text": "# Privacy curves of the subsampled Gaussian mechanism: one crossing and the order of remove and add\n\nWe prove two conjectures on the Poisson subsampled Gaussian mechanism exactly as their authors posed them, for the pairs of measures that the sources show to describe the mechanism: in one epoch of $`T\\ge2`$ batches the privacy curves of deterministic and of Poisson batches cross at exactly one $`\\varepsilon_*>0`$, and under $`k`$-fold composition the curve of the remove relation dominates the curve of the add relation for every sampling rate, noise level and $`\\varepsilon\\ge0`$. The first is Conjecture 4.3 of Chua, Ghazi, Kamath, Kumar, Manurangsi, Sinha and Zhang, who prove that the deterministic curve is above for small $`\\varepsilon`$ and below for large $`\\varepsilon`$ and conjecture that one threshold serves for both [Source paper, §4.2, Theorem 4.2 and Conjecture 4.3](https://arxiv.org/abs/2403.17673v2). The second is Conjecture 12 of Lebeda, Regehr, Kamath and Steinke [Source paper, Conjecture 12](https://arxiv.org/abs/2405.20769v2). The common tool is Ehrhard's concavity of the Gaussian quantile for sublevel sets of convex functions (Ehrhard's papers cited, not read, as reported by van Handel and by Fernández-Unzueta, Melbourne and Palafox-Castillo), which the Lean project proves from Mathlib by angle halving. No earlier answer to either conjecture was found in a search of 24 November 2026.\n\n## Result\n\nFor probability measures $`P,Q`$ and $`\\alpha\\ge0`$ the hockey-stick divergence is $`D_\\alpha(P\\Vert Q)=\\sup_E\\{P(E)-\\alpha Q(E)\\}`$ over measurable sets; for $`P\\ll Q`$ it equals $`\\int(dP/dQ-\\alpha)_+\\,dQ`$. For $`\\sigma>0`$, $`\\gamma\\in[0,1]`$ and $`k\\ge1`$ put $`Q=\\mathcal N(0,\\sigma^2)`$, $`P_\\gamma=(1-\\gamma)\\mathcal N(0,\\sigma^2)+\\gamma\\mathcal N(1,\\sigma^2)`$, write $`P^k`$ for the $`k`$-fold product, and\n\n```math\n\\delta_D(\\varepsilon)=\\max\\{D_{e^\\varepsilon}(P_1\\Vert Q),D_{e^\\varepsilon}(Q\\Vert P_1)\\},\\qquad\n\\delta_P(\\varepsilon)=\\max\\{D_{e^\\varepsilon}(P_{1/T}^T\\Vert Q^T),D_{e^\\varepsilon}(Q^T\\Vert P_{1/T}^T)\\},\n```\n\n```math\n\\delta^R(\\varepsilon)=D_{e^\\varepsilon}(P_\\gamma^k\\Vert Q^k),\\qquad \\delta^A(\\varepsilon)=D_{e^\\varepsilon}(Q^k\\Vert P_\\gamma^k),\\qquad \\delta^{A/R}=\\max\\{\\delta^A,\\delta^R\\}.\n```\n\n**Theorem 1.** Let $`\\sigma>0`$ and let $`T\\ge2`$ be an integer. There is $`\\varepsilon_*>0`$ with $`\\delta_D(\\varepsilon)>\\delta_P(\\varepsilon)`$ for $`0\\le\\varepsilon<\\varepsilon_*`$, $`\\delta_D(\\varepsilon_*)=\\delta_P(\\varepsilon_*)`$, and $`\\delta_D(\\varepsilon)<\\delta_P(\\varepsilon)`$ for $`\\varepsilon>\\varepsilon_*`$. So Conjecture 4.3 holds for the pairs, with $`\\varepsilon_0=\\varepsilon_1=\\varepsilon_*`$, and $`\\delta_D=\\delta_P`$ at exactly one point of $`[0,\\infty)`$. For $`T=1`$ the two curves coincide.\n\n**Theorem 2.** Let $`\\sigma>0`$, $`k\\ge1`$, $`\\gamma\\in[0,1]`$ and $`\\varepsilon\\ge0`$. Then $`\\delta^A(\\varepsilon)\\le\\delta^R(\\varepsilon)`$, so $`\\delta^{A/R}(\\varepsilon)=\\delta^R(\\varepsilon)\\ge\\delta^A(\\varepsilon)`$.\n\n**Theorem 3 (Ehrhard).** Let $`f:\\mathbb R^k\\to\\mathbb R`$ be convex and Borel measurable and $`F(s)=\\gamma_k(f\\le s)`$ for the standard Gaussian measure $`\\gamma_k`$. If $`\\Phi(u)\\le F(s)`$, $`\\Phi(v)\\le F(t)`$ and $`0\\le p\\le1`$, then $`\\Phi((1-p)u+pv)\\le F((1-p)s+pt)`$. This applies to $`f(x)=\\sum_ig_i(x_i)`$ with arbitrary convex $`g_i`$.\n\nIn the sources the curve of a tightly dominating pair is the maximum of the two divergences; $`(P_1,Q)`$ and $`(P_{1/T}^T,Q^T)`$ are such pairs for deterministic and Poisson batches, and $`\\delta^R,\\delta^A,\\delta^{A/R}`$ are the curves of the composed Poisson subsampled mechanism under the remove, add and add/remove relations. Nothing is claimed about the value of $`\\varepsilon_*`$ or about sampling rates other than $`1/T`$ in Theorem 1.\n\n## How the proof works\n\n- **A dictionary (Lemma 9).** Rescale by $`\\sigma`$, put $`b=1/\\sigma`$, $`Y_a(z)=e^{az-a^2/2}`$ on the standard Gaussian line and $`X(x)=\\prod_{i\\le k}(1-\\gamma+\\gamma Y_b(x_i))`$, the likelihood ratio of $`P_\\gamma^k`$ to $`Q^k`$. With $`s=e^\\varepsilon`$, $`\\delta^R=\\mathbb E(X-s)_+`$, $`\\delta^A=\\mathbb E(1-sX)_+`$, $`\\delta_D=\\mathbb E(Y_b-s)_+`$, and the identity $`(1-y)_+=(y-1)_++1-y`$ with $`\\mathbb EX=1`$ turns $`\\delta^A`$ into the same expected excess at $`1/s`$. Both comparisons become sign questions for $`\\Delta_a(s)=\\mathbb E(X-s)_+-\\mathbb E(Y_a-s)_+`$, whose derivative is minus $`D_a(t)=\\Pr(X>t)-\\Pr(Y_a>t)`$.\n- **Signs (Lemma 10).** $`D_a>0`$ on $`(0,(1-\\gamma)^k)`$ because $`X\\ge(1-\\gamma)^k`$. The key fact is that the set where $`D_a<0`$ is an interval: $`\\log X=\\sum_i\\ell(x_i)`$ with $`\\ell=\\log(1-\\gamma+\\gamma Y_b)`$ convex, so Theorem 3 makes the Gaussian quantile of $`\\Pr(\\log X\\le\\rho)`$ concave in $`\\rho`$, while that of $`\\Pr(\\log Y_a\\le\\rho)`$ is affine.\n- **Crossing (Lemma 11) and the two ends (Lemma 13).** If $`\\Delta(0)=0`$, $`\\Delta\\to0`$ at infinity, $`\\Delta'=-D`$ and $`\\{D<0\\}`$ is an interval, then $`\\Delta`$ stays nonnegative once it is nonnegative at some $`u>0`$, and if also $`D>0`$ near infinity, $`\\Delta`$ is negative up to one point and positive after it. For $`T\\ge2`$ the strict inequality $`\\mathbb E(X-1)_+<k\\gamma\\,\\mathbb E(Y_b-1)_+`$ at $`\\varepsilon=0`$ and the tail comparison of slopes $`1/(b\\sqrt k)<1/b`$ give exactly one crossing, which is Theorem 1.\n- **Implied volatility (Lemma 12).** For Theorem 2 choose $`a>0`$ with $`\\mathbb E(1-sY_a)_+=\\delta^A(\\varepsilon)`$; then $`\\Delta_a(1/s)=0`$, and the crossing lemma at $`1/s\\le s`$ gives $`\\Delta_a(s)\\ge0`$, that is $`\\delta^R(\\varepsilon)\\ge\\delta^A(\\varepsilon)`$. The ends $`\\gamma=0`$ and $`\\gamma=1`$ follow by symmetry.\n- **Ehrhard by angle halving (Lemmas 4 to 6, Propositions 7 and 8).** A three-point inequality, from the Mills bound $`t\\varphi(t)\\le(1+t^2)\\Phi(-t)`$ and Cauchy–Schwarz, gives the one-dimensional interval form. Symmetrizing in one coordinate and rotating by $`\\pi/4`$, then by halved angles, makes a convex descending set of slope $`\\tan(\\pi/2^{n+2})`$ with the same Gaussian section measures; letting the slope tend to $`0`$ gives the planar statement, and Fubini and induction give all dimensions.\n\nFor example, for $`T=2`$ and $`\\sigma=1`$, substituting $`\\gamma=\\tfrac12`$, $`k=2`$, $`b=1`$: $`X=(\\tfrac12+\\tfrac12e^{x_1-1/2})(\\tfrac12+\\tfrac12e^{x_2-1/2})\\ge\\tfrac14`$, so $`D_1>0`$ on $`(0,\\tfrac14)`$, and since $`k\\gamma=1`$, Lemma 13(a) reads $`\\delta^R(0)<\\delta_D(0)`$: the Poisson curve starts below the deterministic one.\n\n## Formal verification\n\nLean proves Theorems 1, 2 and 3 and all lemmas and propositions; Ehrhard's theorem is proved there from Mathlib and is not assumed. The theorems are about the pairs of measures. The passage from the mechanisms to the pairs (tightly dominating pairs under zero-out adjacency, dominating pairs for Poisson subsampling, composition) is a theorem of the sources and is not formalized: Chua et al. give the pairs for deterministic and Poisson batches, and Lebeda et al. give the dominating pairs and attribute the steps on subsampling and composition to Zhu, Dong and Wang. Ehrhard's inequality for convex sets, its extensions by Latała and Borell, and symmetrization in Gauss space due to Ehrhard are cited, not read, as reported by van Handel and by Fernández-Unzueta, Melbourne and Palafox-Castillo; the statement for sublevel sets of convex functions is Lemma 3.1 of the latter, attributed there to Ehrhard; the angle-halving proof is ours. Other Lean proofs of Ehrhard-type statements exist in the EhrhardGaussian and GaussianPropeller developments; no code from them is used. Reading of the source: one lemma of the note plays the part of the two ends of Theorem 4.2 of Chua et al. Argued in the note: for $`k=1`$ Theorem 2 also follows from Proposition 30 of Zhu, Dong and Wang; this case also has its own Lean proof. Shuffling, the substitution relation and random allocation are separate conjectures of the sources and are not treated.\n\n[Theorem 1: exactly one crossing](lean/SubsampledGaussian/Main.lean#L13 \"SubsampledGaussian.main_crossing\") · [Theorem 2: remove dominates add](lean/SubsampledGaussian/Main.lean#L17 \"SubsampledGaussian.main_addRemove\") · [The crossing point is unique on the half-line](lean/SubsampledGaussian/Main.lean#L26 \"SubsampledGaussian.existsUnique_crossing\") · [Theorem 3: Ehrhard for sublevel sets of convex functions](lean/Ehrhard/Multi.lean#L91 \"Ehrhard.ehrhard_sublevel\")\n\n[Guide](GUIDE.pdf) · [Research note](subsampled-gaussian-privacy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SubsampledGaussian`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 8814,
+  "readme_lines": 52,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Privacy curves of the subsampled Gaussian mechanism: one crossing and the order of remove and add",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 26
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 36
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 44
+    }
+  ],
+  "sections": {
+    "Privacy curves of the subsampled Gaussian mechanism: one crossing and the order of remove and add": {
+      "level": 1,
+      "line": 1,
+      "chars": 8712,
+      "text": "We prove two conjectures on the Poisson subsampled Gaussian mechanism exactly as their authors posed them, for the pairs of measures that the sources show to describe the mechanism: in one epoch of $`T\\ge2`$ batches the privacy curves of deterministic and of Poisson batches cross at exactly one $`\\varepsilon_*>0`$, and under $`k`$-fold composition the curve of the remove relation dominates the curve of the add relation for every sampling rate, noise level and $`\\varepsilon\\ge0`$. The first is Conjecture 4.3 of Chua, Ghazi, Kamath, Kumar, Manurangsi, Sinha and Zhang, who prove that the deterministic curve is above for small $`\\varepsilon`$ and below for large $`\\varepsilon`$ and conjecture that one threshold serves for both [Source paper, §4.2, Theorem 4.2 and Conjecture 4.3](https://arxiv.org/abs/2403.17673v2). The second is Conjecture 12 of Lebeda, Regehr, Kamath and Steinke [Source paper, Conjecture 12](https://arxiv.org/abs/2405.20769v2). The common tool is Ehrhard's concavity of the Gaussian quantile for sublevel sets of convex functions (Ehrhard's papers cited, not read, as reported by van Handel and by Fernández-Unzueta, Melbourne and Palafox-Castillo), which the Lean project proves from Mathlib by angle halving. No earlier answer to either conjecture was found in a search of 24 November 2026.\n\n## Result\n\nFor probability measures $`P,Q`$ and $`\\alpha\\ge0`$ the hockey-stick divergence is $`D_\\alpha(P\\Vert Q)=\\sup_E\\{P(E)-\\alpha Q(E)\\}`$ over measurable sets; for $`P\\ll Q`$ it equals $`\\int(dP/dQ-\\alpha)_+\\,dQ`$. For $`\\sigma>0`$, $`\\gamma\\in[0,1]`$ and $`k\\ge1`$ put $`Q=\\mathcal N(0,\\sigma^2)`$, $`P_\\gamma=(1-\\gamma)\\mathcal N(0,\\sigma^2)+\\gamma\\mathcal N(1,\\sigma^2)`$, write $`P^k`$ for the $`k`$-fold product, and\n\n```math\n\\delta_D(\\varepsilon)=\\max\\{D_{e^\\varepsilon}(P_1\\Vert Q),D_{e^\\varepsilon}(Q\\Vert P_1)\\},\\qquad\n\\delta_P(\\varepsilon)=\\max\\{D_{e^\\varepsilon}(P_{1/T}^T\\Vert Q^T),D_{e^\\varepsilon}(Q^T\\Vert P_{1/T}^T)\\},\n```\n\n```math\n\\delta^R(\\varepsilon)=D_{e^\\varepsilon}(P_\\gamma^k\\Vert Q^k),\\qquad \\delta^A(\\varepsilon)=D_{e^\\varepsilon}(Q^k\\Vert P_\\gamma^k),\\qquad \\delta^{A/R}=\\max\\{\\delta^A,\\delta^R\\}.\n```\n\n**Theorem 1.** Let $`\\sigma>0`$ and let $`T\\ge2`$ be an integer. There is $`\\varepsilon_*>0`$ with $`\\delta_D(\\varepsilon)>\\delta_P(\\varepsilon)`$ for $`0\\le\\varepsilon<\\varepsilon_*`$, $`\\delta_D(\\varepsilon_*)=\\delta_P(\\varepsilon_*)`$, and $`\\delta_D(\\varepsilon)<\\delta_P(\\varepsilon)`$ for $`\\varepsilon>\\varepsilon_*`$. So Conjecture 4.3 holds for the pairs, with $`\\varepsilon_0=\\varepsilon_1=\\varepsilon_*`$, and $`\\delta_D=\\delta_P`$ at exactly one point of $`[0,\\infty)`$. For $`T=1`$ the two curves coincide.\n\n**Theorem 2.** Let $`\\sigma>0`$, $`k\\ge1`$, $`\\gamma\\in[0,1]`$ and $`\\varepsilon\\ge0`$. Then $`\\delta^A(\\varepsilon)\\le\\delta^R(\\varepsilon)`$, so $`\\delta^{A/R}(\\varepsilon)=\\delta^R(\\varepsilon)\\ge\\delta^A(\\varepsilon)`$.\n\n**Theorem 3 (Ehrhard).** Let $`f:\\mathbb R^k\\to\\mathbb R`$ be convex and Borel measurable and $`F(s)=\\gamma_k(f\\le s)`$ for the standard Gaussian measure $`\\gamma_k`$. If $`\\Phi(u)\\le F(s)`$, $`\\Phi(v)\\le F(t)`$ and $`0\\le p\\le1`$, then $`\\Phi((1-p)u+pv)\\le F((1-p)s+pt)`$. This applies to $`f(x)=\\sum_ig_i(x_i)`$ with arbitrary convex $`g_i`$.\n\nIn the sources the curve of a tightly dominating pair is the maximum of the two divergences; $`(P_1,Q)`$ and $`(P_{1/T}^T,Q^T)`$ are such pairs for deterministic and Poisson batches, and $`\\delta^R,\\delta^A,\\delta^{A/R}`$ are the curves of the composed Poisson subsampled mechanism under the remove, add and add/remove relations. Nothing is claimed about the value of $`\\varepsilon_*`$ or about sampling rates other than $`1/T`$ in Theorem 1.\n\n## How the proof works\n\n- **A dictionary (Lemma 9).** Rescale by $`\\sigma`$, put $`b=1/\\sigma`$, $`Y_a(z)=e^{az-a^2/2}`$ on the standard Gaussian line and $`X(x)=\\prod_{i\\le k}(1-\\gamma+\\gamma Y_b(x_i))`$, the likelihood ratio of $`P_\\gamma^k`$ to $`Q^k`$. With $`s=e^\\varepsilon`$, $`\\delta^R=\\mathbb E(X-s)_+`$, $`\\delta^A=\\mathbb E(1-sX)_+`$, $`\\delta_D=\\mathbb E(Y_b-s)_+`$, and the identity $`(1-y)_+=(y-1)_++1-y`$ with $`\\mathbb EX=1`$ turns $`\\delta^A`$ into the same expected excess at $`1/s`$. Both comparisons become sign questions for $`\\Delta_a(s)=\\mathbb E(X-s)_+-\\mathbb E(Y_a-s)_+`$, whose derivative is minus $`D_a(t)=\\Pr(X>t)-\\Pr(Y_a>t)`$.\n- **Signs (Lemma 10).** $`D_a>0`$ on $`(0,(1-\\gamma)^k)`$ because $`X\\ge(1-\\gamma)^k`$. The key fact is that the set where $`D_a<0`$ is an interval: $`\\log X=\\sum_i\\ell(x_i)`$ with $`\\ell=\\log(1-\\gamma+\\gamma Y_b)`$ convex, so Theorem 3 makes the Gaussian quantile of $`\\Pr(\\log X\\le\\rho)`$ concave in $`\\rho`$, while that of $`\\Pr(\\log Y_a\\le\\rho)`$ is affine.\n- **Crossing (Lemma 11) and the two ends (Lemma 13).** If $`\\Delta(0)=0`$, $`\\Delta\\to0`$ at infinity, $`\\Delta'=-D`$ and $`\\{D<0\\}`$ is an interval, then $`\\Delta`$ stays nonnegative once it is nonnegative at some $`u>0`$, and if also $`D>0`$ near infinity, $`\\Delta`$ is negative up to one point and positive after it. For $`T\\ge2`$ the strict inequality $`\\mathbb E(X-1)_+<k\\gamma\\,\\mathbb E(Y_b-1)_+`$ at $`\\varepsilon=0`$ and the tail comparison of slopes $`1/(b\\sqrt k)<1/b`$ give exactly one crossing, which is Theorem 1.\n- **Implied volatility (Lemma 12).** For Theorem 2 choose $`a>0`$ with $`\\mathbb E(1-sY_a)_+=\\delta^A(\\varepsilon)`$; then $`\\Delta_a(1/s)=0`$, and the crossing lemma at $`1/s\\le s`$ gives $`\\Delta_a(s)\\ge0`$, that is $`\\delta^R(\\varepsilon)\\ge\\delta^A(\\varepsilon)`$. The ends $`\\gamma=0`$ and $`\\gamma=1`$ follow by symmetry.\n- **Ehrhard by angle halving (Lemmas 4 to 6, Propositions 7 and 8).** A three-point inequality, from the Mills bound $`t\\varphi(t)\\le(1+t^2)\\Phi(-t)`$ and Cauchy–Schwarz, gives the one-dimensional interval form. Symmetrizing in one coordinate and rotating by $`\\pi/4`$, then by halved angles, makes a convex descending set of slope $`\\tan(\\pi/2^{n+2})`$ with the same Gaussian section measures; letting the slope tend to $`0`$ gives the planar statement, and Fubini and induction give all dimensions.\n\nFor example, for $`T=2`$ and $`\\sigma=1`$, substituting $`\\gamma=\\tfrac12`$, $`k=2`$, $`b=1`$: $`X=(\\tfrac12+\\tfrac12e^{x_1-1/2})(\\tfrac12+\\tfrac12e^{x_2-1/2})\\ge\\tfrac14`$, so $`D_1>0`$ on $`(0,\\tfrac14)`$, and since $`k\\gamma=1`$, Lemma 13(a) reads $`\\delta^R(0)<\\delta_D(0)`$: the Poisson curve starts below the deterministic one.\n\n## Formal verification\n\nLean proves Theorems 1, 2 and 3 and all lemmas and propositions; Ehrhard's theorem is proved there from Mathlib and is not assumed. The theorems are about the pairs of measures. The passage from the mechanisms to the pairs (tightly dominating pairs under zero-out adjacency, dominating pairs for Poisson subsampling, composition) is a theorem of the sources and is not formalized: Chua et al. give the pairs for deterministic and Poisson batches, and Lebeda et al. give the dominating pairs and attribute the steps on subsampling and composition to Zhu, Dong and Wang. Ehrhard's inequality for convex sets, its extensions by Latała and Borell, and symmetrization in Gauss space due to Ehrhard are cited, not read, as reported by van Handel and by Fernández-Unzueta, Melbourne and Palafox-Castillo; the statement for sublevel sets of convex functions is Lemma 3.1 of the latter, attributed there to Ehrhard; the angle-halving proof is ours. Other Lean proofs of Ehrhard-type statements exist in the EhrhardGaussian and GaussianPropeller developments; no code from them is used. Reading of the source: one lemma of the note plays the part of the two ends of Theorem 4.2 of Chua et al. Argued in the note: for $`k=1`$ Theorem 2 also follows from Proposition 30 of Zhu, Dong and Wang; this case also has its own Lean proof. Shuffling, the substitution relation and random allocation are separate conjectures of the sources and are not treated.\n\n[Theorem 1: exactly one crossing](lean/SubsampledGaussian/Main.lean#L13 \"SubsampledGaussian.main_crossing\") · [Theorem 2: remove dominates add](lean/SubsampledGaussian/Main.lean#L17 \"SubsampledGaussian.main_addRemove\") · [The crossing point is unique on the half-line](lean/SubsampledGaussian/Main.lean#L26 \"SubsampledGaussian.existsUnique_crossing\") · [Theorem 3: Ehrhard for sublevel sets of convex functions](lean/Ehrhard/Multi.lean#L91 \"Ehrhard.ehrhard_sublevel\")\n\n[Guide](GUIDE.pdf) · [Research note](subsampled-gaussian-privacy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `SubsampledGaussian`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 2358,
+      "text": "For probability measures $`P,Q`$ and $`\\alpha\\ge0`$ the hockey-stick divergence is $`D_\\alpha(P\\Vert Q)=\\sup_E\\{P(E)-\\alpha Q(E)\\}`$ over measurable sets; for $`P\\ll Q`$ it equals $`\\int(dP/dQ-\\alpha)_+\\,dQ`$. For $`\\sigma>0`$, $`\\gamma\\in[0,1]`$ and $`k\\ge1`$ put $`Q=\\mathcal N(0,\\sigma^2)`$, $`P_\\gamma=(1-\\gamma)\\mathcal N(0,\\sigma^2)+\\gamma\\mathcal N(1,\\sigma^2)`$, write $`P^k`$ for the $`k`$-fold product, and\n\n```math\n\\delta_D(\\varepsilon)=\\max\\{D_{e^\\varepsilon}(P_1\\Vert Q),D_{e^\\varepsilon}(Q\\Vert P_1)\\},\\qquad\n\\delta_P(\\varepsilon)=\\max\\{D_{e^\\varepsilon}(P_{1/T}^T\\Vert Q^T),D_{e^\\varepsilon}(Q^T\\Vert P_{1/T}^T)\\},\n```\n\n```math\n\\delta^R(\\varepsilon)=D_{e^\\varepsilon}(P_\\gamma^k\\Vert Q^k),\\qquad \\delta^A(\\varepsilon)=D_{e^\\varepsilon}(Q^k\\Vert P_\\gamma^k),\\qquad \\delta^{A/R}=\\max\\{\\delta^A,\\delta^R\\}.\n```\n\n**Theorem 1.** Let $`\\sigma>0`$ and let $`T\\ge2`$ be an integer. There is $`\\varepsilon_*>0`$ with $`\\delta_D(\\varepsilon)>\\delta_P(\\varepsilon)`$ for $`0\\le\\varepsilon<\\varepsilon_*`$, $`\\delta_D(\\varepsilon_*)=\\delta_P(\\varepsilon_*)`$, and $`\\delta_D(\\varepsilon)<\\delta_P(\\varepsilon)`$ for $`\\varepsilon>\\varepsilon_*`$. So Conjecture 4.3 holds for the pairs, with $`\\varepsilon_0=\\varepsilon_1=\\varepsilon_*`$, and $`\\delta_D=\\delta_P`$ at exactly one point of $`[0,\\infty)`$. For $`T=1`$ the two curves coincide.\n\n**Theorem 2.** Let $`\\sigma>0`$, $`k\\ge1`$, $`\\gamma\\in[0,1]`$ and $`\\varepsilon\\ge0`$. Then $`\\delta^A(\\varepsilon)\\le\\delta^R(\\varepsilon)`$, so $`\\delta^{A/R}(\\varepsilon)=\\delta^R(\\varepsilon)\\ge\\delta^A(\\varepsilon)`$.\n\n**Theorem 3 (Ehrhard).** Let $`f:\\mathbb R^k\\to\\mathbb R`$ be convex and Borel measurable and $`F(s)=\\gamma_k(f\\le s)`$ for the standard Gaussian measure $`\\gamma_k`$. If $`\\Phi(u)\\le F(s)`$, $`\\Phi(v)\\le F(t)`$ and $`0\\le p\\le1`$, then $`\\Phi((1-p)u+pv)\\le F((1-p)s+pt)`$. This applies to $`f(x)=\\sum_ig_i(x_i)`$ with arbitrary convex $`g_i`$.\n\nIn the sources the curve of a tightly dominating pair is the maximum of the two divergences; $`(P_1,Q)`$ and $`(P_{1/T}^T,Q^T)`$ are such pairs for deterministic and Poisson batches, and $`\\delta^R,\\delta^A,\\delta^{A/R}`$ are the curves of the composed Poisson subsampled mechanism under the remove, add and add/remove relations. Nothing is claimed about the value of $`\\varepsilon_*`$ or about sampling rates other than $`1/T`$ in Theorem 1."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 26,
+      "chars": 2687,
+      "text": "- **A dictionary (Lemma 9).** Rescale by $`\\sigma`$, put $`b=1/\\sigma`$, $`Y_a(z)=e^{az-a^2/2}`$ on the standard Gaussian line and $`X(x)=\\prod_{i\\le k}(1-\\gamma+\\gamma Y_b(x_i))`$, the likelihood ratio of $`P_\\gamma^k`$ to $`Q^k`$. With $`s=e^\\varepsilon`$, $`\\delta^R=\\mathbb E(X-s)_+`$, $`\\delta^A=\\mathbb E(1-sX)_+`$, $`\\delta_D=\\mathbb E(Y_b-s)_+`$, and the identity $`(1-y)_+=(y-1)_++1-y`$ with $`\\mathbb EX=1`$ turns $`\\delta^A`$ into the same expected excess at $`1/s`$. Both comparisons become sign questions for $`\\Delta_a(s)=\\mathbb E(X-s)_+-\\mathbb E(Y_a-s)_+`$, whose derivative is minus $`D_a(t)=\\Pr(X>t)-\\Pr(Y_a>t)`$.\n- **Signs (Lemma 10).** $`D_a>0`$ on $`(0,(1-\\gamma)^k)`$ because $`X\\ge(1-\\gamma)^k`$. The key fact is that the set where $`D_a<0`$ is an interval: $`\\log X=\\sum_i\\ell(x_i)`$ with $`\\ell=\\log(1-\\gamma+\\gamma Y_b)`$ convex, so Theorem 3 makes the Gaussian quantile of $`\\Pr(\\log X\\le\\rho)`$ concave in $`\\rho`$, while that of $`\\Pr(\\log Y_a\\le\\rho)`$ is affine.\n- **Crossing (Lemma 11) and the two ends (Lemma 13).** If $`\\Delta(0)=0`$, $`\\Delta\\to0`$ at infinity, $`\\Delta'=-D`$ and $`\\{D<0\\}`$ is an interval, then $`\\Delta`$ stays nonnegative once it is nonnegative at some $`u>0`$, and if also $`D>0`$ near infinity, $`\\Delta`$ is negative up to one point and positive after it. For $`T\\ge2`$ the strict inequality $`\\mathbb E(X-1)_+<k\\gamma\\,\\mathbb E(Y_b-1)_+`$ at $`\\varepsilon=0`$ and the tail comparison of slopes $`1/(b\\sqrt k)<1/b`$ give exactly one crossing, which is Theorem 1.\n- **Implied volatility (Lemma 12).** For Theorem 2 choose $`a>0`$ with $`\\mathbb E(1-sY_a)_+=\\delta^A(\\varepsilon)`$; then $`\\Delta_a(1/s)=0`$, and the crossing lemma at $`1/s\\le s`$ gives $`\\Delta_a(s)\\ge0`$, that is $`\\delta^R(\\varepsilon)\\ge\\delta^A(\\varepsilon)`$. The ends $`\\gamma=0`$ and $`\\gamma=1`$ follow by symmetry.\n- **Ehrhard by angle halving (Lemmas 4 to 6, Propositions 7 and 8).** A three-point inequality, from the Mills bound $`t\\varphi(t)\\le(1+t^2)\\Phi(-t)`$ and Cauchy–Schwarz, gives the one-dimensional interval form. Symmetrizing in one coordinate and rotating by $`\\pi/4`$, then by halved angles, makes a convex descending set of slope $`\\tan(\\pi/2^{n+2})`$ with the same Gaussian section measures; letting the slope tend to $`0`$ gives the planar statement, and Fubini and induction give all dimensions.\n\nFor example, for $`T=2`$ and $`\\sigma=1`$, substituting $`\\gamma=\\tfrac12`$, $`k=2`$, $`b=1`$: $`X=(\\tfrac12+\\tfrac12e^{x_1-1/2})(\\tfrac12+\\tfrac12e^{x_2-1/2})\\ge\\tfrac14`$, so $`D_1>0`$ on $`(0,\\tfrac14)`$, and since $`k\\gamma=1`$, Lemma 13(a) reads $`\\delta^R(0)<\\delta_D(0)`$: the Poisson curve starts below the deterministic one."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 36,
+      "chars": 2043,
+      "text": "Lean proves Theorems 1, 2 and 3 and all lemmas and propositions; Ehrhard's theorem is proved there from Mathlib and is not assumed. The theorems are about the pairs of measures. The passage from the mechanisms to the pairs (tightly dominating pairs under zero-out adjacency, dominating pairs for Poisson subsampling, composition) is a theorem of the sources and is not formalized: Chua et al. give the pairs for deterministic and Poisson batches, and Lebeda et al. give the dominating pairs and attribute the steps on subsampling and composition to Zhu, Dong and Wang. Ehrhard's inequality for convex sets, its extensions by Latała and Borell, and symmetrization in Gauss space due to Ehrhard are cited, not read, as reported by van Handel and by Fernández-Unzueta, Melbourne and Palafox-Castillo; the statement for sublevel sets of convex functions is Lemma 3.1 of the latter, attributed there to Ehrhard; the angle-halving proof is ours. Other Lean proofs of Ehrhard-type statements exist in the EhrhardGaussian and GaussianPropeller developments; no code from them is used. Reading of the source: one lemma of the note plays the part of the two ends of Theorem 4.2 of Chua et al. Argued in the note: for $`k=1`$ Theorem 2 also follows from Proposition 30 of Zhu, Dong and Wang; this case also has its own Lean proof. Shuffling, the substitution relation and random allocation are separate conjectures of the sources and are not treated.\n\n[Theorem 1: exactly one crossing](lean/SubsampledGaussian/Main.lean#L13 \"SubsampledGaussian.main_crossing\") · [Theorem 2: remove dominates add](lean/SubsampledGaussian/Main.lean#L17 \"SubsampledGaussian.main_addRemove\") · [The crossing point is unique on the half-line](lean/SubsampledGaussian/Main.lean#L26 \"SubsampledGaussian.existsUnique_crossing\") · [Theorem 3: Ehrhard for sublevel sets of convex functions](lean/Ehrhard/Multi.lean#L91 \"Ehrhard.ehrhard_sublevel\")\n\n[Guide](GUIDE.pdf) · [Research note](subsampled-gaussian-privacy.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 44,
+      "chars": 227,
+      "text": "The default Lake target is `SubsampledGaussian`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §4.2, Theorem 4.2 and Conjecture 4.3",
+      "target": "https://arxiv.org/abs/2403.17673v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Source paper, Conjecture 12",
+      "target": "https://arxiv.org/abs/2405.20769v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Theorem 1: exactly one crossing",
+      "target": "lean/SubsampledGaussian/Main.lean#L13",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Theorem 2: remove dominates add",
+      "target": "lean/SubsampledGaussian/Main.lean#L17",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "The crossing point is unique on the half-line",
+      "target": "lean/SubsampledGaussian/Main.lean#L26",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Theorem 3: Ehrhard for sublevel sets of convex functions",
+      "target": "lean/Ehrhard/Multi.lean#L91",
+      "kind": "declaration",
+      "line": 40
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Research note",
+      "target": "subsampled-gaussian-privacy.pdf",
+      "kind": "pdf",
+      "line": 42
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 42
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 42
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Theorem 1: exactly one crossing",
+      "path": "lean/SubsampledGaussian/Main.lean",
+      "repo_path": "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Main.lean",
+      "line": 13,
+      "symbol": "SubsampledGaussian.main_crossing",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 2: remove dominates add",
+      "path": "lean/SubsampledGaussian/Main.lean",
+      "repo_path": "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Main.lean",
+      "line": 17,
+      "symbol": "SubsampledGaussian.main_addRemove",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The crossing point is unique on the half-line",
+      "path": "lean/SubsampledGaussian/Main.lean",
+      "repo_path": "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Main.lean",
+      "line": 26,
+      "symbol": "SubsampledGaussian.existsUnique_crossing",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Theorem 3: Ehrhard for sublevel sets of convex functions",
+      "path": "lean/Ehrhard/Multi.lean",
+      "repo_path": "problems/subsampled-gaussian-privacy/lean/Ehrhard/Multi.lean",
+      "line": 91,
+      "symbol": "Ehrhard.ehrhard_sublevel",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 2,
+      "url": 2
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2403.17673v2",
+        "base": "2403.17673",
+        "version": "v2",
+        "line": 3
+      },
+      {
+        "value": "2405.20769v2",
+        "base": "2405.20769",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2403.17673v2",
+        "kind": "arxiv",
+        "line": 3
+      },
+      {
+        "value": "https://arxiv.org/abs/2405.20769v2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Chua, Ghazi, Kamath, Kumar, Manurangsi",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2403.17673v2"
+    },
+    {
+      "text": "Kumar, Manurangsi, Sinha and Zhang",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2403.17673v2"
+    },
+    {
+      "text": "Lebeda, Regehr, Kamath and Steinke",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2405.20769v2"
+    },
+    {
+      "text": "Sinha and Zhang",
+      "kind": "author",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2403.17673v2"
+    },
+    {
+      "text": "Conjecture 12",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2405.20769v2"
+    },
+    {
+      "text": "Conjecture 12 of Lebeda",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2405.20769v2"
+    },
+    {
+      "text": "Conjecture 4.3",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2403.17673v2"
+    },
+    {
+      "text": "Conjecture 4.3 of Chua",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2403.17673v2"
+    },
+    {
+      "text": "Theorem 4.2",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/2403.17673v2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove two conjectures on the Poisson subsampled Gaussian mechanism exactly as their authors posed them, for the pairs of measures that the sources show to describe the mechanism: in one epoch of $`T\\ge2`$ batches the privacy curves of deterministic and of Poisson batches cross at exactly one $`\\varepsilon_*>0`$, and under $`k`$-fold composition the curve of the remove relation dominates the curve of the add relation for every sampling rate, noise level and $`\\varepsilon\\ge0`$.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "The first is Conjecture 4.3 of Chua, Ghazi, Kamath, Kumar, Manurangsi, Sinha and Zhang, who prove that the deterministic curve is above for small $`\\varepsilon`$ and below for large $`\\varepsilon`$ and conjecture that one threshold serves for both [Source paper, §4.2, Theorem 4.2 and Conjecture 4.3](https://arxiv.org/abs/2403.17673v2).",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "first"
+      ]
+    },
+    {
+      "sentence": "The second is Conjecture 12 of Lebeda, Regehr, Kamath and Steinke [Source paper, Conjecture 12](https://arxiv.org/abs/2405.20769v2).",
+      "line": 3,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "The common tool is Ehrhard's concavity of the Gaussian quantile for sublevel sets of convex functions (Ehrhard's papers cited, not read, as reported by van Handel and by Fernández-Unzueta, Melbourne and Palafox-Castillo), which the Lean project proves from Mathlib by angle halving.",
+      "line": 3,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "No earlier answer to either conjecture was found in a search of 24 November 2026.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "So Conjecture 4.3 holds for the pairs, with $`\\varepsilon_0=\\varepsilon_1=\\varepsilon_*`$, and $`\\delta_D=\\delta_P`$ at exactly one point of $`[0,\\infty)`$.",
+      "line": 18,
+      "triggers": [
+        "conjecture"
+      ]
+    },
+    {
+      "sentence": "Ehrhard's inequality for convex sets, its extensions by Latała and Borell, and symmetrization in Gauss space due to Ehrhard are cited, not read, as reported by van Handel and by Fernández-Unzueta, Melbourne and Palafox-Castillo; the statement for sublevel sets of convex functions is Lemma 3.1 of the latter, attributed there to Ehrhard; the angle-halving proof is ours.",
+      "line": 38,
+      "triggers": [
+        "cited",
+        "not read"
+      ]
+    },
+    {
+      "sentence": "Shuffling, the substitution relation and random allocation are separate conjectures of the sources and are not treated.",
+      "line": 38,
+      "triggers": [
+        "conjecture"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "The passage from the mechanisms to the pairs (tightly dominating pairs under zero-out adjacency, dominating pairs for Poisson subsampling, composition) is a theorem of the sources and is not formalized: Chua et al. give the pairs for deterministic and Poisson batches, and Lebeda et al. give the dominating pairs and attribute the steps on subsampling and composition to Zhu, Dong and Wang.",
+      "line": 38
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/subsampled-gaussian-privacy/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/subsampled-gaussian-privacy/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/subsampled-gaussian-privacy/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/subsampled-gaussian-privacy/lean/lakefile.toml",
+        "format": "toml",
+        "package": "SubsampledGaussian",
+        "default_targets": [
+          "SubsampledGaussian"
+        ],
+        "lean_libs": [
+          "SubsampledGaussian",
+          "Ehrhard"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "Ehrhard",
+      "SubsampledGaussian"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 21,
+    "lean_lines": 3102,
+    "lean_bytes": 145048,
+    "statement_files": 18,
+    "statement_file_paths": [
+      "problems/subsampled-gaussian-privacy/lean/Ehrhard/Cone.lean",
+      "problems/subsampled-gaussian-privacy/lean/Ehrhard/Interval.lean",
+      "problems/subsampled-gaussian-privacy/lean/Ehrhard/LemmaE.lean",
+      "problems/subsampled-gaussian-privacy/lean/Ehrhard/Multi.lean",
+      "problems/subsampled-gaussian-privacy/lean/Ehrhard/Phi.lean",
+      "problems/subsampled-gaussian-privacy/lean/Ehrhard/Section.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Call.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Crossing.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Density.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Extras.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/GaussianCdf.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/ImpliedVolatility.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Main.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Reduction.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Sanity.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Signs.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Tail.lean",
+      "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/TotalVariation.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 8467,
+    "link_count": 2,
+    "links": [
+      "https://arxiv.org/abs/2403.17673v2",
+      "https://arxiv.org/abs/2405.20769v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SubsampledGaussian.main_crossing",
+        "description": "Theorem 1: exactly one crossing",
+        "path": "lean/SubsampledGaussian/Main.lean#L13",
+        "repo_path": "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Main.lean",
+        "line": 13,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SubsampledGaussian.main_addRemove",
+        "description": "Theorem 2: remove dominates add",
+        "path": "lean/SubsampledGaussian/Main.lean#L17",
+        "repo_path": "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Main.lean",
+        "line": 17,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "SubsampledGaussian.existsUnique_crossing",
+        "description": "The crossing point is unique on the half-line",
+        "path": "lean/SubsampledGaussian/Main.lean#L26",
+        "repo_path": "problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Main.lean",
+        "line": 26,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "Ehrhard.ehrhard_sublevel",
+        "description": "Theorem 3: Ehrhard for sublevel sets of convex functions",
+        "path": "lean/Ehrhard/Multi.lean#L91",
+        "repo_path": "problems/subsampled-gaussian-privacy/lean/Ehrhard/Multi.lean",
+        "line": 91,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/subsampled-gaussian-privacy/lean\nlake exe cache get\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/subsampled-gaussian-privacy/README.md",
+    "idea_source": "problems/subsampled-gaussian-privacy/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Sinha",
+        "label": "Conjecture 4.3 · §4.2",
+        "url": "https://arxiv.org/abs/2403.17673v2"
+      },
+      {
+        "author": "B. Ghazi",
+        "label": "Conjecture 4.3 · §4.2",
+        "url": "https://arxiv.org/abs/2403.17673v2"
+      },
+      {
+        "author": "C. J. Lebeda",
+        "label": "Composition · Conjecture 12",
+        "url": "https://arxiv.org/abs/2405.20769v2"
+      },
+      {
+        "author": "C. Zhang",
+        "label": "Conjecture 4.3 · §4.2",
+        "url": "https://arxiv.org/abs/2403.17673v2"
+      },
+      {
+        "author": "G. Kamath",
+        "label": "Composition · Conjecture 12",
+        "url": "https://arxiv.org/abs/2405.20769v2"
+      },
+      {
+        "author": "L. Chua",
+        "label": "Conjecture 4.3 · §4.2",
+        "url": "https://arxiv.org/abs/2403.17673v2"
+      },
+      {
+        "author": "M. Regehr",
+        "label": "Composition · Conjecture 12",
+        "url": "https://arxiv.org/abs/2405.20769v2"
+      },
+      {
+        "author": "P. Kamath",
+        "label": "Conjecture 4.3 · §4.2",
+        "url": "https://arxiv.org/abs/2403.17673v2"
+      },
+      {
+        "author": "P. Manurangsi",
+        "label": "Conjecture 4.3 · §4.2",
+        "url": "https://arxiv.org/abs/2403.17673v2"
+      },
+      {
+        "author": "R. Kumar",
+        "label": "Conjecture 4.3 · §4.2",
+        "url": "https://arxiv.org/abs/2403.17673v2"
+      },
+      {
+        "author": "T. Steinke",
+        "label": "Composition · Conjecture 12",
+        "url": "https://arxiv.org/abs/2405.20769v2"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Publish 50 new results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

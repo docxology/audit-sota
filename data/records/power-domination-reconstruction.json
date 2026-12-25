@@ -1,0 +1,383 @@
+{
+  "id": "power-domination-reconstruction",
+  "title": "Reconstruction from the power-domination TAR graph",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "The power-domination TAR graph determines $`K_{s,t}`$ among graphs without isolated vertices exactly when neither part has size two, settling Bjorkman and coauthors’ conjecture. For parts of size at least three, equal labeled power-dominating seed families determine the bipartition up to swapping one vertex from each part when both parts have size three.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/power-domination-reconstruction/",
+  "paths": {
+    "readme": "problems/power-domination-reconstruction/README.md",
+    "research_pdf": "problems/power-domination-reconstruction/power-domination-reconstruction.pdf",
+    "guide_pdf": "problems/power-domination-reconstruction/GUIDE.pdf",
+    "lean_dir": "problems/power-domination-reconstruction/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/power-domination-reconstruction/README.md",
+      "exists": true,
+      "bytes": 3567,
+      "sha256": "7512bda6dd08267b27a2cc80b31bf27b183e7633e67de950c922acca21d5e4e4",
+      "git_blob_sha": "c36f8d80a264491902821106e3b4523b41c51a6b"
+    },
+    "research_pdf": {
+      "path": "problems/power-domination-reconstruction/power-domination-reconstruction.pdf",
+      "exists": true,
+      "bytes": 220667,
+      "sha256": "891b2fd89b07418e3c1e8dbf4526c5639ef891b93e1101e3b26630959b055869",
+      "git_blob_sha": "3e6452ada8a912a6c38e429d18bbe2810971759c"
+    },
+    "guide_pdf": {
+      "path": "problems/power-domination-reconstruction/GUIDE.pdf",
+      "exists": true,
+      "bytes": 97319,
+      "sha256": "9f09fa020e963b79608b28c8a9dd08153d8f2e6901824c690d0363fff69d8e80",
+      "git_blob_sha": "e6084d8e15daf622281bde391726163954835038"
+    },
+    "lean_dir": {
+      "path": "problems/power-domination-reconstruction/lean",
+      "exists": true,
+      "entries": 13
+    }
+  },
+  "readme_text": "# Reconstruction from the power-domination TAR graph\n\nWhich complete bipartite graphs are determined by the graph of their power-dominating sets, with two sets adjacent when one vertex is added or removed? For positive integers $`s,t`$, the TAR graph determines $`K_{s,t}`$ among graphs without isolated vertices exactly when $`s\\ne 2`$ and $`t\\ne 2`$. This settles the reconstruction conjecture of Bjorkman, Bozeman, Ferrero, Flagg, Grood, Hogben, Jacob and Reinhart in *Power Domination Reconfiguration*.\n\nThe formal rigidity theorem fixes a labeled bipartition $`A\\sqcup B`$ with both sides of size at least three. If an isolate-free graph has the same power-dominating sets as the complete bipartite graph on these parts, it is that graph up to isomorphism. Its bipartition either agrees with the given one or exchanges one vertex across the two sides. An exchange requires $`|A|=|B|=3`$. The note combines this theorem with the published TAR relabeling theorem and small cases to obtain the full classification.\n\n## From failed seeds to the bipartition\n\nPower domination starts by observing the closed neighborhood of a seed. Each later move allows an observed vertex with exactly one unobserved neighbor to observe that neighbor. In the complete bipartite graph every seed meeting both parts succeeds immediately. A nonempty seed contained in a single part fails precisely when it omits two or more vertices of that part.\n\nA **fort** is a nonempty vertex set such that each outside vertex has zero or at least two neighbors inside. The complements of the maximal failed seeds are exactly the minimal closed neighborhoods of forts. Reading them from the seed family shows that every failed seed in a competing graph stops at its initial closed neighborhood. In particular, each observed vertex outside the seed then has at least two unobserved neighbors.\n\nApply that observation to seeds obtained by deleting a pair from one part. When all cross degrees are at least two, failure to recover all cross edges would require witnesses in the other part for every omitted pair, in both directions. The resulting binomial bounds force two parts of size three, where degree parity excludes this case. A vertex of cross degree at most one instead forces a star within each part. Exchanging their centers yields a complete bipartition, and the mixed two-vertex seeds force both parts to have size three.\n\n## Formal scope and literature\n\nThe formal development also handles the two-vertex case and the indistinguishable seed families of the path and triangle on three vertices. The passage from an isomorphism of full TAR graphs to equality of labeled seed families uses the published relabeling theorem, and the note uses the published star and size-two-part cases. The conjecture is numbered 3.25 in the journal and 3.24 in the first preprint. [Published conjecture](https://doi.org/10.1007/s44007-025-00187-5) · [First preprint](https://arxiv.org/abs/2201.01798v1) · [TAR relabeling theorem](https://doi.org/10.1007/s44007-026-00207-y)\n\n[Guide](GUIDE.pdf) · [Research note](power-domination-reconstruction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Rigidity from equality of power-dominating families](lean/PowerDominationRigidity/Bipartite.lean#L212).\n\nThe default build target is `PowerDominationRigidity`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3562,
+  "readme_lines": 30,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Reconstruction from the power-domination TAR graph",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "From failed seeds to the bipartition",
+      "line": 7
+    },
+    {
+      "level": 2,
+      "text": "Formal scope and literature",
+      "line": 15
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 21
+    }
+  ],
+  "sections": {
+    "Reconstruction from the power-domination TAR graph": {
+      "level": 1,
+      "line": 1,
+      "chars": 3507,
+      "text": "Which complete bipartite graphs are determined by the graph of their power-dominating sets, with two sets adjacent when one vertex is added or removed? For positive integers $`s,t`$, the TAR graph determines $`K_{s,t}`$ among graphs without isolated vertices exactly when $`s\\ne 2`$ and $`t\\ne 2`$. This settles the reconstruction conjecture of Bjorkman, Bozeman, Ferrero, Flagg, Grood, Hogben, Jacob and Reinhart in *Power Domination Reconfiguration*.\n\nThe formal rigidity theorem fixes a labeled bipartition $`A\\sqcup B`$ with both sides of size at least three. If an isolate-free graph has the same power-dominating sets as the complete bipartite graph on these parts, it is that graph up to isomorphism. Its bipartition either agrees with the given one or exchanges one vertex across the two sides. An exchange requires $`|A|=|B|=3`$. The note combines this theorem with the published TAR relabeling theorem and small cases to obtain the full classification.\n\n## From failed seeds to the bipartition\n\nPower domination starts by observing the closed neighborhood of a seed. Each later move allows an observed vertex with exactly one unobserved neighbor to observe that neighbor. In the complete bipartite graph every seed meeting both parts succeeds immediately. A nonempty seed contained in a single part fails precisely when it omits two or more vertices of that part.\n\nA **fort** is a nonempty vertex set such that each outside vertex has zero or at least two neighbors inside. The complements of the maximal failed seeds are exactly the minimal closed neighborhoods of forts. Reading them from the seed family shows that every failed seed in a competing graph stops at its initial closed neighborhood. In particular, each observed vertex outside the seed then has at least two unobserved neighbors.\n\nApply that observation to seeds obtained by deleting a pair from one part. When all cross degrees are at least two, failure to recover all cross edges would require witnesses in the other part for every omitted pair, in both directions. The resulting binomial bounds force two parts of size three, where degree parity excludes this case. A vertex of cross degree at most one instead forces a star within each part. Exchanging their centers yields a complete bipartition, and the mixed two-vertex seeds force both parts to have size three.\n\n## Formal scope and literature\n\nThe formal development also handles the two-vertex case and the indistinguishable seed families of the path and triangle on three vertices. The passage from an isomorphism of full TAR graphs to equality of labeled seed families uses the published relabeling theorem, and the note uses the published star and size-two-part cases. The conjecture is numbered 3.25 in the journal and 3.24 in the first preprint. [Published conjecture](https://doi.org/10.1007/s44007-025-00187-5) · [First preprint](https://arxiv.org/abs/2201.01798v1) · [TAR relabeling theorem](https://doi.org/10.1007/s44007-026-00207-y)\n\n[Guide](GUIDE.pdf) · [Research note](power-domination-reconstruction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Rigidity from equality of power-dominating families](lean/PowerDominationRigidity/Bipartite.lean#L212).\n\nThe default build target is `PowerDominationRigidity`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "From failed seeds to the bipartition": {
+      "level": 2,
+      "line": 7,
+      "chars": 1340,
+      "text": "Power domination starts by observing the closed neighborhood of a seed. Each later move allows an observed vertex with exactly one unobserved neighbor to observe that neighbor. In the complete bipartite graph every seed meeting both parts succeeds immediately. A nonempty seed contained in a single part fails precisely when it omits two or more vertices of that part.\n\nA **fort** is a nonempty vertex set such that each outside vertex has zero or at least two neighbors inside. The complements of the maximal failed seeds are exactly the minimal closed neighborhoods of forts. Reading them from the seed family shows that every failed seed in a competing graph stops at its initial closed neighborhood. In particular, each observed vertex outside the seed then has at least two unobserved neighbors.\n\nApply that observation to seeds obtained by deleting a pair from one part. When all cross degrees are at least two, failure to recover all cross edges would require witnesses in the other part for every omitted pair, in both directions. The resulting binomial bounds force two parts of size three, where degree parity excludes this case. A vertex of cross degree at most one instead forces a star within each part. Exchanging their centers yields a complete bipartition, and the mixed two-vertex seeds force both parts to have size three."
+    },
+    "Formal scope and literature": {
+      "level": 2,
+      "line": 15,
+      "chars": 739,
+      "text": "The formal development also handles the two-vertex case and the indistinguishable seed families of the path and triangle on three vertices. The passage from an isomorphism of full TAR graphs to equality of labeled seed families uses the published relabeling theorem, and the note uses the published star and size-two-part cases. The conjecture is numbered 3.25 in the journal and 3.24 in the first preprint. [Published conjecture](https://doi.org/10.1007/s44007-025-00187-5) · [First preprint](https://arxiv.org/abs/2201.01798v1) · [TAR relabeling theorem](https://doi.org/10.1007/s44007-026-00207-y)\n\n[Guide](GUIDE.pdf) · [Research note](power-domination-reconstruction.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 21,
+      "chars": 367,
+      "text": "[Rigidity from equality of power-dominating families](lean/PowerDominationRigidity/Bipartite.lean#L212).\n\nThe default build target is `PowerDominationRigidity`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Published conjecture",
+      "target": "https://doi.org/10.1007/s44007-025-00187-5",
+      "kind": "doi",
+      "line": 17
+    },
+    {
+      "text": "First preprint",
+      "target": "https://arxiv.org/abs/2201.01798v1",
+      "kind": "arxiv",
+      "line": 17
+    },
+    {
+      "text": "TAR relabeling theorem",
+      "target": "https://doi.org/10.1007/s44007-026-00207-y",
+      "kind": "doi",
+      "line": 17
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 19
+    },
+    {
+      "text": "Research note",
+      "target": "power-domination-reconstruction.pdf",
+      "kind": "pdf",
+      "line": 19
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 19
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 19
+    },
+    {
+      "text": "Rigidity from equality of power-dominating families",
+      "target": "lean/PowerDominationRigidity/Bipartite.lean#L212",
+      "kind": "declaration",
+      "line": 23
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Rigidity from equality of power-dominating families",
+      "path": "lean/PowerDominationRigidity/Bipartite.lean",
+      "repo_path": "problems/power-domination-reconstruction/lean/PowerDominationRigidity/Bipartite.lean",
+      "line": 212,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 2,
+      "arxiv_id": 1,
+      "url": 3
+    },
+    "dois": [
+      {
+        "value": "10.1007/s44007-025-00187-5",
+        "line": 17
+      },
+      {
+        "value": "10.1007/s44007-026-00207-y",
+        "line": 17
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "2201.01798v1",
+        "base": "2201.01798",
+        "version": "v1",
+        "line": 17
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2201.01798v1",
+        "kind": "arxiv",
+        "line": 17
+      },
+      {
+        "value": "https://doi.org/10.1007/s44007-025-00187-5",
+        "kind": "doi",
+        "line": 17
+      },
+      {
+        "value": "https://doi.org/10.1007/s44007-026-00207-y",
+        "kind": "doi",
+        "line": 17
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "This settles the reconstruction conjecture of Bjorkman, Bozeman, Ferrero, Flagg, Grood, Hogben, Jacob and Reinhart in *Power Domination Reconfiguration*.",
+      "line": 3,
+      "triggers": [
+        "conjecture",
+        "settles"
+      ]
+    },
+    {
+      "sentence": "The conjecture is numbered 3.25 in the journal and 3.24 in the first preprint.",
+      "line": 17,
+      "triggers": [
+        "conjecture",
+        "first"
+      ]
+    },
+    {
+      "sentence": "[Published conjecture](https://doi.org/10.1007/s44007-025-00187-5) · [First preprint](https://arxiv.org/abs/2201.01798v1) · [TAR relabeling theorem](https://doi.org/10.1007/s44007-026-00207-y)",
+      "line": 17,
+      "triggers": [
+        "conjecture",
+        "first"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/power-domination-reconstruction/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/power-domination-reconstruction/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/power-domination-reconstruction/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/power-domination-reconstruction/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TARReconstructionAndHamiltonicity",
+        "default_targets": [
+          "PowerDominationRigidity"
+        ],
+        "lean_libs": [
+          "PowerDominationRigidity"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "v4.33.1"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "PowerDominationRigidity"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 9,
+    "lean_lines": 1479,
+    "lean_bytes": 66049,
+    "statement_files": 8,
+    "statement_file_paths": [
+      "problems/power-domination-reconstruction/lean/PowerDominationRigidity/Aligned.lean",
+      "problems/power-domination-reconstruction/lean/PowerDominationRigidity/Bipartite.lean",
+      "problems/power-domination-reconstruction/lean/PowerDominationRigidity/Forcing.lean",
+      "problems/power-domination-reconstruction/lean/PowerDominationRigidity/Reconstruction.lean",
+      "problems/power-domination-reconstruction/lean/PowerDominationRigidity/SmallCases.lean",
+      "problems/power-domination-reconstruction/lean/PowerDominationRigidity/Structure.lean",
+      "problems/power-domination-reconstruction/lean/PowerDominationRigidity/Swap.lean",
+      "problems/power-domination-reconstruction/lean/PowerDominationRigidity/Theorem.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3520,
+    "link_count": 3,
+    "links": [
+      "https://doi.org/10.1007/s44007-025-00187-5",
+      "https://arxiv.org/abs/2201.01798v1",
+      "https://doi.org/10.1007/s44007-026-00207-y"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "PowerDominationRigidity.rigid_of_equal_PD_family",
+        "description": "Rigidity from equality of power-dominating families",
+        "path": "lean/PowerDominationRigidity/Bipartite.lean#L212",
+        "repo_path": "problems/power-domination-reconstruction/lean/PowerDominationRigidity/Bipartite.lean",
+        "line": 212,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope and literature",
+    "command": "cd problems/power-domination-reconstruction/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/power-domination-reconstruction/README.md",
+    "idea_source": "problems/power-domination-reconstruction/README.md#from-failed-seeds-to-the-bipartition",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": [
+      {
+        "a": "power-domination-reconstruction",
+        "b": "psd-tar-hamilton-cycle",
+        "other": "psd-tar-hamilton-cycle",
+        "reason": "Reconfiguration graphs under single-vertex addition and removal",
+        "url": "https://doi.org/10.1007/s44007-026-00207-y"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "id": "small-noise-recovery",
+  "title": "Recovery at arbitrarily small positive noise",
+  "field_index": 2,
+  "field": "Optimal recovery, approximation and numerical linear algebra",
+  "summary": "A fixed four-dimensional model violates the Foucart–Liao sufficient condition at every $`\\ell_1`$ noise radius $`\\eta\\in(0,1)`$. A linear decoder reaches the all-decoder minimax squared error $`1+\\eta^2/2`$, compared with $`1+5\\eta^2/4`$ for the selected decoder.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/small-noise-recovery/",
+  "paths": {
+    "readme": "problems/small-noise-recovery/README.md",
+    "research_pdf": "problems/small-noise-recovery/small-noise-recovery.pdf",
+    "guide_pdf": "problems/small-noise-recovery/GUIDE.pdf",
+    "lean_dir": "problems/small-noise-recovery/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/small-noise-recovery/README.md",
+      "exists": true,
+      "bytes": 3516,
+      "sha256": "b55fbbfea8e1f721c1e400a6d3d4c99c83c91e6fd37245cc11db76497e652428",
+      "git_blob_sha": "f60eab2795eb7efc7cf2711ed9ae7b59a380178a"
+    },
+    "research_pdf": {
+      "path": "problems/small-noise-recovery/small-noise-recovery.pdf",
+      "exists": true,
+      "bytes": 259412,
+      "sha256": "3681ee567031b9f1962ac242d37f0207044ba6a66dc4279b1eaba59c389435a4",
+      "git_blob_sha": "faa76baddf6aeb8f541e0c80b9d7f2500966c953"
+    },
+    "guide_pdf": {
+      "path": "problems/small-noise-recovery/GUIDE.pdf",
+      "exists": true,
+      "bytes": 116387,
+      "sha256": "048aaded367c32066ba52356ab2074ac69e6fc62c5dc25450c12b9bfde62c0bd",
+      "git_blob_sha": "c23e7bace261a12ee6a6d936b898374b5daff598"
+    },
+    "lean_dir": {
+      "path": "problems/small-noise-recovery/lean",
+      "exists": true,
+      "entries": 8
+    }
+  },
+  "readme_text": "# Recovery at arbitrarily small positive noise\n\nFoucart and Liao ask whether their sufficient condition for optimal recovery from $`\\ell_1`$-inaccurate data holds for all sufficiently small noise levels. One fixed four-dimensional instance violates the condition at every $`0\\lt \\eta\\lt 1`$.\n\nTake signals in the Euclidean unit ball, observe their first two coordinates with additive noise of $`\\ell_1`$ norm at most $`\\eta`$, and use the target $`Q=\\mathop{\\mathrm{diag}}\\nolimits(\\sqrt{3/2},\\sqrt{5/4},1,1)`$. The directional programs select the first decoder, $`y\\mapsto Q(y_1/3,y_2,0,0)`$. Its squared worst-case error is $`1+5\\eta^2/4`$. Over **all** decoders the minimax squared error is $`1+\\eta^2/2`$, attained by the linear map $`y\\mapsto Q(y_1/3,y_2/5,0,0)`$.\n\nLean verifies the attained minima of both families of directional programs, the selected decoder and both exact error values. The note identifies these programs with the source's sufficient test in *Radius of information for two intersected centered hyperellipsoids and implications in optimal recovery from inaccurate data*.\n\n## Exact certificates for the two decoders\n\nWrite the observed coordinates as $`x_1,x_2`$, and put $`a_1=3/2`$, $`a_2=5/4`$. In direction $`j`$, the zero-report lower-bound program reduces to minimizing $`c+\\eta^2 d`$ with $`c,d\\ge0`$, $`c\\ge1`$ and $`c+d\\ge a_j`$. For $`0\\lt \\eta\\lt 1`$ the unique optimum is $`(1,a_j-1)`$. The two minima differ by $`\\eta^2/4`$, so the maximizing direction is unique. For the resulting fixed decoder the directional test values are $`M_{11}=1+\\eta^2/2`$ and $`M_{21}=1+5\\eta^2/4`$. Their ordering violates the source condition for every positive noise level in the interval.\n\nTo bound the full noise ball, set $`t=1-1/a`$ for $`a\\ge1`$. Direct expansion gives\n\n```math\nx^2+(a-1)s^2-a(x-t(x+s))^2=\\frac{a-1}{a}(x+s)^2.\n```\n\nApply this to both observed coordinates of the proposed minimax decoder. Its squared error is at most $`\\lVert f\\rVert^2+e_1^2/2+e_2^2/4\\le1+\\eta^2/2`$. Applying the same identity to the first coordinate of the selected decoder and copying the second gives its upper bound. A direction-two noise input attains that bound.\n\nFor the all-decoder lower bound, the states $`\\pm(-\\eta,0,\\sqrt{1-\\eta^2},0)`$ produce the same report zero under opposite admissible noises. For any proposed output at zero, the average of its two squared errors is at least $`1+\\eta^2/2`$. This proves minimaxity even among nonlinear decoders.\n\n## Formal scope and literature\n\nThe sufficient condition appears as (36) in the journal and (38) in the preprint. Lean checks the Euclidean model, the attained minima for the zero-report and fixed-decoder programs in both directions, the decoder errors and the all-decoder lower bound. Identifying the concrete directional programs with those in the source uses the notation correspondence set out in the note. [Journal article, §4.1](https://doi.org/10.1016/j.jco.2024.101841) · [First preprint](https://arxiv.org/abs/2401.11112v1)\n\n[Guide](GUIDE.pdf) · [Research note](small-noise-recovery.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Small-noise counterexample and exact minimax error](lean/SmallNoiseRecovery/Basic.lean#L464).\n\nThe default build target is `SmallNoiseRecovery`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3511,
+  "readme_lines": 38,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Recovery at arbitrarily small positive noise",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Exact certificates for the two decoders",
+      "line": 9
+    },
+    {
+      "level": 2,
+      "text": "Formal scope and literature",
+      "line": 23
+    },
+    {
+      "level": 2,
+      "text": "Check the proof",
+      "line": 29
+    }
+  ],
+  "sections": {
+    "Recovery at arbitrarily small positive noise": {
+      "level": 1,
+      "line": 1,
+      "chars": 3462,
+      "text": "Foucart and Liao ask whether their sufficient condition for optimal recovery from $`\\ell_1`$-inaccurate data holds for all sufficiently small noise levels. One fixed four-dimensional instance violates the condition at every $`0\\lt \\eta\\lt 1`$.\n\nTake signals in the Euclidean unit ball, observe their first two coordinates with additive noise of $`\\ell_1`$ norm at most $`\\eta`$, and use the target $`Q=\\mathop{\\mathrm{diag}}\\nolimits(\\sqrt{3/2},\\sqrt{5/4},1,1)`$. The directional programs select the first decoder, $`y\\mapsto Q(y_1/3,y_2,0,0)`$. Its squared worst-case error is $`1+5\\eta^2/4`$. Over **all** decoders the minimax squared error is $`1+\\eta^2/2`$, attained by the linear map $`y\\mapsto Q(y_1/3,y_2/5,0,0)`$.\n\nLean verifies the attained minima of both families of directional programs, the selected decoder and both exact error values. The note identifies these programs with the source's sufficient test in *Radius of information for two intersected centered hyperellipsoids and implications in optimal recovery from inaccurate data*.\n\n## Exact certificates for the two decoders\n\nWrite the observed coordinates as $`x_1,x_2`$, and put $`a_1=3/2`$, $`a_2=5/4`$. In direction $`j`$, the zero-report lower-bound program reduces to minimizing $`c+\\eta^2 d`$ with $`c,d\\ge0`$, $`c\\ge1`$ and $`c+d\\ge a_j`$. For $`0\\lt \\eta\\lt 1`$ the unique optimum is $`(1,a_j-1)`$. The two minima differ by $`\\eta^2/4`$, so the maximizing direction is unique. For the resulting fixed decoder the directional test values are $`M_{11}=1+\\eta^2/2`$ and $`M_{21}=1+5\\eta^2/4`$. Their ordering violates the source condition for every positive noise level in the interval.\n\nTo bound the full noise ball, set $`t=1-1/a`$ for $`a\\ge1`$. Direct expansion gives\n\n```math\nx^2+(a-1)s^2-a(x-t(x+s))^2=\\frac{a-1}{a}(x+s)^2.\n```\n\nApply this to both observed coordinates of the proposed minimax decoder. Its squared error is at most $`\\lVert f\\rVert^2+e_1^2/2+e_2^2/4\\le1+\\eta^2/2`$. Applying the same identity to the first coordinate of the selected decoder and copying the second gives its upper bound. A direction-two noise input attains that bound.\n\nFor the all-decoder lower bound, the states $`\\pm(-\\eta,0,\\sqrt{1-\\eta^2},0)`$ produce the same report zero under opposite admissible noises. For any proposed output at zero, the average of its two squared errors is at least $`1+\\eta^2/2`$. This proves minimaxity even among nonlinear decoders.\n\n## Formal scope and literature\n\nThe sufficient condition appears as (36) in the journal and (38) in the preprint. Lean checks the Euclidean model, the attained minima for the zero-report and fixed-decoder programs in both directions, the decoder errors and the all-decoder lower bound. Identifying the concrete directional programs with those in the source uses the notation correspondence set out in the note. [Journal article, §4.1](https://doi.org/10.1016/j.jco.2024.101841) · [First preprint](https://arxiv.org/abs/2401.11112v1)\n\n[Guide](GUIDE.pdf) · [Research note](small-noise-recovery.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Check the proof\n\n[Small-noise counterexample and exact minimax error](lean/SmallNoiseRecovery/Basic.lean#L464).\n\nThe default build target is `SmallNoiseRecovery`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Exact certificates for the two decoders": {
+      "level": 2,
+      "line": 9,
+      "chars": 1332,
+      "text": "Write the observed coordinates as $`x_1,x_2`$, and put $`a_1=3/2`$, $`a_2=5/4`$. In direction $`j`$, the zero-report lower-bound program reduces to minimizing $`c+\\eta^2 d`$ with $`c,d\\ge0`$, $`c\\ge1`$ and $`c+d\\ge a_j`$. For $`0\\lt \\eta\\lt 1`$ the unique optimum is $`(1,a_j-1)`$. The two minima differ by $`\\eta^2/4`$, so the maximizing direction is unique. For the resulting fixed decoder the directional test values are $`M_{11}=1+\\eta^2/2`$ and $`M_{21}=1+5\\eta^2/4`$. Their ordering violates the source condition for every positive noise level in the interval.\n\nTo bound the full noise ball, set $`t=1-1/a`$ for $`a\\ge1`$. Direct expansion gives\n\n```math\nx^2+(a-1)s^2-a(x-t(x+s))^2=\\frac{a-1}{a}(x+s)^2.\n```\n\nApply this to both observed coordinates of the proposed minimax decoder. Its squared error is at most $`\\lVert f\\rVert^2+e_1^2/2+e_2^2/4\\le1+\\eta^2/2`$. Applying the same identity to the first coordinate of the selected decoder and copying the second gives its upper bound. A direction-two noise input attains that bound.\n\nFor the all-decoder lower bound, the states $`\\pm(-\\eta,0,\\sqrt{1-\\eta^2},0)`$ produce the same report zero under opposite admissible noises. For any proposed output at zero, the average of its two squared errors is at least $`1+\\eta^2/2`$. This proves minimaxity even among nonlinear decoders."
+    },
+    "Formal scope and literature": {
+      "level": 2,
+      "line": 23,
+      "chars": 628,
+      "text": "The sufficient condition appears as (36) in the journal and (38) in the preprint. Lean checks the Euclidean model, the attained minima for the zero-report and fixed-decoder programs in both directions, the decoder errors and the all-decoder lower bound. Identifying the concrete directional programs with those in the source uses the notation correspondence set out in the note. [Journal article, §4.1](https://doi.org/10.1016/j.jco.2024.101841) · [First preprint](https://arxiv.org/abs/2401.11112v1)\n\n[Guide](GUIDE.pdf) · [Research note](small-noise-recovery.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Check the proof": {
+      "level": 2,
+      "line": 29,
+      "chars": 352,
+      "text": "[Small-noise counterexample and exact minimax error](lean/SmallNoiseRecovery/Basic.lean#L464).\n\nThe default build target is `SmallNoiseRecovery`. Elan selects Lean 4.33.1 from the supplied toolchain file, and Lake uses the dependency revisions in the manifest. With Git and Elan installed, run from this problem directory.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Journal article, §4.1",
+      "target": "https://doi.org/10.1016/j.jco.2024.101841",
+      "kind": "doi",
+      "line": 25
+    },
+    {
+      "text": "First preprint",
+      "target": "https://arxiv.org/abs/2401.11112v1",
+      "kind": "arxiv",
+      "line": 25
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Research note",
+      "target": "small-noise-recovery.pdf",
+      "kind": "pdf",
+      "line": 27
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 27
+    },
+    {
+      "text": "Small-noise counterexample and exact minimax error",
+      "target": "lean/SmallNoiseRecovery/Basic.lean#L464",
+      "kind": "declaration",
+      "line": 31
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Small-noise counterexample and exact minimax error",
+      "path": "lean/SmallNoiseRecovery/Basic.lean",
+      "repo_path": "problems/small-noise-recovery/lean/SmallNoiseRecovery/Basic.lean",
+      "line": 464,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 1,
+      "arxiv_id": 1,
+      "url": 2
+    },
+    "dois": [
+      {
+        "value": "10.1016/j.jco.2024.101841",
+        "line": 25
+      }
+    ],
+    "arxiv_ids": [
+      {
+        "value": "2401.11112v1",
+        "base": "2401.11112",
+        "version": "v1",
+        "line": 25
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2401.11112v1",
+        "kind": "arxiv",
+        "line": 25
+      },
+      {
+        "value": "https://doi.org/10.1016/j.jco.2024.101841",
+        "kind": "doi",
+        "line": 25
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Take signals in the Euclidean unit ball, observe their first two coordinates with additive noise of $`\\ell_1`$ norm at most $`\\eta`$, and use the target $`Q=\\mathop{\\mathrm{diag}}\\nolimits(\\sqrt{3/2},\\sqrt{5/4},1,1)`$.",
+      "line": 5,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "The directional programs select the first decoder, $`y\\mapsto Q(y_1/3,y_2,0,0)`$.",
+      "line": 5,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "Applying the same identity to the first coordinate of the selected decoder and copying the second gives its upper bound.",
+      "line": 19,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "[Journal article, §4.1](https://doi.org/10.1016/j.jco.2024.101841) · [First preprint](https://arxiv.org/abs/2401.11112v1)",
+      "line": 25,
+      "triggers": [
+        "first"
+      ]
+    },
+    {
+      "sentence": "[Small-noise counterexample and exact minimax error](lean/SmallNoiseRecovery/Basic.lean#L464).",
+      "line": 31,
+      "triggers": [
+        "counterexample"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/small-noise-recovery/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/small-noise-recovery/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/small-noise-recovery/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/small-noise-recovery/lean/lakefile.toml",
+        "format": "toml",
+        "package": "CentersAndOptimalRecovery",
+        "default_targets": [
+          "SmallNoiseRecovery"
+        ],
+        "lean_libs": [
+          "SmallNoiseRecovery"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "SmallNoiseRecovery"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 4,
+    "lean_lines": 695,
+    "lean_bytes": 30883,
+    "statement_files": 3,
+    "statement_file_paths": [
+      "problems/small-noise-recovery/lean/SmallNoiseRecovery/Basic.lean",
+      "problems/small-noise-recovery/lean/SmallNoiseRecovery/Dimensions.lean",
+      "problems/small-noise-recovery/lean/SmallNoiseRecovery/Euclidean.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3367,
+    "link_count": 2,
+    "links": [
+      "https://doi.org/10.1016/j.jco.2024.101841",
+      "https://arxiv.org/abs/2401.11112v1"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "SmallNoiseRecovery.small_noise_failure_and_recovery",
+        "description": "Small-noise counterexample and exact minimax error",
+        "path": "lean/SmallNoiseRecovery/Basic.lean#L464",
+        "repo_path": "problems/small-noise-recovery/lean/SmallNoiseRecovery/Basic.lean",
+        "line": 464,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal scope and literature",
+    "command": "cd problems/small-noise-recovery/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/small-noise-recovery/README.md",
+    "idea_source": "problems/small-noise-recovery/README.md#exact-certificates-for-the-two-decoders",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "C. Liao",
+        "label": "Noise level question · §4.1",
+        "url": "https://doi.org/10.1016/j.jco.2024.101841"
+      },
+      {
+        "author": "S. Foucart",
+        "label": "Noise level question · §4.1",
+        "url": "https://doi.org/10.1016/j.jco.2024.101841"
+      }
+    ],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

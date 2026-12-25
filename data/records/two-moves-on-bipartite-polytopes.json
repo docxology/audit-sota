@@ -1,0 +1,425 @@
+{
+  "id": "two-moves-on-bipartite-polytopes",
+  "title": "Shortest routes of at most two edges on bipartite independent-set polytopes",
+  "field_index": 5,
+  "field": "Combinatorics, graph reconfiguration and polytopes",
+  "summary": "For any finite simple bipartite graph, an adjacency-list algorithm decides whether the independent-set polytope distance is at most two and returns a shortest route on success. For incomparable flipped endpoints, monotone deletion finds the greatest common upper neighbor when one exists. The full algorithm takes $`O(n(n+m))`$ time, and comparable flipped endpoints take $`O(n+m)`$.",
+  "date": "2026-11-27",
+  "catalogue_release": {
+    "date": "2026-11-27",
+    "label": "27 November 2026",
+    "count": 45
+  },
+  "site_url": "https://sotaresearch.org/research/two-moves-on-bipartite-polytopes/",
+  "paths": {
+    "readme": "problems/two-moves-on-bipartite-polytopes/README.md",
+    "research_pdf": "problems/two-moves-on-bipartite-polytopes/two-moves-on-bipartite-polytopes.pdf",
+    "guide_pdf": "problems/two-moves-on-bipartite-polytopes/GUIDE.pdf",
+    "lean_dir": "problems/two-moves-on-bipartite-polytopes/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/two-moves-on-bipartite-polytopes/README.md",
+      "exists": true,
+      "bytes": 3865,
+      "sha256": "a75b9064eb1b49d7243026be05eeb8a404e1d95bc029066d2e4a9faf827d9fd5",
+      "git_blob_sha": "01b46a803b85a4660ba052e58608c1dee2d85fca"
+    },
+    "research_pdf": {
+      "path": "problems/two-moves-on-bipartite-polytopes/two-moves-on-bipartite-polytopes.pdf",
+      "exists": true,
+      "bytes": 192750,
+      "sha256": "5d8d0bed63bd71e1f987f6b5a32e535e6011075607d8952d4a45c38ad01756b4",
+      "git_blob_sha": "5916850dd0075c5fd77688d2782af7b946913297"
+    },
+    "guide_pdf": {
+      "path": "problems/two-moves-on-bipartite-polytopes/GUIDE.pdf",
+      "exists": true,
+      "bytes": 96967,
+      "sha256": "8e9f0402cdd76359af639ee0069d2a8fdc57de8f5c98a8c9b83fd7c3d5fb63e8",
+      "git_blob_sha": "31d5fe4548ddecbd6876b7fc05d91bb8a4fb7840"
+    },
+    "lean_dir": {
+      "path": "problems/two-moves-on-bipartite-polytopes/lean",
+      "exists": true,
+      "entries": 31
+    }
+  },
+  "readme_text": "# Shortest routes of at most two edges on bipartite independent-set polytopes\n\nCardinal and coauthors ask about the complexity of shortest paths in independent-set polytopes on general bipartite and distance-hereditary graphs. This note decides the threshold of two polytope edges for every bipartite graph. Longer shortest routes and the distance-hereditary class are beyond this result. [Source paper, §6](https://arxiv.org/abs/2604.24132v2)\n\n## Result\n\nFor a finite simple bipartite graph $`G=(L\\sqcup R,E)`$ and independent sets $`I,J`$, consider the distance along edges of the convex hull of the independent-set indicator vectors. Given adjacency lists and the bipartition, the algorithm returns a shortest route whenever the distance is zero, one or two. Otherwise it reports that the distance exceeds two.\n\nFlipping membership on $`R`$ sends each endpoint to an upper set in a height-two order. For incomparable endpoints, repeated component and closure tests find a common upper neighbor when one exists. Order duality supplies the test for a common lower neighbor. With $`n`$ vertices and $`m`$ edges, the procedure takes $`O(n(n+m))`$ time and $`O(n+m)`$ space. Comparable flipped endpoints take $`O(n+m)`$ time.\n\n## How the algorithm finds an intermediate set\n\n- **Change coordinates.** Orient edges from $`L`$ to $`R`$ and send $`I`$ to $`I\\triangle R`$. An independent set becomes a set closed under outgoing edges. The symmetric difference of two endpoints is unchanged. Chvátal's adjacency criterion identifies a polytope edge with a nonempty connected induced difference. Adjacent upper sets must therefore be comparable. Equality and adjacency handle route lengths zero and one.\n- **Handle incomparable endpoints.** Put $`P=I\\triangle R`$, $`Q=J\\triangle R`$, $`H=P\\cup Q`$, $`A=Q\\setminus P`$ and $`B=P\\setminus Q`$. A common upper neighbor must be $`H\\cup X`$. Start $`X`$ at all vertices outside $`H`$ and choose anchors in $`A`$ and $`B`$. Retain only vertices connected to the respective anchors in both $`A\\cup X`$ and $`B\\cup X`$, with all outgoing neighbors still in $`H\\cup X`$. Each strict round deletes at least one vertex. Every feasible choice survives every round. At stabilization two final connectivity checks decide feasibility and recover the greatest common upper neighbor. Complementation in the reversed order gives the lower test.\n- **Handle comparable endpoints.** If $`P\\subsetneq Q`$, a two-edge route through the interval can use an entire component of $`Q\\setminus P`$ when the difference has two components. For an intermediate set above both endpoints, a component outside $`Q`$ must touch every component of $`Q\\setminus P`$. Labeling components and scanning their incident edges tests this in linear time.\n\nOn a star with at least three leaves, all leaves reach the empty set by visiting the singleton center. Excluding that intermediate vertex forces one move per leaf. The algorithm therefore searches outside the interval even when the endpoints are comparable.\n\n## Formal verification\n\nLean proves Chvátal’s edge criterion for the actual real polytope used here, verifies shortestness when the algorithm returns a route, and certifies the negative answer when it returns none. The measured version bounds both operations and storage in its adjacency-list model.\n\n[Correctness of the returned shortest route](lean/TwoMoveBipartite/RouteCorrectness.lean#L45) · [Certificate for a negative answer](lean/TwoMoveBipartite/RouteCorrectness.lean#L103)\n\n[Guide](GUIDE.pdf) · [Research note](two-moves-on-bipartite-polytopes.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TwoMoveBipartite`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```\n",
+  "readme_chars": 3856,
+  "readme_lines": 34,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Shortest routes of at most two edges on bipartite independent-set polytopes",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the algorithm finds an intermediate set",
+      "line": 11
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 19
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 27
+    }
+  ],
+  "sections": {
+    "Shortest routes of at most two edges on bipartite independent-set polytopes": {
+      "level": 1,
+      "line": 1,
+      "chars": 3776,
+      "text": "Cardinal and coauthors ask about the complexity of shortest paths in independent-set polytopes on general bipartite and distance-hereditary graphs. This note decides the threshold of two polytope edges for every bipartite graph. Longer shortest routes and the distance-hereditary class are beyond this result. [Source paper, §6](https://arxiv.org/abs/2604.24132v2)\n\n## Result\n\nFor a finite simple bipartite graph $`G=(L\\sqcup R,E)`$ and independent sets $`I,J`$, consider the distance along edges of the convex hull of the independent-set indicator vectors. Given adjacency lists and the bipartition, the algorithm returns a shortest route whenever the distance is zero, one or two. Otherwise it reports that the distance exceeds two.\n\nFlipping membership on $`R`$ sends each endpoint to an upper set in a height-two order. For incomparable endpoints, repeated component and closure tests find a common upper neighbor when one exists. Order duality supplies the test for a common lower neighbor. With $`n`$ vertices and $`m`$ edges, the procedure takes $`O(n(n+m))`$ time and $`O(n+m)`$ space. Comparable flipped endpoints take $`O(n+m)`$ time.\n\n## How the algorithm finds an intermediate set\n\n- **Change coordinates.** Orient edges from $`L`$ to $`R`$ and send $`I`$ to $`I\\triangle R`$. An independent set becomes a set closed under outgoing edges. The symmetric difference of two endpoints is unchanged. Chvátal's adjacency criterion identifies a polytope edge with a nonempty connected induced difference. Adjacent upper sets must therefore be comparable. Equality and adjacency handle route lengths zero and one.\n- **Handle incomparable endpoints.** Put $`P=I\\triangle R`$, $`Q=J\\triangle R`$, $`H=P\\cup Q`$, $`A=Q\\setminus P`$ and $`B=P\\setminus Q`$. A common upper neighbor must be $`H\\cup X`$. Start $`X`$ at all vertices outside $`H`$ and choose anchors in $`A`$ and $`B`$. Retain only vertices connected to the respective anchors in both $`A\\cup X`$ and $`B\\cup X`$, with all outgoing neighbors still in $`H\\cup X`$. Each strict round deletes at least one vertex. Every feasible choice survives every round. At stabilization two final connectivity checks decide feasibility and recover the greatest common upper neighbor. Complementation in the reversed order gives the lower test.\n- **Handle comparable endpoints.** If $`P\\subsetneq Q`$, a two-edge route through the interval can use an entire component of $`Q\\setminus P`$ when the difference has two components. For an intermediate set above both endpoints, a component outside $`Q`$ must touch every component of $`Q\\setminus P`$. Labeling components and scanning their incident edges tests this in linear time.\n\nOn a star with at least three leaves, all leaves reach the empty set by visiting the singleton center. Excluding that intermediate vertex forces one move per leaf. The algorithm therefore searches outside the interval even when the endpoints are comparable.\n\n## Formal verification\n\nLean proves Chvátal’s edge criterion for the actual real polytope used here, verifies shortestness when the algorithm returns a route, and certifies the negative answer when it returns none. The measured version bounds both operations and storage in its adjacency-list model.\n\n[Correctness of the returned shortest route](lean/TwoMoveBipartite/RouteCorrectness.lean#L45) · [Certificate for a negative answer](lean/TwoMoveBipartite/RouteCorrectness.lean#L103)\n\n[Guide](GUIDE.pdf) · [Research note](two-moves-on-bipartite-polytopes.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `TwoMoveBipartite`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 767,
+      "text": "For a finite simple bipartite graph $`G=(L\\sqcup R,E)`$ and independent sets $`I,J`$, consider the distance along edges of the convex hull of the independent-set indicator vectors. Given adjacency lists and the bipartition, the algorithm returns a shortest route whenever the distance is zero, one or two. Otherwise it reports that the distance exceeds two.\n\nFlipping membership on $`R`$ sends each endpoint to an upper set in a height-two order. For incomparable endpoints, repeated component and closure tests find a common upper neighbor when one exists. Order duality supplies the test for a common lower neighbor. With $`n`$ vertices and $`m`$ edges, the procedure takes $`O(n(n+m))`$ time and $`O(n+m)`$ space. Comparable flipped endpoints take $`O(n+m)`$ time."
+    },
+    "How the algorithm finds an intermediate set": {
+      "level": 2,
+      "line": 11,
+      "chars": 1740,
+      "text": "- **Change coordinates.** Orient edges from $`L`$ to $`R`$ and send $`I`$ to $`I\\triangle R`$. An independent set becomes a set closed under outgoing edges. The symmetric difference of two endpoints is unchanged. Chvátal's adjacency criterion identifies a polytope edge with a nonempty connected induced difference. Adjacent upper sets must therefore be comparable. Equality and adjacency handle route lengths zero and one.\n- **Handle incomparable endpoints.** Put $`P=I\\triangle R`$, $`Q=J\\triangle R`$, $`H=P\\cup Q`$, $`A=Q\\setminus P`$ and $`B=P\\setminus Q`$. A common upper neighbor must be $`H\\cup X`$. Start $`X`$ at all vertices outside $`H`$ and choose anchors in $`A`$ and $`B`$. Retain only vertices connected to the respective anchors in both $`A\\cup X`$ and $`B\\cup X`$, with all outgoing neighbors still in $`H\\cup X`$. Each strict round deletes at least one vertex. Every feasible choice survives every round. At stabilization two final connectivity checks decide feasibility and recover the greatest common upper neighbor. Complementation in the reversed order gives the lower test.\n- **Handle comparable endpoints.** If $`P\\subsetneq Q`$, a two-edge route through the interval can use an entire component of $`Q\\setminus P`$ when the difference has two components. For an intermediate set above both endpoints, a component outside $`Q`$ must touch every component of $`Q\\setminus P`$. Labeling components and scanning their incident edges tests this in linear time.\n\nOn a star with at least three leaves, all leaves reach the empty set by visiting the singleton center. Excluding that intermediate vertex forces one move per leaf. The algorithm therefore searches outside the interval even when the endpoints are comparable."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 19,
+      "chars": 598,
+      "text": "Lean proves Chvátal’s edge criterion for the actual real polytope used here, verifies shortestness when the algorithm returns a route, and certifies the negative answer when it returns none. The measured version bounds both operations and storage in its adjacency-list model.\n\n[Correctness of the returned shortest route](lean/TwoMoveBipartite/RouteCorrectness.lean#L45) · [Certificate for a negative answer](lean/TwoMoveBipartite/RouteCorrectness.lean#L103)\n\n[Guide](GUIDE.pdf) · [Research note](two-moves-on-bipartite-polytopes.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 27,
+      "chars": 206,
+      "text": "The default Lake target is `TwoMoveBipartite`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §6",
+      "target": "https://arxiv.org/abs/2604.24132v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Correctness of the returned shortest route",
+      "target": "lean/TwoMoveBipartite/RouteCorrectness.lean#L45",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Certificate for a negative answer",
+      "target": "lean/TwoMoveBipartite/RouteCorrectness.lean#L103",
+      "kind": "declaration",
+      "line": 23
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Research note",
+      "target": "two-moves-on-bipartite-polytopes.pdf",
+      "kind": "pdf",
+      "line": 25
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 25
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 25
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Correctness of the returned shortest route",
+      "path": "lean/TwoMoveBipartite/RouteCorrectness.lean",
+      "repo_path": "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/RouteCorrectness.lean",
+      "line": 45,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Certificate for a negative answer",
+      "path": "lean/TwoMoveBipartite/RouteCorrectness.lean",
+      "repo_path": "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/RouteCorrectness.lean",
+      "line": 103,
+      "symbol": null,
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "2604.24132v2",
+        "base": "2604.24132",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/2604.24132v2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [],
+  "priority_claim_sentences": [
+    {
+      "sentence": "Lean proves Chvátal’s edge criterion for the actual real polytope used here, verifies shortestness when the algorithm returns a route, and certifies the negative answer when it returns none.",
+      "line": 21,
+      "triggers": [
+        "answer(s)"
+      ]
+    },
+    {
+      "sentence": "[Correctness of the returned shortest route](lean/TwoMoveBipartite/RouteCorrectness.lean#L45) · [Certificate for a negative answer](lean/TwoMoveBipartite/RouteCorrectness.lean#L103)",
+      "line": 23,
+      "triggers": [
+        "answer(s)"
+      ]
+    }
+  ],
+  "outside_lean_notes": [],
+  "lean_summary": {
+    "lean_dir": "problems/two-moves-on-bipartite-polytopes/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/two-moves-on-bipartite-polytopes/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/two-moves-on-bipartite-polytopes/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/two-moves-on-bipartite-polytopes/lean/lakefile.toml",
+        "format": "toml",
+        "package": "TwoMoveBipartite",
+        "default_targets": [
+          "TwoMoveBipartite"
+        ],
+        "lean_libs": [
+          "TwoMoveBipartite"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "TwoMoveBipartite"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 27,
+    "lean_lines": 4066,
+    "lean_bytes": 177504,
+    "statement_files": 26,
+    "statement_file_paths": [
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/ComparableExecution.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/ComponentIncidences.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Components.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Decision.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Disconnected.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Example.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/ExposedSegment.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/ForestExecution.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Geometry.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/IncidenceCosts.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/LabelQueue.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/ListedRoute.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/ListedTraversal.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/MaskOperations.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/MeasuredTiming.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Model.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/PruneExecution.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Pruning.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/RouteCorrectness.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Skeleton.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/StarDistance.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Threshold.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/Timing.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/TraversalCosts.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/TraversalExecution.lean",
+      "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/WitnessSearch.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 3650,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/2604.24132v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "TwoMoveBipartite.listedShortestAtMostTwo_sound",
+        "description": "Correctness of the returned shortest route",
+        "path": "lean/TwoMoveBipartite/RouteCorrectness.lean#L45",
+        "repo_path": "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/RouteCorrectness.lean",
+        "line": 45,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "TwoMoveBipartite.listedShortestAtMostTwo_none_iff",
+        "description": "Certificate for a negative answer",
+        "path": "lean/TwoMoveBipartite/RouteCorrectness.lean#L103",
+        "repo_path": "problems/two-moves-on-bipartite-polytopes/lean/TwoMoveBipartite/RouteCorrectness.lean",
+        "line": 103,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/two-moves-on-bipartite-polytopes/lean\nlake build",
+    "open_questions": [],
+    "open_sources": [],
+    "question_source": "problems/two-moves-on-bipartite-polytopes/README.md",
+    "idea_source": "problems/two-moves-on-bipartite-polytopes/README.md#how-the-algorithm-finds-an-intermediate-set",
+    "contribution_present": false,
+    "evidence_authors": [
+      {
+        "author": "A. Suzuki",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "J. Cardinal",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "K. Mann",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "T. Suzuki",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "X. Zhou",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      },
+      {
+        "author": "Y. Tamura",
+        "label": "Bipartite graphs question · §6",
+        "url": "https://arxiv.org/abs/2604.24132v2"
+      }
+    ],
+    "edges": [
+      {
+        "a": "bipartite-three-moves",
+        "b": "two-moves-on-bipartite-polytopes",
+        "other": "bipartite-three-moves",
+        "reason": "Shortest paths in bipartite independent-set polytopes",
+        "url": "https://arxiv.org/abs/2604.24132"
+      }
+    ]
+  },
+  "publication_history": {
+    "first_added_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "first_added_date": "2026-12-02",
+    "first_added_subject": "Publish SOTA PROJECT mathematical results",
+    "last_touched_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "last_touched_date": "2026-12-02",
+    "last_touched_subject": "Publish SOTA PROJECT mathematical results",
+    "commits_touching": 1,
+    "add_events": [
+      {
+        "commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+        "date": "2026-12-02",
+        "subject": "Publish SOTA PROJECT mathematical results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-11-27",
+      "label": "27 November 2026",
+      "count": 45
+    },
+    "release_consistency": true,
+    "last_add_commit": "dc2042a72892bfa7567084dca72cba2077774a04",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "id": "lipsdp-exactness",
+  "title": "LipSDP-Neuron on ReLU networks with nonnegative or sign-balanced weights",
+  "field_index": 8,
+  "field": "Learning theory and privacy",
+  "summary": "For ReLU networks of any depth whose weight matrices are nonnegative, or become nonnegative after changing the signs of input coordinates, hidden neurons and output coordinates, the optimal value of the semidefinite Lipschitz bound LipSDP-Neuron is the spectral norm of the product of the weight matrices: the largest Lipschitz constant over all biases, and for nonnegative weights the Lipschitz constant for every choice of biases. The feasible multipliers come from a positive supersolution of the layer recursion, built from a truncated Neumann series, and the arithmetic-geometric mean inequality makes the quadratic form telescope.",
+  "date": "2026-12-04",
+  "catalogue_release": {
+    "date": "2026-12-04",
+    "label": "4 December 2026",
+    "count": 50
+  },
+  "site_url": "https://sotaresearch.org/research/lipsdp-exactness/",
+  "paths": {
+    "readme": "problems/lipsdp-exactness/README.md",
+    "research_pdf": "problems/lipsdp-exactness/lipsdp-exactness.pdf",
+    "guide_pdf": "problems/lipsdp-exactness/GUIDE.pdf",
+    "lean_dir": "problems/lipsdp-exactness/lean"
+  },
+  "files": {
+    "readme": {
+      "path": "problems/lipsdp-exactness/README.md",
+      "exists": true,
+      "bytes": 7296,
+      "sha256": "51968a02931d56a4538442218ca1a8468195c98ce0a3e5d81444c3eb45068b14",
+      "git_blob_sha": "c70691f17b80ba99ae009b44854850667af3337e"
+    },
+    "research_pdf": {
+      "path": "problems/lipsdp-exactness/lipsdp-exactness.pdf",
+      "exists": true,
+      "bytes": 360586,
+      "sha256": "136a6c5de2f2a88d255e9d283beb4f571188d13ce173f3e858d92d66265bdf9b",
+      "git_blob_sha": "168a3e20e6fe01d81283094124fb5bc3e7279336"
+    },
+    "guide_pdf": {
+      "path": "problems/lipsdp-exactness/GUIDE.pdf",
+      "exists": true,
+      "bytes": 101665,
+      "sha256": "75e82dcbab7b1a1989f3447d576aa0b1614673bf6203666a07348eed84a2a391",
+      "git_blob_sha": "02ac033ccb3a44b14818cbac5121f70c8622afb6"
+    },
+    "lean_dir": {
+      "path": "problems/lipsdp-exactness/lean",
+      "exists": true,
+      "entries": 14
+    }
+  },
+  "readme_text": "# LipSDP-Neuron on ReLU networks with nonnegative or sign-balanced weights\n\nWe prove a precise form, stated by us, of the question for which weights the semidefinite Lipschitz bound LipSDP-Neuron of Fazlyab, Robey, Hassani, Morari and Pappas is exact: for ReLU networks of any depth whose weights are nonnegative, or become nonnegative after changing the signs of input coordinates, hidden neurons and output coordinates, its optimal value is the spectral norm $`\\|P\\|`$ of the product $`P=W^\\ell\\cdots W^0`$ of the weight matrices. The program is the one of Theorem 2 of the source, with one multiplier per hidden neuron [Source paper, §2.4–2.5](https://arxiv.org/abs/1906.04893v2). The number $`\\|P\\|`$ is due to Combettes and Pesquet, who show that it is a Lipschitz constant for networks with sign-structured weights, without a semidefinite program. In the sources we have read we did not find the question for which weights LipSDP is exact.\n\n## Result\n\nLet $`W^k\\in\\mathbb R^{n_{k+1}\\times n_k}`$ and $`b^k\\in\\mathbb R^{n_{k+1}}`$, $`0\\le k\\le\\ell`$, and $`x^0=x`$, $`x^{k+1}=\\mathrm{relu}(W^kx^k+b^k)`$ for $`k<\\ell`$, $`f(x)=W^\\ell x^\\ell+b^\\ell`$. With the block matrices $`A`$ (the $`W^0,\\dots,W^{\\ell-1}`$) and $`B`$ (the identities on the hidden layers) of the source, and $`T=\\mathop{\\mathrm{diag}}\\nolimits (t^1,\\dots,t^\\ell)`$, $`t^k\\ge0`$,\n\n```math\nM(\\rho,T)=\\begin{bmatrix}A\\\\B\\end{bmatrix}^{\\mathsf T}\\begin{bmatrix}0&T\\\\T&-2T\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}+\\mathop{\\mathrm{blkdiag}}\\nolimits \\bigl(-\\rho I_{n_0},0,\\dots,0,(W^\\ell)^{\\mathsf T}W^\\ell\\bigr).\n```\n\nA pair $`(\\rho,T)`$ is feasible if $`\\rho\\ge0`$ and $`M(\\rho,T)\\preceq0`$; the certified bounds are the numbers $`\\sqrt\\rho`$, and the optimal value is their infimum. The weights are balanced if there are diagonal sign matrices $`S^0,\\dots,S^{\\ell+1}`$ with $`S^{k+1}W^kS^k\\ge0`$ entrywise for all $`k`$.\n\n**Theorem 1.** Let the weights be balanced. (i) The optimal value of LipSDP-Neuron is $`\\|P\\|`$. (ii) For every choice of biases the Lipschitz constant of $`f`$ is at most $`\\|P\\|`$, and for some choice it equals $`\\|P\\|`$. (iii) If the weights are nonnegative, the Lipschitz constant equals $`\\|P\\|`$ for every choice of biases. (iv) If none of $`W^0,\\dots,W^{\\ell-1}`$ has a zero row, the optimal value is attained by a feasible pair.\n\nSo for balanced weights the optimal value is the largest, over the biases, of the Lipschitz constants of the network.\n\n**Proposition 2.** For $`\\ell=1`$ and widths $`1,2,1`$: (a) for $`W^0=(1,0)^{\\mathsf T}`$ and $`W^1=(1,1)`$, $`\\|P\\|=1`$ and no pair $`(1,T)`$ is feasible, so (iv) needs its condition; (b) $`W^0=(1,-1)^{\\mathsf T}`$ and $`W^1=(1,-1)`$ are balanced with $`\\|P\\|=2`$, while for zero biases $`f(x)=x`$, so (iii) fails for balanced weights.\n\n## How the proof works\n\n- **The quadratic form (Section 2).** $`x^{\\mathsf T}M(\\rho,T)x=2\\sum_k\\sum_it^{k+1}_ix^{k+1}_i\\bigl((W^kx^k)_i-x^{k+1}_i\\bigr)-\\rho|x^0|^2+|W^\\ell x^\\ell|^2`$.\n- **Lower bound and soundness, any weights (Lemma 3).** Putting $`x^{k+1}=W^kx^k`$ kills the double sum, so every feasible $`\\rho`$ has $`\\|P\\|^2\\le\\rho`$. For differences of activations the ReLU makes the double sum nonnegative, so $`\\sqrt\\rho`$ is a Lipschitz bound for all biases (Theorem 2 of the source). Large biases keep every neuron active on the unit ball, where $`f(x)=Px+\\text{const}`$.\n- **A feasible pair from a supersolution (Lemma 4).** For nonnegative weights, positive vectors $`v^k`$ with $`W^kv^k\\le v^{k+1}`$ and the backward recursion $`p^\\ell=(W^\\ell)^{\\mathsf T}W^\\ell v^\\ell`$, $`p^k=(W^k)^{\\mathsf T}p^{k+1}`$, $`p^0\\le\\rho v^0`$, give the multipliers $`t^k_i=p^k_i/v^k_i`$; the arithmetic–geometric mean inequality bounds each layer by a telescoping difference.\n- **Every $`\\rho>\\|P\\|^2`$ is certified (Lemma 5, Theorem 1(i)).** For $`G=P^{\\mathsf T}P\\ge0`$ and $`\\rho>\\|G\\|`$ a truncated Neumann series gives $`v>0`$ with $`Gv<\\rho v`$; pushing $`v`$ forward with a small $`\\varepsilon`$ builds the supersolution. Signs are absorbed by $`x^k\\mapsto S^kx^k`$, which does not change the feasible pairs or $`\\|P\\|`$.\n- **Exact constant and attainment (Theorem 1(iii), (iv)).** For nonnegative weights, inputs $`rx`$ with $`x\\ge0`$ give $`f(rx)=rPx+O(1)`$, so every Lipschitz bound is at least $`\\|P\\|`$. Without zero rows, testing the form at $`x^k=2^{-k}P_k\\mathbf 1`$ bounds the multipliers, and compactness gives an optimal pair.\n\nFor the weights of Proposition 2(b), Theorem 1(ii) and Lemma 3 give biases with Lipschitz constant $`2`$: with $`\\lambda=1+\\sqrt2+2`$ and $`b^0=(\\lambda,\\lambda)^{\\mathsf T}`$, $`b^1=0`$, both neurons stay active for $`|x|\\le1`$ and $`f(x)=2x`$ there; for zero biases $`f(x)=\\mathrm{relu}(x)-\\mathrm{relu}(-x)=x`$.\n\n## Formal verification\n\nLean proves Theorem 1 for every depth (also depth zero), all widths (also zero) and all balanced weights, Proposition 2, Lemmas 3, 4 and 5, and the expansion of the block matrix into the quadratic form, with the spectral norm and the semidefinite order of Mathlib; it also proves that the weights $`W^0=(1,1)^{\\mathsf T}`$, $`W^1=(2,-4)`$ are not balanced and that their product has norm $`2`$. Outside Lean are the remarks citing the literature: Proposition 5.10 with Example 5.9 of Combettes and Pesquet; the network of Proposition 2(b) from Grönqvist and Rantzer and from Biertümpfel, Hu and Seiler, and the example of the latter in which the Lipschitz constant depends on the biases; the duality of LipSDP-Neuron with the relaxation of Wang, Prakriya and Jha and their factor $`\\sqrt{\\pi/2}`$, and the exact cases of the max-cut relaxation of order three by Hong, Lee and Wei and by Laurent and Poljak; Appendix C of Wang, Prakriya and Jha, which leaves open whether GeoLIP has an approximation guarantee independent of the network. Argued in the note: that for width two the matrix variable of the relaxation of Wang, Prakriya and Jha has order three and unit diagonal, which links it to the exact cases of order three; and that the sign-structured weights of Combettes and Pesquet include the nonnegative weights. Our reading of the sources: that no semidefinite program occurs in Combettes and Pesquet, and that the question for which weights LipSDP is exact was not found in the sources read. The certificate of Lemma 3(b) for one hidden layer and scalar output was formalized earlier by Koonce, in a public Lean repository; no code from it is used.\n\n[Theorem 1: LipSDP-Neuron is exact for balanced weights](lean/LipSDPExactness/Main.lean#L12 \"LipSDPExactness.main\") · [The optimal value is the norm of the product](lean/LipSDPExactness/Value.lean#L172 \"LipSDPExactness.isGLB_of_balanced\") · [Lemma 4: a feasible pair from a supersolution](lean/LipSDPExactness/Layers.lean#L103 \"LipSDPExactness.feasible_of_supersolution\") · [Proposition 2(b): the gap at zero biases](lean/LipSDPExactness/Sanity.lean#L411 \"LipSDPExactness.signPair_gap\")\n\n[Guide](GUIDE.pdf) · [Research note](lipsdp-exactness.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `LipSDPExactness`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```\n",
+  "readme_chars": 7283,
+  "readme_lines": 47,
+  "headings": [
+    {
+      "level": 1,
+      "text": "LipSDP-Neuron on ReLU networks with nonnegative or sign-balanced weights",
+      "line": 1
+    },
+    {
+      "level": 2,
+      "text": "Result",
+      "line": 5
+    },
+    {
+      "level": 2,
+      "text": "How the proof works",
+      "line": 21
+    },
+    {
+      "level": 2,
+      "text": "Formal verification",
+      "line": 31
+    },
+    {
+      "level": 2,
+      "text": "Build",
+      "line": 39
+    }
+  ],
+  "sections": {
+    "LipSDP-Neuron on ReLU networks with nonnegative or sign-balanced weights": {
+      "level": 1,
+      "line": 1,
+      "chars": 7206,
+      "text": "We prove a precise form, stated by us, of the question for which weights the semidefinite Lipschitz bound LipSDP-Neuron of Fazlyab, Robey, Hassani, Morari and Pappas is exact: for ReLU networks of any depth whose weights are nonnegative, or become nonnegative after changing the signs of input coordinates, hidden neurons and output coordinates, its optimal value is the spectral norm $`\\|P\\|`$ of the product $`P=W^\\ell\\cdots W^0`$ of the weight matrices. The program is the one of Theorem 2 of the source, with one multiplier per hidden neuron [Source paper, §2.4–2.5](https://arxiv.org/abs/1906.04893v2). The number $`\\|P\\|`$ is due to Combettes and Pesquet, who show that it is a Lipschitz constant for networks with sign-structured weights, without a semidefinite program. In the sources we have read we did not find the question for which weights LipSDP is exact.\n\n## Result\n\nLet $`W^k\\in\\mathbb R^{n_{k+1}\\times n_k}`$ and $`b^k\\in\\mathbb R^{n_{k+1}}`$, $`0\\le k\\le\\ell`$, and $`x^0=x`$, $`x^{k+1}=\\mathrm{relu}(W^kx^k+b^k)`$ for $`k<\\ell`$, $`f(x)=W^\\ell x^\\ell+b^\\ell`$. With the block matrices $`A`$ (the $`W^0,\\dots,W^{\\ell-1}`$) and $`B`$ (the identities on the hidden layers) of the source, and $`T=\\mathop{\\mathrm{diag}}\\nolimits (t^1,\\dots,t^\\ell)`$, $`t^k\\ge0`$,\n\n```math\nM(\\rho,T)=\\begin{bmatrix}A\\\\B\\end{bmatrix}^{\\mathsf T}\\begin{bmatrix}0&T\\\\T&-2T\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}+\\mathop{\\mathrm{blkdiag}}\\nolimits \\bigl(-\\rho I_{n_0},0,\\dots,0,(W^\\ell)^{\\mathsf T}W^\\ell\\bigr).\n```\n\nA pair $`(\\rho,T)`$ is feasible if $`\\rho\\ge0`$ and $`M(\\rho,T)\\preceq0`$; the certified bounds are the numbers $`\\sqrt\\rho`$, and the optimal value is their infimum. The weights are balanced if there are diagonal sign matrices $`S^0,\\dots,S^{\\ell+1}`$ with $`S^{k+1}W^kS^k\\ge0`$ entrywise for all $`k`$.\n\n**Theorem 1.** Let the weights be balanced. (i) The optimal value of LipSDP-Neuron is $`\\|P\\|`$. (ii) For every choice of biases the Lipschitz constant of $`f`$ is at most $`\\|P\\|`$, and for some choice it equals $`\\|P\\|`$. (iii) If the weights are nonnegative, the Lipschitz constant equals $`\\|P\\|`$ for every choice of biases. (iv) If none of $`W^0,\\dots,W^{\\ell-1}`$ has a zero row, the optimal value is attained by a feasible pair.\n\nSo for balanced weights the optimal value is the largest, over the biases, of the Lipschitz constants of the network.\n\n**Proposition 2.** For $`\\ell=1`$ and widths $`1,2,1`$: (a) for $`W^0=(1,0)^{\\mathsf T}`$ and $`W^1=(1,1)`$, $`\\|P\\|=1`$ and no pair $`(1,T)`$ is feasible, so (iv) needs its condition; (b) $`W^0=(1,-1)^{\\mathsf T}`$ and $`W^1=(1,-1)`$ are balanced with $`\\|P\\|=2`$, while for zero biases $`f(x)=x`$, so (iii) fails for balanced weights.\n\n## How the proof works\n\n- **The quadratic form (Section 2).** $`x^{\\mathsf T}M(\\rho,T)x=2\\sum_k\\sum_it^{k+1}_ix^{k+1}_i\\bigl((W^kx^k)_i-x^{k+1}_i\\bigr)-\\rho|x^0|^2+|W^\\ell x^\\ell|^2`$.\n- **Lower bound and soundness, any weights (Lemma 3).** Putting $`x^{k+1}=W^kx^k`$ kills the double sum, so every feasible $`\\rho`$ has $`\\|P\\|^2\\le\\rho`$. For differences of activations the ReLU makes the double sum nonnegative, so $`\\sqrt\\rho`$ is a Lipschitz bound for all biases (Theorem 2 of the source). Large biases keep every neuron active on the unit ball, where $`f(x)=Px+\\text{const}`$.\n- **A feasible pair from a supersolution (Lemma 4).** For nonnegative weights, positive vectors $`v^k`$ with $`W^kv^k\\le v^{k+1}`$ and the backward recursion $`p^\\ell=(W^\\ell)^{\\mathsf T}W^\\ell v^\\ell`$, $`p^k=(W^k)^{\\mathsf T}p^{k+1}`$, $`p^0\\le\\rho v^0`$, give the multipliers $`t^k_i=p^k_i/v^k_i`$; the arithmetic–geometric mean inequality bounds each layer by a telescoping difference.\n- **Every $`\\rho>\\|P\\|^2`$ is certified (Lemma 5, Theorem 1(i)).** For $`G=P^{\\mathsf T}P\\ge0`$ and $`\\rho>\\|G\\|`$ a truncated Neumann series gives $`v>0`$ with $`Gv<\\rho v`$; pushing $`v`$ forward with a small $`\\varepsilon`$ builds the supersolution. Signs are absorbed by $`x^k\\mapsto S^kx^k`$, which does not change the feasible pairs or $`\\|P\\|`$.\n- **Exact constant and attainment (Theorem 1(iii), (iv)).** For nonnegative weights, inputs $`rx`$ with $`x\\ge0`$ give $`f(rx)=rPx+O(1)`$, so every Lipschitz bound is at least $`\\|P\\|`$. Without zero rows, testing the form at $`x^k=2^{-k}P_k\\mathbf 1`$ bounds the multipliers, and compactness gives an optimal pair.\n\nFor the weights of Proposition 2(b), Theorem 1(ii) and Lemma 3 give biases with Lipschitz constant $`2`$: with $`\\lambda=1+\\sqrt2+2`$ and $`b^0=(\\lambda,\\lambda)^{\\mathsf T}`$, $`b^1=0`$, both neurons stay active for $`|x|\\le1`$ and $`f(x)=2x`$ there; for zero biases $`f(x)=\\mathrm{relu}(x)-\\mathrm{relu}(-x)=x`$.\n\n## Formal verification\n\nLean proves Theorem 1 for every depth (also depth zero), all widths (also zero) and all balanced weights, Proposition 2, Lemmas 3, 4 and 5, and the expansion of the block matrix into the quadratic form, with the spectral norm and the semidefinite order of Mathlib; it also proves that the weights $`W^0=(1,1)^{\\mathsf T}`$, $`W^1=(2,-4)`$ are not balanced and that their product has norm $`2`$. Outside Lean are the remarks citing the literature: Proposition 5.10 with Example 5.9 of Combettes and Pesquet; the network of Proposition 2(b) from Grönqvist and Rantzer and from Biertümpfel, Hu and Seiler, and the example of the latter in which the Lipschitz constant depends on the biases; the duality of LipSDP-Neuron with the relaxation of Wang, Prakriya and Jha and their factor $`\\sqrt{\\pi/2}`$, and the exact cases of the max-cut relaxation of order three by Hong, Lee and Wei and by Laurent and Poljak; Appendix C of Wang, Prakriya and Jha, which leaves open whether GeoLIP has an approximation guarantee independent of the network. Argued in the note: that for width two the matrix variable of the relaxation of Wang, Prakriya and Jha has order three and unit diagonal, which links it to the exact cases of order three; and that the sign-structured weights of Combettes and Pesquet include the nonnegative weights. Our reading of the sources: that no semidefinite program occurs in Combettes and Pesquet, and that the question for which weights LipSDP is exact was not found in the sources read. The certificate of Lemma 3(b) for one hidden layer and scalar output was formalized earlier by Koonce, in a public Lean repository; no code from it is used.\n\n[Theorem 1: LipSDP-Neuron is exact for balanced weights](lean/LipSDPExactness/Main.lean#L12 \"LipSDPExactness.main\") · [The optimal value is the norm of the product](lean/LipSDPExactness/Value.lean#L172 \"LipSDPExactness.isGLB_of_balanced\") · [Lemma 4: a feasible pair from a supersolution](lean/LipSDPExactness/Layers.lean#L103 \"LipSDPExactness.feasible_of_supersolution\") · [Proposition 2(b): the gap at zero biases](lean/LipSDPExactness/Sanity.lean#L411 \"LipSDPExactness.signPair_gap\")\n\n[Guide](GUIDE.pdf) · [Research note](lipsdp-exactness.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)\n\n## Build\n\nThe default Lake target is `LipSDPExactness`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    },
+    "Result": {
+      "level": 2,
+      "line": 5,
+      "chars": 1834,
+      "text": "Let $`W^k\\in\\mathbb R^{n_{k+1}\\times n_k}`$ and $`b^k\\in\\mathbb R^{n_{k+1}}`$, $`0\\le k\\le\\ell`$, and $`x^0=x`$, $`x^{k+1}=\\mathrm{relu}(W^kx^k+b^k)`$ for $`k<\\ell`$, $`f(x)=W^\\ell x^\\ell+b^\\ell`$. With the block matrices $`A`$ (the $`W^0,\\dots,W^{\\ell-1}`$) and $`B`$ (the identities on the hidden layers) of the source, and $`T=\\mathop{\\mathrm{diag}}\\nolimits (t^1,\\dots,t^\\ell)`$, $`t^k\\ge0`$,\n\n```math\nM(\\rho,T)=\\begin{bmatrix}A\\\\B\\end{bmatrix}^{\\mathsf T}\\begin{bmatrix}0&T\\\\T&-2T\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}+\\mathop{\\mathrm{blkdiag}}\\nolimits \\bigl(-\\rho I_{n_0},0,\\dots,0,(W^\\ell)^{\\mathsf T}W^\\ell\\bigr).\n```\n\nA pair $`(\\rho,T)`$ is feasible if $`\\rho\\ge0`$ and $`M(\\rho,T)\\preceq0`$; the certified bounds are the numbers $`\\sqrt\\rho`$, and the optimal value is their infimum. The weights are balanced if there are diagonal sign matrices $`S^0,\\dots,S^{\\ell+1}`$ with $`S^{k+1}W^kS^k\\ge0`$ entrywise for all $`k`$.\n\n**Theorem 1.** Let the weights be balanced. (i) The optimal value of LipSDP-Neuron is $`\\|P\\|`$. (ii) For every choice of biases the Lipschitz constant of $`f`$ is at most $`\\|P\\|`$, and for some choice it equals $`\\|P\\|`$. (iii) If the weights are nonnegative, the Lipschitz constant equals $`\\|P\\|`$ for every choice of biases. (iv) If none of $`W^0,\\dots,W^{\\ell-1}`$ has a zero row, the optimal value is attained by a feasible pair.\n\nSo for balanced weights the optimal value is the largest, over the biases, of the Lipschitz constants of the network.\n\n**Proposition 2.** For $`\\ell=1`$ and widths $`1,2,1`$: (a) for $`W^0=(1,0)^{\\mathsf T}`$ and $`W^1=(1,1)`$, $`\\|P\\|=1`$ and no pair $`(1,T)`$ is feasible, so (iv) needs its condition; (b) $`W^0=(1,-1)^{\\mathsf T}`$ and $`W^1=(1,-1)`$ are balanced with $`\\|P\\|=2`$, while for zero biases $`f(x)=x`$, so (iii) fails for balanced weights."
+    },
+    "How the proof works": {
+      "level": 2,
+      "line": 21,
+      "chars": 1933,
+      "text": "- **The quadratic form (Section 2).** $`x^{\\mathsf T}M(\\rho,T)x=2\\sum_k\\sum_it^{k+1}_ix^{k+1}_i\\bigl((W^kx^k)_i-x^{k+1}_i\\bigr)-\\rho|x^0|^2+|W^\\ell x^\\ell|^2`$.\n- **Lower bound and soundness, any weights (Lemma 3).** Putting $`x^{k+1}=W^kx^k`$ kills the double sum, so every feasible $`\\rho`$ has $`\\|P\\|^2\\le\\rho`$. For differences of activations the ReLU makes the double sum nonnegative, so $`\\sqrt\\rho`$ is a Lipschitz bound for all biases (Theorem 2 of the source). Large biases keep every neuron active on the unit ball, where $`f(x)=Px+\\text{const}`$.\n- **A feasible pair from a supersolution (Lemma 4).** For nonnegative weights, positive vectors $`v^k`$ with $`W^kv^k\\le v^{k+1}`$ and the backward recursion $`p^\\ell=(W^\\ell)^{\\mathsf T}W^\\ell v^\\ell`$, $`p^k=(W^k)^{\\mathsf T}p^{k+1}`$, $`p^0\\le\\rho v^0`$, give the multipliers $`t^k_i=p^k_i/v^k_i`$; the arithmetic–geometric mean inequality bounds each layer by a telescoping difference.\n- **Every $`\\rho>\\|P\\|^2`$ is certified (Lemma 5, Theorem 1(i)).** For $`G=P^{\\mathsf T}P\\ge0`$ and $`\\rho>\\|G\\|`$ a truncated Neumann series gives $`v>0`$ with $`Gv<\\rho v`$; pushing $`v`$ forward with a small $`\\varepsilon`$ builds the supersolution. Signs are absorbed by $`x^k\\mapsto S^kx^k`$, which does not change the feasible pairs or $`\\|P\\|`$.\n- **Exact constant and attainment (Theorem 1(iii), (iv)).** For nonnegative weights, inputs $`rx`$ with $`x\\ge0`$ give $`f(rx)=rPx+O(1)`$, so every Lipschitz bound is at least $`\\|P\\|`$. Without zero rows, testing the form at $`x^k=2^{-k}P_k\\mathbf 1`$ bounds the multipliers, and compactness gives an optimal pair.\n\nFor the weights of Proposition 2(b), Theorem 1(ii) and Lemma 3 give biases with Lipschitz constant $`2`$: with $`\\lambda=1+\\sqrt2+2`$ and $`b^0=(\\lambda,\\lambda)^{\\mathsf T}`$, $`b^1=0`$, both neurons stay active for $`|x|\\le1`$ and $`f(x)=2x`$ there; for zero biases $`f(x)=\\mathrm{relu}(x)-\\mathrm{relu}(-x)=x`$."
+    },
+    "Formal verification": {
+      "level": 2,
+      "line": 31,
+      "chars": 2269,
+      "text": "Lean proves Theorem 1 for every depth (also depth zero), all widths (also zero) and all balanced weights, Proposition 2, Lemmas 3, 4 and 5, and the expansion of the block matrix into the quadratic form, with the spectral norm and the semidefinite order of Mathlib; it also proves that the weights $`W^0=(1,1)^{\\mathsf T}`$, $`W^1=(2,-4)`$ are not balanced and that their product has norm $`2`$. Outside Lean are the remarks citing the literature: Proposition 5.10 with Example 5.9 of Combettes and Pesquet; the network of Proposition 2(b) from Grönqvist and Rantzer and from Biertümpfel, Hu and Seiler, and the example of the latter in which the Lipschitz constant depends on the biases; the duality of LipSDP-Neuron with the relaxation of Wang, Prakriya and Jha and their factor $`\\sqrt{\\pi/2}`$, and the exact cases of the max-cut relaxation of order three by Hong, Lee and Wei and by Laurent and Poljak; Appendix C of Wang, Prakriya and Jha, which leaves open whether GeoLIP has an approximation guarantee independent of the network. Argued in the note: that for width two the matrix variable of the relaxation of Wang, Prakriya and Jha has order three and unit diagonal, which links it to the exact cases of order three; and that the sign-structured weights of Combettes and Pesquet include the nonnegative weights. Our reading of the sources: that no semidefinite program occurs in Combettes and Pesquet, and that the question for which weights LipSDP is exact was not found in the sources read. The certificate of Lemma 3(b) for one hidden layer and scalar output was formalized earlier by Koonce, in a public Lean repository; no code from it is used.\n\n[Theorem 1: LipSDP-Neuron is exact for balanced weights](lean/LipSDPExactness/Main.lean#L12 \"LipSDPExactness.main\") · [The optimal value is the norm of the product](lean/LipSDPExactness/Value.lean#L172 \"LipSDPExactness.isGLB_of_balanced\") · [Lemma 4: a feasible pair from a supersolution](lean/LipSDPExactness/Layers.lean#L103 \"LipSDPExactness.feasible_of_supersolution\") · [Proposition 2(b): the gap at zero biases](lean/LipSDPExactness/Sanity.lean#L411 \"LipSDPExactness.signPair_gap\")\n\n[Guide](GUIDE.pdf) · [Research note](lipsdp-exactness.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)"
+    },
+    "Build": {
+      "level": 2,
+      "line": 39,
+      "chars": 224,
+      "text": "The default Lake target is `LipSDPExactness`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.\n\n```sh\ncd lean\nlake exe cache get\nlake build\n```"
+    }
+  },
+  "links": [
+    {
+      "text": "Source paper, §2.4–2.5",
+      "target": "https://arxiv.org/abs/1906.04893v2",
+      "kind": "arxiv",
+      "line": 3
+    },
+    {
+      "text": "Theorem 1: LipSDP-Neuron is exact for balanced weights",
+      "target": "lean/LipSDPExactness/Main.lean#L12",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "The optimal value is the norm of the product",
+      "target": "lean/LipSDPExactness/Value.lean#L172",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Lemma 4: a feasible pair from a supersolution",
+      "target": "lean/LipSDPExactness/Layers.lean#L103",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Proposition 2(b): the gap at zero biases",
+      "target": "lean/LipSDPExactness/Sanity.lean#L411",
+      "kind": "declaration",
+      "line": 35
+    },
+    {
+      "text": "Guide",
+      "target": "GUIDE.pdf",
+      "kind": "pdf",
+      "line": 37
+    },
+    {
+      "text": "Research note",
+      "target": "lipsdp-exactness.pdf",
+      "kind": "pdf",
+      "line": 37
+    },
+    {
+      "text": "Lean project",
+      "target": "lean/",
+      "kind": "url",
+      "line": 37
+    },
+    {
+      "text": "Formalization notes",
+      "target": "lean/README.md",
+      "kind": "url",
+      "line": 37
+    }
+  ],
+  "declaration_links": [
+    {
+      "label": "Theorem 1: LipSDP-Neuron is exact for balanced weights",
+      "path": "lean/LipSDPExactness/Main.lean",
+      "repo_path": "problems/lipsdp-exactness/lean/LipSDPExactness/Main.lean",
+      "line": 12,
+      "symbol": "LipSDPExactness.main",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "The optimal value is the norm of the product",
+      "path": "lean/LipSDPExactness/Value.lean",
+      "repo_path": "problems/lipsdp-exactness/lean/LipSDPExactness/Value.lean",
+      "line": 172,
+      "symbol": "LipSDPExactness.isGLB_of_balanced",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Lemma 4: a feasible pair from a supersolution",
+      "path": "lean/LipSDPExactness/Layers.lean",
+      "repo_path": "problems/lipsdp-exactness/lean/LipSDPExactness/Layers.lean",
+      "line": 103,
+      "symbol": "LipSDPExactness.feasible_of_supersolution",
+      "exists_in_repo": true,
+      "line_in_range": true
+    },
+    {
+      "label": "Proposition 2(b): the gap at zero biases",
+      "path": "lean/LipSDPExactness/Sanity.lean",
+      "repo_path": "problems/lipsdp-exactness/lean/LipSDPExactness/Sanity.lean",
+      "line": 411,
+      "symbol": "LipSDPExactness.signPair_gap",
+      "exists_in_repo": true,
+      "line_in_range": true
+    }
+  ],
+  "external_citations": {
+    "counts": {
+      "doi": 0,
+      "arxiv_id": 1,
+      "url": 1
+    },
+    "dois": [],
+    "arxiv_ids": [
+      {
+        "value": "1906.04893v2",
+        "base": "1906.04893",
+        "version": "v2",
+        "line": 3
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://arxiv.org/abs/1906.04893v2",
+        "kind": "arxiv",
+        "line": 3
+      }
+    ]
+  },
+  "cited_author_mentions": [
+    {
+      "text": "Theorem 2",
+      "kind": "reference",
+      "line": 3,
+      "link": "https://arxiv.org/abs/1906.04893v2"
+    }
+  ],
+  "priority_claim_sentences": [
+    {
+      "sentence": "We prove a precise form, stated by us, of the question for which weights the semidefinite Lipschitz bound LipSDP-Neuron of Fazlyab, Robey, Hassani, Morari and Pappas is exact: for ReLU networks of any depth whose weights are nonnegative, or become nonnegative after changing the signs of input coordinates, hidden neurons and output coordinates, its optimal value is the spectral norm $`\\|P\\|`$ of the product $`P=W^\\ell\\cdots W^0`$ of the weight matrices.",
+      "line": 3,
+      "triggers": [
+        "stated by us",
+        "precise form",
+        "we prove"
+      ]
+    },
+    {
+      "sentence": "In the sources we have read we did not find the question for which weights LipSDP is exact.",
+      "line": 3,
+      "triggers": [
+        "we did not find"
+      ]
+    },
+    {
+      "sentence": "Outside Lean are the remarks citing the literature: Proposition 5.10 with Example 5.9 of Combettes and Pesquet; the network of Proposition 2(b) from Grönqvist and Rantzer and from Biertümpfel, Hu and Seiler, and the example of the latter in which the Lipschitz constant depends on the biases; the duality of LipSDP-Neuron with the relaxation of Wang, Prakriya and Jha and their factor $`\\sqrt{\\pi/2}`$, and the exact cases of the max-cut relaxation of order three by Hong, Lee and Wei and by Laurent and Poljak; Appendix C of Wang, Prakriya and Jha, which leaves open whether GeoLIP has an approximation guarantee independent of the network.",
+      "line": 33,
+      "triggers": [
+        "outside Lean"
+      ]
+    }
+  ],
+  "outside_lean_notes": [
+    {
+      "sentence": "Outside Lean are the remarks citing the literature: Proposition 5.10 with Example 5.9 of Combettes and Pesquet; the network of Proposition 2(b) from Grönqvist and Rantzer and from Biertümpfel, Hu and Seiler, and the example of the latter in which the Lipschitz constant depends on the biases; the duality of LipSDP-Neuron with the relaxation of Wang, Prakriya and Jha and their factor $`\\sqrt{\\pi/2}`$, and the exact cases of the max-cut relaxation of order three by Hong, Lee and Wei and by Laurent and Poljak; Appendix C of Wang, Prakriya and Jha, which leaves open whether GeoLIP has an approximation guarantee independent of the network.",
+      "line": 33
+    }
+  ],
+  "lean_summary": {
+    "lean_dir": "problems/lipsdp-exactness/lean",
+    "lean_dir_exists": true,
+    "lake_roots": [
+      "problems/lipsdp-exactness/lean/lakefile.toml"
+    ],
+    "toolchains": [
+      {
+        "path": "problems/lipsdp-exactness/lean/lean-toolchain",
+        "version": "leanprover/lean4:v4.33.1"
+      }
+    ],
+    "toolchain_versions": [
+      "leanprover/lean4:v4.33.1"
+    ],
+    "lakefiles": [
+      {
+        "path": "problems/lipsdp-exactness/lean/lakefile.toml",
+        "format": "toml",
+        "package": "LipSDPExactness",
+        "default_targets": [
+          "LipSDPExactness"
+        ],
+        "lean_libs": [
+          "LipSDPExactness"
+        ],
+        "lean_exes": [],
+        "requires": [
+          {
+            "name": "mathlib",
+            "scope": "leanprover-community",
+            "rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+          }
+        ]
+      }
+    ],
+    "lake_targets": [
+      "LipSDPExactness"
+    ],
+    "has_lean_readme": true,
+    "lean_files": 10,
+    "lean_lines": 1616,
+    "lean_bytes": 76222,
+    "statement_files": 8,
+    "statement_file_paths": [
+      "problems/lipsdp-exactness/lean/LipSDPExactness/Attained.lean",
+      "problems/lipsdp-exactness/lean/LipSDPExactness/Exact.lean",
+      "problems/lipsdp-exactness/lean/LipSDPExactness/Extras.lean",
+      "problems/lipsdp-exactness/lean/LipSDPExactness/Layers.lean",
+      "problems/lipsdp-exactness/lean/LipSDPExactness/Main.lean",
+      "problems/lipsdp-exactness/lean/LipSDPExactness/Sanity.lean",
+      "problems/lipsdp-exactness/lean/LipSDPExactness/Upper.lean",
+      "problems/lipsdp-exactness/lean/LipSDPExactness/Value.lean"
+    ],
+    "forbidden_token_counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "native_decide": 0,
+      "#exit": 0,
+      "run_cmd": 0,
+      "elab": 0,
+      "macro": 0
+    },
+    "forbidden_token_total": 0,
+    "forbidden_token_hits": []
+  },
+  "papers": {
+    "present": true,
+    "keys": [
+      "result",
+      "scopeLabel",
+      "scope",
+      "command",
+      "declarations",
+      "question",
+      "questionSource",
+      "idea",
+      "ideaSource",
+      "open",
+      "openSources"
+    ],
+    "text_chars": 7064,
+    "link_count": 1,
+    "links": [
+      "https://arxiv.org/abs/1906.04893v2"
+    ],
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "LipSDPExactness.main",
+        "description": "Theorem 1: LipSDP-Neuron is exact for balanced weights",
+        "path": "lean/LipSDPExactness/Main.lean#L12",
+        "repo_path": "problems/lipsdp-exactness/lean/LipSDPExactness/Main.lean",
+        "line": 12,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LipSDPExactness.isGLB_of_balanced",
+        "description": "The optimal value is the norm of the product",
+        "path": "lean/LipSDPExactness/Value.lean#L172",
+        "repo_path": "problems/lipsdp-exactness/lean/LipSDPExactness/Value.lean",
+        "line": 172,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LipSDPExactness.feasible_of_supersolution",
+        "description": "Lemma 4: a feasible pair from a supersolution",
+        "path": "lean/LipSDPExactness/Layers.lean#L103",
+        "repo_path": "problems/lipsdp-exactness/lean/LipSDPExactness/Layers.lean",
+        "line": 103,
+        "exists_in_repo": true,
+        "line_in_range": true
+      },
+      {
+        "kind": "theorem",
+        "name": "LipSDPExactness.signPair_gap",
+        "description": "Proposition 2(b): the gap at zero biases",
+        "path": "lean/LipSDPExactness/Sanity.lean#L411",
+        "repo_path": "problems/lipsdp-exactness/lean/LipSDPExactness/Sanity.lean",
+        "line": 411,
+        "exists_in_repo": true,
+        "line_in_range": true
+      }
+    ],
+    "scope_label": "Formal verification",
+    "command": "cd problems/lipsdp-exactness/lean\nlake exe cache get\nlake build",
+    "open_questions": [
+      "For which weights or sign patterns of weights is LipSDP-Neuron exact?"
+    ],
+    "open_sources": [
+      "problems/lipsdp-exactness/lipsdp-exactness.pdf#page=4"
+    ],
+    "question_source": "problems/lipsdp-exactness/README.md",
+    "idea_source": "problems/lipsdp-exactness/README.md#how-the-proof-works",
+    "contribution_present": false,
+    "evidence_authors": [],
+    "edges": []
+  },
+  "publication_history": {
+    "first_added_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "first_added_date": "2026-12-04",
+    "first_added_subject": "Publish 50 new results",
+    "last_touched_commit": "497661c3e7036e8ea94106b2cbb7c860adb3a557",
+    "last_touched_date": "2026-12-04",
+    "last_touched_subject": "Spell named operators as \\mathop{\\mathrm{...}}\\nolimits for GitHub math",
+    "commits_touching": 3,
+    "add_events": [
+      {
+        "commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+        "date": "2026-12-04",
+        "subject": "Publish 50 new results"
+      }
+    ],
+    "present_at": {
+      "b520eda": true,
+      "e18ec6c": true,
+      "00d80073": true,
+      "fa9259a": true
+    },
+    "added_in_release": {
+      "date": "2026-12-04",
+      "label": "4 December 2026",
+      "count": 50
+    },
+    "release_consistency": true,
+    "last_add_commit": "99d5fe0f8f9ecbcbea3342c853abe22b1d46f9ee",
+    "withdrawn_then_readded": false,
+    "first_add_outside_release": false
+  }
+}
