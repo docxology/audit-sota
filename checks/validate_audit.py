@@ -28,6 +28,7 @@ AUDIT_MDS = [
     "audits/catalogue-integrity.md",
     "audits/cross-result-consistency.md",
     "audits/statement-faithfulness.md",
+    "audits/deep-scientific-audit.md",
 ]
 
 AUDIT_JSONS = [
@@ -38,6 +39,7 @@ AUDIT_JSONS = [
     "data/catalogue_integrity.json",
     "data/cross_result_audit.json",
     "data/statement_faithfulness.json",
+    "data/deep_scientific_audit.json",
 ]
 
 METHOD_MDS = [
@@ -234,6 +236,20 @@ def main() -> int:
         check("UNMAPPED" not in cov, "all issue candidates mapped or merged")
         draft_txt = "\n".join((ROOT / x["draft_file"]).read_text() for x in active)
         check("194/202" not in draft_txt and "149/202" not in draft_txt, "issue drafts use corrected guide counts")
+        deep_path = ROOT / "issues" / "candidates-deep.json"
+        if deep_path.exists():
+            dp = json.loads(deep_path.read_text())
+            dm = dp.get("meta", {})
+            deep = dp.get("candidates", [])
+            check(dm.get("deep_candidates", 0) >= 20, f"deep candidate collector emits >=20 ({dm.get('deep_candidates')})")
+            check(dm.get("errors") == [], f"deep candidate collector errors empty ({dm.get('errors')})")
+            check(len({c.get("candidate_id") for c in deep}) == len(deep), "deep candidate ids unique")
+            covered = set()
+            for p in sorted((ROOT / "red-team" / "candidates").glob("deep-sci*.json")):
+                covered.update(json.loads(p.read_text()).get("reviewed_ids", []))
+            check(cat_ids <= covered, f"deep statement slices cover all 202 catalogue ids ({len(covered & cat_ids)}/202)")
+        else:
+            check(False, "issues/candidates-deep.json missing")
     else:
         check(False, "issues/issues.json missing")
 

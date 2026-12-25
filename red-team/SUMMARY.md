@@ -58,7 +58,7 @@ Expanded scope v2 (2026-12-25): **16 candidates** in `red-team/candidates/rnt-li
 
 ## Deep scientific-run candidates (schema v2)
 
-Follow-up deep scientific audit (`red-team/candidates/deep-*.json`, 14 files): **20 candidates** targeting `math-results` (0 in `RNT-LIGHT`); collector `scripts/collect_candidates_v2.py` emitted `issues/candidates-deep.json` (20) and `issues/candidates-all-v2.json` (108 = 72 v1 + 16 wave2 + 20 deep-sci) with **0 validation errors**.
+Follow-up deep scientific audit (`red-team/candidates/deep-*.json`, 15 files): **20 candidates** targeting `math-results` (0 in `RNT-LIGHT`); collector `scripts/collect_candidates_v2.py` emitted `issues/candidates-deep.json` (20) and `issues/candidates-all-v2.json` (108 = 72 v1 + 16 wave2 + 20 deep-sci) with **0 validation errors**. Failed `DeepSciSlice2` (chunk-03/04) and `DeepSciSlice5` (chunk-09/10) were closed by `DeepSciC03`/`C04` and `DeepSciC09`/`C10`, plus fallback second pass `deep-sci-c03c04-resume.json`; report in `audits/deep-scientific-audit.md`.
 
 | dimension | tally |
 |---|---:|

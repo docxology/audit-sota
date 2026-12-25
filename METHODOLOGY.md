@@ -225,7 +225,8 @@ to GitHub.
 | Catalogue record hunt (10 chunks) | `red-team/record-hunt/chunk-*.json` |
 | Statement-faithfulness hunt (3 chunks) | `red-team/statement-hunt/chunk-*.json` |
 | Schema-v2 candidates | `red-team/candidates/wave2-math-results.json`, `red-team/candidates/rnt-light.json` (+ generated `.md` mirrors via `scripts/render_candidates_v2.py`) |
-| Collector and checks | `scripts/collect_candidates_v2.py` → `issues/candidates-wave2.json`, `issues/candidates-all-v2.json` |
+| Collector and checks | `scripts/collect_candidates_v2.py` → `issues/candidates-wave2.json`, `issues/candidates-deep.json`, `issues/candidates-all-v2.json` |
+| Deep scientific audit report | `audits/deep-scientific-audit.md` + `data/deep_scientific_audit.json` |
 
 Each candidate applies the core CogSecSkills methods used for the per-result layer
 (`critical_review.claim_evidence_audit`, `critical_review.citation_integrity_review`,
@@ -238,7 +239,8 @@ Results for wave-2: 16 candidates (8 math-results, 8 RNT-LIGHT; 7 medium, 9 mino
 10 new, 6 expanding existing issues; 0 validation errors).
 
 A follow-up deep scientific audit (`red-team/candidates/deep-*.json` -> `issues/candidates-deep.json`,
-108 total across `issues/candidates-all-v2.json`) covered all 202 `math-results` README/Lean
+108 total across `issues/candidates-all-v2.json`; report `audits/deep-scientific-audit.md` and
+structured mirror `data/deep_scientific_audit.json`) covered all 202 `math-results` README/Lean
 pairs, all 202 catalogue summaries, all 4,232 Lean files for proof-escape constructs and
 standard-axiom checks, 202 GUIDE/README axiom claims, 43 note PDFs vs README/Lean,
 51 complex mathematical-definition formalizations, 30 high-profile open-problem priority
@@ -246,4 +248,6 @@ claims against external literature, and RNT-LIGHT core proofs: **20 candidates**
 (4 major, 14 medium, 2 minor; 0 critical; 17 new, 3 expanding existing issues;
 all targeting `math-results`; 0 in `RNT-LIGHT`). No disproved/false Lean theorem or
 source-level proof escape was found in built projects; major findings are prior-art/priority
-omissions and unverified per-project axiom-purity claims.
+omissions and unverified per-project axiom-purity claims. The failed `DeepSciSlice2`
+(chunk-03/04) and `DeepSciSlice5` (chunk-09/10) slices were closed by `DeepSciC03`/`C04` and
+`DeepSciC09`/`C10`, with a fallback-model second pass in `deep-sci-c03c04-resume.json`.

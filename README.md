@@ -62,6 +62,7 @@ The catalogue is a **real, structurally complete, unusually clean Lean-formalize
   - [`audits/site-and-entity.md`](audits/site-and-entity.md) — identity, domain/hosting, claims matrix, privacy/security, ethics, trust signals.
   - [`audits/cross-result-consistency.md`](audits/cross-result-consistency.md) — duplication, nested projects, near-duplicates, family collapse, cross-source consistency.
   - [`audits/statement-faithfulness.md`](audits/statement-faithfulness.md) — 45-record stratified informal-to-formal comparison.
+  - [`audits/deep-scientific-audit.md`](audits/deep-scientific-audit.md) — 202-record deep statement/definition/priority/axiom-claim follow-up (20 candidates: 4 major, 14 medium, 2 minor; 0 critical) with failed-slice closure and residual gaps.
 - **CogSecSkills method reports** (`method-reports/`)
   - [`sat-01-structured-mapping.md`](method-reports/sat-01-structured-mapping.md) · [`sat-02-hypotheses-and-critique.md`](method-reports/sat-02-hypotheses-and-critique.md)
   - [`cogsec-01-narrative-and-trust.md`](method-reports/cogsec-01-narrative-and-trust.md) · [`cogsec-02-techniques-and-resilience.md`](method-reports/cogsec-02-techniques-and-resilience.md)
