@@ -1,0 +1,113 @@
+html:has(#comparison[open]) { overflow: hidden }
+#comparison {
+  --cmp-pad: clamp(22px,3.3vw,40px);
+  width: min(1140px,95vw); height: min(920px,93dvh); max-width: 100%; max-height: 100%;
+  margin: auto; padding: 0; border: 1px solid #28303b; background: #080a0e;
+  color: var(--fg); font: 15px/1.65 var(--sans); overflow: hidden;
+}
+#comparison::backdrop { background: rgba(1,2,4,.77) }
+#comparison [hidden] { display: none }
+.cmp-shell { display: flex; flex-direction: column; height: 100% }
+.cmp-bar, .cmp-controls, .cmp-aspects, .cmp-search, .cmp-sources { display: flex; align-items: center }
+.cmp-bar, .cmp-controls, .cmp-choose { padding-inline: var(--cmp-pad) }
+.cmp-bar { gap: 23px; padding-block: 14px 5px }
+#compareTitle { font: 400 23px/1.3 var(--sans); color: #f2f6fd; letter-spacing: -.03em; margin-right: auto }
+#comparison :is(button,select,.cmp-basis span,.cmp-basis a,.cmp-sources,.cmp-found,.cmp-page,h4,.cmp-head span) { font: 12px/1.5 var(--mono) }
+#comparison button { min-height: 40px; color: var(--accent) }
+#comparison a { color: var(--accent) }
+#comparison :is(a,button):hover { color: #fff }
+#comparison :is(button,a,select):focus-visible { outline: 1px solid #839fc3; outline-offset: 2px }
+#comparison .cmp-close { display: grid; place-items: center; min-width: 36px; margin-right: -8px; color: var(--muted) }
+.cmp-controls { border-bottom: 1px solid #29303b }
+.cmp-controls select, .cmp-jump { display: none }
+.cmp-aspects { width: 100%; justify-content: space-between; gap: 12px }
+#comparison .cmp-aspects button { color: var(--muted); padding: 11px 0 14px; border-bottom: 2px solid transparent }
+#comparison .cmp-aspects button[aria-pressed=true] { color: var(--accent); border-bottom-color: var(--accent) }
+#comparison .cmp-aspects button:hover { color: #fff }
+#compareView {
+  flex: 1; min-height: 0; overflow-y: auto; overflow-wrap: anywhere;
+  scrollbar-width: thin; scrollbar-color: #3a4656 transparent; overscroll-behavior: contain;
+  padding: 0 var(--cmp-pad) max(28px,env(safe-area-inset-bottom)); color: #c1cad9
+}
+#compareView:focus-visible { outline-offset: -2px }
+.cmp-basis { display: flex; gap: 17px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px }
+.cmp-basis :is(span,a) { flex-shrink: 0; color: var(--muted) }
+.cmp-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 26px 0 14px }
+.cmp-column {
+  min-width: 0; padding-right: var(--cmp-pad);
+  display: grid; grid-row: span 3; grid-template-rows: subgrid;
+  align-items: start;
+}
+.cmp-column:focus { outline: none }
+.cmp-column + .cmp-column { padding: 0 0 0 var(--cmp-pad); border-left: 1px solid var(--line) }
+.cmp-head { padding-bottom: 19px }
+.cmp-head span { color: var(--cmp-color) }
+.cmp-head h3 {
+  margin: 9px 0 0; color: #f2f6fd; font: 400 clamp(19px,1.8vw,24px)/1.32 var(--sans);
+  letter-spacing: -.021em; text-wrap: pretty
+}
+.cmp-content { min-width: 0; max-width: 100% }
+.cmp-content :is(p,li,pre) + :is(p,li) { margin-top: 14px }
+.cmp-content :is(ul,ol) { padding-left: 20px; margin-block: 14px }
+.cmp-content .formula { vertical-align: -.3em; line-height: 1.4 }
+.cmp-content .display-math { max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; font-size: .91em }
+.cmp-content .katex-display > .katex { text-align: left }
+.cmp-sources { gap: 16px; flex-wrap: wrap; margin-top: 20px }
+.cmp-sources a { padding-block: 5px }
+.cmp-content .cmp-page { display: inline-block; margin-block: 8px 20px }
+.cmp-content .cmp-decl { display: block; padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--line) }
+.cmp-decl span { color: var(--fg) }
+.cmp-decl code { display: block; font: 12px/1.6 var(--mono); margin-top: 5px }
+.cmp-content .cmp-muted { color: var(--muted) }
+
+.cmp-choose { margin-top: 5px; padding-bottom: 14px; border-bottom: 1px solid var(--line) }
+.cmp-search { margin-top: 7px; gap: 20px }
+#compareSearch {
+  padding: 10px; border: 1px solid #394354; background: #10151d; color: var(--fg);
+  font-size: 16px; flex: 1; min-width: 0; border-radius: 4px
+}
+#compareSearch:focus { outline: 1px solid var(--accent); outline-offset: 0 }
+.cmp-found { display: block; color: var(--muted); margin-top: 10px }
+#compareView > .cmp-head { padding-top: 18px; padding-bottom: 0 }
+#compareView > .cmp-head h3 { font-size: 18px }
+#compareView h4 { color: var(--muted); margin: 27px 0 3px; padding-bottom: 9px; border-bottom: 1px solid var(--line) }
+#comparison .cmp-option {
+  display: flex; align-items: baseline; gap: 22px; width: 100%; min-height: 46px;
+  text-align: left; color: var(--fg); padding-block: 13px;
+  border-bottom: 1px solid var(--line); font: 15px/1.45 var(--sans)
+}
+#comparison .cmp-option:hover { background: #10151d; color: white }
+.cmp-option small { flex: none; margin-left: auto; font: 11px var(--mono); color: var(--muted) }
+
+@media(max-width:800px) {
+  #comparison { --cmp-pad: clamp(16px,5vw,28px); width: 100%; height: 100%; height: 100dvh; border: none; font-size: 14.5px }
+  .cmp-bar { gap: 13px; padding-top: max(6px,env(safe-area-inset-top)) }
+  #compareTitle { font-size: 19px }
+  #comparison :is(.cmp-change,.cmp-copy) { font-size: 11px }
+  .cmp-controls { justify-content: space-between; gap: 10px; padding-bottom: 7px }
+  .cmp-aspects { display: none }
+  .cmp-controls select { display: block; background: #10151d; padding: 9px 11px; color: var(--fg); border: 1px solid #29303b; border-radius: 4px }
+  .cmp-jump { display: flex; gap: 5px }
+  #comparison .cmp-jump button { font-size: 13px; min-width: 40px; border: 1px solid #29303b; border-radius: 4px }
+  #comparison .cmp-jump button:hover { background: #10151d }
+  .cmp-basis { display: block; font-size: 13px }
+  .cmp-basis p { margin-top: 5px }
+  .cmp-pair { display: block; margin: 0 }
+  .cmp-column, .cmp-column + .cmp-column { display: block; border-left: none; padding: 20px 0 23px }
+  .cmp-column + .cmp-column { border-top: 1px solid #2d3440 }
+  .cmp-head { padding-bottom: 13px }
+  .cmp-head h3 { margin-top: 6px }
+  .cmp-sources { margin-top: 12px }
+  #comparison .cmp-option { flex-direction: column; gap: 6px }
+  .cmp-option small { margin-left: 0 }
+}
+@media(max-width:360px) {
+  .cmp-bar { gap: 10px }
+  #compareTitle { font-size: 17px }
+  #comparison :is(.cmp-change,.cmp-copy) { font-size: 10.5px }
+}
+@media(max-height:440px) {
+  .cmp-bar { padding-block: 0 }
+  .cmp-choose { padding-bottom: 5px }
+  .cmp-found { margin-top: 3px }
+}

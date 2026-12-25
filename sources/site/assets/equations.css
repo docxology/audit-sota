@@ -1,0 +1,57 @@
+/* Only wide formulae get a frame. The expand action sits below the expression. */
+:is(#paperBody,#compareView) .eq-frame {
+  display: block; width: 100%; min-width: 0; margin-block: .85em;
+  --fade-left: #000; --fade-right: #000;
+}
+:is(#paperBody,#compareView) .eq-frame > :is(.display-math,.formula) {
+  display: block; box-sizing: border-box; width: 100%; margin: 0;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain;
+  scrollbar-width: thin; scrollbar-color: #4a576b transparent;
+  --edge-mask: linear-gradient(to right,var(--fade-left),#000 23px,#000 calc(100% - 23px),var(--fade-right));
+  -webkit-mask-image: var(--edge-mask); mask-image: var(--edge-mask)
+}
+.eq-frame > .eq-left { --fade-left: transparent }
+.eq-frame > .eq-right { --fade-right: transparent }
+.eq-frame > :focus-visible { outline-offset: -1px }
+.eq-frame .katex-display { margin: .25em 0 }
+:is(#paperBody,#compareView) .eq-frame > button.eq-open {
+  display: flex; align-items: center; justify-content: end; gap: 7px;
+  padding: 0; margin: 3px 0 0 auto; min-height: 32px;
+  font: 12px/1.5 var(--mono); color: var(--accent)
+}
+:is(#paperBody,#compareView) .eq-frame > button.eq-open:hover { color: white }
+html:has(#equationDialog[open]) { overflow: hidden }
+#equationDialog {
+  margin: auto; padding: 0; width: min(1320px,96vw); height: min(660px,82dvh);
+  max-height: 100%; max-width: 100%; overflow: hidden; background: #080a0e;
+  border: 1px solid #2d3541; color: var(--fg)
+}
+#equationDialog::backdrop { background: rgba(1,2,4,.8) }
+.eq-shell { display: flex; height: 100%; flex-direction: column }
+.eq-toolbar {
+  display: flex; align-items: center; flex: none; padding: 10px 18px; gap: 7px;
+  font: 12px/1.5 var(--mono); border-bottom: 1px solid var(--line)
+}
+#equationTitle { margin: 0 auto 0 0; font: 18px/1.3 var(--sans); letter-spacing: -.02em }
+.eq-toolbar button {
+  display: grid; place-items: center; min-width: 38px; height: 38px;
+  border-radius: 4px; color: var(--accent)
+}
+.eq-toolbar button:is(:hover,[aria-pressed="true"]):enabled { background: #151a23; color: white }
+.eq-toolbar button:disabled { color: #657185; cursor: default }
+.eq-toolbar output { min-width: 4em; text-align: center; color: var(--muted) }
+.eq-minus, .eq-plus { font-size: 19px }
+.eq-viewport {
+  flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; outline-offset: -1px;
+  font: 18px/1.6 var(--sans); color: #edf2fa; scrollbar-width: thin
+}
+.eq-viewport:focus-visible { outline: 1px solid #43536a }
+.eq-page { display: flex; padding: 18px; width: max-content; min-width: 100%; min-height: 100% }
+.eq-expression { flex: none; margin: auto; width: max-content; white-space: nowrap }
+.eq-expression .katex-display { margin: 0 }
+@media(max-width:660px),(max-height:460px) {
+  #equationDialog { width: 100%; height: 100dvh; border: none }
+  .eq-toolbar { gap: 2px; padding: max(7px,env(safe-area-inset-top)) 8px 7px }
+  #equationTitle { font-size: 15px }
+  .eq-page { padding: 12px }
+}
