@@ -23,14 +23,19 @@ The public verification guarantee rests only on Lean elaboration without a fail-
 ## Evidence
 
 - `.github/workflows/lean.yml:252-260,329-335` — lean-action has build/test/lint false and use-mathlib-cache/use-github-cache false; the build step runs lake build with no axiom, sorry, native_decide or independent-checker gate.
-- `sources/github/logs/run-51438228280.log:459-462` — leanchecker: false; lean4checker: false; nanoda: false; nanoda-allow-sorry: true (inert).
+- GitHub Actions run 51438228280 log (https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/51438228280) — leanchecker: false; lean4checker: false; nanoda: false; nanoda-allow-sorry: true (inert).
 - `static scan of problems/**/*.lean (comment/string-stripped)` — sorry 0, admit 0, axiom declaration 0, code native_decide 0, code ofReduceBool 0, unsafe 0, opaque declaration 0, extern 0, implemented_by 0, #exit 0, #eval 0; 44 raw native_decide tokens are comment/docstring lines stating none is used; #print axioms 230 occurrences in 68 files.
 - `problems/unitary-evolution-dilations/lean/UnitaryDilation.lean:12` — The single run_cmd CollectAxioms check covers nine fixed declarations, not a repository-wide gate.
 - `problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/BaseH4.lean:486-490` — The heavy certificate uses `decide +kernel` on a fixed object; compiler-trust constructs would not be caught by the current workflow gate.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Username/docxology/Private/audit-sota && grep -nE 'leanchecker|lean4checker|nanoda' sources/github/logs/run-51438228280.log | head && cd /Volumes/GitVault/Local/tmp/sota-live && grep -rl '#print axioms' problems --include='*.lean' | wc -l && grep -rn 'run_cmd' problems --include='*.lean' && sed -n '252,260p;329,335p' .github/workflows/lean.yml
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results && git checkout fa9259a13ae1a2f902e2bbe50e4909ff180f4154
+gh run view 51438228280 --repo continuable-intelligence/continuable-intelligence-mathematical-results --log | grep -nE 'leanchecker|lean4checker|nanoda' | head
+grep -rl '#print axioms' problems --include='*.lean' | wc -l
+grep -rn 'run_cmd' problems --include='*.lean'
+sed -n '252,260p;329,335p' .github/workflows/lean.yml
 
 ## Expected vs actual
 
@@ -51,4 +56,4 @@ Add a comment/string-aware CI gate for the forbidden token/declaration set (sorr
 
 ## Notes / uncertainty
 
-Correction from red-team RT-CI-LEAN-01 / GH-13: the 44 raw native_decide tokens are comment lines, not code usage; code has 0 native_decide and 0 ofReduceBool. Missing preventive gate only — no observed unsound proof. ISSUE-030 means 197 reused projects would not run the new gate unless the protocol version forces re-selection.
+The 44 raw native_decide tokens are comment lines, not code usage; code has 0 native_decide and 0 ofReduceBool. Missing preventive gate only — no observed unsound proof. Existing cached/reused projects must be re-selected or re-run under the new gate rather than inheriting prior builds.

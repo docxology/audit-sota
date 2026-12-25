@@ -22,16 +22,21 @@ Readers and citers cannot rely on the publication log to point to a verified tre
 
 ## Evidence
 
-- `sources/github/branches.json` — main: protected=false; no required status checks recorded.
+- GitHub branch metadata for main (https://api.github.com/repos/continuable-intelligence/continuable-intelligence-mathematical-results/branches/main) — protected=false; no required status checks recorded.
 - `README.md:11-14` — Publication log rows: 27 November 2026 | 45; 4 December 2026 | 50; 11 December 2026 | 89; 23 December 2026 | 18 (202 total).
 - `.github/workflows/lean.yml:3-6` — Triggers are push, pull_request and workflow_dispatch; jobs are only plan and build, with no release/publish gating job.
-- `sources/github/workflow_runs.json` — 99d5fe0 run 47459124592 cancelled; 13e636e run 48856044837 cancelled (44bdfc0 later failure, 7ee92fc success); 00d8007 run 51430986641 failure; fa9259a run 51438228280 cancelled; b520eda run 50908627515 cancelled; dc2042a has only workflow_dispatch run 46982714685.
-- `git -C /Volumes/GitVault/Local/tmp/sota-live show -s --format=%B dc2042a` — Commit body ends with 'skip-checks: true'; no push run exists for dc2042a. Its only run is workflow_dispatch 46982714685 about 12 minutes after the commit.
+- GitHub Actions run history for `lean.yml` — 99d5fe0 run 47459124592 cancelled; 13e636e run 48856044837 cancelled (44bdfc0 later failure, 7ee92fc success); 00d8007 run 51430986641 failure; fa9259a run 51438228280 cancelled; b520eda run 50908627515 cancelled; dc2042a has only workflow_dispatch run 46982714685.
+- `git show -s --format=%B dc2042a` in a clone — Commit body ends with 'skip-checks: true'; no push run exists for dc2042a. Its only run is workflow_dispatch 46982714685 about 12 minutes after the commit.
 - `README.md:11 and repository history` — The 27 November 2026 row predates repository creation on 2 December 2026 and has no pre-repository public artifact.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq '.[] | select(.name=="main")' sources/github/branches.json && jq -r '.workflow_runs[] | [.id,.head_sha[0:7],.event,.conclusion] | @tsv' sources/github/workflow_runs.json && cd /Volumes/GitVault/Local/tmp/sota-live && git show -s --format=%B dc2042a && sed -n '9,14p' README.md
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results && git checkout fa9259a13ae1a2f902e2bbe50e4909ff180f4154
+gh api repos/continuable-intelligence/continuable-intelligence-mathematical-results/branches/main --jq '{name, protected}'
+gh run list --repo continuable-intelligence/continuable-intelligence-mathematical-results --workflow lean.yml --limit 100 --json databaseId,headSha,conclusion,event
+git show -s --format=%B dc2042a
+sed -n '9,14p' README.md
 
 ## Expected vs actual
 
@@ -52,4 +57,4 @@ Enable branch protection on main requiring the Lean workflow or a combined verif
 
 ## Notes / uncertainty
 
-Corrects GH-11 interpretation: 'skip-checks: true' is GitHub's commit-message workflow-skip directive, not a workflow implemented by this repository; the absent push run for dc2042a is consistent with it. Three of the four current rows are cancellation/failure cases; the 27 November row is a separate chronology issue (predates repository creation 2026-12-02). Overlaps ISSUE-005/ISSUE-006 and the ops-site issue for branch protection/signed commits.
+'skip-checks: true' is GitHub's commit-message workflow-skip directive, not a workflow implemented by this repository; the absent push run for dc2042a is consistent with it. Three of the four current rows are cancellation/failure cases; the 27 November row is a separate chronology issue (it predates repository creation on 2026-12-02). Related to the ExactGapFamilyTwo build-timeout and published-HEAD green-run issues, and to the separate ops-site branch-protection issue.

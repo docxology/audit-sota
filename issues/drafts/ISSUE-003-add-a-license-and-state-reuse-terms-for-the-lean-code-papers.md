@@ -22,12 +22,12 @@ Every reader, citer, redistributor and downstream tool user faces uncertain reus
 
 ## Evidence
 
-- `git -C /Volumes/GitVault/Local/tmp/sota-live ls-tree -r --name-only HEAD | grep -v '^problems/'` — Only .github/workflows/lean.yml, .gitignore, README.md; no LICENSE, COPYING or NOTICE file.
-- `sources/github/repo.json` — "license": null; created_at 2026-12-02T22:11:43Z; snapshots from 2026-12-25.
+- `git ls-tree -r --name-only fa9259a | grep -v '^problems/'` in a clone of the repository — Only .github/workflows/lean.yml, .gitignore, README.md; no LICENSE, COPYING or NOTICE file.
+- GitHub repository API metadata (https://api.github.com/repos/continuable-intelligence/continuable-intelligence-mathematical-results) — "license": null; created_at 2026-12-02T22:11:43Z; checked 2026-12-25.
 - `README.md (target repo at fa9259a)` — grep -in 'license' README.md returns no matches; root README has no license/copyright section.
 - `live probe: https://sotaresearch.org/terms, /terms.html, /license, /LICENSE` — All return HTTP 404.
-- `sources/site/*.html footers (live match)` — No terms or license link on index/about/catalogue/contact/invitation; site footers contain only wordmark/back-to-top controls.
-- `red-team CR-06 confirmation` — 202 problems directories, 202 paper PDFs, 4,232 .lean files; no corpus-wide license or terms.
+- `https://sotaresearch.org/` footers (index, about, catalogue, contact, invitation) — No terms or license link; site footers contain only wordmark/back-to-top controls.
+- Repository tree at `fa9259a` — 202 problem directories, 202 paper PDFs, 4,232 `.lean` files; no corpus-wide license or terms.
 
 ## Reproduction
 
@@ -42,7 +42,7 @@ In a clone of the target repository at fa9259a, run `git ls-tree -r --name-only 
 
 ## Proposed fix
 
-Choose and add a LICENSE at the repository root (e.g. Apache-2.0 or MIT for Lean code and CC BY 4.0 for prose/PDFs, or a single permissive license for all), add a License section to README stating scope and third-party exclusions, and link the license from the site footer. Coordinate any site terms page with ISSUE-023 (privacy/controller terms).
+Choose and add a LICENSE at the repository root (e.g. Apache-2.0 or MIT for Lean code and CC BY 4.0 for prose/PDFs, or a single permissive license for all), add a License section to README stating scope and third-party exclusions, and link the license from the site footer. Coordinate any site terms page with the separate privacy/controller-terms issue.
 
 ## Acceptance criteria
 
@@ -52,4 +52,4 @@ Choose and add a LICENSE at the repository root (e.g. Apache-2.0 or MIT for Lean
 
 ## Notes / uncertainty
 
-Repo+site issue. License choice is the maintainer's; the defect is the absence of any stated terms. Overlaps ISSUE-023 on the site terms page: ISSUE-003 covers licensing/reuse, ISSUE-023 covers privacy/controller terms. Candidate source finding OS-06 is a duplicate of SE-07. SE-07 notes robots.txt is a named-crawler opt-out, not a license; wording stays qualified.
+Repo+site issue. License choice is the maintainer's; the defect is the absence of any stated terms. Overlaps the site privacy/terms issue: this issue covers licensing/reuse, the other covers privacy/controller terms. robots.txt is a named-crawler opt-out, not a license; wording stays qualified.

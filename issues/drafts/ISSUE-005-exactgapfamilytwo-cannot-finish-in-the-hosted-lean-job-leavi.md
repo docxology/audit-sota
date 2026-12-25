@@ -23,10 +23,10 @@ Readers, citers and verifiers relying on the catalogue-wide Lean-checked claim c
 ## Evidence
 
 - `.github/workflows/lean.yml:221` — timeout-minutes: 350 when matrix.projects contains problems/exact-query-all-gaps/lean/ExactGapFamilyTwo, otherwise 300.
-- `sources/github/logs/run-51438228280.log:309-310` — Building 13 of 210 Lake projects; reusing 197 verified projects; group 1: problems/exact-query-all-gaps/lean/ExactGapFamilyTwo.
-- `sources/github/logs/run-51438228280.log:2639,2667-2669,2690` — Building ExactGapFamilyTwo.BasePackG5; 04:13:25Z Built ExactGapFamilyTwo.BasePackG5 (5096s); 04:13:25Z Building ExactGapFamilyTwo.BaseH4; 08:28:53Z ##[error]The operation was canceled.
-- `sources/github/jobs/51438228280.json` — Build proof projects (group 1) concluded cancelled, started 2026-12-24T02:38:52Z, completed 2026-12-24T08:28:57Z; groups 2-5 concluded success, i.e. 12 projects built directly.
-- `sources/github/jobs/51434650475.json` — Run 14 at 7b4591f: group 1 cancelled 2026-12-23T20:48:19Z -> 2026-12-24T02:38:26Z; groups 2-5 success.
+- GitHub Actions run 51438228280 log (https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/51438228280) — Building 13 of 210 Lake projects; reusing 197 verified projects; group 1: problems/exact-query-all-gaps/lean/ExactGapFamilyTwo.
+- GitHub Actions run 51438228280 log — Building ExactGapFamilyTwo.BasePackG5; 04:13:25Z Built ExactGapFamilyTwo.BasePackG5 (5096s); 04:13:25Z Building ExactGapFamilyTwo.BaseH4; 08:28:53Z ##[error]The operation was canceled.
+- GitHub Actions run 51438228280 jobs — Build proof projects (group 1) concluded cancelled, started 2026-12-24T02:38:52Z, completed 2026-12-24T08:28:57Z; groups 2-5 concluded success, i.e. 12 projects built directly.
+- GitHub Actions run 51434650475 jobs — Run 14 at 7b4591f: group 1 cancelled 2026-12-23T20:48:19Z -> 2026-12-24T02:38:26Z; groups 2-5 success.
 - `problems/exact-query-all-gaps/README.md:7,49-53` — Line 7: 'Theorems proved here, each checked by the Lean kernel'; line 49: 'Lean proves every numbered statement of the note'; line 53 table row labels Definition 1 as 'Conjecture 1 ... as one Lean proposition' linked to ExactQueryAllGaps.Statement.
 - `problems/exact-query-all-gaps/lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean:65-69` — Definition 1's target is `def Statement : Prop := forall n k l, ... IsLeast ...`; a proposition definition, not a proved theorem.
 - `problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean:56-59` — The family k=2, l=n-2 target is also `def Statement : Prop := forall n, 6 <= n -> IsLeast ...`; Theorem 14 is conditional and no theorem proves this Statement unconditionally.
@@ -34,7 +34,12 @@ Readers, citers and verifiers relying on the catalogue-wide Lean-checked claim c
 
 ## Reproduction
 
-cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq -r '.jobs[] | [.name,.conclusion,.started_at,.completed_at] | @tsv' sources/github/jobs/51438228280.json && grep -n 'Building 13 of 210\|BasePackG5\|Building ExactGapFamilyTwo.BaseH4\|operation was canceled' sources/github/logs/run-51438228280.log && cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '7p;49,53p' problems/exact-query-all-gaps/README.md && sed -n '56,59p' problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results && git checkout fa9259a13ae1a2f902e2bbe50e4909ff180f4154
+gh run view 51438228280 --repo continuable-intelligence/continuable-intelligence-mathematical-results --json jobs --jq '.jobs[] | [.name,.conclusion,.startedAt,.completedAt] | @tsv'
+gh run view 51438228280 --repo continuable-intelligence/continuable-intelligence-mathematical-results --log | grep -n 'Building 13 of 210\|BasePackG5\|Building ExactGapFamilyTwo.BaseH4\|operation was canceled'
+sed -n '7p;49,53p' problems/exact-query-all-gaps/README.md
+sed -n '56,59p' problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean
 
 ## Expected vs actual
 
@@ -55,4 +60,4 @@ Split the 12 large certificate modules (or at least BaseH4) into separate matrix
 
 ## Notes / uncertainty
 
-Merges ISSUE-005, ISSUE-005 and ISSUE-005: all three root-cause on the ExactGapFamilyTwo timeout and the resulting unsupported verification claim. Canonical CI split corrected: 13 selected, 12 built directly, 197 reused, 1 never built (not 13 built). Prior GH-03 `df -PM` is historical and fixed at 37cdde5; run 12 log line 1790 confirms the old error. Run 15 also queued 5.5 h behind run 14 because of the single concurrency group (see ISSUE-031). Statement wording overlaps ISSUE-026/ISSUE-027/ISSUE-028 but is kept here because it is tied to this project's missing build. No claim that the existing compiled modules are mathematically wrong.
+Combines the ExactGapFamilyTwo build-timeout and README-claim findings: the timeout and the resulting unsupported verification claim share one root cause. CI split: 13 selected, 12 built directly, 197 reused, 1 never built. An earlier `df -PM` diagnostic failure is historical and fixed at 37cdde5; run 12 log line 1790 confirms the old error. Run 15 also queued 5.5 h behind run 14 because of the single concurrency group. Statement-wording findings overlap other issues but are kept here because they are tied to this project's missing build. No claim that the existing compiled modules are mathematically wrong.

@@ -23,16 +23,16 @@ Readers, citers and verifiers relying on the public publication log or site rele
 ## Evidence
 
 - `README.md:9-14` — Rows: 27 November 2026 | 45 | 45; 4 December 2026 | 50 | 95; 11 December 2026 | 89 | 184; 23 December 2026 | 18 | 202. No 21 December row.
-- `sources/site/about.html:43-46 and sources/site/assets/results.js releases` — Only four release rows: 2026-11-27 (45), 2026-12-04 (50), 2026-12-11 (89), 2026-12-23 (18); no 2026-12-21 entry.
+- `https://sotaresearch.org/about.html` (release list) and `https://sotaresearch.org/assets/results.js` (`.releases`) — Only four release rows: 2026-11-27 (45), 2026-12-04 (50), 2026-12-11 (89), 2026-12-23 (18); no 2026-12-21 entry.
 - `git show --format='%H %ad %s' --date=iso-strict -s b520eda e18ec6c` — b520eda 2026-12-21T13:56:17-08:00 'Publish 21 December 2026: 13 new result(s), 197 in the collection'; e18ec6c 2026-12-21T19:32:39-08:00 'Withdraw the publication of 21 December 2026: 13 results, 184 in the collection'.
 - `git show --name-status b520eda e18ec6c` — b520eda adds and e18ec6c deletes exactly the same 13 problem directories listed in affected.
-- `git show --name-status 00d8007 fa9259a; data/records.json publication_history` — 00d8007 adds 10 directories (9 new plus tridisc-tetrablock-least-size-three); fa9259a adds 8 directories (5 same-path restorations and g1-stability-and-zames-falb, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters). Of the 18 records dated 2026-12-23, 10 were first added in 00d8007, 5 in b520eda and 3 in fa9259a.
+- `git show --name-status 00d8007 fa9259a` — 00d8007 adds 10 directories (9 new plus tridisc-tetrablock-least-size-three); fa9259a adds 8 directories (5 same-path restorations and g1-stability-and-zames-falb, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters). Of the 18 records dated 2026-12-23, 10 were first added in 00d8007, 5 in b520eda and 3 in fa9259a.
 - `live probe of withdrawn slugs` — The 5 reused slugs return HTTP 200 with consolidated content; the 8 non-reused withdrawn slugs return HTTP 404.
-- `README.md:14 / sources/site/about.html:46` — 23 December row says '18' new results and '+18'; 45+50+89+18=202 is arithmetically correct, so the defect is composition and omission of the withdrawal.
+- `README.md:14` and `https://sotaresearch.org/about.html` — 23 December row says '18' new results and '+18'; 45+50+89+18=202 is arithmetically correct, so the defect is composition and omission of the withdrawal.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && git show --name-status b520eda e18ec6c 00d8007 fa9259a; sed -n '9,14p' README.md; grep -n '27 November\|4 December\|11 December\|23 December\|21 December' sources/site/about.html; jq '.releases' sources/site/assets/results.js; curl -s -o /dev/null -w '%{http_code}\n' https://sotaresearch.org/research/<slug>/ for each withdrawn id.
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git && cd continuable-intelligence-mathematical-results && git show --name-status b520eda e18ec6c 00d8007 fa9259a && sed -n '9,14p' README.md && curl -sS https://sotaresearch.org/about.html | grep -n '27 November\|4 December\|11 December\|23 December\|21 December' && curl -sS https://sotaresearch.org/assets/results.js | jq '.releases' && for id in <withdrawn-ids>; do curl -s -o /dev/null -w "$id %{http_code}\n" "https://sotaresearch.org/research/$id/"; done
 
 ## Expected vs actual
 
@@ -54,4 +54,4 @@ Add a retained 21 December 2026 row marked withdrawn (13 published, 197 total; w
 
 ## Notes / uncertainty
 
-Combines related audit findings. Fresh git re-derivation confirms 13 withdrawn directories, 5 restorations, 3 consolidations covering 7, and 1 restructured record. The arithmetic 184+18=202 is correct; the defect is composition and omission of the withdrawal. The red-team noted that site-log removal is not proven by a pre-withdrawal capture; the README row removal is proven and the current site has no row. No intent is alleged.
+Fresh git re-derivation confirms 13 withdrawn directories, 5 restorations, 3 consolidations covering 7, and 1 restructured record. The arithmetic 184+18=202 is correct; the defect is composition and omission of the withdrawal. Site-log history is not proven from a pre-withdrawal capture, but the README row removal is proven by history and the current site has no row. No intent is alleged.

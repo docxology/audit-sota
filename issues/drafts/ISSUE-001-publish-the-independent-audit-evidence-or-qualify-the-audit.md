@@ -22,10 +22,10 @@ Readers, citers and reviewers treat the 'independent audit' statement as externa
 
 ## Evidence
 
-- `red-team/live/guide_claims_canonical.json` — total 202; independent_audit_claim 195; detailed_footnote 45; generic_only 150; absent 7 with absent_ids [borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge].
+- Corpus scan of all 202 `problems/*/GUIDE.pdf` (reproduction below) — total 202; independent audit claim 195; detailed SHA-256/axiom footnote 45; generic-only 150; absent 7: borcea-one-variance-degree-four, bordered-horn-copositive-six-parrilo, casas-alvero-support-f1, harmonic-interval-value-two-count, harmonic-valence-quadratic-pencils, pair-mortality-rational-parameters, ppt-squared-four-cptp-bridge.
 - `problems/affine-recovery-gap/GUIDE.pdf p.1 (pdftotext -raw)` — Contains 'complete proof checked by the Lean proof assistant and by an independent audit' plus a footnote beginning 'Independent audit: for each package, the delivered Lean project was extracted from the archive and built with its pin...' with SHA-256/axiom details.
 - `problems/tetrablock-parrott-four-by-four/GUIDE.pdf and problems/lieb-thirring-sum-three/GUIDE.pdf p.1 (pdftotext -raw)` — Both contain 'a complete proof checked by the Lean proof assistant and by an independent audit'; neither has SHA-256 detail (canonical scan classifies both generic-only).
-- `git -C /Volumes/GitVault/Local/tmp/sota-live ls-tree -r --name-only HEAD outside problems/` — Only .github/workflows/lean.yml, .gitignore, README.md; no audit report, auditor, manifest or axiom output.
+- `git ls-tree -r --name-only fa9259a | grep -v '^problems/'` in a clone of the repository — Only .github/workflows/lean.yml, .gitignore, README.md; no audit report, auditor, manifest or axiom output.
 - `.github/workflows/lean.yml` — Workflow runs Lean build groups; no independent-audit, per-file SHA-256 manifest or axiom-output step (grep for audit/SHA-256/axiom finds only unrelated comments such as 'independent of the checkout path').
 
 ## Reproduction
@@ -51,4 +51,4 @@ Decide what 'independent audit' denotes. If an audit exists, publish the procedu
 
 ## Notes / uncertainty
 
-Repo issue, reproducible from the target clone and served guides. Canonical counts 195/45/150/7 supersede stale candidate figures 194/149/8; the candidate also incorrectly listed lieb-thirring-sum-three among the absent guides (it contains the sentence under pdftotext -raw/rendered reading). Strict default pdftotext spacing can miss the phrase in golomb-ruler-distribution; use -raw/robust matching. Do not allege fabrication; the alternative is an unpublished internal audit. SE-02 is duplicated by OS-19.
+Repo issue, reproducible from the target clone and served guides. The counts 195/45/150/7 supersede earlier pilot counts 194/149/8; note that lieb-thirring-sum-three is not absent (it contains the sentence under pdftotext -raw/rendered reading). Strict default pdftotext spacing can miss the phrase in golomb-ruler-distribution; use -raw/robust matching. Do not allege fabrication; the alternative is an unpublished internal audit.

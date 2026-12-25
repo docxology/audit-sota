@@ -23,10 +23,10 @@ The headline autonomy claim is the project's main trust proposition for readers,
 ## Evidence
 
 - `README.md:16 (fa9259a)` — Exact sentence: 'Continuable Intelligence autonomously produces mathematical proofs.'
-- `sources/site/about.html:35-36` — 'Our goal is fully autonomous mathematical research.' and 'We are building Continuable Intelligence to pose its own questions, formulate conjectures and pursue new lines of inquiry...'
-- `sources/site/index.html:13` — og:title content is 'Autonomous mathematical research'.
+- `https://sotaresearch.org/about.html` (lines 35-36) — 'Our goal is fully autonomous mathematical research.' and 'We are building Continuable Intelligence to pose its own questions, formulate conjectures and pursue new lines of inquiry...'
+- `https://sotaresearch.org/` metadata (og:title) — 'Autonomous mathematical research'.
 - `git show dc2042a:README.md; git diff dc2042a 99d5fe0 -- README.md` — dc2042a: 'We assembled and reviewed 45 mathematical results in a single 24-hour research session with Continuable Intelligence...'; 99d5fe0 (2026-12-04) replaces that paragraph with the publication log and 'Every result in this collection was obtained autonomously by Continuable Intelligence...'.
-- `git ls-tree at fa9259a and sources/site/sitemap.xml` — Outside problems/ only README.md, .gitignore, .github/workflows/lean.yml; sitemap has 5 static pages + 202 research pages; no methodology/model/oversight/failure/evaluation page.
+- `git ls-tree -r --name-only fa9259a` and `https://sotaresearch.org/sitemap.xml` — Outside problems/ only README.md, .gitignore, .github/workflows/lean.yml; sitemap has 5 static pages + 202 research pages; no methodology/model/oversight/failure/evaluation page.
 
 ## Reproduction
 
@@ -51,4 +51,4 @@ Publish a Methodology/About section or linked page covering the pipeline, models
 
 ## Notes / uncertainty
 
-Repo+site issue. Framed strictly as a missing-disclosure/transparency defect, not an intent claim or assertion about the internal pipeline. Candidate listed medium; red-team SE-03/OS-18 canonical severity is high because autonomy is the project's headline trust claim, so rated major here. Duplicate OS-18. Broader identity/governance findings MS-CS2-08/RM-09/SAT1-03 also touch this disclosure gap.
+Repo+site issue. Framed strictly as a missing-disclosure/transparency defect, not an intent claim or assertion about the internal pipeline. Rated major because the autonomy claim is the project's headline trust claim.

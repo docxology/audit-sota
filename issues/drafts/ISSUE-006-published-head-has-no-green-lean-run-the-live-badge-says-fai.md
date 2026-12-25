@@ -22,17 +22,20 @@ The public site and README overstate current verification state: readers may tre
 
 ## Evidence
 
-- `red-team/live/badge.svg:2` — <title>Lean checked - failing</title>.
+- Live workflow badge (https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/workflows/lean.yml/badge.svg?branch=main) — <title>Lean checked - failing</title>.
 - `README.md:3` — Badge image and link target the lean.yml workflow on branch main; README.md:460 itself says the workflow builds new and changed projects and reuses a successful check when inputs match.
-- `sources/site/about.html:56` — About page says: 'Our GitHub workflow builds every project.'
-- `sources/github/workflow_runs.json` — Latest run 51438228280 at fa9259a concluded cancelled; latest conclusion-success run 50964215943 at e18ec6c (2026-12-22T03:34:03Z -> 03:34:16Z) was plan-only; last substantive build success 50927171072 at e7d8a14.
-- `sources/github/jobs/51438228280.json; sources/github/jobs/50964215943.json` — Pinned run groups 2-5 success, group 1 cancelled (12 built, 1 cancelled); e18ec6c run's only build job 'Build proof projects (group ${{ matrix.group }})' was skipped.
-- `sources/github/logs/run-50964215943.log:126,197` — last verified commit on main: e7d8a147...; scope: 13 project(s) changed since e7d8a147...; count=0, no build matrix.
-- `sources/github/logs/run-50927171072.log` — The last substantive green run built changed projects at e7d8a14 (197-result tree), before the 18 newest 23 December records existed.
+- `https://sotaresearch.org/about.html` (line 56) — About page says: 'Our GitHub workflow builds every project.'
+- GitHub Actions run history for `lean.yml` (https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/workflows/lean.yml) — Latest run 51438228280 at fa9259a concluded cancelled; latest conclusion-success run 50964215943 at e18ec6c (2026-12-22T03:34:03Z -> 03:34:16Z) was plan-only; last substantive build success 50927171072 at e7d8a14.
+- GitHub Actions runs 51438228280 and 50964215943 (https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/51438228280 and /50964215943) — Pinned run groups 2-5 success, group 1 cancelled (12 built, 1 cancelled); e18ec6c run's only build job 'Build proof projects (group ${{ matrix.group }})' was skipped.
+- GitHub Actions run 50964215943 log — last verified commit on main: e7d8a147...; scope: 13 project(s) changed since e7d8a147...; count=0, no build matrix.
+- GitHub Actions run 50927171072 log — The last substantive green run built changed projects at e7d8a14 (197-result tree), before the 18 newest 23 December records existed.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Username/docxology/Private/audit-sota && grep title red-team/live/badge.svg && jq -r '.workflow_runs[] | [.id,.head_sha[0:7],.conclusion,.created_at] | @tsv' sources/github/workflow_runs.json | head -6 && jq -r '.jobs[] | [.name,.conclusion] | @tsv' sources/github/jobs/50964215943.json && curl -sS https://sotaresearch.org/about.html | grep -n 'builds every project'
+curl -sS https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/actions/workflows/lean.yml/badge.svg?branch=main | grep title
+gh run list --repo continuable-intelligence/continuable-intelligence-mathematical-results --workflow lean.yml --limit 10 --json databaseId,headSha,conclusion,createdAt
+gh run view 50964215943 --repo continuable-intelligence/continuable-intelligence-mathematical-results --json jobs --jq '.jobs[] | [.name,.conclusion] | @tsv'
+curl -sS https://sotaresearch.org/about.html | grep -n 'builds every project'
 
 ## Expected vs actual
 
@@ -43,7 +46,7 @@ cd /Volumes/GitVault/Username/docxology/Private/audit-sota && grep title red-tea
 
 ## Proposed fix
 
-Fix the ExactGapFamilyTwo timeout (ISSUE-005) and obtain a successful run at HEAD or publish a tag with its own green run. Until then remove or qualify the badge and link to current run status without implying pass; do not treat zero-build plan-only runs as coverage of the published tree. Change About copy to 'builds new and changed projects and reuses verified identical inputs', matching README.md:460.
+Fix the ExactGapFamilyTwo timeout (see the separate ExactGapFamilyTwo build-timeout issue) and obtain a successful run at HEAD or publish a tag with its own green run. Until then remove or qualify the badge and link to current run status without implying pass; do not treat zero-build plan-only runs as coverage of the published tree. Change About copy to 'builds new and changed projects and reuses verified identical inputs', matching README.md:460.
 
 ## Acceptance criteria
 
@@ -53,4 +56,4 @@ Fix the ExactGapFamilyTwo timeout (ISSUE-005) and obtain a successful run at HEA
 
 ## Notes / uncertainty
 
-Merges ISSUE-006 and ISSUE-006 on the public-status / public-wording root cause. Correction from red-team RT-SITE-OSINT-04: the e18ec6c conclusion-success run verified nothing (plan-only, 0 projects built); the last substantive green build was e7d8a14 at 197 results, and neither attests the 18 newest records. Also corrects any 13-built reading: 13 selected, 12 built directly. Overlaps ISSUE-005 and ISSUE-007.
+The public-status and public-wording problems share one root cause: a plan-only conclusion-success run at e18ec6c verified nothing (0 projects built), the last substantive green build was e7d8a14 at 197 results, and neither attests the 18 newest records. Counts are 13 selected and 12 built directly. Related to the ExactGapFamilyTwo build-timeout and release-log gating issues.
