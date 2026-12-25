@@ -1,0 +1,58 @@
+name: Lean 4 CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  release-gate:
+    name: Green release gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install pinned Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned static-analysis tools
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check -r requirements-lint.txt
+          .venv/bin/python scripts/bootstrap_lint_tools.py
+
+      - name: Install elan (Lean version manager)
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://raw.githubusercontent.com/leanprover/elan/v4.2.3/elan-init.sh \
+            --output "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lean dependencies
+        uses: actions/cache@v4
+        with:
+          path: .lake/packages
+          key: ${{ runner.os }}-lean-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
+
+      - name: Fetch prebuilt Mathlib artifacts
+        run: |
+          set -uo pipefail
+          if ! lake exe cache get; then
+            echo "::warning::Mathlib artifact cache unavailable; falling back to a full source build"
+          fi
+
+      - name: Run the complete green release gate
+        run: .venv/bin/python scripts/reproduce.py --require-clean

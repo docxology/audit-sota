@@ -26,6 +26,36 @@ Top-level findings in `findings.json`: **250** · checked: **310** · missing: *
 | `rt-sat-info.json` | 63 | 63 | 45 | 14 | 0 | 4 | 0 | 0 | 12 |
 | `rt-site-osint.json` | 38 | 38 | 25 | 7 | 0 | 0 | 0 | 6 | 7 |
 
+## Wave-2 candidates (schema v2)
+
+Expanded scope v2 (2026-12-25): **16 candidates** in `red-team/candidates/rnt-light.json` (8, RNT-LIGHT) and `red-team/candidates/wave2-math-results.json` (8, math-results); collector `scripts/collect_candidates_v2.py` emitted `issues/candidates-wave2.json` (16) and `issues/candidates-all-v2.json` (88 = 72 v1 + 16 wave2) with **0 validation errors**.
+
+| dimension | tally |
+|---|---:|
+| wave-2 candidates | 16 |
+| severity | medium 7, minor 9 (critical 0, major 0) |
+| target repository | math-results 8, RNT-LIGHT 8 |
+| relationship to existing issues | new 10, expands 6, duplicate 0 |
+
+| candidate | severity | target | relationship | title |
+|---|---|---|---|---|
+| W2-MATH-01 | medium | math-results | expands ISSUE-013 | Add missing `lake exe cache get` to About-page quickstart |
+| W2-MATH-02 | minor | math-results | new | Fix casas-alvero summary `abc\ne0` -> `a,b,c\ne0` |
+| W2-MATH-03 | minor | math-results | new | Fix `tree-path-covers` 'subsequent cubic bounds' chronology wording |
+| W2-MATH-04 | minor | math-results | new | Add companion/supersession cross-links for replaced/enhanced records |
+| W2-MATH-05 | medium | math-results | new | Disclose embedded/shared Lean projects and repeated headline declarations |
+| W2-MATH-06 | medium | math-results | expands ISSUE-030 | Require non-vacuous per-project receipt before ancestor success becomes reuse base |
+| W2-MATH-07 | minor | math-results | new | State on site/citations that research notes are not peer reviewed |
+| W2-MATH-08 | minor | math-results | new | Harden publication.js TeX error handling and external link schemes |
+| W2-RNT-01 | medium | RNT-LIGHT | new | Per-claim `lake build check_all` validation command skips RNTTest/Axioms evidence |
+| W2-RNT-02 | minor | RNT-LIGHT | new | README CI badge points to old `alvovich` owner alias |
+| W2-RNT-03 | minor | RNT-LIGHT | new | Provenance manifest generated_at predates later hash rebinding |
+| W2-RNT-04 | medium | RNT-LIGHT | new | Pin actions, elan installer checksum and hashed Python lint deps |
+| W2-RNT-05 | medium | RNT-LIGHT | expands ISSUE-014 | Enable branch protection and required CI check on main |
+| W2-RNT-06 | minor | RNT-LIGHT | expands ISSUE-017 | Add release tag, GitHub Release and CITATION.cff |
+| W2-RNT-07 | medium | RNT-LIGHT | expands ISSUE-021 | Restrict/approve pull_request workflows executing untrusted code |
+| W2-RNT-08 | minor | RNT-LIGHT | expands ISSUE-018 | Add SECURITY.md, issue templates and contribution guidance |
+
 ## Errors found in prior findings (aggregated)
 
 | error ID | finding IDs | error | correction | impact |

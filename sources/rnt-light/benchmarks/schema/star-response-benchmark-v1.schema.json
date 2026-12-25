@@ -1,0 +1,961 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rnt-light:star-response-benchmark:v1",
+  "title": "RNT-LIGHT exchangeable star response benchmark v1",
+  "type": "object",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "binary64Bits": {
+      "type": "string",
+      "pattern": "^(?!(?:7ff|fff))[0-9a-f]{16}$"
+    },
+    "fraction": {
+      "type": "object",
+      "required": ["numerator", "denominator"],
+      "properties": {
+        "numerator": {"type": "string", "pattern": "^-?[0-9]+$"},
+        "denominator": {"type": "string", "pattern": "^[1-9][0-9]*$"}
+      },
+      "additionalProperties": false
+    },
+    "occupation": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"type": "integer", "minimum": 0}
+    },
+    "counterMap": {
+      "type": "object",
+      "properties": {
+        "closed_form_terms": {"type": "integer", "minimum": 0},
+        "coordinate_reads": {"type": "integer", "minimum": 0},
+        "coordinate_writes": {"type": "integer", "minimum": 0},
+        "output_materializations": {"type": "integer", "minimum": 0},
+        "predecessor_terms": {"type": "integer", "minimum": 0},
+        "real_add": {"type": "integer", "minimum": 0},
+        "real_div": {"type": "integer", "minimum": 0},
+        "real_mul": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "memory": {
+      "type": "object",
+      "required": [
+        "working_state_bytes",
+        "returned_output_bytes",
+        "working_state_aliases_output",
+        "logical_peak_coefficient_bytes",
+        "process_peak_rss_bytes",
+        "rss_measurement_method",
+        "scope"
+      ],
+      "properties": {
+        "working_state_bytes": {"type": "integer", "minimum": 0},
+        "returned_output_bytes": {"type": "integer", "minimum": 0},
+        "working_state_aliases_output": {"type": "boolean"},
+        "logical_peak_coefficient_bytes": {"type": "integer", "minimum": 0},
+        "process_peak_rss_bytes": {"type": "integer", "minimum": 0},
+        "rss_measurement_method": {"type": "string"},
+        "scope": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "algorithmReport": {
+      "type": "object",
+      "required": [
+        "n",
+        "algorithm",
+        "coordinate_count",
+        "internal_coordinate_count",
+        "radial_class_count",
+        "memory",
+        "internal_scaled_residual_binary64_bits",
+        "reverse_permutation_difference_binary64_bits",
+        "cycle_permutation_difference_binary64_bits",
+        "dense_orbit_spread_binary64_bits",
+        "dense_vector_fnv1a64",
+        "permutation_orientation_canary",
+        "operation_counters",
+        "output_binary64_bits",
+        "output_sha256",
+        "independent_recurrence_scaled_residual_binary64_bits",
+        "exact_fraction_absolute_inf_binary64_bits",
+        "exact_fraction_relative_inf_binary64_bits"
+      ],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "algorithm": {"type": "string"},
+        "coordinate_count": {"type": "integer", "minimum": 1},
+        "internal_coordinate_count": {"type": "integer", "minimum": 1},
+        "radial_class_count": {"type": "integer", "minimum": 1},
+        "memory": {"$ref": "#/$defs/memory"},
+        "internal_scaled_residual_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "reverse_permutation_difference_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "cycle_permutation_difference_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "dense_orbit_spread_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "dense_vector_fnv1a64": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "permutation_orientation_canary": {"const": true},
+        "operation_counters": {"$ref": "#/$defs/counterMap"},
+        "output_binary64_bits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/binary64Bits"}
+        },
+        "output_sha256": {"$ref": "#/$defs/sha256"},
+        "independent_recurrence_scaled_residual_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "exact_fraction_absolute_inf_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "exact_fraction_relative_inf_binary64_bits": {"$ref": "#/$defs/binary64Bits"}
+      },
+      "additionalProperties": false
+    },
+    "agreement": {
+      "type": "object",
+      "required": [
+        "absolute_inf_binary64_bits",
+        "relative_to_exact_inf_binary64_bits"
+      ],
+      "properties": {
+        "absolute_inf_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "relative_to_exact_inf_binary64_bits": {"$ref": "#/$defs/binary64Bits"}
+      },
+      "additionalProperties": false
+    },
+    "pairwiseAgreement": {
+      "type": "object",
+      "required": [
+        "dense_vs_occupation",
+        "dense_vs_rank",
+        "dense_vs_closed",
+        "occupation_vs_rank",
+        "occupation_vs_closed",
+        "rank_vs_closed"
+      ],
+      "properties": {
+        "dense_vs_occupation": {"$ref": "#/$defs/agreement"},
+        "dense_vs_rank": {"$ref": "#/$defs/agreement"},
+        "dense_vs_closed": {"$ref": "#/$defs/agreement"},
+        "occupation_vs_rank": {"$ref": "#/$defs/agreement"},
+        "occupation_vs_closed": {"$ref": "#/$defs/agreement"},
+        "rank_vs_closed": {"$ref": "#/$defs/agreement"}
+      },
+      "additionalProperties": false
+    },
+    "namedChannels": {
+      "type": "object",
+      "properties": {
+        "x_first": {"$ref": "#/$defs/binary64Bits"},
+        "y_first": {"$ref": "#/$defs/binary64Bits"},
+        "same_leaf_mixed": {"$ref": "#/$defs/binary64Bits"},
+        "different_leaf_xy": {"$ref": "#/$defs/binary64Bits"}
+      },
+      "additionalProperties": false
+    },
+    "correctnessRun": {
+      "type": "object",
+      "required": [
+        "n",
+        "dense_coordinate_count",
+        "occupation_coordinate_count",
+        "radial_class_count",
+        "occupation_order",
+        "occupation_order_sha256",
+        "algorithms",
+        "pairwise_agreement",
+        "named_channel_absolute_values_binary64_bits",
+        "minimum_named_channel_absolute_value_binary64_bits",
+        "all_correctness_checks_passed"
+      ],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "dense_coordinate_count": {"type": "integer", "minimum": 1},
+        "occupation_coordinate_count": {"type": "integer", "minimum": 1},
+        "radial_class_count": {"type": "integer", "minimum": 1},
+        "occupation_order": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/occupation"}
+        },
+        "occupation_order_sha256": {"$ref": "#/$defs/sha256"},
+        "algorithms": {
+          "type": "object",
+          "required": ["dense", "occupation", "rank", "closed"],
+          "properties": {
+            "dense": {
+              "allOf": [
+                {"$ref": "#/$defs/algorithmReport"},
+                {"properties": {"algorithm": {"const": "dense"}}}
+              ]
+            },
+            "occupation": {
+              "allOf": [
+                {"$ref": "#/$defs/algorithmReport"},
+                {"properties": {"algorithm": {"const": "occupation"}}}
+              ]
+            },
+            "rank": {
+              "allOf": [
+                {"$ref": "#/$defs/algorithmReport"},
+                {"properties": {"algorithm": {"const": "rank"}}}
+              ]
+            },
+            "closed": {
+              "allOf": [
+                {"$ref": "#/$defs/algorithmReport"},
+                {"properties": {"algorithm": {"const": "closed"}}}
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "pairwise_agreement": {"$ref": "#/$defs/pairwiseAgreement"},
+        "named_channel_absolute_values_binary64_bits": {"$ref": "#/$defs/namedChannels"},
+        "minimum_named_channel_absolute_value_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "all_correctness_checks_passed": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "fractionPerN": {
+      "type": "object",
+      "required": [
+        "n",
+        "dense_coordinate_count",
+        "occupation_coordinate_count",
+        "radial_class_count",
+        "exact_vector_sha256",
+        "physical_equation_residual"
+      ],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "dense_coordinate_count": {"type": "integer", "minimum": 1},
+        "occupation_coordinate_count": {"type": "integer", "minimum": 1},
+        "radial_class_count": {"type": "integer", "minimum": 1},
+        "exact_vector_sha256": {"$ref": "#/$defs/sha256"},
+        "physical_equation_residual": {"$ref": "#/$defs/fraction"}
+      },
+      "additionalProperties": false
+    },
+    "leanOracleEntry": {
+      "type": "object",
+      "required": ["active", "mixed", "value"],
+      "properties": {
+        "active": {"type": "integer", "minimum": 0},
+        "mixed": {"type": "integer", "minimum": 0},
+        "value": {"$ref": "#/$defs/fraction"}
+      },
+      "additionalProperties": false
+    },
+    "fractionOracle": {
+      "type": "object",
+      "required": ["range", "paths", "per_n", "lean_n3_table", "all_exact_checks_passed"],
+      "properties": {
+        "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "string"}
+        },
+        "per_n": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/fractionPerN"}
+        },
+        "lean_n3_table": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {"$ref": "#/$defs/leanOracleEntry"}
+        },
+        "all_exact_checks_passed": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "negativeControls": {
+      "type": "object",
+      "required": [
+        "zero_leaf_base",
+        "missing_two_r",
+        "common_coefficient_not_orbit_total",
+        "quadratic_inverse_term_required",
+        "global_cube_is_nonzero",
+        "permutation_orientation",
+        "asymmetric_input_rejected",
+        "orbit_multiplicity"
+      ],
+      "properties": {
+        "zero_leaf_base": {
+          "type": "object",
+          "required": ["observed", "expected", "passed"],
+          "properties": {
+            "observed": {"$ref": "#/$defs/fraction"},
+            "expected": {"$ref": "#/$defs/fraction"},
+            "passed": {"const": true}
+          },
+          "additionalProperties": false
+        },
+        "missing_two_r": {
+          "type": "object",
+          "required": ["mutant_value", "correct_value", "correct_equation_residual_magnitude", "passed"],
+          "properties": {
+            "mutant_value": {"$ref": "#/$defs/fraction"},
+            "correct_value": {"$ref": "#/$defs/fraction"},
+            "correct_equation_residual_magnitude": {"$ref": "#/$defs/fraction"},
+            "passed": {"const": true}
+          },
+          "additionalProperties": false
+        },
+        "common_coefficient_not_orbit_total": {
+          "type": "object",
+          "required": ["common_coefficient", "wrong_orbit_total", "passed"],
+          "properties": {
+            "common_coefficient": {"$ref": "#/$defs/fraction"},
+            "wrong_orbit_total": {"$ref": "#/$defs/fraction"},
+            "passed": {"const": true}
+          },
+          "additionalProperties": false
+        },
+        "quadratic_inverse_term_required": {
+          "type": "object",
+          "required": ["linear_truncation_residual_magnitude", "passed"],
+          "properties": {
+            "linear_truncation_residual_magnitude": {"$ref": "#/$defs/fraction"},
+            "passed": {"const": true}
+          },
+          "additionalProperties": false
+        },
+        "global_cube_is_nonzero": {
+          "type": "object",
+          "required": ["z2_cube_word_31", "passed"],
+          "properties": {
+            "z2_cube_word_31": {"$ref": "#/$defs/fraction"},
+            "passed": {"const": true}
+          },
+          "additionalProperties": false
+        },
+        "permutation_orientation": {
+          "type": "object",
+          "required": ["cycle_image_local_x0_word", "inverse_cycle_image_local_x0_word", "passed"],
+          "properties": {
+            "cycle_image_local_x0_word": {"type": "integer", "minimum": 0},
+            "inverse_cycle_image_local_x0_word": {"type": "integer", "minimum": 0},
+            "passed": {"const": true}
+          },
+          "additionalProperties": false
+        },
+        "asymmetric_input_rejected": {
+          "type": "object",
+          "required": [
+            "weighted_x0_first_response",
+            "weighted_x1_first_response",
+            "physical_equation_residual",
+            "guard_rejected",
+            "classification",
+            "passed"
+          ],
+          "properties": {
+            "weighted_x0_first_response": {"$ref": "#/$defs/fraction"},
+            "weighted_x1_first_response": {"$ref": "#/$defs/fraction"},
+            "physical_equation_residual": {"$ref": "#/$defs/fraction"},
+            "guard_rejected": {"const": true},
+            "classification": {"const": "non_exchangeable_input"},
+            "passed": {"const": true}
+          },
+          "additionalProperties": false
+        },
+        "orbit_multiplicity": {
+          "type": "object",
+          "required": ["orbit_x_squared_coefficient", "missing_multiplicity_mutant", "passed"],
+          "properties": {
+            "orbit_x_squared_coefficient": {"$ref": "#/$defs/fraction"},
+            "missing_multiplicity_mutant": {"$ref": "#/$defs/fraction"},
+            "passed": {"const": true}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "batchCounts": {
+      "type": "object",
+      "required": ["dense", "occupation", "rank", "closed"],
+      "properties": {
+        "dense": {"type": "integer", "minimum": 1},
+        "occupation": {"type": "integer", "minimum": 1},
+        "rank": {"type": "integer", "minimum": 1},
+        "closed": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "timingMetadata": {
+      "type": "object",
+      "required": [
+        "n",
+        "cycles",
+        "target_nanoseconds",
+        "warmup_batches_per_algorithm",
+        "cpp_compiler_macro",
+        "cplusplus",
+        "adaptive_batch_counts",
+        "sink_binary64_bits"
+      ],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "cycles": {"type": "integer", "minimum": 30},
+        "target_nanoseconds": {"type": "integer", "minimum": 200000000},
+        "warmup_batches_per_algorithm": {"type": "integer", "minimum": 5},
+        "cpp_compiler_macro": {"type": "string"},
+        "cplusplus": {"type": "integer", "minimum": 201703},
+        "adaptive_batch_counts": {"$ref": "#/$defs/batchCounts"},
+        "sink_binary64_bits": {"$ref": "#/$defs/binary64Bits"}
+      },
+      "additionalProperties": false
+    },
+    "timingSample": {
+      "type": "object",
+      "required": [
+        "n",
+        "cycle",
+        "position",
+        "algorithm",
+        "batch_count",
+        "elapsed_ns",
+        "nanoseconds_per_evaluation_binary64_bits",
+        "checksum_binary64_bits"
+      ],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "cycle": {"type": "integer", "minimum": 0},
+        "position": {"type": "integer", "minimum": 0},
+        "algorithm": {"type": "string", "enum": ["dense", "occupation", "rank", "closed"]},
+        "batch_count": {"type": "integer", "minimum": 1},
+        "elapsed_ns": {"type": "integer", "minimum": 1},
+        "nanoseconds_per_evaluation_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "checksum_binary64_bits": {"$ref": "#/$defs/binary64Bits"}
+      },
+      "additionalProperties": false
+    },
+    "ratioRecord": {
+      "type": "object",
+      "required": [
+        "estimator",
+        "point_estimate_binary64_bits",
+        "one_sided_lower_95_binary64_bits",
+        "bootstrap_resamples",
+        "bootstrap_seed"
+      ],
+      "properties": {
+        "estimator": {"const": "median of paired per-cycle ratios"},
+        "point_estimate_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "one_sided_lower_95_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+        "bootstrap_resamples": {"type": "integer", "minimum": 100000},
+        "bootstrap_seed": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "directionalRatios": {
+      "type": "object",
+      "required": [
+        "dense_over_occupation",
+        "dense_over_rank",
+        "dense_over_closed",
+        "dense_over_fastest_compressed",
+        "fastest_other_symmetry_aware_over_occupation"
+      ],
+      "properties": {
+        "dense_over_occupation": {"$ref": "#/$defs/ratioRecord"},
+        "dense_over_rank": {"$ref": "#/$defs/ratioRecord"},
+        "dense_over_closed": {"$ref": "#/$defs/ratioRecord"},
+        "dense_over_fastest_compressed": {"$ref": "#/$defs/ratioRecord"},
+        "fastest_other_symmetry_aware_over_occupation": {"$ref": "#/$defs/ratioRecord"}
+      },
+      "additionalProperties": false
+    },
+    "timingSummary": {
+      "type": "object",
+      "required": [
+        "n",
+        "median_nanoseconds_per_evaluation_binary64_bits",
+        "fastest_symmetry_aware_same_output_algorithm",
+        "directional_time_ratios",
+        "runtime_10000_claim_gate"
+      ],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "median_nanoseconds_per_evaluation_binary64_bits": {
+          "type": "object",
+          "required": ["dense", "occupation", "rank", "closed"],
+          "properties": {
+            "dense": {"$ref": "#/$defs/binary64Bits"},
+            "occupation": {"$ref": "#/$defs/binary64Bits"},
+            "rank": {"$ref": "#/$defs/binary64Bits"},
+            "closed": {"$ref": "#/$defs/binary64Bits"}
+          },
+          "additionalProperties": false
+        },
+        "fastest_symmetry_aware_same_output_algorithm": {
+          "type": "string",
+          "enum": ["occupation", "rank", "closed"]
+        },
+        "directional_time_ratios": {"$ref": "#/$defs/directionalRatios"},
+        "runtime_10000_claim_gate": {
+          "type": "object",
+          "required": [
+            "comparison",
+            "selected_comparator_algorithm",
+            "required_one_sided_lower_95",
+            "observed_one_sided_lower_95_binary64_bits",
+            "authorized"
+          ],
+          "properties": {
+            "comparison": {"const": "fastest_other_symmetry_aware_over_occupation"},
+            "selected_comparator_algorithm": {
+              "type": "string",
+              "enum": ["rank", "closed"]
+            },
+            "required_one_sided_lower_95": {"const": 10000},
+            "observed_one_sided_lower_95_binary64_bits": {"$ref": "#/$defs/binary64Bits"},
+            "authorized": {"type": "boolean"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "mode": {"const": "smoke"},
+        "scope": {
+          "properties": {
+            "correctness_n": {
+              "prefixItems": [
+                {"const": 0}, {"const": 1}, {"const": 2}, {"const": 3},
+                {"const": 4}, {"const": 5}, {"const": 6}
+              ],
+              "minItems": 7,
+              "maxItems": 7,
+              "items": false
+            },
+            "fraction_oracle_n": {
+              "prefixItems": [{"const": 0}, {"const": 3}],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": false
+            },
+            "timing_n": {"maxItems": 0},
+            "algorithms": {
+              "prefixItems": [
+                {"const": "dense"}, {"const": "occupation"},
+                {"const": "rank"}, {"const": "closed"}
+              ],
+              "minItems": 4,
+              "maxItems": 4,
+              "items": false
+            }
+          }
+        },
+        "correctness_runs": {
+          "prefixItems": [
+            {"properties": {"n": {"const": 0}}},
+            {"properties": {"n": {"const": 1}}},
+            {"properties": {"n": {"const": 2}}},
+            {"properties": {"n": {"const": 3}}},
+            {"properties": {"n": {"const": 4}}},
+            {"properties": {"n": {"const": 5}}},
+            {"properties": {"n": {"const": 6}}}
+          ],
+          "minItems": 7,
+          "maxItems": 7,
+          "items": false
+        },
+        "fraction_oracle": {
+          "properties": {
+            "range": {
+              "prefixItems": [{"const": 0}, {"const": 3}],
+              "items": false
+            }
+          }
+        },
+        "timing_protocol": {
+          "properties": {
+            "enabled": {"const": false},
+            "cycles": {"const": 0},
+            "warmup_batches_per_algorithm": {"const": 0},
+            "adaptive_batch_target_ns": {"const": 0},
+            "bootstrap_resamples": {"const": 0},
+            "metadata_by_n": {"maxItems": 0}
+          }
+        },
+        "raw_timing_samples": {"maxItems": 0},
+        "timing_summaries": {"maxItems": 0}
+      }
+    },
+    {
+      "properties": {
+        "mode": {"const": "full"},
+        "scope": {
+          "properties": {
+            "correctness_n": {
+              "prefixItems": [
+                {"const": 4}, {"const": 5}, {"const": 6}, {"const": 7},
+                {"const": 8}, {"const": 9}, {"const": 10}, {"const": 11}
+              ],
+              "minItems": 8,
+              "maxItems": 8,
+              "items": false
+            },
+            "fraction_oracle_n": {
+              "prefixItems": [{"const": 0}, {"const": 5}],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": false
+            },
+            "timing_n": {
+              "prefixItems": [
+                {"const": 4}, {"const": 5}, {"const": 6}, {"const": 7},
+                {"const": 8}, {"const": 9}, {"const": 10}, {"const": 11}
+              ],
+              "minItems": 8,
+              "maxItems": 8,
+              "items": false
+            },
+            "algorithms": {
+              "prefixItems": [
+                {"const": "dense"}, {"const": "occupation"},
+                {"const": "rank"}, {"const": "closed"}
+              ],
+              "minItems": 4,
+              "maxItems": 4,
+              "items": false
+            }
+          }
+        },
+        "correctness_runs": {
+          "prefixItems": [
+            {"properties": {"n": {"const": 4}}},
+            {"properties": {"n": {"const": 5}}},
+            {"properties": {"n": {"const": 6}}},
+            {"properties": {"n": {"const": 7}}},
+            {"properties": {"n": {"const": 8}}},
+            {"properties": {"n": {"const": 9}}},
+            {"properties": {"n": {"const": 10}}},
+            {"properties": {"n": {"const": 11}}}
+          ],
+          "minItems": 8,
+          "maxItems": 8,
+          "items": false
+        },
+        "fraction_oracle": {
+          "properties": {
+            "range": {
+              "prefixItems": [{"const": 0}, {"const": 5}],
+              "items": false
+            }
+          }
+        },
+        "timing_protocol": {
+          "properties": {
+            "enabled": {"const": true},
+            "cycles": {"type": "integer", "minimum": 30},
+            "warmup_batches_per_algorithm": {"type": "integer", "minimum": 5},
+            "adaptive_batch_target_ns": {"type": "integer", "minimum": 200000000},
+            "bootstrap_resamples": {"type": "integer", "minimum": 100000},
+            "metadata_by_n": {
+              "prefixItems": [
+                {"properties": {"n": {"const": 4}}},
+                {"properties": {"n": {"const": 5}}},
+                {"properties": {"n": {"const": 6}}},
+                {"properties": {"n": {"const": 7}}},
+                {"properties": {"n": {"const": 8}}},
+                {"properties": {"n": {"const": 9}}},
+                {"properties": {"n": {"const": 10}}},
+                {"properties": {"n": {"const": 11}}}
+              ],
+              "minItems": 8,
+              "maxItems": 8,
+              "items": false
+            }
+          }
+        },
+        "raw_timing_samples": {"minItems": 960},
+        "timing_summaries": {
+          "prefixItems": [
+            {"properties": {"n": {"const": 4}}},
+            {"properties": {"n": {"const": 5}}},
+            {"properties": {"n": {"const": 6}}},
+            {"properties": {"n": {"const": 7}}},
+            {"properties": {"n": {"const": 8}}},
+            {"properties": {"n": {"const": 9}}},
+            {"properties": {"n": {"const": 10}}},
+            {"properties": {"n": {"const": 11}}}
+          ],
+          "minItems": 8,
+          "maxItems": 8,
+          "items": false
+        },
+        "provenance": {
+          "properties": {"git_dirty_at_execution": {"const": false}}
+        }
+      }
+    }
+  ],
+  "required": [
+    "schema",
+    "schema_artifact",
+    "mode",
+    "semantics",
+    "scope",
+    "correctness_runs",
+    "fraction_oracle",
+    "negative_controls",
+    "timing_protocol",
+    "raw_timing_samples",
+    "timing_summaries",
+    "acceptance_gates",
+    "all_passed",
+    "provenance",
+    "canonical_payload_sha256_before_digest_field"
+  ],
+  "properties": {
+    "schema": {"const": "rnt-light.star-response-benchmark.v1"},
+    "schema_artifact": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"const": "benchmarks/schema/star-response-benchmark-v1.schema.json"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "mode": {"type": "string", "enum": ["smoke", "full"]},
+    "semantics": {
+      "type": "object",
+      "required": [
+        "observable",
+        "local_states",
+        "occupation_value",
+        "occupation_order",
+        "dense_word_index",
+        "same_output_contract",
+        "operation_counter_scope",
+        "coordinate_layers_at_n11",
+        "binary64_encoding",
+        "timing_is_observational",
+        "coordinate_reduction_is_not_a_runtime_theorem"
+      ],
+      "properties": {
+        "observable": {"type": "string"},
+        "local_states": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"type": "string"}
+        },
+        "occupation_value": {"type": "string"},
+        "occupation_order": {"type": "string"},
+        "dense_word_index": {"type": "string"},
+        "same_output_contract": {"type": "string"},
+        "operation_counter_scope": {"type": "string"},
+        "coordinate_layers_at_n11": {
+          "type": "object",
+          "required": ["dense_word_slots", "invariant_occupation_slots", "distinct_named_star_radial_values"],
+          "properties": {
+            "dense_word_slots": {"const": 4194304},
+            "invariant_occupation_slots": {"const": 364},
+            "distinct_named_star_radial_values": {"const": 78}
+          },
+          "additionalProperties": false
+        },
+        "binary64_encoding": {"type": "string"},
+        "timing_is_observational": {"const": true},
+        "coordinate_reduction_is_not_a_runtime_theorem": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "required": ["correctness_n", "fraction_oracle_n", "timing_n", "algorithms"],
+      "properties": {
+        "correctness_n": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0}},
+        "fraction_oracle_n": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+        "timing_n": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "algorithms": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "correctness_runs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/correctnessRun"}},
+    "fraction_oracle": {"$ref": "#/$defs/fractionOracle"},
+    "negative_controls": {"$ref": "#/$defs/negativeControls"},
+    "timing_protocol": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "cycles",
+        "warmup_batches_per_algorithm",
+        "adaptive_batch_target_ns",
+        "minimum_target_ns",
+        "interleaving",
+        "timed_scope",
+        "bootstrap",
+        "bootstrap_resamples",
+        "wall_time_threshold_in_ci",
+        "metadata_by_n"
+      ],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "cycles": {"type": "integer", "minimum": 0},
+        "warmup_batches_per_algorithm": {"type": "integer", "minimum": 0},
+        "adaptive_batch_target_ns": {"type": "integer", "minimum": 0},
+        "minimum_target_ns": {"type": "integer", "minimum": 0},
+        "interleaving": {"type": "string"},
+        "timed_scope": {"type": "string"},
+        "bootstrap": {"type": "string"},
+        "bootstrap_resamples": {"type": "integer", "minimum": 0},
+        "wall_time_threshold_in_ci": {"const": false},
+        "metadata_by_n": {"type": "array", "items": {"$ref": "#/$defs/timingMetadata"}}
+      },
+      "additionalProperties": false
+    },
+    "raw_timing_samples": {"type": "array", "items": {"$ref": "#/$defs/timingSample"}},
+    "timing_summaries": {"type": "array", "items": {"$ref": "#/$defs/timingSummary"}},
+    "acceptance_gates": {
+      "type": "object",
+      "required": [
+        "scaled_residual_at_most_1e_minus_12",
+        "pairwise_absolute_agreement_at_most_1e_minus_12",
+        "pairwise_relative_agreement_at_most_1e_minus_9",
+        "cpp_fraction_relative_agreement_at_most_1e_minus_9",
+        "named_channels_at_least_1e_minus_4",
+        "fraction_oracles_exact",
+        "negative_controls_discriminate",
+        "timing_protocol_integrity",
+        "wall_time_ratio_is_not_an_acceptance_gate"
+      ],
+      "properties": {
+        "scaled_residual_at_most_1e_minus_12": {"const": true},
+        "pairwise_absolute_agreement_at_most_1e_minus_12": {"const": true},
+        "pairwise_relative_agreement_at_most_1e_minus_9": {"const": true},
+        "cpp_fraction_relative_agreement_at_most_1e_minus_9": {"const": true},
+        "named_channels_at_least_1e_minus_4": {"const": true},
+        "fraction_oracles_exact": {"const": true},
+        "negative_controls_discriminate": {"const": true},
+        "timing_protocol_integrity": {"const": true},
+        "wall_time_ratio_is_not_an_acceptance_gate": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "all_passed": {"const": true},
+    "provenance": {
+      "type": "object",
+      "required": [
+        "replay_policy",
+        "git_commit_at_execution",
+        "git_tree_at_execution",
+        "git_dirty_at_execution",
+        "source_sha256",
+        "binary_sha256",
+        "cpp_compiler_path",
+        "cpp_compiler_version",
+        "cpp_target",
+        "compile_argv",
+        "python_executable",
+        "python_version",
+        "cpu_model",
+        "logical_cpu_count",
+        "os_name",
+        "os_release",
+        "machine_arch",
+        "timer_clock",
+        "host_perf_counter_resolution_ns",
+        "ieee754_binary64",
+        "generated_at_utc"
+      ],
+      "properties": {
+        "replay_policy": {
+          "type": "object",
+          "required": ["validated", "recorded_only"],
+          "properties": {
+            "validated": {"const": "git commit/tree and every versioned source SHA-256"},
+            "recorded_only": {
+              "const": "temporary binary hash, compiler and Python runtime, CPU/OS, timer, IEEE-754 environment, and execution timestamp; observations, not remote attestation"
+            }
+          },
+          "additionalProperties": false
+        },
+        "git_commit_at_execution": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "git_tree_at_execution": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "git_dirty_at_execution": {"type": "boolean"},
+        "source_sha256": {
+          "type": "object",
+          "required": [
+            "cpp_evaluators",
+            "python_runner",
+            "fraction_oracle",
+            "semantic_validator",
+            "json_schema",
+            "lean_star_matrix",
+            "lean_star_recurrence",
+            "lean_star_radial_bridge",
+            "lake_manifest",
+            "lean_toolchain"
+          ],
+          "properties": {
+            "cpp_evaluators": {"$ref": "#/$defs/sha256"},
+            "python_runner": {"$ref": "#/$defs/sha256"},
+            "fraction_oracle": {"$ref": "#/$defs/sha256"},
+            "semantic_validator": {"$ref": "#/$defs/sha256"},
+            "json_schema": {"$ref": "#/$defs/sha256"},
+            "lean_star_matrix": {"$ref": "#/$defs/sha256"},
+            "lean_star_recurrence": {"$ref": "#/$defs/sha256"},
+            "lean_star_radial_bridge": {"$ref": "#/$defs/sha256"},
+            "lake_manifest": {"$ref": "#/$defs/sha256"},
+            "lean_toolchain": {"$ref": "#/$defs/sha256"}
+          },
+          "additionalProperties": false
+        },
+        "binary_sha256": {"$ref": "#/$defs/sha256"},
+        "cpp_compiler_path": {"type": "string"},
+        "cpp_compiler_version": {"type": "string"},
+        "cpp_target": {"type": "string"},
+        "compile_argv": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "python_executable": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._+-]+$"
+        },
+        "python_version": {"type": "string"},
+        "cpu_model": {"type": "string"},
+        "logical_cpu_count": {"type": "integer", "minimum": 1},
+        "os_name": {"type": "string"},
+        "os_release": {"type": "string"},
+        "machine_arch": {"type": "string"},
+        "timer_clock": {"type": "string"},
+        "host_perf_counter_resolution_ns": {"type": "integer", "minimum": 1},
+        "ieee754_binary64": {
+          "type": "object",
+          "required": ["size_bytes", "radix", "mantissa_bits", "maximum_binary_exponent", "rounding_mode_fegetround"],
+          "properties": {
+            "size_bytes": {"const": 8},
+            "radix": {"const": 2},
+            "mantissa_bits": {"const": 53},
+            "maximum_binary_exponent": {"const": 1024},
+            "rounding_mode_fegetround": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": false
+        },
+        "generated_at_utc": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "canonical_payload_sha256_before_digest_field": {"$ref": "#/$defs/sha256"}
+  },
+  "additionalProperties": false
+}

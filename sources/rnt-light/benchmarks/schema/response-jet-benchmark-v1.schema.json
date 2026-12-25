@@ -1,0 +1,646 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rnt-light:response-jet-benchmark:v1",
+  "title": "RNT-LIGHT response-jet benchmark report v1",
+  "type": "object",
+  "$defs": {
+    "hexFloat": {
+      "type": "string",
+      "pattern": "^-?0x[0-9a-f]+\\.[0-9a-f]+p[+-][0-9]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "counterMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "coordinateScalarMap": {
+      "type": "object",
+      "required": [
+        "one",
+        "eps1",
+        "eps2",
+        "theta",
+        "eps1eps2",
+        "eps1theta",
+        "eps2theta"
+      ],
+      "properties": {
+        "one": {"$ref": "#/$defs/hexFloat"},
+        "eps1": {"$ref": "#/$defs/hexFloat"},
+        "eps2": {"$ref": "#/$defs/hexFloat"},
+        "theta": {"$ref": "#/$defs/hexFloat"},
+        "eps1eps2": {"$ref": "#/$defs/hexFloat"},
+        "eps1theta": {"$ref": "#/$defs/hexFloat"},
+        "eps2theta": {"$ref": "#/$defs/hexFloat"}
+      },
+      "additionalProperties": false
+    },
+    "coordinateHashMap": {
+      "type": "object",
+      "required": [
+        "one",
+        "eps1",
+        "eps2",
+        "theta",
+        "eps1eps2",
+        "eps1theta",
+        "eps2theta"
+      ],
+      "properties": {
+        "one": {"$ref": "#/$defs/sha256"},
+        "eps1": {"$ref": "#/$defs/sha256"},
+        "eps2": {"$ref": "#/$defs/sha256"},
+        "theta": {"$ref": "#/$defs/sha256"},
+        "eps1eps2": {"$ref": "#/$defs/sha256"},
+        "eps1theta": {"$ref": "#/$defs/sha256"},
+        "eps2theta": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "residualRecord": {
+      "type": "object",
+      "required": ["absolute_inf", "equation_scaled_inf"],
+      "properties": {
+        "absolute_inf": {"$ref": "#/$defs/hexFloat"},
+        "equation_scaled_inf": {"$ref": "#/$defs/hexFloat"}
+      },
+      "additionalProperties": false
+    },
+    "coordinateResidualMap": {
+      "type": "object",
+      "required": [
+        "one",
+        "eps1",
+        "eps2",
+        "theta",
+        "eps1eps2",
+        "eps1theta",
+        "eps2theta"
+      ],
+      "properties": {
+        "one": {"$ref": "#/$defs/residualRecord"},
+        "eps1": {"$ref": "#/$defs/residualRecord"},
+        "eps2": {"$ref": "#/$defs/residualRecord"},
+        "theta": {"$ref": "#/$defs/residualRecord"},
+        "eps1eps2": {"$ref": "#/$defs/residualRecord"},
+        "eps1theta": {"$ref": "#/$defs/residualRecord"},
+        "eps2theta": {"$ref": "#/$defs/residualRecord"}
+      },
+      "additionalProperties": false
+    },
+    "fdRecord": {
+      "type": "object",
+      "required": [
+        "relative_errors",
+        "halving_ratios",
+        "min_relative_error",
+        "longest_consecutive_second_order_run"
+      ],
+      "properties": {
+        "relative_errors": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {"$ref": "#/$defs/hexFloat"}
+        },
+        "halving_ratios": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {"$ref": "#/$defs/hexFloat"}
+        },
+        "min_relative_error": {"$ref": "#/$defs/hexFloat"},
+        "longest_consecutive_second_order_run": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "hexVector7": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {"$ref": "#/$defs/hexFloat"}
+    }
+  },
+  "required": [
+    "schema",
+    "schema_artifact",
+    "input",
+    "semantics",
+    "direct_algebra_thomas",
+    "tangent_baseline",
+    "finite_differences",
+    "finite_difference_operation_counters",
+    "finite_difference_counter_scope",
+    "richardson",
+    "richardson_residuals",
+    "richardson_operation_counters",
+    "richardson_counter_scope",
+    "stability_certificate",
+    "negative_controls",
+    "negative_control_ratios",
+    "acceptance_gates",
+    "all_passed",
+    "provenance",
+    "canonical_payload_sha256_before_digest_field"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rnt-light.response-jet-benchmark.v1"
+    },
+    "schema_artifact": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {
+          "const": "benchmarks/schema/response-jet-benchmark-v1.schema.json"
+        },
+        "sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "n",
+        "base_operator",
+        "rhs",
+        "rhs_vector_sha256",
+        "edge_perturbations",
+        "omega",
+        "finite_difference_h"
+      ],
+      "properties": {
+        "n": {"const": 64},
+        "base_operator": {
+          "const": "tridiagonal(lower=-1,diagonal=3,upper=-1)"
+        },
+        "rhs": {
+          "const": "b[i]=1+(i+1)/(n+1), i=0..n-1"
+        },
+        "rhs_vector_sha256": {"$ref": "#/$defs/sha256"},
+        "edge_perturbations": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "type": "object",
+              "required": ["coordinate", "zero_based_edge", "one_based_nodes"],
+              "properties": {
+                "coordinate": {"const": "eps1"},
+                "zero_based_edge": {"const": 31},
+                "one_based_nodes": {
+                  "type": "array",
+                  "prefixItems": [{"const": 32}, {"const": 33}],
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": false
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["coordinate", "zero_based_edge", "one_based_nodes"],
+              "properties": {
+                "coordinate": {"const": "eps2"},
+                "zero_based_edge": {"const": 32},
+                "one_based_nodes": {
+                  "type": "array",
+                  "prefixItems": [{"const": 33}, {"const": 34}],
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": false
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["coordinate", "zero_based_edge", "one_based_nodes"],
+              "properties": {
+                "coordinate": {"const": "theta"},
+                "zero_based_edge": {"const": 33},
+                "one_based_nodes": {
+                  "type": "array",
+                  "prefixItems": [{"const": 34}, {"const": 35}],
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": false
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "items": false
+        },
+        "omega": {"const": "0x1.0000000000000p-2"},
+        "finite_difference_h": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "0x1.0000000000000p-4"},
+            {"const": "0x1.0000000000000p-5"},
+            {"const": "0x1.0000000000000p-6"},
+            {"const": "0x1.0000000000000p-7"},
+            {"const": "0x1.0000000000000p-8"},
+            {"const": "0x1.0000000000000p-9"},
+            {"const": "0x1.0000000000000p-10"}
+          ],
+          "minItems": 7,
+          "maxItems": 7,
+          "items": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "semantics": {
+      "type": "object",
+      "required": [
+        "coordinates",
+        "mixed_coordinates_are_unscaled_mixed_derivatives",
+        "float_encoding",
+        "json_serialization",
+        "timing_is_an_observation_not_an_acceptance_gate",
+        "same_host_same_python_repeated_run_byte_identity_tested",
+        "operation_counter_contract"
+      ],
+      "properties": {
+        "coordinates": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "one"},
+            {"const": "eps1"},
+            {"const": "eps2"},
+            {"const": "theta"},
+            {"const": "eps1eps2"},
+            {"const": "eps1theta"},
+            {"const": "eps2theta"}
+          ],
+          "minItems": 7,
+          "maxItems": 7,
+          "items": false
+        },
+        "mixed_coordinates_are_unscaled_mixed_derivatives": {"const": true},
+        "float_encoding": {"const": "python-float.hex"},
+        "json_serialization": {
+          "const": "UTF-8; sorted keys; compact separators; NaN/Inf forbidden"
+        },
+        "timing_is_an_observation_not_an_acceptance_gate": {"const": true},
+        "same_host_same_python_repeated_run_byte_identity_tested": {
+          "const": true
+        },
+        "operation_counter_contract": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "direct_algebra_thomas": {
+      "type": "object",
+      "required": [
+        "residuals",
+        "agreement_to_tangent",
+        "operation_counters",
+        "counter_scope",
+        "component_vector_sha256"
+      ],
+      "properties": {
+        "residuals": {"$ref": "#/$defs/coordinateResidualMap"},
+        "agreement_to_tangent": {"$ref": "#/$defs/coordinateScalarMap"},
+        "operation_counters": {"$ref": "#/$defs/counterMap"},
+        "counter_scope": {"type": "string"},
+        "component_vector_sha256": {"$ref": "#/$defs/coordinateHashMap"}
+      },
+      "additionalProperties": false
+    },
+    "tangent_baseline": {
+      "type": "object",
+      "required": [
+        "operation_counters",
+        "counter_scope",
+        "component_inf_norms",
+        "component_vector_sha256"
+      ],
+      "properties": {
+        "operation_counters": {"$ref": "#/$defs/counterMap"},
+        "counter_scope": {"type": "string"},
+        "component_inf_norms": {"$ref": "#/$defs/coordinateScalarMap"},
+        "component_vector_sha256": {"$ref": "#/$defs/coordinateHashMap"}
+      },
+      "additionalProperties": false
+    },
+    "finite_differences": {
+      "type": "object",
+      "required": ["h", "first", "mixed"],
+      "properties": {
+        "h": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {"$ref": "#/$defs/hexFloat"}
+        },
+        "first": {
+          "type": "object",
+          "required": ["eps1", "eps2", "theta"],
+          "properties": {
+            "eps1": {"$ref": "#/$defs/fdRecord"},
+            "eps2": {"$ref": "#/$defs/fdRecord"},
+            "theta": {"$ref": "#/$defs/fdRecord"}
+          },
+          "additionalProperties": false
+        },
+        "mixed": {
+          "type": "object",
+          "required": ["eps1eps2", "eps1theta", "eps2theta"],
+          "properties": {
+            "eps1eps2": {"$ref": "#/$defs/fdRecord"},
+            "eps1theta": {"$ref": "#/$defs/fdRecord"},
+            "eps2theta": {"$ref": "#/$defs/fdRecord"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "finite_difference_operation_counters": {"$ref": "#/$defs/counterMap"},
+    "finite_difference_counter_scope": {"type": "string"},
+    "richardson": {
+      "type": "object",
+      "required": [
+        "iterations",
+        "converged",
+        "max_iterations",
+        "tolerance",
+        "final_component_residual",
+        "agreement_to_direct",
+        "base_spectral_contraction_factor",
+        "residual_first",
+        "residual_last",
+        "base_physical_energy"
+      ],
+      "properties": {
+        "iterations": {"type": "integer", "minimum": 0},
+        "converged": {"type": "boolean"},
+        "max_iterations": {"const": 512},
+        "tolerance": {"$ref": "#/$defs/hexFloat"},
+        "final_component_residual": {"$ref": "#/$defs/hexFloat"},
+        "agreement_to_direct": {"$ref": "#/$defs/coordinateScalarMap"},
+        "base_spectral_contraction_factor": {"$ref": "#/$defs/hexFloat"},
+        "residual_first": {"$ref": "#/$defs/hexFloat"},
+        "residual_last": {"$ref": "#/$defs/hexFloat"},
+        "base_physical_energy": {
+          "type": "object",
+          "required": [
+            "definition",
+            "initial",
+            "final",
+            "max_positive_step_in_machine_eps"
+          ],
+          "properties": {
+            "definition": {"const": "0.5*x^T*A0*x-b^T*x"},
+            "initial": {"$ref": "#/$defs/hexFloat"},
+            "final": {"$ref": "#/$defs/hexFloat"},
+            "max_positive_step_in_machine_eps": {
+              "$ref": "#/$defs/hexFloat"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "richardson_residuals": {"$ref": "#/$defs/coordinateResidualMap"},
+    "richardson_operation_counters": {"$ref": "#/$defs/counterMap"},
+    "richardson_counter_scope": {"type": "string"},
+    "stability_certificate": {
+      "type": "object",
+      "required": [
+        "base_lambda_min",
+        "base_lambda_max",
+        "fd_parameter_cube_weyl_lower_bound",
+        "fd_parameter_cube"
+      ],
+      "properties": {
+        "base_lambda_min": {"$ref": "#/$defs/hexFloat"},
+        "base_lambda_max": {"$ref": "#/$defs/hexFloat"},
+        "fd_parameter_cube_weyl_lower_bound": {
+          "$ref": "#/$defs/hexFloat"
+        },
+        "fd_parameter_cube": {
+          "const": "abs(p),abs(q),abs(r) <= 2^-4"
+        }
+      },
+      "additionalProperties": false
+    },
+    "negative_controls": {
+      "type": "object",
+      "required": [
+        "full_canary",
+        "theta_zero_divisor_detected",
+        "power_sums_eps1_eps2",
+        "omitted_mixed_order_equation_residuals",
+        "nilpotent_only_flow"
+      ],
+      "properties": {
+        "full_canary": {
+          "type": "object",
+          "required": [
+            "s_squared",
+            "s_cubed",
+            "linear_inverse_residual_inf",
+            "quadratic_inverse_residual_inf"
+          ],
+          "properties": {
+            "s_squared": {"$ref": "#/$defs/hexVector7"},
+            "s_cubed": {"$ref": "#/$defs/hexVector7"},
+            "linear_inverse_residual_inf": {"$ref": "#/$defs/hexFloat"},
+            "quadratic_inverse_residual_inf": {
+              "$ref": "#/$defs/hexFloat"
+            }
+          },
+          "additionalProperties": false
+        },
+        "theta_zero_divisor_detected": {"type": "boolean"},
+        "power_sums_eps1_eps2": {
+          "type": "object",
+          "required": ["0", "1", "2", "3", "4", "5"],
+          "properties": {
+            "0": {"$ref": "#/$defs/hexVector7"},
+            "1": {"$ref": "#/$defs/hexVector7"},
+            "2": {"$ref": "#/$defs/hexVector7"},
+            "3": {"$ref": "#/$defs/hexVector7"},
+            "4": {"$ref": "#/$defs/hexVector7"},
+            "5": {"$ref": "#/$defs/hexVector7"}
+          },
+          "additionalProperties": false
+        },
+        "omitted_mixed_order_equation_residuals": {
+          "type": "object",
+          "required": ["eps1eps2", "eps1theta", "eps2theta"],
+          "properties": {
+            "eps1eps2": {"$ref": "#/$defs/hexFloat"},
+            "eps1theta": {"$ref": "#/$defs/hexFloat"},
+            "eps2theta": {"$ref": "#/$defs/hexFloat"}
+          },
+          "additionalProperties": false
+        },
+        "nilpotent_only_flow": {
+          "type": "object",
+          "required": [
+            "scalar_part_t0",
+            "scalar_part_t16",
+            "unit_step_increment_norm_t0_t1",
+            "unit_step_increment_norm_t1_t2"
+          ],
+          "properties": {
+            "scalar_part_t0": {"$ref": "#/$defs/hexFloat"},
+            "scalar_part_t16": {"$ref": "#/$defs/hexFloat"},
+            "unit_step_increment_norm_t0_t1": {
+              "$ref": "#/$defs/hexFloat"
+            },
+            "unit_step_increment_norm_t1_t2": {
+              "$ref": "#/$defs/hexFloat"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "negative_control_ratios": {
+      "type": "object",
+      "required": [
+        "linear_to_quadratic_inverse_residual",
+        "quadratic_inverse_residual_is_exact_zero",
+        "omitted_to_correct_mixed_residual"
+      ],
+      "properties": {
+        "linear_to_quadratic_inverse_residual": {
+          "const": null
+        },
+        "quadratic_inverse_residual_is_exact_zero": {"type": "boolean"},
+        "omitted_to_correct_mixed_residual": {
+          "type": "object",
+          "required": ["eps1eps2", "eps1theta", "eps2theta"],
+          "properties": {
+            "eps1eps2": {"$ref": "#/$defs/hexFloat"},
+            "eps1theta": {"$ref": "#/$defs/hexFloat"},
+            "eps2theta": {"$ref": "#/$defs/hexFloat"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "acceptance_gates": {
+      "type": "object",
+      "required": [
+        "direct_component_residual_le_1e-12",
+        "direct_matches_tangent_le_1e-9",
+        "all_six_response_components_ge_1e-4",
+        "fd_three_consecutive_ratios_in_3_to_5",
+        "fd_min_relative_error_le_1e-5",
+        "richardson_converges_by_512",
+        "richardson_residual_le_1e-10",
+        "richardson_matches_direct_le_1e-8",
+        "base_richardson_contraction_lt_0_75",
+        "base_physical_energy_increase_le_100_machine_eps",
+        "finite_difference_parameter_cube_is_spd",
+        "s_squared_exact_and_s_cubed_zero",
+        "quadratic_inverse_canary_exact_le_1e-15",
+        "linear_inverse_negative_control_gt_0_1",
+        "linear_inverse_is_1e6_worse_than_quadratic",
+        "theta_zero_divisor_canary",
+        "power_sum_samples_zero_for_degrees_3_through_5",
+        "omitted_mixed_orders_are_rejected_gt_1e-3",
+        "omitted_mixed_orders_are_1e6_worse",
+        "nilpotent_only_flow_does_not_contract",
+        "runtime_is_ieee754_binary64"
+      ],
+      "properties": {
+        "direct_component_residual_le_1e-12": {"type": "boolean"},
+        "direct_matches_tangent_le_1e-9": {"type": "boolean"},
+        "all_six_response_components_ge_1e-4": {"type": "boolean"},
+        "fd_three_consecutive_ratios_in_3_to_5": {"type": "boolean"},
+        "fd_min_relative_error_le_1e-5": {"type": "boolean"},
+        "richardson_converges_by_512": {"type": "boolean"},
+        "richardson_residual_le_1e-10": {"type": "boolean"},
+        "richardson_matches_direct_le_1e-8": {"type": "boolean"},
+        "base_richardson_contraction_lt_0_75": {"type": "boolean"},
+        "base_physical_energy_increase_le_100_machine_eps": {"type": "boolean"},
+        "finite_difference_parameter_cube_is_spd": {"type": "boolean"},
+        "s_squared_exact_and_s_cubed_zero": {"type": "boolean"},
+        "quadratic_inverse_canary_exact_le_1e-15": {"type": "boolean"},
+        "linear_inverse_negative_control_gt_0_1": {"type": "boolean"},
+        "linear_inverse_is_1e6_worse_than_quadratic": {"type": "boolean"},
+        "theta_zero_divisor_canary": {"type": "boolean"},
+        "power_sum_samples_zero_for_degrees_3_through_5": {"type": "boolean"},
+        "omitted_mixed_orders_are_rejected_gt_1e-3": {"type": "boolean"},
+        "omitted_mixed_orders_are_1e6_worse": {"type": "boolean"},
+        "nilpotent_only_flow_does_not_contract": {"type": "boolean"},
+        "runtime_is_ieee754_binary64": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "all_passed": {"type": "boolean"},
+    "provenance": {
+      "type": "object",
+      "required": [
+        "python_implementation",
+        "python_version",
+        "platform",
+        "source_sha256",
+        "stdlib_only",
+        "ieee754_binary64",
+        "ieee754_binary64_verified",
+        "lean_toolchain",
+        "lake_manifest_sha256"
+      ],
+      "properties": {
+        "python_implementation": {"type": "string"},
+        "python_version": {"type": "string"},
+        "platform": {"type": "string"},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "stdlib_only": {"const": true},
+        "ieee754_binary64_verified": {"type": "boolean"},
+        "lean_toolchain": {"const": "leanprover/lean4:v4.21.0-rc3"},
+        "lake_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "ieee754_binary64": {
+          "type": "object",
+          "required": [
+            "declared_format",
+            "struct_size_bytes",
+            "radix",
+            "mantissa_bits",
+            "maximum_binary_exponent",
+            "rounding_mode",
+            "byte_order"
+          ],
+          "properties": {
+            "declared_format": {"type": "string"},
+            "struct_size_bytes": {"type": "integer", "minimum": 1},
+            "radix": {"type": "integer", "minimum": 2},
+            "mantissa_bits": {"type": "integer", "minimum": 1},
+            "maximum_binary_exponent": {"type": "integer"},
+            "rounding_mode": {"type": "integer"},
+            "byte_order": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "canonical_payload_sha256_before_digest_field": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "additionalProperties": false
+}

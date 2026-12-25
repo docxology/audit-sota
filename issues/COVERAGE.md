@@ -2,6 +2,8 @@
 
 Candidates: 72 · mapped to active issues: 72 · merged: 1 groups · unmapped: 0
 
+Wave-2 candidates (schema v2): **16** · math-results 8 · RNT-LIGHT 8 · medium 7 · minor 9 · relationships: new 10, expands 6, duplicate 0 · collector validation errors 0 (`issues/candidates-wave2.json`, `issues/candidates-all-v2.json`). These are new candidates not yet curated into active ISSUE-NNN drafts.
+
 | candidate | severity | issue | title |
 |---|---|---|---|
 | FRESH-CATALOGUE-DOCS-01 | medium | ISSUE-004 | Restore the withdrawn 21 December release and distinguish 9 new results from 9 re-released results |
@@ -76,6 +78,27 @@ Candidates: 72 · mapped to active issues: 72 · merged: 1 groups · unmapped: 0
 | FRESH-SITE-FRONTEND-09 | minor | ISSUE-009 | Define or replace the placeholder 'SOTA PROJECT' author name across citations, PDFs and metadata |
 | FRESH-SITE-FRONTEND-10 | minor | ISSUE-051 | Keep the reader Copy button label from sticking after rapid clicks |
 | FRESH-SITE-FRONTEND-11 | minor | ISSUE-052 | Use a logical heading hierarchy on static research pages |
+
+## Wave-2 candidates (schema v2)
+
+| candidate | severity | target | relationship | related issue | title |
+|---|---|---|---|---|---|
+| W2-MATH-01 | medium | math-results | expands | ISSUE-013 | Add the missing `lake exe cache get` step to the About-page quickstart commands |
+| W2-MATH-02 | minor | math-results | new | — | Fix the Casas-Alvero catalogue summary to state `a,b,c\ne0`, not `abc\ne0` |
+| W2-MATH-03 | minor | math-results | new | — | Fix `tree-path-covers` summary wording that calls the earlier cubic-bound note 'subsequent' |
+| W2-MATH-04 | minor | math-results | new | — | Add explicit companion and supersession cross-links for replaced or enhanced records |
+| W2-MATH-05 | medium | math-results | new | — | Disclose embedded and shared Lean projects and repeated headline declarations in the catalogue |
+| W2-MATH-06 | medium | math-results | expands | ISSUE-030 | Require a non-vacuous per-project verification receipt before an ancestor run becomes the reuse base |
+| W2-MATH-07 | minor | math-results | new | — | State on the site and in citations that research notes are not peer reviewed |
+| W2-MATH-08 | minor | math-results | new | — | Harden reader rendering: avoid throwing on malformed TeX and validate external link schemes |
+| W2-RNT-01 | medium | RNT-LIGHT | new | — | Make the provenance manifest's per-claim validation command build the cited RNTTest axiom and public-surface checks |
+| W2-RNT-02 | minor | RNT-LIGHT | new | — | Point the README Lean 4 CI badge at the canonical continuable-intelligence/RNT-LIGHT repository |
+| W2-RNT-03 | minor | RNT-LIGHT | new | — | Refresh the provenance manifest's generated_at timestamp after its later hash rebinding |
+| W2-RNT-04 | medium | RNT-LIGHT | new | — | Pin GitHub Actions, the elan installer script and Python lint dependencies in the RNT-LIGHT CI workflow |
+| W2-RNT-05 | medium | RNT-LIGHT | expands | ISSUE-014 | Enable branch protection and a required Lean CI status check on main |
+| W2-RNT-06 | minor | RNT-LIGHT | expands | ISSUE-017 | Tag the RNT-LIGHT release and add GitHub Releases and CITATION.cff for the versioned artifacts |
+| W2-RNT-07 | medium | RNT-LIGHT | expands | ISSUE-021 | Require approval or restrict PR workflows that execute untrusted Lean, Lake and Python code |
+| W2-RNT-08 | minor | RNT-LIGHT | expands | ISSUE-018 | Add SECURITY.md, issue templates and contribution guidance to RNT-LIGHT |
 
 ## Review verdicts (issues)
 

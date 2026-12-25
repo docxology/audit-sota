@@ -1,0 +1,976 @@
+{
+ "meta": {
+  "files": [
+   "fresh-catalogue-docs.json",
+   "fresh-citations.json",
+   "fresh-lean-ci.json",
+   "fresh-math-statement.json",
+   "fresh-ops-governance.json",
+   "fresh-site-frontend.json",
+   "rnt-light.json",
+   "wave2-math-results.json"
+  ],
+  "total_candidates": 88,
+  "wave2_candidates": 16,
+  "by_wave": {
+   "v1": 72,
+   "wave2": 16
+  },
+  "by_file": {
+   "fresh-lean-ci.json": 18,
+   "fresh-math-statement.json": 6,
+   "fresh-ops-governance.json": 16,
+   "fresh-catalogue-docs.json": 13,
+   "fresh-site-frontend.json": 11,
+   "wave2-math-results.json": 8,
+   "rnt-light.json": 8,
+   "fresh-citations.json": 8
+  },
+  "by_severity": {
+   "major": 9,
+   "medium": 35,
+   "minor": 44
+  },
+  "wave2_by_severity": {
+   "medium": 7,
+   "minor": 9
+  },
+  "wave2_by_target": {
+   "continuable-intelligence/continuable-intelligence-mathematical-results": 8,
+   "continuable-intelligence/RNT-LIGHT": 8
+  },
+  "errors": []
+ },
+ "candidates": [
+  {
+   "candidate_id": "W2-MATH-01",
+   "suggested_issue_title": "Add the missing `lake exe cache get` step to the About-page quickstart commands",
+   "severity": "medium",
+   "category": "docs",
+   "labels": [
+    "documentation",
+    "build-instructions",
+    "lean",
+    "site"
+   ],
+   "affected": [
+    "sources/site/about.html:57-62",
+    "README.md:464-471",
+    "problems/token-sliding-distances/README.md:29-34"
+   ],
+   "summary": "The About page's Verify-a-result section says the shown commands fetch the Mathlib cache and build the token-sliding example, but the #commands pre block runs only git clone/checkout/cd/lake build with no `lake exe cache get`. The root README recipe at README.md:464-471 includes `lake exe cache get` before `lake build`. ISSUE-013 covers 57 record/Lean READMEs and 44 papers.js command fields, but not this static About-page block.",
+   "evidence": [
+    {
+     "ref": "sources/site/about.html:57",
+     "observed": "For a first build, install Git and Lean with Elan. These commands download the collection, fetch the Mathlib cache and build the token-sliding example."
+    },
+    {
+     "ref": "sources/site/about.html:58-62",
+     "observed": "pre id=commands: git clone ... && cd ... && git checkout --detach fa9259a... && cd problems/token-sliding-distances/lean && lake build (no `lake exe cache get`)."
+    },
+    {
+     "ref": "README.md:464-471",
+     "observed": "The root recipe includes `lake exe cache get` then `lake build` and text says 'The cache command downloads precompiled mathlib files. To build another result, run the same Lake commands in its lean/ directory.'"
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && sed -n '57,62p' sources/site/about.html && sed -n '464,471p' /Volumes/GitVault/Local/tmp/sota-live/README.md",
+   "expected": "The About page's displayed commands include `lake exe cache get` before `lake build`, matching its prose and the root README.",
+   "actual": "The #commands block omits `lake exe cache get`; a fresh reader following it triggers a full Mathlib source build.",
+   "proposed_fix": "Insert `lake exe cache get &&` before `lake build` in the About page command block (and the copied command), and add a check that any page promising cache fetching includes the command.",
+   "acceptance_criteria": [
+    "sources/site/about.html #commands contains `lake exe cache get` before `lake build`.",
+    "The About-page copy button copies the full corrected command.",
+    "A static docs check covers about.html alongside papers.js record commands."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Same root cause as ISSUE-013 (expands); about.html was not in that issue's affected list. No mathematical claim changes.",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+   "relationship": "expands",
+   "related_issue_id": "ISSUE-013",
+   "_file": "wave2-math-results.json",
+   "_wave": "wave2",
+   "_area": "wave2-math-results"
+  },
+  {
+   "candidate_id": "W2-MATH-05",
+   "suggested_issue_title": "Disclose embedded and shared Lean projects and repeated headline declarations in the catalogue",
+   "severity": "medium",
+   "category": "duplication",
+   "labels": [
+    "documentation",
+    "provenance",
+    "duplication",
+    "lean"
+   ],
+   "affected": [
+    "README.md:16",
+    "problems/exact-query-all-gaps (107 .lean files; contains all 25 files of exact-query-unbalance-eight)",
+    "problems/qubit-mub-blocks (28 .lean) / qubit-mub-incompatibility (25 .lean): 21 shared files",
+    "problems/g1-stability-and-zames-falb (84 .lean) / g1-absolute-stability-interval (30 .lean): 18 shared files",
+    "problems/harmonic-interval-value-two-count (18 .lean) contains all 9 files of harmonic-interval-value-two",
+    "problems/seidel-volume-sampling (12 .lean) / two-column-equality (15 .lean): 7 shared files",
+    "repeated documented headline declarations: G1AbsStability.robustlyStable_of_cert9; CayleyPGroupTimesTwo.layer_hamiltonian; ExactUnbalanceEight.main",
+    "177 cross-record duplicate-hash .lean groups covering 428 files; 43 records share at least one .lean file"
+   ],
+   "summary": "The catalogue's 202 entries include projects that embed or copy another record's Lean project and three headline declarations repeated under two record ids, but root/record summaries mostly do not tell readers which entries share a proof base. Fresh-clone comparison finds 177 cross-record identical .lean hash groups covering 428 files (43 records share at least one file); exact-query-all-gaps contains all 25 files of exact-query-unbalance-eight, harmonic-interval-value-two-count contains all 9 files of harmonic-interval-value-two, qubit-mub-blocks shares 21 files with qubit-mub-incompatibility, g1-stability-and-zames-falb shares 18 files with g1-absolute-stability-interval, and two-column-equality shares 7 files with seidel-volume-sampling; three documented headline declarations repeat across two records each.",
+   "evidence": [
+    {
+     "ref": "README.md:16",
+     "observed": "Each entry includes a guide, a research note and one or more standalone Lean projects."
+    },
+    {
+     "ref": "command: python sha256 scan over /Volumes/GitVault/Local/tmp/sota-live/problems/*/lean/**/*.lean",
+     "observed": "177 cross-record identical .lean hash groups cover 428 files; 43 records share at least one .lean file. exact-query-all-gaps shares 25 hashes with exact-query-unbalance-eight (all 25 of the latter's files); harmonic-interval-value-two-count shares all 9 files of harmonic-interval-value-two; qubit-mub-blocks / qubit-mub-incompatibility share 21; g1-stability-and-zames-falb / g1-absolute-stability-interval share 18; two-column-equality / seidel-volume-sampling share 7."
+    },
+    {
+     "ref": "data/papers.json declarations (and fresh-clone paths)",
+     "observed": "Three documented headline declarations repeat across two records each: G1AbsStability.robustlyStable_of_cert9 (g1-absolute-stability-interval, g1-stability-and-zames-falb); CayleyPGroupTimesTwo.layer_hamiltonian (hamiltonian-cayley-p-times-two, witte-pgroup-hamiltonian); ExactUnbalanceEight.main (exact-query-all-gaps, exact-query-unbalance-eight)."
+    },
+    {
+     "ref": "problems/exact-query-all-gaps/README.md:17,25",
+     "observed": "Credits the earlier note and reproduces Theorem 3; positive but the embedding is not stated in the root/site summary layer."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && python3 - <<'PY'\nimport hashlib, pathlib, collections\nroot=pathlib.Path('problems')\nby=collections.defaultdict(set); files={}\nfor p in root.rglob('*.lean'):\n    rid=p.relative_to(root).parts[0]; h=hashlib.sha256(p.read_bytes()).hexdigest(); by[h].add(rid); files[h]=files.get(h,0)+1\ncross=[h for h,v in by.items() if len(v)>1]\nprint('groups',len(cross),'files',sum(files[h] for h in cross),'records',len(set().union(*[by[h] for h in cross])))\n# for a named pair count shared hashes and total files\nfor a,b in [('exact-query-all-gaps','exact-query-unbalance-eight'),('harmonic-interval-value-two','harmonic-interval-value-two-count'),('qubit-mub-blocks','qubit-mub-incompatibility'),('g1-absolute-stability-interval','g1-stability-and-zames-falb'),('seidel-volume-sampling','two-column-equality')]:\n    ha={hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/a/'lean').rglob('*.lean')}\n    hb={hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/b/'lean').rglob('*.lean')}\n    print(a,b,len(ha&hb))\nPY",
+   "expected": "Summaries/record READMEs disclose embedded or shared proof projects and repeated headline declarations (or duplicate support libraries are deduplicated and cite one canonical package), so readers can see which entries share a proof base.",
+   "actual": "The catalogue presents 202 entries with only occasional README-level credit; summary/root surfaces do not disclose shared/embedded Lean projects or repeated headline declarations.",
+   "proposed_fix": "Add a companion/reuses note in the root and record summaries for each embedded/shared project (or publish a reuse map in catalogue metadata), deduplicate shared support libraries where practical, and add a check that repeated documented declarations are intentional and disclosed.",
+   "acceptance_criteria": [
+    "Every record that embeds all files of another record or shares a documented headline declaration has a visible cross-reference in its summary/README.",
+    "A reproducible check reports the shared-file graph and the three repeated declarations.",
+    "Optional: copied support libraries are deduplicated or linked to one canonical package."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Audit XR-04/XR-05. Standalone remains true in the no-path-dependency sense; this is a documentation/packaging/provenance issue, not a proof-falsity claim. Cross-reference W2-MATH-04.",
+   "source_finding_ids": [
+    "XR-04",
+    "XR-05"
+   ],
+   "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "wave2-math-results.json",
+   "_wave": "wave2",
+   "_area": "wave2-math-results"
+  },
+  {
+   "candidate_id": "W2-MATH-06",
+   "suggested_issue_title": "Require a non-vacuous per-project verification receipt before an ancestor run becomes the reuse base",
+   "severity": "medium",
+   "category": "workflow",
+   "labels": [
+    "workflow",
+    "ci",
+    "verification",
+    "provenance"
+   ],
+   "affected": [
+    ".github/workflows/lean.yml:43-63,149-169",
+    "sources/github/workflow_runs.json",
+    "sources/github/jobs/50964215943.json",
+    "sources/github/logs/run-50964215943.log:197",
+    "commit e18ec6c6a430dd85026b8e6f919210b4a71fa3b7"
+   ],
+   "summary": "The plan step treats the latest conclusion-success push/workflow_dispatch ancestor as the verification base and marks every project in that commit's inventory verified, without checking that the run built or verified those projects. Run 50964215943 at e18ec6c concluded success in 13 seconds with its build job skipped after the withdrawal (scope reported 13 changed projects, zero builds). That vacuous success can become the base for subsequent increments; no per-project run receipt is recorded.",
+   "evidence": [
+    {
+     "ref": ".github/workflows/lean.yml:43-56",
+     "observed": "gh run list --workflow lean.yml --branch BRANCH --status success --limit 100 selects newest successful push/workflow_dispatch ancestor as base; no non-vacuity or count filter."
+    },
+    {
+     "ref": ".github/workflows/lean.yml:154-160",
+     "observed": "verified = {inputs: project for project, inputs in inventory(base)}; history extends from other successful ancestor SHAs; no per-project run/job receipt is checked."
+    },
+    {
+     "ref": "sources/github/workflow_runs.json",
+     "observed": "Run 50964215943 at e18ec6c concluded success; created 2026-12-22T03:34:03Z, updated 2026-12-22T03:34:16Z."
+    },
+    {
+     "ref": "sources/github/jobs/50964215943.json",
+     "observed": "Discover proof projects 157333786994 success; Build proof projects (group ${{ matrix.group }}) skipped."
+    },
+    {
+     "ref": "sources/github/logs/run-50964215943.log:197",
+     "observed": "scope: 13 project(s) changed since e7d8a147be97ee60665c52f957ca1d5fa5e325e1; no group was built (build job skipped)."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq -r '.workflow_runs[] | select(.id==50964215943) | [.head_sha[0:7],.conclusion,.created_at,.updated_at] | @tsv' sources/github/workflow_runs.json && jq -r '.jobs[] | [.name,.conclusion] | @tsv' sources/github/jobs/50964215943.json && grep -n 'scope:.*changed' sources/github/logs/run-50964215943.log && cd /Volumes/GitVault/Local/tmp/sota-live && nl -ba .github/workflows/lean.yml | sed -n '43,56p;149,160p'",
+   "expected": "A base commit is trusted only with per-project receipts (run/job id plus input hash) showing each reused project built successfully; vacuous count=0 successes do not advance verification provenance, or are annotated as inheriting provenance from a named prior run.",
+   "actual": "The newest success ancestor sets the full inventory verified; a 13-second plan-only success with skipped build becomes the base.",
+   "proposed_fix": "Record/derive per-project verification receipts keyed by input hash with run/job id; ignore vacuous successes as base (or carry forward only projects with receipts); require a recorded build receipt for every reused project; add a plan-log assertion for reused-project receipts.",
+   "acceptance_criteria": [
+    "Plan refuses to treat a count=0 success with no built projects as verifying a project inventory unless it inherits named receipts.",
+    "Plan logs include a verification run/job per reused project.",
+    "A test where a vacuous success is followed by a changed commit rebuilds or points to a real receipt."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Audit GH-07. Related to reuse-key/whole-tree trust in ISSUE-030 (expands) and cancelled-run recovery ISSUE-056; no claim of mathematical error.",
+   "source_finding_ids": [
+    "GH-07"
+   ],
+   "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+   "relationship": "expands",
+   "related_issue_id": "ISSUE-030",
+   "_file": "wave2-math-results.json",
+   "_wave": "wave2",
+   "_area": "wave2-math-results"
+  },
+  {
+   "candidate_id": "W2-RNT-01",
+   "suggested_issue_title": "Make the provenance manifest's per-claim validation command build the cited RNTTest axiom and public-surface checks",
+   "severity": "medium",
+   "category": "verification",
+   "labels": [
+    "verification",
+    "documentation",
+    "provenance",
+    "lean"
+   ],
+   "affected": [
+    "artifacts/provenance-manifest-v2.json:24,81,178,257",
+    "lakefile.lean:30-35,45-50",
+    "Main.lean:1-5",
+    "RNTTest.lean:1-3",
+    "RNTTest/PublicSurface.lean",
+    "RNTTest/V2/Axioms.lean"
+   ],
+   "summary": "Four claims in artifacts/provenance-manifest-v2.json list `lake build check_all` as their validation_command and cite RNTTest/PublicSurface.lean and RNTTest/V2/Axioms.lean as evidence. In lakefile.lean, check_all is a lean_exe rooted at Main; Main.lean imports only RNT, while the 300 axiom guards and 296 public-surface #checks live in the separate RNTTest library imported only by RNTTest.lean. Running the documented per-claim command therefore does not type-check the cited axiom guards or public-surface checks; only the full reproduce gate (lake check-test / lake test) does.",
+   "evidence": [
+    {
+     "ref": "sources/rnt-light/artifacts/provenance-manifest-v2.json:24,81,178,257",
+     "observed": "\"validation_command\": \"lake build check_all\" for claims canonical-rnt-facade, permutation-occupation-algebra, equivariant-star-compliance, and star-radial-center-compliance; their evidence lists include RNTTest/PublicSurface.lean and RNTTest/V2/Axioms.lean (lines 13,17,49,53,126,130,210,214)."
+    },
+    {
+     "ref": "sources/rnt-light/lakefile.lean:30-35",
+     "observed": "lean_lib RNTTest where roots := #[`RNTTest] is a separate library from the default RNT target."
+    },
+    {
+     "ref": "sources/rnt-light/lakefile.lean:45-50",
+     "observed": "lean_exe check_all where root := `Main."
+    },
+    {
+     "ref": "sources/rnt-light/Main.lean:1-5",
+     "observed": "Main.lean is `import RNT` plus a smoke `def main : IO Unit := IO.println ...`; no RNTTest import."
+    },
+    {
+     "ref": "sources/rnt-light/RNTTest.lean:1-3",
+     "observed": "import RNT; import RNTTest.PublicSurface; import RNTTest.V2.Axioms; the axiom guards and public-surface checks are built through the RNTTest library."
+    },
+    {
+     "ref": "command: grep -c '#print axioms' sources/rnt-light/RNTTest/V2/Axioms.lean; grep -c '#check' sources/rnt-light/RNTTest/PublicSurface.lean",
+     "observed": "300 #print axioms lines; 296 #check lines."
+    },
+    {
+     "ref": "sources/rnt-light/scripts/reproduce.py:34-42",
+     "observed": "GATES runs lake check-test (line 35), lake check-lint (36), lake build (37), lake build check_all (39), lake test (41), lake lint (42)."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota/sources/rnt-light && grep -n '\"validation_command\"' artifacts/provenance-manifest-v2.json && nl -ba lakefile.lean | sed -n '29,50p' && cat Main.lean && head -5 RNTTest.lean",
+   "expected": "Each per-claim validation_command compiles the evidence files cited by that claim; for the four Machine-checked claims it should include `lake check-test`/`lake test` (or `.venv/bin/python scripts/reproduce.py --require-clean`), or check_all should import the RNTTest library.",
+   "actual": "validation_command is `lake build check_all`, which compiles Main and RNT only; RNTTest/PublicSurface.lean and RNTTest/V2/Axioms.lean are not in its build graph.",
+   "proposed_fix": "Change the four validation_command entries to `lake check-test && lake test` (or the full reproduce gate), or make `check_all` depend on/import RNTTest so `lake build check_all` type-checks the axiom guards and public surface; update docs/TECHNICAL_VALIDATION.md if wording changes.",
+   "acceptance_criteria": [
+    "The four Machine-checked claims in provenance-manifest-v2.json name a command that compiles RNTTest/PublicSurface.lean and RNTTest/V2/Axioms.lean.",
+    "Running the documented validation_command on a clean checkout fails if an axiom guard or public-surface #check is broken.",
+    "The full `scripts/reproduce.py --require-clean` gate continues to pass."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Static check; no Lean toolchain was available locally. The full release gate already includes `lake check-test` and `lake test`, so this is a per-claim evidence-map defect, not a claim that the proofs are unverified.",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/RNT-LIGHT",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "rnt-light.json",
+   "_wave": "wave2",
+   "_area": "rnt-light"
+  },
+  {
+   "candidate_id": "W2-RNT-04",
+   "suggested_issue_title": "Pin GitHub Actions, the elan installer script and Python lint dependencies in the RNT-LIGHT CI workflow",
+   "severity": "medium",
+   "category": "security",
+   "labels": [
+    "security",
+    "ci",
+    "supply-chain",
+    "workflow"
+   ],
+   "affected": [
+    ".github/workflows/lean.yml:19,25,45",
+    ".github/workflows/lean.yml:38-41",
+    ".github/workflows/lean.yml:32",
+    "requirements-lint.txt:1-5",
+    "scripts/bootstrap_lint_tools.py:99-103"
+   ],
+   "summary": "The release gate executes mutable-tag actions (actions/checkout@v4, actions/setup-python@v5, actions/cache@v4), downloads and runs elan-init.sh from a raw GitHub tag without a checksum, and installs Python lint dependencies from requirements-lint.txt without hashes/require-hashes - while bootstrap_lint_tools.py does verify its binary archives by SHA-256. A compromised or moved tag/package could run code in the release environment.",
+   "evidence": [
+    {
+     "ref": "sources/rnt-light/.github/workflows/lean.yml:19,25,45",
+     "observed": "uses: actions/checkout@v4; uses: actions/setup-python@v5; uses: actions/cache@v4 (mutable tags, not commit SHAs)."
+    },
+    {
+     "ref": "sources/rnt-light/.github/workflows/lean.yml:38-41",
+     "observed": "curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/v4.2.3/elan-init.sh --output \"$RUNNER_TEMP/elan-init.sh\"; sh \"$RUNNER_TEMP/elan-init.sh\" -y (no SHA-256 check)."
+    },
+    {
+     "ref": "sources/rnt-light/.github/workflows/lean.yml:32",
+     "observed": ".venv/bin/python -m pip install --disable-pip-version-check -r requirements-lint.txt."
+    },
+    {
+     "ref": "sources/rnt-light/requirements-lint.txt:1-5",
+     "observed": "jsonschema==4.26.0, nodeenv==1.10.0, pyright==1.1.411, ruff==0.16.4, typing_extensions==4.16.0; no --hash entries and no transitive lock."
+    },
+    {
+     "ref": "sources/rnt-light/scripts/bootstrap_lint_tools.py:99-103",
+     "observed": "actual = hashlib.sha256(payload).hexdigest(); if actual != spec.sha256: raise RuntimeError(...) - receipt of hash-verification practice for actionlint/shellcheck archives."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota/sources/rnt-light && nl -ba .github/workflows/lean.yml | sed -n '17,56p' && cat requirements-lint.txt && grep -n 'sha256\\|hashlib' scripts/bootstrap_lint_tools.py",
+   "expected": "Every action is referenced by a full 40-character commit SHA; the elan installer is fetched from an immutable commit or verified against a pinned SHA-256 before execution; pip install uses --require-hashes with a lock covering transitive dependencies.",
+   "actual": "Mutable @v4/@v5 action tags, an unverified elan-init.sh downloaded from a tag, and pip requirements without hashes.",
+   "proposed_fix": "Pin action refs to commit SHAs (as the sibling math-results workflow does), verify elan-init.sh against a recorded SHA-256 before running it, and add a hash-pinned requirements lock with `pip install --require-hashes`; keep bootstrap_lint_tools.py's digest-verified archive pattern.",
+   "acceptance_criteria": [
+    "Every `uses:` in .github/workflows/lean.yml references a 40-character commit SHA.",
+    "The elan installer download is checked against a recorded SHA-256 or immutable commit before `sh` runs.",
+    "`pip install` uses `--require-hashes` with a lock covering transitive dependencies."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Workflow already sets permissions: contents: read and persist-credentials: false; no pull_request_target or secrets are used. This is supply-chain hardening, not evidence of compromise.",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/RNT-LIGHT",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "rnt-light.json",
+   "_wave": "wave2",
+   "_area": "rnt-light"
+  },
+  {
+   "candidate_id": "W2-RNT-05",
+   "suggested_issue_title": "Enable branch protection and a required Lean CI status check on main",
+   "severity": "medium",
+   "category": "governance",
+   "labels": [
+    "governance",
+    "workflow",
+    "ci"
+   ],
+   "affected": [
+    "red-team/live/all-repos/RNT-LIGHT.protection.json",
+    "red-team/live/all-repos/RNT-LIGHT.branches.json",
+    "red-team/live/all-repos/RNT-LIGHT.runs.json",
+    ".github/workflows/lean.yml:3-7,10-12",
+    "main branch"
+   ],
+   "summary": "The RNT-LIGHT repository has an unprotected main branch (branch-protection API returns 404; branches[].protected=false) and no required status check enforcing the Green release gate workflow that runs on pushes and PRs. Recent history includes cancelled/failed runs (run 15 cancelled, run 16 failure) and direct pushes to main; nothing prevents force-pushes, deletion, or merging without a green gate.",
+   "evidence": [
+    {
+     "ref": "red-team/live/all-repos/RNT-LIGHT.protection.json",
+     "observed": "{\"message\":\"Not Found\",\"status\":\"404\"} for the branch-protection API."
+    },
+    {
+     "ref": "red-team/live/all-repos/RNT-LIGHT.branches.json",
+     "observed": "main at db2a296f6ef853bbe250fe3136a0d1a35d7607ba, protected=false."
+    },
+    {
+     "ref": "red-team/live/all-repos/RNT-LIGHT.runs.json",
+     "observed": "run 15 (b224dac) cancelled; run 16 (e5b713b) failure; runs 17 (68d59a6) and 18 (db2a296) success."
+    },
+    {
+     "ref": "sources/rnt-light/.github/workflows/lean.yml:3-7,10-12",
+     "observed": "push/pull_request triggers; job name 'Green release gate'."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && cat red-team/live/all-repos/RNT-LIGHT.protection.json && jq '.[0].protected' red-team/live/all-repos/RNT-LIGHT.branches.json && jq -r '.workflow_runs[] | [.run_number,.head_sha[0:7],.conclusion] | @tsv' red-team/live/all-repos/RNT-LIGHT.runs.json",
+   "expected": "main is protected with the Green release gate job as a required status check; force pushes and deletion are disallowed.",
+   "actual": "Branch-protection API returns 404, main protected=false, and no required status check is configured.",
+   "proposed_fix": "Configure branch protection or a repository ruleset for main requiring the `Green release gate` job to succeed, disallow force pushes and deletion, and mention the required check in README.",
+   "acceptance_criteria": [
+    "Branch protection or repository ruleset for main reports protected=true.",
+    "The `Green release gate` job is a required status check for main.",
+    "Force pushes and branch deletion are disabled."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Analogous to math-results ISSUE-014 (expands) and gate-on-verification ISSUE-007.",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/RNT-LIGHT",
+   "relationship": "expands",
+   "related_issue_id": "ISSUE-014",
+   "_file": "rnt-light.json",
+   "_wave": "wave2",
+   "_area": "rnt-light"
+  },
+  {
+   "candidate_id": "W2-RNT-07",
+   "suggested_issue_title": "Require approval or restrict PR workflows that execute untrusted Lean, Lake and Python code",
+   "severity": "medium",
+   "category": "security",
+   "labels": [
+    "security",
+    "ci",
+    "pull-request",
+    "workflow"
+   ],
+   "affected": [
+    ".github/workflows/lean.yml:3-7,14-15,17-22,29-33,57-58",
+    "scripts/reproduce.py:34-56"
+   ],
+   "summary": "The workflow runs on pull_request and executes the PR's checked-out code: it installs dependencies, then runs `.venv/bin/python scripts/reproduce.py --require-clean`, which runs Lean/Lake builds, tests, linters, static analysis, and reference tests on a hosted ubuntu-latest runner. Permissions are read-only and checkout disables persisted credentials, so secret exposure is limited, but a fork PR can execute arbitrary code (including Lean elaborator/Lake/Python/C++ test code) on GitHub-hosted compute without an approval environment or author-association guard in the workflow.",
+   "evidence": [
+    {
+     "ref": "sources/rnt-light/.github/workflows/lean.yml:3-7",
+     "observed": "on: push branches [main]; pull_request branches [main]."
+    },
+    {
+     "ref": "sources/rnt-light/.github/workflows/lean.yml:14-15,20-22",
+     "observed": "permissions: contents: read; checkout uses persist-credentials: false (mitigations)."
+    },
+    {
+     "ref": "sources/rnt-light/.github/workflows/lean.yml:29-33,57-58",
+     "observed": "pip install -r requirements-lint.txt; bootstrap_lint_tools.py; run `.venv/bin/python scripts/reproduce.py --require-clean`."
+    },
+    {
+     "ref": "sources/rnt-light/scripts/reproduce.py:34-56",
+     "observed": "GATES run lake check-test, lake check-lint, lake build, lake build check_all, lake test, lake lint, check_static_analysis.py, and unittest discover -s tests/reference."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota/sources/rnt-light && nl -ba .github/workflows/lean.yml | sed -n '1,33p;57,58p' && sed -n '34,56p' scripts/reproduce.py",
+   "expected": "Untrusted PR code does not execute automatically with repository CI environment/compute; require maintainer approval for code-executing jobs (environment/workflow approval or author-association guard), or restrict PR triggers to safe read-only checks; document the policy.",
+   "actual": "pull_request runs the complete release gate on checked-out PR code with a read token and no approval gate in the workflow.",
+   "proposed_fix": "Add a maintainer-approval environment or author-association guard for code-executing steps, set `permissions: {}` for untrusted PR jobs where possible, and document the fork-PR policy in SECURITY.md/CONTRIBUTING.md.",
+   "acceptance_criteria": [
+    "First-time/fork PR workflows require approval before code-executing jobs run, or PR workflows are restricted to safe checks.",
+    "PR code-executing jobs have minimal/no token permissions.",
+    "Documented security policy covers PR workflow execution."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Mitigations already present: contents: read, persist-credentials: false, no secrets or pull_request_target. Analogous to math-results ISSUE-021 (expands).",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/RNT-LIGHT",
+   "relationship": "expands",
+   "related_issue_id": "ISSUE-021",
+   "_file": "rnt-light.json",
+   "_wave": "wave2",
+   "_area": "rnt-light"
+  },
+  {
+   "candidate_id": "W2-MATH-02",
+   "suggested_issue_title": "Fix the Casas-Alvero catalogue summary to state `a,b,c\\ne0`, not `abc\\ne0`",
+   "severity": "minor",
+   "category": "statement-fidelity",
+   "labels": [
+    "documentation",
+    "statement-fidelity",
+    "metadata"
+   ],
+   "affected": [
+    "README.md:444",
+    "problems/casas-alvero-support-f1/README.md:7",
+    "sources/site/assets/results.js:1389"
+   ],
+   "summary": "The Casas-Alvero summary in the root README and site results.js says the theorem holds for `abc\\ne0`, dropping the commas from the record README's hypothesis `a,b,c\\ne0`. Over a field the two conditions are equivalent for nonzero scalars, but the summary changes the displayed notation and is a transcription error in the theorem statement.",
+   "evidence": [
+    {
+     "ref": "README.md:444",
+     "observed": "For $`q\\ge15`$ and $`abc\\ne0`$ over an algebraically closed field of characteristic zero, $`X^{2q}+aX^{2q-2}+bX^q+cX`$ has no root in common with at least one of its nonconstant derivatives."
+    },
+    {
+     "ref": "problems/casas-alvero-support-f1/README.md:7",
+     "observed": "We give an independent Lean proof for the family $`X^{2q}+aX^{2q-2}+bX^q+cX`$ ... with $`a,b,c\\ne0`$."
+    },
+    {
+     "ref": "sources/site/assets/results.js:1389",
+     "observed": "summary: For $`q\\ge15`$ and $`abc\\ne0`$ over an algebraically closed field of characteristic zero, ..."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '444p' README.md && sed -n '7p' problems/casas-alvero-support-f1/README.md && sed -n '1389p' /Volumes/GitVault/Username/docxology/Private/audit-sota/sources/site/assets/results.js",
+   "expected": "The root README and site summary use `a,b,c\\ne0`, matching the record README and theorem hypothesis notation.",
+   "actual": "Both summaries use `abc\\ne0`, without defining `abc` as a product.",
+   "proposed_fix": "Replace `abc\\ne0` with `a,b,c\\ne0` in the catalogue summary/root README and regenerate results.js; keep the theorem notation aligned across surfaces.",
+   "acceptance_criteria": [
+    "README.md:444 and the results.js casas summary use `a,b,c\\ne0`.",
+    "The catalogue summary matches the record README hypothesis notation.",
+    "No numeric or mathematical claim changes."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Single transcription/notation defect; over a field a,b,c nonzero is equivalent to abc nonzero for scalars, but the summary's notation drops the commas and differs from the record README. Related to title/summary consistency in ISSUE-042 but a distinct statement-text error.",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "wave2-math-results.json",
+   "_wave": "wave2",
+   "_area": "wave2-math-results"
+  },
+  {
+   "candidate_id": "W2-MATH-03",
+   "suggested_issue_title": "Fix `tree-path-covers` summary wording that calls the earlier cubic-bound note 'subsequent'",
+   "severity": "minor",
+   "category": "docs",
+   "labels": [
+    "documentation",
+    "metadata",
+    "release-history"
+   ],
+   "affected": [
+    "README.md:275-276",
+    "sources/site/assets/results.js:840-843",
+    "problems/tree-path-covers",
+    "problems/tree-slides-not-quadratic"
+   ],
+   "summary": "The root README summary for tree-path-covers says it links to the subsequent cubic bounds, but the cubic note tree-slides-not-quadratic was first added on 2026-12-04 (commit 99d5fe0), a week before tree-path-covers on 2026-12-11 (commit 13e636e). The word subsequent reverses the publication chronology.",
+   "evidence": [
+    {
+     "ref": "README.md:276",
+     "observed": "For every $`k\\ge2`$, reachable pairs ... This note gives the canonical-cover construction and links to the subsequent cubic bounds."
+    },
+    {
+     "ref": "sources/site/assets/results.js:843",
+     "observed": "The same summary text repeats 'links to the subsequent cubic bounds'."
+    },
+    {
+     "ref": "command: git show -s --format='%h %cI %s' 99d5fe0 13e636e in /Volumes/GitVault/Local/tmp/sota-live",
+     "observed": "99d5fe0 2026-12-04T17:06:13-08:00 Publish 50 new results; 13e636e 2026-12-11T11:11:19-08:00 Prepare 89 mathematical results for publication."
+    },
+    {
+     "ref": "data/records.json publication_history",
+     "observed": "tree-slides-not-quadratic first_added_date 2026-12-04; tree-path-covers first_added_date 2026-12-11."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '275,276p' README.md && git log --diff-filter=A --format='%h %cs %s' -- problems/tree-path-covers problems/tree-slides-not-quadratic && python3 -c \"import json; r={x['id']:x['publication_history'] for x in json.load(open('/Volumes/GitVault/Username/docxology/Private/audit-sota/data/records.json'))}; print({k:r[k]['first_added_date'] for k in ['tree-path-covers','tree-slides-not-quadratic']})\"",
+   "expected": "The summary describes the cubic note as a companion (or names it) without asserting it was subsequent, e.g. 'links to the companion cubic bounds'.",
+   "actual": "Calls the earlier 4 December note subsequent relative to the 11 December note.",
+   "proposed_fix": "Reword README.md:276 and the site summary to 'links to the companion cubic bounds' (or name tree-slides-not-quadratic), and regenerate results.js.",
+   "acceptance_criteria": [
+    "README and site summary no longer say 'subsequent cubic bounds' or imply the wrong publication order.",
+    "Record READMEs remain consistent and retain the companion-note reference."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Audit XR-06 also notes missing companion/supersession labels; see W2-MATH-04. This candidate isolates the specific false chronology wording.",
+   "source_finding_ids": [
+    "XR-06",
+    "XR-07"
+   ],
+   "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "wave2-math-results.json",
+   "_wave": "wave2",
+   "_area": "wave2-math-results"
+  },
+  {
+   "candidate_id": "W2-MATH-04",
+   "suggested_issue_title": "Add explicit companion and supersession cross-links for replaced or enhanced records",
+   "severity": "minor",
+   "category": "docs",
+   "labels": [
+    "documentation",
+    "metadata",
+    "citation"
+   ],
+   "affected": [
+    "problems/harmonic-interval-second-floor/README.md:13",
+    "problems/harmonic-interval-unit-fraction/README.md:1-17",
+    "README.md:387-392",
+    "sources/site/assets/results.js:1211-1228",
+    "problems/harmonic-valence-quadratic-pencils/README.md:11",
+    "problems/harmonic-valence-quadratic-pencils/lean/LundbergFamilyCap/WilmshurstColumnTwo/Statement.lean",
+    "problems/wilmshurst-column-two-excess/lean/WilmshurstColumnTwo/Statement.lean",
+    "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Statement.lean"
+   ],
+   "summary": "Explicit replacement/companion relationships are not surfaced consistently. harmonic-interval-second-floor says its Theorem 2 replaces the earlier O(sqrt(log X/loglog X)) bound, but the earlier harmonic-interval-unit-fraction README and catalogue summaries present the old bound with no supersession link. harmonic-valence-quadratic-pencils copies the Statement/Main files of the two earlier harmonic-valence records and credits only SOTA PROJECT without record links; all three remain with no companion marker.",
+   "evidence": [
+    {
+     "ref": "problems/harmonic-interval-second-floor/README.md:13",
+     "observed": "An earlier note of the same authors proved that only finitely many elements ... and the bound $`O(\\sqrt{\\log X/\\log\\log X})`$; Theorem 2 replaces that bound."
+    },
+    {
+     "ref": "problems/harmonic-interval-unit-fraction/README.md:1-17",
+     "observed": "States Theorem 2 with $`C\\sqrt{\\log X/\\log\\log X}`$ and has no mention of replacement or the second-floor note (grep for replace/supersed returns no notice)."
+    },
+    {
+     "ref": "README.md:387-392 and sources/site/assets/results.js:1211-1228",
+     "observed": "Both summaries list harmonic-interval-second-floor and harmonic-interval-unit-fraction separately with the old O(sqrt) bound, without a supersession or companion link."
+    },
+    {
+     "ref": "problems/harmonic-valence-quadratic-pencils/README.md:11",
+     "observed": "The constructions giving $`3n`$ and ... are due to SOTA PROJECT. The upper bound in Part I proves their optimality within this family. (No record links or IDs.)"
+    },
+    {
+     "ref": "command: python sha256 comparison across problems/*/lean in /Volumes/GitVault/Local/tmp/sota-live",
+     "observed": "harmonic-valence-quadratic-pencils/lean/LundbergFamilyCap/WilmshurstColumnTwo/{Statement,Main}.lean are byte-identical to wilmshurst-column-two-excess/lean/WilmshurstColumnTwo/{Statement,Main}.lean, and harmonic-valence-quadratic-pencils/lean/LundbergFamilyCap/HarmonicValenceTwo/Statement.lean and ColumnTwoPencil/HarmonicValenceTwo/Statement.lean are byte-identical to harmonic-valence-column-two/lean/HarmonicValenceTwo/Statement.lean."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '13p' problems/harmonic-interval-second-floor/README.md && sed -n '1,17p' problems/harmonic-interval-unit-fraction/README.md && sed -n '11p' problems/harmonic-valence-quadratic-pencils/README.md && python3 - <<'PY'\nimport hashlib, pathlib\nroot=pathlib.Path('problems')\nfor a,b in [('harmonic-valence-column-two','harmonic-valence-quadratic-pencils'),('wilmshurst-column-two-excess','harmonic-valence-quadratic-pencils')]:\n    ha={hashlib.sha256(p.read_bytes()).hexdigest():str(p.relative_to(root/a/'lean')) for p in (root/a/'lean').rglob('*.lean')}\n    hb={hashlib.sha256(p.read_bytes()).hexdigest():str(p.relative_to(root/b/'lean')) for p in (root/b/'lean').rglob('*.lean')}\n    print(a,[(ha[h],hb[h]) for h in ha.keys() & hb.keys()])\nPY",
+   "expected": "Each replaced/companion/enhanced record and its catalogue summary carries a visible supersession/companion cross-link; copied Statement/Main reuse names and links the source record(s).",
+   "actual": "Old harmonic-interval record and catalogue summaries do not note replacement; harmonic-valence-quadratic-pencils credits only SOTA PROJECT and links no earlier records.",
+   "proposed_fix": "Add relative cross-links and short supersession/companion notes in the READMEs and root/site summaries (and optionally a supersedes/companion metadata field if the site generator is published); keep historical records but label them.",
+   "acceptance_criteria": [
+    "harmonic-interval-unit-fraction README and catalogue summary link to harmonic-interval-second-floor and state the old bound is superseded.",
+    "harmonic-valence-quadratic-pencils README credits and links the two earlier records whose files it reuses.",
+    "Catalogue/site summaries display the companion/supersession relation."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Documentation/metadata only; no mathematical claims change. Overlaps W2-MATH-05 on shared-code disclosure.",
+   "source_finding_ids": [
+    "XR-06"
+   ],
+   "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "wave2-math-results.json",
+   "_wave": "wave2",
+   "_area": "wave2-math-results"
+  },
+  {
+   "candidate_id": "W2-MATH-07",
+   "suggested_issue_title": "State on the site and in citations that research notes are not peer reviewed",
+   "severity": "minor",
+   "category": "site",
+   "labels": [
+    "documentation",
+    "metadata",
+    "site",
+    "citation"
+   ],
+   "affected": [
+    "sources/site/about.html:37,69",
+    "sources/site/catalogue.html:7",
+    "sources/site/assets/publication.js:77-85"
+   ],
+   "summary": "The site calls each PDF a research paper and invites readers to 'Cite the paper', and citation output supplies @misc; nowhere in about/catalogue/publication.js does it say the notes are preprints/research notes and not peer reviewed. The red-team lowered this finding to low but kept the recommendation to add 'not peer reviewed'.",
+   "evidence": [
+    {
+     "ref": "sources/site/about.html:37",
+     "observed": "Each entry includes a guide to the problem, a research paper and a proof you can check in Lean."
+    },
+    {
+     "ref": "sources/site/about.html:69",
+     "observed": "Cite the paper by SOTA PROJECT under its title and include the Git commit you checked."
+    },
+    {
+     "ref": "sources/site/assets/publication.js:77-85",
+     "observed": "citation ref and BibTeX `@misc` entries; no peer-review status statement."
+    },
+    {
+     "ref": "command: python regex over sources/site/*.html and sources/site/assets/{publication,catalogue}.js for peer.review|preprint|not peer",
+     "observed": "0 matches in those files; site copy uses 'research paper'/'paper'."
+    },
+    {
+     "ref": "data/site_entity_evidence.json SE-10 / ERRATA RT-SITE-OSINT-06",
+     "observed": "Red-team correction: @misc and ScholarlyArticle are standard for preprints/notes; keep caveats/recommendation (add 'not peer reviewed') at low severity."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && sed -n '37p;69p' sources/site/about.html && sed -n '77,86p' sources/site/assets/publication.js && grep -rniE 'peer.review|preprint' sources/site/*.html sources/site/assets/publication.js sources/site/assets/catalogue.js",
+   "expected": "About/citation copy and JSON-LD/BibTeX clearly state the notes are not peer reviewed (e.g., 'research note (not peer reviewed)').",
+   "actual": "No peer-review status statement; pages call the notes research papers/papers.",
+   "proposed_fix": "Add a short 'Research notes are not peer reviewed' line to About and the Cite panel; include a preprint/not-peer-reviewed note in BibTeX and research-page metadata; keep @misc.",
+   "acceptance_criteria": [
+    "About/citation UI states the notes are not peer reviewed.",
+    "BibTeX/citation output includes the status.",
+    "No journal/venue/peer-review claim is added."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "SE-10 red-team downgrade to low severity; documentation/metadata clarification, not an accusation of misconduct.",
+   "source_finding_ids": [
+    "SE-10"
+   ],
+   "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "wave2-math-results.json",
+   "_wave": "wave2",
+   "_area": "wave2-math-results"
+  },
+  {
+   "candidate_id": "W2-MATH-08",
+   "suggested_issue_title": "Harden reader rendering: avoid throwing on malformed TeX and validate external link schemes",
+   "severity": "minor",
+   "category": "site",
+   "labels": [
+    "site",
+    "security",
+    "bug"
+   ],
+   "affected": [
+    "sources/site/assets/publication.js:5-11",
+    "sources/site/assets/publication.js:26-29",
+    "sources/site/assets/catalogue.js:177-178"
+   ],
+   "summary": "publication.js calls KaTeX renderToString with throwOnError:true, unlike catalogue.js which uses throwOnError:false; any malformed TeX in a record would abort the reader panel. Its external() helper interpolates a URL into href with HTML escaping only, without the http/https scheme check that prose() applies to inline Markdown links.",
+   "evidence": [
+    {
+     "ref": "sources/site/assets/publication.js:10",
+     "observed": "mathlib.renderToString(tex,{trust:false,throwOnError:true,displayMode:block})"
+    },
+    {
+     "ref": "sources/site/assets/catalogue.js:177-178",
+     "observed": "katex.render(part, span, {throwOnError:false, trust:false});"
+    },
+    {
+     "ref": "sources/site/assets/publication.js:5-6",
+     "observed": "external(url,label,cls='') returns `<a class=\"${cls}\" href=\"${esc(url)}\" ...>` with no URL scheme validation."
+    },
+    {
+     "ref": "sources/site/assets/publication.js:26-28",
+     "observed": "prose() constructs new URL(path, base) and throws Error('Unsupported reference') unless protocol is https: or http:."
+    },
+    {
+     "ref": "data/catalogue_integrity.json CI-12",
+     "observed": "Low finding: external() lacks a scheme allow-list and math() throws; escaping sound for text; no malformed TeX found in current data."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && nl -ba sources/site/assets/publication.js | sed -n '5,11p;22,30p' && nl -ba sources/site/assets/catalogue.js | sed -n '176,179p'",
+   "expected": "Rendering degrades gracefully on malformed TeX and all external link helpers enforce http/https (or explicitly allowed relative paths) before building href.",
+   "actual": "throwOnError:true can abort the panel; external() accepts arbitrary URL strings with HTML escaping only.",
+   "proposed_fix": "Set throwOnError:false (with an error placeholder/fallback) or wrap math() in try/catch; validate `new URL(url, location.href)` protocol in external() to http/https or explicit relative paths; add JS tests for both.",
+   "acceptance_criteria": [
+    "A malformed TeX string renders an error placeholder without throwing.",
+    "external() rejects non-http(s) schemes (e.g., javascript:) while keeping expected relative/file links working.",
+    "Existing catalogue rendering is unaffected."
+   ],
+   "confidence": "medium",
+   "submit_ready": true,
+   "notes": "Audit CI-12; hardening only, no current malformed TeX or untrusted URL data found. Site generator is not in the repo (see ISSUE-029).",
+   "source_finding_ids": [
+    "CI-12"
+   ],
+   "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "wave2-math-results.json",
+   "_wave": "wave2",
+   "_area": "wave2-math-results"
+  },
+  {
+   "candidate_id": "W2-RNT-02",
+   "suggested_issue_title": "Point the README Lean 4 CI badge at the canonical continuable-intelligence/RNT-LIGHT repository",
+   "severity": "minor",
+   "category": "metadata",
+   "labels": [
+    "metadata",
+    "documentation",
+    "ci"
+   ],
+   "affected": [
+    "README.md:3",
+    "https://github.com/alvovich/RNT-LIGHT/actions/workflows/lean.yml"
+   ],
+   "summary": "README line 3 links the Lean 4 CI badge to github.com/alvovich/RNT-LIGHT, the previous owner alias, while the repository is published as continuable-intelligence/RNT-LIGHT in GitHub metadata and clone origin.",
+   "evidence": [
+    {
+     "ref": "sources/rnt-light/README.md:3",
+     "observed": "[![Lean 4 CI](https://github.com/alvovich/RNT-LIGHT/actions/workflows/lean.yml/badge.svg)](https://github.com/alvovich/RNT-LIGHT/actions/workflows/lean.yml)"
+    },
+    {
+     "ref": "red-team/live/all-repos/RNT-LIGHT.repo.json",
+     "observed": "\"full_name\": \"continuable-intelligence/RNT-LIGHT\"."
+    },
+    {
+     "ref": "command: git -C /Volumes/GitVault/Local/tmp/rnt-light-live remote -v",
+     "observed": "origin https://github.com/continuable-intelligence/RNT-LIGHT.git (fetch/push)."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && sed -n '3p' sources/rnt-light/README.md && jq -r .full_name red-team/live/all-repos/RNT-LIGHT.repo.json",
+   "expected": "The badge image and target use https://github.com/continuable-intelligence/RNT-LIGHT/actions/workflows/lean.yml.",
+   "actual": "Both URLs use the old alvovich owner alias.",
+   "proposed_fix": "Replace the two alvovich/RNT-LIGHT URLs on README.md:3 with continuable-intelligence/RNT-LIGHT; optionally add a check that repository-owner URLs use the canonical owner.",
+   "acceptance_criteria": [
+    "README.md:3 uses github.com/continuable-intelligence/RNT-LIGHT for both the badge image and its link.",
+    "No tracked file uses the old alvovich/RNT-LIGHT repository path."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Old GitHub user aliases often redirect, but every API, metadata and clone link uses continuable-intelligence.",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/RNT-LIGHT",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "rnt-light.json",
+   "_wave": "wave2",
+   "_area": "rnt-light"
+  },
+  {
+   "candidate_id": "W2-RNT-03",
+   "suggested_issue_title": "Refresh the provenance manifest's generated_at timestamp after its later hash rebinding",
+   "severity": "minor",
+   "category": "metadata",
+   "labels": [
+    "metadata",
+    "provenance",
+    "documentation"
+   ],
+   "affected": [
+    "artifacts/provenance-manifest-v2.json:469",
+    "artifacts/provenance-manifest-v2.json:309,321,369,393,435",
+    "commit 68d59a6",
+    "commit db2a296",
+    "README.md",
+    "scripts/check_docs.py",
+    "tests/reference/test_docs_claims.py",
+    ".github/workflows/lean.yml"
+   ],
+   "summary": "The provenance manifest says generated_at 2026-09-02T19:24:00Z, but its evidence hashes were later rebound in commits 68d59a6 (2026-09-03) and db2a296 (2026-09-07) to files changed in those commits (workflow, README, check_docs.py, test_docs_claims.py). The current README/check_docs/test hashes match files changed on 7 September, five days after the advertised generation timestamp.",
+   "evidence": [
+    {
+     "ref": "sources/rnt-light/artifacts/provenance-manifest-v2.json:469",
+     "observed": "\"generated_at\": \"2026-09-02T19:24:00Z\"."
+    },
+    {
+     "ref": "sources/rnt-light/artifacts/provenance-manifest-v2.json:309,321,369,393,435",
+     "observed": "Current hashes f1fe3933... for .github/workflows/lean.yml; 91f231d9... for README.md; 0f8bfbc0... for scripts/check_docs.py; 274f9609... for tests/reference/test_docs_claims.py."
+    },
+    {
+     "ref": "commit db2a296 (2026-09-07T13:27:15-07:00, docs: lead README with mixed-response utility and proved contribution)",
+     "observed": "git show db2a296 -- artifacts/provenance-manifest-v2.json updates the README.md, scripts/check_docs.py and tests/reference/test_docs_claims.py sha256 entries without changing generated_at."
+    },
+    {
+     "ref": "commit 68d59a6 (2026-09-03T10:17:32-07:00, release: rebind evidence digests to the updated CI workflow)",
+     "observed": "git show 68d59a6 -- artifacts/provenance-manifest-v2.json updates the .github/workflows/lean.yml sha256 entry without changing generated_at."
+    },
+    {
+     "ref": "command: sha256sum README.md scripts/check_docs.py tests/reference/test_docs_claims.py .github/workflows/lean.yml in /Volumes/GitVault/Local/tmp/rnt-light-live",
+     "observed": "91f231d9aad584d40a79429d9fa4185d2f3a9f0db18ded28d73150e8b509e1f5 README.md; 0f8bfbc0e8ec44d41ed668671c724263658fdf171cb05df2a345760ab62d0a91 scripts/check_docs.py; 274f960951bdffc111fea2df069aa0fed23ec528e680a72370d9fd5bad0aa793 tests/reference/test_docs_claims.py; f1fe39334d40c5b194645969bed0c7209a6c31f5261fb59d690a8cbbb86cfcee .github/workflows/lean.yml."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Local/tmp/rnt-light-live && grep -n generated_at artifacts/provenance-manifest-v2.json && git show -s --format='%h %cI %s' db2a296 68d59a6 && git show db2a296 -- artifacts/provenance-manifest-v2.json | head -60",
+   "expected": "Manifest timestamp (or a separate hashes_rebound_at/last_verified_at field) reflects the latest evidence hash binding, or the manifest documents that only hashes were rebound after generation.",
+   "actual": "generated_at remains 2026-09-02T19:24:00Z while hashes bind files from 2026-09-03 and 2026-09-07.",
+   "proposed_fix": "Update generated_at when rebinding hashes, or add hashes_rebound_at and a short rebinding note; add a check_provenance.py warning when an evidence file's last-modifying commit is newer than generated_at.",
+   "acceptance_criteria": [
+    "Manifest timestamp/rebind metadata is consistent with the commits that last changed its evidence hashes.",
+    "check_provenance.py checks or documents the timestamp semantics.",
+    "All 49 current evidence hashes still validate."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Does not affect file hash verification; all 49 provenance evidence hashes currently match (verified in this run).",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/RNT-LIGHT",
+   "relationship": "new",
+   "related_issue_id": "",
+   "_file": "rnt-light.json",
+   "_wave": "wave2",
+   "_area": "rnt-light"
+  },
+  {
+   "candidate_id": "W2-RNT-06",
+   "suggested_issue_title": "Tag the RNT-LIGHT release and add GitHub Releases and CITATION.cff for the versioned artifacts",
+   "severity": "minor",
+   "category": "release-history",
+   "labels": [
+    "release-history",
+    "metadata",
+    "citation"
+   ],
+   "affected": [
+    "RNT-LIGHT tags: none",
+    "README.md:1,221,341,486,509,536",
+    "artifacts/release-stats-v1.json",
+    "artifacts/star-response-benchmark-v1.json",
+    "artifacts/provenance-manifest-v2.json",
+    "CITATION.cff (absent)"
+   ],
+   "summary": "RNT-LIGHT describes itself as a release with versioned artifacts (release-stats-v1, star-response-benchmark-v1, provenance-manifest-v2) and asks readers to cite/check a Git commit, but the repository has no tags, no GitHub Releases, and no CITATION.cff.",
+   "evidence": [
+    {
+     "ref": "red-team/live/all-repos/RNT-LIGHT.tags.json",
+     "observed": "[] (no tags); git tag -l in /Volumes/GitVault/Local/tmp/rnt-light-live is empty and git ls-remote --tags origin returns nothing."
+    },
+    {
+     "ref": "sources/rnt-light/README.md:221,341,486,509,536",
+     "observed": "\"The versioned artifact...\", \"This release implements...\", \"The release establishes...\", \"This release completes...\", \"versioned provenance artifacts.\""
+    },
+    {
+     "ref": "sources/rnt-light/artifacts/release-stats-v1.json",
+     "observed": "schema rnt-light.release-stats.v1 with release_artifact_sha256 map for 36 files."
+    },
+    {
+     "ref": "sources/rnt-light/ (tree)",
+     "observed": "No CITATION.cff at repository root."
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Local/tmp/rnt-light-live && git tag -l && git ls-remote --tags origin && test ! -f CITATION.cff && echo no-citation-cff; cat /Volumes/GitVault/Username/docxology/Private/audit-sota/red-team/live/all-repos/RNT-LIGHT.tags.json",
+   "expected": "A release commit is tagged, a GitHub Release links the versioned artifacts with their SHA-256 digests, and CITATION.cff records title, author, version, release date and repository URL.",
+   "actual": "No tags, no GitHub Releases, and no CITATION.cff.",
+   "proposed_fix": "Create a signed annotated tag at the chosen release commit (db2a296 or successor), a GitHub Release referencing the artifact digests, and a CITATION.cff aligned with README attribution; mention the tag in README.",
+   "acceptance_criteria": [
+    "A tag exists at the release commit and a GitHub Release links the artifacts.",
+    "CITATION.cff lists title, author, version, release date and repository URL.",
+    "README cites the tagged release."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Analogous to math-results ISSUE-017 (expands); no claim of proof invalidity.",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/RNT-LIGHT",
+   "relationship": "expands",
+   "related_issue_id": "ISSUE-017",
+   "_file": "rnt-light.json",
+   "_wave": "wave2",
+   "_area": "rnt-light"
+  },
+  {
+   "candidate_id": "W2-RNT-08",
+   "suggested_issue_title": "Add SECURITY.md, issue templates and contribution guidance to RNT-LIGHT",
+   "severity": "minor",
+   "category": "security",
+   "labels": [
+    "security",
+    "governance",
+    "documentation"
+   ],
+   "affected": [
+    "RNT-LIGHT repository root: SECURITY.md, CONTRIBUTING.md, CODEOWNERS absent",
+    ".github/ISSUE_TEMPLATE/ absent",
+    "README.md:538-541",
+    "red-team/live/all-repos/RNT-LIGHT.repo.json"
+   ],
+   "summary": "Repository metadata has issues enabled, but the tree has no SECURITY.md, CONTRIBUTING.md, CODEOWNERS or .github/ISSUE_TEMPLATE files; README ends with a short contribution paragraph. Users have no documented private vulnerability-reporting channel or issue/PR expectations.",
+   "evidence": [
+    {
+     "ref": "sources/rnt-light/ (97-file snapshot tree)",
+     "observed": "No SECURITY.md, CONTRIBUTING.md, CODEOWNERS or .github/ISSUE_TEMPLATE files."
+    },
+    {
+     "ref": "red-team/live/all-repos/RNT-LIGHT.repo.json",
+     "observed": "has_issues: true; open_issues_count: 0."
+    },
+    {
+     "ref": "sources/rnt-light/README.md:538-541",
+     "observed": "\"Contributions are welcome when a proposed extension identifies its operator and observable, states its evidence class, proves the required bridge, and includes an independent falsification path. RNT-LIGHT is distributed under the Apache License 2.0.\""
+    }
+   ],
+   "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota/sources/rnt-light && ls -d SECURITY.md CONTRIBUTING.md CODEOWNERS .github/ISSUE_TEMPLATE 2>&1; tail -5 README.md",
+   "expected": "SECURITY.md with a private disclosure contact and scope, CONTRIBUTING.md with build/gate and PR expectations, and issue templates are present and linked from README.",
+   "actual": "These governance/security files are absent.",
+   "proposed_fix": "Add SECURITY.md (reporting contact, supported versions/scope), CONTRIBUTING.md (reproduction gate `scripts/reproduce.py`, PR rules), issue templates and optional CODEOWNERS; link them from README.",
+   "acceptance_criteria": [
+    "SECURITY.md exists with a reporting contact and scope.",
+    "Issue/PR templates and CONTRIBUTING.md exist and reference `scripts/reproduce.py`.",
+    "README links the policy and contribution files."
+   ],
+   "confidence": "high",
+   "submit_ready": true,
+   "notes": "Analogous to math-results ISSUE-018 (expands). No vulnerability is alleged.",
+   "source_finding_ids": [],
+   "target_repo": "continuable-intelligence/RNT-LIGHT",
+   "relationship": "expands",
+   "related_issue_id": "ISSUE-018",
+   "_file": "rnt-light.json",
+   "_wave": "wave2",
+   "_area": "rnt-light"
+  }
+ ]
+}

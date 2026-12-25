@@ -1,0 +1,412 @@
+{
+  "area": "wave2-math-results",
+  "candidates": [
+    {
+      "candidate_id": "W2-MATH-01",
+      "suggested_issue_title": "Add the missing `lake exe cache get` step to the About-page quickstart commands",
+      "severity": "medium",
+      "category": "docs",
+      "labels": ["documentation", "build-instructions", "lean", "site"],
+      "affected": [
+        "sources/site/about.html:57-62",
+        "README.md:464-471",
+        "problems/token-sliding-distances/README.md:29-34"
+      ],
+      "summary": "The About page's Verify-a-result section says the shown commands fetch the Mathlib cache and build the token-sliding example, but the #commands pre block runs only git clone/checkout/cd/lake build with no `lake exe cache get`. The root README recipe at README.md:464-471 includes `lake exe cache get` before `lake build`. ISSUE-013 covers 57 record/Lean READMEs and 44 papers.js command fields, but not this static About-page block.",
+      "evidence": [
+        {
+          "ref": "sources/site/about.html:57",
+          "observed": "For a first build, install Git and Lean with Elan. These commands download the collection, fetch the Mathlib cache and build the token-sliding example."
+        },
+        {
+          "ref": "sources/site/about.html:58-62",
+          "observed": "pre id=commands: git clone ... && cd ... && git checkout --detach fa9259a... && cd problems/token-sliding-distances/lean && lake build (no `lake exe cache get`)."
+        },
+        {
+          "ref": "README.md:464-471",
+          "observed": "The root recipe includes `lake exe cache get` then `lake build` and text says 'The cache command downloads precompiled mathlib files. To build another result, run the same Lake commands in its lean/ directory.'"
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && sed -n '57,62p' sources/site/about.html && sed -n '464,471p' /Volumes/GitVault/Local/tmp/sota-live/README.md",
+      "expected": "The About page's displayed commands include `lake exe cache get` before `lake build`, matching its prose and the root README.",
+      "actual": "The #commands block omits `lake exe cache get`; a fresh reader following it triggers a full Mathlib source build.",
+      "proposed_fix": "Insert `lake exe cache get &&` before `lake build` in the About page command block (and the copied command), and add a check that any page promising cache fetching includes the command.",
+      "acceptance_criteria": [
+        "sources/site/about.html #commands contains `lake exe cache get` before `lake build`.",
+        "The About-page copy button copies the full corrected command.",
+        "A static docs check covers about.html alongside papers.js record commands."
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "notes": "Same root cause as ISSUE-013 (expands); about.html was not in that issue's affected list. No mathematical claim changes.",
+      "source_finding_ids": [],
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "expands",
+      "related_issue_id": "ISSUE-013"
+    },
+    {
+      "candidate_id": "W2-MATH-02",
+      "suggested_issue_title": "Fix the Casas-Alvero catalogue summary to state `a,b,c\\ne0`, not `abc\\ne0`",
+      "severity": "minor",
+      "category": "statement-fidelity",
+      "labels": ["documentation", "statement-fidelity", "metadata"],
+      "affected": [
+        "README.md:444",
+        "problems/casas-alvero-support-f1/README.md:7",
+        "sources/site/assets/results.js:1389"
+      ],
+      "summary": "The Casas-Alvero summary in the root README and site results.js says the theorem holds for `abc\\ne0`, dropping the commas from the record README's hypothesis `a,b,c\\ne0`. Over a field the two conditions are equivalent for nonzero scalars, but the summary changes the displayed notation and is a transcription error in the theorem statement.",
+      "evidence": [
+        {
+          "ref": "README.md:444",
+          "observed": "For $`q\\ge15`$ and $`abc\\ne0`$ over an algebraically closed field of characteristic zero, $`X^{2q}+aX^{2q-2}+bX^q+cX`$ has no root in common with at least one of its nonconstant derivatives."
+        },
+        {
+          "ref": "problems/casas-alvero-support-f1/README.md:7",
+          "observed": "We give an independent Lean proof for the family $`X^{2q}+aX^{2q-2}+bX^q+cX`$ ... with $`a,b,c\\ne0`$."
+        },
+        {
+          "ref": "sources/site/assets/results.js:1389",
+          "observed": "summary: For $`q\\ge15`$ and $`abc\\ne0`$ over an algebraically closed field of characteristic zero, ..."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '444p' README.md && sed -n '7p' problems/casas-alvero-support-f1/README.md && sed -n '1389p' /Volumes/GitVault/Username/docxology/Private/audit-sota/sources/site/assets/results.js",
+      "expected": "The root README and site summary use `a,b,c\\ne0`, matching the record README and theorem hypothesis notation.",
+      "actual": "Both summaries use `abc\\ne0`, without defining `abc` as a product.",
+      "proposed_fix": "Replace `abc\\ne0` with `a,b,c\\ne0` in the catalogue summary/root README and regenerate results.js; keep the theorem notation aligned across surfaces.",
+      "acceptance_criteria": [
+        "README.md:444 and the results.js casas summary use `a,b,c\\ne0`.",
+        "The catalogue summary matches the record README hypothesis notation.",
+        "No numeric or mathematical claim changes."
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "notes": "Single transcription/notation defect; over a field a,b,c nonzero is equivalent to abc nonzero for scalars, but the summary's notation drops the commas and differs from the record README. Related to title/summary consistency in ISSUE-042 but a distinct statement-text error.",
+      "source_finding_ids": [],
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "new",
+      "related_issue_id": ""
+    },
+    {
+      "candidate_id": "W2-MATH-03",
+      "suggested_issue_title": "Fix `tree-path-covers` summary wording that calls the earlier cubic-bound note 'subsequent'",
+      "severity": "minor",
+      "category": "docs",
+      "labels": ["documentation", "metadata", "release-history"],
+      "affected": [
+        "README.md:275-276",
+        "sources/site/assets/results.js:840-843",
+        "problems/tree-path-covers",
+        "problems/tree-slides-not-quadratic"
+      ],
+      "summary": "The root README summary for tree-path-covers says it links to the subsequent cubic bounds, but the cubic note tree-slides-not-quadratic was first added on 2026-12-04 (commit 99d5fe0), a week before tree-path-covers on 2026-12-11 (commit 13e636e). The word subsequent reverses the publication chronology.",
+      "evidence": [
+        {
+          "ref": "README.md:276",
+          "observed": "For every $`k\\ge2`$, reachable pairs ... This note gives the canonical-cover construction and links to the subsequent cubic bounds."
+        },
+        {
+          "ref": "sources/site/assets/results.js:843",
+          "observed": "The same summary text repeats 'links to the subsequent cubic bounds'."
+        },
+        {
+          "ref": "command: git show -s --format='%h %cI %s' 99d5fe0 13e636e in /Volumes/GitVault/Local/tmp/sota-live",
+          "observed": "99d5fe0 2026-12-04T17:06:13-08:00 Publish 50 new results; 13e636e 2026-12-11T11:11:19-08:00 Prepare 89 mathematical results for publication."
+        },
+        {
+          "ref": "data/records.json publication_history",
+          "observed": "tree-slides-not-quadratic first_added_date 2026-12-04; tree-path-covers first_added_date 2026-12-11."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '275,276p' README.md && git log --diff-filter=A --format='%h %cs %s' -- problems/tree-path-covers problems/tree-slides-not-quadratic && python3 -c \"import json; r={x['id']:x['publication_history'] for x in json.load(open('/Volumes/GitVault/Username/docxology/Private/audit-sota/data/records.json'))}; print({k:r[k]['first_added_date'] for k in ['tree-path-covers','tree-slides-not-quadratic']})\"",
+      "expected": "The summary describes the cubic note as a companion (or names it) without asserting it was subsequent, e.g. 'links to the companion cubic bounds'.",
+      "actual": "Calls the earlier 4 December note subsequent relative to the 11 December note.",
+      "proposed_fix": "Reword README.md:276 and the site summary to 'links to the companion cubic bounds' (or name tree-slides-not-quadratic), and regenerate results.js.",
+      "acceptance_criteria": [
+        "README and site summary no longer say 'subsequent cubic bounds' or imply the wrong publication order.",
+        "Record READMEs remain consistent and retain the companion-note reference."
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "notes": "Audit XR-06 also notes missing companion/supersession labels; see W2-MATH-04. This candidate isolates the specific false chronology wording.",
+      "source_finding_ids": ["XR-06", "XR-07"],
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "new",
+      "related_issue_id": ""
+    },
+    {
+      "candidate_id": "W2-MATH-04",
+      "suggested_issue_title": "Add explicit companion and supersession cross-links for replaced or enhanced records",
+      "severity": "minor",
+      "category": "docs",
+      "labels": ["documentation", "metadata", "citation"],
+      "affected": [
+        "problems/harmonic-interval-second-floor/README.md:13",
+        "problems/harmonic-interval-unit-fraction/README.md:1-17",
+        "README.md:387-392",
+        "sources/site/assets/results.js:1211-1228",
+        "problems/harmonic-valence-quadratic-pencils/README.md:11",
+        "problems/harmonic-valence-quadratic-pencils/lean/LundbergFamilyCap/WilmshurstColumnTwo/Statement.lean",
+        "problems/wilmshurst-column-two-excess/lean/WilmshurstColumnTwo/Statement.lean",
+        "problems/harmonic-valence-column-two/lean/HarmonicValenceTwo/Statement.lean"
+      ],
+      "summary": "Explicit replacement/companion relationships are not surfaced consistently. harmonic-interval-second-floor says its Theorem 2 replaces the earlier O(sqrt(log X/loglog X)) bound, but the earlier harmonic-interval-unit-fraction README and catalogue summaries present the old bound with no supersession link. harmonic-valence-quadratic-pencils copies the Statement/Main files of the two earlier harmonic-valence records and credits only SOTA PROJECT without record links; all three remain with no companion marker.",
+      "evidence": [
+        {
+          "ref": "problems/harmonic-interval-second-floor/README.md:13",
+          "observed": "An earlier note of the same authors proved that only finitely many elements ... and the bound $`O(\\sqrt{\\log X/\\log\\log X})`$; Theorem 2 replaces that bound."
+        },
+        {
+          "ref": "problems/harmonic-interval-unit-fraction/README.md:1-17",
+          "observed": "States Theorem 2 with $`C\\sqrt{\\log X/\\log\\log X}`$ and has no mention of replacement or the second-floor note (grep for replace/supersed returns no notice)."
+        },
+        {
+          "ref": "README.md:387-392 and sources/site/assets/results.js:1211-1228",
+          "observed": "Both summaries list harmonic-interval-second-floor and harmonic-interval-unit-fraction separately with the old O(sqrt) bound, without a supersession or companion link."
+        },
+        {
+          "ref": "problems/harmonic-valence-quadratic-pencils/README.md:11",
+          "observed": "The constructions giving $`3n`$ and ... are due to SOTA PROJECT. The upper bound in Part I proves their optimality within this family. (No record links or IDs.)"
+        },
+        {
+          "ref": "command: python sha256 comparison across problems/*/lean in /Volumes/GitVault/Local/tmp/sota-live",
+          "observed": "harmonic-valence-quadratic-pencils/lean/LundbergFamilyCap/WilmshurstColumnTwo/{Statement,Main}.lean are byte-identical to wilmshurst-column-two-excess/lean/WilmshurstColumnTwo/{Statement,Main}.lean, and harmonic-valence-quadratic-pencils/lean/LundbergFamilyCap/HarmonicValenceTwo/Statement.lean and ColumnTwoPencil/HarmonicValenceTwo/Statement.lean are byte-identical to harmonic-valence-column-two/lean/HarmonicValenceTwo/Statement.lean."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '13p' problems/harmonic-interval-second-floor/README.md && sed -n '1,17p' problems/harmonic-interval-unit-fraction/README.md && sed -n '11p' problems/harmonic-valence-quadratic-pencils/README.md && python3 - <<'PY'\nimport hashlib, pathlib\nroot=pathlib.Path('problems')\nfor a,b in [('harmonic-valence-column-two','harmonic-valence-quadratic-pencils'),('wilmshurst-column-two-excess','harmonic-valence-quadratic-pencils')]:\n    ha={hashlib.sha256(p.read_bytes()).hexdigest():str(p.relative_to(root/a/'lean')) for p in (root/a/'lean').rglob('*.lean')}\n    hb={hashlib.sha256(p.read_bytes()).hexdigest():str(p.relative_to(root/b/'lean')) for p in (root/b/'lean').rglob('*.lean')}\n    print(a,[(ha[h],hb[h]) for h in ha.keys() & hb.keys()])\nPY",
+      "expected": "Each replaced/companion/enhanced record and its catalogue summary carries a visible supersession/companion cross-link; copied Statement/Main reuse names and links the source record(s).",
+      "actual": "Old harmonic-interval record and catalogue summaries do not note replacement; harmonic-valence-quadratic-pencils credits only SOTA PROJECT and links no earlier records.",
+      "proposed_fix": "Add relative cross-links and short supersession/companion notes in the READMEs and root/site summaries (and optionally a supersedes/companion metadata field if the site generator is published); keep historical records but label them.",
+      "acceptance_criteria": [
+        "harmonic-interval-unit-fraction README and catalogue summary link to harmonic-interval-second-floor and state the old bound is superseded.",
+        "harmonic-valence-quadratic-pencils README credits and links the two earlier records whose files it reuses.",
+        "Catalogue/site summaries display the companion/supersession relation."
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "notes": "Documentation/metadata only; no mathematical claims change. Overlaps W2-MATH-05 on shared-code disclosure.",
+      "source_finding_ids": ["XR-06"],
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "new",
+      "related_issue_id": ""
+    },
+    {
+      "candidate_id": "W2-MATH-05",
+      "suggested_issue_title": "Disclose embedded and shared Lean projects and repeated headline declarations in the catalogue",
+      "severity": "medium",
+      "category": "duplication",
+      "labels": ["documentation", "provenance", "duplication", "lean"],
+      "affected": [
+        "README.md:16",
+        "problems/exact-query-all-gaps (107 .lean files; contains all 25 files of exact-query-unbalance-eight)",
+        "problems/qubit-mub-blocks (28 .lean) / qubit-mub-incompatibility (25 .lean): 21 shared files",
+        "problems/g1-stability-and-zames-falb (84 .lean) / g1-absolute-stability-interval (30 .lean): 18 shared files",
+        "problems/harmonic-interval-value-two-count (18 .lean) contains all 9 files of harmonic-interval-value-two",
+        "problems/seidel-volume-sampling (12 .lean) / two-column-equality (15 .lean): 7 shared files",
+        "repeated documented headline declarations: G1AbsStability.robustlyStable_of_cert9; CayleyPGroupTimesTwo.layer_hamiltonian; ExactUnbalanceEight.main",
+        "177 cross-record duplicate-hash .lean groups covering 428 files; 43 records share at least one .lean file"
+      ],
+      "summary": "The catalogue's 202 entries include projects that embed or copy another record's Lean project and three headline declarations repeated under two record ids, but root/record summaries mostly do not tell readers which entries share a proof base. Fresh-clone comparison finds 177 cross-record identical .lean hash groups covering 428 files (43 records share at least one file); exact-query-all-gaps contains all 25 files of exact-query-unbalance-eight, harmonic-interval-value-two-count contains all 9 files of harmonic-interval-value-two, qubit-mub-blocks shares 21 files with qubit-mub-incompatibility, g1-stability-and-zames-falb shares 18 files with g1-absolute-stability-interval, and two-column-equality shares 7 files with seidel-volume-sampling; three documented headline declarations repeat across two records each.",
+      "evidence": [
+        {
+          "ref": "README.md:16",
+          "observed": "Each entry includes a guide, a research note and one or more standalone Lean projects."
+        },
+        {
+          "ref": "command: python sha256 scan over /Volumes/GitVault/Local/tmp/sota-live/problems/*/lean/**/*.lean",
+          "observed": "177 cross-record identical .lean hash groups cover 428 files; 43 records share at least one .lean file. exact-query-all-gaps shares 25 hashes with exact-query-unbalance-eight (all 25 of the latter's files); harmonic-interval-value-two-count shares all 9 files of harmonic-interval-value-two; qubit-mub-blocks / qubit-mub-incompatibility share 21; g1-stability-and-zames-falb / g1-absolute-stability-interval share 18; two-column-equality / seidel-volume-sampling share 7."
+        },
+        {
+          "ref": "data/papers.json declarations (and fresh-clone paths)",
+          "observed": "Three documented headline declarations repeat across two records each: G1AbsStability.robustlyStable_of_cert9 (g1-absolute-stability-interval, g1-stability-and-zames-falb); CayleyPGroupTimesTwo.layer_hamiltonian (hamiltonian-cayley-p-times-two, witte-pgroup-hamiltonian); ExactUnbalanceEight.main (exact-query-all-gaps, exact-query-unbalance-eight)."
+        },
+        {
+          "ref": "problems/exact-query-all-gaps/README.md:17,25",
+          "observed": "Credits the earlier note and reproduces Theorem 3; positive but the embedding is not stated in the root/site summary layer."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && python3 - <<'PY'\nimport hashlib, pathlib, collections\nroot=pathlib.Path('problems')\nby=collections.defaultdict(set); files={}\nfor p in root.rglob('*.lean'):\n    rid=p.relative_to(root).parts[0]; h=hashlib.sha256(p.read_bytes()).hexdigest(); by[h].add(rid); files[h]=files.get(h,0)+1\ncross=[h for h,v in by.items() if len(v)>1]\nprint('groups',len(cross),'files',sum(files[h] for h in cross),'records',len(set().union(*[by[h] for h in cross])))\n# for a named pair count shared hashes and total files\nfor a,b in [('exact-query-all-gaps','exact-query-unbalance-eight'),('harmonic-interval-value-two','harmonic-interval-value-two-count'),('qubit-mub-blocks','qubit-mub-incompatibility'),('g1-absolute-stability-interval','g1-stability-and-zames-falb'),('seidel-volume-sampling','two-column-equality')]:\n    ha={hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/a/'lean').rglob('*.lean')}\n    hb={hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/b/'lean').rglob('*.lean')}\n    print(a,b,len(ha&hb))\nPY",
+      "expected": "Summaries/record READMEs disclose embedded or shared proof projects and repeated headline declarations (or duplicate support libraries are deduplicated and cite one canonical package), so readers can see which entries share a proof base.",
+      "actual": "The catalogue presents 202 entries with only occasional README-level credit; summary/root surfaces do not disclose shared/embedded Lean projects or repeated headline declarations.",
+      "proposed_fix": "Add a companion/reuses note in the root and record summaries for each embedded/shared project (or publish a reuse map in catalogue metadata), deduplicate shared support libraries where practical, and add a check that repeated documented declarations are intentional and disclosed.",
+      "acceptance_criteria": [
+        "Every record that embeds all files of another record or shares a documented headline declaration has a visible cross-reference in its summary/README.",
+        "A reproducible check reports the shared-file graph and the three repeated declarations.",
+        "Optional: copied support libraries are deduplicated or linked to one canonical package."
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "notes": "Audit XR-04/XR-05. Standalone remains true in the no-path-dependency sense; this is a documentation/packaging/provenance issue, not a proof-falsity claim. Cross-reference W2-MATH-04.",
+      "source_finding_ids": ["XR-04", "XR-05"],
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "new",
+      "related_issue_id": ""
+    },
+    {
+      "candidate_id": "W2-MATH-06",
+      "suggested_issue_title": "Require a non-vacuous per-project verification receipt before an ancestor run becomes the reuse base",
+      "severity": "medium",
+      "category": "workflow",
+      "labels": ["workflow", "ci", "verification", "provenance"],
+      "affected": [
+        ".github/workflows/lean.yml:43-63,149-169",
+        "sources/github/workflow_runs.json",
+        "sources/github/jobs/50964215943.json",
+        "sources/github/logs/run-50964215943.log:197",
+        "commit e18ec6c6a430dd85026b8e6f919210b4a71fa3b7"
+      ],
+      "summary": "The plan step treats the latest conclusion-success push/workflow_dispatch ancestor as the verification base and marks every project in that commit's inventory verified, without checking that the run built or verified those projects. Run 50964215943 at e18ec6c concluded success in 13 seconds with its build job skipped after the withdrawal (scope reported 13 changed projects, zero builds). That vacuous success can become the base for subsequent increments; no per-project run receipt is recorded.",
+      "evidence": [
+        {
+          "ref": ".github/workflows/lean.yml:43-56",
+          "observed": "gh run list --workflow lean.yml --branch BRANCH --status success --limit 100 selects newest successful push/workflow_dispatch ancestor as base; no non-vacuity or count filter."
+        },
+        {
+          "ref": ".github/workflows/lean.yml:154-160",
+          "observed": "verified = {inputs: project for project, inputs in inventory(base)}; history extends from other successful ancestor SHAs; no per-project run/job receipt is checked."
+        },
+        {
+          "ref": "sources/github/workflow_runs.json",
+          "observed": "Run 50964215943 at e18ec6c concluded success; created 2026-12-22T03:34:03Z, updated 2026-12-22T03:34:16Z."
+        },
+        {
+          "ref": "sources/github/jobs/50964215943.json",
+          "observed": "Discover proof projects 157333786994 success; Build proof projects (group ${{ matrix.group }}) skipped."
+        },
+        {
+          "ref": "sources/github/logs/run-50964215943.log:197",
+          "observed": "scope: 13 project(s) changed since e7d8a147be97ee60665c52f957ca1d5fa5e325e1; no group was built (build job skipped)."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq -r '.workflow_runs[] | select(.id==50964215943) | [.head_sha[0:7],.conclusion,.created_at,.updated_at] | @tsv' sources/github/workflow_runs.json && jq -r '.jobs[] | [.name,.conclusion] | @tsv' sources/github/jobs/50964215943.json && grep -n 'scope:.*changed' sources/github/logs/run-50964215943.log && cd /Volumes/GitVault/Local/tmp/sota-live && nl -ba .github/workflows/lean.yml | sed -n '43,56p;149,160p'",
+      "expected": "A base commit is trusted only with per-project receipts (run/job id plus input hash) showing each reused project built successfully; vacuous count=0 successes do not advance verification provenance, or are annotated as inheriting provenance from a named prior run.",
+      "actual": "The newest success ancestor sets the full inventory verified; a 13-second plan-only success with skipped build becomes the base.",
+      "proposed_fix": "Record/derive per-project verification receipts keyed by input hash with run/job id; ignore vacuous successes as base (or carry forward only projects with receipts); require a recorded build receipt for every reused project; add a plan-log assertion for reused-project receipts.",
+      "acceptance_criteria": [
+        "Plan refuses to treat a count=0 success with no built projects as verifying a project inventory unless it inherits named receipts.",
+        "Plan logs include a verification run/job per reused project.",
+        "A test where a vacuous success is followed by a changed commit rebuilds or points to a real receipt."
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "notes": "Audit GH-07. Related to reuse-key/whole-tree trust in ISSUE-030 (expands) and cancelled-run recovery ISSUE-056; no claim of mathematical error.",
+      "source_finding_ids": ["GH-07"],
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "expands",
+      "related_issue_id": "ISSUE-030"
+    },
+    {
+      "candidate_id": "W2-MATH-07",
+      "suggested_issue_title": "State on the site and in citations that research notes are not peer reviewed",
+      "severity": "minor",
+      "category": "site",
+      "labels": ["documentation", "metadata", "site", "citation"],
+      "affected": [
+        "sources/site/about.html:37,69",
+        "sources/site/catalogue.html:7",
+        "sources/site/assets/publication.js:77-85"
+      ],
+      "summary": "The site calls each PDF a research paper and invites readers to 'Cite the paper', and citation output supplies @misc; nowhere in about/catalogue/publication.js does it say the notes are preprints/research notes and not peer reviewed. The red-team lowered this finding to low but kept the recommendation to add 'not peer reviewed'.",
+      "evidence": [
+        {
+          "ref": "sources/site/about.html:37",
+          "observed": "Each entry includes a guide to the problem, a research paper and a proof you can check in Lean."
+        },
+        {
+          "ref": "sources/site/about.html:69",
+          "observed": "Cite the paper by SOTA PROJECT under its title and include the Git commit you checked."
+        },
+        {
+          "ref": "sources/site/assets/publication.js:77-85",
+          "observed": "citation ref and BibTeX `@misc` entries; no peer-review status statement."
+        },
+        {
+          "ref": "command: python regex over sources/site/*.html and sources/site/assets/{publication,catalogue}.js for peer.review|preprint|not peer",
+          "observed": "0 matches in those files; site copy uses 'research paper'/'paper'."
+        },
+        {
+          "ref": "data/site_entity_evidence.json SE-10 / ERRATA RT-SITE-OSINT-06",
+          "observed": "Red-team correction: @misc and ScholarlyArticle are standard for preprints/notes; keep caveats/recommendation (add 'not peer reviewed') at low severity."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && sed -n '37p;69p' sources/site/about.html && sed -n '77,86p' sources/site/assets/publication.js && grep -rniE 'peer.review|preprint' sources/site/*.html sources/site/assets/publication.js sources/site/assets/catalogue.js",
+      "expected": "About/citation copy and JSON-LD/BibTeX clearly state the notes are not peer reviewed (e.g., 'research note (not peer reviewed)').",
+      "actual": "No peer-review status statement; pages call the notes research papers/papers.",
+      "proposed_fix": "Add a short 'Research notes are not peer reviewed' line to About and the Cite panel; include a preprint/not-peer-reviewed note in BibTeX and research-page metadata; keep @misc.",
+      "acceptance_criteria": [
+        "About/citation UI states the notes are not peer reviewed.",
+        "BibTeX/citation output includes the status.",
+        "No journal/venue/peer-review claim is added."
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "notes": "SE-10 red-team downgrade to low severity; documentation/metadata clarification, not an accusation of misconduct.",
+      "source_finding_ids": ["SE-10"],
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "new",
+      "related_issue_id": ""
+    },
+    {
+      "candidate_id": "W2-MATH-08",
+      "suggested_issue_title": "Harden reader rendering: avoid throwing on malformed TeX and validate external link schemes",
+      "severity": "minor",
+      "category": "site",
+      "labels": ["site", "security", "bug"],
+      "affected": [
+        "sources/site/assets/publication.js:5-11",
+        "sources/site/assets/publication.js:26-29",
+        "sources/site/assets/catalogue.js:177-178"
+      ],
+      "summary": "publication.js calls KaTeX renderToString with throwOnError:true, unlike catalogue.js which uses throwOnError:false; any malformed TeX in a record would abort the reader panel. Its external() helper interpolates a URL into href with HTML escaping only, without the http/https scheme check that prose() applies to inline Markdown links.",
+      "evidence": [
+        {
+          "ref": "sources/site/assets/publication.js:10",
+          "observed": "mathlib.renderToString(tex,{trust:false,throwOnError:true,displayMode:block})"
+        },
+        {
+          "ref": "sources/site/assets/catalogue.js:177-178",
+          "observed": "katex.render(part, span, {throwOnError:false, trust:false});"
+        },
+        {
+          "ref": "sources/site/assets/publication.js:5-6",
+          "observed": "external(url,label,cls='') returns `<a class=\"${cls}\" href=\"${esc(url)}\" ...>` with no URL scheme validation."
+        },
+        {
+          "ref": "sources/site/assets/publication.js:26-28",
+          "observed": "prose() constructs new URL(path, base) and throws Error('Unsupported reference') unless protocol is https: or http:."
+        },
+        {
+          "ref": "data/catalogue_integrity.json CI-12",
+          "observed": "Low finding: external() lacks a scheme allow-list and math() throws; escaping sound for text; no malformed TeX found in current data."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Username/docxology/Private/audit-sota && nl -ba sources/site/assets/publication.js | sed -n '5,11p;22,30p' && nl -ba sources/site/assets/catalogue.js | sed -n '176,179p'",
+      "expected": "Rendering degrades gracefully on malformed TeX and all external link helpers enforce http/https (or explicitly allowed relative paths) before building href.",
+      "actual": "throwOnError:true can abort the panel; external() accepts arbitrary URL strings with HTML escaping only.",
+      "proposed_fix": "Set throwOnError:false (with an error placeholder/fallback) or wrap math() in try/catch; validate `new URL(url, location.href)` protocol in external() to http/https or explicit relative paths; add JS tests for both.",
+      "acceptance_criteria": [
+        "A malformed TeX string renders an error placeholder without throwing.",
+        "external() rejects non-http(s) schemes (e.g., javascript:) while keeping expected relative/file links working.",
+        "Existing catalogue rendering is unaffected."
+      ],
+      "confidence": "medium",
+      "submit_ready": true,
+      "notes": "Audit CI-12; hardening only, no current malformed TeX or untrusted URL data found. Site generator is not in the repo (see ISSUE-029).",
+      "source_finding_ids": ["CI-12"],
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "new",
+      "related_issue_id": ""
+    }
+  ],
+  "coverage": "Fresh audit-sota data at pinned math-results commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154 plus site snapshot and GitHub snapshots; compared root README/site summaries and record READMEs, git first-added dates, Statement.lean/README consistency, shared-Lean-file hashes, repeated documented declarations, workflow plan/base logic, GitHub run/job/log evidence, and site JS/HTML behavior. Existing 57 issues were checked for overlap; candidates expand ISSUE-013/030 or report new defects.",
+  "limitations": [
+    "No live browser rendering of the site was performed for this wave; site comparisons use the 2026-12-25 snapshot under sources/site.",
+    "Statement-faithfulness sampling was not exhaustively extended to all 202 records beyond the existing audit; new candidates focus on independently checkable concrete discrepancies already observed in fresh probes and audits.",
+    "Math-results GitHub API snapshots may lag live state; dates/counts are tied to pinned commits fa9259a and recorded run logs."
+  ],
+  "next_checks": [
+    "Apply the About-page cache-get fix and a static check for About/README/papers.js build recipes.",
+    "Regenerate root README/site results.js from one catalogue summary source after fixing W2-MATH-02/03/04/05.",
+    "Add per-project verification receipts to the workflow plan and test the vacuous-success scenario."
+  ]
+}
