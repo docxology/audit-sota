@@ -120,7 +120,14 @@ python3 scripts/build_method_matrix.py        # 100/100 methods
 python3 scripts/consolidate_findings.py       # findings.json + FINDINGS.md
 ```
 
-`scripts/build_dataset.py` deterministically rebuilds `data/` from the pinned read-only clone at `/Volumes/GitVault/Local/tmp/sota-source` (commit `fa9259a…`) and the site snapshot. Network-dependent live checks (citations, live probes, search samples) are cached in `data/citation_cache.json`; reruns vary with live state. Snapshot provenance and SHA-256 manifests are in `sources/site/MANIFEST.json`, `sources/github/SNAPSHOT.json`, and `data/source_manifest.json`.
+`scripts/build_dataset.py` deterministically rebuilds `data/` from a pinned read-only clone and the site snapshot. Recreate the scratch clone with:
+
+```sh
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git /Volumes/GitVault/Local/tmp/sota-source
+git -C /Volumes/GitVault/Local/tmp/sota-source checkout --detach fa9259a13ae1a2f902e2bbe50e4909ff180f4154
+```
+
+Network-dependent live checks (citations, live probes, search samples) are cached in `data/citation_cache.json`; reruns vary with live state. Snapshot provenance and SHA-256 manifests are in `sources/site/MANIFEST.json`, `sources/github/SNAPSHOT.json`, and `data/source_manifest.json`.
 
 ### Recommended next checks / remediation
 
