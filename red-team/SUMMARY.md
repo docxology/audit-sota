@@ -56,6 +56,40 @@ Expanded scope v2 (2026-12-25): **16 candidates** in `red-team/candidates/rnt-li
 | W2-RNT-07 | medium | RNT-LIGHT | expands ISSUE-021 | Restrict/approve pull_request workflows executing untrusted code |
 | W2-RNT-08 | minor | RNT-LIGHT | expands ISSUE-018 | Add SECURITY.md, issue templates and contribution guidance |
 
+## Deep scientific-run candidates (schema v2)
+
+Follow-up deep scientific audit (`red-team/candidates/deep-*.json`, 14 files): **20 candidates** targeting `math-results` (0 in `RNT-LIGHT`); collector `scripts/collect_candidates_v2.py` emitted `issues/candidates-deep.json` (20) and `issues/candidates-all-v2.json` (108 = 72 v1 + 16 wave2 + 20 deep-sci) with **0 validation errors**.
+
+| dimension | tally |
+|---|---:|
+| deep scientific-run candidates | 20 |
+| severity | major 4, medium 14, minor 2 (critical 0) |
+| target repository | math-results 20, RNT-LIGHT 0 |
+| relationship to existing issues | new 17, expands 3, duplicate 0 |
+
+| candidate | severity | relationship | title |
+|---|---|---|---|
+| DEEP-TRUST-01 | major | expands ISSUE-008 | 202 guides / 43 READMEs claim standard axioms; only 2/210 roots check them |
+| DEEP-OUT-01 | major | new | `golomb-ruler-distribution` claims fixed-triple proof & open uniformity after Cintioli (1 Dec) & Bado |
+| DEEP-PRIO-01 | major | new | `root-lines-grothendieck` claims Fishburn-Reeds proof after Pokutta Lemmata (22-29 Nov) |
+| DEEP-PRIO-02 | major | new | `coprime-density-bound` omits Majchrzak (20-21 Nov) negative answer & Theorem 3 duplicate |
+| DEEP-OUT-02 | medium | new | `zaremba` Cor 2 induction & `hadwiger` Thm 7(c) refutation completed outside Lean |
+| DEEP-OUT-03 | medium | new | `foguel-hankel-car-bound` summary says row-bounded; theorem requires l2-contractivity |
+| DEEP-OUT-04 | medium | expands ISSUE-016 | `kuramoto` / `e8` use 24/26 Nov proof dates predating repo creation |
+| DEEP-OUT-05 | medium | new | `graph-complement-nu` opens 'We settle' despite Holden's prior msr derivation |
+| DEEP-PRIO-03 | medium | new | `borsuk-projectors-eleven` opens 'We settle' after erdosproblemaday certified b(X)=11 |
+| DEEP-PRIO-04 | medium | new | `thrackle-pattern-laws-even-eight` omits Filkovic 5n/4 & same-day 6n/5 exclusions |
+| DEEP-PRIO-05 | medium | new | `harmonic-cubic-chebyshev-ratio` (11 Dec) omits Zixuan He (10 Dec) n=3 proof |
+| DEEP-PRIO-06 | medium | new | `hadwiger-matching-reduction-plane-seven` intro omits OpenAI refutation / chi>=6 |
+| DEEP-SCI3-001 | medium | new | `binary-rota` rank<=4 binary-matroid derivation is outside Lean, not a Lean theorem |
+| DEEP-SCI3-002 | medium | new | `hadwiger` README Thms 9/10 omit Lean non-degeneracy hypotheses (false at n=1) |
+| DEEP-C03-01 | medium | new | `orthonormal-bases-dimensions` README falsely calls d=2 'one basis taken twice' |
+| DEEP-C09-001 | medium | new | `prescribed-rates-range` abstract/summary widen integer coefficients to 'any positive' |
+| DEEP-C09-002 | medium | new | `harmonic-interval-unit-fraction` omits 1-2 Dec Left to Solve bounded-gcd sketch |
+| DEEP-SUM-01 | medium | new | `chebyshev-center-regularization` summary omits scaled-projection condition on Lambda |
+| DEEP-SCI1-001 | minor | expands ISSUE-028 | `varopoulos` / `copositive-hierarchy` omit theorem clauses from main Statement |
+| DEEP-SUM-02 | minor | new | `sectorial-product-eigenvalues` summary drops 'positive' from Q_k lower-constant claim |
+
 ## Errors found in prior findings (aggregated)
 
 | error ID | finding IDs | error | correction | impact |

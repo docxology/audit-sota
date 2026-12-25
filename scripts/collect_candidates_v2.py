@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CAND_DIR = ROOT / "red-team" / "candidates"
 OUT = ROOT / "issues" / "candidates-wave2.json"
+DEEP_OUT = ROOT / "issues" / "candidates-deep.json"
 ALL_OUT = ROOT / "issues" / "candidates-all-v2.json"
 MATH_REPO = "continuable-intelligence/continuable-intelligence-mathematical-results"
 RNT_REPO = "continuable-intelligence/RNT-LIGHT"
@@ -21,6 +22,10 @@ V1_FILES = {
     "fresh-math-statement.json",
     "fresh-ops-governance.json",
     "fresh-site-frontend.json",
+}
+WAVE2_FILES = {
+    "rnt-light.json",
+    "wave2-math-results.json",
 }
 REQ = [
     "candidate_id",
@@ -56,6 +61,7 @@ def main() -> int:
             continue
         files.append(p.name)
         is_v1 = p.name in V1_FILES
+        wave = "v1" if is_v1 else ("wave2" if p.name in WAVE2_FILES else "deep-sci")
         for c in d.get("candidates", []):
             cid = c.get("candidate_id", "?")
             for k in REQ:
@@ -81,28 +87,33 @@ def main() -> int:
                     "relationship": rel or "new",
                     "related_issue_id": c.get("related_issue_id") or "",
                     "_file": p.name,
-                    "_wave": "v1" if is_v1 else "wave2",
+                    "_wave": wave,
                     "_area": d.get("area"),
                 }
             )
     cands.sort(key=lambda c: ({"critical": 0, "major": 1, "medium": 2, "minor": 3}.get(c["severity"], 9), c["candidate_id"]))
     wave2 = [c for c in cands if c["_wave"] == "wave2"]
+    deep = [c for c in cands if c["_wave"] == "deep-sci"]
     meta = {
         "files": files,
         "total_candidates": len(cands),
         "wave2_candidates": len(wave2),
+        "deep_candidates": len(deep),
         "by_wave": dict(Counter(c["_wave"] for c in cands)),
         "by_file": dict(Counter(c["_file"] for c in cands)),
         "by_severity": dict(Counter(c["severity"] for c in cands)),
         "wave2_by_severity": dict(Counter(c["severity"] for c in wave2)),
         "wave2_by_target": dict(Counter(c["target_repo"] for c in wave2)),
+        "deep_by_severity": dict(Counter(c["severity"] for c in deep)),
+        "deep_by_target": dict(Counter(c["target_repo"] for c in deep)),
         "errors": errors,
     }
     OUT.write_text(json.dumps({"meta": meta, "candidates": wave2}, ensure_ascii=False, indent=1) + "\n")
+    DEEP_OUT.write_text(json.dumps({"meta": meta, "candidates": deep}, ensure_ascii=False, indent=1) + "\n")
     ALL_OUT.write_text(json.dumps({"meta": meta, "candidates": cands}, ensure_ascii=False, indent=1) + "\n")
     print(
-        f"files={len(files)} all={len(cands)} wave2={len(wave2)} "
-        f"wave2_sev={meta['wave2_by_severity']} wave2_target={meta['wave2_by_target']} errors={len(errors)}"
+        f"files={len(files)} all={len(cands)} wave2={len(wave2)} deep={len(deep)} "
+        f"deep_sev={meta['deep_by_severity']} errors={len(errors)}"
     )
     for e in errors[:40]:
         print("ERROR:", e)

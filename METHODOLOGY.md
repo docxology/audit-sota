@@ -234,5 +234,16 @@ Each candidate applies the core CogSecSkills methods used for the per-result lay
 reproduction command, affected paths, acceptance criteria, confidence, and whether it is
 ready to submit. Candidates that overlap an existing issue carry an explicit
 `relationship` (`expands`/`duplicate`) and `related_issue_id` instead of duplicating it.
-Results for this expansion: 16 candidates (8 math-results, 8 RNT-LIGHT; 7 medium, 9 minor;
+Results for wave-2: 16 candidates (8 math-results, 8 RNT-LIGHT; 7 medium, 9 minor;
 10 new, 6 expanding existing issues; 0 validation errors).
+
+A follow-up deep scientific audit (`red-team/candidates/deep-*.json` -> `issues/candidates-deep.json`,
+108 total across `issues/candidates-all-v2.json`) covered all 202 `math-results` README/Lean
+pairs, all 202 catalogue summaries, all 4,232 Lean files for proof-escape constructs and
+standard-axiom checks, 202 GUIDE/README axiom claims, 43 note PDFs vs README/Lean,
+51 complex mathematical-definition formalizations, 30 high-profile open-problem priority
+claims against external literature, and RNT-LIGHT core proofs: **20 candidates**
+(4 major, 14 medium, 2 minor; 0 critical; 17 new, 3 expanding existing issues;
+all targeting `math-results`; 0 in `RNT-LIGHT`). No disproved/false Lean theorem or
+source-level proof escape was found in built projects; major findings are prior-art/priority
+omissions and unverified per-project axiom-purity claims.

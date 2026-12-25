@@ -2,7 +2,9 @@
 
 Candidates: 72 · mapped to active issues: 72 · merged: 1 groups · unmapped: 0
 
-Wave-2 candidates (schema v2): **16** · math-results 8 · RNT-LIGHT 8 · medium 7 · minor 9 · relationships: new 10, expands 6, duplicate 0 · collector validation errors 0 (`issues/candidates-wave2.json`, `issues/candidates-all-v2.json`). These are new candidates not yet curated into active ISSUE-NNN drafts.
+Wave-2 candidates (schema v2): **16** · math-results 8 · RNT-LIGHT 8 · medium 7 · minor 9 · relationships: new 10, expands 6, duplicate 0 · collector validation errors 0 (`issues/candidates-wave2.json`).
+
+Deep scientific-run candidates (schema v2): **20** · math-results 20 · RNT-LIGHT 0 · major 4 · medium 14 · minor 2 · critical 0 · relationships: new 17, expands 3, duplicate 0 · collector validation errors 0 (`issues/candidates-deep.json`, `issues/candidates-all-v2.json` = 108 total). These are new candidates not yet curated into active ISSUE-NNN drafts.
 
 | candidate | severity | issue | title |
 |---|---|---|---|
@@ -99,6 +101,31 @@ Wave-2 candidates (schema v2): **16** · math-results 8 · RNT-LIGHT 8 · medium
 | W2-RNT-06 | minor | RNT-LIGHT | expands | ISSUE-017 | Tag the RNT-LIGHT release and add GitHub Releases and CITATION.cff for the versioned artifacts |
 | W2-RNT-07 | medium | RNT-LIGHT | expands | ISSUE-021 | Require approval or restrict PR workflows that execute untrusted Lean, Lake and Python code |
 | W2-RNT-08 | minor | RNT-LIGHT | expands | ISSUE-018 | Add SECURITY.md, issue templates and contribution guidance to RNT-LIGHT |
+
+## Deep scientific-run candidates (schema v2)
+
+| candidate | severity | target | relationship | related issue | title |
+|---|---|---|---|---|---|
+| DEEP-TRUST-01 | major | math-results | expands | ISSUE-008 | All 202 guides and 43 record READMEs assert a standard-axiom proof profile that only two of 210 Lean roots actually check |
+| DEEP-OUT-01 | major | math-results | new | — | golomb-ruler-distribution claims a fixed-triple Conjecture 4.1 proof and calls uniformity open after Cintioli (1 Dec) and Bado already proved it |
+| DEEP-PRIO-01 | major | math-results | new | — | root-lines-grothendieck claims to prove the Fishburn-Reeds conjecture while Pokutta's Lemmata already proved both exact values and the ratio on 22-29 November 2026 |
+| DEEP-PRIO-02 | major | math-results | new | — | coprime-density-bound omits Majchrzak's 20-21 November 2026 negative answer to Problem 4 and duplicates its Theorem 3 while claiming the remaining question is only other sets of eight primes |
+| DEEP-OUT-02 | medium | math-results | new | — | Formal-verification completeness claims overstate numbered statements: zaremba Corollary 2 induction and hadwiger Theorem 7(c) refutation are finished outside Lean |
+| DEEP-OUT-03 | medium | math-results | new | — | Foguel-Hankel catalogue summary says 'row-bounded' but the theorem requires an l2-contractive family, and Lean's own comment says it is not the row condition |
+| DEEP-OUT-04 | medium | math-results | expands | ISSUE-016 | Priority comparisons rely on 24/26 November 2026 Lean-proof/kernel-check dates that predate the repository's first public commit |
+| DEEP-OUT-05 | medium | math-results | new | — | graph-complement-nu headline 'We settle the case' omits Holden's prior minimum-semidefinite-rank derivation acknowledged later in the same README |
+| DEEP-PRIO-03 | medium | math-results | new | — | borsuk-projectors-eleven says 'We settle ... the question that OpenAI leave open' although erdosproblemaday.com had certified b(X)=11 on 20 October 2026 (admitted later in the same paragraph and in the catalogue summary) |
+| DEEP-PRIO-04 | medium | math-results | new | — | thrackle-pattern-laws-even-eight state-of-question omits Filkovic's own 5n/4 bound (in the cited paper) and same-day 6n/5 preprint excluding the eight figure-eights on 17-21 vertices |
+| DEEP-PRIO-05 | medium | math-results | new | — | harmonic-cubic-chebyshev-ratio (11 Dec 2026) does not cite Zixuan He's 10 December 2026 proof of the same dimension-three clause and says no proof was found |
+| DEEP-PRIO-06 | medium | math-results | new | — | hadwiger-matching-reduction-plane-seven intro still presents Hadwiger t>=7 and 5<=chi(R^2)<=7 as the state of the question although cited OpenAI preprints already disprove Hadwiger and prove chi(R^2)>=6 |
+| DEEP-SCI3-001 | medium | math-results | new | — | Qualify the binary-rota README claim that Lean proves the binary matroid case of ranks at most four |
+| DEEP-SCI3-002 | medium | math-results | new | — | Add the missing non-degeneracy hypotheses to hadwiger README Theorems 9 and 10 (false at n=1) |
+| DEEP-C03-01 | medium | math-results | new | — | Correct the README's false 'trivial case d=2 (one basis taken twice)' description in orthonormal-bases-dimensions |
+| DEEP-C09-001 | medium | math-results | new | — | prescribed-rates-range abstract and catalogue summary widen the coefficient domain to 'any positive coefficients' while Theorem 1 and Lean quantify only over positive integers |
+| DEEP-C09-002 | medium | math-results | new | — | harmonic-interval-unit-fraction claims the bounded-gcd and counting results are 'ours' and 'found in no source' while sibling records cite a 2 December 2026 Left to Solve sketch of the value-1 bounded-gcd problem |
+| DEEP-SUM-01 | medium | math-results | new | — | Chebyshev-center regularization summary omits Theorem 2's scaled-projection condition on the fixed observation map |
+| DEEP-SCI1-001 | minor | math-results | expands | ISSUE-028 | Expand ISSUE-028: two more records leave a README theorem clause outside the main Statement and root proof link |
+| DEEP-SUM-02 | minor | math-results | new | — | Sectorial-product summary drops 'positive' from Theorem (vi): singular-value products do have the trivial lower constant zero |
 
 ## Review verdicts (issues)
 

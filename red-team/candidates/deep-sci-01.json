@@ -1,0 +1,129 @@
+{
+  "area": "Deep science review: operator theory, evolution equations and quantum dynamics; moment problems and real algebraic geometry; optimal recovery, approximation and numerical linear algebra",
+  "slice": "record-hunt chunk-01 (21 records) and chunk-02 (21 records)",
+  "reviewed_ids": [
+    "tridisc-tetrablock-least-size-three",
+    "lieb-thirring-sum-three",
+    "tetrablock-parrott-four-by-four",
+    "passive-projection-products",
+    "unitary-evolution-dilations",
+    "weyl-divisible-not-generated",
+    "sector-three-by-three-excess",
+    "sector-two-by-two-constant",
+    "kippenhahn-seven-irreducible-pair",
+    "evolution-dilations",
+    "almost-periodic-cesaro",
+    "wigner-dilation-bounds",
+    "sectorial-product-eigenvalues",
+    "five-point-fuglede",
+    "commuting-dilation-lower-bound",
+    "isoholonomic-exact-minimum",
+    "frozen-semigroup-products",
+    "pentablock-rational-dilation",
+    "bipyramid-fuglede",
+    "four-point-fuglede",
+    "block-jacobi-lieb-thirring",
+    "quantum-reset-speed-limit",
+    "varopoulos-quadratic-constant",
+    "kuramoto-four-cluster-saddle",
+    "foguel-hankel-car-bound",
+    "triangular-two-paving-limit",
+    "triangular-two-paving",
+    "zero-diagonal-two-paving",
+    "atomic-dual-ternary-sextics",
+    "exact-mass-closure",
+    "common-compact-support",
+    "cone-filtrations-general",
+    "order-convexity-of-exact-masses",
+    "copositive-hierarchy-strictness",
+    "sparse-moment-extensions",
+    "ternary-cone-filtrations",
+    "matrix-moments-least-rank",
+    "matrix-moments-crossed-lines",
+    "harmonic-cubic-chebyshev-ratio",
+    "harmonic-cubic-chebyshev-four",
+    "scalar-target-sdp",
+    "volume-sampling-gap"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "DEEP-SCI1-001",
+      "suggested_issue_title": "Expand ISSUE-028: two more records leave a README theorem clause outside the main Statement and root proof link",
+      "severity": "minor",
+      "category": "statement-fidelity",
+      "labels": [
+        "statement-fidelity",
+        "lean",
+        "documentation"
+      ],
+      "affected": [
+        "problems/varopoulos-quadratic-constant/README.md:15",
+        "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Statement.lean:78",
+        "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Main.lean:13",
+        "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Sanity.lean:93",
+        "problems/varopoulos-quadratic-constant/lean/README.md:42",
+        "problems/copositive-hierarchy-strictness/README.md",
+        "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Statement.lean:47",
+        "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Orbit.lean:265",
+        "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Extras.lean:33",
+        "problems/copositive-hierarchy-strictness/lean/README.md:36"
+      ],
+      "summary": "Two assigned records repeat the ISSUE-028 pattern outside its current six records: the README Theorem states a clause that the main `Statement` omits (and that the root README proof link does not target), while Lean proves the clause in a separate side declaration documented only in `lean/README.md`. In `varopoulos-quadratic-constant`, the README Theorem ends with the attainment sentence 'The maximum ... exists and equals c_*', but `Statement` contains only the three `IsLeast` clauses and `main` proves only those; the attainment is proved separately as `VaropoulosConstant.isGreatest_norm` in `Sanity.lean` and mapped in `lean/README.md`. In `copositive-hierarchy-strictness`, README Theorem 1(b) states the scaling with `D = diag(a,1,1,1,1)`, but `StatementOrbit` quantifies over an arbitrary positive diagonal `d` and the root table links `main_orbit`; the stronger `diag(a,1,1,1,1)` statement is proved separately as `CopositiveHierarchy.orbit_one_parameter` in `Extras.lean` and mapped in `lean/README.md`. Both clauses are genuinely proved in Lean, so this is a statement-packaging and root-link fidelity gap, not a proof error.",
+      "evidence": [
+        {
+          "ref": "problems/varopoulos-quadratic-constant/README.md:15",
+          "observed": "The Theorem ends: 'The maximum of ‖p(T_{x_1},T_{x_2},T_{x_3})‖ over the data of (a) with ‖p‖≤1 exists and equals c_*.'"
+        },
+        {
+          "ref": "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Statement.lean:78",
+          "observed": "`def Statement : Prop := IsLeast {c | ∀ m, c ∈ vonNeumannConstants m} cStar ∧ IsLeast (vonNeumannConstants 2) cStar ∧ IsLeast polarizationConstants cStar`; no attainment/existence clause."
+        },
+        {
+          "ref": "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Main.lean:13",
+          "observed": "`theorem main : Statement` proves only the three `IsLeast` clauses; the README table and `lean/README.md` identify `main` as the theorem declaration."
+        },
+        {
+          "ref": "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Sanity.lean:93",
+          "observed": "`theorem isGreatest_norm : IsGreatest {c : ℝ | ∃ (m : ℕ) (x : Fin 3 → EuclideanSpace ℝ (Fin m)) (A : Matrix (Fin 3) (Fin 3) ℂ), (∀ j, ‖x j‖ ≤ 1) ∧ A.IsSymm ∧ BoundedBy A 1 ∧ c = ‖quadOp A fun j => varopoulos (x j)‖} cStar`, proving the omitted last sentence separately in the `Sanity` module."
+        },
+        {
+          "ref": "problems/copositive-hierarchy-strictness/README.md",
+          "observed": "Theorem 1(b) states: 'For every integer s ≥ 1 there is a > 0 such that ι(D) = s for D = diag(a,1,1,1,1).'"
+        },
+        {
+          "ref": "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Statement.lean:47",
+          "observed": "`def StatementOrbit : Prop := ∀ s : ℕ, 1 ≤ s → ∃ d : Fin 5 → ℝ, (∀ i, 0 < d i) ∧ IsLeast {r : ℕ | diagonal d * horn * diagonal d ∈ parrilo 5 r} s`; it does not state the one-parameter `diag(a,1,1,1,1)` restriction."
+        },
+        {
+          "ref": "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Orbit.lean:265",
+          "observed": "`theorem main_orbit : StatementOrbit` instantiates `d := fun i => (rayWeight t i)⁻¹`, i.e. a general positive diagonal, and the root README's 'Formal verification' table links this declaration for 'The entry level of the scaled Horn matrix takes every value'."
+        },
+        {
+          "ref": "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Extras.lean:33",
+          "observed": "`theorem orbit_one_parameter (s : ℕ) (hs : 1 ≤ s) : ∃ a : ℝ, 0 < a ∧ IsLeast {r : ℕ | diagonal ![a, 1, 1, 1, 1] * horn * diagonal ![a, 1, 1, 1, 1] ∈ parrilo 5 r} s`, proving the `diag(a,1,1,1,1)` clause separately; `lean/README.md` maps Theorem 1(b) to both `orbit_one_parameter` and `main_orbit`."
+        }
+      ],
+      "reproduction": "cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '15p' problems/varopoulos-quadratic-constant/README.md && sed -n '78p' problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Statement.lean && grep -n 'theorem main\\|theorem isGreatest_norm' problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Main.lean problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Sanity.lean && grep -n 'diag(a,1,1,1,1)\\|D=\\\\mathrm{diag}(a,1,1,1,1)' problems/copositive-hierarchy-strictness/README.md && sed -n '47p' problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Statement.lean && grep -n 'theorem main_orbit\\|theorem orbit_one_parameter' problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Orbit.lean problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Extras.lean",
+      "expected": "Either the main `Statement` (and the root README theorem-table target) should state every clause of the README Theorem, or the README 'Formal verification' table should link the separate declaration that proves the omitted clause, consistent with how ISSUE-028 asks for main Statements to mirror README theorem clauses.",
+      "actual": "`VaropoulosConstant.Statement` omits the explicit attainment sentence of README Theorem and `main` proves only the three `IsLeast` clauses, while `isGreatest_norm` in `Sanity.lean` proves it separately. `CopositiveHierarchy.StatementOrbit` omits the `diag(a,1,1,1,1)` form of README Theorem 1(b), the root table links only `main_orbit` (arbitrary diagonal), and `orbit_one_parameter` in `Extras.lean` proves the stated one-parameter form separately. Both side declarations are mentioned only in `lean/README.md`, not in the main `Statement` or root README table.",
+      "proposed_fix": "For `varopoulos-quadratic-constant`, include the attainment clause in `Statement` (or add an explicit `IsGreatest ...` clause to `main`'s theorem) and link `isGreatest_norm` in the root README proof table alongside `main`. For `copositive-hierarchy-strictness`, make the root README's Theorem 1(b) table row link `CopositiveHierarchy.orbit_one_parameter` (and optionally add the `diag(a,1,1,1,1)` form to `StatementOrbit` or add a separate named statement), so the quoted `diag(a,1,1,1,1)` claim is the headline Lean target.",
+      "acceptance_criteria": [
+        "`VaropoulosConstant.Statement` (or the `main` theorem's type) includes the attainment/existence of the maximum over `‖x j‖ ≤ 1`, symmetric `A`, `BoundedBy A 1`; and the root README proof table links the declaration that proves it.",
+        "The root `copositive-hierarchy-strictness` README's formal-verification table links `CopositiveHierarchy.orbit_one_parameter` (or a main statement with the literal `diag(a,1,1,1,1)` restriction) for Theorem 1(b).",
+        "`lean/README.md` and root README remain consistent about which declarations correspond to the quoted theorem clauses."
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "notes": "These are the only concrete statement-fidelity discrepancies found in the 42 assigned records; both are already proved in Lean in separate files and explicitly mapped in `lean/README.md`, so severity is minor and the finding expands ISSUE-028 rather than asserting a missing proof. No critical or major mathematical/verification defect was verified in this slice.",
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "expands",
+      "related_issue_id": "ISSUE-028"
+    }
+  ],
+  "limitations": [
+    "Read-only audit; no Lean builds, kernels, repository gates, validators, or git writes were run.",
+    "All 42 READMEs and all 29 `Statement.lean` files were read, and all README `lean/...#L<n>` links across the 42 records were checked for missing files, out-of-range line numbers, and declaration names; all Lean trees were scanned for `sorry`, `admit`, `native_decide`, `axiom`, and `opaque` (none in code).",
+    "Many main declarations, definitions, witness modules, and proof modules were inspected in depth (including numerical re-checks of constants/formulas for several records), but not every auxiliary proof line in the 42 projects was read line-by-line, and none of the projects was compiled during this audit.",
+    "Zero critical or major mathematical defects were verified in this slice; the single candidate is a minor statement-fidelity/link refinement expanding ISSUE-028, and other records with no candidate should not be read as proof of formal correctness beyond the reviewed declarations."
+  ]
+}

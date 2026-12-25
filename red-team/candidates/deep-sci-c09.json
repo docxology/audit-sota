@@ -1,0 +1,153 @@
+{
+  "area": "math-results scientific statement fidelity",
+  "slice": "chunk-09 (records 09)",
+  "reviewed_ids": [
+    "b3-liminf-limsup-block-law",
+    "balanced-nyman-positive-gain",
+    "totient-pair-omega",
+    "coprime-density-bound",
+    "gaussian-line-coprime-mappings",
+    "quadratic-line-coprime-mappings",
+    "harmonic-interval-value-two",
+    "golomb-ruler-distribution",
+    "harmonic-interval-second-floor",
+    "harmonic-interval-region",
+    "harmonic-interval-unit-fraction",
+    "small-maximal-sidon-sets",
+    "harmonic-interval-comparable",
+    "prescribed-rates-range",
+    "aliquot-smooth-totients",
+    "b3-lower-limit",
+    "chowla-cosine-doubling",
+    "lattice-irreducible-transference",
+    "harmonic-interval-connected",
+    "two-colour-rado-numbers"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "DEEP-C09-001",
+      "suggested_issue_title": "prescribed-rates-range abstract and catalogue summary widen the coefficient domain to 'any positive coefficients' while Theorem 1 and Lean quantify only over positive integers",
+      "severity": "medium",
+      "category": "statement-fidelity",
+      "labels": ["summary-drift", "statement-fidelity", "documentation"],
+      "affected": [
+        "README.md:398",
+        "problems/prescribed-rates-range/README.md:3",
+        "problems/prescribed-rates-range/README.md:7",
+        "problems/prescribed-rates-range/README.md:9",
+        "problems/prescribed-rates-range/README.md:27",
+        "problems/prescribed-rates-range/lean/PrescribedRates/Statement.lean:8-34",
+        "problems/prescribed-rates-range/lean/PrescribedRates/Counting.lean:67"
+      ],
+      "summary": "The record's opening paragraph and the root README summary claim the counterexample defeats representations 'for any positive coefficients'. The body defines r_{A,b} only for positive integers b_1,...,b_h, Theorem 1 quantifies over 'no positive integers b_1,...,b_h', and the Lean Statement quantifies over b : Fin h → ℕ with 0 < b i. The pigeonhole argument in the next section takes weighted sums b_1 k_1 + ... in [0, BM] with B = b_1 + ... + b_h and counts BM+1 integer values, which presupposes integer coefficients. The wider real-coefficient reading is therefore neither what is proved nor what the formal statement asserts.",
+      "evidence": [
+        {
+          "ref": "problems/prescribed-rates-range/README.md:3",
+          "observed": "Abstract: '... because an explicit continuous regular function f in that range is the counting function of no set A whose h-fold representation function has order f(x)^h/x, for any positive coefficients.'"
+        },
+        {
+          "ref": "problems/prescribed-rates-range/README.md:7",
+          "observed": "'For h≥2, positive integers b_1,...,b_h and A⊆Z_{≥0}, let r_{A,b}(n) be the number of (k_1,...,k_h)∈A^h with b_1k_1+...+b_hk_h=n'."
+        },
+        {
+          "ref": "problems/prescribed-rates-range/README.md:9",
+          "observed": "Theorem 1: '... and there are no positive integers b_1,...,b_h and no A⊆Z_{≥0} with A(x)≍f(x) and r_{A,b}(⌊x⌋)≍f(x)^h/x.'"
+        },
+        {
+          "ref": "problems/prescribed-rates-range/README.md:17",
+          "observed": "Pigeonhole section: 'With B=b_1+...+b_h, the A(M)^{h-1} vectors ... have weighted sums in [0,BM], so some value s is hit at least A(M)^{h-1}/(BM+1) times' — a finite-integer pigeonhole count over BM+1 values."
+        },
+        {
+          "ref": "problems/prescribed-rates-range/lean/PrescribedRates/Statement.lean:8-34",
+          "observed": "rep uses coefficients b : Fin h → ℕ; Statement : ∀ h, 3 ≤ h → ∃ f, Continuous f ∧ InRange h f ∧ Regular f ∧ ∀ (b : Fin h → ℕ), (∀ i, 0 < b i) → ∀ A : Set ℕ, ¬ Prescribes A b f."
+        },
+        {
+          "ref": "problems/prescribed-rates-range/lean/PrescribedRates/Counting.lean:67",
+          "observed": "exists_rep_ge (A : Set ℕ) (b : Fin h → ℕ) ... : ∃ s ≤ (∑ i, b i) * M, ∀ k0 ∈ A, ((lowPart A M).card : ℝ) ^ (h - 1) ≤ (((∑ i, b i) * M : ℕ) + 1 : ℝ) * rep A b (s + b i0 * k0) — integer coefficients and a Nat-valued bound."
+        },
+        {
+          "ref": "README.md:398",
+          "observed": "Root summary repeats: '... yet no set A has A(x)≍f(x) and h-fold representation function of order f(x)^h/x for any positive coefficients'."
+        }
+      ],
+      "reproduction": "Open README.md line 398 and problems/prescribed-rates-range/README.md lines 3, 7, 9, 27. Compare 'any positive coefficients' (line 3, root summary) with 'positive integers b_1,...,b_h' (lines 7 and 9) and with the Lean Statement (PrescribedRates/Statement.lean:34 and rep at line 8: b : Fin h → ℕ). grep -n \"positive coefficients\\|positive integers\" problems/prescribed-rates-range/README.md README.md",
+      "expected": "The abstract, root catalogue summary, and formalization paragraph should state the coefficient domain exactly as Theorem 1 and the Lean statement do: positive integer coefficients b_1,...,b_h (or the theorem/Lean proof should be extended with an explicit justification for arbitrary positive real coefficients).",
+      "actual": "The opening paragraph of the record (README.md:3), the root README summary (README.md:398) and the verification paragraph ('every positive coefficient vector', README.md:27) say 'any positive coefficients', which a reader would read as positive reals; only positive integers are defined and proved.",
+      "proposed_fix": "Replace 'for any positive coefficients' with 'for any positive integer coefficients b_1,...,b_h' in problems/prescribed-rates-range/README.md:3 and README.md:398; change 'every positive coefficient vector' at README.md:27 to 'every positive integer coefficient vector'; if the real-coefficient version is intended, add it as an explicit separate statement with proof and adjust the Lean Statement and PrescribedRates.rep.",
+      "acceptance_criteria": [
+        "problems/prescribed-rates-range/README.md:3 and README.md:398 say 'positive integer coefficients' (or give a separately proved real-coefficient theorem).",
+        "The abstract wording matches Theorem 1 (README.md:9) and the Lean Statement (PrescribedRates/Statement.lean:34) without a quantifier-domain change.",
+        "README.md:27 does not describe a coefficient domain wider than the formal statement."
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "notes": "Textual mismatch is objective; whether the stronger real-coefficient statement is true is not determined here. The proof's pigeonhole step uses integer sums, so the summary/abstract overstate what is established. Related existing issues: none (ISSUE-012 concerns the 'precise form' hedge, not coefficient domain).",
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "new",
+      "related_issue_id": ""
+    },
+    {
+      "candidate_id": "DEEP-C09-002",
+      "suggested_issue_title": "harmonic-interval-unit-fraction claims the bounded-gcd and counting results are 'ours' and 'found in no source' while sibling records cite a 2 December 2026 Left to Solve sketch of the value-1 bounded-gcd problem",
+      "severity": "medium",
+      "category": "attribution",
+      "labels": ["provenance", "priority", "citation"],
+      "affected": [
+        "problems/harmonic-interval-unit-fraction/README.md:3",
+        "problems/harmonic-interval-unit-fraction/lean/README.md:60-62",
+        "problems/harmonic-interval-value-two/lean/README.md:58-60",
+        "problems/harmonic-interval-comparable/lean/README.md:79-80",
+        "problems/harmonic-interval-comparable/README.md:39"
+      ],
+      "summary": "The value-one, bounded-gcd record asserts 'The bound on the greatest common divisor and the counting form are ours', and its formalization notes say the gcd condition and counting form 'were found in no source'. But two sibling records dated the same day cite Left to Solve agent notes of 1-2 December 2026 as read sources: 'JohannesDav: uniform midpoint expansion, counting bounds' (1 Dec) and 'chenran818: value 1, bounded gcd, paper sketch' (2 Dec), and 'the localization for a single upper element' on erdos_288.variants.i2_card_eq_1. Those notes predate the 11 December 2026 record and concern the same value-one bounded-gcd problem. The record should cite them and qualify the priority claim, as the value-two and comparable records already do.",
+      "evidence": [
+        {
+          "ref": "problems/harmonic-interval-unit-fraction/README.md:3",
+          "observed": "'... The bound on the greatest common divisor and the counting form are ours; whether there are finitely many such intervals in all is the next question, and the theorems do not decide it.'"
+        },
+        {
+          "ref": "problems/harmonic-interval-unit-fraction/lean/README.md:60-62",
+          "observed": "'### Reading of the source * That the argument of the first version treats the fraction as reduced, that is the case of greatest common divisor one, and that the condition on the greatest common divisor and the form of the counting function were found in no source, in the remark after Theorem 2.'"
+        },
+        {
+          "ref": "problems/harmonic-interval-value-two/lean/README.md:58-60",
+          "observed": "'- Left to Solve, notes of 2026-12-01 (JohannesDav: uniform midpoint expansion, counting bounds) and 2026-12-02 (chenran818: value 1, bounded gcd, paper sketch) in the text for agents of that page of 2026-12-04, and a Lean step of the user xor2k on the same page (2026-12-05).'"
+        },
+        {
+          "ref": "problems/harmonic-interval-comparable/lean/README.md:79-80",
+          "observed": "'* Left to Solve, agent notes of 1 and 2 December 2026 on Erdos288.erdos_288.variants.i2_card_eq_1: the localization for a single upper element.'"
+        },
+        {
+          "ref": "problems/harmonic-interval-unit-fraction/lean/README.md:53-58",
+          "observed": "Cited-from-literature list names only Erdős-Graham, the problem page, Lim-Steinerberger and the first version of that paper; it omits the Left to Solve notes that the sibling value-two record (same date) lists."
+        },
+        {
+          "ref": "red-team/record-hunt/chunk-09.json (record harmonic-interval-unit-fraction)",
+          "observed": "Record date 2026-12-11, after the 1-2 December 2026 Left to Solve notes cited in the sibling records."
+        }
+      ],
+      "reproduction": "grep -rn 'Left to Solve\\|chenran818\\|found in no source\\|are ours' problems/harmonic-interval-*/  ; compare problems/harmonic-interval-unit-fraction/README.md:3 and lean/README.md:60-62 with problems/harmonic-interval-value-two/lean/README.md:58-60 and problems/harmonic-interval-comparable/lean/README.md:79-80.",
+      "expected": "The unit-fraction record should disclose the 1-2 December 2026 Left to Solve notes (counting bounds and value-1 bounded-gcd sketch) as prior unpublished sketches, as the value-two and comparable records do, and qualify the 'ours'/'found in no source' wording accordingly (e.g. 'stated by us; a 2 December sketch of the bounded-gcd case appeared in the Left to Solve agent notes, cited, not read').",
+      "actual": "The record claims the bounded-gcd condition and counting form are 'ours' and that they 'were found in no source', while its sibling records by the same authors cite exactly such a 2 December 2026 sketch ('value 1, bounded gcd, paper sketch') and 1 December counting-bounds note as sources read.",
+      "proposed_fix": "Add the Left to Solve notes of 1-2 December 2026 (with URL/date, as quoted in problems/harmonic-interval-value-two/lean/README.md:58-60) to the 'Cited from the literature and outside the Lean project' paragraph of problems/harmonic-interval-unit-fraction/README.md and to lean/README.md's 'Cited from the literature'; replace 'were found in no source' with 'were not found in refereed literature or the papers consulted' and add a priority qualification in README.md:3 parallel to the one in harmonic-interval-second-floor/README.md:13.",
+      "acceptance_criteria": [
+        "problems/harmonic-interval-unit-fraction/README.md cites the 1-2 December 2026 Left to Solve notes or explains why they are not prior art.",
+        "problems/harmonic-interval-unit-fraction/lean/README.md no longer states that the gcd condition and counting form 'were found in no source' without qualification.",
+        "The priority wording in README.md:3 is consistent with the citations in the sibling value-two and comparable records."
+      ],
+      "confidence": "medium",
+      "submit_ready": true,
+      "notes": "The content of the Left to Solve note itself was not read (external to the clone); the finding rests on the repository's own citations in sibling records dated the same day (2026-12-11) describing 'value 1, bounded gcd, paper sketch' and 'counting bounds'. The record's statement remains 'stated by us'; the defect is the undisclosed prior sketch and the unsupported 'found in no source' claim. No existing candidate covers this (not DEEP-OUT-01, which is golomb priority).",
+      "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+      "relationship": "new",
+      "related_issue_id": ""
+    }
+  ],
+  "limitations": [
+    "No Lean builds, gates or formatters were run; verification was by reading README/lean Statement.lean, Main.lean, Sanity/Extras and sampled supporting declarations in the read-only clone at fa9259a13ae1a2f902e2bbe50e4909ff180f4154.",
+    "golomb-ruler-distribution was reviewed only for README-vs-Statement consistency; its priority claim is DEEP-OUT-01 and is not duplicated here.",
+    "External literature claims (Lehrstuhl/Schroeder/Nayak/Canter/Left to Solve notes, Lim-Steinerberger, Carlos et al., Struik, Etzion-Mounits, Gasarch-Moriarty-Tumma, Táfula) were not independently fetched; only repository-internal consistency was checked.",
+    "The priority finding DEEP-C09-002 relies on the sibling records' own characterization of the 1-2 December 2026 Left to Solve notes; the notes themselves were not accessible.",
+    "Computational spot-checks (not gates) confirmed: Rado numbers 4,15,32 for q=2,3,4 and both colourings; the outlined (14,98,196) colouring; harmonic-interval value-1/2 solution lists up to small b and Proposition 3; gcd(2a-1,2b+1) | length; B(M) for the eight-prime example (1-B ~ 0.001423 > 1/4096) and the covering example B=13/12; the 1883-step and L<sE<L+1 certificate claims; the lattice and quadratic/gaussian worked examples; the aliquot example; and the small-maximal-Sidon covering-density limits. No counterexample to any of the 20 statements was found."
+  ]
+}
