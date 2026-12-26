@@ -1,9 +1,9 @@
 # Itemized issues — continuation wave integrated
 
-**Status:** **44 validated issues submitted live** (35 math-results #1–35; 9 RNT-LIGHT #1–9), recorded in `issues/submission-result.json`; 9 issues held (ISSUE-056 fixed at d4a06d4; ISSUE-005/006 timeout/no-green-run parts resolved by green run 51859224068 at 2026-12-26T00:50:51Z, with README/About wording still held); 42 existing non-major drafts remain private pending public sanitization. A docs-only PR [#36](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36) fixes the `d=2` wording in `orthonormal-bases-dimensions`.
+**Status:** **91 validated issues submitted live** (82 math-results #1–35 and #37–83; 9 RNT-LIGHT #1–9), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 47 remaining validated drafts were public-sanitized and submitted in the 2026-12-26 remaining-issue wave. Docs-only PRs [#36](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36), [#84](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/84), [#85](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/85), and [#86](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/86) address ISSUE-068, ISSUE-025, ISSUE-026, and ISSUE-035.
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
-Issues: **95** · severity: major=11, medium=44, minor=40 · submit-ready: 86 · held: 9 · **submitted: 44**
+Issues: **95** · severity: major=11, medium=44, minor=40 · submit-ready: 91 · held/resolved: 4 · **submitted: 91**
 
 Continuation wave (2026-12-26): seven parallel audit slices covering post-pin delta, deep candidate validation, wave-2/RNT-LIGHT validation, remaining 159 PDFs, remaining 151 definitions/statements, and live site/security/CI state.
 
@@ -25,14 +25,14 @@ Continuation wave (2026-12-26): seven parallel audit slices covering post-pin de
 | [ISSUE-006](drafts/ISSUE-006-published-head-has-no-green-lean-run-the-live-badge-says-fai.md) | Published HEAD has no green Lean run, the live badge says failing, and the About page says the workflow builds every project | major | P1 | no | CONFIRMED | math-results |
 | [ISSUE-007](drafts/ISSUE-007-release-log-updates-are-not-gated-on-green-lean-verification.md) | Release-log updates are not gated on green Lean verification and main has no required status check | major | P2 | yes | CONFIRMED | math-results |
 | [ISSUE-008](drafts/ISSUE-008-ci-has-no-axiom-sorry-or-native-decide-gate-and-no-independe.md) | CI has no axiom, sorry, or native_decide gate and no independent kernel re-check | major | P2 | yes | CORRECTED | math-results |
-| [ISSUE-009](drafts/ISSUE-009-define-or-replace-the-placeholder-sota-project-author-name-a.md) | Define or replace the placeholder 'SOTA PROJECT' author name across citations, PDFs and metadata | medium | P2 | no | HOLD | math-results |
+| [ISSUE-009](drafts/ISSUE-009-define-or-replace-the-placeholder-sota-project-author-name-a.md) | Define or replace the placeholder 'SOTA PROJECT' author name across citations, PDFs and metadata | medium | P2 | yes | HOLD | math-results |
 | [ISSUE-010](drafts/ISSUE-010-add-credited-coauthors-missing-from-record-readmes-and-regen.md) | Add credited coauthors missing from record READMEs and regenerate the 169-name author index | medium | P2 | yes | CORRECTED | math-results |
 | [ISSUE-011](drafts/ISSUE-011-restore-dropped-ownership-precise-form-caveats-in-seven-re-p.md) | Restore dropped ownership/'precise form' caveats in seven re-published records | medium | P2 | yes | CORRECTED | math-results |
 | [ISSUE-012](drafts/ISSUE-012-retain-the-precise-form-stated-by-us-hedge-in-68-catalogue-s.md) | Retain the 'precise form / stated by us' hedge in 68 catalogue summaries | medium | P2 | yes | CORRECTED | math-results |
 | [ISSUE-013](drafts/ISSUE-013-fifty-seven-problem-lean-readmes-and-44-site-commands-omit-t.md) | Fifty-seven problem/Lean READMEs and 44 site commands omit the required `lake exe cache get` build step | medium | P2 | yes | CONFIRMED | math-results |
 | [ISSUE-014](drafts/ISSUE-014-enable-branch-protection-and-signed-commits-for-main.md) | Enable branch protection and signed commits for main | medium | P2 | yes | CORRECTED | math-results |
 | [ISSUE-015](drafts/ISSUE-015-fix-synthetic-pdf-creationdate-moddate-timestamps-139-notes.md) | Fix synthetic PDF CreationDate/ModDate timestamps (139 notes dated 2025 and 6 guides) | minor | P3 | yes | CORRECTED | math-results |
-| [ISSUE-016](drafts/ISSUE-016-27-november-2026-release-verification-date-predates-the-repo.md) | 27 November 2026 release/verification date predates the repository and its first workflow run | medium | P2 | no | CORRECTED | math-results |
+| [ISSUE-016](drafts/ISSUE-016-27-november-2026-release-verification-date-predates-the-repo.md) | 27 November 2026 release/verification date predates the repository and its first workflow run | medium | P2 | yes | CORRECTED | math-results |
 | [ISSUE-017](drafts/ISSUE-017-add-release-tags-github-releases-and-citation-cff-for-citabl.md) | Add release tags, GitHub Releases and CITATION.cff for citable catalogue snapshots | medium | P2 | yes | CONFIRMED | math-results |
 | [ISSUE-018](drafts/ISSUE-018-add-security-md-issue-templates-and-contributing-guidance.md) | Add SECURITY.md, issue templates, and contributing guidance | medium | P2 | yes | CONFIRMED | math-results |
 | [ISSUE-019](drafts/ISSUE-019-add-csp-frame-ancestors-x-frame-options-and-permissions-poli.md) | Add CSP, frame-ancestors/X-Frame-Options and Permissions-Policy headers | medium | P2 | yes | CONFIRMED | math-results |
@@ -48,19 +48,19 @@ Continuation wave (2026-12-26): seven parallel audit slices covering post-pin de
 | [ISSUE-029](drafts/ISSUE-029-publish-the-site-catalogue-generator-and-data-schema-so-the.md) | Publish the site catalogue generator and data schema so the site can be rebuilt from the repository | medium | P2 | yes | CONFIRMED | math-results |
 | [ISSUE-030](drafts/ISSUE-030-verification-reuse-trusts-whole-base-trees-and-omits-the-wor.md) | Verification reuse trusts whole base trees and omits the workflow/checker version from the reuse key | medium | P2 | yes | CONFIRMED | math-results |
 | [ISSUE-031](drafts/ISSUE-031-single-concurrency-group-serializes-every-main-push-behind-t.md) | Single concurrency group serializes every main push behind the multi-hour heavy job | medium | P2 | yes | CONFIRMED | math-results |
-| [ISSUE-032](drafts/ISSUE-032-identify-or-qualify-the-unnamed-list-of-open-problems-cited.md) | Identify or qualify the unnamed 'list of open problems' cited by 50 READMEs | minor | P3 | no | CORRECTED | math-results |
-| [ISSUE-033](drafts/ISSUE-033-align-the-site-author-evidence-map-with-readme-citations-32.md) | Align the site author-evidence map with README citations (32 links; 7 author pairs absent from README) | minor | P3 | no | CORRECTED | math-results |
+| [ISSUE-032](drafts/ISSUE-032-identify-or-qualify-the-unnamed-list-of-open-problems-cited.md) | Identify or qualify the unnamed 'list of open problems' cited by 50 READMEs | minor | P3 | yes | CORRECTED | math-results |
+| [ISSUE-033](drafts/ISSUE-033-align-the-site-author-evidence-map-with-readme-citations-32.md) | Align the site author-evidence map with README citations (32 links; 7 author pairs absent from README) | minor | P3 | yes | CORRECTED | math-results |
 | [ISSUE-034](drafts/ISSUE-034-hyperlink-plain-text-arxiv-doi-and-journal-citations-in-reco.md) | Hyperlink plain-text arXiv, DOI and journal citations in record READMEs | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-035](drafts/ISSUE-035-cite-the-13-december-version-doi-for-the-goel-zenodo-priorit.md) | Cite the 13 December version DOI for the Goel Zenodo priority claim | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-036](drafts/ISSUE-036-label-or-update-stale-arxiv-version-pins-unitary-evolution-d.md) | Label or update stale arXiv version pins (unitary-evolution-dilations v4; golomb v1) | minor | P3 | yes | CORRECTED | math-results |
-| [ISSUE-037](drafts/ISSUE-037-fix-off-by-one-slide-citation-for-morris-s-ucla-talk-slide-5.md) | Fix off-by-one slide citation for Morris's UCLA talk (slide 5, not 6) | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-037](drafts/ISSUE-037-fix-off-by-one-slide-citation-for-morris-s-ucla-talk-slide-5.md) | Withdrawn: Morris UCLA talk open-problem citation to slide 6 is correct | minor | P3 | no | WITHDRAWN | math-results |
 | [ISSUE-038](drafts/ISSUE-038-add-omitted-main-theorems-to-11-catalogue-summaries.md) | Add omitted main theorems to 11 catalogue summaries | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-039](drafts/ISSUE-039-pin-readme-local-verification-commands-to-the-cited-commit.md) | Pin README local-verification commands to the cited commit | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-040](drafts/ISSUE-040-g1odd-and-g1window-lake-roots-lack-per-root-readme-md-files.md) | G1Odd and G1Window lake roots lack per-root README.md files | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-041](drafts/ISSUE-041-root-readme-proof-links-point-to-supporting-or-partial-decla.md) | Root README proof links point to supporting or partial declarations instead of the headline theorems in three projects | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-042](drafts/ISSUE-042-define-one-canonical-title-per-record-across-catalogue-readm.md) | Define one canonical title per record across catalogue, README H1 and PDF metadata | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-044](drafts/ISSUE-044-twenty-five-lakefiles-declare-mathlib-by-mutable-tag-v4-33-1.md) | Twenty-five lakefiles declare Mathlib by mutable tag v4.33.1 instead of its pinned commit | minor | P3 | yes | CONFIRMED | math-results |
-| [ISSUE-045](drafts/ISSUE-045-publish-well-known-security-txt.md) | Publish /.well-known/security.txt | minor | P3 | no | HOLD | math-results |
+| [ISSUE-045](drafts/ISSUE-045-publish-well-known-security-txt.md) | Publish /.well-known/security.txt | minor | P3 | yes | HOLD | math-results |
 | [ISSUE-046](drafts/ISSUE-046-fix-cross-paper-links-in-the-compare-view-so-they-open-site.md) | Fix cross-paper links in the Compare view so they open site pages, not GitHub | minor | P3 | yes | CORRECTED | math-results |
 | [ISSUE-047](drafts/ISSUE-047-add-canonical-and-social-metadata-to-catalogue-about-invitat.md) | Add canonical and social metadata to catalogue, about, invitation and contact pages | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-048](drafts/ISSUE-048-provide-a-valid-favicon-ico-fallback.md) | Provide a valid /favicon.ico fallback | minor | P3 | yes | CONFIRMED | math-results |
@@ -68,7 +68,7 @@ Continuation wave (2026-12-26): seven parallel audit slices covering post-pin de
 | [ISSUE-050](drafts/ISSUE-050-restore-a-visible-focus-indicator-on-compare-columns.md) | Restore a visible focus indicator on compare columns | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-051](drafts/ISSUE-051-keep-the-reader-copy-button-label-from-sticking-after-rapid.md) | Keep the reader Copy button label from sticking after rapid clicks | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-052](drafts/ISSUE-052-use-a-logical-heading-hierarchy-on-static-research-pages.md) | Use a logical heading hierarchy on static research pages | minor | P3 | yes | CONFIRMED | math-results |
-| [ISSUE-053](drafts/ISSUE-053-document-or-uniformize-statement-lean-per-root-notes-and-lit.md) | Document or uniformize Statement.lean, per-root notes and literature sections across Lean projects | minor | P3 | no | CORRECTED | math-results |
+| [ISSUE-053](drafts/ISSUE-053-document-or-uniformize-statement-lean-per-root-notes-and-lit.md) | Document or uniformize Statement.lean, per-root notes and literature sections across Lean projects | minor | P3 | yes | CORRECTED | math-results |
 | [ISSUE-054](drafts/ISSUE-054-widespread-linter-suppression-and-very-high-heartbeat-limits.md) | Widespread linter suppression and very high heartbeat limits weaken CI checks and hide build cost | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-055](drafts/ISSUE-055-add-an-automated-link-and-citation-integrity-check.md) | Add an automated link and citation integrity check | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-056](drafts/ISSUE-056-group-recovery-ignores-cancelled-and-timed-out-runs-discardi.md) | Group recovery ignores cancelled and timed-out runs, discarding successful groups | minor | P3 | no | CONFIRMED | math-results |
@@ -125,7 +125,8 @@ Continuation wave (2026-12-26): seven parallel audit slices covering post-pin de
 ## Files
 
 - `issues/issues.json` — manifest + counts + continuation metadata + live `submission_url` values
-- `issues/submission-result.json` — live issue creation results for 44 submitted issues
+- `issues/submission-result.json` — live issue creation results for 91 submitted issues
+- `audits/remaining-issues-audit.md` — 2026-12-26 remaining-issue sanitization and submission report
 - `issues/drafts/ISSUE-NNN-*.md` — math-results drafts
 - `issues/rnt-drafts/RNT-NNN-*.md` — RNT-LIGHT drafts
 - `issues/COVERAGE.md` — candidate → issue map

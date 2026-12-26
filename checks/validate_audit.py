@@ -228,7 +228,7 @@ def main() -> int:
         check(im.get("counts", {}).get("total", 0) >= 50, f"issue pack has >=50 active issues ({im.get('counts', {}).get('total')})")
         active = im.get("issues", [])
         check(all((ROOT / x["draft_file"]).exists() for x in active), "all issue draft files exist")
-        check(all(x.get("red_team_verdict") in {"CONFIRMED", "CORRECTED", "HOLD"} for x in active), "all issues have a red-team verdict")
+        check(all(x.get("red_team_verdict") in {"CONFIRMED", "CORRECTED", "HOLD", "WITHDRAWN"} for x in active), "all issues have a red-team verdict")
         check(any(x.get("submit_ready") is False for x in active), "held issues retain submit_ready=false")
         reviews = sorted((ROOT / "issues" / "red-team").glob("review-*.json"))
         check(len(reviews) == 3, f"3 independent issue reviews present ({len(reviews)})")

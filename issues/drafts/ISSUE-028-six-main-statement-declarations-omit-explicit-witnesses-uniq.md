@@ -31,14 +31,24 @@ Readers and verifiers who follow the main theorem link get a weaker formal claim
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && for r in kalman-discrete-period-three barycenter-support-three switched-observability-conjecture almost-periodic-cesaro zames-falb-two-frequencies subsampled-gaussian-privacy; do echo "=== $r"; grep -n 'Theorem\|**Theorem' problems/$r/README.md | head -5; done && sed -n '53,57p' problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Statement.lean && sed -n '74,81p' problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Statement.lean
+```sh
+git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+for r in kalman-discrete-period-three barycenter-support-three switched-observability-conjecture almost-periodic-cesaro zames-falb-two-frequencies subsampled-gaussian-privacy; do
+  echo "=== $r"
+  grep -n '^\*\*Theorem' problems/$r/README.md | head -3
+done
+sed -n '53,57p' problems/subsampled-gaussian-privacy/lean/SubsampledGaussian/Statement.lean
+sed -n '74,81p' problems/kalman-discrete-period-three/lean/KalmanPeriodThree/Statement.lean
+```
 
 ## Expected vs actual
 
 | | |
 |---|---|
 | **Expected** | The main theorem/Statement advertised for each record includes the explicit data, distinctness/uniqueness and equality clauses displayed in the README theorem (or the README identifies the main declaration as a weaker existential core and explicitly links the theorem that states the full displayed result). |
-| **Actual** | The linked main declarations have weaker existential/inequality types; full claims are distributed across auxiliary declarations that are sometimes linked and sometimes not (e.g. AlmostPeriodicCesaro.fixed_unique is not named in the root README theorem; ZamesFalbFrequencies' explicit plant/frequency facts are separate from main's type). |
+| **Actual** | The linked main declarations have weaker existential/inequality types; full claims are distributed across auxiliary declarations that are sometimes linked and sometimes not (e.g. AlmostPeriodicCesaro.fixed_unique is not named in the record README theorem; ZamesFalbFrequencies' explicit plant/frequency facts are separate from main's type). |
 
 ## Proposed fix
 
@@ -52,4 +62,4 @@ Add or rename a full-statement theorem for each record whose type includes the e
 
 ## Notes / uncertainty
 
-Prior SF-01 covered kalman, barycenter and switched-observability (within its 7 weaker-Statement records: 3 weakened + 4 disclosed weaker-form caveats); almost-periodic-cesaro, zames-falb-two-frequencies and subsampled-gaussian-privacy are fresh extensions analyzed here. No theorem-falsity claim: every omitted condition here is proved somewhere in the corresponding Lean project in the cases inspected. This is one repeated statement-packaging defect; each affected record is independently actionable, so maintainers may split the fix.
+An earlier statement-fidelity review covered kalman, barycenter and switched-observability; almost-periodic-cesaro, zames-falb-two-frequencies and subsampled-gaussian-privacy are further instances analyzed here. No theorem-falsity claim: every omitted condition here is proved somewhere in the corresponding Lean project in the cases inspected. This is one repeated statement-packaging defect; each affected record is independently actionable, so maintainers may split the fix.

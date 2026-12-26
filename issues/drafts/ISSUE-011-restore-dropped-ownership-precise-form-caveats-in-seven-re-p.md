@@ -23,7 +23,7 @@ Readers comparing a re-published result to the source literature no longer see t
 ## Evidence
 
 - `git show b520eda:problems/casas-alvero-support-f1/README.md:3 vs current README:3` — Old: 'We prove, in a precise form that we state...'; current opens 'The Casas–Alvero conjecture asks...' without the ownership phrase.
-- `git show b520eda:problems/ppt-squared-four-cptp-bridge/README.md:3 vs current README:3` — Old: 'We prove, in a precise form that we state...'; current opens with the PPT squared question; ppt Statement.lean:11 old docstring 'the statement below is ours' was replaced.
+- `git show b520eda:problems/ppt-squared-four-cptp-bridge/README.md:3 vs current README:3` — Old: 'We prove, in a precise form that we state...'; current opens with the PPT squared question; ppt Statement.lean:16 old docstring 'the statement below is ours' was replaced.
 - `git show b520eda:problems/borcea-one-variance-degree-four/README.md:3 and lean/README.md:35,38 vs current` — Old top-level README 'We settle the case of degree four...'; old lean/README 'the restriction to degree four is ours' and 'the restriction to real zeros and to an extreme zero is ours' removed in current lean/README.
 - `git show b520eda:problems/bordered-horn-copositive-six-parrilo/README.md:3 and lean/README.md:25 vs current` — Old 'We answer the case of bordered Horn matrices...'; old lean/README 'The restriction to this family is ours' removed in current lean/README.
 - `git diff b520eda fa9259a -- problems/harmonic-interval-value-two-count/README.md` — Old line 3 'We prove, in a precise form that we state, two theorems...' replaced by a clean exposition with an 'Our contribution' section; the withdrawn ownership wording is gone.
@@ -32,7 +32,21 @@ Readers comparing a re-published result to the source literature no longer see t
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && for each listed record: git show b520eda:problems/<withdrawn-id>/README.md | sed -n 3p; compare with sed -n 3p of the current README/lean README; also grep for 'ours', 'precise form', 'stated by us'.
+```sh
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+# withdrawn 21 December versions (commit b520eda is in main's history):
+git show b520eda:problems/casas-alvero-support-f1/README.md | sed -n 3p
+git show b520eda:problems/ppt-squared-four-cptp-bridge/README.md | sed -n 3p
+git show b520eda:problems/ppt-squared-four-cptp-bridge/lean/CptpBridgeFour/Statement.lean | sed -n '15,17p'
+git show b520eda:problems/borcea-one-variance-degree-four/lean/README.md | sed -n '35,38p'
+git show b520eda:problems/bordered-horn-copositive-six-parrilo/lean/README.md | sed -n 25p
+git show b520eda:problems/harmonic-interval-value-two-count/README.md | sed -n 3p
+git show b520eda:problems/g1-absolute-stability-exact/README.md | sed -n 3p
+git show b520eda:problems/pair-mortality-finitely-many-bases/README.md | sed -n 3p
+# compare with the current records and grep for the dropped phrases:
+grep -RniE 'ours|precise form|stated by us' problems/{casas-alvero-support-f1,ppt-squared-four-cptp-bridge,borcea-one-variance-degree-four,bordered-horn-copositive-six-parrilo,harmonic-interval-value-two-count,g1-stability-and-zames-falb,pair-mortality-rational-parameters}/README.md
+```
 
 ## Expected vs actual
 
@@ -53,4 +67,4 @@ Add one sentence to each affected record (top-level README or lean/README as app
 
 ## Notes / uncertainty
 
-Red-team GH-06 verified the borcea/bordered-horn caveats lived in lean/README.md and casas/ppt in top-level README; fresh diff additionally verifies harmonic and the two consolidated READMEs. All seven now have '## Our contribution' sections, so if maintainers consider those sufficient this issue could be closed or reduced to minor. Corrected ppt path: problems/ppt-squared-four-cptp-bridge/lean/CptpBridgeFour/Statement.lean:16. Lean statement code is unchanged. Related to ISSUE-012.
+An earlier check verified the borcea/bordered-horn caveats lived in lean/README.md and casas/ppt in top-level README; a fresh diff additionally verifies harmonic and the two consolidated READMEs. All seven now have '## Our contribution' sections, so if maintainers consider those sufficient this issue could be closed or reduced to minor. Corrected ppt line reference: problems/ppt-squared-four-cptp-bridge/lean/CptpBridgeFour/Statement.lean:16. Lean statement code is unchanged. Related to the separate catalogue-summary hedge issue.

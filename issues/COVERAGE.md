@@ -26,7 +26,7 @@ Deep scientific-run candidates (schema v2): **20** · math-results 20 · RNT-LIG
 | FRESH-CITATIONS-03 | minor | ISSUE-034 | Hyperlink plain-text arXiv, DOI and journal citations in record READMEs |
 | FRESH-CITATIONS-04 | minor | ISSUE-035 | Cite the 13 December version DOI for the Goel Zenodo priority claim |
 | FRESH-CITATIONS-05 | minor | ISSUE-036 | Label or update stale arXiv version pins (unitary-evolution-dilations v4; golomb v1) |
-| FRESH-CITATIONS-06 | minor | ISSUE-037 | Fix off-by-one slide citation for Morris's UCLA talk (slide 5, not 6) |
+| FRESH-CITATIONS-06 | minor | ISSUE-037 | Withdrawn: Morris UCLA talk open-problem citation to slide 6 is correct |
 | FRESH-CITATIONS-07 | minor | ISSUE-032 | Identify or qualify the unnamed 'list of open problems' cited by 50 READMEs |
 | FRESH-CITATIONS-08 | minor | ISSUE-009 | Define or replace the placeholder 'SOTA PROJECT' author name across citations, PDFs and metadata |
 | FRESH-LEAN-CI-01 | major | ISSUE-005 | ExactGapFamilyTwo cannot finish in the hosted Lean job, leaving one of 210 roots unbuilt and its README kernel-checked wording unqualified |

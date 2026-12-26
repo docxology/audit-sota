@@ -14,7 +14,7 @@ source_candidate_ids: ["FRESH-LEAN-CI-14"]
 
 ## Summary
 
-The workflow has one concurrency group keyed by workflow and ref with cancel-in-progress: false. Run 51438228280 for fa9259a was created at 2026-12-23T21:06:59Z, but its plan job did not start until 2026-12-24T02:38:30Z because run 14's group 1 was still timing out; the run then took another 350 minutes. A push to main cannot even run the fast plan/fast groups while a heavy proof is active, and the published tree waited over 11 hours for its cancelled result.
+The workflow has one concurrency group keyed by workflow and ref with `cancel-in-progress: false`. Run 51438228280 for fa9259a was created at 2026-12-23T21:06:59Z, but its plan job did not start until 2026-12-24T02:38:30Z because the preceding run's group 1 was still timing out; its own group 1 then ran for 350 minutes before the run was cancelled at 2026-12-24T08:28:57Z. A push to main cannot even run the fast plan/fast groups while a heavy proof is active, and the published tree waited over 11 hours for its cancelled result.
 
 ## Impact
 
@@ -22,14 +22,22 @@ Fast feedback, planning and badge status are blocked behind multi-hour heavy cer
 
 ## Evidence
 
-- `.github/workflows/lean.yml:18-21` — concurrency group: lean-lake-${{ github.workflow }}-${{ github.ref }}; cancel-in-progress: false.
-- `sources/github/workflow_runs.json` — Run 51438228280 for fa9259a created 2026-12-23T21:06:59Z, updated 2026-12-24T08:28:57Z.
-- `sources/github/jobs/51438228280.json` — Discover proof projects started 2026-12-24T02:38:30Z; group 1 ended 08:28:57Z.
-- `sources/github/jobs/51434650475.json` — Run 14 group 1 completed 2026-12-24T02:38:26Z, immediately before run 15's plan started (4 seconds later); run 14 group 1 had started 2026-12-23T20:48:19Z.
+- `.github/workflows/lean.yml:18-21` at d4a06d4 — concurrency group `lean-lake-${{ github.workflow }}-${{ github.ref }}`; `cancel-in-progress: false`.
+- `gh api repos/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/51438228280` — head `fa9259a13ae1a2f902e2bbe50e4909ff180f4154`; created 2026-12-23T21:06:59Z; updated 2026-12-24T08:28:57Z; conclusion `cancelled`.
+- `gh api 'repos/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/51438228280/jobs?per_page=100'` — "Discover proof projects" started 2026-12-24T02:38:30Z; "Build proof projects (group 1)" ran 2026-12-24T02:38:52Z to 08:28:57Z and was cancelled; groups 2-5 succeeded.
+- `gh api 'repos/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/51434650475/jobs?per_page=100'` — previous run's "Build proof projects (group 1)" started 2026-12-23T20:48:19Z and completed 2026-12-24T02:38:26Z; the next run's plan started four seconds later at 02:38:30Z.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq -r '.workflow_runs[] | select(.id==51438228280) | [.created_at,.updated_at] | @tsv' sources/github/workflow_runs.json && jq -r '.jobs[] | [.name,.started_at,.completed_at] | @tsv' sources/github/jobs/51438228280.json && jq -r '.jobs[] | select(.name=="Build proof projects (group 1)") | [.started_at,.completed_at] | @tsv' sources/github/jobs/51434650475.json
+```sh
+gh api repos/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/51438228280 --jq '{head_sha,created_at,updated_at,conclusion}'
+gh api 'repos/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/51438228280/jobs?per_page=100' --jq '.jobs[] | [.name,.started_at,.completed_at,.conclusion] | @tsv'
+gh api 'repos/continuable-intelligence/continuable-intelligence-mathematical-results/actions/runs/51434650475/jobs?per_page=100' --jq '.jobs[] | select(.name=="Build proof projects (group 1)") | [.started_at,.completed_at,.conclusion] | @tsv'
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results
+cd continuable-intelligence-mathematical-results
+git checkout d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+sed -n '18,21p' .github/workflows/lean.yml
+```
 
 ## Expected vs actual
 
@@ -40,7 +48,7 @@ cd /Volumes/GitVault/Username/docxology/Private/audit-sota && jq -r '.workflow_r
 
 ## Proposed fix
 
-Separate the heavy ExactGapFamilyTwo/heavy-certificate workflow or concurrency group from the fast path; use cancel-in-progress: true for superseded commits if safe, or a matrix job per module with independent queues; document the concurrency policy.
+Separate the heavy ExactGapFamilyTwo/heavy-certificate workflow or concurrency group from the fast path; use `cancel-in-progress: true` for superseded commits if safe, or a matrix job per module with independent queues; document the concurrency policy.
 
 ## Acceptance criteria
 
@@ -50,4 +58,4 @@ Separate the heavy ExactGapFamilyTwo/heavy-certificate workflow or concurrency g
 
 ## Notes / uncertainty
 
-Observed queue delay is 5h31m from creation to plan start, then a 350-minute timeout. The prior audit noted the queue in prose but did not file it as a separate workflow defect. Overlaps ISSUE-005 and ISSUE-006.
+Observed queue delay is 5h31m from creation to plan start, followed by a 350-minute group 1 timeout at fa9259a. The workflow concurrency block is unchanged at d4a06d4 (lines 18-21). Related to long-running certificate verification and published-head status.

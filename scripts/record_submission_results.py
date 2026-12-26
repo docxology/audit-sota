@@ -29,15 +29,35 @@ def main() -> int:
             issue["submission_repo"] = repo
             issue["submission_result"] = "created"
             submitted += 1
-    manifest["status"] = "partially-submitted" if submitted else manifest.get("status", "private-drafts")
+    unsubmitted_ready = [
+        i for i in manifest["issues"]
+        if i.get("submit_ready") and not i.get("submission_url")
+    ]
+    manifest["status"] = "submitted" if submitted and not unsubmitted_ready else (
+        "partially-submitted" if submitted else manifest.get("status", "private-drafts")
+    )
+    previous_submission = manifest.get("submission", {})
+    pull_requests = previous_submission.get("pull_requests")
+    if not pull_requests:
+        pull_requests = [
+            previous_submission.get(
+                "pull_request",
+                "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36",
+            )
+        ]
     manifest["submission"] = {
         "submitted_at": "2026-12-26",
         "result_file": "issues/submission-result.json",
         "total_submitted": submitted,
         "by_repo": dict(Counter(r.get("repo", "") for r in by_id.values())),
-        "pull_request": "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36",
+        "pull_request": pull_requests[0],
+        "pull_requests": pull_requests,
     }
     manifest["counts"]["submitted"] = submitted
+    manifest["counts"]["submit_ready"] = sum(1 for i in manifest["issues"] if i.get("submit_ready"))
+    manifest["counts"]["submit_ready_false"] = sum(
+        1 for i in manifest["issues"] if i.get("submit_ready") is False
+    )
     (ISSUES / "issues.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
     print(f"recorded submissions: {submitted} issues")
     return 0

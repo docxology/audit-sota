@@ -7,7 +7,7 @@ category: docs
 labels: ["documentation", "reproducibility"]
 confidence: high
 submit_ready: true
-affected: ["README.md:464-469", "sources/site/about.html:58-60"]
+affected: ["README.md:464-469", "https://sotaresearch.org/about.html#commands"]
 source_finding_ids: []
 source_candidate_ids: ["FRESH-OPS-GOV-16"]
 ---
@@ -23,12 +23,18 @@ Reproducibility: a reader who follows README.md to verify a cited result may bui
 ## Evidence
 
 - `README.md:464-469` — git clone ...; cd continuable-intelligence-mathematical-results/problems/token-sliding-distances/lean; lake exe cache get; lake build - no checkout step.
-- `sources/site/about.html:58-60` — Recipe includes git checkout --detach fa9259a13ae1a2f902e2bbe50e4909ff180f4154 before lake build.
+- `https://sotaresearch.org/about.html` (`#commands` block) — Recipe includes `git checkout --detach fa9259a13ae1a2f902e2bbe50e4909ff180f4154` before `lake build`.
 - `README.md:475` — Instructs users to cite the Git commit they checked.
 
 ## Reproduction
 
-Compare README.md 'Verify a result' block with the About page #commands block.
+```sh
+git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+nl -ba README.md | sed -n '458,475p'
+curl -sL https://sotaresearch.org/about.html | sed -n '55,65p'
+```
 
 ## Expected vs actual
 
@@ -39,7 +45,7 @@ Compare README.md 'Verify a result' block with the About page #commands block.
 
 ## Proposed fix
 
-Add 'git checkout --detach <commit>' using the current catalogue commit to the README block, or refer to the site recipe; note that a release tag can be used once tags exist (ISSUE-017).
+Add `git checkout --detach <commit>` using the current catalogue commit to the README block, or refer to the site recipe; note that a release tag can be used once tags exist.
 
 ## Acceptance criteria
 
@@ -48,4 +54,4 @@ Add 'git checkout --detach <commit>' using the current catalogue commit to the R
 
 ## Notes / uncertainty
 
-Minor reproducibility issue. Related to ISSUE-017 (release tags would provide a stable alternative to raw SHA pins).
+Minor reproducibility issue. Related to the separate request for release tags, which would provide a stable alternative to raw SHA pins.

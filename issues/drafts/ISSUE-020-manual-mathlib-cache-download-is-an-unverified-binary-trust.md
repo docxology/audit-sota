@@ -7,14 +7,14 @@ category: security
 labels: ["security", "supply-chain", "lean", "ci"]
 confidence: high
 submit_ready: true
-affected: [".github/workflows/lean.yml:252-260,296-298", "problems/**/lean/lake-manifest.json", "Mathlib4@0df444a360eaa60ab8c11dca51a86af692955474 Cache/Requests.lean:445-463"]
+affected: [".github/workflows/lean.yml:270-278,315-317", "problems/**/lean/lake-manifest.json (all 210 pin mathlib 0df444a360eaa60ab8c11dca51a86af692955474)", "Mathlib4@0df444a360eaa60ab8c11dca51a86af692955474 Cache/Requests.lean:445-464"]
 source_finding_ids: ["LV-11", "GH-12", "LV-06"]
 source_candidate_ids: ["FRESH-LEAN-CI-12"]
 ---
 
 ## Summary
 
-Although lean-action is configured with use-mathlib-cache: false and use-github-cache: false, the build step manually runs `lake exe cache get` and downloads 8,690 precompiled Mathlib archives from https://lakecache.blob.core.windows.net/mathlib4-master. At pinned Mathlib 0df444a, Cache/Requests.lean downloadFile fetches by a 64-bit source-derived hash filename with curl and renames the .part file on HTTP success without a cryptographic content-hash check; Lean then imports the unpacked .olean files without an independent checker. `cache clean!` removes only the local .ltar cache, not unpacked oleans.
+Although lean-action is configured with `use-mathlib-cache: "false"` and `use-github-cache: "false"`, the build step manually runs `lake exe cache get` and downloads 8,690 precompiled Mathlib archives from `https://lakecache.blob.core.windows.net/mathlib4-master`. At pinned Mathlib 0df444a, `Cache/Requests.lean` `downloadFile` fetches by a 64-bit hash filename with curl and renames the `.part` file on HTTP success without a cryptographic content-hash check; Lean then imports the unpacked `.olean` files without an independent checker. `cache clean!` removes the local `.ltar` cache files, not the unpacked oleans.
 
 ## Impact
 
@@ -22,14 +22,24 @@ The workflow trusts downloaded binary Mathlib artifacts at import time without a
 
 ## Evidence
 
-- `.github/workflows/lean.yml:252-260,296-298` — lean-action use-mathlib-cache: false and use-github-cache: false; build step calls lake(first, 'exe', 'cache', 'get') then cache clean!.
-- `sources/github/logs/run-51438228280.log:637-638` — Using cache from origin: (some leanprover-community/mathlib4); Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master.
-- `https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Requests.lean#L445-L463` — downloadFile builds fileName := hash.asLTar (UInt64 source-derived hash), downloads with curl --fail --silent -o part file, and renames partPath to path on exitCode 0; no digest verification of downloaded bytes against a pinned manifest.
-- `sources/github/logs/run-51438228280.log:459-462` — leanchecker: false; lean4checker: false; nanoda: false; no independent kernel re-check of imported oleans.
+- `.github/workflows/lean.yml:270-278,315-317` at d4a06d4 — lean-action sets `use-mathlib-cache: "false"` and `use-github-cache: "false"`; the build step calls `lake(first, "exe", "cache", "get")` and then `lake(first, "exe", "cache", "clean!")`.
+- `gh run view 51859224068 --repo continuable-intelligence/continuable-intelligence-mathematical-results --log` (main at d4a06d4) — "Using cache from origin: (some leanprover-community/mathlib4)" and "Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master".
+- Same run log — `leanchecker: false`, `lean4checker: false`, `nanoda: false`; no independent kernel re-check of imported oleans.
+- `https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Requests.lean#L445-L464` — `downloadFile` builds `fileName := hash.asLTar` (a UInt64 hash), downloads with `curl --fail --silent --write-out ... -o partPath`, and renames `partPath` to `path` on exit code 0; no digest verification of downloaded bytes against a pinned manifest.
+- All 210 `problems/**/lean/lake-manifest.json` files at d4a06d4 pin Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`.
+- Mathlib `Cache/Main.lean:25-26,282-284` and `Cache/README.md:37-38,300-302` — `clean!` deletes the local `.ltar` cache; unpacked `.olean` files live under `.lake/build/lib/lean/` and are not removed.
 
 ## Reproduction
 
-curl -sS -L https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Requests.lean | sed -n '445,465p' && cd /Volumes/GitVault/Username/docxology/Private/audit-sota && grep -n 'Attempting to download 8690\|cache get\|use-mathlib-cache' sources/github/logs/run-51438228280.log /Volumes/GitVault/Local/tmp/sota-live/.github/workflows/lean.yml
+```sh
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results
+cd continuable-intelligence-mathematical-results
+git checkout d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+sed -n '270,278p;315,317p' .github/workflows/lean.yml
+gh run view 51859224068 --repo continuable-intelligence/continuable-intelligence-mathematical-results --log | grep -E 'Attempting to download|leanchecker|lean4checker|nanoda'
+curl -sS https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Cache/Requests.lean | sed -n '445,464p'
+find problems -name lake-manifest.json -exec jq -r '.packages[] | select(.name=="mathlib") | .rev' {} + | sort | uniq -c
+```
 
 ## Expected vs actual
 
@@ -50,4 +60,4 @@ Verify cache artifacts against a repository-pinned hash manifest before unpackin
 
 ## Notes / uncertainty
 
-Prior LV-11 notes Mathlib cache as a residual boundary; this issue records the concrete unverified download path and the contradiction between disabled lean-action cache flags and the manual cache get. Hardening issue, not an observed compromise. Overlaps ISSUE-008 (independent checker).
+Verified at d4a06d4 on 2026-12-26. This issue records the concrete unverified download path and the contradiction between disabled lean-action cache flags and the manual `cache get`. Hardening issue, not an observed compromise. Related to the separate independent-checker issue.

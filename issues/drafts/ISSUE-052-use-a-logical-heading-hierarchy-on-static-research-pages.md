@@ -22,10 +22,10 @@ Screen-reader users navigating by heading hear an h1 followed by h3 sections wit
 
 ## Evidence
 
-- `live https://sotaresearch.org/research/token-sliding-distances/` — Heading tags present: 1 `<h1>` (line 45), 8 `<h3>` (starting line 50), 0 `<h2>`.
-- `sources/site/assets/publication.js:99 (live identical)` — `const section=(title,body,ref='')=>`<section><h3>${esc(title)}${ref}</h3>${body}</section>`;` emits h3 unconditionally.
-- `sources/site/catalogue.html:132` — Reader dialog contains `<h2 id="paperTitle"></h2>`; in that context h3 section headings are logical.
-- `live asset hash` — Live publication.js hash a18f2be... equals snapshot.
+- `https://sotaresearch.org/research/token-sliding-distances/` — Heading tags present: 1 `<h1>`, 8 `<h3>`, 0 `<h2>`.
+- `https://sotaresearch.org/assets/publication.js` line 99 (sha256 a18f2be7142b7cea44c2f90a7f9067484fc6efec36af64b3a001f71479fbc927) — `const section=(title,body,ref='')=>`<section><h3>${esc(title)}${ref}</h3>${body}</section>`;` emits h3 unconditionally.
+- `https://sotaresearch.org/catalogue.html` line 132 — Reader dialog contains `<h2 id="paperTitle"></h2>`; in that context h3 section headings are logical.
+- `Live asset check (2026-12-25)` — live publication.js hash equals the value above.
 
 ## Reproduction
 
@@ -49,4 +49,4 @@ Pass a heading-level option to Publication.panel (h2 for static pages, h3 for re
 
 ## Notes / uncertainty
 
-Minor semantic issue; main reading content remains accessible via sections and links. Live research page and publication.js match snapshot. Related accessibility issues ISSUE-049 and ISSUE-050.
+Minor semantic issue; main reading content remains accessible via sections and links. Live research page and publication.js rechecked 2026-12-25. Related accessibility issues (link cues and focus indicator) are tracked separately.

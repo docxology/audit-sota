@@ -24,8 +24,7 @@ Low: users may see a missing/default favicon in bookmarks or older browsers; cra
 
 - `curl -sSI https://sotaresearch.org/favicon.ico` — HTTP/2 404; content-type: text/html; charset=utf-8.
 - `curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' https://sotaresearch.org/assets/ring.svg` — 200 image/svg+xml.
-- `sources/site/index.html:25 and other static pages line 9` — Only `<link rel="icon" type="image/svg+xml" href="assets/ring.svg">`; no .ico, PNG fallback or apple-touch-icon.
-- `sources/site/MANIFEST.json` — favicon.ico fetch recorded status 404 (fetched 2026-12-25T01:33:32Z).
+- `https://sotaresearch.org/index.html` and other static pages — only `<link rel="icon" type="image/svg+xml" href="assets/ring.svg">`; no .ico, PNG fallback or apple-touch-icon.
 
 ## Reproduction
 

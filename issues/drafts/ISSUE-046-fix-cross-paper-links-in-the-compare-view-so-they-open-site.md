@@ -22,10 +22,10 @@ Readers comparing papers who click a cross-reference leave the site for a GitHub
 
 ## Evidence
 
-- `sources/site/assets/compare.js:55-62 (live identical, hash 48da3cc2...)` — render() replaces every markdown link target not starting with http(s) using new URL(path, source('problems/' + id + '/README.md')), converts trailing-slash blob URLs to GitHub tree URLs, then calls prose().
-- `sources/site/assets/publication.js:22-24` — prose() has dedicated crossref handling for `^\.\.\/([\w-]+)\/$` producing `<a class="crossref" data-follow="<id>" href="research/<id>/index.html">`; bypassed when compare.js pre-rewrites the target.
-- `sources/site/assets/papers.js (grep '](../')` — Four relative crossrefs: g1-stability-and-zames-falb -> g1-absolute-stability-interval and kalman-discrete-period-three; g1-absolute-stability-interval -> kalman-discrete-period-three and zames-falb-discrete-no-multiplier.
-- `live asset hashes` — Live compare.js hash equals snapshot; live publication.js hash a18f2be7142b7cea44c2f90a7f9067484fc6efec36af64b3a001f71479fbc927 equals snapshot.
+- `https://sotaresearch.org/assets/compare.js` lines 55-62 (sha256 48da3cc2abfd30f8c8c64ca9a06c308e2ca20ff05e3938020df33c0f08102b92) — render() replaces every markdown link target not starting with http(s) using new URL(path, source('problems/' + id + '/README.md')), converts trailing-slash blob URLs to GitHub tree URLs, then calls prose().
+- `https://sotaresearch.org/assets/publication.js` lines 22-24 (sha256 a18f2be7142b7cea44c2f90a7f9067484fc6efec36af64b3a001f71479fbc927) — prose() has dedicated crossref handling for `^\.\.\/([\w-]+)\/$` producing `<a class="crossref" data-follow="<id>" href="research/<id>/index.html">`; bypassed when compare.js pre-rewrites the target.
+- `https://sotaresearch.org/assets/papers.js` (sha256 5df0a7bb3971de6ac339763729663767eb1119a76671d36a77ad839f184c402d) — Four relative crossrefs: g1-stability-and-zames-falb -> g1-absolute-stability-interval and kalman-discrete-period-three; g1-absolute-stability-interval -> kalman-discrete-period-three and zames-falb-discrete-no-multiplier.
+- `Live asset check (2026-12-25)` — live compare.js and publication.js hashes equal the values above.
 
 ## Reproduction
 
@@ -50,4 +50,4 @@ In compare.js render(), skip the GitHub rewrite for targets matching `^\.\./[\w-
 
 ## Notes / uncertainty
 
-Low-frequency edge (4 current crossrefs) but a reproducible code defect. compare.js/publication.js live match the audit snapshot. Candidate evidence line 55-62/23-24 confirmed.
+Low-frequency edge (4 current crossrefs) but a reproducible code defect. Live compare.js and publication.js hashes (2026-12-25) match the values recorded above.

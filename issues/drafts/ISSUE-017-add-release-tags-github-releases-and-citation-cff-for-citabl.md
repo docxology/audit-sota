@@ -14,7 +14,7 @@ source_candidate_ids: ["FRESH-OPS-GOV-09", "FRESH-LEAN-CI-16"]
 
 ## Summary
 
-The repository has no git tags and no GitHub Releases; tags.json and releases.json are empty and the root tree has no CITATION.cff. The publication log's four rows are plain text and the citation guidance only says to include 'the Git commit you checked', so readers must discover the commit for each publication wave manually.
+The repository has no git tags and no GitHub Releases (the GitHub tags and releases APIs return empty lists) and the root tree has no CITATION.cff. The publication log's four rows are plain text and the citation guidance only says to include 'the Git commit you checked', so readers must discover the commit for each publication wave manually.
 
 ## Impact
 
@@ -22,15 +22,22 @@ Catalogue snapshots cannot be cited or checked by immutable release identity; Gi
 
 ## Evidence
 
-- `git -C /Volumes/GitVault/Local/tmp/sota-live tag -l` — Empty output; no local or remote tags.
-- `sources/github/tags.json and sources/github/releases.json` — Both arrays have length 0.
+- `git tag -l and git ls-remote --tags origin` — Empty output; no local or remote tags.
+- `gh api repos/continuable-intelligence/continuable-intelligence-mathematical-results/tags and .../releases` — Both return empty lists.
 - `README.md:7-14` — Four-row publication log with no links to tags/releases.
 - `README.md:473-475` — 'Cite the research note by SOTA PROJECT under its title and include the Git commit you checked.'
 - `root tree` — No CITATION.cff.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && git tag -l; git ls-remote --tags origin; test -f CITATION.cff; jq 'length' /Volumes/GitVault/Username/docxology/Private/audit-sota/sources/github/tags.json /Volumes/GitVault/Username/docxology/Private/audit-sota/sources/github/releases.json
+```sh
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+git tag -l; git ls-remote --tags origin; test -f CITATION.cff || echo 'CITATION.cff absent'
+gh api repos/continuable-intelligence/continuable-intelligence-mathematical-results/tags --jq length
+gh api repos/continuable-intelligence/continuable-intelligence-mathematical-results/releases --jq length
+sed -n '7,14p;473,475p' README.md
+```
 
 ## Expected vs actual
 
@@ -52,4 +59,4 @@ Create annotated tags and/or GitHub Releases at the publication commits (includi
 
 ## Notes / uncertainty
 
-Combines related audit findings. Tag naming is a maintainer decision. Related to ISSUE-016 (first-date provenance) and ISSUE-004 (withdrawn release history).
+Combines related release-metadata findings. Tag naming is a maintainer decision. Related to first-date provenance and the withdrawn 21 December release history.

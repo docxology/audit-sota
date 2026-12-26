@@ -50,4 +50,4 @@ Change the line-13 link and the line-23/59 references to https://doi.org/10.5281
 
 ## Notes / uncertainty
 
-The README's 'Theorem 3 and Proposition 4' are its own theorem numbers, not Goel's; no claim is made that those labels changed. Other Zenodo citations checked matched their claims/versions. Separately, the four Zenodo DOIs that returned HTTP 429 in the audit cache (24865975, 25252842, 23509172, 23539836) resolved live with HTTP 200 on 2026-12-24; do not describe them as dead in any issue text.
+The README's 'Theorem 3 and Proposition 4' are its own theorem numbers, not Goel's; no claim is made that those labels changed. Other Zenodo citations in the record match their stated claims and versions.

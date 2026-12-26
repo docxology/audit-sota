@@ -6,7 +6,7 @@ priority: P1
 category: verification
 labels: ["lean", "ci", "verification", "timeout"]
 confidence: high
-submit_ready: true
+submit_ready: false
 affected: ["problems/exact-query-all-gaps/lean/ExactGapFamilyTwo", "problems/exact-query-all-gaps/README.md:7,49-53", "problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/ExactGapFamilyTwo/Statement.lean:56-59", "problems/exact-query-all-gaps/lean/ExactQueryAllGaps/ExactQueryAllGaps/Statement.lean:65-69", ".github/workflows/lean.yml:221,283-335", "commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154", "GitHub Actions run 51438228280 (job 159134136944)", "GitHub Actions run 51434650475 (commit 7b4591f)"]
 source_finding_ids: ["GH-02", "LV-02", "GH-01", "SE-01", "SF-03"]
 source_candidate_ids: ["FRESH-LEAN-CI-01", "FRESH-OPS-GOV-04", "FRESH-MATH-01"]

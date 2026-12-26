@@ -24,12 +24,15 @@ Developers or tools building a named library target hit confusing failures, and 
 
 - `problems/g1-stability-and-zames-falb/lean/G1Window/lakefile.toml:20-24` — [[lean_lib]] name = "G1AbsStability" but G1Window/G1AbsStability.lean does not exist (the directory G1Window/G1AbsStability/ exists).
 - `problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/lakefile.toml:20-24` — lean_lib PairMortalityThree and PairMortalityOrbit declared; neither root .lean file exists, though subdirectories do; PairMortalityOrbit/lakefile.toml also repeats PairMortalityThree at line 21.
-- `fresh-clone check of all ten expected root files` — All ten root .lean files are absent: FivePointFuglede, G1AbsStability (x2), PairMortalityThree (x2), PairMortalityOrbit, QubitMub, Ehrhard, CurveIndex, SeidelVolumeSampling. All explicit roots/globs arrays that exist are valid.
-- `local Lake 4.35 minimal reproduction` — Lake package with defaultTargets=["Main"] and lean_lib Sub (no Sub.lean, only Sub/X.lean imported by Main): `lake build` succeeded; `lake build Sub` failed with 'no such file or directory ... Sub.lean'.
+- `checkout check at d4a06d4 of all ten expected root files` — All ten root .lean files are absent: FivePointFuglede, G1AbsStability (x2), PairMortalityThree (x2), PairMortalityOrbit, QubitMub, Ehrhard, CurveIndex, SeidelVolumeSampling. All explicit roots/globs arrays that exist are valid.
+- `minimal Lake 4.35 reproduction` — Lake package with defaultTargets=["Main"] and lean_lib Sub (no Sub.lean, only Sub/X.lean imported by Main): `lake build` succeeded; `lake build Sub` failed with 'no such file or directory ... Sub.lean'.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && for p in problems/bipyramid-fuglede/lean/FivePointFuglede.lean problems/g1-stability-and-zames-falb/lean/G1Odd/G1AbsStability.lean problems/g1-stability-and-zames-falb/lean/G1Window/G1AbsStability.lean problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/PairMortalityThree.lean problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/PairMortalityOrbit.lean problems/pair-mortality-rational-parameters/lean/PairMortalityOrbit/PairMortalityThree.lean problems/qubit-mub-blocks/lean/QubitMub.lean problems/subsampled-gaussian-privacy/lean/Ehrhard.lean problems/thrackle-pattern-laws-even-eight/lean/CurveIndex.lean problems/two-column-equality/lean/SeidelVolumeSampling.lean; do test -e "$p" || echo MISSING "$p"; done
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git sota-verify
+cd sota-verify
+git checkout --detach d4a06d4
+for p in problems/bipyramid-fuglede/lean/FivePointFuglede.lean problems/g1-stability-and-zames-falb/lean/G1Odd/G1AbsStability.lean problems/g1-stability-and-zames-falb/lean/G1Window/G1AbsStability.lean problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/PairMortalityThree.lean problems/pair-mortality-rational-parameters/lean/PairMortalityFinite/PairMortalityOrbit.lean problems/pair-mortality-rational-parameters/lean/PairMortalityOrbit/PairMortalityThree.lean problems/qubit-mub-blocks/lean/QubitMub.lean problems/subsampled-gaussian-privacy/lean/Ehrhard.lean problems/thrackle-pattern-laws-even-eight/lean/CurveIndex.lean problems/two-column-equality/lean/SeidelVolumeSampling.lean; do test -e "$p" || echo "missing $p"; done
 
 ## Expected vs actual
 

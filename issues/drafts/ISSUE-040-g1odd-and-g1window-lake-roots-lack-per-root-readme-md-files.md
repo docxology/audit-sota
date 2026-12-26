@@ -14,7 +14,7 @@ source_candidate_ids: ["FRESH-LEAN-CI-15"]
 
 ## Summary
 
-208 of 210 Lake roots have a root-level README.md; only G1Odd and G1Window do not. The shared problems/g1-stability-and-zames-falb/lean/README.md contains the proof map and build commands, and the problem README also documents both projects, so the information exists at the bundle level, but GitHub browsing or tooling that expects a README per Lake root finds none for these two roots. All 13 other multi-root subprojects have per-root READMEs.
+208 of 210 Lake roots have a root-level README.md; only G1Odd and G1Window do not. The shared problems/g1-stability-and-zames-falb/lean/README.md contains the proof map and build commands, and the problem README also documents both projects, so the information exists at the bundle level, but GitHub browsing or tooling that expects a README per Lake root finds none for these two roots. The 13 Lake roots in the other six multi-root bundles all have per-root README.md files.
 
 ## Impact
 
@@ -27,7 +27,12 @@ Readers browsing either Lake root directly see no README or build instructions, 
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && for d in $(find problems -name lean-toolchain -printf '%h\n' | sort); do [ -f "$d/README.md" ] || echo "$d"; done
+```sh
+git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+for d in $(find problems -name lean-toolchain -printf '%h\n' | sort); do [ -f "$d/README.md" ] || echo "$d"; done
+```
 
 ## Expected vs actual
 
@@ -47,4 +52,4 @@ Add short README.md files in G1Odd and G1Window linking to the shared lean/READM
 
 ## Notes / uncertainty
 
-Prior LV-08 recorded this low-severity omission; fresh check confirms exactly 2/210 missing and the shared notes are present.
+An earlier repository-structure check recorded this low-severity omission; a fresh check at d4a06d4 confirms exactly 2 of 210 roots are missing README.md and that the shared notes are present.

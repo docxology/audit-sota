@@ -22,14 +22,23 @@ Readers of the catalogue and root README cannot see which formulations are the a
 
 ## Evidence
 
-- `data/statement_faithfulness.json precise_form_records and fresh README scan` — 76 records with 'precise form' or 'stated by us'; 66 contain 'stated by us'; 10 contain 'precise form that we state' with no overlap.
-- `catalogue summary comparison` — Summaries retaining 'stated by us'/'precise form': kuramoto-four-cluster-saddle, qutrit-superactivation-certificate, aliquot-smooth-totients, b3-lower-limit, chowla-cosine-doubling, harmonic-interval-comparable, harmonic-interval-connected, totient-pair-omega (8). The remaining 68 are listed in affected.
+- `grep scan of all 202 record READMEs` — 76 records contain 'precise form'; 66 contain 'stated by us'; 10 contain 'precise form that we state' with no overlap with 'stated by us'.
+- `root README and site summary comparison` — Summaries retaining 'stated by us'/'precise form': kuramoto-four-cluster-saddle, qutrit-superactivation-certificate, aliquot-smooth-totients, b3-lower-limit, chowla-cosine-doubling, harmonic-interval-comparable, harmonic-interval-connected, totient-pair-omega (8). The remaining 68 are listed in affected.
 - `problems/almost-periodic-cesaro/README.md:3 vs README.md summary` — README: 'We prove a precise form, stated by us, of the question...'; summary states the result without the hedge.
 - `problems/adversarial-estimation-radius/README.md:3 vs README.md:213-214` — README: 'We prove a precise form, stated by us...'; summary states the exact Chebyshev radius without the hedge.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Username/docxology/Private/audit-sota && python3 -c "import json; d=json.load(open('data/statement_faithfulness.json')); print(len(d['precise_form_records']))"; compare with data/catalogue.json summaries and grep for 'stated by us|precise form'.
+```sh
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+grep -rl 'stated by us' problems/*/README.md | wc -l
+grep -rl 'precise form' problems/*/README.md | wc -l
+grep -rl 'precise form that we state' problems/*/README.md | wc -l
+# compare each record's line-3 hedge with its summary in README.md and the site's results.js:
+grep -nE 'precise form|stated by us' README.md | head
+curl -sSL https://sotaresearch.org/assets/results.js | grep -oE 'precise form|stated by us' | sort | uniq -c
+```
 
 ## Expected vs actual
 
@@ -50,4 +59,4 @@ Add a concise hedge to the 68 summaries (for example 'in a form stated by us') o
 
 ## Notes / uncertainty
 
-This is the summary-surface counterpart of ISSUE-011 (withdrawn README rewrites); the two are separate root causes and fixes. Not every summary needs a verbatim phrase, but the unexplained 8-kept/68-dropped split is the defect.
+This is the summary-surface counterpart of the dropped-caveat issue in seven re-published records; the two are separate root causes and fixes. Not every summary needs a verbatim phrase, but the unexplained 8-kept/68-dropped split is the defect.

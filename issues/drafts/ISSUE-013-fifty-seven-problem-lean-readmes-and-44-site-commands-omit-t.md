@@ -25,13 +25,23 @@ A reader following a record README from a fresh clone runs lake build without pr
 - `README.md:464-471` — Root example: git clone ...; cd .../problems/token-sliding-distances/lean; lake exe cache get; lake build. Text: 'The cache command downloads precompiled mathlib files. To build another result, run the same Lake commands in its lean/ directory.'
 - `fresh-clone scan of problems/**/README.md` — 417 READMEs contain lake build; 57 contain lake build and never cache get: 44 root record READMEs plus 13 nested lean/subproject READMEs (listed in affected).
 - `fresh-clone heading breakdown of the 44 root record READMEs` — 18 use '## Check the proof', 8 use '## Build' (three-position-memory, token-sliding-distances, two-moves-on-bipartite-polytopes, vertex-cover-reconfiguration-kernel, vicinal-prefix-counting, volume-sampling-gap, wigner-dilation-bounds, word-hankel-rank-one), and 18 place the build block under other headings or closing prose.
-- `problems/token-sliding-distances/README.md:29-34` — Build block is only `cd lean` / `lake build`; no cache get, while the root README example uses token-sliding-distances with cache get.
-- `sources/site/assets/papers.js` — 202 command fields: 44 have 'lake build' without 'cache get'; 158 include 'cache get'.
-- `problems/affine-recovery-gap/lean/README.md` — Prose notes 'Running `lake exe cache get` before the build can download available precompiled Mathlib files', confirming the step is expected but omitted from the record-level command shown to readers.
+- `problems/token-sliding-distances/README.md:27-34` — Build block is only `cd lean` / `lake build`; no cache get, while the root README example uses token-sliding-distances with cache get.
+- `https://sotaresearch.org/assets/papers.js` — 202 command fields: 44 have 'lake build' without 'cache get'; 158 include 'cache get'.
+- `problems/affine-recovery-gap/lean/README.md:14-15` — Prose notes 'Running `lake exe cache get` before the build can download available precompiled Mathlib files', confirming the step is expected but omitted from the record-level command shown to readers.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && grep -L 'cache get' problems/*/README.md | wc -l && python3 -c "from pathlib import Path; print(sum(1 for p in Path('problems').rglob('README.md') if 'lake build' in p.read_text() and 'cache get' not in p.read_text()))" && cd /Volumes/GitVault/Username/docxology/Private/audit-sota && python3 -c "import re; t=open('sources/site/assets/papers.js').read(); c=re.findall(r'command\"?\s*:\s*\"([^\"]*)\"', t); print(len(c), sum(1 for x in c if 'lake build' in x and 'cache get' not in x))"
+```sh
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+grep -L 'cache get' problems/*/README.md | wc -l
+python3 - <<'PY'
+from pathlib import Path
+hits = [p for p in Path('problems').rglob('README.md') if 'lake build' in p.read_text() and 'cache get' not in p.read_text()]
+print(len(hits), sum(1 for p in hits if p.parent.parent == Path('problems')), sum(1 for p in hits if p.parent.parent != Path('problems')))
+PY
+curl -sSL https://sotaresearch.org/assets/papers.js | python3 -c "import re,sys; c=re.findall(r'command\"\s*:\s*\"([^\"]*)\"', sys.stdin.read()); print(len(c), sum(1 for x in c if 'lake build' in x and 'cache get' not in x), sum(1 for x in c if 'cache get' in x))"
+```
 
 ## Expected vs actual
 
@@ -52,4 +62,4 @@ Insert `lake exe cache get` before `lake build` in the 57 READMEs and regenerate
 
 ## Notes / uncertainty
 
-Merges ISSUE-013 and ISSUE-013 on the same missing-cache-step root cause. Correction to CD-03 evidence: it said 36 use '## Check the proof'; fresh scan finds 18 '## Check the proof', 8 '## Build', 18 other headings/prose. Both candidate affected lists are preserved in full: 44 root records (CD-03) plus 13 nested READMEs (LC-08) = 57 files. Site papers.js count verified 44/158.
+Consolidates the missing-cache-step reports from the catalogue and Lean-CI audits. Correction to the earlier catalogue-docs evidence: it said 36 use '## Check the proof'; fresh scan finds 18 '## Check the proof', 8 '## Build', 18 other headings/prose. The affected list preserves both source lists: 44 root records plus 13 nested READMEs = 57 files. Site papers.js count verified 44/158.

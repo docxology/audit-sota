@@ -22,9 +22,9 @@ Color-vision-deficient and low-vision readers, and any reader scanning prose wit
 
 ## Evidence
 
-- `sources/site/assets/site.css:19 (live identical)` — `a { text-decoration: none }` removes the default underline globally; site.css:7 sets --accent: #bad5ff.
-- `https://sotaresearch.org/assets/pages.css:4,8` — Line 4: `.notes main a, .notes footer a:last-child, #copyBuild { color: var(--accent) }` with no text-decoration; line 8 body copy color `#bac4d4`.
-- `sources/site/assets/papers.css:85-86 (live identical)` — `#paperBody :is(a,button,summary) { color: var(--accent) }`; hover turns white at line 86; only hover rules add underline (papers.css:23,97; visits.css:43).
+- `https://sotaresearch.org/assets/site.css` lines 7,19 — `a { text-decoration: none }` removes the default underline globally; line 7 sets --accent: #bad5ff.
+- `https://sotaresearch.org/assets/pages.css` lines 4,8 — line 4: `.notes main a, .notes footer a:last-child, #copyBuild { color: var(--accent) }` with no text-decoration; line 8 body copy color `#bac4d4`.
+- `https://sotaresearch.org/assets/papers.css` lines 85-86 — `#paperBody :is(a,button,summary) { color: var(--accent) }`; hover turns white at line 86; only hover rules add underline (papers.css lines 23,97; visits.css line 43).
 - `WCAG contrast calculation` — #bad5ff vs #bac4d4 = 1.177:1; #bad5ff vs #e0e4ec = 1.173:1; link vs page background #030305 = 13.786:1, so the defect is link-vs-surrounding-text distinguishability, not link-on-background contrast.
 
 ## Reproduction
@@ -50,4 +50,4 @@ Apply underline/underline-offset to inline content links only, e.g. `.notes .cop
 
 ## Notes / uncertainty
 
-Individual link colors still have good contrast against the page background; the defect is specifically link-vs-surrounding-text distinguishability. Live assets match snapshot. Candidate cited pages.css live path, confirmed at line 4. Related accessibility issues ISSUE-050 (focus indicator) and ISSUE-052 (heading hierarchy) are separate APG/WCAG defects.
+Individual link colors still have good contrast against the page background; the defect is specifically link-vs-surrounding-text distinguishability. Live assets rechecked 2026-12-25. Related accessibility issues (focus indicator and heading hierarchy) are tracked separately.

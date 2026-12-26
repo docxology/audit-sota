@@ -22,10 +22,10 @@ Rapid clicks on a paper's share icon leave the accessible live region reading 'C
 
 ## Evidence
 
-- `sources/site/assets/actions.js:16-24 (live identical)` — copy(btn,text): `const old=btn.textContent; ... btn.textContent='Copied'; btn.disabled=true; setTimeout(()=>{btn.textContent=old;btn.disabled=false;},1500);`
-- `sources/site/assets/reader.js:99 (live identical)` — `el('share').onclick=()=>PaperActions.copy(el('share').lastElementChild,location.href);` passes the span, not the button.
-- `sources/site/catalogue.html:129` — `<button id="share" aria-label="Copy link to paper" ...><svg ...></svg><span aria-live="polite"></span></button>`; only the span is passed to copy().
-- `live asset hashes` — actions.js live hash 00b4bb8b... and reader.js live hash 0b087ed7... equal snapshots.
+- `https://sotaresearch.org/assets/actions.js` lines 16-24 (sha256 00b4bb8b05e06b632a6ed782667ad2b2d91632a121c9517702ffb448d6c8ee77) — copy(btn,text): `const old=btn.textContent; ... btn.textContent='Copied'; btn.disabled=true; setTimeout(()=>{btn.textContent=old;btn.disabled=false;},1500);`
+- `https://sotaresearch.org/assets/reader.js` line 99 (sha256 0b087ed7739cb9710af0da1209913e94d1e30ee60fef2c2369bc62f75ecc068e) — `el('share').onclick=()=>PaperActions.copy(el('share').lastElementChild,location.href);` passes the span, not the button.
+- `https://sotaresearch.org/catalogue.html` line 129 — `<button id="share" aria-label="Copy link to paper" ...><svg ...></svg><span aria-live="polite"></span></button>`; only the span is passed to copy().
+- `Live asset check (2026-12-25)` — live actions.js and reader.js hashes equal the values above.
 
 ## Reproduction
 
@@ -50,4 +50,4 @@ Do not capture the label per call; use one module-level timer per control, clear
 
 ## Notes / uncertainty
 
-Only the share span is affected because button callers are disabled during the 1.5s window; still reproducible with clipboard permissions. Candidate cited catalogue.html:130-131; actual markup is line 129. Live assets match snapshot.
+Only the share span is affected because button callers are disabled during the 1.5s window; still reproducible with clipboard permissions. The catalogue.html markup is at line 129. Live assets rechecked 2026-12-25.

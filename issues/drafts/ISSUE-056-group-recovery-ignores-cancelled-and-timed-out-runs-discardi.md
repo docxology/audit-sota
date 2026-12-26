@@ -6,7 +6,7 @@ priority: P3
 category: workflow
 labels: ["ci", "workflow"]
 confidence: high
-submit_ready: true
+submit_ready: false
 affected: [".github/workflows/lean.yml:127-147", "GitHub Actions run 51434650475 (7b4591f: group 1 cancelled, groups 2-5 success, run conclusion cancelled)", "data/github_history_analysis.json:1560-1600,1900-1912", "sources/github/logs/run-51438228280.log:309"]
 source_finding_ids: ["GH-08"]
 source_candidate_ids: ["FRESH-LEAN-CI-05"]

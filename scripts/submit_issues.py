@@ -265,34 +265,45 @@ def main() -> int:
         draft = ROOT / i["draft_file"]
         body = strip_front_matter(draft.read_text())
         labels = [label for label in i.get("labels", []) if label and label in existing_labels]
-        cmd = ["gh", "issue", "create", "--repo", args.repo, "--title", i["title"]]
-        for lbl in labels:
-            cmd += ["--label", lbl]
         if not args.execute:
-            print(f"WOULD RUN: gh issue create --repo {args.repo} --title {i['title']!r} ({len(labels)} labels, body {len(body)} chars)")
+            print(f"WOULD RUN: gh api --method POST repos/{args.repo}/issues --title {i['title']!r} ({len(labels)} labels, body {len(body)} chars)")
             results.append({**i, "result": "would-create"})
             continue
-        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as tf:
-            tf.write(body)
-            body_path = Path(tf.name)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
+            json.dump({"title": i["title"], "body": body, "labels": labels}, tf, ensure_ascii=False)
+            payload_path = Path(tf.name)
         try:
-            cmd += ["--body-file", str(body_path)]
+            cmd = [
+                "gh", "api", "--method", "POST",
+                f"repos/{args.repo}/issues", "--input", str(payload_path),
+            ]
             proc = run(cmd, check=False)
-            if proc.returncode != 0 and labels:
+            if proc.returncode != 0 and labels and ("label" in (proc.stderr + proc.stdout).lower()):
                 # Public repositories may allow issue creation by readers but not
                 # label assignment; retry without labels rather than lose the issue.
-                print(f"NOTE {i['id']}: label creation failed ({proc.stderr.strip()[:160]}); retrying without labels")
-                plain_cmd = ["gh", "issue", "create", "--repo", args.repo, "--title", i["title"], "--body-file", str(body_path)]
-                proc = run(plain_cmd, check=False)
-            if proc.returncode == 0:
-                url = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
-                print(f"CREATED {i['id']}: {url}")
-                results.append({**i, "result": "created", "url": url, "repo": args.repo})
+                print(f"NOTE {i['id']}: label assignment failed; retrying without labels")
+                payload_path.write_text(
+                    json.dumps({"title": i["title"], "body": body, "labels": []}, ensure_ascii=False)
+                )
+                proc = run(cmd, check=False)
+            created = {}
+            if proc.returncode == 0 and proc.stdout.strip():
+                try:
+                    created = json.loads(proc.stdout)
+                except json.JSONDecodeError:
+                    created = {}
+            url = created.get("html_url") or created.get("url") or ""
+            number = created.get("number")
+            if proc.returncode == 0 and url:
+                print(f"CREATED {i['id']} #{number}: {url}")
+                results.append({**i, "result": "created", "url": url, "number": number, "repo": args.repo})
             else:
-                print(f"FAILED {i['id']}: {proc.stderr[:300]}", file=sys.stderr)
-                results.append({**i, "result": "failed", "error": proc.stderr[:300], "repo": args.repo})
+                err = (proc.stderr or proc.stdout or "empty API response").strip()
+                status = "rate_limited" if "secondary rate limit" in err.lower() else "failed"
+                print(f"{status.upper()} {i['id']}: {err[:300]}", file=sys.stderr)
+                results.append({**i, "result": status, "error": err[:500], "repo": args.repo})
         finally:
-            body_path.unlink(missing_ok=True)
+            payload_path.unlink(missing_ok=True)
 
     out = ISSUES / "submission-result.json"
     existing_results = []
@@ -307,7 +318,16 @@ def main() -> int:
             existing_results = []
     by_key = {(r.get("id"), r.get("repo", args.repo)): r for r in existing_results}
     for r in results:
-        by_key[(r.get("id"), r.get("repo", args.repo))] = r
+        key = (r.get("id"), r.get("repo", args.repo))
+        old = by_key.get(key)
+        if (
+            r.get("result") in {"skipped-duplicate", "failed", "rate_limited"}
+            and old
+            and old.get("result") == "created"
+            and old.get("url")
+        ):
+            continue
+        by_key[key] = r
     merged = sorted(
         by_key.values(),
         key=lambda r: (r.get("repo", ""), str(r.get("id", ""))),

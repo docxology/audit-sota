@@ -26,12 +26,17 @@ Readers must manually resolve identifiers to check sources; links are missing in
 - `problems/binary-rota-basis-ranks-four-five/README.md:3,20,48,69` — Cites 'E. Ercan (arXiv:2612.11136v1)', 'Zenodo 10.5281/zenodo.24865975', '10.5281/zenodo.25128724', 'M. Kuehn, arXiv:2612.13854v1', 'R. Rado, Quart. J. Math. Oxford 13 (1942)' as plain text; no URL in file.
 - `problems/hadwiger-matching-reduction-plane-seven/README.md:8,158-160` — Bare 'arXiv:1804.02385' and journal references with years but no links; zero http URLs.
 - `problems/hamiltonian-cayley-p-times-two/README.md:7,29-30,130-135` — Bare arXiv IDs 1111.6216, 1009.5795, 2611.13415, 2607.14440 and credits list with no hyperlinks.
-- `regex scan across all 202 READMEs` — 42 bare arXiv:ID mentions in 23 records; 12 bare DOI mentions in 5 records (binary-rota-basis-ranks-four-five, depolarizing-threshold-bracket, exact-query-all-gaps, inexact-gradient-worst-case, zaremba-bound-five-powers-of-seven); 29 journal/volume/year strings in 18 records; union 39 records; 3 zero-link records.
+- `regex scan across all 202 READMEs (strip markdown links and code first)` — 42 bare arXiv:ID mentions in 23 records; 12 bare DOI mentions in 5 records (binary-rota-basis-ranks-four-five, depolarizing-threshold-bracket, exact-query-all-gaps, inexact-gradient-worst-case, zaremba-bound-five-powers-of-seven); 29 journal/volume/year strings in 18 records; union 39 records; 3 zero-link records.
 - `problems/orthonormal-bases-sharpness/README.md:3` — Quotes 'it is not known in general when the estimate is sharp' attributed only to 'a later report' with no title/link.
 
 ## Reproduction
 
-grep -c 'http' problems/<id>/README.md for the three zero-link records; strip markdown link targets and scan all READMEs for arXiv:..., 10.\\d{4}/..., and journal-year patterns.
+```sh
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+grep -c 'http' problems/{binary-rota-basis-ranks-four-five,hadwiger-matching-reduction-plane-seven,hamiltonian-cayley-p-times-two}/README.md
+# strip markdown links and code fences, then scan all problems/*/README.md for bare arXiv:ID, DOI, and journal-year strings
+```
 
 ## Expected vs actual
 
@@ -52,4 +57,4 @@ Convert bare arXiv IDs and DOIs to https://arxiv.org/abs/<id> and https://doi.or
 
 ## Notes / uncertainty
 
-Overlaps prior CP-06 (43 text-only journal refs); this fresh scan also finds three zero-link records and bare arXiv/DOI identifiers. Journal-ref regex is conservative; counts may grow with a broader parser. Underlying source identifiers are unaffected.
+Overlaps an earlier finding on text-only journal references; this scan also finds three zero-link records and bare arXiv/DOI identifiers. Journal-ref regex is conservative; counts may grow with a broader parser. Underlying source identifiers are unaffected.

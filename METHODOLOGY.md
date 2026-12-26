@@ -264,9 +264,11 @@ priority/attribution findings, 23 medium, 12 minor; 2 merged into existing issue
 statement-fidelity issue; 0 critical. `ISSUE-008` was expanded with the 202-guide/43-README
 axiom-profile evidence; `ISSUE-056` was fixed at `d4a06d4`; `ISSUE-005` and `ISSUE-006` were
 held pending live run `51859224068`, which completed **success** at 2026-12-26T00:50:51Z
-(badge now passing); ISSUE-005/006 remain held for remaining README/About wording. The issue
-pack now contains **95 issues** (11 major, 44 medium, 40 minor; 86 submit-ready, 9 held).
-**44 validated issues were submitted live** (35 math-results #1–35, 9 RNT-LIGHT #1–9;
-`issues/submission-result.json`) and a docs-only PR `#36` was opened for the
-`orthonormal-bases-dimensions` `d=2` wording; 9 held issues and 42 existing non-major drafts
-remain private pending wording/public sanitization.
+(badge now passing); ISSUE-005/006 were then resolved as fixed and withdrawn from submission.
+All **47 previously unsubmitted validated issues** were public-sanitized and submitted live
+(13 in the first batch; the remaining 34 after GitHub's secondary content-creation limit cooled
+down), bringing total live submissions to **91** (82 math-results, 9 RNT-LIGHT). The issue pack
+now contains **95 issues** (11 major, 44 medium, 40 minor; 91 submitted, 4 resolved/withdrawn:
+ISSUE-005, ISSUE-006, ISSUE-056 fixed at `d4a06d4`; ISSUE-037 withdrawn false positive).
+Docs-only PRs `#36`, `#84`, `#85`, and `#86` fix ISSUE-068, ISSUE-025, ISSUE-026, and ISSUE-035
+respectively. See `audits/remaining-issues-audit.md` and `issues/submission-result.json`.

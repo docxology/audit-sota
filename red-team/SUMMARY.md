@@ -96,13 +96,15 @@ Seven parallel validation/audit slices re-baselined to `d4a06d4` and closed rema
 coverage (159 remaining PDFs, 151 remaining definitions, 202/202 total), validated all 4 deep
 majors + 16 deep rest + 16 wave-2 candidates, and audited live site/security/CI: **38 new
 issue drafts** (29 math-results, 9 RNT-LIGHT; 3 major, 23 medium, 12 minor), bringing the
-pack to **95 issues** (11 major, 44 medium, 40 minor; 86 submit-ready, 9 held). No new critical
-finding; no false/vacuous Lean theorem verified. **44 validated issues were submitted live**
-(35 math-results #1–35, 9 RNT-LIGHT #1–9) and PR `#36` fixes the `orthonormal-bases-dimensions`
-`d=2` wording; run 51859224068 at `d4a06d4` completed **success** at 2026-12-26T00:50:51Z
-(badge passing), resolving the timeout/no-green-run parts of ISSUE-005/006 while their wording
-parts remain held. See `audits/continuation-audit.md`, `data/continuation_audit.json`, and
-`issues/submission-result.json`.
+pack to **95 issues** (11 major, 44 medium, 40 minor; 91 submitted, 4 resolved/withdrawn). No new critical
+finding; no false/vacuous Lean theorem verified. **91 validated issues are submitted live**
+(82 math-results #1–35 and #37–83, 9 RNT-LIGHT #1–9), after **47 previously unsubmitted validated
+issues were public-sanitized and submitted** in the remaining-issue wave; **4 drafts are
+resolved/withdrawn** (ISSUE-005/006/056 fixed at `d4a06d4`; ISSUE-037 withdrawn false positive).
+Docs-only PRs `#36`, `#84`, `#85`, and `#86` fix ISSUE-068, ISSUE-025, ISSUE-026, and ISSUE-035.
+Run 51859224068 at `d4a06d4` completed **success** at 2026-12-26T00:50:51Z (badge passing). See
+`audits/continuation-audit.md`, `audits/remaining-issues-audit.md`,
+`data/continuation_audit.json`, and `issues/submission-result.json`.
 
 ## Errors found in prior findings (aggregated)
 

@@ -6,7 +6,7 @@ priority: P1
 category: verification
 labels: ["lean", "ci", "verification", "documentation"]
 confidence: high
-submit_ready: true
+submit_ready: false
 affected: ["README.md:3,460", ".github/workflows/lean.yml", "sources/site/about.html:56 (https://sotaresearch.org/about.html)", "red-team/live/badge.svg", "commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154", "GitHub Actions run 51438228280", "GitHub Actions run 50964215943 (e18ec6c)", "GitHub Actions run 50927171072 (e7d8a14)"]
 source_finding_ids: ["CI-03", "LV-03", "GH-01", "GH-07", "LV-01", "SE-16", "SE-01"]
 source_candidate_ids: ["FRESH-LEAN-CI-02", "FRESH-OPS-GOV-05"]

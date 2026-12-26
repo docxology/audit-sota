@@ -14,7 +14,7 @@ source_candidate_ids: ["FRESH-CATALOGUE-DOCS-11", "FRESH-CITATIONS-01"]
 
 ## Summary
 
-The author/evidence map credits names that are missing from the corresponding record READMEs or omits coauthors of the evidence papers. Twelve (record, author) assignments across six records name authors (e.g. T. Zhang, M. Branicky, O. Bournez, M. Engelaar, A. Suzuki, and coauthors of Cardinal et al.) who do not appear anywhere in the record README; separately, 20 (record, author) pairs across 14 records credit an author who is named in the README or is an author of a linked evidence paper but is missing from the site's 169-name index. In lieb-thirring-sum-three the evidence URL arXiv:2203.06051v1 (Lukas Schimmer, sole author) is keyed under E. H. Lieb.
+The author/evidence map credits names that are missing from the corresponding record READMEs or omits coauthors of the evidence papers. Twelve (record, author) assignments across six records name authors (e.g. T. Zhang, M. Branicky, O. Bournez, M. Engelaar, A. Suzuki, and coauthors of Cardinal et al.) who do not appear anywhere in the record README; separately, 20 (record, author) pairs across 14 records credit an author who is named in the README or is an author of a linked evidence paper but is absent from that record's author list in the site's 169-name index. In lieb-thirring-sum-three the evidence URL arXiv:2203.06051v1 (Lukas Schimmer, sole author) is keyed under E. H. Lieb.
 
 ## Impact
 
@@ -22,24 +22,35 @@ Attribution is incomplete and inconsistent between the author index, the note PD
 
 ## Evidence
 
-- `data/records.json evidence_authors vs README word-boundary check` — 12 (record, author) assignments with a credited author absent from readme_text: orthonormal-bases-sharpness: G. Ge, T. Zhang; pair-mortality-rational-parameters: M. Branicky, O. Bournez; switched-minimal-realization: M. Engelaar; tree-slides-not-quadratic: A. Suzuki; exact-detours: A. Suzuki; two-moves-on-bipartite-polytopes: A. Suzuki, K. Mann, T. Suzuki, X. Zhou, Y. Tamura. (D. A. Hoang appears in exact-detours README.md:11 and is not in this list.)
+- `https://sotaresearch.org/assets/papers.js (paperData.evidence) vs record README word-boundary check` — 12 (record, author) assignments with a credited evidence author absent from the record README: orthonormal-bases-sharpness: G. Ge, T. Zhang; pair-mortality-rational-parameters: M. Branicky, O. Bournez; switched-minimal-realization: M. Engelaar; tree-slides-not-quadratic: A. Suzuki; exact-detours: A. Suzuki; two-moves-on-bipartite-polytopes: A. Suzuki, K. Mann, T. Suzuki, X. Zhou, Y. Tamura. (D. A. Hoang appears in exact-detours README.md:11 and is not in this list.)
 - `pdftotext problems/pair-mortality-rational-parameters/pair-mortality-rational-parameters.pdf vs README.md:3-11` — PDF mentions 'Bournez and Branicky [1, Section 1.1]' and 'Problem 14'; current README never names them.
 - `pdftotext problems/orthonormal-bases-sharpness/orthonormal-bases-sharpness.pdf vs README.md:3` — PDF: 'Zhang and Ge ask [6, Problem 1]' and cites arXiv:2401.15571; README mentions only Gribonval and Nielsen and does not link 2401.15571.
 - `problems/two-moves-on-bipartite-polytopes/*.pdf vs README.md:3` — Reference [1] lists J. Cardinal, K. Mann, A. Suzuki, T. Suzuki, Y. Tamura, X. Zhou; README says 'Cardinal and coauthors'.
-- `sources/site/assets/results.js authors map and invitation.html` — 169 author keys and 368 record assignments; missing names include Ethan Anderes, Jacob Miller, Jonathan M. Borwein, Sebastian Pokutta, Lukas Schimmer, Jon Yard, Maris Ozols and Tsuyoshi Yagita; 17 missing names appear nowhere in the index.
+- `https://sotaresearch.org/assets/results.js authors map and https://sotaresearch.org/invitation.html` — 169 author keys and 368 record assignments; missing names include Ethan Anderes, Jacob Miller, Jonathan M. Borwein, Sebastian Pokutta, Lukas Schimmer, Jon Yard, Maris Ozols and Tsuyoshi Yagita; 17 missing names appear nowhere in the index.
 - `arXiv metadata for evidence papers (1507.07218, 1006.2117v2, 2409.03739v4, 2203.06051v1, 2505.22468, 1010.5167v2, 1305.0848v2, 0807.4935v2, 1911.03026v2)` — Evidence-paper author lists include coauthors missing from the record's author list; 2203.06051v1 is sole-authored by Lukas Schimmer.
-- `coverage check on data/records.json and data/catalogue.json` — 70/202 records have no credited author; 55 of those cite arXiv (52 via an arXiv URL in README, including 49 /abs/ and 3 /html/, plus 3 text-only arXiv IDs). This corrects stale figures of 49 or 52.
+- `catalogueData.authors vs record README arXiv citations` — 70/202 records have no credited author; 55 of those cite arXiv (52 via an arXiv URL in README, including 49 /abs/ and 3 /html/, plus 3 text-only arXiv IDs).
 
 ## Reproduction
 
-Compare data/records.json evidence_authors with README text using word boundaries; compare paperData.evidence URLs and arXiv metadata with catalogueData.authors; pdftotext each affected PDF and grep surnames; inspect results.js authors and invitation.html counts.
+```sh
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+pdftotext problems/pair-mortality-rational-parameters/pair-mortality-rational-parameters.pdf - | grep -nE 'Bournez|Branicky|Problem 14'
+pdftotext problems/orthonormal-bases-sharpness/orthonormal-bases-sharpness.pdf - | grep -nE 'Zhang|Ge|2401.15571'
+pdftotext problems/two-moves-on-bipartite-polytopes/two-moves-on-bipartite-polytopes.pdf - | grep -n 'Cardinal'
+curl -sSL https://sotaresearch.org/assets/papers.js -o /tmp/papers.js
+curl -sSL https://sotaresearch.org/assets/results.js -o /tmp/results.js
+curl -sSL https://sotaresearch.org/invitation.html | grep -c 'related result'
+```
+
+Compare the six record READMEs with the author keys in `paperData.evidence` and `catalogueData.authors`; fetch arXiv metadata for `id_list=1507.07218,1006.2117,2409.03739,2203.06051,2505.22468,1010.5167,1305.0848,0807.4935,1911.03026` from `https://export.arxiv.org/api/query` and count records absent from every author assignment.
 
 ## Expected vs actual
 
 | | |
 |---|---|
 | **Expected** | Every author credited in a record README or in an evidence paper is represented in the author index for that record; question-posers are distinguished from earlier-result authors; evidence URLs are keyed under authors of that paper; coverage of uncredited records is documented. |
-| **Actual** | 12 credited authors are absent from six READMEs, 20 coauthor pairs across 14 records are absent from the author index, one evidence paper is keyed under the wrong author, and 70 records lack credited authors (55 arXiv-citing). |
+| **Actual** | 12 credited authors are absent from six READMEs, 20 coauthor pairs across 14 records are absent from their records' author lists in the site index, one evidence paper is keyed under the wrong author, and 70 records lack credited authors (55 arXiv-citing). |
 
 ## Proposed fix
 
@@ -54,4 +65,4 @@ Add the missing author names/links to the six READMEs (for pair-mortality restor
 
 ## Notes / uncertainty
 
-Combines related audit findings. Some author-index credits are earlier-result authors rather than question posers, so maintainers may separate roles rather than only add text. Stale counts corrected: canonical is 55 uncredited arXiv-citing records (not 49 or 52); 70 uncredited total. ISSUE-033 (evidence map vs README link contract) is kept as ISSUE-033 because it concerns which evidence entries belong in the site map, not only missing names.
+Combines related attribution findings. Some author-index credits are earlier-result authors rather than question posers, so maintainers may separate roles rather than only add text. The coverage figures are 55 uncredited arXiv-citing records and 70 uncredited records in total. A separate site-map question concerns which evidence entries belong in the site map, not only missing names.

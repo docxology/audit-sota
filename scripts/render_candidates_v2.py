@@ -115,6 +115,8 @@ def render(data: dict, source_name: str) -> str:
 def main() -> int:
     written = 0
     for p in sorted(CAND_DIR.glob("*.json")):
+        if p.name.startswith(("validation-", "new-audit-", "sanitize-")):
+            continue
         out = p.with_suffix(".md")
         if out.exists():
             continue

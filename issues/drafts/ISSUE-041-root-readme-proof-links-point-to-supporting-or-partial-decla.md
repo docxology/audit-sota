@@ -14,7 +14,7 @@ source_candidate_ids: ["FRESH-MATH-05"]
 
 ## Summary
 
-In three problem READMEs, the only Lean link in the Files/verification line targets a supporting declaration rather than the theorem that proves the main displayed claim, although the proof task says Lean verifies the headline result. The full declarations exist and are listed in lean/README.md, so this is an under-linkage/documentation defect rather than a missing proof.
+In three problem READMEs, the only Lean link in the Files/verification line targets a supporting or partial declaration rather than the theorem(s) proving the main displayed claim, although the proof task says Lean verifies the headline result. The full declarations exist and are listed in lean/README.md, so this is an under-linkage/documentation defect rather than a missing proof.
 
 ## Impact
 
@@ -28,7 +28,18 @@ Readers landing from a headline claim cannot directly open the Lean declaration 
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && for r in fixed-signal-realization direct-lifts-of-flow-moves exact-mass-closure; do echo "=== $r"; grep -n 'lean/.*\.lean#L' problems/$r/README.md; done && grep -n 'minimum_nonzero\|minimum_zero' problems/fixed-signal-realization/lean/SwitchedRealization/Minimum.lean && grep -n 'theorem directLift_iff' problems/direct-lifts-of-flow-moves/lean/ModularFlowLifting/Direct.lean && grep -n 'theorem measuredInterval_closure\|theorem measuredInterval_missing' problems/exact-mass-closure/lean/ExactAtomicMasses/IntervalMeasured.lean
+```sh
+git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+for r in fixed-signal-realization direct-lifts-of-flow-moves exact-mass-closure; do
+  echo "=== $r"
+  grep -n 'lean/.*\.lean#L' problems/$r/README.md
+done
+grep -n 'minimum_nonzero\|minimum_zero' problems/fixed-signal-realization/lean/SwitchedRealization/Minimum.lean
+grep -n 'theorem directLift_iff' problems/direct-lifts-of-flow-moves/lean/ModularFlowLifting/Direct.lean
+grep -n 'theorem measuredInterval_closure\|theorem measuredInterval_missing' problems/exact-mass-closure/lean/ExactAtomicMasses/IntervalMeasured.lean
+```
 
 ## Expected vs actual
 
@@ -49,4 +60,4 @@ Add direct links in each problem README to SwitchedRealization.Minimum.minimum_n
 
 ## Notes / uncertainty
 
-Overlaps a prior cross-result audit lead for fixed-signal-realization's CI-selected main theorem; included here because the same under-linkage pattern occurs in the other two projects. lean/README.md files do list stronger declarations, so no missing proof is alleged.
+A prior cross-result review noted fixed-signal-realization's CI-selected main theorem; the same under-linkage pattern occurs in the other two projects. The lean/README.md files do list stronger declarations, so no missing proof is alleged.

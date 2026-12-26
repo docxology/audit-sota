@@ -23,13 +23,13 @@ Future catalogue updates can break internal navigation or leave stale/incorrect 
 ## Evidence
 
 - `git ls-tree -r --name-only HEAD .github` — Only .github/workflows/lean.yml; no link or citation checker.
-- `README.md at fa9259a` — 202 `](problems/...)` internal problem links (202 unique targets) all resolve in the clone; 5 unique external URLs; 169-name author list.
+- `README.md at d4a06d4` — 202 `](problems/...)` internal problem links (202 unique targets) all resolve in the clone; 5 unique external URLs; 169-name author list.
 - `problems/*/README.md` — 306 arXiv/DOI URL occurrences across 187 record READMEs; no workflow validates them.
 - `.github/workflows/lean.yml` — Workflow selects and builds Lean projects only; no Markdown link, author-index or citation-resolution step.
 
 ## Reproduction
 
-List `.github` workflows and search for link/URL/arXiv/DOI checks; run a Markdown link checker over README.md and problems/*/README.md. At capture all 202 README catalogue links resolve; external citations were not rechecked by CI.
+List `.github` workflows and search for link/URL/arXiv/DOI checks; run a Markdown link checker over README.md and problems/*/README.md. At d4a06d4 all 202 README catalogue links resolve; external citations were not rechecked by CI.
 
 ## Expected vs actual
 
@@ -49,4 +49,4 @@ Add a lightweight workflow (e.g. lychee for Markdown links, covering README.md a
 
 ## Notes / uncertainty
 
-Repo issue (minor drift prevention). Candidate cited '172 author entries'; the actual README author list has 169 names (canonical 169 names/368 assignments/132 records). Current README internal links all resolve (202/202). Source_finding_ids empty in candidate; relates to prior audit RM-01 citation-resolution check and broader CI issues.
+Repo issue (minor drift prevention). The README author list has 169 names and current README internal links all resolve (202/202). Related to broader CI coverage issues.

@@ -14,7 +14,7 @@ source_candidate_ids: ["FRESH-CATALOGUE-DOCS-04"]
 
 ## Summary
 
-PDF metadata timestamps do not track release dates. 139 of 202 research notes (the 50 dated 4 December and 89 dated 11 December) and 6 guide PDFs carry CreationDate=ModDate 'Mon Nov 24 08:00:00 2025 PST', a year before the catalogue existed and before the repository was created on 2 December 2026. The 45 notes dated 27 November carry the fixed timestamp 'Thu Nov 26 16:00:00 2026 PST'; only the 18 notes dated 23 December have varied real-looking timestamps (22-23 December 2026).
+PDF metadata timestamps do not track release dates. 139 of 202 research notes (the 50 dated 4 December and 89 dated 11 December) and 6 guide PDFs carry CreationDate 'Mon Nov 24 08:00:00 2025 PST' (the guides have no ModDate field), a year before the catalogue existed and before the repository was created on 2 December 2026. The 45 notes dated 27 November carry the fixed timestamp 'Thu Nov 26 16:00:00 2026 PST'; only the 18 notes dated 23 December have varied real-looking timestamps (22-23 December 2026).
 
 ## Impact
 
@@ -22,14 +22,25 @@ PDF metadata contradicts release history and exposes non-reproducible build arti
 
 ## Evidence
 
-- `pdfinfo over problems/*/<id>.pdf (202 notes)` — 139 CreationDate=ModDate 'Mon Nov 24 08:00:00 2025 PST'; 45 CreationDate=ModDate 'Thu Nov 26 16:00:00 2026 PST'; 18 with varied 22-23 December 2026 timestamps. All 202 have CreationDate equal ModDate.
+- `pdfinfo over problems/*/<id>.pdf (202 notes)` — 139 CreationDate=ModDate 'Mon Nov 24 08:00:00 2025 PST'; 45 CreationDate=ModDate 'Thu Nov 26 16:00:00 2026 PST'; 18 with varied 22-23 December 2026 timestamps. All 202 notes have CreationDate equal ModDate.
 - `grouping by record date` — 2026-11-27: 45/45 = 2026-11-26 16:00:00; 2026-12-04: 50/50 = 2025-11-24 08:00:00; 2026-12-11: 89/89 = 2025-11-24 08:00:00; 2026-12-23: 18/18 real timestamps.
-- `pdfinfo over problems/*/GUIDE.pdf` — 6 guides carry CreationDate=ModDate 'Mon Nov 24 08:00:00 2025 PST'.
+- `pdfinfo over problems/*/GUIDE.pdf` — 6 guides carry CreationDate 'Mon Nov 24 08:00:00 2025 PST'; none of the 202 guides has a ModDate field.
 - `git history` — Repository history starts 2026-12-02; 2025-11-24 predates publication by over a year.
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && for f in problems/*/*.pdf; do pdfinfo "$f" | egrep 'CreationDate|ModDate'; done | sort | uniq -c; group by record date.
+```sh
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+for f in problems/*/*.pdf; do
+  case "$f" in */GUIDE.pdf) k=guide;; *) k=note;; esac
+  printf '%s\t' "$k"
+  pdfinfo "$f" | grep -E 'CreationDate|ModDate' | tr '\n' ' '
+  echo
+done | sort | uniq -c
+```
+
+Group the notes by release date (publication log in README.md or record dates) to compare the fixed timestamps with the 27 November, 4 December, 11 December and 23 December 2026 waves.
 
 ## Expected vs actual
 
@@ -40,7 +51,7 @@ cd /Volumes/GitVault/Local/tmp/sota-live && for f in problems/*/*.pdf; do pdfinf
 
 ## Proposed fix
 
-Rebuild PDFs with SOURCE_DATE_EPOCH/FORCE_SOURCE_DATE tied to the documented release date or commit, or strip CreationDate/ModDate consistently; dates, if present, must match the retained release chronology (for the 45 notes dated 27 Nov 2026, use 26-27 Nov 2026 only if ISSUE-016 retains that date, not a forced 2 Dec date) and fall in the relevant release window; add a reproducibility check preventing regressions.
+Rebuild PDFs with SOURCE_DATE_EPOCH/FORCE_SOURCE_DATE tied to the documented release date or commit, or strip CreationDate/ModDate consistently; dates, if present, must match the retained release chronology (for the 45 notes dated 27 Nov 2026, use 26-27 Nov 2026 only if the release chronology retains that date, not a forced 2 Dec date) and fall in the relevant release window; add a reproducibility check preventing regressions.
 
 ## Acceptance criteria
 
@@ -50,4 +61,4 @@ Rebuild PDFs with SOURCE_DATE_EPOCH/FORCE_SOURCE_DATE tied to the documented rel
 
 ## Notes / uncertainty
 
-Corrects prior SE-11 wording: the 45 notes dated 27 November carry 'Thu Nov 26 16:00:00 2026 PST', not 2025. Fresh pdfinfo confirms 139 2025-dated notes and 6 2025-dated guides. All 202 note CreationDate values equal ModDate. No falsification is alleged. Red-team RT-SITE-OSINT-05 harmonized fixed note-PDF timestamps to low severity.
+Correction to an earlier reading: the 45 notes dated 27 November carry 'Thu Nov 26 16:00:00 2026 PST', not 2025. Fresh pdfinfo confirms 139 2025-dated notes and 6 2025-dated guides; guides carry CreationDate only. All 202 note CreationDate values equal ModDate. No falsification is alleged. Fixed note-PDF timestamps are low severity.

@@ -22,11 +22,11 @@ Missing canonical links leave static pages open to duplicate-origin indexing (es
 
 ## Evidence
 
-- `sources/site/index.html:9-24` — index.html has canonical and og:type/site_name/url/title/description/image(+type/width/height/alt) plus twitter:card/title/description/image(+alt).
-- `sources/site/about.html, catalogue.html, invitation.html` — No rel=canonical, og: or twitter: tags (grep matches none).
-- `sources/site/contact.html:13` — Has `<link rel="canonical" href="https://sotaresearch.org/contact.html">` only; no og:/twitter: tags.
-- `live https://sotaresearch.org/research/token-sliding-distances/ lines 7-14` — Has canonical + og:type/site_name/url/title/description/image(+width/height/alt) + twitter:card/title/image, but no twitter:description.
-- `sources/site/sitemap.xml` — 207 locs: 5 static pages + 202 research pages; 3 of the 5 static pages lack canonical tags.
+- `https://sotaresearch.org/index.html` — has canonical and og:type/site_name/url/title/description/image(+type/width/height/alt) plus twitter:card/title/description/image(+alt).
+- `https://sotaresearch.org/about.html`, `/catalogue.html`, `/invitation.html` — no rel=canonical and no og: or twitter: tags.
+- `https://sotaresearch.org/contact.html` — has `<link rel="canonical" href="https://sotaresearch.org/contact.html">` only; no og:/twitter: tags.
+- `https://sotaresearch.org/research/token-sliding-distances/` — has canonical + og:type/site_name/url/title/description/image(+width/height/alt) + twitter:card/title/image, but no twitter:description.
+- `https://sotaresearch.org/sitemap.xml` — 207 locs: 5 static pages + 202 research pages; 3 of the 5 static pages lack canonical tags.
 
 ## Reproduction
 
@@ -41,7 +41,7 @@ Fetch https://sotaresearch.org/about.html, /catalogue.html, /invitation.html, /c
 
 ## Proposed fix
 
-Add a shared head block to the static-page template: page-specific canonical, og:type/url/title/description/image, twitter:card/title/description/image (e.g. 1200x630 sota-ring.png or page preview). Add twitter:description to the research page template. Avoid divergent canonical implementations with the ISSUE-024 redirect.
+Add a shared head block to the static-page template: page-specific canonical, og:type/url/title/description/image, twitter:card/title/description/image (e.g. 1200x630 sota-ring.png or page preview). Add twitter:description to the research page template. Align canonical URLs with the existing duplicate-origin redirect for the .web.app alias.
 
 ## Acceptance criteria
 
@@ -51,4 +51,4 @@ Add a shared head block to the static-page template: page-specific canonical, og
 
 ## Notes / uncertainty
 
-Canonical portion overlaps ISSUE-024 (duplicate .web.app origin); social metadata is a separate template defect. CI-10/CS01-08 confirmed. Live static pages and research page match snapshot metadata.
+Canonical portion overlaps the duplicate .web.app origin cleanup; social metadata is a separate template defect. Live static pages and research page rechecked 2026-12-25.

@@ -30,7 +30,15 @@ Readers and citers may believe Conway's thrackle conjecture has been proved in L
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '36p;59,71p' problems/thrackle-pattern-laws-even-eight/README.md && sed -n '52,57p' problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean && grep -rn '\bStatement\b' problems/thrackle-pattern-laws-even-eight/lean --include='*.lean' && pdftotext -layout problems/thrackle-pattern-laws-even-eight/thrackle-pattern-laws-even-eight.pdf - | grep -n -A2 '^Theorem 1'
+```sh
+git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+sed -n '36p;59,71p' problems/thrackle-pattern-laws-even-eight/README.md
+sed -n '52,57p' problems/thrackle-pattern-laws-even-eight/lean/ConwayThrackle/Statement.lean
+grep -rn '\bStatement\b' problems/thrackle-pattern-laws-even-eight/lean --include='*.lean'
+pdftotext -layout problems/thrackle-pattern-laws-even-eight/thrackle-pattern-laws-even-eight.pdf - | grep -n -A2 '^Theorem 1'
+```
 
 ## Expected vs actual
 
@@ -51,4 +59,4 @@ Remove row 67 from the proved-theorem table or relabel it 'Conway's conjecture (
 
 ## Notes / uncertainty
 
-Combines related audit findings. Red-team clarification: only one record (thrackle) has a theorem-table row pointing to an unproved def Statement : Prop; the two no-Statement.lean records are a different SF-06 item. Row 68's `def restrict` is a proof term for restriction existence and is not itself problematic. No claim that Conway's conjecture is false.
+Combines related statement-fidelity observations. Only one record (thrackle) has a theorem-table row pointing to an unproved def Statement : Prop; the two records without a Statement.lean file are a different pattern. The Theorem 1(a) row's `restrict` declaration is a proof term for restriction existence and is not itself problematic. No claim that Conway's conjecture is false.

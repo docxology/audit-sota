@@ -32,7 +32,17 @@ Readers and verifiers following the advertised theorem to its main Lean declarat
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && sed -n '16p;61p;65p' problems/circulant-copositive-six-parrilo/README.md && sed -n '44,46p' problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Statement.lean && sed -n '69,72p' problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Statement.lean && sed -n '16,18p;32,33p' problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Main.lean
+```sh
+git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+sed -n '16p;61p;65p' problems/circulant-copositive-six-parrilo/README.md
+sed -n '43,46p' problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Statement.lean
+sed -n '243,249p' problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Main.lean
+sed -n '56,64p' problems/circulant-copositive-six-parrilo/lean/CirculantCopositiveSix/Extras.lean
+sed -n '69,72p' problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Statement.lean
+sed -n '16,18p;32,33p' problems/bordered-horn-copositive-six-parrilo/lean/BorderedHornSix/Main.lean
+```
 
 ## Expected vs actual
 
@@ -53,4 +63,4 @@ Change the two `Statement` definitions and corresponding `main` declarations to 
 
 ## Notes / uncertainty
 
-Prior SF-01 enumerated 7 records with weaker main/Statement propositions (3 weakened verdicts + 4 disclosed weaker-form caveats), including bordered-horn; circulant is a fresh record analyzed here. Both READMEs disclose the some-r form and link stronger declarations, so this is a formal-statement packaging/fidelity issue, not a claim that the mathematical theorems or proofs are wrong.
+An earlier statement-fidelity review enumerated seven records with weaker main/Statement propositions, including bordered-horn; circulant is analyzed here as a further instance. Both READMEs disclose the some-r form and link stronger declarations, so this is a formal-statement packaging/fidelity issue, not a claim that the mathematical theorems or proofs are wrong.

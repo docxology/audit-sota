@@ -25,11 +25,17 @@ A mutable tag in a require declaration undermines reproducible builds if manifes
 - `problems/big-match-two-horizons/lean/lakefile.toml:14` — rev = "v4.33.1".
 - `problems/isoholonomic-exact-minimum/lean/lakefile.lean:12` — require "leanprover-community" / "mathlib" @ git "v4.33.1".
 - `problems/big-match-two-horizons/lean/lake-manifest.json` — mathlib rev = 0df444a360eaa60ab8c11dca51a86af692955474; inputRev = v4.33.1.
-- `fresh-clone scan of 210 lakefiles and 210 lake-manifest.json` — 25 lakefiles contain v4.33.1 (24 TOML + isoholonomic lakefile.lean); 185 lakefiles contain 0df444a...; all 210 manifests contain 0df444a....
+- `repository scan at d4a06d4 of 210 lakefiles and 210 lake-manifest.json` — 25 lakefiles contain v4.33.1 (24 TOML + isoholonomic lakefile.lean); 185 lakefiles contain 0df444a...; all 210 manifests contain 0df444a....
 
 ## Reproduction
 
-cd /Volumes/GitVault/Local/tmp/sota-live && grep -rn 'v4\.33\.1' problems --include='lakefile.*' | grep -v lean-toolchain | wc -l && grep -rn 'v4\.33\.1' problems --include='lakefile.*' | grep -v lean-toolchain && grep -rl '0df444a' problems --include='lakefile.*' | wc -l && ls problems/*/lean/lake-manifest.json problems/*/lean/*/lake-manifest.json 2>/dev/null | wc -l
+git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git sota-verify
+cd sota-verify
+git checkout --detach d4a06d4
+grep -rn 'v4\.33\.1' problems --include='lakefile.*' | grep -v lean-toolchain | wc -l
+grep -rn 'v4\.33\.1' problems --include='lakefile.*' | grep -v lean-toolchain
+grep -rl '0df444a360eaa60ab8c11dca51a86af692955474' problems --include='lakefile.*' | wc -l
+find problems -name lake-manifest.json | wc -l
 
 ## Expected vs actual
 
@@ -49,4 +55,4 @@ Replace `rev = "v4.33.1"` with `rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 ## Notes / uncertainty
 
-Prior LV-13's uniform-pinning claim holds at the manifest/toolchain level but not at the lakefile require level. Current CI uses the manifest rev, so there is no observed current build mismatch.
+Uniform pinning holds at the manifest/toolchain level but not at the lakefile require level. Current CI uses the manifest rev, so there is no observed current build mismatch.

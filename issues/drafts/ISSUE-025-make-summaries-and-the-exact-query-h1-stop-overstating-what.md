@@ -18,7 +18,7 @@ For binary-rota-basis-ranks-four-five, the root README summary says two occupanc
 
 ## Impact
 
-The root/site summary presents an open conditional reduction as a settled proof, and the exact-query headline claims coverage broader than the proved results. Readers and citers may overstate what the Lean formalization establishes.
+The root/site summary presents an open conditional reduction as a settled proof. Readers and citers may overstate what the Lean formalization establishes.
 
 ## Evidence
 
@@ -29,7 +29,16 @@ The root/site summary presents an open conditional reduction as a settled proof,
 
 ## Reproduction
 
-Read README.md:261-262, README.md:326 and problems/exact-query-all-gaps/README.md:1-3; grep 'Statement' in problems/binary-rota-basis-ranks-four-five/lean/RotaBinary; inspect theorem hypotheses in OccupancySplit.lean and FullFlat.lean.
+```sh
+git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git
+cd continuable-intelligence-mathematical-results
+git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2
+nl -ba README.md | sed -n '261,262p'
+nl -ba problems/binary-rota-basis-ranks-four-five/README.md | sed -n '3p;36p'
+nl -ba problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/OccupancySplit.lean | sed -n '41p;50p;60p;79p'
+nl -ba problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/FullFlat.lean | sed -n '13p;43p'
+grep -rn 'DoublyOccupiedStatement\|SinglyOccupiedStatement' problems/binary-rota-basis-ranks-four-five/lean --include='*.lean'
+```
 
 ## Expected vs actual
 
@@ -40,7 +49,7 @@ Read README.md:261-262, README.md:326 and problems/exact-query-all-gaps/README.m
 
 ## Proposed fix
 
-Reword the binary-rota root/site summary to 'reduces the binary rank-five case to two unproved occupancy statements' and regenerate results.js; keep Lean statements unchanged. Handle the exact-query H1 title consistency separately in ISSUE-042.
+Reword the binary-rota root/site summary to 'reduces the binary rank-five case to two unproved occupancy statements' and regenerate the site catalogue assets; keep Lean statements unchanged.
 
 ## Acceptance criteria
 
@@ -50,4 +59,4 @@ Reword the binary-rota root/site summary to 'reduces the binary rank-five case t
 
 ## Notes / uncertainty
 
-The exact-query H1 'Toward the exact quantum query complexity of EXACT at every gap' is qualified by 'Toward' and the README states coverage (lower bound every gap, d=8, k=2, conjecture as one Lean proposition); its title-consistency edit belongs in ISSUE-042. The binary-rota occupancy statements are correctly stated as hypotheses in the record README and Lean; only the public summary omits the unproved status.
+The binary-rota occupancy statements are correctly stated as hypotheses in the record README and Lean; only the public summary omits the unproved status. The exact-query title wording is a separate metadata issue and is not part of this request.

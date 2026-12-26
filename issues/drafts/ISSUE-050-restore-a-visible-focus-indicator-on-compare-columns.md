@@ -22,9 +22,9 @@ Keyboard and low-vision users using the Compare view cannot see where focus move
 
 ## Evidence
 
-- `sources/site/assets/compare.js:78-82 (live identical)` — jump(index) scrolls then calls `column.focus({preventScroll:true})` on the `.cmp-column` section.
-- `sources/site/assets/compare.css:41 (live identical)` — `.cmp-column:focus { outline: none }` overrides the global `:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }` at site.css:22.
-- `live asset hashes` — compare.js live hash 48da3cc2... and compare.css live hash 90e16ac182e9640c781908855eb261aff8422b7b49ae6be96d024a2db6fbad95 equal snapshots.
+- `https://sotaresearch.org/assets/compare.js` lines 78-82 (sha256 48da3cc2abfd30f8c8c64ca9a06c308e2ca20ff05e3938020df33c0f08102b92) — jump(index) scrolls then calls `column.focus({preventScroll:true})` on the `.cmp-column` section.
+- `https://sotaresearch.org/assets/compare.css` line 41 (sha256 90e16ac182e9640c781908855eb261aff8422b7b49ae6be96d024a2db6fbad95) — `.cmp-column:focus { outline: none }` overrides the global `:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }` at site.css line 22.
+- `Live asset check (2026-12-25)` — live compare.js and compare.css hashes equal the values above.
 
 ## Reproduction
 
@@ -48,4 +48,4 @@ Remove `.cmp-column:focus { outline: none }` or replace it with a visible :focus
 
 ## Notes / uncertainty
 
-Minor; affects the comparison dialog only. Live compare.css/js match the snapshot. Related accessibility issue ISSUE-049 (link cues) and ISSUE-052 (heading hierarchy).
+Minor; affects the comparison dialog only. Live compare.css/js match the hashes above. Related accessibility issues (link cues and heading hierarchy) are tracked separately.
