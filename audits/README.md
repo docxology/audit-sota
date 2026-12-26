@@ -1,0 +1,16 @@
+# Audit lens reports
+
+Private per-lens audit reports for the pinned SOTA RESEARCH catalogue snapshot:
+
+- [catalogue-integrity.md](catalogue-integrity.md)
+- [citations-and-provenance.md](citations-and-provenance.md)
+- [continuation-audit.md](continuation-audit.md)
+- [cross-result-consistency.md](cross-result-consistency.md)
+- [deep-scientific-audit.md](deep-scientific-audit.md)
+- [fresh-wave2-audit.md](fresh-wave2-audit.md)
+- [github-history-and-ci.md](github-history-and-ci.md)
+- [lean-verification.md](lean-verification.md)
+- [remaining-issues-audit.md](remaining-issues-audit.md)
+- [site-and-entity.md](site-and-entity.md)
+
+See `README.md`, `ERRATA.md`, `METHOD_MATRIX.md`, and `results/` for the reconciled findings and corrections.
