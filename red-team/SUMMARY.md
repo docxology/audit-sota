@@ -142,6 +142,22 @@ metadata, RNT ledger-anchor divergence, and a vacuous response-jet ratio gate. F
 docs PRs (#114, #122–#125) and amendments to PR #102 and RNT #15 carry feasible fixes; no
 false/vacuous Lean theorem was established.
 
+### Wave-6 scientific audit (2026-12-26)
+
+Seven read-only scouts — priority/literature and statement-fidelity slices across the 12 newest
+math records plus one RNT-LIGHT scientific/verification scout — produced 4 net-new validated
+math issues (1 medium, 3 minor), live as math-results #129–#132 (ISSUE-099–ISSUE-102), and no
+RNT-LIGHT issue. Evidence covers Pal–Tomar (arXiv:2612.40098v1), Gao–Yuan's Lean
+singleton-finiteness proof and complete classification (AOZHIER/erdos-288-log-bounds), the
+Lundberg–Rosen–Zhang upper bound (arXiv:2611.13278v1), and Zhang's all-degree mean-deviation
+proof (Hexagon 2612.04066v1). The pack now has **116 issues** (11 major, 48 medium, 57 minor;
+**112 submitted live**, 4 resolved/withdrawn; math live 97, RNT-LIGHT live 15). Rejected
+ambiguous candidates were the Casas-Alvero "further question" wording and the PPT-squared
+unrestricted framing; the RNT-LIGHT scout found no net-new defect. New docs/CI PRs #126–#128 and
+issue-fix PRs #133–#135 were opened, PR #112 was updated for ISSUE-101/#131, and open PRs stand
+at 38 math-results PRs (all MERGEABLE) plus RNT-LIGHT #15. No false or vacuous Lean theorem was
+established.
+
 ## Errors found in prior findings (aggregated)
 
 | error ID | finding IDs | error | correction | impact |

@@ -1,9 +1,11 @@
-# Itemized issues — wave-5 scientific audit integrated
+# Itemized issues — wave-6 scientific audit integrated
 
-**Status:** **108 validated issues submitted live** (93 math-results #1–35 and #37–83 plus #96–99 and #115–121; 15 RNT-LIGHT #1–9 plus #11–13 and #16–18), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 98 previously ready drafts plus 10 newly validated issues were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#125; RNT-LIGHT #15 (tracked in `issues/issues.json` and `audits/wave5-scientific-audit.md`).
+**Status:** **112 validated issues submitted live** (97 math-results #1–35 and #37–83 plus #96–99, #115–121, and #129–132; 15 RNT-LIGHT #1–9 plus #11–13 and #16–18), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 108 previously ready drafts plus 4 newly validated issues were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#128, #133–#135; RNT-LIGHT #15 (tracked in `issues/issues.json`, `audits/wave5-scientific-audit.md`, and `audits/wave6-scientific-audit.md`).
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
-Issues: **112** · severity: major=11, medium=47, minor=54 · submit-ready: 108 · held/resolved: 4 · **submitted: 108**
+Issues: **116** · severity: major=11, medium=48, minor=57 · submit-ready: 112 · held/resolved: 4 · **submitted: 112**
+
+Wave-6 scientific audit (2026-12-26): seven read-only scouts covered the 12 newest math records (priority/literature and statement fidelity) and RNT-LIGHT; four net-new math priority/citation issues (1 medium, 3 minor) were validated and submitted live as #129–#132 (ISSUE-099–ISSUE-102), while the RNT-LIGHT scout found no net-new defect. New docs/CI PRs #126–#128 and issue-fix PRs #133–#135 are open; PR #112 was updated for ISSUE-101/#131. All 38 math-results PRs are MERGEABLE, alongside RNT-LIGHT PR #15. No false/vacuous Lean theorem was found. See `audits/wave6-scientific-audit.md`.
 
 Wave-5 scientific audit (2026-12-26): six read-only scouts covered proof disclosure, boundary cases, RNT-LIGHT claims, and priority/literature status; seven net-new math priority/citation issues (2 medium, 5 minor) and three RNT-LIGHT issues (3 minor) were validated and submitted live. New docs PRs #114 and #122–#125 open; PR #102 and RNT-LIGHT PR #15 updated. No false/vacuous Lean theorem was found; the MUB Butson-matrix candidate was rejected as a normalization false positive.
 
@@ -116,6 +118,10 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 | [ISSUE-096](drafts/ISSUE-096-mub-ten-six-omits-openai-september-2026-n6-proof.md) | mub-ten-six-parity-classes omits OpenAI's 24 September 2026 N(6)=3 proof and only cites its five-member Lean bound | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-097](drafts/ISSUE-097-binary-rota-rank-five-status-omits-petkov-and-correia-companions.md) | binary-rota rank-five status omits Petkov's 13 December 2026 partial rank-five result and a Correia companion | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-098](drafts/ISSUE-098-exact-query-all-gaps-omits-dec-2026-symmetric-lower-bound.md) | exact-query-all-gaps must cite the 8 December 2026 symmetric-function lower bound resolving the Ambainis-Iraids-Nagaj question | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-099](drafts/ISSUE-099-tridisc-omits-pal-tomar-december-2026-resolution.md) | tridisc-tetrablock-least-size-three must cite Pal-Tomar (arXiv:2612.40098v1), which proves rational dilation fails on G_d for every d ≥ 3 including 6 \| d | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-100](drafts/ISSUE-100-harmonic-interval-value-two-count-omits-gao-yuan-singleton-classification.md) | harmonic-interval-value-two-count omits Gao and Yuan's Lean singleton-finiteness proof and complete classification | medium | P2 | yes | CONFIRMED | math-results |
+| [ISSUE-101](drafts/ISSUE-101-harmonic-valence-quadratic-pencils-omits-lundberg-rosen-zhang-bounds.md) | harmonic-valence-quadratic-pencils lower-bound frontier omits Lundberg-Rosen-Zhang upper bound | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-102](drafts/ISSUE-102-borcea-one-variance-degree-four-omits-zhang-december-2026-all-degree-proof.md) | borcea-one-variance-degree-four omits Zhang's 18 December 2026 all-degree mean-deviation proof and says the article was not located | minor | P3 | yes | CONFIRMED | math-results |
 
 ## RNT-LIGHT issues
 
@@ -144,7 +150,7 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 ## Files
 
 - `issues/issues.json` — manifest + counts + continuation metadata + live `submission_url` values
-- `issues/submission-result.json` — live issue creation results for 108 submitted issues
+- `issues/submission-result.json` — live issue creation results for 112 submitted issues
 - `audits/remaining-issues-audit.md` — 2026-12-26 remaining-issue sanitization and submission report
 - `issues/drafts/ISSUE-NNN-*.md` — math-results drafts
 - `issues/rnt-drafts/RNT-NNN-*.md` — RNT-LIGHT drafts
