@@ -97,7 +97,7 @@ coverage (159 remaining PDFs, 151 remaining definitions, 202/202 total), validat
 majors + 16 deep rest + 16 wave-2 candidates, and audited live site/security/CI: **38 new
 issue drafts** (29 math-results, 9 RNT-LIGHT; 3 major, 23 medium, 12 minor), bringing the
 pack to **95 issues** (11 major, 44 medium, 40 minor; 91 submitted, 4 resolved/withdrawn). No new critical
-finding; no false/vacuous Lean theorem verified. **91 validated issues are submitted live**
+finding; no false/vacuous Lean theorem verified. **91 validated issues were submitted live**
 (82 math-results #1–35 and #37–83, 9 RNT-LIGHT #1–9), after **47 previously unsubmitted validated
 issues were public-sanitized and submitted** in the remaining-issue wave; **4 drafts are
 resolved/withdrawn** (ISSUE-005/006/056 fixed at `d4a06d4`; ISSUE-037 withdrawn false positive).
@@ -105,6 +105,15 @@ Docs-only PRs `#36`, `#84`, `#85`, and `#86` fix ISSUE-068, ISSUE-025, ISSUE-026
 Run 51859224068 at `d4a06d4` completed **success** at 2026-12-26T00:50:51Z (badge passing). See
 `audits/continuation-audit.md`, `audits/remaining-issues-audit.md`,
 `data/continuation_audit.json`, and `issues/submission-result.json`.
+
+### Fresh wave-2 audit (2026-12-26)
+
+A follow-up wave (`audits/fresh-wave2-audit.md`) compared all 202 root summaries with record
+READMEs/theorems and audited RNT-LIGHT read-only: **7 newly validated issues** (4 math-results,
+3 RNT-LIGHT; 1 medium, 6 minor), no new critical finding, no false/vacuous Lean theorem, and
+no new post-pin critical/scientific issue. The pack now has **102 issues** (11 major, 45
+medium, 46 minor; **98 submitted live**, 4 resolved/withdrawn). New open docs/governance PRs:
+math-results `#87–#95` and `#100`, RNT-LIGHT `#14` (alongside `#36`, `#84–#86`).
 
 ## Errors found in prior findings (aggregated)
 

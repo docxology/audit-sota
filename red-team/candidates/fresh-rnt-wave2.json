@@ -1,0 +1,220 @@
+{
+  "slice": "Wave 2 read-only audit of RNT-LIGHT Lean/formal core, docs, manifests, scripts, and live GitHub metadata for new critical or scientific issues beyond RNT-001..RNT-009",
+  "target_repo": "continuable-intelligence/RNT-LIGHT",
+  "target_head": "db2a296f6ef853bbe250fe3136a0d1a35d7607ba",
+  "observed_at": "2026-12-26T02:21:09Z",
+  "existing_issue_check": {
+    "draft_issues_checked": [
+      "RNT-001",
+      "RNT-002",
+      "RNT-003",
+      "RNT-004",
+      "RNT-005",
+      "RNT-006",
+      "RNT-007",
+      "RNT-008",
+      "RNT-009"
+    ],
+    "live_github_check": {
+      "checked_at": "2026-12-26T02:21:09Z",
+      "repository": "continuable-intelligence/RNT-LIGHT",
+      "default_branch": "main",
+      "main_sha": "db2a296f6ef853bbe250fe3136a0d1a35d7607ba",
+      "main_protected": false,
+      "open_issues": [
+        {"number": 1, "section": "RNT-001", "state": "open", "title": "Add SECURITY.md, contribution guidance and issue templates to RNT-LIGHT"},
+        {"number": 2, "section": "RNT-002", "state": "open", "title": "Bind the 64-site response-jet claim and its evidence files in the provenance manifest"},
+        {"number": 3, "section": "RNT-003", "state": "open", "title": "Enable branch protection and a required Lean CI status check on main"},
+        {"number": 4, "section": "RNT-004", "state": "open", "title": "Make the provenance manifest's per-claim validation command build the cited RNTTest axiom and public-surface checks"},
+        {"number": 5, "section": "RNT-005", "state": "open", "title": "Pin GitHub Actions, the elan installer and Python lint dependencies in the RNT-LIGHT CI workflow"},
+        {"number": 6, "section": "RNT-006", "state": "open", "title": "Require approval or restrict PR workflows that execute untrusted Lean, Lake and Python code"},
+        {"number": 7, "section": "RNT-007", "state": "open", "title": "Tag the RNT-LIGHT release and add GitHub Releases and CITATION.cff for the versioned artifacts"},
+        {"number": 8, "section": "RNT-008", "state": "open", "title": "Point the README Lean 4 CI badge and docs checker at the canonical continuable-intelligence/RNT-LIGHT repository"},
+        {"number": 9, "section": "RNT-009", "state": "open", "title": "Refresh the provenance manifest's generated_at timestamp after later hash rebinding"}
+      ],
+      "open_issue_count": 9,
+      "open_pull_requests": 0,
+      "tags": [],
+      "releases": [],
+      "latest_workflow_runs": [
+        {"id": 34159638193, "head": "db2a296", "event": "push", "conclusion": "success"},
+        {"id": 33783690097, "head": "68d59a6", "event": "push", "conclusion": "success"},
+        {"id": 33780786869, "head": "e5b713b", "event": "push", "conclusion": "failure"},
+        {"id": 33685844173, "head": "b224dac", "event": "push", "conclusion": "cancelled"}
+      ]
+    },
+    "duplication_assessment": "All nine existing open issues match RNT-001..RNT-009 (filed 2026-12-26T00:47Z). None covers the three fresh candidates below: exact-oracle scope for n=6..11 binary64 comparisons, the tautological permutation-orientation negative control, or the README statement that the release gate regenerates statistics. No new mathematical error was found in the Lean formal core or the central star-compliance theorem.",
+    "covered_topic_summary": {
+      "RNT-001": "SECURITY.md, contributing guidance, CODEOWNERS and issue templates",
+      "RNT-002": "64-site response-jet artifact/schema/tests missing from provenance manifest evidence",
+      "RNT-003": "branch protection and required CI status check",
+      "RNT-004": "provenance manifest per-claim validation command does not build RNTTest",
+      "RNT-005": "unpinned actions, elan installer and Python lint dependencies",
+      "RNT-006": "untrusted PR workflows execute repository code",
+      "RNT-007": "missing tags, releases and CITATION.cff",
+      "RNT-008": "README badge and docs checker use old owner path",
+      "RNT-009": "provenance manifest generated_at stale after later hash rebinding"
+    }
+  },
+  "new_candidates": [
+    {
+      "candidate_id": "FRESH-RNT-W2-01",
+      "title": "Qualify the star artifact's exact-oracle comparisons for the n=6..11 binary64 sweep",
+      "severity": "minor",
+      "category": "verification",
+      "affected": [
+        "docs/TECHNICAL_VALIDATION.md:330-338",
+        "benchmarks/star/run_star_benchmark.py:364-367,883-885,1005",
+        "benchmarks/star/validate_star_artifact.py:429-432,643-648",
+        "benchmarks/star/star_fraction_oracle.py:117-374",
+        "artifacts/star-response-benchmark-v1.json (correctness_runs n=6..11 exact_fraction_absolute_inf_binary64_bits and exact_fraction_relative_inf_binary64_bits; scope.fraction_oracle_n=[0,5])"
+      ],
+      "summary": "The full star artifact computes exact_fraction_abs/relative errors for every correctness run n=4..11, but the reference in correctness_run is always radial_closed(n, active, mixed), an exact rational closed-form formula that is also the formula implemented by the C++ closed evaluator. The two independent exact oracle paths (exact_algebra_compliance tensor geometric inverse and exact_physical_coefficients full physical coefficient solve) run only over exact_n_max=5 in full mode (3 in smoke). The Technical Validation Note first describes both paths over n=0..5 and then reports 'worst relative error against the exact oracle' across the binary64 sweep n=4..11; for n=6..11 the comparison is against radial_closed, not the two-path oracle. The recorded numbers and the all-n theorem are not wrong (the closed formula is Lean-proved and validated against both oracle paths through n=5), but the evidence-scope wording overstates the independent-oracle range.",
+      "evidence": [
+        {
+          "ref": "benchmarks/star/run_star_benchmark.py:364-367",
+          "observed": "correctness_run computes exact_reference = [float(radial_closed(n, n - occupation[0], occupation[3])) for occupation in expected_order] for every n in range(4, 12)."
+        },
+        {
+          "ref": "benchmarks/star/run_star_benchmark.py:883-885,1005",
+          "observed": "exact_n_max = 5 if is_full else 3; exact_report = verify_exact_range(exact_n_max); scope.fraction_oracle_n = [0, exact_n_max]. The independent tensor-algebra/full-physical oracle therefore stops at n=5."
+        },
+        {
+          "ref": "benchmarks/star/validate_star_artifact.py:429-432,643-648",
+          "observed": "The standalone validator likewise computes the per-algorithm exact reference and the fraction-oracle exact-vector digest from radial_closed for all correctness runs; it does not replay the two exact paths at n=6..11."
+        },
+        {
+          "ref": "benchmarks/star/star_fraction_oracle.py:117-374",
+          "observed": "exact_algebra_compliance (finite tensor geometric inverse) and exact_physical_coefficients (full physical Gaussian solve) are exercised by verify_exact_range(n_max); radial_closed is a separate closed-form Fraction formula checked against them only inside that range."
+        },
+        {
+          "ref": "docs/TECHNICAL_VALIDATION.md:330-338",
+          "observed": "\"The Python `Fraction` oracle independently evaluates both ... over `n = 0..5`. ... Across the binary64 sweep `n = 4..11`, ... worst relative error against the exact oracle is `1.6659592014273654e-13`.\""
+        },
+        {
+          "ref": "docs/PROVENANCE.md:70-72",
+          "observed": "Elsewhere the provenance note correctly states exact rational oracles over n=0..5, confirming the intended scope."
+        }
+      ],
+      "proposed_fix": "Clarify docs/TECHNICAL_VALIDATION.md to state that the two independent Fraction oracle paths cover n=0..5, while n=6..11 is compared against the exact rational closed-form radial coefficient function (validated against both oracle paths on n=0..5 and against the Lean theorem for all n). Optionally document the same scope in benchmarks/star/README.md and the artifact/schema description. Changing the pinned star accuracy paragraph requires editing scripts/check_docs.py's accuracy_expected string and refreshing the digest-bound manifest/release-stats files; renaming artifact fields would require regenerating the artifact.",
+      "confidence": "high"
+    },
+    {
+      "candidate_id": "FRESH-RNT-W2-02",
+      "title": "The star artifact's permutation-orientation negative control is a tautology and its canary checks only a word-permutation helper",
+      "severity": "minor",
+      "category": "verification",
+      "affected": [
+        "benchmarks/star/star_fraction_oracle.py:460-464",
+        "benchmarks/star/star_benchmark.cpp:595-599",
+        "benchmarks/star/validate_star_artifact.py:509-512,724-728",
+        "docs/TECHNICAL_VALIDATION.md:370-372",
+        "artifacts/star-response-benchmark-v1.json (negative_controls.permutation_orientation and correctness_runs[*].algorithms[*].permutation_orientation_canary)"
+      ],
+      "summary": "The Technical Validation Note says the artifact rejects 'the wrong permutation orientation'. In the exact oracle, however, negative_controls['permutation_orientation'] is built from the literals 1 << 2 and 1 << 4 and sets passed to the literal inequality (1 << 2) != (1 << 4), which is always true; it never runs a wrong-orientation mutant through any evaluator. The C++ permutation_orientation_canary only evaluates permute_word(Count{1}, {1,2,0}) == 4, the same bool for all four algorithms and every n>=3; permute_word is used only in the dense diagnostic block, not in coefficient production, and the Python negative-control gate cannot fail on this entry. One of the eight advertised negative controls is therefore not a discriminating falsifier.",
+      "evidence": [
+        {
+          "ref": "benchmarks/star/star_fraction_oracle.py:460-464",
+          "observed": "\"permutation_orientation\": {\"cycle_image_local_x0_word\": 1 << 2, \"inverse_cycle_image_local_x0_word\": 1 << 4, \"passed\": (1 << 2) != (1 << 4)}"
+        },
+        {
+          "ref": "benchmarks/star/star_benchmark.cpp:595-599",
+          "observed": "permutation_orientation_canary is printed as (n < 3 || (permute_word(Count{1}, std::vector<int>{1, 2, 0}) == Count{4})) ? \"true\" : \"false\"; it does not depend on the selected algorithm or on evaluated coefficients."
+        },
+        {
+          "ref": "benchmarks/star/validate_star_artifact.py:509-512,724-728",
+          "observed": "The validator requires the per-algorithm canary bool to be true and compares negative_controls exactly to the hard-coded dict containing cycle_image_local_x0_word=4, inverse_cycle_image_local_x0_word=16, passed=true."
+        },
+        {
+          "ref": "docs/TECHNICAL_VALIDATION.md:370-372",
+          "observed": "\"The artifact rejects a missing quadratic inverse term, a missing recurrence factor, omitted orbit multiplicity, the wrong permutation orientation, and an asymmetric non-exchangeable input.\""
+        }
+      ],
+      "proposed_fix": "Replace the tautological Python entry with a real orientation mutant computed by the same permutation/occupation machinery (for example, construct forward and inverse cycle images of a representative word and show the expected ordered-word/fingerprint difference, or make an evaluator path consume the permutation map and assert the wrong-orientation result is rejected). Alternatively narrow the documentation/schema wording to 'orientation helper canary'. A real mutant needs code changes and full artifact regeneration; a wording-only change still requires updating the digest-bound Technical Note and manifests.",
+      "confidence": "high"
+    },
+    {
+      "candidate_id": "FRESH-RNT-W2-03",
+      "title": "README says the release gate regenerates statistics, but the gate only verifies the tracked statistics artifact",
+      "severity": "minor",
+      "category": "documentation",
+      "affected": [
+        "README.md:385-389",
+        "scripts/reproduce.py:67-72",
+        "scripts/check_docs.py:2467-2473",
+        "artifacts/provenance-manifest-v2.json (release-evidence-contract README.md sha256)",
+        "artifacts/release-stats-v1.json (release_artifact_sha256 README.md)"
+      ],
+      "summary": "README.md says the complete release gate 'regenerates statistics', but scripts/reproduce.py defines the generated-statistics gate as `.venv/bin/python scripts/generate_stats.py --check`, and scripts/check_docs.py also invokes generate_stats.py with --check. The gate compares the tracked artifacts/release-stats-v1.json byte-for-byte and fails if stale; it never writes or regenerates it. A reader relying on the README would expect a clean-checkout gate run to rewrite the statistics artifact.",
+      "evidence": [
+        {
+          "ref": "README.md:385-389",
+          "observed": "\"The gate builds and tests the Lean library, compiles the README witnesses, checks the axiom surface, replays the exact and binary64 artifacts, exercises negative controls, regenerates statistics, verifies local documentation, and applies warning-clean static analysis ...\""
+        },
+        {
+          "ref": "scripts/reproduce.py:67-72",
+          "observed": "python_gate(\"generated statistics\", \".venv/bin/python scripts/generate_stats.py --check\", \"scripts/generate_stats.py\", \"--check\")"
+        },
+        {
+          "ref": "scripts/check_docs.py:2467-2473",
+          "observed": "run_stats_check subprocess.run([sys.executable, \"scripts/generate_stats.py\", \"--check\"], cwd=ROOT, check=True)"
+        }
+      ],
+      "proposed_fix": "Change README.md:387 from 'regenerates statistics' to 'verifies the generated statistics', then refresh README.md's sha256 in artifacts/provenance-manifest-v2.json and artifacts/release-stats-v1.json. No Lean/Python/C++ behavior changes are required.",
+      "confidence": "high"
+    }
+  ],
+  "pr_feasibility": [
+    {
+      "candidate_id": "FRESH-RNT-W2-01",
+      "docs_only_pr_feasible": false,
+      "files": [
+        "docs/TECHNICAL_VALIDATION.md:330-338",
+        "scripts/check_docs.py (accuracy_expected star paragraph)",
+        "artifacts/provenance-manifest-v2.json",
+        "artifacts/release-stats-v1.json"
+      ],
+      "notes": "Clarifying the exact-oracle wording in the star section is blocked on scripts/check_docs.py, which pins that paragraph verbatim, and on the README/docs hash bindings in the provenance manifest and release statistics. A wording-only PR is feasible without touching Lean/C++/Python logic but is not purely a .md change."
+    },
+    {
+      "candidate_id": "FRESH-RNT-W2-02",
+      "docs_only_pr_feasible": false,
+      "files": [
+        "benchmarks/star/star_fraction_oracle.py",
+        "benchmarks/star/star_benchmark.cpp (if a binary canary is added)",
+        "benchmarks/star/validate_star_artifact.py",
+        "tests/reference/test_star_response.py",
+        "artifacts/star-response-benchmark-v1.json",
+        "docs/TECHNICAL_VALIDATION.md",
+        "artifacts/provenance-manifest-v2.json",
+        "artifacts/release-stats-v1.json"
+      ],
+      "notes": "A genuine negative control requires evaluator/canary code and regeneration of the full star artifact (which is digest-bound in the manifest). A docs-only PR could only soften the 'wrong permutation orientation' wording in docs/TECHNICAL_VALIDATION.md plus manifest/release-stats digest updates; that would disclose the limitation but not add the missing falsifier."
+    },
+    {
+      "candidate_id": "FRESH-RNT-W2-03",
+      "docs_only_pr_feasible": true,
+      "files": [
+        "README.md:387",
+        "artifacts/provenance-manifest-v2.json",
+        "artifacts/release-stats-v1.json"
+      ],
+      "notes": "Feasible as a documentation PR with digest-only metadata updates: edit one README word, refresh README.md's sha256 in the provenance manifest, and regenerate release-stats-v1.json. No tests or check_docs strings pin this sentence. If the manifest is touched, consider fixing RNT-009's generated_at in the same change."
+    },
+    {
+      "topic": "Optional docs-only cleanup: undefined 'Dream project' reference",
+      "docs_only_pr_feasible": true,
+      "files": [
+        "docs/TECHNICAL_VALIDATION.md:428",
+        "artifacts/provenance-manifest-v2.json",
+        "artifacts/release-stats-v1.json"
+      ],
+      "notes": "docs/TECHNICAL_VALIDATION.md:428 says 'The release gate adopts the same fail-closed principle as the Dream project:' but no project named Dream is defined or linked elsewhere in the repository. Replacing this with self-contained wording (or adding a public citation) is a low-risk docs cleanup, requiring only the manifest/release-stats digest updates; not filed as a new candidate because it is attribution/wording rather than a scientific or verification defect."
+    },
+    {
+      "topic": "Digest coupling for any docs-only PR",
+      "docs_only_pr_feasible": true,
+      "notes": "README.md, docs/TECHNICAL_VALIDATION.md, docs/PROVENANCE.md, docs/PRIOR_ART.md and other release files are hash-bound in artifacts/provenance-manifest-v2.json and/or artifacts/release-stats-v1.json; docs/PRIOR_ART.md additionally has a hard-coded SHA-256 and canonical source table in scripts/check_docs.py. Any docs-only PR must therefore either update those digest/metadata files or avoid changing hash-bound files; scripts/check_docs.py has verbatim paragraph checks for the README/Technical star sections."
+    }
+  ]
+}

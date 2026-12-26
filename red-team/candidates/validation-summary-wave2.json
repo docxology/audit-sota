@@ -1,0 +1,89 @@
+{
+  "slice": "root README catalogue summaries versus problems/<id>/README.md opening/definitions/theorems across all 202 records",
+  "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+  "target_head": "d4a06d49ec8641a3e308f8447216cdc5d2685bb2",
+  "observed_at": "2026-12-26T02:23:06Z",
+  "verdicts": [
+    {
+      "candidate_id": "FRESH-SUM-W2-01",
+      "status": "confirmed",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "public_safe": true,
+      "summary": "Confirmed. Root README.md:400 defines A_eta as the set of totients phi(M) whose prime factors are at most phi(M)^eta, while the record README.md:3 and Lean Statement.lean:12-15 define A_eta as the set of values phi(M) for which every prime factor of M is at most phi(M)^eta. These are different conditions on different objects: at eta=0.8, phi(11)=10 has prime factors 2 and 5 at most 10^0.8 ≈ 6.31, so 10 is in the summary's set, but the only preimages of 10 under phi are 11 and 22, both having prime factor 11 > 6.31, so 10 is not in the record/Lean set. The density theorem itself is not questioned; the public catalogue summary defines a different set.",
+      "evidence": [
+        "README.md:400 — 'If $`\\mathcal A_\\eta`$ is the set of totients $`\\varphi(M)`$ whose prime factors are at most $`\\varphi(M)^\\eta`$ ...'",
+        "problems/aliquot-smooth-totients/README.md:3 — 'if $`\\mathcal A_\\eta`$ is the set of the values $`\\varphi(M)`$ for which every prime factor of $`M`$ is at most $`\\varphi(M)^\\eta`$ ...'",
+        "problems/aliquot-smooth-totients/lean/AliquotSmooth/Statement.lean:12-15 — docstring 'The values `φ(M)` of Euler's function at positive integers `M` all of whose prime factors are at most `φ(M) ^ η`.' and def smoothTotients requiring `∀ p ∈ M.primeFactors, (p : ℝ) ≤ (m : ℝ) ^ η` where `Nat.totient M = m`.",
+        "Mathematical check: phi(11)=10, prime factors of 10 are 2 and 5 <= 10^0.8 ≈ 6.31, while 11 > 6.31; phi^{-1}(10) = {11, 22}. Thus the two definitions of A_eta differ at eta=0.8 on the value 10.",
+        "The same root-summary wording appears in the audit repo's data/catalogue.json and sources/site/assets/results.js, so the public site summary repeats the mismatch."
+      ],
+      "recommended_issue_title": "Correct the aliquot-smooth-totients summary: bound prime factors of M, not of φ(M)",
+      "recommended_wording": "Replace the definition in README.md:400 (and regenerate the site summary) with: 'If $`\\mathcal A_\\eta`$ is the set of the values $`\\varphi(M)`$ for which every prime factor of $`M`$ is at most $`\\varphi(M)^\\eta`$, the upper density of the $`n`$ with $`s(n)=\\sigma(n)-n\\in\\mathcal A_\\eta`$ tends to $`0`$ as $`\\eta\\to0`$ ...'; the remainder of the entry can stay unchanged.",
+      "confidence": "high",
+      "submit_ready": true
+    },
+    {
+      "candidate_id": "FRESH-SUM-W2-02",
+      "status": "confirmed",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "public_safe": true,
+      "summary": "Confirmed as an omission in the catalogue summary. README.md:92 says a Gram form nonnegative on the real monomial variety decomposes into a sum of squares and a Gram form supported on the retained monomials. Record README.md:3 and Theorem 1(3) at README.md:19 state an iff characterization in which the residual symmetric matrix B is supported on M and also satisfies Q_B >= 0 on W(M)(R). The root sentence is a true weaker one-way consequence (it does not literally claim arbitrary B works), but omitting the residual nonnegativity and the converse loses the cone C(M) characterization actually proved.",
+      "evidence": [
+        "README.md:92 — 'A Gram form nonnegative on the real monomial variety decomposes into a sum of squares and a Gram form supported on the retained monomials.'",
+        "problems/cone-filtrations-general/README.md:3 — 'a form has a Gram matrix nonnegative on the real points of the variety $`W(M)`$ if and only if it is a sum of squares of forms of degree $`d`$ plus the Gram form of a symmetric matrix supported on $`M`$ and nonnegative on those points.'",
+        "problems/cone-filtrations-general/README.md:19 — Theorem 1(3): '$`f\\in C(M)`$ if and only if $`f=\\sum_kh_k^2+\\mathop{\\mathrm{gram}}\\nolimits B`$ with forms $`h_k`$ of degree $`d`$ and $`B`$ symmetric, supported on $`M`$ and with $`Q_B\\ge0`$ on $`W(M)(\\mathbb R)`$.'",
+        "The same root-summary wording appears in the audit repo's data/catalogue.json and sources/site/assets/results.js."
+      ],
+      "recommended_issue_title": "Restore the nonnegativity and iff condition in the cone-filtrations-general summary",
+      "recommended_wording": "Replace the first sentence of README.md:92 (and regenerate the site summary) with: 'A form has a Gram matrix nonnegative on the real monomial variety if and only if it is a sum of squares of forms of the same degree plus the Gram form of a symmetric matrix supported on the retained monomials and nonnegative on those points.'",
+      "confidence": "high",
+      "submit_ready": true
+    },
+    {
+      "candidate_id": "FRESH-SUM-W2-03",
+      "status": "corrected",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "public_safe": true,
+      "summary": "Partially confirmed with one correction. The root summary's 'successive reflections place m prescribed vectors' is wrong: the construction uses Lm vectors s_{l,j}, m in each of the L bases, with cross-block inner products -1/((L-1)m) = -mu (record README.md:16,18); the summary drops the factor L and conflates the m stages with the number of vectors. The second complaint is not a defect: record README.md:11 says 'a shortest dependence takes exactly m columns from each basis' in the equality case, and the sum-of-squares proof at README.md:15 together with Lean Necessity.lean:105-120 (exists_of_attains) shows equality forces mu*m_l = 1/(L-1) for every block of any shortest dependence, so 'every shortest dependence' is a valid strengthening, not a misstatement. The actionable fix is m -> Lm (m in each basis).",
+      "evidence": [
+        "README.md:155 — 'A sum of squares forces every shortest dependence to take the same number $`m`$ of columns from each basis, and successive reflections place $`m`$ prescribed vectors with cross inner products $`-\\mu`$ into flat finite-field bases.'",
+        "problems/orthonormal-bases-sharpness/README.md:11 — 'In the case of equality the spark is $`Lm`$, and the proof shows that a shortest dependence takes exactly $`m`$ columns from each basis.'",
+        "problems/orthonormal-bases-sharpness/README.md:16 — 'For $`m\\ge1`$ explicit real numbers $`\\beta`$ give $`Lm`$ vectors $`s_{l,j}`$ that are orthonormal inside each block $`l`$, have the inner product $`-\\frac1{(L-1)m}`$ across blocks and sum to zero.'",
+        "problems/orthonormal-bases-sharpness/README.md:18 — 'After $`m`$ stages ... the $`Lm`$ vectors $`s_{l,j}`$ are a dependence ...'",
+        "problems/orthonormal-bases-sharpness/lean/BasesSharp/Necessity.lean:105-120 — `exists_of_attains` takes a shortest dependent set from `IsSpark` and derives `μ * m l = 1 / ((L : ℝ) - 1)` for every block l, confirming 'every shortest dependence' as stated in the root summary.",
+        "The same root-summary wording appears in the audit repo's data/catalogue.json and sources/site/assets/results.js."
+      ],
+      "recommended_issue_title": "Fix the orthonormal-bases-sharpness summary count: Lm prescribed vectors, not m",
+      "recommended_wording": "In README.md:155 (and regenerate the site summary), replace 'successive reflections place $`m`$ prescribed vectors with cross inner products $`-\\mu`$ into flat finite-field bases' with 'successive reflections place $`Lm`$ prescribed vectors ($`m`$ in each of the $`L`$ bases) with cross inner products $`-\\mu`$ into flat finite-field bases'. Keeping 'every shortest dependence' is mathematically valid; alternatively align verbatim with the record by saying 'in the case of equality a shortest dependence takes...'.",
+      "confidence": "high",
+      "submit_ready": true
+    },
+    {
+      "candidate_id": "FRESH-SUM-W2-04",
+      "status": "confirmed",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "public_safe": true,
+      "summary": "Confirmed. README.md:300 says 'interval and greatest-feasible-set tests decide' the at-most-three-moves question. The record's criterion (README.md:3 and Theorem 1 at README.md:15) consists of P=Q, the interval tests Int(P,Q) and Int(Q,P), four roof tests and two zigzag tests; greatest-feasible-set deletion (Theorem 2, README.md:17) is the monotone evaluation procedure that computes the greatest roof/zigzag-feasible set, not a separate test that replaces roof and zigzag. The summary names neither roof nor zigzag and mislabels the evaluation method as a test.",
+      "evidence": [
+        "README.md:300 — 'For finite bipartite graphs, interval and greatest-feasible-set tests decide whether two vertices of the independent-set polytope are at most three moves apart.'",
+        "problems/bipartite-three-moves/README.md:3 — 'an exact criterion ... made of an interval test and two kinds of tests that inspect one set for each pair of vertices'.",
+        "problems/bipartite-three-moves/README.md:11-15 — defines Interval, Roof and Zigzag tests; Theorem 1 at line 15 uses Int(P,Q), Int(Q,P), four Roof tests and two Zig tests.",
+        "problems/bipartite-three-moves/README.md:17 — Theorem 2 states that |V| deletion rounds produce the greatest roof-feasible set, and the same holds for zigzag.",
+        "The same root-summary wording appears in the audit repo's data/catalogue.json and sources/site/assets/results.js."
+      ],
+      "recommended_issue_title": "Fix the bipartite-three-moves summary: interval, roof and zigzag tests, not a 'greatest-feasible-set test'",
+      "recommended_wording": "In README.md:300 (and regenerate the site summary), replace the first sentence with: 'For finite bipartite graphs, interval, roof and zigzag tests, evaluated by greatest-feasible-set deletion, decide whether two vertices of the independent-set polytope are at most three moves apart.'",
+      "confidence": "high",
+      "submit_ready": true
+    }
+  ],
+  "notes": "Read-only validation of the four candidates in fresh-summary-wave2.json against the files-only snapshot /Volumes/GitVault/Local/tmp/sota-d4a06d4 (no .git metadata; target_head supplied in the candidate file). All root README line references (400, 92, 155, 300) and record/Lean line references were re-read and confirmed verbatim. Candidate FRESH-SUM-W2-03 was corrected: the vector-count error is confirmed, but the 'every shortest dependence' clause is not a defect because the equality case of the sum-of-squares proof (and Lean exists_of_attains) forces equal block sizes for every shortest dependence. Candidate FRESH-SUM-W2-02 is confirmed as a material omission with the caveat that the root sentence is a true weaker one-way consequence rather than an explicit claim about arbitrary B. No duplicate coverage found for these four summary defects among ISSUE-059..ISSUE-087 or existing drafts (ISSUE-010, -012, -032, -033, -034 touch some of these records only on separate attribution/link/hedge topics). All four summary texts also appear in data/catalogue.json and sources/site/assets/results.js, so fixes should be synchronized to the public site. All evidence is from public repository/site text; all four verdicts are public-safe and submit-ready. No gates, builds, linters, formatters, tests, or git write commands were run."
+}

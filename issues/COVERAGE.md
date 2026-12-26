@@ -178,5 +178,12 @@ Deep scientific-run candidates (schema v2): **20** · math-results 20 · RNT-LIG
 | W2-RNT-06 | RNT-007 | medium | RNT-LIGHT | Tag the RNT-LIGHT release and add GitHub Releases and CITATION.cff for the versioned artifacts |
 | W2-RNT-02 | RNT-008 | minor | RNT-LIGHT | Point the README Lean 4 CI badge and docs checker at the canonical continuable-intelligence/RNT-LIGHT repository |
 | W2-RNT-03 | RNT-009 | minor | RNT-LIGHT | Refresh the provenance manifest's generated_at timestamp after later hash rebinding |
+| FRESH-SUM-W2-01 | ISSUE-088 | medium | continuable-intelligence-mathematical-results | Correct aliquot-smooth-totients summary: bound prime factors of M, not phi(M) |
+| FRESH-SUM-W2-02 | ISSUE-089 | minor | continuable-intelligence-mathematical-results | Restore the nonnegativity and iff condition in the cone-filtrations-general summary |
+| FRESH-SUM-W2-03 | ISSUE-090 | minor | continuable-intelligence-mathematical-results | Fix orthonormal-bases-sharpness summary count: Lm prescribed vectors, not m |
+| FRESH-SUM-W2-04 | ISSUE-091 | minor | continuable-intelligence-mathematical-results | Fix the bipartite-three-moves summary: interval, roof and zigzag tests, not a greatest-feasible-set test |
+| FRESH-RNT-W2-01 | RNT-010 | minor | RNT-LIGHT | Qualify the star artifact's exact-oracle comparisons for the n=6..11 binary64 sweep |
+| FRESH-RNT-W2-02 | RNT-011 | minor | RNT-LIGHT | Replace or qualify the tautological permutation-orientation negative control in the star artifact |
+| FRESH-RNT-W2-03 | RNT-012 | minor | RNT-LIGHT | README says the release gate regenerates statistics, but the gate only verifies the tracked statistics artifact |
 
 Continuation-wave merged/held dispositions: DEEP-MAJOR-04/DEEP-TRUST-01 -> ISSUE-008; V-DR-06/DEEP-OUT-04 -> ISSUE-016 (held); W2-MATH-01 -> ISSUE-013; W2-MATH-06 -> ISSUE-030; ISSUE-056 fixed at d4a06d4 (held); ISSUE-005/ISSUE-006 held pending live run 51859224068.

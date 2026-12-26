@@ -1,11 +1,11 @@
-# Itemized issues — continuation wave integrated
+# Itemized issues — fresh wave-2 audit integrated
 
-**Status:** **91 validated issues submitted live** (82 math-results #1–35 and #37–83; 9 RNT-LIGHT #1–9), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 47 remaining validated drafts were public-sanitized and submitted in the 2026-12-26 remaining-issue wave. Docs-only PRs [#36](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36), [#84](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/84), [#85](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/85), and [#86](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/86) address ISSUE-068, ISSUE-025, ISSUE-026, and ISSUE-035.
+**Status:** **98 validated issues submitted live** (86 math-results #1–35 and #37–83 plus #96–99; 12 RNT-LIGHT #1–9 plus #11–13), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 91 previously ready drafts plus 7 newly validated issues were public-sanitized and submitted. Open docs-only PRs: math-results [#36](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36), [#84](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/84), [#85](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/85), [#86](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/86), [#87](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/87), [#88](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/88), [#89](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/89), [#90](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/90), [#91](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/91), [#92](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/92), [#93](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/93), [#94](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/94), [#95](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/95), [#100](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/100), and RNT-LIGHT [#14](https://github.com/continuable-intelligence/RNT-LIGHT/pull/14).
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
-Issues: **95** · severity: major=11, medium=44, minor=40 · submit-ready: 91 · held/resolved: 4 · **submitted: 91**
+Issues: **102** · severity: major=11, medium=45, minor=46 · submit-ready: 98 · held/resolved: 4 · **submitted: 98**
 
-Continuation wave (2026-12-26): seven parallel audit slices covering post-pin delta, deep candidate validation, wave-2/RNT-LIGHT validation, remaining 159 PDFs, remaining 151 definitions/statements, and live site/security/CI state.
+Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math findings; a read-only RNT-LIGHT Lean/docs/artifact audit yielded 3 validated minor findings; post-pin re-audit found no new critical/scientific issue and no new mathematical error. New docs/governance PRs were opened for all feasible fixes.
 
 ## How to use
 
@@ -103,6 +103,10 @@ Continuation wave (2026-12-26): seven parallel audit slices covering post-pin de
 | [ISSUE-085](drafts/ISSUE-085-harden-the-site-reader-degrade-on-malformed-tex-and-validate.md) | Harden the site reader: degrade on malformed TeX and validate external link schemes | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-086](drafts/ISSUE-086-restore-positive-in-the-sectorial-product-eigenvalues-summar.md) | Restore 'positive' in the sectorial-product-eigenvalues summary: no upper constant and no positive lower constant | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-087](drafts/ISSUE-087-state-on-the-site-and-in-citations-that-the-research-notes-a.md) | State on the site and in citations that the research notes are not peer reviewed | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-088](drafts/ISSUE-088-correct-aliquot-smooth-totients-summary-bound-prime-factors-of-m.md) | Correct aliquot-smooth-totients summary: bound prime factors of M, not phi(M) | medium | P2 | yes | CONFIRMED | math-results |
+| [ISSUE-089](drafts/ISSUE-089-restore-nonnegativity-and-iff-condition-in-cone-filtrations-general.md) | Restore the nonnegativity and iff condition in the cone-filtrations-general summary | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-090](drafts/ISSUE-090-fix-orthonormal-bases-sharpness-summary-count-lm-prescribed-vectors.md) | Fix orthonormal-bases-sharpness summary count: Lm prescribed vectors, not m | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-091](drafts/ISSUE-091-fix-bipartite-three-moves-summary-interval-roof-and-zigzag-tests.md) | Fix the bipartite-three-moves summary: interval, roof and zigzag tests, not a greatest-feasible-set test | minor | P3 | yes | CONFIRMED | math-results |
 
 ## RNT-LIGHT issues
 
@@ -117,6 +121,9 @@ Continuation wave (2026-12-26): seven parallel audit slices covering post-pin de
 | [RNT-007](rnt-drafts/RNT-007-tag-the-rnt-light-release-and-add-github-releases-and-citati.md) | Tag the RNT-LIGHT release and add GitHub Releases and CITATION.cff for the versioned artifacts | medium | P2 | yes | CONFIRMED | RNT-LIGHT |
 | [RNT-008](rnt-drafts/RNT-008-point-the-readme-lean-4-ci-badge-and-docs-checker-at-the-can.md) | Point the README Lean 4 CI badge and docs checker at the canonical continuable-intelligence/RNT-LIGHT repository | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
 | [RNT-009](rnt-drafts/RNT-009-refresh-the-provenance-manifest-s-generated-at-timestamp-aft.md) | Refresh the provenance manifest's generated_at timestamp after later hash rebinding | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
+| [RNT-010](rnt-drafts/RNT-010-qualify-star-artifact-exact-oracle-comparisons-for-n-6-11.md) | Qualify the star artifact's exact-oracle comparisons for the n=6..11 binary64 sweep | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
+| [RNT-011](rnt-drafts/RNT-011-replace-or-qualify-tautological-permutation-orientation-negative-control.md) | Replace or qualify the tautological permutation-orientation negative control in the star artifact | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
+| [RNT-012](rnt-drafts/RNT-012-readme-says-release-gate-regenerates-statistics-gate-only-verifies.md) | README says the release gate regenerates statistics, but the gate only verifies the tracked statistics artifact | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
 
 ## Labels used
 
@@ -130,4 +137,4 @@ Continuation wave (2026-12-26): seven parallel audit slices covering post-pin de
 - `issues/drafts/ISSUE-NNN-*.md` — math-results drafts
 - `issues/rnt-drafts/RNT-NNN-*.md` — RNT-LIGHT drafts
 - `issues/COVERAGE.md` — candidate → issue map
-- `red-team/candidates/validation-*.json` and `new-audit-*.json` — validation evidence
+- `red-team/candidates/validation-*.json`, `fresh-*.json`, and `new-audit-*.json` — validation and fresh-wave evidence

@@ -256,6 +256,11 @@ def main() -> int:
                 "red-team/candidates/new-audit-pdf-remaining.json",
                 "red-team/candidates/new-audit-defs-remaining.json",
                 "red-team/candidates/new-audit-site-ci.json",
+                "red-team/candidates/fresh-wave2-postpin.json",
+                "red-team/candidates/fresh-summary-wave2.json",
+                "red-team/candidates/fresh-rnt-wave2.json",
+                "red-team/candidates/validation-summary-wave2.json",
+                "red-team/candidates/validation-rnt-wave2.json",
             ]
             for rel in continuation_files:
                 cp = ROOT / rel

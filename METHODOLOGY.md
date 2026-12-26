@@ -268,7 +268,20 @@ held pending live run `51859224068`, which completed **success** at 2026-12-26T0
 All **47 previously unsubmitted validated issues** were public-sanitized and submitted live
 (13 in the first batch; the remaining 34 after GitHub's secondary content-creation limit cooled
 down), bringing total live submissions to **91** (82 math-results, 9 RNT-LIGHT). The issue pack
-now contains **95 issues** (11 major, 44 medium, 40 minor; 91 submitted, 4 resolved/withdrawn:
+then contained **95 issues** (11 major, 44 medium, 40 minor; 91 submitted, 4 resolved/withdrawn:
 ISSUE-005, ISSUE-006, ISSUE-056 fixed at `d4a06d4`; ISSUE-037 withdrawn false positive).
 Docs-only PRs `#36`, `#84`, `#85`, and `#86` fix ISSUE-068, ISSUE-025, ISSUE-026, and ISSUE-035
 respectively. See `audits/remaining-issues-audit.md` and `issues/submission-result.json`.
+
+## 11. Fresh wave-2 audit (2026-12-26)
+
+A fresh parallel wave (`audits/fresh-wave2-audit.md`) re-audited the post-pin state, compared
+all 202 root README catalogue summaries against their record READMEs/theorems, and ran a
+read-only RNT-LIGHT Lean/docs/artifact audit. It produced **7 newly validated issues**
+(4 math-results: 1 medium, 3 minor; 3 RNT-LIGHT minor; 0 critical, no false/vacuous Lean
+theorem) and no new critical/scientific/priority finding in the post-pin re-audit. All 7 were
+public-sanitized and submitted live (`#96–99`, RNT-LIGHT `#11–13`), bringing the pack to **102
+issues** (11 major, 45 medium, 46 minor; **98 submitted**, 4 resolved/withdrawn). Eleven new
+docs/governance PRs were opened (`#87–#95`, `#100`, RNT-LIGHT `#14`) alongside the four prior
+open PRs. See `red-team/candidates/validation-summary-wave2.json`,
+`validation-rnt-wave2.json`, and `issues/submission-result.json`.
