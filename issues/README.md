@@ -1,6 +1,6 @@
 # Itemized issues — continuation wave integrated
 
-**Status:** **44 validated issues submitted live** (35 math-results #1–35; 9 RNT-LIGHT #1–9), recorded in `issues/submission-result.json`; 9 issues held (including ISSUE-005/006 pending live run 51859224068 and ISSUE-056 fixed at d4a06d4); 42 existing non-major drafts remain private pending public sanitization. A docs-only PR [#36](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36) fixes the `d=2` wording in `orthonormal-bases-dimensions`.
+**Status:** **44 validated issues submitted live** (35 math-results #1–35; 9 RNT-LIGHT #1–9), recorded in `issues/submission-result.json`; 9 issues held (ISSUE-056 fixed at d4a06d4; ISSUE-005/006 timeout/no-green-run parts resolved by green run 51859224068 at 2026-12-26T00:50:51Z, with README/About wording still held); 42 existing non-major drafts remain private pending public sanitization. A docs-only PR [#36](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36) fixes the `d=2` wording in `orthonormal-bases-dimensions`.
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
 Issues: **95** · severity: major=11, medium=44, minor=40 · submit-ready: 86 · held: 9 · **submitted: 44**

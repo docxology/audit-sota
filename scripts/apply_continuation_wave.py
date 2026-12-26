@@ -306,17 +306,17 @@ def main() -> int:
     # Existing issue status/expansion updates.
     if "ISSUE-005" in manifest_by_id:
         manifest_by_id["ISSUE-005"]["submit_ready"] = False
-        manifest_by_id["ISSUE-005"]["validation_status"] = "blocked_on_live_run_d4a06d4"
+        manifest_by_id["ISSUE-005"]["validation_status"] = "resolved_timeout_green_run_d4a06d4"
         manifest_by_id["ISSUE-005"]["validation_note"] = (
             "d4a06d4 split ExactGapFamilyTwo certificates and raised timeout to 355 min; "
-            "run 51859224068 was still in progress at 2026-12-26T00:23Z. Hold until outcome."
+            "run 51859224068 completed success at 2026-12-26T00:50:51Z. Timeout/unbuilt-root part resolved; README/Statement wording remains held."
         )
     if "ISSUE-006" in manifest_by_id:
         manifest_by_id["ISSUE-006"]["submit_ready"] = False
-        manifest_by_id["ISSUE-006"]["validation_status"] = "blocked_on_live_run_d4a06d4"
+        manifest_by_id["ISSUE-006"]["validation_status"] = "partially_resolved_green_run_d4a06d4"
         manifest_by_id["ISSUE-006"]["validation_note"] = (
-            "Live badge still failing and About-page wording still wrong; latest d4a06d4 run "
-            "51859224068 in progress at 2026-12-26T00:23Z. Hold no-green-run wording until outcome."
+            "Run 51859224068 at d4a06d4 completed success at 2026-12-26T00:50:51Z; badge now passing. "
+            "About-page wording and site pin fa9259a remain; held."
         )
     if "ISSUE-056" in manifest_by_id:
         manifest_by_id["ISSUE-056"]["submit_ready"] = False

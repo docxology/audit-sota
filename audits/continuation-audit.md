@@ -18,7 +18,7 @@ defects (3) plus the public-axiom-claim expansion of ISSUE-008.
 
 | Slice | Coverage | Output | Result |
 |---|---|---|---|
-| Post-pin delta / CI | `fa9259a..d4a06d4` (12 files); run 51859224068; affected existing issues | `red-team/candidates/validation-postpin.json` | 13 issue verdicts: 10 valid, ISSUE-056 fixed, ISSUE-005/006 blocked on live run; 3 new minor candidates (option inflation, ESD17 `%d` comments, recovery pagination) |
+| Post-pin delta / CI | `fa9259a..d4a06d4` (12 files); run 51859224068; affected existing issues | `red-team/candidates/validation-postpin.json` | 13 issue verdicts: 10 valid, ISSUE-056 fixed, ISSUE-005/006 initially blocked then green run at 00:50:51Z resolved timeout/no-green-run parts; 3 new minor candidates (option inflation, ESD17 `%d` comments, recovery pagination) |
 | Deep major validation | 4 candidates (golomb, root-lines, coprime, trust) against live sources | `red-team/candidates/validation-deep-major.json` | 4 confirmed: 3 new major issues (ISSUE-059..061); trust expansion merged into ISSUE-008 |
 | Deep medium/minor validation | 16 candidates | `red-team/candidates/validation-deep-rest.json` | 14 new issues (13 medium, 1 minor); 1 expanded existing (held), 1 merged/held; 0 dropped |
 | Wave-2 / RNT-LIGHT validation | 16 candidates + RNT repo 97 files + live metadata | `red-team/candidates/validation-wave2.json` | 15 new issues (6 math-results, 9 RNT-LIGHT); 2 merged into ISSUE-013/030; 1 extra RNT provenance finding |
@@ -41,13 +41,14 @@ defects (3) plus the public-axiom-claim expansion of ISSUE-008.
 - **RNT-LIGHT:** 9 validated issues created as issues #1–9.
 - **PR:** https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36 — docs-only fix for ISSUE-068 (`problems/orthonormal-bases-dimensions/README.md:27`), from branch `fix/orthonormal-bases-d2-wording` on fork `docxology/continuable-intelligence-mathematical-results`.
 - Custom labels were skipped because the submitting viewer has READ permission (only existing default labels could be applied); all issue bodies are complete and public-clean.
-- **Not submitted:** 9 held issues (including ISSUE-005/006 pending run 51859224068 and fixed ISSUE-056) and 42 existing non-major private drafts that still contain notebook-local paths/internal IDs.
+- **Not submitted:** 9 held issues (including ISSUE-005/006 whose timeout/no-green-run parts were resolved by green run 51859224068 at 2026-12-26T00:50:51Z, leaving README/About wording; and fixed ISSUE-056) and 42 existing non-major private drafts that still contain notebook-local paths/internal IDs.
+- **Live run 51859224068 completed success** at 2026-12-26T00:50:51Z (`Build proof projects (group 1)` success; ExactGapFamilyTwo built; badge now `Lean checked - passing`). Site About copy still says "Our GitHub workflow builds every project"; live site data still pins `fa9259a`.
 
 ## Existing-issue status updates
 
 - **ISSUE-008** expanded with DEEP-TRUST-01 evidence and updated `d4a06d4` workflow lines; still submit-ready.
 - **ISSUE-056** fixed at `d4a06d4` (cancelled/failed-run recovery implemented and exercised by run 51859224068; 209 reused/1 built); held.
-- **ISSUE-005 and ISSUE-006** held pending run `51859224068` at `d4a06d4` (in progress at 2026-12-26T00:23Z; plan succeeded, build group 1 running).
+- **ISSUE-005 and ISSUE-006** were held pending run `51859224068` at `d4a06d4`; that run completed **success** at 2026-12-26T00:50:51Z. The ExactGapFamilyTwo timeout and no-green-run/badge parts are resolved (badge now passing); remaining README/About wording and site-pin issues stay held/unsubmitted.
 - Validated major issues available for submission: ISSUE-001, 002, 003, 004, 007, 008, 059, 060, 061.
 
 ## Integration notes
@@ -58,7 +59,7 @@ defects (3) plus the public-axiom-claim expansion of ISSUE-008.
 
 ## Residual gaps and limits
 
-1. **Live run 51859224068 still in progress** at latest observation (2026-12-26T00:35Z). ISSUE-005/006 remain held; if the run completes green, the timeout/no-green-run parts must be closed or narrowed while the README/About wording parts stand.
+1. **Live run 51859224068 completed success** at 2026-12-26T00:50:51Z (ExactGapFamilyTwo built in group 1; badge passing). ISSUE-005/006 remain held/unsubmitted for the README/Statement and About-page wording parts; the timeout/no-green-run parts are resolved at `d4a06d4`.
 2. **No local Lean v4.33.1 rebuild** (host toolchain v4.35/v4.36; no `.lake` Mathlib caches). Lean conclusions are static source/workflow/CI-log evidence; no proof-term kernel recheck was run locally.
 3. **Priority evidence is live/time-sensitive.** Cintioli, Pokutta Lemmata, Majchrzak Zenodo, Filković arXiv, OpenAI preprints and erdosproblemaday were fetched 2026-12-25/26 UTC; some are unrefereed preprints.
 4. **42 existing non-major drafts still contain private notebook paths/internal cross-references** (plus 9 held drafts) and were not submitted; they need public sanitization before submission.

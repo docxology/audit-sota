@@ -99,7 +99,9 @@ issue drafts** (29 math-results, 9 RNT-LIGHT; 3 major, 23 medium, 12 minor), bri
 pack to **95 issues** (11 major, 44 medium, 40 minor; 86 submit-ready, 9 held). No new critical
 finding; no false/vacuous Lean theorem verified. **44 validated issues were submitted live**
 (35 math-results #1–35, 9 RNT-LIGHT #1–9) and PR `#36` fixes the `orthonormal-bases-dimensions`
-`d=2` wording; see `audits/continuation-audit.md`, `data/continuation_audit.json`, and
+`d=2` wording; run 51859224068 at `d4a06d4` completed **success** at 2026-12-26T00:50:51Z
+(badge passing), resolving the timeout/no-green-run parts of ISSUE-005/006 while their wording
+parts remain held. See `audits/continuation-audit.md`, `data/continuation_audit.json`, and
 `issues/submission-result.json`.
 
 ## Errors found in prior findings (aggregated)
