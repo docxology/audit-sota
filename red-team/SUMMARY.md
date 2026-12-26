@@ -131,6 +131,17 @@ PR #93 now discloses the removed Zenodo record, and RNT-LIGHT PR #15 now include
 oracle-scope and RNT-011 orientation-canary documentation plus refreshed digests. No new issues
 or critical scientific findings; all open PRs remained mergeable.
 
+### Wave-5 scientific audit (2026-12-26)
+
+Six scientific scouts plus failed-slice recovery produced 10 net-new validated issues (7
+math-results: 2 medium, 5 minor; 3 RNT-LIGHT minor), live as math-results #115–#121 and
+RNT-LIGHT #16–#18. Findings cover barrier/Lyapunov degree preprints, depolarizing-capacity
+lower-bound updates, connected-matching and thrackle literature status, OpenAI's September
+N(6)=3 proof, Petkov's rank-five progress, exact-query symmetric lower bounds, Godsil author
+metadata, RNT ledger-anchor divergence, and a vacuous response-jet ratio gate. Five new/updated
+docs PRs (#114, #122–#125) and amendments to PR #102 and RNT #15 carry feasible fixes; no
+false/vacuous Lean theorem was established.
+
 ## Errors found in prior findings (aggregated)
 
 | error ID | finding IDs | error | correction | impact |

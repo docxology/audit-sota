@@ -1,9 +1,11 @@
-# Itemized issues — fresh wave-2 audit integrated
+# Itemized issues — wave-5 scientific audit integrated
 
-**Status:** **98 validated issues submitted live** (86 math-results #1–35 and #37–83 plus #96–99; 12 RNT-LIGHT #1–9 plus #11–13), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 91 previously ready drafts plus 7 newly validated issues were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#108; RNT-LIGHT #15 (tracked in `issues/issues.json` and `audits/wave3-continuation-audit.md`).
+**Status:** **108 validated issues submitted live** (93 math-results #1–35 and #37–83 plus #96–99 and #115–121; 15 RNT-LIGHT #1–9 plus #11–13 and #16–18), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 98 previously ready drafts plus 10 newly validated issues were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#125; RNT-LIGHT #15 (tracked in `issues/issues.json` and `audits/wave5-scientific-audit.md`).
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
-Issues: **102** · severity: major=11, medium=45, minor=46 · submit-ready: 98 · held/resolved: 4 · **submitted: 98**
+Issues: **112** · severity: major=11, medium=47, minor=54 · submit-ready: 108 · held/resolved: 4 · **submitted: 108**
+
+Wave-5 scientific audit (2026-12-26): six read-only scouts covered proof disclosure, boundary cases, RNT-LIGHT claims, and priority/literature status; seven net-new math priority/citation issues (2 medium, 5 minor) and three RNT-LIGHT issues (3 minor) were validated and submitted live. New docs PRs #114 and #122–#125 open; PR #102 and RNT-LIGHT PR #15 updated. No false/vacuous Lean theorem was found; the MUB Butson-matrix candidate was rejected as a normalization false positive.
 
 Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math findings; a read-only RNT-LIGHT Lean/docs/artifact audit yielded 3 validated minor findings; post-pin re-audit found no new critical/scientific issue and no new mathematical error. New docs/governance PRs were opened for all feasible fixes.
 
@@ -107,6 +109,13 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 | [ISSUE-089](drafts/ISSUE-089-restore-nonnegativity-and-iff-condition-in-cone-filtrations-general.md) | Restore the nonnegativity and iff condition in the cone-filtrations-general summary | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-090](drafts/ISSUE-090-fix-orthonormal-bases-sharpness-summary-count-lm-prescribed-vectors.md) | Fix orthonormal-bases-sharpness summary count: Lm prescribed vectors, not m | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-091](drafts/ISSUE-091-fix-bipartite-three-moves-summary-interval-roof-and-zigzag-tests.md) | Fix the bipartite-three-moves summary: interval, roof and zigzag tests, not a greatest-feasible-set test | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-092](drafts/ISSUE-092-barrier-degree-margin-omits-prior-polynomial-barrier-degree-preprints.md) | barrier-degree-margin novelty claim omits prior barrier-degree-vs-margin preprints | medium | P2 | yes | CONFIRMED | math-results |
+| [ISSUE-093](drafts/ISSUE-093-depolarizing-threshold-bracket-positive-capacity-lower-bound-stale.md) | depolarizing-threshold-bracket states positive-capacity lower bound up to 0.2029161, omitting December improvements to 0.2196699 | medium | P2 | yes | CONFIRMED | math-results |
+| [ISSUE-094](drafts/ISSUE-094-hadwiger-connected-matching-comparison-omits-t42-verification.md) | hadwiger connected-matching comparison omits Sadhu's t<=42 verification | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-095](drafts/ISSUE-095-thrackle-state-of-question-omits-october-december-2026-bounds.md) | thrackle state of the question omits intervening October-December 2026 bounds beyond Filkovic | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-096](drafts/ISSUE-096-mub-ten-six-omits-openai-september-2026-n6-proof.md) | mub-ten-six-parity-classes omits OpenAI's 24 September 2026 N(6)=3 proof and only cites its five-member Lean bound | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-097](drafts/ISSUE-097-binary-rota-rank-five-status-omits-petkov-and-correia-companions.md) | binary-rota rank-five status omits Petkov's 13 December 2026 partial rank-five result and a Correia companion | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-098](drafts/ISSUE-098-exact-query-all-gaps-omits-dec-2026-symmetric-lower-bound.md) | exact-query-all-gaps must cite the 8 December 2026 symmetric-function lower bound resolving the Ambainis-Iraids-Nagaj question | minor | P3 | yes | CONFIRMED | math-results |
 
 ## RNT-LIGHT issues
 
@@ -124,6 +133,9 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 | [RNT-010](rnt-drafts/RNT-010-qualify-star-artifact-exact-oracle-comparisons-for-n-6-11.md) | Qualify the star artifact's exact-oracle comparisons for the n=6..11 binary64 sweep | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
 | [RNT-011](rnt-drafts/RNT-011-replace-or-qualify-tautological-permutation-orientation-negative-control.md) | Replace or qualify the tautological permutation-orientation negative control in the star artifact | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
 | [RNT-012](rnt-drafts/RNT-012-readme-says-release-gate-regenerates-statistics-gate-only-verifies.md) | README says the release gate regenerates statistics, but the gate only verifies the tracked statistics artifact | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
+| [RNT-013](rnt-drafts/RNT-013-prior-art-misattributes-quotients-of-association-schemes-to-w-godsil.md) | PRIOR_ART misattributes 'Quotients of association schemes' to W. Godsil; the author is C. D. Godsil | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
+| [RNT-014](rnt-drafts/RNT-014-readme-claim-ledger-and-manifest-anchor-sets-diverge.md) | README claim-ledger row and provenance manifest lock in different theorem sets for star-radial-center-compliance | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
+| [RNT-015](rnt-drafts/RNT-015-response-jet-linear-inverse-ratio-gate-vacuous-on-exact-zero.md) | response-jet linear-inverse ratio gate is vacuous when the quadratic inverse residual is exactly zero | minor | P3 | yes | CONFIRMED | RNT-LIGHT |
 
 ## Labels used
 
@@ -132,7 +144,7 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 ## Files
 
 - `issues/issues.json` — manifest + counts + continuation metadata + live `submission_url` values
-- `issues/submission-result.json` — live issue creation results for 91 submitted issues
+- `issues/submission-result.json` — live issue creation results for 108 submitted issues
 - `audits/remaining-issues-audit.md` — 2026-12-26 remaining-issue sanitization and submission report
 - `issues/drafts/ISSUE-NNN-*.md` — math-results drafts
 - `issues/rnt-drafts/RNT-NNN-*.md` — RNT-LIGHT drafts

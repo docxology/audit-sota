@@ -308,3 +308,20 @@ digest refreshes, and regenerated statistics. No new issues or critical scientif
 were generated; all open PRs remained mergeable. Feasible but deferred items include ISSUE-044
 (50-file Mathlib pin), ISSUE-055's scheduled link check, ISSUE-071's shared-Lean notes, and
 ISSUE-013/034 broader documentation sweeps.
+
+## 14. Wave-5 scientific audit (2026-12-26)
+
+A second scientific-discovery wave (`audits/wave5-scientific-audit.md`) used six read-only
+scouts across proof disclosure, quantitative boundary cases, RNT-LIGHT claims, statement risk,
+and two priority/literature slices, plus a failed-slice recovery split into two smaller scouts.
+It produced **10 net-new validated issues** (7 math-results: 2 medium, 5 minor; 3 RNT-LIGHT:
+minor), all public-sanitized and submitted live (`#115–#121`; RNT-LIGHT `#16–#18`), bringing the
+pack to **112 issues** (11 major, 47 medium, 54 minor; **108 submitted**, 4 resolved/withdrawn).
+New evidence includes Zhao–Zhao–Gan barrier/Lyapunov degree preprints, December 2026
+depolarizing-capacity improvements, Sadhu's t<=42 connected-matching verification, intervening
+thrackle bounds, OpenAI's September 2026 N(6)=3 preprint, Petkov's rank-five partial result,
+Ye–Huang–Li–Zheng's symmetric lower bound, Godsil author metadata, RNT claim-ledger anchor
+divergence, and the vacuous exact-zero response-jet ratio gate. Feasible docs PRs #114 and
+#122–#125 were opened; PR #102 and RNT-LIGHT PR #15 were updated. Rejected candidates included
+the normalized-Butson-matrix false positive and an ambiguous Chebyshev parametrization reading.
+No false or vacuous Lean theorem was established.
