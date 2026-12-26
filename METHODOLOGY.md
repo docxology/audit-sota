@@ -285,3 +285,12 @@ issues** (11 major, 45 medium, 46 minor; **98 submitted**, 4 resolved/withdrawn)
 docs/governance PRs were opened (`#87–#95`, `#100`, RNT-LIGHT `#14`) alongside the four prior
 open PRs. See `red-team/candidates/validation-summary-wave2.json`,
 `validation-rnt-wave2.json`, and `issues/submission-result.json`.
+
+## 12. Wave-3 continuation (2026-12-26)
+
+A workflowz continuation (`audits/wave3-continuation-audit.md`) adversarially reviewed 15 open
+PRs, corrected PR #89 and #90 with follow-up commits, replaced the failing RNT-LIGHT PR #14 with
+digest-refreshed PR #15, and opened eight new math-results docs/workflow PRs #101–#108. No new
+issue candidates or critical/scientific findings were generated. All open PRs were mergeable;
+partial-scope PRs are #105 (golomb half), #107 (remaining workflow keys), #108 (4 of 5 records),
+and RNT #15 (timestamp semantics remain for RNT-009).

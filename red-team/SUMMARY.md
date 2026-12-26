@@ -115,6 +115,13 @@ no new post-pin critical/scientific issue. The pack now has **102 issues** (11 m
 medium, 46 minor; **98 submitted live**, 4 resolved/withdrawn). New open docs/governance PRs:
 math-results `#87–#95` and `#100`, RNT-LIGHT `#14` (alongside `#36`, `#84–#86`).
 
+### Wave-3 continuation (2026-12-26)
+
+Adversarial review of 15 open PRs found concerns in #89/#90 (fixed with follow-up commits) and
+digest/gate failures plus branch conflict in RNT #14 (closed; replaced by RNT #15 with refreshed
+digests and governance docs). Eight new math-results PRs (#101–#108) were opened for remaining
+feasible docs/workflow fixes; all open PRs were mergeable. No new issues or critical findings.
+
 ## Errors found in prior findings (aggregated)
 
 | error ID | finding IDs | error | correction | impact |
