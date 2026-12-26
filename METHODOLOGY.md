@@ -251,3 +251,17 @@ source-level proof escape was found in built projects; major findings are prior-
 omissions and unverified per-project axiom-purity claims. The failed `DeepSciSlice2`
 (chunk-03/04) and `DeepSciSlice5` (chunk-09/10) slices were closed by `DeepSciC03`/`C04` and
 `DeepSciC09`/`C10`, with a fallback-model second pass in `deep-sci-c03c04-resume.json`.
+
+## 10. Continuation wave (2026-12-25/26)
+
+A second parallel wave (`audits/continuation-audit.md`, `data/continuation_audit.json`) re-baselined
+to target `d4a06d49ec8641a3e308f8447216cdc5d2685bb2` (a post-pin commit changing only
+`.github/workflows/lean.yml` and `ExactGapFamilyTwo` certificates) and validated/expanded the
+audit to full 202/202 coverage of both note/guide PDFs (43 prior + 159 new) and mathematical
+definitions/statements (51 prior + 151 new), plus live site/security/CI and RNT-LIGHT.
+It produced **38 new validated issue drafts** (29 math-results, 9 RNT-LIGHT): 3 new major
+priority/attribution findings, 23 medium, 12 minor; 2 merged into existing issues and 1 combined
+statement-fidelity issue; 0 critical. `ISSUE-008` was expanded with the 202-guide/43-README
+axiom-profile evidence; `ISSUE-056` was fixed at `d4a06d4`; `ISSUE-005` and `ISSUE-006` were
+held pending live run `51859224068`. The private issue pack now contains **95 issues**
+(11 major, 44 medium, 40 minor; 86 submit-ready, 9 held).

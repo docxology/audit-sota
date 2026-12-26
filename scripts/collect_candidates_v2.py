@@ -54,6 +54,8 @@ def main() -> int:
     errors = []
     seen = {}
     for p in sorted(CAND_DIR.glob("*.json")):
+        if p.name not in V1_FILES and p.name not in WAVE2_FILES and not p.name.startswith("deep-"):
+            continue
         try:
             d = json.loads(p.read_text())
         except Exception as exc:

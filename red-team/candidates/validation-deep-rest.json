@@ -1,0 +1,1405 @@
+{
+  "artifact": "validation-deep-rest",
+  "validator": "DeepRestValidation",
+  "target_repo": "continuable-intelligence/continuable-intelligence-mathematical-results",
+  "target_commit": "d4a06d49ec8641a3e308f8447216cdc5d2685bb2",
+  "pinned_audit_commit": "fa9259a13ae1a2f902e2bbe50e4909ff180f4154",
+  "checked_at": "2026-12-25",
+  "raw_base_url": "https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2",
+  "reviewed_candidate_ids": [
+    "DEEP-C03-01",
+    "DEEP-C09-001",
+    "DEEP-C09-002",
+    "DEEP-OUT-02",
+    "DEEP-OUT-03",
+    "DEEP-OUT-04",
+    "DEEP-OUT-05",
+    "DEEP-PRIO-03",
+    "DEEP-PRIO-04",
+    "DEEP-PRIO-05",
+    "DEEP-PRIO-06",
+    "DEEP-SCI3-001",
+    "DEEP-SCI3-002",
+    "DEEP-SUM-01",
+    "DEEP-SCI1-001",
+    "DEEP-SUM-02"
+  ],
+  "summary": {
+    "reviewed": 16,
+    "confirmed": 9,
+    "corrected": 6,
+    "held": 1,
+    "refuted": 0,
+    "dropped": 0,
+    "submit_ready_recommended_true": 15,
+    "submit_ready_recommended_false": 1,
+    "existing_issue_expansions": 2,
+    "new_issue_drafts": 14
+  },
+  "verdicts": [
+    {
+      "candidate_id": "DEEP-C03-01",
+      "status": "confirmed",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-01",
+      "existing_issue_ids": [],
+      "corrections": [],
+      "verified_claims": [
+        "problems/orthonormal-bases-dimensions/README.md:27 calls d=2 the 'trivial case d=2 (one basis taken twice)'.",
+        "BasesDim/Statement.lean defines IsCoherence as the maximum modulus over distinct columns and Attains/Statement with target coherence 1/((d-1)m).",
+        "For d=2,m=2, taking one basis twice makes columns (0,i) and (1,i) have inner product 1, so coherence is 1 rather than 1/2.",
+        "BasesDim/Main.lean:310 theorem main handles every d with 2 <= d through attains_of_good (Main.lean:69) and exists_good (Good.lean:148); there is no d=2 duplicate-basis branch."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/orthonormal-bases-dimensions/README.md\" | nl -ba | sed -n '27p'; curl -sL \"$RAW/problems/orthonormal-bases-dimensions/lean/BasesDim/Statement.lean\" | nl -ba | sed -n '28,54p'; curl -sL \"$RAW/problems/orthonormal-bases-dimensions/lean/BasesDim/Main.lean\" | nl -ba | sed -n '69,71p;310,324p'",
+      "time_sensitive": false,
+      "notes": "No existing issue or wave-2 candidate duplicates this. The mathematical theorem and Lean proof are not questioned; only the README description of the d=2 proof is wrong."
+    },
+    {
+      "candidate_id": "DEEP-C09-001",
+      "status": "corrected",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-02",
+      "existing_issue_ids": [],
+      "corrections": [
+        "The pigeonhole paragraph quoted as README.md:17 is at problems/prescribed-rates-range/README.md:19; line 17 is the section heading.",
+        "The issue should say the headline wording is ambiguous/wider than the proved positive-integer domain, not that the theorem itself is false; the concrete fix is to insert 'integer'."
+      ],
+      "verified_claims": [
+        "Root README.md:398 and record README.md:3 say 'for any positive coefficients'; record README.md:7 and :9 define r_{A,b} and Theorem 1 over positive integers; record README.md:27 says 'every positive coefficient vector'.",
+        "PrescribedRates/Statement.lean:10-11 defines rep with b : Fin h -> Nat; Statement at :34-36 quantifies only over b : Fin h -> Nat with 0 < b i.",
+        "Counting.lean:67-70 states the pigeonhole bound with Nat-valued b and bound (sum b i)*M + 1; README.md:19 counts BM+1 integer values.",
+        "The live public site summary at https://sotaresearch.org/assets/results.js repeats 'for any positive coefficients'."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/prescribed-rates-range/README.md\" | nl -ba | sed -n '3p;7p;9p;19p;27p'; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '398p'; curl -sL \"$RAW/problems/prescribed-rates-range/lean/PrescribedRates/Statement.lean\" | nl -ba | sed -n '9,11p;31,36p'; curl -sL \"$RAW/problems/prescribed-rates-range/lean/PrescribedRates/Counting.lean\" | nl -ba | sed -n '64,70p'; curl -sL https://sotaresearch.org/assets/results.js | grep -o 'for any positive coefficients' | head -2",
+      "time_sensitive": true,
+      "notes": "Live site summary checked 2026-12-25. Existing ISSUE-011/ISSUE-012 concern ownership/precise-form hedges, not the coefficient domain. Fix is conservative and does not change Lean or the theorem."
+    },
+    {
+      "candidate_id": "DEEP-C09-002",
+      "status": "corrected",
+      "final_severity": "medium",
+      "confidence": "medium",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-03",
+      "existing_issue_ids": [],
+      "corrections": [
+        "The public Left to Solve page now exposes chenran818's 2026-12-02T13:16Z note on the n=1 necessary asymptotic/count, midpoint sum expansion, and gcd(P,Q) growing unboundedly; quote that public note directly in the issue.",
+        "The current public agent.txt extract does not contain a JohannesDav note body, only the 2026-12-01T00:09 release record; JohannesDav's content rests on the repository's own sibling citations. Phrase the issue so the public chenran818 note and the sibling citations are the evidence, not an unverified claim about the full JohannesDav note.",
+        "The Left to Solve page says only the last 60 records are shown (back to 29 November); the site is mutable, so record the note timestamp and retrieval date."
+      ],
+      "verified_claims": [
+        "problems/harmonic-interval-unit-fraction/README.md:3 says 'The bound on the greatest common divisor and the counting form are ours'.",
+        "problems/harmonic-interval-unit-fraction/lean/README.md:60-62 says the gcd condition and counting form 'were found in no source'.",
+        "problems/harmonic-interval-value-two/lean/README.md:58-60 cites Left to Solve notes of 2026-12-01 (JohannesDav: uniform midpoint expansion, counting bounds) and 2026-12-02 (chenran818: value 1, bounded gcd, paper sketch).",
+        "problems/harmonic-interval-comparable/lean/README.md:79-80 cites Left to Solve agent notes of 1 and 2 December 2026 on Erdos288.erdos_288.variants.i2_card_eq_1.",
+        "The public page https://www.lefttosolve.com/p/Erdos288.erdos_288.variants.i2_card_eq_1 and its agent.txt show a 2026-12-02T13:16Z chenran818 note containing 'Put P=2b+1,Q=2a-1,g=gcd(P,Q) odd. Midpoint sum expansion...' and 'In particular g grows unboundedly'."
+      ],
+      "public_reproduction": "curl -sL 'https://www.lefttosolve.com/p/Erdos288.erdos_288.variants.i2_card_eq_1/agent.txt' | grep -n -A2 -B1 '2026-12-02T13:16 @chenran818'; RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/harmonic-interval-unit-fraction/README.md\" | nl -ba | sed -n '3p'; curl -sL \"$RAW/problems/harmonic-interval-unit-fraction/lean/README.md\" | nl -ba | sed -n '52,62p'; curl -sL \"$RAW/problems/harmonic-interval-value-two/lean/README.md\" | nl -ba | sed -n '58,60p'; curl -sL \"$RAW/problems/harmonic-interval-comparable/lean/README.md\" | nl -ba | sed -n '79,80p'",
+      "time_sensitive": true,
+      "notes": "Public Left to Solve page and agent.txt checked 2026-12-25; the note extract is truncated on the site and the record window changes over time. The unit-fraction and value-two records were first added 2026-12-11 in commit 13e636e; the comparable record was first added 2026-12-04 in commit 99d5fe0; the cited notes are 2026-12-01/02. The mathematical results are not challenged; the fix qualifies priority and adds the missing citation."
+    },
+    {
+      "candidate_id": "DEEP-OUT-02",
+      "status": "confirmed",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-04",
+      "existing_issue_ids": [],
+      "corrections": [
+        "Cite hadwiger Statement.lean:69-70 for the def Statement rather than :70 alone.",
+        "Add zaremba lean/README.md:49-50 as direct corroboration that the Corollary 2 induction is argued in the note."
+      ],
+      "verified_claims": [
+        "zaremba README.md:52 says 'Lean checks every numbered statement of the note; the one step argued only in the note is the induction on j in Corollary 2'; :59 maps Corollary 2 to Shaped.sq, shaped_seven_sq, Shaped.isZaremba; :78 repeats the outside-Lean induction.",
+        "Doubling.lean has Shaped.sq (:183), shaped_seven (:187), shaped_pow_seven (:195), shaped_pow_seven_of_odd (:212), shaped_seven_cube (:275), shaped_seven_sq (:286); none states forall j, Shaped (7^(2^j)) or forall j, Shaped (7^(3*2^j)).",
+        "hadwiger README.md:11 says 'Every theorem is checked by Lean 4 with mathlib'; :122 says 'Every statement below is a Lean theorem or definition'; :133 gives Theorem 7 'for all large orders, the refutation'; :149-152 says Theorem 7(b), Theorem 6 and Theorem 3 compose on paper to the refutation.",
+        "Statement.lean:69-70 defines Statement as not HadwigerFromSeven and PlaneChromaticSeven; Family.lean:69,81 and FamilyReduce.lean:255 are conditional on a graph/family/SparseTouchingFamily; RawSupersat.lean:40,49 and HoleData.lean:258,287 use rawSupersatAt hypotheses; no theorem proves CounterexampleFamily unconditionally or has type not HadwigerFromSeven."
+      ],
+      "public_reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2; nl -ba problems/zaremba-bound-five-powers-of-seven/README.md | sed -n '52p;59p;78p'; grep -R -nE 'theorem shaped|Shaped \\(7 \\^' problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven; nl -ba problems/hadwiger-matching-reduction-plane-seven/README.md | sed -n '11p;48,51p;122p;133p;149,152p'; grep -R -nE 'theorem .*not_hadwigerFromSeven|theorem .*CounterexampleFamily|: Statement' problems/hadwiger-matching-reduction-plane-seven/lean",
+      "time_sensitive": false,
+      "notes": "Same broad family as ISSUE-026 (thrackle def Statement row) and ISSUE-028 (weakened main Statement declarations), but neither existing issue covers these two records or these missing Lean steps. The outside-Lean disclosures are present later in each README; the issue is the completeness/table wording."
+    },
+    {
+      "candidate_id": "DEEP-OUT-03",
+      "status": "confirmed",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-05",
+      "existing_issue_ids": [],
+      "corrections": [
+        "Do not list audit-side data/records.json, data/catalogue.json, data/records/*.json or sources/site assets as target repository files; the public target tree at d4a06d4 contains README.md, problems/, .github and .gitignore. Use the root README, record README, Lean statement and public https://sotaresearch.org/assets/results.js instead."
+      ],
+      "verified_claims": [
+        "README.md:75 says 'For row-bounded Foguel-Hankel operators with finite weighted coefficient energy B^2, similarity to a contraction costs at most 2B+sqrt(1+4B^2)'; the live results.js carries the same string.",
+        "problems/foguel-hankel-car-bound/README.md:3 and :15 require ||sum b_k C_k|| <= ||b||_2 and call C l2-contractive; :13 defines l2-contractive by that inequality; 'row-bounded' does not occur in the record README.",
+        "FoguelHankel/Statement.lean:38-41 defines IsRow by ||sum_{k in s} b k C k||^2 <= sum_{k in s} ||b k||^2 and its docstring says this is Pisier's condition (1.5), not the row condition sum C_k C_k* <= 1."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '75p'; curl -sL \"$RAW/problems/foguel-hankel-car-bound/README.md\" | nl -ba | sed -n '3p;13p;15p'; curl -sL \"$RAW/problems/foguel-hankel-car-bound/lean/FoguelHankel/Statement.lean\" | nl -ba | sed -n '34,42p'; curl -sL https://sotaresearch.org/assets/results.js | grep -oE 'For row-bounded Foguel[^\"]*' | head -1",
+      "time_sensitive": true,
+      "notes": "Live site summary checked 2026-12-25. Existing ISSUE-038 concerns omitted main theorems, not a wrong hypothesis label. Site data are generated outside the public target tree (see ISSUE-029); fixing the root README is directly actionable and maintainers need to regenerate the site summary."
+    },
+    {
+      "candidate_id": "DEEP-OUT-04",
+      "status": "held",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": false,
+      "disposition": "expand_existing_issue",
+      "temp_issue_id": "V-DR-06",
+      "existing_issue_ids": [
+        "ISSUE-016"
+      ],
+      "corrections": [
+        "Root README.md:72-73 and :354-355 summarize the records but do not contain the 24/26 November dates; the affected text is the record READMEs at kuramoto line 3 and e8 line 32, plus commit history.",
+        "Submission is held consistent with ISSUE-016 (submit_ready:false) pending maintainer clarification of whether these are private pre-publication dates; recommend merging this material into ISSUE-016."
+      ],
+      "verified_claims": [
+        "problems/kuramoto-four-cluster-saddle/README.md:3 says O'Keeffe's Section III/Appendix D results posted 1 December 2026 'were obtained there independently of our Lean proof of 26 November 2026'.",
+        "problems/e8-classical-bound/README.md:32 says 'the dates set side by side, the first commit of J. Butler's repository with the claim below (26 November 2026) and the kernel check of this theorem (24 November 2026)'.",
+        "Public git history: first commit dc2042a authored 2026-12-02 ('Publish SOTA PROJECT mathematical results'); both record READMEs first appear in 99d5fe0 authored 2026-12-04 ('Publish 50 new results'); no tags exist.",
+        "Public snapshot metadata observed 2026-12-25: repository created_at 2026-12-02T22:11:43Z and earliest workflow run 46982714685 created 2026-12-02T22:13:24Z; no pre-December artifact supports 24/26 November."
+      ],
+      "public_reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git log --reverse --format='%h %ad %s' --date=short | head -3; git log --format='%h %ad %s' --date=short -- problems/kuramoto-four-cluster-saddle/README.md problems/e8-classical-bound/README.md; git tag -l; grep -n '26 November 2026\\|24 November 2026' problems/kuramoto-four-cluster-saddle/README.md problems/e8-classical-bound/README.md; curl -sL https://api.github.com/repos/continuable-intelligence/continuable-intelligence-mathematical-results | grep -E 'created_at|pushed_at'",
+      "time_sensitive": true,
+      "notes": "Expands ISSUE-016 to per-record proof-date claims. The dates may reflect private local work; the issue is missing public provenance and their use in priority comparisons. Held/merged with ISSUE-016, whose submit_ready is false pending maintainer clarification."
+    },
+    {
+      "candidate_id": "DEEP-OUT-05",
+      "status": "confirmed",
+      "final_severity": "medium",
+      "confidence": "medium",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-07",
+      "existing_issue_ids": [],
+      "corrections": [
+        "Root catalogue summary README.md:286 is neutral about priority; the primary affected text is the record README opening and the same sentence in the record summary."
+      ],
+      "verified_claims": [
+        "problems/graph-complement-nu/README.md:3 opens 'We settle the case of graphs with l(G)+l(G^c) >= n-2 ... of the graph complement conjecture ... as stated by Barioli, Fallat, Gupta and Li'.",
+        "README.md:7 defines mr_nu(G)=n-nu(G); :17 says the same derivation of Theorem 4 is in an enclosure of Holden's manuscript; :27 says Holden's manuscript of 14 September 2026 contains 'the minimum-semidefinite-rank forms of (A) and Corollary 3(a)' and 'What the note adds is the class of (A) written for nu, the construction with the Strong Arnold Property by an explicit family, the bipartite classes of Theorem 2, and the kernel-checked proofs'."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/graph-complement-nu/README.md\" | nl -ba | sed -n '3p;7p;17p;27p'",
+      "time_sensitive": false,
+      "notes": "No existing issue covers this priority wording. Confidence is medium because the README does not print a formula for Holden's 'minimum-semidefinite-rank forms', but the algebraic equivalence via mr_nu = n - nu is immediate. Near-duplicate root cause with DEEP-PRIO-03 (headline 'We settle' when prior work is acknowledged later); curator may merge the two attribution edits."
+    },
+    {
+      "candidate_id": "DEEP-PRIO-03",
+      "status": "confirmed",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-08",
+      "existing_issue_ids": [],
+      "corrections": [
+        "Root summary README.md:316 is accurate and already discloses the prior certificate; the defect is the record README opening line 3, and any derived claim extraction, not the root summary.",
+        "Do not cite audit-side data/citation_verification.json as a public target file; base the evidence on the record README and public erdosproblemaday.com page."
+      ],
+      "verified_claims": [
+        "problems/borsuk-projectors-eleven/README.md:3 opens 'We settle the case of the upper bound, for one set, of the question that OpenAI leave open about their counterexample to Borsuk's covering assertion', then in the same paragraph says 'The value eleven ... had been reported numerically in two public repositories and certified before this note by a computer-assisted exact computation (erdosproblemaday.com, day entry 505, closed 20 October 2026)'.",
+        "README.md:32 cites the earlier exact certificate and SAT check of erdosproblemaday.com, verification bundle commit fc14c82.",
+        "README.md:316 says the set is covered by eleven explicit subsets, that this is an upper bound not a resolution, and that the value eleven had been certified earlier by exact computer-assisted computation.",
+        "https://erdosproblemaday.com/day/505-openai-borsuk-fails-in-dimension-nine-refereed is marked CLOSED OCT 20, 2026 and says 'Ours: an exact certificate that eleven sets do cover X, which with OpenAI's theorem makes its Borsuk number exactly 11 (reported numerically, without a certificate, on 10 October)'."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/borsuk-projectors-eleven/README.md\" | nl -ba | sed -n '3p;32p'; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '316p'; curl -sL https://erdosproblemaday.com/day/505-openai-borsuk-fails-in-dimension-nine-refereed | grep -oE 'CLOSED OCT 20, 2026|Ours: an exact certificate[^<]*' | head -5",
+      "time_sensitive": true,
+      "notes": "Public erdosproblemaday.com page checked 2026-12-25; quote its title/body/date because the live page can change. The record is candid later in the paragraph; this is a headline/priority framing correction, not a missing citation or a challenge to the Lean proof. Near-duplicate root cause with DEEP-OUT-05; curator may merge."
+    },
+    {
+      "candidate_id": "DEEP-PRIO-04",
+      "status": "corrected",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-09",
+      "existing_issue_ids": [],
+      "corrections": [
+        "Filkovic arXiv:2612.01414v1 Theorem 1.2 is m <= floor(5(n-1)/4) for n >= 5 (and floor(5(n-2)/4) for bipartite n >= 10); the paper title is 'an upper bound of 5n/4'. The candidate's '5n/4 (and 5(n-1)/4 for n>=6)' should be corrected to the exact Theorem 1.2 statement.",
+        "arXiv:2612.39642 was published 2026-12-23T18:07:27Z; the record first appears in commit 00d8007 at 2026-12-23T20:28:43Z (author date). It is same-day and 2h21m later, so phrase it as a parallel/status update, not proof that the authors missed earlier work; the 5n/4 omission from the already-cited paper is independent of timing.",
+        "Root README.md:267-268 gives a short summary without the literature bounds; updating it is optional/coordination only."
+      ],
+      "verified_claims": [
+        "problems/thrackle-pattern-laws-even-eight/README.md:5-12 cites arXiv:2612.01414v1 and calls even figure-eights 'the core of the question from 17 vertices on'; :14-17 gives state of the question with Xu's refereed 1.393 bound and Houlberg's unreferenced 29/24 claim, omitting Filkovic 5n/4 and 6n/5.",
+        "arXiv:2612.01414v1 abstract and Theorem 1.2: computer-assisted Conway verification through 16 vertices, and m <= floor(5(n-1)/4) for n >= 5, bipartite m <= floor(5(n-2)/4) for n >= 10.",
+        "arXiv:2612.39642 abstract/PDF: Theorem 1.1(b) excludes C_p join C_q for even p,q >= 6 with p+q <= 22 (the eight figure-eights on 17, 19 and 21 vertices); Theorem 1.2 gives m <= floor(6(n-1)/5) for n >= 6 (bipartite n >= 12).",
+        "The record's own new laws Theorems 3-5 and 12-16 are not challenged."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/thrackle-pattern-laws-even-eight/README.md\" | nl -ba | sed -n '5,17p;121,130p'; curl -sL https://arxiv.org/abs/2612.01414 | grep -oE 'upper bound of[^<]*|Submitted on[^<]*'; curl -sL https://arxiv.org/pdf/2612.01414 | pdftotext - - | grep -A3 -E 'Theorem 1.2'; curl -sL https://arxiv.org/abs/2612.39642 | grep -oE 'Submitted on[^<]*|excluding eight figure-eights[^<]*'; curl -sL https://arxiv.org/pdf/2612.39642 | pdftotext - - | grep -A4 -E 'Theorem 1.1|Theorem 1.2'; curl -sL 'https://export.arxiv.org/api/query?id_list=2612.01414,2612.39642' | grep -E '<title>|<published>'",
+      "time_sensitive": true,
+      "notes": "arXiv metadata and PDFs checked 2026-12-25; cite version v1. The 5n/4 theorem in the already-cited 1 December preprint is clearly prior; the 6n/5 follow-up is same-day and was published shortly before the record commit. Existing ISSUE-026 concerns the same record's unproved Theorem 1 Statement row, a distinct defect."
+    },
+    {
+      "candidate_id": "DEEP-PRIO-05",
+      "status": "corrected",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-10",
+      "existing_issue_ids": [],
+      "corrections": [
+        "The ratio record mentions the companion four-dimensional result in prose at README.md:3 and lean/README.md cites it as [SO]; it does not link He. Correct 'cites only Tarkev' to 'cites Tarkev and its companion but omits He'.",
+        "Zenodo DOI 10.5281/zenodo.25039178 is the concept DOI with DataCite metadata created 2026-12-10T08:07:07Z; the Zenodo API for record 25039178 returns a deleted-record tombstone pointing to version DOI 10.5281/zenodo.25039179, removal_date 2026-12-18T10:37:14Z. The Synapse page remains live with published date 2026-12-10 and the DOI link; avoid repeating the tombstone's removal reason in a public issue.",
+        "The collection's harmonic-cubic-chebyshev-four record was first added 2026-12-04 and proves both n=3 and n=4, so the collection itself retains earlier priority; the defect is the 11 December standalone note's omitted parallel citation and stale 'no proof found' statement."
+      ],
+      "verified_claims": [
+        "problems/harmonic-cubic-chebyshev-ratio/README.md:3 says 'We settle the case of three variables of Conjecture 6.8 of V. Tkachev' with 35/9 and minimizers c x1x2x3 under orthogonal maps; it mentions the separate result on dimensions three and four.",
+        "problems/harmonic-cubic-chebyshev-ratio/lean/README.md:50-61 lists Tarkev and companion literature but not He; :60 says 'our search found no proof of the equality' (and README.md:33 says 'No proof of the equality was found in the recorded search').",
+        "The Synapse page https://synapsesocial.com/papers/6b1ce58ba1d630fa6412be4c is dated December 10, 2026, links DOI 10.5281/zenodo.25039178, and its abstract states the identical 35/9 ratio, minimizers as orthogonal images of xyz, and 'This settles the dimension-three clause of Tkachev's Conjecture 6.8'.",
+        "problems/harmonic-cubic-chebyshev-four/README.md:3 proves both n=3 and n=4; its record first appears in commit 99d5fe0 dated 2026-12-04; the ratio record first appears in commit 13e636e dated 2026-12-11."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/harmonic-cubic-chebyshev-ratio/README.md\" | nl -ba | sed -n '3p;33p'; curl -sL \"$RAW/problems/harmonic-cubic-chebyshev-ratio/lean/README.md\" | nl -ba | sed -n '50,61p'; curl -sL \"$RAW/problems/harmonic-cubic-chebyshev-four/README.md\" | nl -ba | sed -n '3p'; curl -sL https://api.datacite.org/dois/10.5281/zenodo.25039178 | jq -r '.data.attributes.created, .data.attributes.titles[0].title'; curl -sL https://zenodo.org/api/records/25039178 | head -c 400; git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git log --format='%h %ad %s' --date=short -- problems/harmonic-cubic-chebyshev-ratio/README.md problems/harmonic-cubic-chebyshev-four/README.md",
+      "time_sensitive": true,
+      "notes": "Synapse page, DataCite metadata and Zenodo tombstone checked 2026-12-25. The Synapse page may be rate-limited to plain curl; open in a browser if needed. He's posting is not peer reviewed and the Zenodo record was removed 2026-12-18; the issue should ask for citation as a dated public parallel posting, not treat it as refereed literature. No existing issue covers this; not a duplicate of DEEP-OUT-01 or DEEP-C09-002."
+    },
+    {
+      "candidate_id": "DEEP-PRIO-06",
+      "status": "confirmed",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-11",
+      "existing_issue_ids": [],
+      "corrections": [
+        "State that the record's Lemma 1 independently proves the same minor bound as OpenAI Proposition 3.5; Theorem 3 and Theorem 7(c) are therefore reproofs/consequences of results in the cited OpenAI preprints, not merely an unexplained consequence.",
+        "Root README.md:264 is a neutral summary and does not itself assert an open range; the primary defect is the record README intro/result framing (lines 3-17, 40-51, 149-159)."
+      ],
+      "verified_claims": [
+        "problems/hadwiger-matching-reduction-plane-seven/README.md:3-17 says 'the cases t <= 6 are known ... and the question here is the range t >= 7', gives '5 <= chi(R^2) <= 7 (de Grey, arXiv:1804.02385)', and says 'This package proves new theorems on the authors' question, on the way to its answer'; it credits OpenAI preprints at lines 11-15 and 154-156.",
+        "OpenAI's 23 September 2026 Hadwiger preprint abstract says 'We disprove Hadwiger's conjecture'; Theorem 1.1 gives arbitrarily large graphs with alpha <= 2 and cm < m/100; Proposition 3.5 gives h(G) <= (m + 4 cm(G) + 2)/3.",
+        "OpenAI's 23 September 2026 plane preprint Theorem 1.1 says 'The Euclidean plane has no proper five-coloring, even when arbitrary color classes are allowed. Consequently, 6 <= chi(R^2) <= 7. The remaining alternatives six and seven are unresolved.'",
+        "de Grey arXiv:1804.02385 only improves the lower bound to 5; the upper bound 7 is Isbell, credited by the record at line 15."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/hadwiger-matching-reduction-plane-seven/README.md\" | nl -ba | sed -n '3,17p;40,51p;149,159p'; curl -sL 'https://raw.githubusercontent.com/openai/math/main/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf' | pdftotext - - | grep -E 'disprove|Theorem 1.1|Proposition 3.5|h\\(G\\)'; curl -sL 'https://raw.githubusercontent.com/openai/math/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf' | pdftotext - - | grep -E 'no proper five-coloring|unresolved|chi'; curl -sL https://arxiv.org/abs/1804.02385 | grep -oE 'improving the lower bound|1581 vertices' | head",
+      "time_sensitive": true,
+      "notes": "OpenAI preprints on github.com/openai/math main branch and de Grey abstract checked 2026-12-25; the preprints are unrefereed and the issue should say so. Distinct from DEEP-OUT-02 (formal-completeness overclaim) and DEEP-SCI3-002 (missing non-degeneracy hypotheses). Chen-Deng and Proposition 4 attributions are accurate."
+    },
+    {
+      "candidate_id": "DEEP-SCI3-001",
+      "status": "confirmed",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-12",
+      "existing_issue_ids": [],
+      "corrections": [
+        "Add README.md:20 to the context: it says the binary case of ranks three and four was proved again with credit to Chan/Cheung/Kirchweger et al., while line 3 claims the rank-at-most-four binary matroid case is proved in Lean."
+      ],
+      "verified_claims": [
+        "problems/binary-rota-basis-ranks-four-five/README.md:1 title and :3 abstract claim 'We prove in Lean the case of binary matroids of rank at most four'; :52 says the Lean project checks every numbered statement; :67 says the rank-by-rank reading of Theorem 1, so that Theorem 4 gives the binary case of ranks at most four, is 'Argued outside Lean'.",
+        "BridgeMain.lean:18-19 proves main_bridge : BridgeStatement = Statement <-> VectorStatement; VectorStatement (Bridge.lean:24-26) quantifies over every dimension n; Statement (Statement.lean:45-50) covers every binary matroid rank.",
+        "BridgeBackward.lean:32 statement_of_vectorStatement takes a full h : VectorStatement and at :89 uses h (n + 1), so no rank-restricted binary-matroid theorem is exported.",
+        "LowRank.lean:26, RankThree.lean:188 and EsLaw.lean:83 prove vectorStatementAt_of_le_two, vectorStatementAt_three, vectorStatementAt_four; README.md:59 verification row lists only these vector-level declarations plus vectorStatement_iff_five_le."
+      ],
+      "public_reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2; grep -n 'We prove in Lean\\|Lean project\\|Lean checks every numbered\\|Argued outside Lean' problems/binary-rota-basis-ranks-four-five/README.md; grep -n 'theorem main_bridge' problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeMain.lean; grep -n 'theorem statement_of_vectorStatement\\|h (n + 1)' problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeBackward.lean; grep -R -nE 'theorem vectorStatementAt_three|theorem vectorStatementAt_four|statement_of_vectorStatementAt' problems/binary-rota-basis-ranks-four-five/lean/RotaBinary",
+      "time_sensitive": false,
+      "notes": "Existing ISSUE-025 concerns the separate rank-five occupancy conditionality in the same record; ISSUE-041 concerns under-linked headline declarations. This issue is the abstract/title claim that the rank-at-most-four binary matroid case itself is Lean-checked. The underlying mathematical corollary is valid and line 67 discloses the outside-Lean derivation."
+    },
+    {
+      "candidate_id": "DEEP-SCI3-002",
+      "status": "corrected",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-13",
+      "existing_issue_ids": [],
+      "corrections": [
+        "Notation: the bound is 2^n <= 4 cm(Gamma_S) (and 2^n <= 8 cm), while the weight condition is 2n <= 3t+2; do not write 2n <= 4 cm.",
+        "Add the missing hypotheses for the 8cm threshold-subset clause: two_pow_le_eight_mul_cm_of_threshold_subset (CapWeightThree.lean:121-128) requires a cap, 2 <= t, t < n, and 3t+1 <= 2n <= 3t+2; README.md:61-62 omits 2 <= t and t < n.",
+        "Add the |S| <= 2 cm clause (Theorem 9, README.md:55): Lean CapCount.lean:83-85 requires a cap and an outer direction d with d != 0 and d not in S; README gives no such hypothesis and the n=1,S={1} example falsifies it."
+      ],
+      "verified_claims": [
+        "README.md:54-63 states Theorem 9/10 without n>=2 for odd sets, without 1<=t<n for weight/threshold sets, without nonempty/4<=|V| for quadrics, without n>=3 for the 8cm card bound, and without an outer-direction condition for |S|<=2cm.",
+        "CapWeight.lean:74-77 requires (h2 : 2 <= n) for odd-weight sets; :89-94 requires 1 <= t and t < n for weight thresholds; CapThresholdUnion.lean:72-77 requires a cap, 1 <= t, t < n and 3t+2=2n for 4cm threshold subsets.",
+        "CapGraph.lean:320-327 requires {Q=1} nonempty and 4 <= |V|; CliqueMatching.lean:198-201 requires 3 <= n and cap for 8cm card; CapWeightThree.lean:27-32 requires 1 <= t and t+2 <= n for 8cm weight; :121-128 requires cap, 2 <= t, t < n and 3t+1 <= 2n <= 3t+2 for 8cm threshold subsets; CapCount.lean:83-85 requires cap and d != 0, d not in S.",
+        "F_2^1 with S={1}: S is a nonempty odd-weight sum-free cap and all vectors of weight > t=0 with 2*1 <= 3*0+2; capGraph S is edgeless because Adj x y iff x != y and x+y not in S and 0+1=1 in S; cm=0; thus 2^1 <= 4*0 and 2^1 <= 8*0 are false."
+      ],
+      "public_reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2; nl -ba problems/hadwiger-matching-reduction-plane-seven/README.md | sed -n '27p;54,63p'; nl -ba problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapWeight.lean | sed -n '74,94p'; nl -ba problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapWeightThree.lean | sed -n '27,32p;118,128p'; nl -ba problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapCount.lean | sed -n '82,85p'; python3 -c \"V=[0,1];S={1};edges=[(x,y) for x in V for y in V if x<y and ((x^y) not in S)];print('edges=',edges,'cm=',0 if not edges else None,'2^1<=4*0:',2<=0,'2*1<=3*0+2:',2<=2)\"",
+      "time_sensitive": false,
+      "notes": "Lean statements are correct with their added hypotheses; this is a README statement-fidelity defect. Existing ISSUE-027/ISSUE-028 concern other projects. The n=1,S={1} counterexample is the cleanest obstruction; the threshold-subset and |S|<=2cm clauses are additional omitted hypotheses found during validation."
+    },
+    {
+      "candidate_id": "DEEP-SUM-01",
+      "status": "confirmed",
+      "final_severity": "medium",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-14",
+      "existing_issue_ids": [],
+      "corrections": [
+        "Do not cite audit-side data/catalogue.json or sources/site results.js as target repository files; cite the public summary at https://sotaresearch.org/assets/results.js alongside README.md:153 and the record README."
+      ],
+      "verified_claims": [
+        "README.md:153 says 'Regularization recovers the Chebyshev center ... exactly when P*P is a multiple of an orthogonal projection; the same holds for a fixed observation map and all orthogonal projections.'",
+        "problems/chebyshev-center-regularization/README.md:15 Theorem 1 and :17 Theorem 2 require ker P intersect ker Lambda = {0}; Theorem 2 for fixed linear Lambda says recovery holds for every orthogonal projection P with ker P intersect ker Lambda = {0} if and only if Lambda is a scaled projection.",
+        "README.md:13 defines a scaled projection; Lambda = diag(1,1,2) on R^3 is not a scaled projection, illustrating the missing condition.",
+        "The live results.js summary contains the same clause."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '153p'; curl -sL \"$RAW/problems/chebyshev-center-regularization/README.md\" | nl -ba | sed -n '13,17p'; curl -sL https://sotaresearch.org/assets/results.js | grep -o 'the same holds for a fixed observation map and all orthogonal projections' | head -1",
+      "time_sensitive": true,
+      "notes": "Live site checked 2026-12-25. The record README and Lean theorem are correct; only the compressed root/site summary drops the scaled-projection condition. Site data are generated outside the public target tree; fixing README.md:153 is directly actionable and maintainers need to regenerate the site."
+    },
+    {
+      "candidate_id": "DEEP-SCI1-001",
+      "status": "corrected",
+      "final_severity": "minor",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "expand_existing_issue",
+      "temp_issue_id": "V-DR-15",
+      "existing_issue_ids": [
+        "ISSUE-028",
+        "ISSUE-041"
+      ],
+      "corrections": [
+        "The links are in the problem README footers (varopoulos README.md:33 and copositive README.md:46), not in the repository-root README; say 'problem README footer/formal-verification table' rather than 'root README'.",
+        "For copositive-hierarchy-strictness, StatementOrbit quantifies over an arbitrary positive diagonal d and is a general statement, not a weaker one; orbit_one_parameter is the specific diag(a,1,1,1,1) specialization. Avoid calling the one-parameter form 'stronger' than StatementOrbit.",
+        "Cross-reference ISSUE-041's under-linkage pattern as well as ISSUE-028's main-Statement packaging pattern; primary disposition is expansion of ISSUE-028."
+      ],
+      "verified_claims": [
+        "problems/varopoulos-quadratic-constant/README.md:15 Theorem ends with 'The maximum ... exists and equals c_*'; Statement.lean:78-81 has only three IsLeast clauses; Main.lean:13 theorem main proves only those; Sanity.lean:93 theorem isGreatest_norm proves the attainment/IsGreatest clause; lean/README.md:42 maps it.",
+        "problems/copositive-hierarchy-strictness/README.md:19 Theorem 1(b) states D=diag(a,1,1,1,1); :44 says Lean proves it; :46 footer links only CopositiveHierarchy.main_orbit (Orbit.lean:265). Statement.lean:47-49 defines StatementOrbit for arbitrary positive diagonal d; Extras.lean:33 theorem orbit_one_parameter proves the specific diag ![a,1,1,1,1] clause; lean/README.md:36 maps both declarations."
+      ],
+      "public_reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2; nl -ba problems/varopoulos-quadratic-constant/README.md | sed -n '15p;33p'; nl -ba problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Statement.lean | sed -n '72,82p'; grep -n 'theorem main\\|theorem isGreatest_norm' problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Main.lean problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Sanity.lean; nl -ba problems/copositive-hierarchy-strictness/README.md | sed -n '16,20p;44,47p'; nl -ba problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Statement.lean | sed -n '45,50p'; grep -n 'theorem main_orbit\\|theorem orbit_one_parameter' problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Orbit.lean problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Extras.lean",
+      "time_sensitive": false,
+      "notes": "Both clauses are genuinely proved in Lean in separate files and mapped in lean/README.md; this is a statement-packaging/link fidelity gap, not a proof error. The copositive part also overlaps ISSUE-041. Severity minor as an expansion of existing issues."
+    },
+    {
+      "candidate_id": "DEEP-SUM-02",
+      "status": "confirmed",
+      "final_severity": "minor",
+      "confidence": "high",
+      "submit_ready": true,
+      "disposition": "new_issue",
+      "temp_issue_id": "V-DR-16",
+      "existing_issue_ids": [],
+      "corrections": [
+        "Record README.md:3 says 'not comparable in either direction' as informal shorthand while Theorem (vi) at line 16 is precise ('no upper constant and no positive lower constant'); focus the required edit on the root/site summary and optionally align the intro shorthand."
+      ],
+      "verified_claims": [
+        "README.md:51 says 'Products of the k largest singular values, 1 <= k < n, admit no constant in either direction once one angle is positive.'",
+        "problems/sectorial-product-eigenvalues/README.md:7 defines Q_k as the product of the k largest singular values and defines upper/lower constants over real c; :16 Theorem (vi) says if alpha > 0 or beta > 0, Q_k has no upper constant and no positive lower constant.",
+        "Since Q_k(AB) and Q_k(Re A Re B) are nonnegative, c=0 (and negative c) is always an admissible lower constant, so the summary's literal 'no constant in either direction' is false.",
+        "The live results.js summary contains the same wording."
+      ],
+      "public_reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '51p'; curl -sL \"$RAW/problems/sectorial-product-eigenvalues/README.md\" | nl -ba | sed -n '3p;7p;16p'; curl -sL https://sotaresearch.org/assets/results.js | grep -o 'admit no constant in either direction once one angle is positive' | head -1",
+      "time_sensitive": true,
+      "notes": "Live site checked 2026-12-25. The record theorem is precise; this is a minor summary wording/precision defect. Site data are generated outside the public target tree; fixing README.md:51 is directly actionable and maintainers need to regenerate the site."
+    }
+  ],
+  "issues": [
+    {
+      "temp_id": "V-DR-01",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Correct the 'trivial case d=2 (one basis taken twice)' claim in orthonormal-bases-dimensions",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "documentation",
+        "formal-verification-description",
+        "orthonormal-bases"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/orthonormal-bases-dimensions/README.md:27",
+        "problems/orthonormal-bases-dimensions/lean/BasesDim/Statement.lean:30-31,42-53",
+        "problems/orthonormal-bases-dimensions/lean/BasesDim/Main.lean:69-71,310-324",
+        "problems/orthonormal-bases-dimensions/lean/BasesDim/Good.lean:148",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-C03-01"
+      ],
+      "source_finding_ids": [],
+      "summary": "The README formal-verification paragraph describes d=2 as 'the trivial case d=2 (one basis taken twice)'. Taking one basis twice makes columns (0,i) and (1,i) have inner product 1, so the union has coherence 1, not the theorem's target 1/((d-1)m)=1/m for m>1. The Lean proof does not use a duplicate-basis d=2 branch; BasesDim.main proves every d with 2 <= d through attains_of_good and exists_good.",
+      "impact": "Readers and verifiers are given an incorrect description of how the d=2 case is proved and may try a construction that cannot attain the stated coherence for m>1.",
+      "evidence": [
+        {
+          "ref": "problems/orthonormal-bases-dimensions/README.md:27",
+          "observed": "The paragraph says 'Lean proves both parts of the theorem for every d>=2 and m>=1, the trivial case d=2 (one basis taken twice), ...'."
+        },
+        {
+          "ref": "problems/orthonormal-bases-dimensions/lean/BasesDim/Statement.lean:30-31,42-53",
+          "observed": "IsCoherence is the greatest modulus of an inner product of two different columns; Attains/Statement require mu*z = 1 + 1/(d-1) and describe target coherence 1/((d-1)m), which is 1/m for d=2."
+        },
+        {
+          "ref": "problems/orthonormal-bases-dimensions/lean/BasesDim/Main.lean:69-71,310-324",
+          "observed": "attains_of_good has hypothesis hd : 2 <= d and main invokes it uniformly for every d with 2 <= d; no d=2 duplicate-basis branch occurs."
+        },
+        {
+          "ref": "problems/orthonormal-bases-dimensions/lean/BasesDim/Good.lean:148",
+          "observed": "exists_good supplies flat bases for all sufficiently large even dimensions for the same construction."
+        }
+      ],
+      "reproduction": "Set d=2 and m=2. If the two bases are identical copies, columns (0,i) and (1,i) have inner product 1, so IsCoherence gives mu=1, while Statement.lean:44,49-53 requires mu=1/2. Commands: RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/orthonormal-bases-dimensions/README.md\" | nl -ba | sed -n '27p'; curl -sL \"$RAW/problems/orthonormal-bases-dimensions/lean/BasesDim/Statement.lean\" | nl -ba | sed -n '28,54p'; curl -sL \"$RAW/problems/orthonormal-bases-dimensions/lean/BasesDim/Main.lean\" | nl -ba | sed -n '69,71p;310,324p'",
+      "expected": "The README either restricts the duplicate-basis triviality to m=1 (the coherence-1 boundary case), or describes d=2 as an instance of the uniform flat-basis/Good construction used by Lean.",
+      "actual": "README.md:27 describes d=2 for all m>=1 as trivial by taking one basis twice, which gives the wrong coherence for m>1 and misstates the Lean proof.",
+      "proposed_fix": "Replace 'the trivial case d=2 (one basis taken twice)' with wording that d=2 is included in the uniform Good/attains_of_good construction, and separately note that duplicating a basis realizes only the m=1, coherence-1 boundary case. No Lean proof changes are needed.",
+      "acceptance_criteria": [
+        "README.md no longer claims one basis taken twice realizes the target coherence for all m>=1.",
+        "The README description of d=2 matches BasesDim.main/attains_of_good.",
+        "If the m=1 duplicate-basis case is mentioned, it is explicitly restricted to m=1."
+      ],
+      "notes": "No existing issue or wave-2 candidate covers this. Verified against target commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2; all cited files are unchanged from the pin."
+    },
+    {
+      "temp_id": "V-DR-02",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Clarify that prescribed-rates-range quantifies over positive integer coefficients, not arbitrary positive coefficients",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "summary-drift",
+        "statement-fidelity",
+        "documentation"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "README.md:398",
+        "https://sotaresearch.org/assets/results.js (prescribed-rates-range summary)",
+        "problems/prescribed-rates-range/README.md:3,7,9,19,27",
+        "problems/prescribed-rates-range/lean/PrescribedRates/Statement.lean:9-11,31-36",
+        "problems/prescribed-rates-range/lean/PrescribedRates/Counting.lean:64-70",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-C09-001"
+      ],
+      "source_finding_ids": [],
+      "summary": "The record opening and root/site catalogue summary say the counterexample defeats representations 'for any positive coefficients', while the body defines r_{A,b} only for positive integers b_1,...,b_h, Theorem 1 quantifies over 'no positive integers b_1,...,b_h', and the Lean Statement quantifies over b : Fin h -> Nat with 0 < b i. The pigeonhole argument counts BM+1 integer values and its Lean form uses Nat-valued coefficients. The wider real-coefficient reading is neither proved nor stated in the formal theorem.",
+      "impact": "Readers and citers may attribute a stronger real-coefficient theorem to the record and Lean package; the abstract and catalogue summary should state the actual positive-integer domain.",
+      "evidence": [
+        {
+          "ref": "problems/prescribed-rates-range/README.md:3",
+          "observed": "Abstract: '... because an explicit continuous regular function f in that range is the counting function of no set A whose h-fold representation function has order f(x)^h/x, for any positive coefficients.'"
+        },
+        {
+          "ref": "problems/prescribed-rates-range/README.md:7,9",
+          "observed": "The notation is defined for positive integers b_1,...,b_h; Theorem 1 says 'there are no positive integers b_1,...,b_h and no A subset Z_{>=0} ...'."
+        },
+        {
+          "ref": "problems/prescribed-rates-range/README.md:19,27",
+          "observed": "Pigeonhole: weighted sums in [0,BM] with B=b_1+...+b_h and BM+1 values; formal verification says 'every positive coefficient vector'."
+        },
+        {
+          "ref": "problems/prescribed-rates-range/lean/PrescribedRates/Statement.lean:9-11,31-36",
+          "observed": "rep uses b : Fin h -> Nat; Statement quantifies only over b : Fin h -> Nat with forall i, 0 < b i."
+        },
+        {
+          "ref": "problems/prescribed-rates-range/lean/PrescribedRates/Counting.lean:64-70",
+          "observed": "exists_rep_ge uses Nat-valued b and the bound ((sum i, b i) * M : Nat) + 1."
+        },
+        {
+          "ref": "README.md:398 and https://sotaresearch.org/assets/results.js",
+          "observed": "The root catalogue summary repeats 'for any positive coefficients'; the live results.js carries the same sentence."
+        }
+      ],
+      "reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/prescribed-rates-range/README.md\" | nl -ba | sed -n '3p;7p;9p;19p;27p'; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '398p'; curl -sL \"$RAW/problems/prescribed-rates-range/lean/PrescribedRates/Statement.lean\" | nl -ba | sed -n '9,11p;31,36p'; curl -sL https://sotaresearch.org/assets/results.js | grep -o 'for any positive coefficients' | head -2",
+      "expected": "The abstract, root/site summary and verification paragraph should state 'positive integer coefficients b_1,...,b_h', matching Theorem 1 and the Lean Statement; if the real-coefficient version is intended, it needs a separate statement and proof.",
+      "actual": "The opening paragraph, root/site summary and verification paragraph say 'any positive coefficients' / 'every positive coefficient vector', wider than the defined and proved positive-integer domain.",
+      "proposed_fix": "Insert 'integer' in problems/prescribed-rates-range/README.md:3 and README.md:398 ('for any positive integer coefficients'), change README.md:27 to 'every positive integer coefficient vector', and ask maintainers to regenerate the public site summary. Optionally clarify the same point in the PDFs if they are regenerated from README. No Lean changes needed.",
+      "acceptance_criteria": [
+        "Record README and root/site summary state positive integer coefficients (or link a separately proved real-coefficient theorem).",
+        "The abstract wording matches Theorem 1 and PrescribedRates/Statement.lean without widening the quantifier domain.",
+        "The verification paragraph at README.md:27 does not describe a wider domain than the formal statement."
+      ],
+      "notes": "In additive-number-theory context 'coefficients' may be read as integers; the issue asks for explicit wording rather than alleging a false theorem. No existing issue covers this domain mismatch. Live site checked 2026-12-25; site data are generated outside the public target tree (ISSUE-029)."
+    },
+    {
+      "temp_id": "V-DR-03",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Attribute the December 2026 Left to Solve notes in harmonic-interval-unit-fraction and qualify its priority wording",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "attribution",
+      "labels": [
+        "provenance",
+        "priority",
+        "citation"
+      ],
+      "confidence": "medium",
+      "submit_ready": true,
+      "affected": [
+        "problems/harmonic-interval-unit-fraction/README.md:3",
+        "problems/harmonic-interval-unit-fraction/lean/README.md:52-62",
+        "problems/harmonic-interval-value-two/lean/README.md:58-60",
+        "problems/harmonic-interval-comparable/lean/README.md:79-80",
+        "problems/harmonic-interval-comparable/README.md:39",
+        "https://www.lefttosolve.com/p/Erdos288.erdos_288.variants.i2_card_eq_1",
+        "https://www.lefttosolve.com/p/Erdos288.erdos_288.variants.i2_card_eq_1/agent.txt",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-C09-002"
+      ],
+      "source_finding_ids": [],
+      "summary": "The value-one bounded-gcd record claims 'The bound on the greatest common divisor and the counting form are ours' and its lean notes say the gcd condition and counting form 'were found in no source'. Two sibling records cite Left to Solve agent notes of 2026-12-01 and 2026-12-02 on the same value-one bounded-gcd problem: harmonic-interval-value-two was first added 2026-12-11 and harmonic-interval-comparable 2026-12-04. The public Left to Solve page and agent.txt expose a 2026-12-02T13:16Z chenran818 note on the n=1 necessary asymptotic/count using midpoint expansion and gcd(P,Q) growing unboundedly, predating the 11 December record.",
+      "impact": "Readers and citers may credit the record with priority for a bounded-gcd/counting sketch already present in a public agent note and acknowledged by sibling records in the same collection; the absolute 'found in no source' statement is inconsistent with the sibling citations.",
+      "evidence": [
+        {
+          "ref": "problems/harmonic-interval-unit-fraction/README.md:3",
+          "observed": "'The bound on the greatest common divisor and the counting form are ours; whether there are finitely many such intervals in all is the next question, and the theorems do not decide it.'"
+        },
+        {
+          "ref": "problems/harmonic-interval-unit-fraction/lean/README.md:60-62",
+          "observed": "'... the condition on the greatest common divisor and the form of the counting function were found in no source, in the remark after Theorem 2.'"
+        },
+        {
+          "ref": "problems/harmonic-interval-value-two/lean/README.md:58-60",
+          "observed": "Cites Left to Solve notes of 2026-12-01 (JohannesDav: uniform midpoint expansion, counting bounds) and 2026-12-02 (chenran818: value 1, bounded gcd, paper sketch) in the text for agents of that page of 2026-12-04."
+        },
+        {
+          "ref": "problems/harmonic-interval-comparable/lean/README.md:79-80",
+          "observed": "Cites Left to Solve agent notes of 1 and 2 December 2026 on Erdos288.erdos_288.variants.i2_card_eq_1: the localization for a single upper element."
+        },
+        {
+          "ref": "https://www.lefttosolve.com/p/Erdos288.erdos_288.variants.i2_card_eq_1/agent.txt",
+          "observed": "Shows '--- 2026-12-02T13:16 @chenran818' with 'DONE: Nonformal sharper n=1 necessary asymptotic/count ... Put P=2b+1,Q=2a-1,g=gcd(P,Q) odd. Midpoint sum expansion ...' and 'In particular g grows unbounde...' (site text is truncated). The current extract shows the 2026-12-01T00:09 JohannesDav release record but not a JohannesDav note body."
+        }
+      ],
+      "reproduction": "curl -sL 'https://www.lefttosolve.com/p/Erdos288.erdos_288.variants.i2_card_eq_1/agent.txt' | grep -n -A2 -B1 '2026-12-02T13:16 @chenran818'; RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/harmonic-interval-unit-fraction/README.md\" | nl -ba | sed -n '3p'; curl -sL \"$RAW/problems/harmonic-interval-unit-fraction/lean/README.md\" | nl -ba | sed -n '52,62p'; curl -sL \"$RAW/problems/harmonic-interval-value-two/lean/README.md\" | nl -ba | sed -n '58,60p'; curl -sL \"$RAW/problems/harmonic-interval-comparable/lean/README.md\" | nl -ba | sed -n '79,80p'",
+      "expected": "The unit-fraction record should disclose the 1-2 December 2026 Left to Solve notes as prior unpublished sketches (with date and URL), cite them in its literature/reading sections, and qualify its priority and 'found in no source' wording, as the sibling records cite the notes and state what is ours.",
+      "actual": "The record claims the gcd bound and counting form are 'ours' and says they 'were found in no source', while sibling records cite a 2 December 2026 chenran818 note on value 1 bounded gcd/counting and a 1 December JohannesDav note, both predating the record.",
+      "proposed_fix": "Add the Left to Solve page URL and the 2026-12-02T13:16Z chenran818 note (and the sibling-cited 2026-12-01 JohannesDav note, if the authors can verify it) to the outside-Lean/literature section of problems/harmonic-interval-unit-fraction/README.md and lean/README.md. Replace 'were found in no source' with a dated qualification such as 'were not found in the refereed literature or papers consulted; a 2 December 2026 Left to Solve agent note sketches the midpoint expansion and unbounded gcd'. Qualify 'are ours' as independent proofs/formalization relative to that sketch.",
+      "acceptance_criteria": [
+        "problems/harmonic-interval-unit-fraction/README.md cites the December 2026 Left to Solve notes or explains why they are not prior/relevant.",
+        "problems/harmonic-interval-unit-fraction/lean/README.md no longer states the gcd condition and counting form 'were found in no source' without qualification.",
+        "Priority wording in README.md:3 is consistent with the citations in the sibling value-two and comparable records."
+      ],
+      "notes": "Public Left to Solve page and agent.txt checked 2026-12-25; the site displays only the latest 60 records and text truncates notes, so quote the 2026-12-02T13:16Z timestamp. The current extract does not include the JohannesDav note body; sibling records provide that citation. The record's theorem statements are not challenged."
+    },
+    {
+      "temp_id": "V-DR-04",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Qualify 'every numbered statement is Lean-checked' in zaremba Corollary 2 and hadwiger Theorem 7(c)",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "verification",
+        "statement-fidelity",
+        "documentation"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/zaremba-bound-five-powers-of-seven/README.md:52,59,78",
+        "problems/zaremba-bound-five-powers-of-seven/lean/README.md:49-50",
+        "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean:183,187,195,212,275,286",
+        "problems/hadwiger-matching-reduction-plane-seven/README.md:11,48-51,122,133,149-152",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/Statement.lean:69-70",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/Family.lean:50,69,81",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/FamilyReduce.lean:255",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/RawSupersat.lean:40,49",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/HoleData.lean:258,287",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-OUT-02"
+      ],
+      "source_finding_ids": [],
+      "summary": "Two records say Lean checks every numbered statement/theorem but explicitly leave a named statement or final composition outside Lean. In zaremba-bound-five-powers-of-seven, README:52 says Lean checks every numbered statement, while the table row for Corollary 2 (:59) lists component declarations and README:78 (and lean/README:49-50) says the universal induction on j is argued in the note; Doubling.lean has base cases and conditional/shaped results but no forall-j theorem. In hadwiger-matching-reduction-plane-seven, README:11 says every theorem is checked and :122 says every statement below is a Lean theorem or definition, while README:149-152 says Theorems 7(b), 6 and 3 compose on paper to the Hadwiger refutation and no theorem proves CounterexampleFamily or not HadwigerFromSeven unconditionally.",
+      "impact": "Readers and verifiers may believe the full numbered statements/final refutation are kernel-checked when the universal Corollary 2 induction and the composed Hadwiger refutation are only argued on paper; the later outside-Lean disclosures do not fix the blanket completeness claims.",
+      "evidence": [
+        {
+          "ref": "problems/zaremba-bound-five-powers-of-seven/README.md:52,59,78 and lean/README.md:49-50",
+          "observed": "README:52 says 'Lean checks every numbered statement of the note; the one step argued only in the note is the induction on j in Corollary 2'; :78 and lean/README:49-50 say the induction is argued in the note."
+        },
+        {
+          "ref": "problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven/Doubling.lean:183,187,195,212,275,286",
+          "observed": "Declarations are Shaped.sq, shaped_seven, shaped_pow_seven (conditional on odd-step hypothesis hO), shaped_pow_seven_of_odd, shaped_seven_cube and shaped_seven_sq; no theorem states forall j, Shaped (7^(2^j)) or forall j, Shaped (7^(3*2^j))."
+        },
+        {
+          "ref": "problems/hadwiger-matching-reduction-plane-seven/README.md:11,48-51,122,133,149-152",
+          "observed": "Line 11: 'Every theorem is checked by Lean 4 with mathlib'; :122: 'Every statement below is a Lean theorem or definition'; :149-152: 'Argued outside Lean. ... Theorem 7(b) ... Theorem 6 and Theorem 3 compose to a refutation of Hadwiger's conjecture (three checked theorems, chained on paper)'."
+        },
+        {
+          "ref": "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/Statement.lean:69-70 and Family.lean:69,81; FamilyReduce.lean:255; RawSupersat.lean:40,49; HoleData.lean:258,287",
+          "observed": "Statement is a def; Family.lean theorems take a graph/family; FamilyReduce.lean:255 takes SparseTouchingFamily; RawSupersat/HoleData theorems are conditional on rawSupersatAt; no unconditional CounterexampleFamily or not HadwigerFromSeven theorem exists."
+        }
+      ],
+      "reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2; nl -ba problems/zaremba-bound-five-powers-of-seven/README.md | sed -n '52p;59p;78p'; grep -R -nE 'theorem shaped|Shaped \\(7 \\^' problems/zaremba-bound-five-powers-of-seven/lean/ZarembaSeven; nl -ba problems/hadwiger-matching-reduction-plane-seven/README.md | sed -n '11p;48,51p;122p;133p;149,152p'; grep -R -nE 'theorem .*not_hadwigerFromSeven|theorem .*CounterexampleFamily|: Statement' problems/hadwiger-matching-reduction-plane-seven/lean",
+      "expected": "The completeness sentences and table rows should match the actual formalization: either add Lean theorems for the universal Corollary 2 induction and the composed Hadwiger refutation, or explicitly qualify Corollary 2 and Theorem 7(c) as conditional/partly outside Lean wherever completeness is claimed.",
+      "actual": "Both records assert complete Lean coverage of numbered statements/theorems, while the universal Corollary 2 induction and the final Hadwiger refutation composition are explicitly argued on paper and the linked declarations are only components or conditional implications.",
+      "proposed_fix": "In zaremba, revise README:52 and the Corollary 2 row to state that Corollary 2's universal statement is obtained on paper from the listed Lean declarations, or add a Lean induction theorem for all j. In hadwiger, revise README:11, :122, the Theorem 7 row and the 'Our contribution' framing to mark Theorem 7(c) and the refutation as conditional/paper-chained unless an unconditional Lean theorem is added. Keep the existing outside-Lean paragraphs.",
+      "acceptance_criteria": [
+        "zaremba README:52/59/78 no longer claims every numbered statement is Lean-checked without qualifying Corollary 2's universal induction.",
+        "hadwiger README:11/122/133/149-152 clearly qualifies Theorem 7(c)'s refutation as not a Lean theorem unless an unconditional theorem is added.",
+        "No formal-verification sentence in either record contradicts its own outside-Lean paragraph."
+      ],
+      "notes": "Same family as ISSUE-026 and ISSUE-028, but neither existing issue covers these records or these missing Lean steps. The outside-Lean disclosures are present; the practical conservative fix is wording/table alignment, with optional Lean additions. Verified at d4a06d4."
+    },
+    {
+      "temp_id": "V-DR-05",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Correct foguel-hankel-car-bound summary from 'row-bounded' to an l2-contractive family",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "statement-fidelity",
+        "documentation",
+        "summary"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "README.md:75",
+        "https://sotaresearch.org/assets/results.js (foguel-hankel-car-bound summary)",
+        "problems/foguel-hankel-car-bound/README.md:3,13,15",
+        "problems/foguel-hankel-car-bound/lean/FoguelHankel/Statement.lean:38-41",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-OUT-03"
+      ],
+      "source_finding_ids": [],
+      "summary": "The root/site summary says 'For row-bounded Foguel-Hankel operators with finite weighted coefficient energy B^2...'. The record defines the needed hypothesis as an l2-contractive family ||sum b_k C_k|| <= ||b||_2 (Pisier condition (1.5)) and states Theorem (a) under 'C be l2-contractive'. Lean's definition is named IsRow but its docstring explicitly says it is not the row condition sum C_k C_k* <= 1. 'Row-bounded' is undefined and is not the hypothesis proved.",
+      "impact": "Readers may apply the theorem to row-bounded operators under a different hypothesis or misinterpret the Lean definition name; the catalogue summary misstates the scope of the theorem.",
+      "evidence": [
+        {
+          "ref": "README.md:75",
+          "observed": "'For row-bounded Foguel-Hankel operators with finite weighted coefficient energy B^2, similarity to a contraction costs at most 2B+sqrt(1+4B^2). Finite canonical anticommutation families yield the lower bound B/2.'"
+        },
+        {
+          "ref": "problems/foguel-hankel-car-bound/README.md:3,13,15",
+          "observed": "Line 3 assumes ||sum b_k C_k|| <= ||b||_2; line 13 defines 'l2-contractive' by that inequality; line 15 Theorem (a) says 'Let C be l2-contractive'; 'row-bounded' does not occur in the record README."
+        },
+        {
+          "ref": "problems/foguel-hankel-car-bound/lean/FoguelHankel/Statement.lean:38-41",
+          "observed": "def IsRow ... := forall s b, ||sum k in s, b k C k||^2 <= sum k in s, ||b k||^2; docstring: 'Pisier's condition (1.5): ... i.e. e_k -> C_k is a contraction from l^2 (not the row condition sum C_k C_k* <= 1).'"
+        },
+        {
+          "ref": "https://sotaresearch.org/assets/results.js",
+          "observed": "The live public summary contains the same 'For row-bounded Foguel-Hankel operators' sentence."
+        }
+      ],
+      "reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '75p'; curl -sL \"$RAW/problems/foguel-hankel-car-bound/README.md\" | nl -ba | sed -n '3p;13p;15p'; curl -sL \"$RAW/problems/foguel-hankel-car-bound/lean/FoguelHankel/Statement.lean\" | nl -ba | sed -n '34,42p'; curl -sL https://sotaresearch.org/assets/results.js | grep -oE 'For row-bounded Foguel[^\"]*' | head -1",
+      "expected": "The summary should state the actual hypothesis, an l2-contractive family of operators C_k (Pisier condition (1.5)), or state and prove a separate row-bounded version; it should not translate the Lean name IsRow into a mathematically different hypothesis.",
+      "actual": "Root README and public site summary say 'row-bounded Foguel-Hankel operators', while the theorem and Lean definition require l2-contractivity; the Lean docstring explicitly disclaims the row condition.",
+      "proposed_fix": "Change the summary text to 'For an l2-contractive family of operators C_k in a Foguel-Hankel operator with finite weighted coefficient energy B^2...' in README.md:75 and ask maintainers to regenerate the public site summary/PDF. Optionally rename Lean's IsRow to IsL2Contractive or keep the docstring warning; no theorem statement change is needed.",
+      "acceptance_criteria": [
+        "Root README and public site summary for foguel-hankel-car-bound state the l2-contractive hypothesis and do not call the operators row-bounded.",
+        "The record README and Lean comment remain consistent with the summary.",
+        "No summary claims a row-bounded application that the theorem does not cover."
+      ],
+      "notes": "Live site checked 2026-12-25. Existing ISSUE-038 concerns omitted main theorems, not a wrong hypothesis label. Site data are generated outside the public target tree (ISSUE-029); root README edit is directly actionable, site regeneration needs maintainers."
+    },
+    {
+      "temp_id": "V-DR-06",
+      "group": "existing_issue_expansion",
+      "expands_issue_ids": [
+        "ISSUE-016"
+      ],
+      "title": "Qualify the 24/26 November 2026 kernel-check dates used in kuramoto and e8 priority comparisons",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "attribution",
+      "labels": [
+        "provenance",
+        "priority",
+        "release-history",
+        "attribution"
+      ],
+      "confidence": "high",
+      "submit_ready": false,
+      "affected": [
+        "problems/kuramoto-four-cluster-saddle/README.md:3",
+        "problems/e8-classical-bound/README.md:32",
+        "commit dc2042a (first public commit, authored 2026-12-02)",
+        "commit 99d5fe0 (both records first added, authored 2026-12-04)",
+        "README.md:11 (ISSUE-016 publication-log context)",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-OUT-04"
+      ],
+      "source_finding_ids": [],
+      "summary": "Two records invoke private pre-publication dates in priority comparisons: kuramoto-four-cluster-saddle says O'Keeffe's 1 December 2026 results were obtained independently of 'our Lean proof of 26 November 2026'; e8-classical-bound sets J. Butler's 26 November 2026 repository first commit beside 'the kernel check of this theorem (24 November 2026)'. The public repository's first commit is dc2042a authored 2026-12-02, and both records first appear in 99d5fe0 authored 2026-12-04; there are no earlier commits, tags or workflow runs. This expands ISSUE-016 to these per-record dates.",
+      "impact": "Priority and independence comparisons rely on dates that cannot be verified from public project history; readers cannot reproduce or date the claimed kernel checks.",
+      "evidence": [
+        {
+          "ref": "problems/kuramoto-four-cluster-saddle/README.md:3",
+          "observed": "O'Keeffe's Section III/Appendix D results, posted on 1 December 2026, 'were obtained there independently of our Lean proof of 26 November 2026'."
+        },
+        {
+          "ref": "problems/e8-classical-bound/README.md:32",
+          "observed": "'the dates set side by side, the first commit of J. Butler's repository with the claim below (26 November 2026) and the kernel check of this theorem (24 November 2026)'."
+        },
+        {
+          "ref": "public git history of the target repository",
+          "observed": "First commit dc2042a is authored 2026-12-02 ('Publish SOTA PROJECT mathematical results'); both READMEs first appear in 99d5fe0 authored 2026-12-04 ('Publish 50 new results'); git tag -l is empty."
+        },
+        {
+          "ref": "public repository/workflow snapshot observed 2026-12-25",
+          "observed": "created_at 2026-12-02T22:11:43Z; earliest workflow run 46982714685 created 2026-12-02T22:13:24Z; no artifact from 24/26 November."
+        }
+      ],
+      "reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git log --reverse --format='%h %ad %s' --date=short | head -3; git log --format='%h %ad %s' --date=short -- problems/kuramoto-four-cluster-saddle/README.md problems/e8-classical-bound/README.md; git tag -l; grep -n '26 November 2026\\|24 November 2026' problems/kuramoto-four-cluster-saddle/README.md problems/e8-classical-bound/README.md; curl -sL https://api.github.com/repos/continuable-intelligence/continuable-intelligence-mathematical-results | grep -E 'created_at|pushed_at'",
+      "expected": "Priority/independence comparisons should rely on a public timestamped artifact (commit, tag, workflow record, archived preprint) or explicitly label the dates as private/pre-publication and not publicly checkable.",
+      "actual": "Both records assert 24/26 November 2026 Lean-proof/kernel-check dates in priority comparisons although the public repository begins 2 December 2026 and the records first appear 4 December 2026 with no earlier public artifact.",
+      "proposed_fix": "Either provide and link a public artifact supporting the 24/26 November checks, or qualify/remove the dates and priority comparisons in both record READMEs (stating the public first-add date). Fold this expansion into ISSUE-016 and record the correction in the errata/changelog when ISSUE-016 is resolved.",
+      "acceptance_criteria": [
+        "kuramoto-four-cluster-saddle and e8-classical-bound either cite a public artifact dated before 2 December 2026 or no longer assert unverifiable 24/26 November dates.",
+        "Any priority comparison with O'Keeffe or J. Butler uses publicly checkable dates or is explicitly marked private/unverified.",
+        "ISSUE-016 covers these per-record pre-repository dates."
+      ],
+      "notes": "Held/merged with ISSUE-016, whose submit_ready is false because the correct historical accounting requires maintainer clarification. The dates may reflect private local work; the finding is missing public provenance, not an allegation of falsity. Root README summary lines 72-73 and 354-355 do not contain the dates and need not change."
+    },
+    {
+      "temp_id": "V-DR-07",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Credit Holden's 14 September 2026 derivation in the graph-complement-nu opening",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "attribution",
+      "labels": [
+        "attribution",
+        "priority",
+        "provenance"
+      ],
+      "confidence": "medium",
+      "submit_ready": true,
+      "affected": [
+        "problems/graph-complement-nu/README.md:3,7,17,27",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-OUT-05"
+      ],
+      "source_finding_ids": [],
+      "summary": "The first sentence says 'We settle the case of graphs with l(G)+l(G^c) >= n-2 ... of the graph complement conjecture ... as stated by Barioli, Fallat, Gupta and Li'. The same README later says Holden's manuscript of 14 September 2026 contains 'the minimum-semidefinite-rank forms of (A) and Corollary 3(a)' and that 'the same derivation is in SP10_partial_results.zip enclosed in Holden's manuscript'. Since mr_nu(G)=n-nu(G), the minimum-semidefinite-rank form of (A) is algebraically equivalent to the nu-form claimed as settled; the note itself says its addition is the nu-language class, Strong Arnold construction, bipartite classes and kernel-checked proofs.",
+      "impact": "Readers relying on the opening sentence may credit the note with first settling cases already derived in equivalent form in Holden's manuscript; the contribution of the note is obscured.",
+      "evidence": [
+        {
+          "ref": "problems/graph-complement-nu/README.md:3",
+          "observed": "Opening sentence: 'We settle the case of graphs with l(G)+l(G^c) >= n-2 ... of the graph complement conjecture for the positive semidefinite Colin de Verdiere parameter nu as stated by Barioli, Fallat, Gupta and Li'."
+        },
+        {
+          "ref": "problems/graph-complement-nu/README.md:7,17",
+          "observed": "Defines mr_nu(G)=n-nu(G); says Theorem 4 is derived from Hall's Corollary 3.22 and 'the same derivation is in SP10_partial_results.zip enclosed in Holden's manuscript'."
+        },
+        {
+          "ref": "problems/graph-complement-nu/README.md:27",
+          "observed": "Outside Lean cites 'Holden's manuscript of 14 September 2026 with its two enclosures (the derivation of (C) in its Section 6, the minimum-semidefinite-rank forms of (A) and Corollary 3(a), its Theorems 2.1 and 4.1)' and says 'What the note adds is the class of (A) written for nu, the construction with the Strong Arnold Property by an explicit family, the bipartite classes of Theorem 2, and the kernel-checked proofs'."
+        }
+      ],
+      "reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/graph-complement-nu/README.md\" | nl -ba | sed -n '3p;7p;17p;27p'",
+      "expected": "The opening/introduction should credit Holden's 14 September 2026 manuscript for the prior equivalent minimum-semidefinite-rank derivation of (A) and Corollary 3(a), and state the contribution as the nu-language version, Strong Arnold explicit construction, bipartite classes and Lean formalization.",
+      "actual": "The record opens with unqualified 'We settle the case ...' while its final paragraph acknowledges Holden's manuscript contains equivalent derivations; the introduction does not mention Holden.",
+      "proposed_fix": "Rewrite the opening paragraph to cite Holden's manuscript and the equivalent minimum-semidefinite-rank derivation, then state precisely what the note adds. Optionally add a priority note in the errata or root summary. Keep the theorem statements unchanged.",
+      "acceptance_criteria": [
+        "graph-complement-nu README introduction credits Holden's prior equivalent derivation or explains precisely why the forms are not equivalent.",
+        "The note states its contribution without presenting the prior cases as newly settled.",
+        "No claim of priority for the already-derived cases remains unqualified in the introduction."
+      ],
+      "notes": "Confidence medium because the README does not print a formula for Holden's 'minimum-semidefinite-rank forms', but the equivalence via mr_nu=n-nu is immediate. No existing issue covers this. Near-duplicate attribution root cause with DEEP-PRIO-03; curator may merge the opening-credit edits."
+    },
+    {
+      "temp_id": "V-DR-08",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Credit erdosproblemaday's 20 October 2026 exact certificate in the borsuk-projectors-eleven opening",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "attribution",
+      "labels": [
+        "priority",
+        "headline",
+        "provenance",
+        "catalog-summary"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/borsuk-projectors-eleven/README.md:3,32",
+        "https://erdosproblemaday.com/day/505-openai-borsuk-fails-in-dimension-nine-refereed",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-PRIO-03"
+      ],
+      "source_finding_ids": [],
+      "summary": "The 4 December 2026 record opens 'We settle the case of the upper bound, for one set, of the question that OpenAI leave open about their counterexample to Borsuk's covering assertion'. The same paragraph later states the value eleven had been certified before the note by erdosproblemaday.com day entry 505, closed 20 October 2026, and line 32 cites that exact certificate and SAT check. The day 505 page states an exact certificate that eleven sets cover X and that with OpenAI's theorem the Borsuk number is exactly 11. Thus the question OpenAI left open was already settled 45 days earlier; the record's new contribution is an explicit Lean-checked cover by different cells.",
+      "impact": "Readers relying on the opening sentence may overstate the record's priority and miss that b(X)=11 had already been exactly certified on 20 October 2026.",
+      "evidence": [
+        {
+          "ref": "problems/borsuk-projectors-eleven/README.md:3",
+          "observed": "Opening says 'We settle the case of the upper bound, for one set, of the question that OpenAI leave open...'; later in the same paragraph says 'The value eleven ... had been reported numerically in two public repositories and certified before this note by a computer-assisted exact computation (erdosproblemaday.com, day entry 505, closed 20 October 2026)'."
+        },
+        {
+          "ref": "problems/borsuk-projectors-eleven/README.md:32",
+          "observed": "Cites the earlier exact certificate of erdosproblemaday.com and its SAT check of the finite obstruction (verification bundle commit fc14c82)."
+        },
+        {
+          "ref": "https://erdosproblemaday.com/day/505-openai-borsuk-fails-in-dimension-nine-refereed",
+          "observed": "Page title includes 'an exact certificate here that eleven pieces suffice, so with OpenAI's theorem that set's Borsuk number is 11'; marked 'CLOSED OCT 20, 2026'; body says 'Ours: an exact certificate that eleven sets do cover X, which with OpenAI's theorem makes its Borsuk number exactly 11 (reported numerically, without a certificate, on 10 October)'."
+        },
+        {
+          "ref": "README.md:316",
+          "observed": "Root summary already says this is an upper bound for one set, not a resolution of Borsuk's problem, and the value eleven had been certified earlier by exact computer-assisted computation."
+        }
+      ],
+      "reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/borsuk-projectors-eleven/README.md\" | nl -ba | sed -n '3p;32p'; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '316p'; curl -sL https://erdosproblemaday.com/day/505-openai-borsuk-fails-in-dimension-nine-refereed | grep -oE 'CLOSED OCT 20, 2026|Ours: an exact certificate[^<]*' | head -5",
+      "expected": "The opening should present the record as an explicit Lean-checked eleven-set cover/recertification of the value b(X)=11 already certified by erdosproblemaday.com on 20 October 2026, not as settling an open question; keep the upper-bound-only caveat and the open smallest-dimension question.",
+      "actual": "The first sentence says 'We settle the case ... of the question that OpenAI leave open' and only later in the same paragraph discloses the prior 20 October certificate; the root summary is more careful.",
+      "proposed_fix": "Rewrite problems/borsuk-projectors-eleven/README.md:3 to say the record gives an explicit Lean-checked cover of X by eleven sets of smaller diameter; with OpenAI's b(X)>=11 this recertifies b(X)=11, already certified by erdosproblemaday.com on 20 October 2026, and the smallest failing dimension remains open. Cite day 505 in the first sentence. No Lean changes are needed.",
+      "acceptance_criteria": [
+        "problems/borsuk-projectors-eleven/README.md:3 does not claim to settle a question OpenAI left open without stating the prior 20 October 2026 exact certification.",
+        "The opening distinguishes the new contribution (explicit Lean-checked cells) from the prior certificate.",
+        "The upper-bound-only and smallest-dimension caveats remain."
+      ],
+      "notes": "Live erdosproblemaday.com page checked 2026-12-25; quote its title/body/date because the page can change. The record is candid later in the paragraph and the root summary is accurate; this is a headline/priority framing correction, not a missing citation or a challenge to the Lean proof. Near-duplicate root cause with DEEP-OUT-05; curator may merge."
+    },
+    {
+      "temp_id": "V-DR-09",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Update thrackle-pattern-laws-even-eight state of the question with Filkovic's 5n/4 and 6n/5 bounds",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "citations",
+      "labels": [
+        "priority",
+        "citations",
+        "literature-status",
+        "conjecture"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/thrackle-pattern-laws-even-eight/README.md:5-17,121-130",
+        "https://arxiv.org/abs/2612.01414v1",
+        "https://arxiv.org/abs/2612.39642",
+        "commit 00d8007 (record first added 2026-12-23)",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-PRIO-04"
+      ],
+      "source_finding_ids": [],
+      "summary": "The record cites Filkovic arXiv:2612.01414v1 but its state-of-question reports only the refereed Xu 1.393 bound and an unreferenced Houlberg 29/24 Zenodo claim, omitting Filkovic's Theorem 1.2 m <= floor(5(n-1)/4) for n >= 5 from the very paper cited. It also omits Filkovic's follow-up arXiv:2612.39642 (submitted 2026-12-23T18:07:27Z): Theorem 1.1(b) excludes C_p join C_q for even p,q >= 6 with p+q <= 22 (the eight figure-eights on 17, 19 and 21 vertices) and Theorem 1.2 gives m <= floor(6(n-1)/5) for n >= 6. The record's own new laws are not questioned, but the state-of-question and priority framing are stale.",
+      "impact": "Readers may think the even figure-eights from 17 vertices are wholly unaddressed and miss the better unreferenced 5n/4 and 6n/5 bounds; the record's 'core of the question from 17 vertices on' framing overstates what remains open for the first 17-21 vertex cases.",
+      "evidence": [
+        {
+          "ref": "problems/thrackle-pattern-laws-even-eight/README.md:5-17",
+          "observed": "Cites arXiv:2612.01414v1 and calls even figure-eights 'the core of the question from 17 vertices on'; state-of-question lists only Xu's refereed 1.393 bound and Houlberg's 29/24 claim, with no 5n/4 or 6n/5 mention."
+        },
+        {
+          "ref": "https://arxiv.org/abs/2612.01414v1",
+          "observed": "Title: 'Conway's thrackle conjecture: an upper bound of 5n/4'; Theorem 1.2 gives m <= floor(5(n-1)/4) for n >= 5 and m <= floor(5(n-2)/4) for bipartite n >= 10 (computer-assisted), with Conway verified through 16 vertices."
+        },
+        {
+          "ref": "https://arxiv.org/abs/2612.39642 and PDF",
+          "observed": "Submitted 2026-12-23T18:07:27Z; Theorem 1.1(b): for even p,q >= 6 with p+q <= 22, no thrackleable graph contains C_p join C_q (eight figure-eights on 17,19,21 vertices); Theorem 1.2: m <= floor(6(n-1)/5) for n >= 6, bipartite n >= 12; abstract notes improvement on 29/24."
+        },
+        {
+          "ref": "git history",
+          "observed": "Record first appears in commit 00d8007 authored 2026-12-23T12:28:43-08:00 (20:28:43Z), about 2h21m after the 18:07:27Z arXiv posting; the follow-up is same-day/parallel, while the 5n/4 omission from the already-cited paper is independent of timing."
+        }
+      ],
+      "reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/thrackle-pattern-laws-even-eight/README.md\" | nl -ba | sed -n '5,17p;121,130p'; curl -sL https://arxiv.org/abs/2612.01414 | grep -oE 'upper bound of[^<]*|Submitted on[^<]*'; curl -sL https://arxiv.org/pdf/2612.01414 | pdftotext - - | grep -A3 -E 'Theorem 1.2'; curl -sL https://arxiv.org/abs/2612.39642 | grep -oE 'Submitted on[^<]*|excluding eight figure-eights[^<]*'; curl -sL https://arxiv.org/pdf/2612.39642 | pdftotext - - | grep -A4 -E 'Theorem 1.1|Theorem 1.2'; curl -sL 'https://export.arxiv.org/api/query?id_list=2612.01414,2612.39642' | grep -E '<title>|<published>'",
+      "expected": "The state-of-question should cite Filkovic's Theorem 1.2 (5n/4) from the already-cited paper, the follow-up 6n/5 bound and eight figure-eight exclusions of arXiv:2612.39642 (noting it is same-day/computer-assisted), and distinguish what remains open for general even figure-eights from what is already settled for p+q <= 22.",
+      "actual": "The record reports only the refereed 1.393 bound and the unreferenced 29/24 claim, omitting 5n/4 in the cited paper and the 6n/5 follow-up; it frames even figure-eights from 17 vertices as the core open question without noting the 17-21 vertex exclusions.",
+      "proposed_fix": "Update the State of the question in problems/thrackle-pattern-laws-even-eight/README.md:14-17 to cite arXiv:2612.01414v1 Theorem 1.2 (5n/4), arXiv:2612.39642 Theorem 1.1(b) and 1.2 (6n/5; eight figure-eights on 17,19,21 vertices excluded), and add the follow-up to the reference list. Adjust the opening/priority paragraph to note the general even figure-eight question remains open while those first cases are now settled by computer-assisted work.",
+      "acceptance_criteria": [
+        "The record README cites both the 5n/4 theorem of its already-cited source and arXiv:2612.39642 (6n/5; eight figure-eight exclusions).",
+        "The state-of-question no longer presents 17-vertex even figure-eights as unaddressed without noting the p+q <= 22 exclusions.",
+        "The record's own new theorems remain scoped as distinct new laws."
+      ],
+      "notes": "arXiv metadata/PDFs checked 2026-12-25; cite v1. The 5n/4 omission is objective; the 6n/5 preprint appeared about 2h21m before the record commit, so present it as same-day parallel/status update rather than proof of missed prior work. Existing ISSUE-026 (same record unproved Theorem 1 Statement row) is distinct."
+    },
+    {
+      "temp_id": "V-DR-10",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Cite Zixuan He's 10 December 2026 ternary-cubic proof in harmonic-cubic-chebyshev-ratio",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "attribution",
+      "labels": [
+        "priority",
+        "citations",
+        "provenance",
+        "parallel-work"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/harmonic-cubic-chebyshev-ratio/README.md:3,33",
+        "problems/harmonic-cubic-chebyshev-ratio/lean/README.md:50-61",
+        "https://synapsesocial.com/papers/6b1ce58ba1d630fa6412be4c",
+        "https://doi.org/10.5281/zenodo.25039178",
+        "commit 13e636e (ratio record first added 2026-12-11)",
+        "commit 99d5fe0 (companion four-dimensional record first added 2026-12-04)",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-PRIO-05"
+      ],
+      "source_finding_ids": [],
+      "summary": "The 11 December 2026 ratio record says 'We settle the case of three variables of Conjecture 6.8 of V. Tkachev' and its lean notes say the search found no proof of the equality. Zixuan He's Synapse page 'The global Chebyshev optimum for harmonic ternary cubics' is dated 10 December 2026 and states the identical 35/9 result, the same orthogonal-image-of-xyz minimizers, and that it settles the dimension-three clause; DOI 10.5281/zenodo.25039178 has DataCite creation metadata 2026-12-10T08:07:07Z (the Zenodo record was later removed 2026-12-18). The ratio record cites Tkachev and mentions its own 4 December companion harmonic-cubic-chebyshev-four (which already proves n=3 and n=4), but does not cite He.",
+      "impact": "Readers may think the 11 December standalone note conducted a current literature search and first proved the case, missing He's 10 December 2026 parallel posting; the collection itself retains earlier priority via the 4 December companion.",
+      "evidence": [
+        {
+          "ref": "problems/harmonic-cubic-chebyshev-ratio/README.md:3,33",
+          "observed": "Line 3: 'We settle the case of three variables of Conjecture 6.8 of V. Tkachev: on R^3 the least ratio ... is 35/9, and the forms attaining it are exactly c x1x2x3 composed with an orthogonal map, c != 0.' Line 33: 'No proof of the equality was found in the recorded search.'"
+        },
+        {
+          "ref": "problems/harmonic-cubic-chebyshev-ratio/lean/README.md:50-61",
+          "observed": "Cited-from-the-literature list names the companion four-dimensional note [SO], Tkachev and Chen-Qi-Virga; line 60 says 'our search found no proof of the equality'; no He citation."
+        },
+        {
+          "ref": "https://synapsesocial.com/papers/6b1ce58ba1d630fa6412be4c",
+          "observed": "Page dated December 10, 2026 Open Access, author Zixuan He, DOI https://doi.org/10.5281/zenodo.25039178; abstract states the least squared supremum-to-L^2 ratio is 35/9, every minimizer is a nonzero scalar multiple of an orthogonal image of xyz, and 'This settles the dimension-three clause of Tkachev's Conjecture 6.8'."
+        },
+        {
+          "ref": "https://api.datacite.org/dois/10.5281/zenodo.25039178 and https://zenodo.org/api/records/25039178",
+          "observed": "DataCite concept DOI metadata created 2026-12-10T08:07:07Z, title 'The global Chebyshev optimum for harmonic ternary cubics'; Zenodo API returns a deleted-record tombstone with removal_date 2026-12-18T10:37:14Z and citation DOI 10.5281/zenodo.25039179."
+        },
+        {
+          "ref": "problems/harmonic-cubic-chebyshev-four/README.md:3 and git history",
+          "observed": "Companion README proves n=3 and n=4 and was first added in 99d5fe0 authored 2026-12-04; ratio README first appears in 13e636e authored 2026-12-11."
+        }
+      ],
+      "reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/harmonic-cubic-chebyshev-ratio/README.md\" | nl -ba | sed -n '3p;33p'; curl -sL \"$RAW/problems/harmonic-cubic-chebyshev-ratio/lean/README.md\" | nl -ba | sed -n '50,61p'; curl -sL \"$RAW/problems/harmonic-cubic-chebyshev-four/README.md\" | nl -ba | sed -n '3p'; curl -sL https://api.datacite.org/dois/10.5281/zenodo.25039178 | jq -r '.data.attributes.created, .data.attributes.titles[0].title'; curl -sL https://zenodo.org/api/records/25039178 | head -c 400; git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git log --format='%h %ad %s' --date=short -- problems/harmonic-cubic-chebyshev-ratio/README.md problems/harmonic-cubic-chebyshev-four/README.md",
+      "expected": "The ratio record should cite Zixuan He's 10 December 2026 public posting (Synapse page; DOI 10.5281/zenodo.25039178) as parallel work on the n=3 clause, replace the unconditional 'no proof found' sentence with a dated literature statement, and state that the collection's 4 December companion already proved n=3 (and n=4).",
+      "actual": "The 11 December record cites Tkachev and mentions its companion but omits He's 10 December posting and says the search found no proof of the equality.",
+      "proposed_fix": "Add He's Synapse page and DOI to problems/harmonic-cubic-chebyshev-ratio/README.md and lean/README.md as an independent public parallel posting; date/qualify the 'no proof found' sentence and note that the 4 December harmonic-cubic-chebyshev-four record already proved n=3. Add the parallel citation to the reference list/citation data if generated.",
+      "acceptance_criteria": [
+        "problems/harmonic-cubic-chebyshev-ratio/README.md and lean/README.md cite Zixuan He's 10 December 2026 work as parallel work on the n=3 clause.",
+        "The 'no proof found' sentence is replaced by a dated literature statement and notes the collection's 4 December companion already proved n=3.",
+        "The record's priority wording does not imply the 11 December standalone note was the first proof."
+      ],
+      "notes": "Synapse page, DataCite and Zenodo tombstone checked 2026-12-25. He's posting is not peer reviewed and the Zenodo record was removed 2026-12-18; the issue asks for a dated public parallel citation, not treatment as refereed literature. The collection's companion record was first added 2026-12-04, so no collection priority loss is alleged. No existing issue covers this."
+    },
+    {
+      "temp_id": "V-DR-11",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Update hadwiger-matching-reduction-plane-seven introduction to the post-23-September-2026 status",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "attribution",
+      "labels": [
+        "priority",
+        "literature-status",
+        "citations",
+        "openai-preprints"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/hadwiger-matching-reduction-plane-seven/README.md:3-17,40-51,149-159",
+        "https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026",
+        "https://github.com/openai/math/tree/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026",
+        "https://arxiv.org/abs/1804.02385",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-PRIO-06"
+      ],
+      "source_finding_ids": [],
+      "summary": "The record introduction still says 'the question here is the range t >= 7', quotes '5 <= chi(R^2) <= 7 (de Grey, arXiv:1804.02385)' and describes the package as proving 'new theorems on the authors' question, on the way to its answer'. Yet the two 23 September 2026 OpenAI preprints it credits already disprove Hadwiger's conjecture (Hadwiger preprint Theorem 1.1 and Proposition 3.5) and prove chi(R^2) >= 6 (plane preprint Theorem 1.1: 6 <= chi(R^2) <= 7, alternatives six and seven unresolved). The record's Lemma 1 independently reproves the same minor bound as OpenAI Proposition 3.5, Theorem 7(c) explicitly reproves OpenAI's main theorem, and de Grey proved only the lower bound 5, not the upper bound 7 (Isbell is credited later).",
+      "impact": "Readers may believe the t >= 7 range and 5 <= chi(R^2) <= 7 bounds remain the open state of the art and may overcredit the record's Theorem 3/7(c) as newly answering an open question; the de Grey attribution for the upper bound is inaccurate.",
+      "evidence": [
+        {
+          "ref": "problems/hadwiger-matching-reduction-plane-seven/README.md:3-17",
+          "observed": "Line 5: 'the question here is the range t >= 7'; line 7: 'The refereed bounds are 5 <= chi(R^2) <= 7 (de Grey, arXiv:1804.02385)'; line 8: 'This package proves new theorems on the authors' question, on the way to its answer'; lines 11-15 credit OpenAI preprints; line 15 credits Isbell for upper bound 7."
+        },
+        {
+          "ref": "problems/hadwiger-matching-reduction-plane-seven/README.md:40-51,149-159",
+          "observed": "Theorem 3 gives a conditional Hadwiger failure; Theorem 7(c) says it gives the main theorem and corollary of the OpenAI preprint and not Hadwiger for some t >= 7; lines 149-152 say the refutation is chained on paper; lines 154-156 credit OpenAI for the definitions and statements reproved."
+        },
+        {
+          "ref": "https://raw.githubusercontent.com/openai/math/main/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf",
+          "observed": "Abstract: 'We disprove Hadwiger's conjecture'; Theorem 1.1: arbitrarily large graphs with alpha <= 2 and cm < m/100; Proposition 3.5: h(G) <= (m + 4 cm(G) + 2)/3."
+        },
+        {
+          "ref": "https://raw.githubusercontent.com/openai/math/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf",
+          "observed": "Theorem 1.1: 'The Euclidean plane has no proper five-coloring, even when arbitrary color classes are allowed. Consequently, 6 <= chi(R^2) <= 7. The remaining alternatives six and seven are unresolved.'"
+        },
+        {
+          "ref": "https://arxiv.org/abs/1804.02385",
+          "observed": "de Grey's abstract presents a finite unit-distance graph not 4-colourable, improving the lower bound; it does not prove the upper bound 7."
+        }
+      ],
+      "reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/problems/hadwiger-matching-reduction-plane-seven/README.md\" | nl -ba | sed -n '3,17p;40,51p;149,159p'; curl -sL 'https://raw.githubusercontent.com/openai/math/main/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf' | pdftotext - - | grep -E 'disprove|Theorem 1.1|Proposition 3.5|h\\(G\\)'; curl -sL 'https://raw.githubusercontent.com/openai/math/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf' | pdftotext - - | grep -E 'no proper five-coloring|unresolved|chi'; curl -sL https://arxiv.org/abs/1804.02385 | grep -oE 'improving the lower bound|1581 vertices' | head",
+      "expected": "The introduction should state the post-23-September-2026 status: Hadwiger's conjecture is already disproved by OpenAI's unrefereed Hadwiger preprint and Theorems 3/7(c) are independent Lean reproofs/consequences; 6 <= chi(R^2) <= 7 with lower bound from OpenAI's unrefereed plane preprint and upper bound from Isbell, leaving six versus seven unresolved; de Grey is cited only for the lower bound 5.",
+      "actual": "The introduction presents t >= 7 as the open range and 5 <= chi(R^2) <= 7 as the bounds without the OpenAI plane lower bound, frames Theorems 3/7(c) as new theorems on the way to an answer, and attributes the upper bound 7 to de Grey at line 7 (Isbell credited later).",
+      "proposed_fix": "Rewrite README.md:3-17 to label the OpenAI preprints unrefereed and state the current status (Hadwiger disproved; 6 <= chi(R^2) <= 7 with Isbell upper bound; six vs seven open), label Theorems 3 and 7(c) as independent reproofs/consequences of OpenAI Theorem 1.1 and Proposition 3.5, and fix the de Grey citation to the lower bound only. Keep the accurate Chen-Deng and Proposition 4 attributions.",
+      "acceptance_criteria": [
+        "The record introduction no longer presents Hadwiger t >= 7 as open or 5 <= chi <= 7 as the current bounds without the OpenAI 6 <= chi <= 7 status (labelled unrefereed).",
+        "The record states Hadwiger's conjecture is already disproved by OpenAI (23 Sep 2026) and labels Theorems 3 and 7(c) as reproofs/consequences.",
+        "The upper bound 7 is attributed to Isbell and de Grey only to the lower bound 5."
+      ],
+      "notes": "OpenAI preprints on github.com/openai/math main branch and de Grey abstract checked 2026-12-25; the OpenAI preprints are unrefereed, so label that explicitly. The record credits OpenAI at lines 11-15 and 154-156 and says 'results claimed earlier', so this is a status/novelty framing defect, not an undisclosed precedent. Distinct from DEEP-OUT-02 and DEEP-SCI3-002."
+    },
+    {
+      "temp_id": "V-DR-12",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Qualify the binary-rota README claim that Lean proves the binary matroid rank-at-most-four case",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "statement-fidelity",
+        "documentation",
+        "lean",
+        "verification-claim"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/binary-rota-basis-ranks-four-five/README.md:1,3,20,32,52,59,67",
+        "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeMain.lean:17-19",
+        "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeBackward.lean:30-32,89",
+        "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LowRank.lean:26",
+        "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/RankThree.lean:188",
+        "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/EsLaw.lean:83",
+        "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/Bridge.lean:24,30",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-SCI3-001"
+      ],
+      "source_finding_ids": [],
+      "summary": "The README title and abstract say the package proves in Lean the case of binary matroids of rank at most four, and line 52 says the Lean project checks every numbered statement. Lean proves VectorStatementAt for dimensions three and four (and <=2) and the global bridge main_bridge : Statement <-> VectorStatement for all binary matroids/all dimensions; statement_of_vectorStatement requires a full VectorStatement and uses h (n+1). There is no Lean theorem deriving a rank-restricted binary matroid theorem from the rank-at-most-four vector theorems alone, and line 67 itself says the rank-by-rank reading of Theorem 1 giving the binary case of ranks at most four is 'Argued outside Lean'.",
+      "impact": "Readers and verifiers may believe the binary-matroid rank-at-most-four case is kernel-checked when only the vector form and global bridge are formalized; following the proof link does not produce a rank-restricted matroid theorem.",
+      "evidence": [
+        {
+          "ref": "problems/binary-rota-basis-ranks-four-five/README.md:1,3,52,67",
+          "observed": "Title/abstract: 'We prove in Lean the case of binary matroids of rank at most four'; line 52: 'The Lean project in lean/ checks every numbered statement of the note'; line 67: 'Argued outside Lean: ... the rank-by-rank reading of Theorem 1 ... so that Theorem 4 gives the binary case of ranks at most four'."
+        },
+        {
+          "ref": "problems/binary-rota-basis-ranks-four-five/README.md:20,32,59",
+          "observed": "Line 20 credits Chan/Cheung/Kirchweger et al. for ranks three and four; line 32 Theorem 4 states R2'(2), R2'(3), vector form in every dimension n<=4, and reduction to n>=5; line 59 verification row lists only vector-level Declaration plus vectorStatement_iff_five_le."
+        },
+        {
+          "ref": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeMain.lean:18-19 and Bridge.lean:24-26,30-31",
+          "observed": "main_bridge : BridgeStatement = Statement <-> VectorStatement; VectorStatement quantifies over every n, Statement over every binary matroid rank."
+        },
+        {
+          "ref": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeBackward.lean:32,89",
+          "observed": "statement_of_vectorStatement (h : VectorStatement) : Statement, and line 89 applies h (n+1); no rank-restricted matroid theorem."
+        },
+        {
+          "ref": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/LowRank.lean:26, RankThree.lean:188, EsLaw.lean:83",
+          "observed": "vectorStatementAt_of_le_two, vectorStatementAt_three, vectorStatementAt_four are the rank-at-most-four formal results; grep finds no statement_of_vectorStatementAt."
+        }
+      ],
+      "reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2; grep -n 'We prove in Lean\\|Lean project\\|Lean checks every numbered\\|Argued outside Lean' problems/binary-rota-basis-ranks-four-five/README.md; grep -n 'theorem main_bridge' problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeMain.lean; grep -n 'theorem statement_of_vectorStatement\\|h (n + 1)' problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/BridgeBackward.lean; grep -R -nE 'theorem vectorStatementAt_three|theorem vectorStatementAt_four|statement_of_vectorStatementAt' problems/binary-rota-basis-ranks-four-five/lean/RotaBinary",
+      "expected": "Either add a Lean theorem deriving the rank-restricted binary-matroid statement from the rank-at-most-four vector theorems, or state in the title/abstract/table that Lean checks the vector form in dimensions at most four and the global bridge, with the rank-by-rank binary-matroid corollary argued outside Lean as line 67 already says.",
+      "actual": "The title/abstract unconditionally claim the binary-matroid rank-at-most-four case is proved in Lean; Lean proves only vectorStatementAt_three/four and the global main_bridge, and line 67 says the rank-restricted matroid deduction is argued outside Lean.",
+      "proposed_fix": "Reword README title/abstract and lines 20/32/52/59 to say Lean checks the vector form in dimensions at most four and the global equivalence, while the rank-by-rank binary-matroid corollary is derived on paper; or add and link a Lean declaration such as statement_of_vectorStatementAt that applies the vector theorem only in the matroid's rank. Keep the mathematical theorem and Lean code unchanged unless adding the declaration.",
+      "acceptance_criteria": [
+        "The README abstract/title no longer unconditionally states the binary-matroid rank-at-most-four case itself is proved in Lean, or a Lean rank-restricted theorem is added and linked.",
+        "The line 67 'Argued outside Lean' disclosure is consistent with the abstract and verification table.",
+        "No claim of a kernel-checked rank-restricted matroid theorem remains unless that declaration exists."
+      ],
+      "notes": "Existing ISSUE-025 concerns the separate rank-five occupancy conditionality in the same record; ISSUE-041 concerns under-linked headline declarations. The underlying mathematical corollary is valid and the global bridge is formal. No duplicate issue."
+    },
+    {
+      "temp_id": "V-DR-13",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Add the missing non-degeneracy hypotheses to hadwiger-matching-reduction-plane-seven Theorems 9 and 10",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "statement-fidelity",
+        "documentation",
+        "mathematics"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/hadwiger-matching-reduction-plane-seven/README.md:27,54-63",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapWeight.lean:74-77,89-94",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapThresholdUnion.lean:72-77",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapGraph.lean:320-327",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CliqueMatching.lean:198-201",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapCount.lean:82-85",
+        "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapWeightThree.lean:27-32,118-128",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-SCI3-002"
+      ],
+      "source_finding_ids": [],
+      "summary": "README Theorems 9 and 10 state 2^n <= 4 cm(Gamma_S) and 2^n <= 8 cm(Gamma_S) laws without the small-dimension/threshold hypotheses the Lean theorems require. For example, README:58-59 says nonempty sets of odd-weight vectors and sets above a weight threshold with 2n <= 3t+2 satisfy 2^n <= 4 cm, with no n >= 2 or 1 <= t < n, and README:55 says |S| <= 2 cm with no outer-direction condition. Lean requires 2 <= n for odd sets, 1 <= t < n for weight thresholds, 1 <= t < n and cap for threshold subsets, nonempty {Q=1} and 4 <= |V| for quadrics, 3 <= n and cap for the 8cm card bound, 1 <= t and t+2 <= n for the 8cm weight bound, 2 <= t, t < n and 3t+1 <= 2n <= 3t+2 for the 8cm threshold-subset bound, and d != 0 with d not in S for |S| <= 2 cm. As written the README claims are false at n=1.",
+      "impact": "Readers checking small dimensions see counterexamples to the displayed README theorems and cannot tell what hypotheses Lean actually uses; the formal theorems remain true but the README does not state them faithfully.",
+      "evidence": [
+        {
+          "ref": "problems/hadwiger-matching-reduction-plane-seven/README.md:27,54-63",
+          "observed": "Theorem 9 says |S| <= 2 cm and |S| >= 2^(n-3) gives 2^n <= 8 cm without outer-direction or n>=3 hypotheses; Theorem 10 says odd-weight sets, weight-threshold sets with 2n <= 3t+2, threshold-subset caps with 3t+2=2n, etc. satisfy 2^n <= 4 cm with no non-degeneracy hypotheses."
+        },
+        {
+          "ref": "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapWeight.lean:74-77,89-94",
+          "observed": "two_pow_le_four_mul_cm_of_odd requires h2 : 2 <= n; two_pow_le_four_mul_cm_of_weight requires ht1 : 1 <= t and htn : t < n."
+        },
+        {
+          "ref": "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapThresholdUnion.lean:72-77 and CapWeightThree.lean:27-32,118-128",
+          "observed": "4cm threshold-subset requires cap, 1 <= t, t < n, 3t+2=2n; 8cm weight requires 1 <= t and t+2 <= n; 8cm threshold-subset requires cap, 2 <= t, t < n and 3t+1 <= 2n <= 3t+2."
+        },
+        {
+          "ref": "problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapGraph.lean:320-327; CliqueMatching.lean:198-201; CapCount.lean:82-85",
+          "observed": "Quadric theorem requires nonempty {Q=1} and 4 <= |V|; 8cm card theorem requires 3 <= n and cap; cap bound |S| <= 2 cm requires cap and d != 0, d not in S."
+        },
+        {
+          "ref": "counterexample in F_2^1",
+          "observed": "V={0,1}, S={1}: S is a nonempty odd-weight sum-free cap and all vectors of weight > t=0 with 2*1 <= 3*0+2; capGraph S is edgeless because Adj x y iff x != y and x+y not in S and 0+1=1 in S; cm=0, so 2^1 <= 4*0 and 2^1 <= 8*0 are false."
+        }
+      ],
+      "reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2; nl -ba problems/hadwiger-matching-reduction-plane-seven/README.md | sed -n '27p;54,63p'; nl -ba problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapWeight.lean | sed -n '74,94p'; nl -ba problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapWeightThree.lean | sed -n '27,32p;118,128p'; nl -ba problems/hadwiger-matching-reduction-plane-seven/lean/HadwigerAndPlane/HadwigerAndPlane/CapCount.lean | sed -n '82,85p'; python3 -c \"V=[0,1];S={1};edges=[(x,y) for x in V for y in V if x<y and ((x^y) not in S)];print('edges=',edges,'cm=',0 if not edges else None,'2^1<=4*0:',2<=0,'2*1<=3*0+2:',2<=2)\"",
+      "expected": "The README Theorem 9/10 statements should carry the same non-degeneracy hypotheses as the Lean declarations (n>=2 for odd/quadric 4cm bounds, nonempty {Q=1}, 1<=t<n for weight/threshold bounds, 2<=t<n and 3t+1<=2n<=3t+2 for 8cm threshold-subset, 3<=n and cap for 8cm card, outer d!=0,d notin S for |S|<=2cm), or otherwise restrict their ambient dimension/parameters.",
+      "actual": "The README omits those hypotheses; at n=1, S={1}, capGraph S is edgeless with cm=0, so the literal odd-weight, weight-threshold, threshold-subset and 8cm card claims are false (2 is not <= 4*0 or 8*0).",
+      "proposed_fix": "Edit README.md:27 and :54-63 to state the non-degeneracy hypotheses alongside each class, matching CapWeight.lean, CapThresholdUnion.lean, CapGraph.lean, CliqueMatching.lean, CapCount.lean and CapWeightThree.lean. Optionally add a parenthetical that Lean's theorems use these hypotheses. No Lean changes are needed.",
+      "acceptance_criteria": [
+        "Theorem 9/10 statements include the same non-degeneracy/range hypotheses as the corresponding Lean declarations or explicitly restrict their ambient dimension/parameters.",
+        "The n=1, S={1} example no longer satisfies the stated README hypotheses.",
+        "README verification table remains consistent with the cited Lean declarations."
+      ],
+      "notes": "This is a missing-hypotheses/statement-fidelity defect; Lean's statements are true with the hypotheses. The n=1,S={1} counterexample uses the edgeless two-vertex capGraph and cm=0. Existing ISSUE-027/ISSUE-028 concern other projects; no duplicate issue."
+    },
+    {
+      "temp_id": "V-DR-14",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Restore Theorem 2's scaled-projection condition in the chebyshev-center-regularization summary",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "labels": [
+        "documentation",
+        "statement-fidelity",
+        "verification"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "README.md:153",
+        "https://sotaresearch.org/assets/results.js (chebyshev-center-regularization summary)",
+        "problems/chebyshev-center-regularization/README.md:13-17",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-SUM-01"
+      ],
+      "source_finding_ids": [],
+      "summary": "The root/site summary states Theorem 1 correctly but renders Theorem 2 as 'the same holds for a fixed observation map and all orthogonal projections'. README Theorem 2 instead says that for a fixed linear observation map Lambda, regularization recovers the center for every orthogonal projection P with ker P intersect ker Lambda = {0} if and only if Lambda is a scaled projection. The summary drops the scaled-projection requirement on Lambda; read with the preceding sentence, the only displayed condition is on P and is automatic for orthogonal projections, so the second clause either asserts recovery for an arbitrary fixed observation map or states no condition at all.",
+      "impact": "Readers relying on the catalogue summary may think regularization recovers the center for an arbitrary fixed observation map and all orthogonal projections; Theorem 2 actually requires Lambda to be a scaled projection.",
+      "evidence": [
+        {
+          "ref": "README.md:153",
+          "observed": "'Regularization recovers the Chebyshev center of every nonempty feasible set, for all observation maps with orthonormal rows and no common kernel with the model map P, exactly when P*P is a multiple of an orthogonal projection; the same holds for a fixed observation map and all orthogonal projections.'"
+        },
+        {
+          "ref": "problems/chebyshev-center-regularization/README.md:13-17",
+          "observed": "Line 13 defines scaled projection; Theorem 1 (line 15) gives the P criterion; Theorem 2 (line 17) says for fixed linear Lambda, recovery for every orthogonal projection P with ker P intersect ker Lambda = {0} holds if and only if Lambda is a scaled projection."
+        },
+        {
+          "ref": "https://sotaresearch.org/assets/results.js",
+          "observed": "The live public summary contains the identical clause 'the same holds for a fixed observation map and all orthogonal projections'."
+        }
+      ],
+      "reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '153p'; curl -sL \"$RAW/problems/chebyshev-center-regularization/README.md\" | nl -ba | sed -n '13,17p'; curl -sL https://sotaresearch.org/assets/results.js | grep -o 'the same holds for a fixed observation map and all orthogonal projections' | head -1",
+      "expected": "The second clause of the summary should state Theorem 2's condition: for a fixed linear observation map Lambda and all orthogonal projections P with ker P intersect ker Lambda = {0}, recovery holds exactly when Lambda is a scaled projection.",
+      "actual": "The summary says only 'the same holds for a fixed observation map and all orthogonal projections', omitting the necessary and sufficient condition that Lambda itself be a scaled projection.",
+      "proposed_fix": "Rewrite the second clause of README.md:153 and the generated site summary to: 'For a fixed linear observation map Lambda, regularization recovers the center for every orthogonal projection P with ker P intersect ker Lambda = {0} exactly when Lambda is a scaled projection.' Ask maintainers to regenerate the public site summary/PDF. No Lean changes are needed.",
+      "acceptance_criteria": [
+        "Root README and public site summary for chebyshev-center-regularization state Theorem 2's scaled-projection condition on Lambda.",
+        "No summary clause implies recovery for an arbitrary fixed observation map with all orthogonal projections.",
+        "The corrected summary is synchronized across README.md and the public site."
+      ],
+      "notes": "Live site checked 2026-12-25. README Theorem 2 and Lean are correct; only the compressed root/site summary drops the condition. Site data are generated outside the public target tree (ISSUE-029). No existing issue covers this summary."
+    },
+    {
+      "temp_id": "V-DR-15",
+      "group": "existing_issue_expansion",
+      "expands_issue_ids": [
+        "ISSUE-028",
+        "ISSUE-041"
+      ],
+      "title": "Expand ISSUE-028: include the attainment clause and the diag(a,1,1,1,1) clause in the main Statement/proof links for two more records",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "labels": [
+        "statement-fidelity",
+        "lean",
+        "documentation"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "problems/varopoulos-quadratic-constant/README.md:15,33",
+        "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Statement.lean:78-81",
+        "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Main.lean:13",
+        "problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Sanity.lean:93",
+        "problems/varopoulos-quadratic-constant/lean/README.md:42",
+        "problems/copositive-hierarchy-strictness/README.md:19,44,46",
+        "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Statement.lean:47-49",
+        "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Orbit.lean:265",
+        "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Extras.lean:33",
+        "problems/copositive-hierarchy-strictness/lean/README.md:36",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-SCI1-001"
+      ],
+      "source_finding_ids": [],
+      "summary": "Two further records repeat the ISSUE-028/ISSUE-041 pattern: a README theorem displays a clause that is not the type of the linked main declaration, while a separate Lean declaration proves the exact clause and is mapped only in lean/README.md. In varopoulos-quadratic-constant, README:15 says the maximum exists and equals c_*, but Statement.lean:78-81 contains only three IsLeast clauses and Main.lean:13 main proves only those; Sanity.lean:93 isGreatest_norm proves the attainment and lean/README.md:42 maps it. In copositive-hierarchy-strictness, README:19 Theorem 1(b) states D=diag(a,1,1,1,1), but StatementOrbit (Statement.lean:47-49) quantifies over arbitrary positive diagonal d and the problem README footer at :46 links only main_orbit (Orbit.lean:265); Extras.lean:33 orbit_one_parameter proves the specific diag(a,1,1,1,1) clause and lean/README.md:36 maps it. Both clauses are genuinely proved; this is a statement-packaging and link-fidelity gap.",
+      "impact": "Readers following the advertised main theorem links do not see the exact README clause (attainment in varopoulos; the one-parameter diagonal restriction in copositive), and may conclude the clause is unproved or not formalized.",
+      "evidence": [
+        {
+          "ref": "problems/varopoulos-quadratic-constant/README.md:15,33 and lean/VaropoulosConstant/Statement.lean:78-81, Main.lean:13, Sanity.lean:93, lean/README.md:42",
+          "observed": "README Theorem ends 'The maximum ... exists and equals c_*'; Statement contains only three IsLeast clauses; main proves only those; isGreatest_norm : IsGreatest {...} cStar proves the maximum/attainment; lean/README maps the last sentence to isGreatest_norm."
+        },
+        {
+          "ref": "problems/copositive-hierarchy-strictness/README.md:19,44,46 and lean/CopositiveHierarchy/Statement.lean:47-49, Orbit.lean:265, Extras.lean:33, lean/README.md:36",
+          "observed": "README Theorem 1(b) states D=diag(a,1,1,1,1); :44 says Lean proves it; :46 footer links main_orbit; StatementOrbit quantifies over arbitrary positive diagonal d; main_orbit proves StatementOrbit; orbit_one_parameter proves exists a>0 with diag ![a,1,1,1,1] and least level s; lean/README maps Theorem 1(b) to both orbit_one_parameter and main_orbit."
+        }
+      ],
+      "reproduction": "git clone --quiet https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git; cd continuable-intelligence-mathematical-results; git checkout --quiet d4a06d49ec8641a3e308f8447216cdc5d2685bb2; nl -ba problems/varopoulos-quadratic-constant/README.md | sed -n '15p;33p'; nl -ba problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Statement.lean | sed -n '72,82p'; grep -n 'theorem main\\|theorem isGreatest_norm' problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Main.lean problems/varopoulos-quadratic-constant/lean/VaropoulosConstant/Sanity.lean; nl -ba problems/copositive-hierarchy-strictness/README.md | sed -n '16,20p;44,47p'; nl -ba problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Statement.lean | sed -n '45,50p'; grep -n 'theorem main_orbit\\|theorem orbit_one_parameter' problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Orbit.lean problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Extras.lean",
+      "expected": "Either the main Statement/theorem type includes every README theorem clause and the problem README footer links it, or the footer links the separate declaration proving the omitted clause (isGreatest_norm for varopoulos; orbit_one_parameter for copositive) alongside main.",
+      "actual": "Varopoulos Statement/main omit the attainment sentence and the footer links only main; copositive StatementOrbit is the general arbitrary-diagonal statement and the footer links only main_orbit, while orbit_one_parameter proves the displayed diag(a,1,1,1,1) clause and is referenced only in lean/README.",
+      "proposed_fix": "For varopoulos, add the attainment clause to Statement (or a full statement theorem) and link Sanity.isGreatest_norm in README.md:33 alongside main. For copositive, link Extras.orbit_one_parameter in README.md:46 for Theorem 1(b) (and optionally add the one-parameter form to StatementOrbit or a named statement). Keep lean/README mappings consistent.",
+      "acceptance_criteria": [
+        "Varopoulos README/main theorem or footer link exposes the attainment/existence clause and the declaration proving it.",
+        "Copositive README footer links orbit_one_parameter (or a main statement with the literal diag(a,1,1,1,1) restriction) for Theorem 1(b).",
+        "lean/README and README theorem mappings remain consistent."
+      ],
+      "notes": "Both clauses are proved in Lean in separate files; this is a statement-packaging/link-fidelity gap, not a proof error. Primary expansion of ISSUE-028; also overlaps ISSUE-041's under-linkage pattern. The copositive one-parameter claim is a specialization of the general StatementOrbit, not a stronger theorem."
+    },
+    {
+      "temp_id": "V-DR-16",
+      "group": "new_issue",
+      "expands_issue_ids": [],
+      "title": "Restore 'positive' in the sectorial-product-eigenvalues summary: no upper constant and no positive lower constant",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "labels": [
+        "documentation",
+        "statement-fidelity"
+      ],
+      "confidence": "high",
+      "submit_ready": true,
+      "affected": [
+        "README.md:51",
+        "https://sotaresearch.org/assets/results.js (sectorial-product-eigenvalues summary)",
+        "problems/sectorial-product-eigenvalues/README.md:3,7,16",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "source_candidate_ids": [
+        "DEEP-SUM-02"
+      ],
+      "source_finding_ids": [],
+      "summary": "The root/site summary says products of the k largest singular values, 1 <= k < n, 'admit no constant in either direction once one angle is positive.' The record's Theorem (vi) at README.md:16 states precisely: if alpha > 0 or beta > 0, then Q_k has no upper constant and no positive lower constant. The summary drops 'positive' on the lower constant, asserting a stronger and literally false claim: because Q_k(AB) and Q_k(Re A Re B) are nonnegative, c=0 (and every negative c) is always an admissible lower constant under the real-constant definition at README.md:7.",
+      "impact": "Careful readers see a trivially false lower-constant statement; the summary should match the precise theorem and the intended 'not comparable up to positive constants' meaning.",
+      "evidence": [
+        {
+          "ref": "README.md:51",
+          "observed": "'Products of the k largest singular values, 1 <= k < n, admit no constant in either direction once one angle is positive.'"
+        },
+        {
+          "ref": "problems/sectorial-product-eigenvalues/README.md:7,16",
+          "observed": "Line 7 defines upper and lower constants over real c; Theorem (vi) says if alpha > 0 or beta > 0, Q_k has no upper constant and no positive lower constant."
+        },
+        {
+          "ref": "https://sotaresearch.org/assets/results.js",
+          "observed": "The live public summary contains the identical wording 'admit no constant in either direction once one angle is positive'."
+        }
+      ],
+      "reproduction": "RAW=https://raw.githubusercontent.com/continuable-intelligence/continuable-intelligence-mathematical-results/d4a06d49ec8641a3e308f8447216cdc5d2685bb2; curl -sL \"$RAW/README.md\" | nl -ba | sed -n '51p'; curl -sL \"$RAW/problems/sectorial-product-eigenvalues/README.md\" | nl -ba | sed -n '3p;7p;16p'; curl -sL https://sotaresearch.org/assets/results.js | grep -o 'admit no constant in either direction once one angle is positive' | head -1",
+      "expected": "Root README and public site summary should state: Q_k has no upper constant and no positive lower constant once one angle is positive (equivalently no positive constant in either direction).",
+      "actual": "The summary says Q_k admits no constant in either direction, dropping 'positive' and thus claiming no lower constant at all even though c=0 is always valid.",
+      "proposed_fix": "Replace the final sentence in README.md:51 and the generated site summary with 'Products of the k largest singular values, 1 <= k < n, admit no upper constant and no positive lower constant once one angle is positive.' Optionally align the informal line 3 shorthand; ask maintainers to regenerate the public site summary/PDF. No Lean changes needed.",
+      "acceptance_criteria": [
+        "Root README and public site summary for sectorial-product-eigenvalues use 'no upper constant and no positive lower constant' (or 'no positive constant in either direction').",
+        "No summary asserts that a zero or non-positive lower constant fails to exist for Q_k.",
+        "Wording is synchronized across README.md and the public site."
+      ],
+      "notes": "Live site checked 2026-12-25. Record Theorem (vi) and Lean are precise; this is a minor summary qualifier drop. Site data are generated outside the public target tree (ISSUE-029). No existing issue covers this."
+    }
+  ],
+  "issue_groups": {
+    "new_issues": [
+      "V-DR-01",
+      "V-DR-02",
+      "V-DR-03",
+      "V-DR-04",
+      "V-DR-05",
+      "V-DR-07",
+      "V-DR-08",
+      "V-DR-09",
+      "V-DR-10",
+      "V-DR-11",
+      "V-DR-12",
+      "V-DR-13",
+      "V-DR-14",
+      "V-DR-16"
+    ],
+    "existing_issue_expansions": [
+      {
+        "temp_id": "V-DR-06",
+        "expands_issue_ids": [
+          "ISSUE-016"
+        ],
+        "submit_ready": false,
+        "note": "Held/merged with ISSUE-016 pending maintainer clarification of pre-repository dates."
+      },
+      {
+        "temp_id": "V-DR-15",
+        "expands_issue_ids": [
+          "ISSUE-028",
+          "ISSUE-041"
+        ],
+        "submit_ready": true,
+        "note": "Primary expansion of ISSUE-028; also overlaps ISSUE-041 under-linkage pattern."
+      }
+    ]
+  },
+  "dropped": [],
+  "limitations": [
+    "Validated against target commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2; the only changes since the audit pin fa9259a are .github/workflows/lean.yml and problems/exact-query-all-gaps/lean/ExactGapFamilyTwo/**, so all cited record README and Lean files are unchanged from the pin. Target HEAD may move after this review.",
+    "The public target repository at d4a06d4 contains only README.md, problems/, .github and .gitignore; data/records.json, data/catalogue.json, data/citation_verification.json, sources/site/assets/results.js and similar files in the audit workspace are audit-side mirrors, not public target repository files. They were omitted from issue affected lists and reproductions; public site claims were checked at https://sotaresearch.org/assets/results.js.",
+    "Site catalogue summaries are generated outside the public target tree (see ISSUE-029); README edits are actionable in the target repo, but regenerating the live site summaries requires maintainer access/tools.",
+    "External sources were rechecked live on 2026-12-25 (HTTP dates around 2026-12-25/26 UTC): arXiv 2612.01414v1, 2612.39642, 1804.02385, the two OpenAI preprints on github.com/openai/math main, erdosproblemaday.com day 505, the Zixuan He Synapse page and DataCite/Zenodo metadata, and the Left to Solve Erdos288 page/agent.txt. These pages are mutable; quotes and timestamps are included. The Left to Solve agent.txt currently shows only the last 60 records and truncates note text; the JohannesDav Dec 1 note body was not in the current extract.",
+    "The Zenodo record for Zixuan He's note was removed 2026-12-18; the Synapse page remains public and the DataCite concept DOI metadata reports creation 2026-12-10T08:07:07Z. The issue asks for a dated parallel public citation, not treatment as refereed literature.",
+    "OpenAI preprints are unrefereed; issue wording must label them as such. DEEP-PRIO-04's 6n/5 follow-up is same-day and was posted about 2h21m before the record commit; the independent 5n/4 omission from the already-cited December 1 paper is the objective prior-literature defect.",
+    "DEEP-OUT-04 is held/merged with ISSUE-016 (submit_ready:false) because the 24/26 November dates may be private pre-publication work; the finding is missing public provenance, not an allegation of falsity.",
+    "DEEP-OUT-05 and DEEP-PRIO-03 have the same headline-priority root cause and may be merged by the curator; they were kept as separate issue-ready entries here for traceability.",
+    "No live GitHub items, issues, PRs or repository files were created or modified; no gates, formatters or builds were run. No candidate was refuted or dropped."
+  ]
+}

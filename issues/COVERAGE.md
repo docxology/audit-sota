@@ -134,3 +134,49 @@ Deep scientific-run candidates (schema v2): **20** · math-results 20 · RNT-LIG
 | CONFIRMED | 41 |
 | CORRECTED | 14 |
 | HOLD | 2 |
+
+## Continuation-wave issues (2026-12-26)
+
+
+| candidate(s) | issue | severity | target repo | title |
+|---|---|---|---|---|
+| DEEP-OUT-01 | ISSUE-059 | major | continuable-intelligence-mathematical-results | golomb-ruler-distribution claims a fixed-triple Conjecture 4.1 proof and calls uniformity open after Cintioli's 1 December 2026 uniform proof and Bado's prior bounds |
+| DEEP-PRIO-01 | ISSUE-060 | major | continuable-intelligence-mathematical-results | root-lines-grothendieck claims to prove the Fishburn-Reeds conjecture although Pokutta's Lemmata note proved the exact values and ratio on 22-29 November 2026 |
+| DEEP-PRIO-02 | ISSUE-061 | major | continuable-intelligence-mathematical-results | coprime-density-bound omits Majchrzak's 20-21 November 2026 complete-covering negative answer to Problem 4 and repeats its Theorem 3 conclusion |
+| DEEP-SCI3-002 | ISSUE-062 | medium | continuable-intelligence-mathematical-results | Add the missing non-degeneracy hypotheses to hadwiger-matching-reduction-plane-seven Theorems 9 and 10 |
+| DEEP-C09-002 | ISSUE-063 | medium | continuable-intelligence-mathematical-results | Attribute the December 2026 Left to Solve notes in harmonic-interval-unit-fraction and qualify its priority wording |
+| DEEP-PRIO-05 | ISSUE-064 | medium | continuable-intelligence-mathematical-results | Cite Zixuan He's 10 December 2026 ternary-cubic proof in harmonic-cubic-chebyshev-ratio |
+| DEEP-C09-001 | ISSUE-065 | medium | continuable-intelligence-mathematical-results | Clarify that prescribed-rates-range quantifies over positive integer coefficients, not arbitrary positive coefficients |
+| SCISEC-02 | ISSUE-066 | medium | continuable-intelligence-mathematical-results | Contact form reports 'Message submitted' and clears the message on opaque HTTP errors |
+| DEEP-OUT-03 | ISSUE-067 | medium | continuable-intelligence-mathematical-results | Correct foguel-hankel-car-bound summary from 'row-bounded' to an l2-contractive family |
+| DEEP-C03-01 | ISSUE-068 | medium | continuable-intelligence-mathematical-results | Correct the 'trivial case d=2 (one basis taken twice)' claim in orthonormal-bases-dimensions |
+| DEEP-OUT-05 | ISSUE-069 | medium | continuable-intelligence-mathematical-results | Credit Holden's 14 September 2026 derivation in the graph-complement-nu opening |
+| DEEP-PRIO-03 | ISSUE-070 | medium | continuable-intelligence-mathematical-results | Credit erdosproblemaday's 20 October 2026 exact certificate in the borsuk-projectors-eleven opening |
+| W2-MATH-05 | ISSUE-071 | medium | continuable-intelligence-mathematical-results | Disclose embedded and shared Lean projects and repeated headline declarations in the catalogue |
+| DEEP-SCI1-001, DEFREM-01 | ISSUE-072 | medium | continuable-intelligence-mathematical-results | Five more linked main `Statement` declarations omit explicit witnesses, attainment, or a displayed one-parameter clause from their README theorems |
+| DEEP-OUT-02 | ISSUE-073 | medium | continuable-intelligence-mathematical-results | Qualify 'every numbered statement is Lean-checked' in zaremba Corollary 2 and hadwiger Theorem 7(c) |
+| DEEP-SCI3-001 | ISSUE-074 | medium | continuable-intelligence-mathematical-results | Qualify the binary-rota README claim that Lean proves the binary matroid rank-at-most-four case |
+| DEEP-SUM-01 | ISSUE-075 | medium | continuable-intelligence-mathematical-results | Restore Theorem 2's scaled-projection condition in the chebyshev-center-regularization summary |
+| DEEP-PRIO-06 | ISSUE-076 | medium | continuable-intelligence-mathematical-results | Update hadwiger-matching-reduction-plane-seven introduction to the post-23-September-2026 status |
+| DEEP-PRIO-04 | ISSUE-077 | medium | continuable-intelligence-mathematical-results | Update thrackle-pattern-laws-even-eight state of the question with Filkovic's 5n/4 and 6n/5 bounds |
+| SCISEC-04 | ISSUE-078 | minor | continuable-intelligence-mathematical-results | Add Dependabot configuration for SHA-pinned GitHub Actions |
+| PDFREM-01 | ISSUE-079 | minor | continuable-intelligence-mathematical-results | Align the formal status and Lean link of the explicit rank-four mass witness in matrix-moments-least-rank across README, note PDF and GUIDE.pdf |
+| SCISEC-03 | ISSUE-080 | minor | continuable-intelligence-mathematical-results | Extend HSTS to www.sotaresearch.org and include subdomains |
+| SCISEC-01 | ISSUE-081 | minor | continuable-intelligence-mathematical-results | Replace the default Firebase 404 page that exposes deployment troubleshooting and loads Google Fonts |
+| W2-MATH-04 | ISSUE-082 | minor | continuable-intelligence-mathematical-results | Add explicit supersession and companion cross-links for replaced harmonic records and copied statements |
+| W2-MATH-02 | ISSUE-083 | minor | continuable-intelligence-mathematical-results | Align the Casas-Alvero catalogue summary notation with the record README (`a,b,c\ne0`) |
+| W2-MATH-03 | ISSUE-084 | minor | continuable-intelligence-mathematical-results | Fix the tree-path-covers summary calling the earlier cubic note 'subsequent' |
+| W2-MATH-08 | ISSUE-085 | minor | continuable-intelligence-mathematical-results | Harden the site reader: degrade on malformed TeX and validate external link schemes |
+| DEEP-SUM-02 | ISSUE-086 | minor | continuable-intelligence-mathematical-results | Restore 'positive' in the sectorial-product-eigenvalues summary: no upper constant and no positive lower constant |
+| W2-MATH-07 | ISSUE-087 | minor | continuable-intelligence-mathematical-results | State on the site and in citations that the research notes are not peer reviewed |
+| W2-RNT-08 | RNT-001 | medium | RNT-LIGHT | Add SECURITY.md, contribution guidance and issue templates to RNT-LIGHT |
+| W2-EXTRA-RNT-01 | RNT-002 | medium | RNT-LIGHT | Bind the 64-site response-jet claim and its evidence files in the provenance manifest |
+| W2-RNT-05 | RNT-003 | medium | RNT-LIGHT | Enable branch protection and a required Lean CI status check on main |
+| W2-RNT-01 | RNT-004 | medium | RNT-LIGHT | Make the provenance manifest's per-claim validation command build the cited RNTTest axiom and public-surface checks |
+| W2-RNT-04 | RNT-005 | medium | RNT-LIGHT | Pin GitHub Actions, the elan installer and Python lint dependencies in the RNT-LIGHT CI workflow |
+| W2-RNT-07 | RNT-006 | medium | RNT-LIGHT | Require approval or restrict PR workflows that execute untrusted Lean, Lake and Python code |
+| W2-RNT-06 | RNT-007 | medium | RNT-LIGHT | Tag the RNT-LIGHT release and add GitHub Releases and CITATION.cff for the versioned artifacts |
+| W2-RNT-02 | RNT-008 | minor | RNT-LIGHT | Point the README Lean 4 CI badge and docs checker at the canonical continuable-intelligence/RNT-LIGHT repository |
+| W2-RNT-03 | RNT-009 | minor | RNT-LIGHT | Refresh the provenance manifest's generated_at timestamp after later hash rebinding |
+
+Continuation-wave merged/held dispositions: DEEP-MAJOR-04/DEEP-TRUST-01 -> ISSUE-008; V-DR-06/DEEP-OUT-04 -> ISSUE-016 (held); W2-MATH-01 -> ISSUE-013; W2-MATH-06 -> ISSUE-030; ISSUE-056 fixed at d4a06d4 (held); ISSUE-005/ISSUE-006 held pending live run 51859224068.

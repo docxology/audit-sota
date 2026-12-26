@@ -248,6 +248,27 @@ def main() -> int:
             for p in sorted((ROOT / "red-team" / "candidates").glob("deep-sci*.json")):
                 covered.update(json.loads(p.read_text()).get("reviewed_ids", []))
             check(cat_ids <= covered, f"deep statement slices cover all 202 catalogue ids ({len(covered & cat_ids)}/202)")
+            continuation_files = [
+                "red-team/candidates/validation-postpin.json",
+                "red-team/candidates/validation-deep-major.json",
+                "red-team/candidates/validation-deep-rest.json",
+                "red-team/candidates/validation-wave2.json",
+                "red-team/candidates/new-audit-pdf-remaining.json",
+                "red-team/candidates/new-audit-defs-remaining.json",
+                "red-team/candidates/new-audit-site-ci.json",
+            ]
+            for rel in continuation_files:
+                cp = ROOT / rel
+                try:
+                    cj = json.loads(cp.read_text())
+                    check(bool(cj), f"continuation validation valid: {rel}")
+                except Exception as exc:
+                    check(False, f"continuation validation valid: {rel} ({exc})")
+            check(im.get("counts", {}).get("total", 0) >= 95, f"continuation issue count integrated ({im.get('counts', {}).get('total')})")
+            pdfrem = json.loads((ROOT / "red-team/candidates/new-audit-pdf-remaining.json").read_text())
+            defrem = json.loads((ROOT / "red-team/candidates/new-audit-defs-remaining.json").read_text())
+            check(len(pdfrem.get("reviewed_ids", [])) >= 159, "remaining PDF slice covers 159 records")
+            check(len(defrem.get("reviewed_ids", [])) >= 151, "remaining definitions slice covers 151 records")
         else:
             check(False, "issues/candidates-deep.json missing")
     else:

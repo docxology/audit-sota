@@ -8,8 +8,8 @@ skips titles already present in the target repository; respects submit_ready
 unless --include-held.
 
 Use --preflight for read-only validation of selected drafts plus GitHub auth,
-existing issue titles, and repository label availability. Missing labels with
-definitions in issues/labels.json are created only on --submit --execute.
+existing issue titles, and repository label availability. Missing labels are
+skipped unless --create-labels is passed on --submit --execute.
 """
 from __future__ import annotations
 
@@ -165,6 +165,7 @@ def main() -> int:
     ap.add_argument("--submit", action="store_true")
     ap.add_argument("--confirm-submit", action="store_true")
     ap.add_argument("--execute", action="store_true", help="actually run gh writes (with --submit)")
+    ap.add_argument("--create-labels", action="store_true", help="create missing labels from issues/labels.json on --execute")
     args = ap.parse_args()
 
     manifest = json.loads((ISSUES / "issues.json").read_text())
@@ -172,6 +173,8 @@ def main() -> int:
     only = {x.strip() for x in args.only.split(",")} if args.only else None
     selected = []
     for i in issues:
+        if (i.get("target_repo") or DEFAULT_REPO) != args.repo:
+            continue
         if only and i["id"] not in only:
             continue
         if args.severity and i.get("severity") != args.severity:
@@ -213,12 +216,15 @@ def main() -> int:
         print(f"\nPreflight (read-only): existing issues={len(existing_titles)}, existing labels={len(existing_labels)}")
         print(f"Required labels: {', '.join(required_labels) or '(none)'}")
         if missing_labels:
-            print(f"Labels to create on execute: {', '.join(missing_labels)}")
+            if args.create_labels:
+                print(f"Labels to create on execute: {', '.join(missing_labels)}")
+                if undefined:
+                    print(f"ERROR: missing label definitions: {', '.join(undefined)}", file=sys.stderr)
+                    return 2
+            else:
+                print(f"Missing labels (will be skipped; pass --create-labels to create): {', '.join(missing_labels)}")
         else:
             print("All required labels already exist.")
-        if undefined:
-            print(f"ERROR: missing label definitions: {', '.join(undefined)}", file=sys.stderr)
-            return 2
         if duplicate_titles:
             print(f"NOTE: titles already present (will be skipped): {', '.join(duplicate_titles)}")
         print(f"PREFLIGHT OK: {len(selected)} issue(s) ready; no GitHub writes made.")
@@ -241,9 +247,14 @@ def main() -> int:
     required_labels = sorted({lbl for i in selected for lbl in i.get("labels", []) if lbl})
     missing_labels = [lbl for lbl in required_labels if lbl not in existing_labels]
     if missing_labels:
-        print(f"labels missing on target: {', '.join(missing_labels)}")
-        if not ensure_labels(args.repo, missing_labels, label_defs, execute=args.execute):
-            return 2
+        if args.create_labels:
+            print(f"labels missing on target: {', '.join(missing_labels)}")
+            if not ensure_labels(args.repo, missing_labels, label_defs, execute=args.execute):
+                return 2
+            if args.execute:
+                existing_labels.update(missing_labels)
+        else:
+            print(f"labels missing on target (skipping): {', '.join(missing_labels)}")
 
     results = []
     for i in selected:
@@ -253,7 +264,7 @@ def main() -> int:
             continue
         draft = ROOT / i["draft_file"]
         body = strip_front_matter(draft.read_text())
-        labels = [label for label in i.get("labels", []) if label]
+        labels = [label for label in i.get("labels", []) if label and label in existing_labels]
         cmd = ["gh", "issue", "create", "--repo", args.repo, "--title", i["title"]]
         for lbl in labels:
             cmd += ["--label", lbl]

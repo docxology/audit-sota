@@ -90,6 +90,16 @@ Follow-up deep scientific audit (`red-team/candidates/deep-*.json`, 15 files): *
 | DEEP-SCI1-001 | minor | expands ISSUE-028 | `varopoulos` / `copositive-hierarchy` omit theorem clauses from main Statement |
 | DEEP-SUM-02 | minor | new | `sectorial-product-eigenvalues` summary drops 'positive' from Q_k lower-constant claim |
 
+## Continuation wave (2026-12-26)
+
+Seven parallel validation/audit slices re-baselined to `d4a06d4` and closed remaining
+coverage (159 remaining PDFs, 151 remaining definitions, 202/202 total), validated all 4 deep
+majors + 16 deep rest + 16 wave-2 candidates, and audited live site/security/CI: **38 new
+issue drafts** (29 math-results, 9 RNT-LIGHT; 3 major, 23 medium, 12 minor), bringing the
+pack to **95 issues** (11 major, 44 medium, 40 minor; 86 submit-ready, 9 held). No new critical
+finding; no false/vacuous Lean theorem verified. See `audits/continuation-audit.md` and
+`data/continuation_audit.json`.
+
 ## Errors found in prior findings (aggregated)
 
 | error ID | finding IDs | error | correction | impact |
