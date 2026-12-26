@@ -196,3 +196,16 @@ Continuation-wave merged/held dispositions: DEEP-MAJOR-04/DEEP-TRUST-01 -> ISSUE
 | harmonic-interval-value-two-count | ISSUE-100 | medium | continuable-intelligence-mathematical-results | harmonic-interval-value-two-count omits Gao and Yuan's Lean singleton-finiteness proof and complete classification |
 | harmonic-valence-quadratic-pencils | ISSUE-101 | minor | continuable-intelligence-mathematical-results | harmonic-valence-quadratic-pencils lower-bound frontier omits Lundberg-Rosen-Zhang upper bound |
 | borcea-one-variance-degree-four | ISSUE-102 | minor | continuable-intelligence-mathematical-results | borcea-one-variance-degree-four omits Zhang's 18 December 2026 all-degree mean-deviation proof and says the article was not located |
+
+## Wave-9 scientific audit issues (2026-12-26)
+
+| candidate(s) | issue | severity | target repo | title |
+|---|---|---|---|---|
+| threshold-entropy-product-measures | ISSUE-113 | medium | continuable-intelligence-mathematical-results | threshold-entropy-product-measures omits Uyar's 12 December 2026 answer to Shmalo's question with constant 35/4 |
+| ternary-cone-filtrations | ISSUE-114 | medium | continuable-intelligence-mathematical-results | ternary-cone-filtrations omits Takeyama's 9-11 December 2026 exact determination of Example 3.2 |
+| dual-mean-value-two-critical | ISSUE-115 | medium | continuable-intelligence-mathematical-results | dual-mean-value-two-critical omits Zhang's 19 December 2026 Hexagon claim of the full dual Smale conjecture and strict inequality |
+| zaremba-powers-of-ten | ISSUE-116 | medium | continuable-intelligence-mathematical-results | zaremba-powers-of-ten omits Tanaka's 21 December 2026 Hexagon claim of the bound-4 improvement |
+| ridge-depth-separation | ISSUE-117 | minor | continuable-intelligence-mathematical-results | ridge-depth-separation omits Zhu–Ren's 24 December 2026 optimal support-radius results |
+| cyclic-sign-ppt-squared-four | ISSUE-118 | minor | continuable-intelligence-mathematical-results | cyclic-sign-ppt-squared-four omits December 2026 DOC conjecture disproof preprints |
+| equiangular-seventh-triangle-free | ISSUE-119 | minor | continuable-intelligence-mathematical-results | equiangular-seventh-triangle-free omits a December 2026 preprint claiming refutation of Balla's odd-reciprocal conjecture for infinitely many k |
+| exact-query-unbalance-four/six/seven/eight | ISSUE-120 | minor | continuable-intelligence-mathematical-results | exact-query-unbalance-four, -six, -seven, and -eight omit the Zenodo DOI for the anonymous certificate note |
