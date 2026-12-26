@@ -209,3 +209,19 @@ Continuation-wave merged/held dispositions: DEEP-MAJOR-04/DEEP-TRUST-01 -> ISSUE
 | cyclic-sign-ppt-squared-four | ISSUE-118 | minor | continuable-intelligence-mathematical-results | cyclic-sign-ppt-squared-four omits December 2026 DOC conjecture disproof preprints |
 | equiangular-seventh-triangle-free | ISSUE-119 | minor | continuable-intelligence-mathematical-results | equiangular-seventh-triangle-free omits a December 2026 preprint claiming refutation of Balla's odd-reciprocal conjecture for infinitely many k |
 | exact-query-unbalance-four/six/seven/eight | ISSUE-120 | minor | continuable-intelligence-mathematical-results | exact-query-unbalance-four, -six, -seven, and -eight omit the Zenodo DOI for the anonymous certificate note |
+
+## Wave-10 scientific audit issues (2026-12-26)
+
+| candidate(s) | issue | severity | target repo | title |
+|---|---|---|---|---|
+| b3-liminf-limsup-block-law | ISSUE-121 | medium | continuable-intelligence-mathematical-results | b3-liminf-limsup-block-law omits Voskresenskii's 21 December 2026 liminf bound 53/46 and coupling law |
+| balanced-nyman-positive-gain | ISSUE-122 | minor | continuable-intelligence-mathematical-results | balanced-nyman-positive-gain misstates Burnol's sum as S/2 instead of S |
+| adversarial-estimation-radius | ISSUE-123 | minor | continuable-intelligence-mathematical-results | adversarial-estimation-radius credits Mo-Murray with introducing the bounded-noise corrupted-sensor model |
+| direct-lifts-of-flow-moves | ISSUE-124 | medium | continuable-intelligence-mathematical-results | direct-lifts-of-flow-moves omits Goel's Hexagon arbitrary-c lift criterion and k = 6 connectivity theorem |
+| copositive-hierarchy-strictness | ISSUE-125 | medium | continuable-intelligence-mathematical-results | copositive-hierarchy-strictness omits the Omega Institute trureturing Lean proof posted 1 December 2026 |
+| borsuk-projectors-eleven | ISSUE-126 | minor | continuable-intelligence-mathematical-results | borsuk-projectors-eleven credits Kalai only for the Damásdi comment and omits his conditional high-dimensional proposal |
+| bcmp-k1-h1 | ISSUE-127 | medium | continuable-intelligence-mathematical-results | bcmp-k1-h1 omits the published LICS 2026 source in which G_1 = H_1 and the two-versus-one memory theorem already appears |
+| bcmp-k1-h1, bcmp-k2-gs-memory, bcmp-k10-reset-uniformisation, bcmp-k11-landing-ambiguity, bcmp-k14-public-bound | ISSUE-128 | minor | continuable-intelligence-mathematical-results | Five bcmp records cite only arXiv:2611.10136v1 and omit the published LICS 2026 DOI and its version correction |
+| exact-detours | ISSUE-129 | medium | continuable-intelligence-mathematical-results | exact-detours calls Hoang's general quadratic upper-bound question open although companion records answer it negatively |
+| foguel-hankel-car-bound | ISSUE-130 | medium | continuable-intelligence-mathematical-results | foguel-hankel-car-bound says the formulation is ours and Ricard 2002 is unread despite its explicit weighted-Hankel bound |
+| common-compact-support | ISSUE-131 | minor | continuable-intelligence-mathematical-results | common-compact-support headline Lean link points to the preselected-family theorem and omits the every-representing-measure theorem |
