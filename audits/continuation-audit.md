@@ -3,8 +3,9 @@
 **Target baselines:** `continuable-intelligence/continuable-intelligence-mathematical-results`
 at `d4a06d49ec8641a3e308f8447216cdc5d2685bb2` (previous audit pin `fa9259a13ae1a2f902e2bbe50e4909ff180f4154`);
 `continuable-intelligence/RNT-LIGHT` at `db2a296f6ef853bbe250fe3136a0d1a35d7607ba`.
-**Mode:** read-only against target clones; live GitHub metadata read-only; issue submission performed only
-after validation and recorded separately in `issues/submission-result.json`.
+**Mode:** read-only against target clones; live GitHub metadata read-only; **44 validated issues
+submitted live** after validation (35 math-results, 9 RNT-LIGHT) and recorded in
+`issues/submission-result.json`; docs-only PR `#36` opened for ISSUE-068.
 
 ## Verdict
 
@@ -34,6 +35,14 @@ defects (3) plus the public-axiom-claim expansion of ISSUE-008.
 | ISSUE-061 | `coprime-density-bound` omits Majchrzak’s 20–21 Nov 2026 negative answer to Problem 4 and repeats its Theorem 3 conclusion. |
 | ISSUE-008 (expanded) | 202 GUIDE.pdf and 43 READMEs assert a standard-axiom profile, while only 2/210 Lake roots have any in-repo check; 33 of 34 README-claiming problems have no axiom check. |
 
+## Live submission and PR
+
+- **Math-results:** 35 validated issues created as issues #1–35 (mapping in `issues/submission-result.json` and `issues/issues.json` `submission_url`).
+- **RNT-LIGHT:** 9 validated issues created as issues #1–9.
+- **PR:** https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36 — docs-only fix for ISSUE-068 (`problems/orthonormal-bases-dimensions/README.md:27`), from branch `fix/orthonormal-bases-d2-wording` on fork `docxology/continuable-intelligence-mathematical-results`.
+- Custom labels were skipped because the submitting viewer has READ permission (only existing default labels could be applied); all issue bodies are complete and public-clean.
+- **Not submitted:** 9 held issues (including ISSUE-005/006 pending run 51859224068 and fixed ISSUE-056) and 42 existing non-major private drafts that still contain notebook-local paths/internal IDs.
+
 ## Existing-issue status updates
 
 - **ISSUE-008** expanded with DEEP-TRUST-01 evidence and updated `d4a06d4` workflow lines; still submit-ready.
@@ -49,9 +58,10 @@ defects (3) plus the public-axiom-claim expansion of ISSUE-008.
 
 ## Residual gaps and limits
 
-1. **Live run 51859224068 still in progress** at latest observation (2026-12-26T00:23–00:35Z). ISSUE-005/006 remain held; if the run completes green, the timeout/no-green-run parts must be closed or narrowed while the README/About wording parts stand.
+1. **Live run 51859224068 still in progress** at latest observation (2026-12-26T00:35Z). ISSUE-005/006 remain held; if the run completes green, the timeout/no-green-run parts must be closed or narrowed while the README/About wording parts stand.
 2. **No local Lean v4.33.1 rebuild** (host toolchain v4.35/v4.36; no `.lake` Mathlib caches). Lean conclusions are static source/workflow/CI-log evidence; no proof-term kernel recheck was run locally.
 3. **Priority evidence is live/time-sensitive.** Cintioli, Pokutta Lemmata, Majchrzak Zenodo, Filković arXiv, OpenAI preprints and erdosproblemaday were fetched 2026-12-25/26 UTC; some are unrefereed preprints.
-4. **43 existing non-major drafts still contain private notebook paths/internal cross-references** and were not part of the public-ready submission batch; they need public sanitization before submission.
+4. **42 existing non-major drafts still contain private notebook paths/internal cross-references** (plus 9 held drafts) and were not submitted; they need public sanitization before submission.
 5. **Remaining PostPin candidates are uncurated** (`POSTPIN-OPTION-INFLATION`, `POSTPIN-ESD17-GEN-ARTIFACTS`, `POSTPIN-RECOVERY-PAGINATION`); they are minor and recorded in `validation-postpin.json`.
 6. **RNT-LIGHT** had no Lean/Lake toolchain locally; its stdlib checkers/star validator were run read-only and pass; full release gate was not rebuilt.
+7. **Custom GitHub labels were not applied** (viewer has READ permission); existing default labels were applied where matched. Issue numbering in target repos is `#1–#35` (math-results) and `#1–#9` (RNT-LIGHT); map via `issues/submission-result.json`.

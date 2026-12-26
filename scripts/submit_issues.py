@@ -278,18 +278,52 @@ def main() -> int:
         try:
             cmd += ["--body-file", str(body_path)]
             proc = run(cmd, check=False)
+            if proc.returncode != 0 and labels:
+                # Public repositories may allow issue creation by readers but not
+                # label assignment; retry without labels rather than lose the issue.
+                print(f"NOTE {i['id']}: label creation failed ({proc.stderr.strip()[:160]}); retrying without labels")
+                plain_cmd = ["gh", "issue", "create", "--repo", args.repo, "--title", i["title"], "--body-file", str(body_path)]
+                proc = run(plain_cmd, check=False)
             if proc.returncode == 0:
                 url = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
                 print(f"CREATED {i['id']}: {url}")
-                results.append({**i, "result": "created", "url": url})
+                results.append({**i, "result": "created", "url": url, "repo": args.repo})
             else:
                 print(f"FAILED {i['id']}: {proc.stderr[:300]}", file=sys.stderr)
-                results.append({**i, "result": "failed", "error": proc.stderr[:300]})
+                results.append({**i, "result": "failed", "error": proc.stderr[:300], "repo": args.repo})
         finally:
             body_path.unlink(missing_ok=True)
 
     out = ISSUES / "submission-result.json"
-    out.write_text(json.dumps({"repo": args.repo, "results": results}, ensure_ascii=False, indent=1) + "\n")
+    existing_results = []
+    if out.exists():
+        try:
+            existing_data = json.loads(out.read_text())
+            existing_results = existing_data.get("results", [])
+            old_repo = existing_data.get("repo", args.repo)
+            for r in existing_results:
+                r.setdefault("repo", old_repo)
+        except Exception:
+            existing_results = []
+    by_key = {(r.get("id"), r.get("repo", args.repo)): r for r in existing_results}
+    for r in results:
+        by_key[(r.get("id"), r.get("repo", args.repo))] = r
+    merged = sorted(
+        by_key.values(),
+        key=lambda r: (r.get("repo", ""), str(r.get("id", ""))),
+    )
+    out.write_text(
+        json.dumps(
+            {
+                "repo": args.repo,
+                "repos": sorted({r.get("repo", args.repo) for r in merged}),
+                "results": merged,
+            },
+            ensure_ascii=False,
+            indent=1,
+        )
+        + "\n"
+    )
     print(f"wrote {out}")
     return 0
 

@@ -263,5 +263,8 @@ It produced **38 new validated issue drafts** (29 math-results, 9 RNT-LIGHT): 3 
 priority/attribution findings, 23 medium, 12 minor; 2 merged into existing issues and 1 combined
 statement-fidelity issue; 0 critical. `ISSUE-008` was expanded with the 202-guide/43-README
 axiom-profile evidence; `ISSUE-056` was fixed at `d4a06d4`; `ISSUE-005` and `ISSUE-006` were
-held pending live run `51859224068`. The private issue pack now contains **95 issues**
-(11 major, 44 medium, 40 minor; 86 submit-ready, 9 held).
+held pending live run `51859224068`. The issue pack now contains **95 issues**
+(11 major, 44 medium, 40 minor; 86 submit-ready, 9 held). **44 validated issues were submitted
+live** (35 math-results #1–35, 9 RNT-LIGHT #1–9; `issues/submission-result.json`) and a docs-only
+PR `#36` was opened for the `orthonormal-bases-dimensions` `d=2` wording; 9 held issues and 42
+existing non-major drafts remain private pending run outcome/public sanitization.

@@ -1,9 +1,9 @@
 # Itemized issues — continuation wave integrated
 
-**Status:** validated private drafts ready for public submission; some issues are held pending a live CI run or maintainer clarification.
+**Status:** **44 validated issues submitted live** (35 math-results #1–35; 9 RNT-LIGHT #1–9), recorded in `issues/submission-result.json`; 9 issues held (including ISSUE-005/006 pending live run 51859224068 and ISSUE-056 fixed at d4a06d4); 42 existing non-major drafts remain private pending public sanitization. A docs-only PR [#36](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/36) fixes the `d=2` wording in `orthonormal-bases-dimensions`.
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
-Issues: **95** · severity: major=11, medium=44, minor=40 · submit-ready: 86 · held: 9
+Issues: **95** · severity: major=11, medium=44, minor=40 · submit-ready: 86 · held: 9 · **submitted: 44**
 
 Continuation wave (2026-12-26): seven parallel audit slices covering post-pin delta, deep candidate validation, wave-2/RNT-LIGHT validation, remaining 159 PDFs, remaining 151 definitions/statements, and live site/security/CI state.
 
@@ -124,7 +124,8 @@ Continuation wave (2026-12-26): seven parallel audit slices covering post-pin de
 
 ## Files
 
-- `issues/issues.json` — manifest + counts + continuation metadata
+- `issues/issues.json` — manifest + counts + continuation metadata + live `submission_url` values
+- `issues/submission-result.json` — live issue creation results for 44 submitted issues
 - `issues/drafts/ISSUE-NNN-*.md` — math-results drafts
 - `issues/rnt-drafts/RNT-NNN-*.md` — RNT-LIGHT drafts
 - `issues/COVERAGE.md` — candidate → issue map
