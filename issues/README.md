@@ -1,9 +1,11 @@
-# Itemized issues — wave-7 scientific audit integrated
+# Itemized issues — wave-8 scientific audit integrated
 
-**Status:** **117 validated issues submitted live** (102 math-results #1–35 and #37–83 plus #96–99, #115–121, #129–132, and #136–140; 15 RNT-LIGHT #1–9 plus #11–13 and #16–18), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 108 previously ready drafts plus 9 newly validated issues were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#128, #133–#135, #141–#145; RNT-LIGHT #15 (tracked in `issues/issues.json`, `audits/wave5-scientific-audit.md`, `audits/wave6-scientific-audit.md`, and `audits/wave7-scientific-audit.md`).
+**Status:** **122 validated issues submitted live** (107 math-results #1–35 and #37–83 plus #96–99, #115–121, #129–132, #136–140, and #146–150; 15 RNT-LIGHT #1–9 plus #11–13 and #16–18), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 108 previously ready drafts plus 14 newly validated issues were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#128, #133–#135, #141–#145, #151; RNT-LIGHT #15 (tracked in `issues/issues.json`, `audits/wave5-scientific-audit.md`, `audits/wave6-scientific-audit.md`, `audits/wave7-scientific-audit.md`, and `audits/wave8-scientific-audit.md`).
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
-Issues: **121** · severity: major=11, medium=51, minor=59 · submit-ready: 117 · held/resolved: 4 · **submitted: 117**
+Issues: **126** · severity: major=11, medium=55, minor=60 · submit-ready: 122 · held/resolved: 4 · **submitted: 122**
+
+Wave-8 scientific audit (2026-12-26): priority/literature and statement-risk scouts covered December-dated records; five net-new math attribution/literature issues (4 medium, 1 minor) were validated and submitted live as #146–#150 (ISSUE-108–ISSUE-112). No new mathematical statement defect or false/vacuous Lean theorem was confirmed. PRs #90, #101, and #108 and RNT-LIGHT PR #15 were updated; PR #112 was updated and PR #151 was opened for the harmonic records. See `audits/wave8-scientific-audit.md`.
 
 Wave-7 scientific audit (2026-12-26): parallel read-only scouts audited late-December priority/literature status, statement fidelity, and remaining feasible docs/CI gaps; five net-new math attribution/citation issues (3 medium, 2 minor) were validated and submitted live as #136–#140 (ISSUE-103–ISSUE-107). New issue-fix PRs #141–#145 were opened; PRs #90, #101, and #126 were updated. No false/vacuous Lean theorem or new critical scientific defect was found. See `audits/wave7-scientific-audit.md`.
 
@@ -129,6 +131,11 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 | [ISSUE-105](drafts/ISSUE-105-harmonic-interval-comparable-omits-december-status-results.md) | harmonic-interval-comparable omits December status results from jasonjche/erdos-288 and Gao–Yuan's singleton classification | medium | P2 | yes | CONFIRMED | math-results |
 | [ISSUE-106](drafts/ISSUE-106-exact-query-unbalance-five-identify-anonymous-note.md) | exact-query-unbalance-five cites an unidentified "anonymous note" for its certificates and Barnum-Saks-Szegedy quotation | minor | P3 | yes | CONFIRMED | math-results |
 | [ISSUE-107](drafts/ISSUE-107-chowla-cosine-doubling-omits-bu-author.md) | chowla-cosine-doubling omits Jeremy Barreto from the arXiv:2610.17160 author list | minor | P3 | yes | CONFIRMED | math-results |
+| [ISSUE-108](drafts/ISSUE-108-pentablock-rational-dilation-omits-pal-tomar-december-proof.md) | pentablock-rational-dilation omits Pal-Tomar (arXiv:2612.14194v1, 9 December 2026), an independent proof of the failure of rational dilation on the pentablock and hexablock | medium | P2 | yes | CONFIRMED | math-results |
+| [ISSUE-109](drafts/ISSUE-109-harmonic-interval-value-two-omits-gao-yuan-finiteness.md) | harmonic-interval-value-two omits Gao and Yuan's Lean singleton-finiteness proof and complete classification | medium | P2 | yes | CONFIRMED | math-results |
+| [ISSUE-110](drafts/ISSUE-110-harmonic-interval-region-omits-gao-yuan-classification.md) | harmonic-interval-region omits Gao and Yuan's complete singleton classification, which settles the value-one case in full | medium | P2 | yes | CONFIRMED | math-results |
+| [ISSUE-111](drafts/ISSUE-111-harmonic-interval-second-floor-omits-gao-yuan-finiteness.md) | harmonic-interval-second-floor calls singleton finiteness the next question, omitting Gao and Yuan's Lean finiteness proof and classification | medium | P2 | yes | CONFIRMED | math-results |
+| [ISSUE-112](drafts/ISSUE-112-harmonic-interval-unit-fraction-omits-gao-yuan-classification.md) | harmonic-interval-unit-fraction omits Gao and Yuan's singleton finiteness and value-one classification from its literature discussion | minor | P3 | yes | CONFIRMED | math-results |
 
 ## RNT-LIGHT issues
 
@@ -157,7 +164,7 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 ## Files
 
 - `issues/issues.json` — manifest + counts + continuation metadata + live `submission_url` values
-- `issues/submission-result.json` — live issue creation results for 117 submitted issues
+- `issues/submission-result.json` — live issue creation results for 122 submitted issues
 - `audits/remaining-issues-audit.md` — 2026-12-26 remaining-issue sanitization and submission report
 - `issues/drafts/ISSUE-NNN-*.md` — math-results drafts
 - `issues/rnt-drafts/RNT-NNN-*.md` — RNT-LIGHT drafts
