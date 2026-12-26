@@ -35,3 +35,32 @@ jobs:
         run: python -m pip install --quiet pytest pyyaml
       - name: Run repository tests
         run: python -m pytest -q tests
+      - name: Validate manuscript sources
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import yaml
+
+          base = Path("docs/manuscript")
+          config = yaml.safe_load((base / "config.yaml").read_text(encoding="utf-8"))
+          assert isinstance(config, dict), "config.yaml must be a mapping"
+          paper = config.get("paper") or {}
+          assert str(paper.get("title", "")).strip(), "paper.title required"
+          assert str(paper.get("version", "")).strip(), "paper.version required"
+          publication = config.get("publication") or {}
+          assert publication.get("visibility") == "private", "publication.visibility must be private"
+          assert publication.get("publication") == "forbidden", "publication.publication must be forbidden"
+          files = config.get("files")
+          assert isinstance(files, list) and files, "config.yaml files must be a non-empty list"
+          placeholder = re.compile(r"\{\{[^{}]+\}\}|<<[A-Z][A-Z0-9_]+>>")
+          for name in files:
+              assert isinstance(name, str) and name.strip(), f"invalid file entry: {name!r}"
+              path = base / name
+              assert path.is_file() and path.stat().st_size > 0, f"missing manuscript section: {name}"
+              assert not placeholder.search(path.read_text(encoding="utf-8")), f"unresolved placeholder: {name}"
+          assert (base / "README.md").is_file(), "docs/manuscript/README.md missing"
+          bib = base / "references.bib"
+          assert bib.is_file() and bib.stat().st_size > 0, "docs/manuscript/references.bib missing or empty"
+          print(f"Manuscript validation passed: {len(files)} section(s), private publication boundary")
+          PY
