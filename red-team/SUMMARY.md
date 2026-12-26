@@ -122,6 +122,15 @@ digest/gate failures plus branch conflict in RNT #14 (closed; replaced by RNT #1
 digests and governance docs). Eight new math-results PRs (#101–#108) were opened for remaining
 feasible docs/workflow fixes; all open PRs were mergeable. No new issues or critical findings.
 
+### Wave-4 continuation (2026-12-26)
+
+Five feasibility scouts assessed remaining uncovered docs/config/CI and RNT-LIGHT issues. Five
+new docs/config PRs were opened (#109–#113) for dead Lean library targets, matrix-moments
+witness link, statement-layout claim, harmonic supersession links, and ten catalogue summaries.
+PR #93 now discloses the removed Zenodo record, and RNT-LIGHT PR #15 now includes the RNT-010
+oracle-scope and RNT-011 orientation-canary documentation plus refreshed digests. No new issues
+or critical scientific findings; all open PRs remained mergeable.
+
 ## Errors found in prior findings (aggregated)
 
 | error ID | finding IDs | error | correction | impact |

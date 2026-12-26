@@ -294,3 +294,17 @@ digest-refreshed PR #15, and opened eight new math-results docs/workflow PRs #10
 issue candidates or critical/scientific findings were generated. All open PRs were mergeable;
 partial-scope PRs are #105 (golomb half), #107 (remaining workflow keys), #108 (4 of 5 records),
 and RNT #15 (timestamp semantics remain for RNT-009).
+
+## 13. Wave-4 continuation (2026-12-26)
+
+A second workflowz continuation (`audits/wave4-continuation-audit.md`) used five read-only
+feasibility scouts covering uncovered math-results docs/config/CI issues and RNT-LIGHT issue
+remainders, then opened five new docs/config PRs: #109 (ISSUE-057/#82 dead `lean_lib` globs),
+#110 (ISSUE-079/#27 matrix-moments witness link), #111 (ISSUE-053/#79 statement-layout wording),
+#112 (ISSUE-082/#30 harmonic supersession/companion links), and #113 (ISSUE-038/#65 ten catalogue
+summaries; borcea excluded due to #91). It also amended PR #93 with the Zenodo removal
+disclosure and RNT-LIGHT PR #15 with RNT-010/#11 and RNT-011/#12 documentation qualifications,
+digest refreshes, and regenerated statistics. No new issues or critical scientific findings
+were generated; all open PRs remained mergeable. Feasible but deferred items include ISSUE-044
+(50-file Mathlib pin), ISSUE-055's scheduled link check, ISSUE-071's shared-Lean notes, and
+ISSUE-013/034 broader documentation sweeps.

@@ -67,6 +67,7 @@ The catalogue is a **real, structurally complete, unusually clean Lean-formalize
   - [`audits/remaining-issues-audit.md`](audits/remaining-issues-audit.md) — 2026-12-26 remaining-issue sanitization/submission wave: 47 public-sanitized submissions (total 91 live), 4 resolved/withdrawn drafts, and docs-only PRs #36, #84, #85, #86.
   - [`audits/fresh-wave2-audit.md`](audits/fresh-wave2-audit.md) — 2026-12-26 fresh wave-2 audit: 202 summary comparisons and RNT-LIGHT read-only audit produced 7 validated issues (total 98 live) and 11 new docs/governance PRs (#87–#95, #100, RNT-LIGHT #14; #14 later superseded by #15).
   - [`audits/wave3-continuation-audit.md`](audits/wave3-continuation-audit.md) — 2026-12-26 wave-3 continuation: adversarial review of 15 open PRs, corrections to #89/#90, RNT digest/governance replacement PR #15, and eight new docs/workflow PRs #101–#108.
+  - [`audits/wave4-continuation-audit.md`](audits/wave4-continuation-audit.md) — 2026-12-26 wave-4 continuation: five feasibility scouts, five new docs/config PRs #109–#113, PR #93 removed-record disclosure, and RNT PR #15 oracle/canary documentation.
 - **CogSecSkills method reports** (`method-reports/`)
   - [`sat-01-structured-mapping.md`](method-reports/sat-01-structured-mapping.md) · [`sat-02-hypotheses-and-critique.md`](method-reports/sat-02-hypotheses-and-critique.md)
   - [`cogsec-01-narrative-and-trust.md`](method-reports/cogsec-01-narrative-and-trust.md) · [`cogsec-02-techniques-and-resilience.md`](method-reports/cogsec-02-techniques-and-resilience.md)
