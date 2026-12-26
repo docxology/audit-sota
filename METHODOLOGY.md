@@ -325,3 +325,25 @@ divergence, and the vacuous exact-zero response-jet ratio gate. Feasible docs PR
 #122–#125 were opened; PR #102 and RNT-LIGHT PR #15 were updated. Rejected candidates included
 the normalized-Butson-matrix false positive and an ambiguous Chebyshev parametrization reading.
 No false or vacuous Lean theorem was established.
+
+## 15. Wave-6 scientific audit (2026-12-26)
+
+A third scientific-discovery wave (`audits/wave6-scientific-audit.md`) used seven read-only
+scouts: three priority/literature evidence-researcher slices and three statement-fidelity
+slices on the 12 newest math records, plus one RNT-LIGHT net-new scientific/verification scout.
+It produced **4 net-new validated math issues** (1 medium, 3 minor), public-sanitized and
+submitted live as math-results `#129–#132` (`ISSUE-099`–`ISSUE-102`), bringing the pack to
+**116 issues** (11 major, 48 medium, 57 minor; **112 submitted**, 4 resolved/withdrawn; math
+live 97, RNT-LIGHT live 15). New evidence includes Pal–Tomar's rational-dilation failure on
+`G_d` (`arXiv:2612.40098v1`), Gao–Yuan's Lean singleton-finiteness proof and complete
+classification (`AOZHIER/erdos-288-log-bounds`, v0.2–v0.5), the Lundberg–Rosen–Zhang upper
+bound (`arXiv:2611.13278v1`), and Zhang's all-degree mean-deviation proof (Hexagon
+`2612.04066v1`). The RNT-LIGHT scout found no net-new defect, so wave 6 filed no new
+RNT-LIGHT issue and opened no new RNT-LIGHT PR beyond existing #15. Rejected ambiguous
+candidates were the Casas-Alvero "further question" wording (line 9 already credits a
+stronger manuscript) and the PPT-squared unrestricted framing (line 59 is scoped to `M4`); no
+RNT-LIGHT candidate survived validation. New docs/CI PRs `#126` (link-integrity workflow),
+`#127` (`SHARED_LEAN` reuse map), and `#128` (partial `hamiltonian-cayley` arXiv links),
+plus issue-fix PRs `#133`, `#134`, and `#135`, were opened; PR `#112` was updated for
+`ISSUE-101/#131`. Open PRs stand at **38 math-results PRs (all `MERGEABLE`) and RNT-LIGHT
+`#15`**. No false or vacuous Lean theorem was established.

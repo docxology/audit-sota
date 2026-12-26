@@ -187,3 +187,12 @@ Deep scientific-run candidates (schema v2): **20** · math-results 20 · RNT-LIG
 | FRESH-RNT-W2-03 | RNT-012 | minor | RNT-LIGHT | README says the release gate regenerates statistics, but the gate only verifies the tracked statistics artifact |
 
 Continuation-wave merged/held dispositions: DEEP-MAJOR-04/DEEP-TRUST-01 -> ISSUE-008; V-DR-06/DEEP-OUT-04 -> ISSUE-016 (held); W2-MATH-01 -> ISSUE-013; W2-MATH-06 -> ISSUE-030; ISSUE-056 fixed at d4a06d4 (held); ISSUE-005/ISSUE-006 held pending live run 51859224068.
+
+## Wave-6 scientific audit issues (2026-12-26)
+
+| candidate(s) | issue | severity | target repo | title |
+|---|---|---|---|---|
+| tridisc-tetrablock-least-size-three | ISSUE-099 | minor | continuable-intelligence-mathematical-results | tridisc-tetrablock-least-size-three must cite Pal-Tomar (arXiv:2612.40098v1), which proves rational dilation fails on G_d for every d ≥ 3 including 6 \| d |
+| harmonic-interval-value-two-count | ISSUE-100 | medium | continuable-intelligence-mathematical-results | harmonic-interval-value-two-count omits Gao and Yuan's Lean singleton-finiteness proof and complete classification |
+| harmonic-valence-quadratic-pencils | ISSUE-101 | minor | continuable-intelligence-mathematical-results | harmonic-valence-quadratic-pencils lower-bound frontier omits Lundberg-Rosen-Zhang upper bound |
+| borcea-one-variance-degree-four | ISSUE-102 | minor | continuable-intelligence-mathematical-results | borcea-one-variance-degree-four omits Zhang's 18 December 2026 all-degree mean-deviation proof and says the article was not located |
