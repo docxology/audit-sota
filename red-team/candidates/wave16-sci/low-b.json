@@ -1,0 +1,297 @@
+{
+  "slice": "wave16-sci/low-b",
+  "records_checked": [
+    "sharp-sdp-regularizer",
+    "small-maximal-sidon-sets",
+    "small-noise-recovery",
+    "sparse-moment-extensions",
+    "spider-path-covers",
+    "token-sliding-distances",
+    "two-moves-on-bipartite-polytopes",
+    "vicinal-prefix-counting",
+    "witsenhausen-cheap-control-rate",
+    "word-hankel-rank-one"
+  ],
+  "candidates": [
+    {
+      "id": "W16-LOWB-01",
+      "record": "small-maximal-sidon-sets",
+      "title": "Root and record README misstate the three-curve construction: even m require q=2^{m-1}, and the curves do not give the r=4,5 maximal Sidon sets",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "scientific-correctness",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "lean_declarations": [
+        "SmallMaximalSidon.main_struik",
+        "SmallMaximalSidon.small_case",
+        "SmallMaximalSidon.main_sidon",
+        "SmallMaximalSidon.curves_sidon",
+        "SmallMaximalSidon.code_of_curves"
+      ],
+      "affected": [
+        "README.md:394",
+        "problems/small-maximal-sidon-sets/README.md:3",
+        "problems/small-maximal-sidon-sets/README.md:21-24",
+        "problems/small-maximal-sidon-sets/lean/SmallMaximalSidon/Families.lean:247-286",
+        "problems/small-maximal-sidon-sets/lean/SmallMaximalSidon/Main.lean:141-164",
+        "problems/small-maximal-sidon-sets/small-maximal-sidon-sets.pdf, Theorem 1/Theorem 4 proofs (pp. 3-5)"
+      ],
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 394,
+          "quote": "The parity check columns are the points of three cubic curves $`(x,0,x^3)`$, $`(0,y,y^3)`$, $`(z,z,z^3)`$ over $`\\mathbb F_{2^m}`$, which form a maximal Sidon set; the same curves give linear codes of redundancy $`3m`$ and $`3m+2`$ and maximal Sidon sets of size at most $`3\\cdot2^{r/3}`$ in $`\\mathbb F_2^r`$ for $`r\\equiv3,4,5\\pmod6`$."
+        },
+        {
+          "path": "problems/small-maximal-sidon-sets/README.md",
+          "line": 3,
+          "quote": "The same three curves give two further families of linear codes and maximal Sidon sets of size at most $`3\\cdot2^{r/3}`$ in $`\\mathbb F_2^r`$ for $`r\\equiv3,4,5\\pmod6`$"
+        },
+        {
+          "path": "problems/small-maximal-sidon-sets/README.md",
+          "line": "21-24",
+          "quote": "Construction. Let $`F=\\mathbb F_q`$, $`q=2^m`$, $`m`$ odd... For $`m=4`$ of Theorem 1, the $`23`$ nonzero points for $`q=8`$, $`L=\\mathbb F_2^2`$ cover $`\\mathbb F_2^{11}`$ exactly... and a quotient by one difference gives the code of length $`22`$ and redundancy $`10`$."
+        },
+        {
+          "path": "problems/small-maximal-sidon-sets/small-maximal-sidon-sets.pdf",
+          "line": null,
+          "quote": "Theorem 3 and the case m ≥ 6 of Theorem 1 follow in the same way with L = F_2^2, n = 3q - 1, and with L = F_2, n = 3q - 2, where q = 2^{m-1} in the latter case... Theorem 4 follows with r = 3m, 3m + 1, 3m + 2. For r = 4, 5, where q = 2, any maximal Sidon set will do: a Sidon set in F_2^r satisfies |A|(|A| - 1) ≤ 2^{r+1}."
+        },
+        {
+          "path": "problems/small-maximal-sidon-sets/lean/SmallMaximalSidon/Families.lean",
+          "line": 247,
+          "quote": "theorem main_struik : StatementStruik := by ... have hcard : Nat.card (GaloisField 2 3) = 2 ^ 3 ..."
+        },
+        {
+          "path": "problems/small-maximal-sidon-sets/lean/SmallMaximalSidon/Main.lean",
+          "line": "141-164",
+          "quote": "theorem small_case (r : ℕ) (hr : r = 4 ∨ r = 5) : ∃ A : Finset (Fin r → ZMod 2), IsMaximalSidon (A : Set (Fin r → ZMod 2)) ∧ A.card ^ 3 ≤ 27 * 2 ^ r := by ... obtain ⟨S, hS⟩ := exists_isMaximalSidon ... / theorem main_sidon ... by_cases hsmall : r = 4 ∨ r = 5 · exact small_case r hsmall"
+        }
+      ],
+      "external_evidence": [],
+      "counterexample": "For m=4 in F_16, let ω satisfy ω^2+ω+1=0. In L×F_16^3 with the even-m labels (0,0,1), the four distinct points p1(0,ω^2)=(0;ω^2,0,1), p2(0,ω^2)=(0;0,ω^2,1), p3(1,1)=(1;1,1,1), p3(1,ω)=(1;ω,ω,1) satisfy p1(0,ω^2)+p2(0,ω^2)=p3(1,1)+p3(1,ω)=(0;ω^2,ω^2,0). Thus the literal F_{2^m} curves do not form a Sidon set when m is even (ω^3=1=1^3; cubing is not injective). Separately, for r=4,5 no labeling makes the F_2 curves a maximal Sidon set: all 8 and 64 label triples in L=F_2 and L=F_2^2 were checked directly, and none is maximal; Lean avoids them entirely through small_case and exists_isMaximalSidon.",
+      "proposed_fix": "Replace the root summary's even-m field claim by the actual construction: for even m≥6, q=2^{m-1} and L=F_2 give the curves' maximal Sidon set and the (2^m+2^{m-1}-2, 3m-2, 5) code; for m=4 use the stated q=8,L=F_2^2 quotient argument. In both READMEs restrict the 'same three curves' maximal-Sidon-set attribution to r≡3 mod 6 and the r≡4,5 mod 6 cases with r≥10; attribute r=4,5 to any maximal Sidon set (small_case), noting q=2 there. Do not change Lean statements.",
+      "duplicate_check": "Existing ISSUE-033 only maps authors for this record; ISSUE-012 concerns the 'precise form / stated by us' hedge in other catalogue summaries, and wave12 slice-10/formal-scope checked statements/priority but not the even-m field parameter or r=4,5 curve attribution. Grep of issues/issues.json, issue drafts and wave12-15 candidate JSONs found no match for F_{2^{m-1}}, 'three cubic curves', or the r=4,5 small_case attribution."
+    },
+    {
+      "id": "W16-LOWB-02",
+      "record": "vicinal-prefix-counting",
+      "title": "Record README drops the existential quantifier in the extremal half-graph statement, making it false for arbitrary graphs of the same Dilworth number and order",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "lean_declarations": [
+        "VicinalCapacity.halfGraph",
+        "VicinalCapacity.half_cap_count",
+        "VicinalCapacity.half_cap_total",
+        "VicinalCapacity.half_full_caps_jump_connected"
+      ],
+      "affected": [
+        "problems/vicinal-prefix-counting/README.md:13",
+        "problems/vicinal-prefix-counting/vicinal-prefix-counting.pdf, Theorem 1 (p. 1)",
+        "problems/vicinal-prefix-counting/lean/VicinalCapacity/HalfGraphs.lean:15,195-216"
+      ],
+      "evidence": [
+        {
+          "path": "problems/vicinal-prefix-counting/README.md",
+          "line": 13,
+          "quote": "For $`r\\ge1`$ and $`L\\ge2`$, a graph of Dilworth number $`d=2r`$ on $`n=2rL`$ vertices has exactly $`(L+1)^r`$ maximal vectors. Each selects $`k=rL`$ vertices, and all belong to one token-jumping component."
+        },
+        {
+          "path": "problems/vicinal-prefix-counting/vicinal-prefix-counting.pdf",
+          "line": null,
+          "quote": "Theorem 1. ... For every r ≥ 1 and L ≥ 2 there is a graph on n = 2rL vertices of Dilworth number d = 2r, with (L + 1)^r maximal prefix vectors. They all have total k = rL and lie in one component of the graph joining distinct eligible..."
+        },
+        {
+          "path": "problems/vicinal-prefix-counting/lean/VicinalCapacity/HalfGraphs.lean",
+          "line": "15,195-216",
+          "quote": "def halfGraph (r L : ℕ) ... / theorem half_cap_count (hLn : L ≤ n) : Fintype.card (Cap (halfGraph r L) n) = (L + 1) ^ r ... theorem half_cap_total (hLn : L ≤ n) (a : Cap (halfGraph r L) n) : ..."
+        }
+      ],
+      "external_evidence": [],
+      "counterexample": "Let G be the disjoint union of 2r copies of K_2, so d=2r and n=4r=2rL with L=2. Within each K_2 the two vertices are vicinal-comparable; vertices in different components are incomparable because their open neighborhoods are disjoint nonempty sets. Thus the Dilworth number is exactly 2r. Every chain in an ordered chain partition is one K_2; an independent prefix has length 0 or 1, so the unique maximal prefix vector is (1,...,1), giving 1 maximal vector, not 3^r=(L+1)^r. For r=1,L=3 the disjoint union 2K_3 has one maximal vector selecting 2 vertices, not k=rL=3 and not 4 maximal vectors. The theorem is true for the specific half-graph disjoint union of HalfGraphs.halfGraph, and the note states existence, so the README needs the missing 'there is a graph' / construction qualifier.",
+      "proposed_fix": "At problems/vicinal-prefix-counting/README.md:13 add the existential/construction qualifier: 'For r≥1 and L≥2 there is a graph (the disjoint union of r half-graphs with L vertices on each side) of Dilworth number d=2r on n=2rL vertices with exactly ...' matching the note and half_cap_count/half_cap_total.",
+      "duplicate_check": "Only ISSUE-013 (cache-get build step) touches this record; no issue mentions the dropped existential. Wave12 slice-12 and wave16 formal-scope verified the half-graph count against Lean but did not flag README line 13's universal wording. Grep of issues and candidate JSONs found no match for 2rL, half_cap_count, or 'a graph of Dilworth number'."
+    },
+    {
+      "id": "W16-LOWB-03",
+      "record": "witsenhausen-cheap-control-rate",
+      "title": "README states the two second-stage error indicators as separate upper bounds, which is false on their overlap",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "invalid-proof-step",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "lean_declarations": [
+        "WitsenhausenRate.threeF",
+        "WitsenhausenRate.threeG",
+        "WitsenhausenRate.estimation_le"
+      ],
+      "affected": [
+        "problems/witsenhausen-cheap-control-rate/README.md:22",
+        "problems/witsenhausen-cheap-control-rate/witsenhausen-cheap-control-rate.pdf, Lemma 3",
+        "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Pointwise.lean:8-41"
+      ],
+      "evidence": [
+        {
+          "path": "problems/witsenhausen-cheap-control-rate/README.md",
+          "line": 22,
+          "quote": "The second-stage error is at most $`a^2`$ when $`|N|\\ge z_0`$ and at most $`4a^2`$ when $`|x|\\ge a/2`$ and $`|N|\\ge a-z_0`$."
+        },
+        {
+          "path": "problems/witsenhausen-cheap-control-rate/witsenhausen-cheap-control-rate.pdf",
+          "line": null,
+          "quote": "Lemma 3. ... (f_a(x) − g(f_a(x) + n))^2 ≤ a^2 1{|n| ≥ z_0} + 4a^2 1{|x| ≥ a/2} 1{|n| ≥ a − z_0}."
+        },
+        {
+          "path": "problems/witsenhausen-cheap-control-rate/lean/WitsenhausenRate/Pointwise.lean",
+          "line": "37-41",
+          "quote": "theorem estimation_le (a z₀ x n : ℝ) ... : (threeF a x - threeG a z₀ (threeF a x + n)) ^ 2 ≤ a ^ 2 * (if z₀ ≤ |n| then 1 else 0) + 4 * a ^ 2 * ((if a / 2 ≤ |x| then 1 else 0) * (if a - z₀ ≤ |n| then 1 else 0))"
+        }
+      ],
+      "external_evidence": [],
+      "counterexample": "Take a=1, z_0=1/2, x=1/2 and N=-3/2. Then f_a(x)=1, f_a(x)+N=-1/2, and g(-1/2)=-1 under the README thresholds (g(z)=-a for z≤-z_0), so the second-stage error is (1-(-1))^2=4. All three README conditions hold: |N|=3/2≥z_0=1/2, |x|=1/2≥a/2, and |N|=3/2≥a-z_0=1/2. The first README bound claims the error is at most a^2=1, which is false. The additive indicator estimate of Lemma 3/estimation_le gives 1+4=5 and is correct.",
+      "proposed_fix": "Replace the sentence at README.md:22 with the additive statement: 'Pointwise, (f_a(x)-g(f_a(x)+N))^2 ≤ a^2 1_{|N|≥z_0} + 4a^2 1_{|x|≥a/2} 1_{|N|≥a-z_0}.'' (Or explicitly say the second-stage error is bounded by the sum of those two event terms, not by a^2 on the whole event |N|≥z_0.)",
+      "duplicate_check": "ISSUE-161 covers the stale matching-lower-side/next-question wording against Ganz; ISSUE-032 covers the unnamed open-problem list. Neither mentions the pointwise three-level estimate. Wave12 slice-12 checked the theorem and Lemma 3 context but recorded no candidate; formal-scope recorded no issue. Grep of issues and candidate JSONs found no match for estimation_le, second-stage, or z_0."
+    },
+    {
+      "id": "W16-LOWB-04",
+      "record": "sparse-moment-extensions",
+      "title": "The no-common-zero equality clause is satisfied only by the full-monomial cutoff, where M_i=E_i is automatic",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "triviality",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "lean_declarations": [
+        "SparseMomentExtension.sparse_homogeneous_moment_extension",
+        "SparseMomentExtension.all_degree_of_no_common_zero",
+        "SparseMomentExtension.lex_sparse_restriction_eq_of_no_common_zero",
+        "SparseMomentExtension.lex_exact_projective_section"
+      ],
+      "affected": [
+        "problems/sparse-moment-extensions/README.md:5",
+        "problems/sparse-moment-extensions/README.md:13",
+        "problems/sparse-moment-extensions/lean/README.md:35-41",
+        "problems/sparse-moment-extensions/lean/SparseMomentExtension/GeneralStatement.lean:18-26",
+        "problems/sparse-moment-extensions/lean/SparseMomentExtension/LastPure.lean:65-94,163"
+      ],
+      "evidence": [
+        {
+          "path": "problems/sparse-moment-extensions/README.md",
+          "line": 5,
+          "quote": "For every cutoff and degree under consideration, $`M_i\\subseteq E_i`$ and $`\\overline{M_i}=\\overline{E_i}`$. If the retained monomials have no common zero on the unit sphere, then $`M_i=E_i`$."
+        },
+        {
+          "path": "problems/sparse-moment-extensions/README.md",
+          "line": 13,
+          "quote": "When the retained squares have sum bounded below by $`\\delta\\gt 0`$ on the sphere, a functional $`L`$ bounds the total representing mass by $`L(h)/\\delta`$... This compactness gives closedness..."
+        },
+        {
+          "path": "problems/sparse-moment-extensions/lean/README.md",
+          "line": "35-41",
+          "quote": "Equality of the images under no common zero | `lex_sparse_restriction_eq_of_no_common_zero` ... Under no common zero: positive minimum δ ... and closedness ... | `retainedSquareSum_mem_span`, ..., `isClosed_sparseMomentImage_of_no_common_zero`"
+        },
+        {
+          "path": "problems/sparse-moment-extensions/lean/SparseMomentExtension/GeneralStatement.lean",
+          "line": "18-26",
+          "quote": "theorem sparse_homogeneous_moment_extension ... : ... ((∀ x : κ -> R, (∑ j, x j ^ 2) = 1 -> ∃ i : PrefixExponent a, evalPowers (lexExponents a) x i = 0) -> sparseMomentImage a = sparseProjectiveImage a)"
+        },
+        {
+          "path": "problems/sparse-moment-extensions/lean/SparseMomentExtension/LastPure.lean",
+          "line": "65-94",
+          "quote": "/-- If the retained prefix has no simultaneous zero on the unit sphere, it contains every degree monomial. Testing just the last coordinate axis detects omission. -/ theorem all_degree_of_no_common_zero ... ∀ y : κ → ℕ, (∑ j, y j) = ∑ j, a j → IsLexPrefix a y"
+        }
+      ],
+      "external_evidence": [],
+      "derivation": "Let a be a nonempty degree exponent on a finite linear order κ, d=∑a>0, and t=max κ. Evaluate the retained degree-d prefix monomials at the unit vector e_t. If a_t<d, then a has some earlier positive exponent, and every degree-d lexicographic prefix y either equals a or first exceeds a at an index s<t (at s=t the equal-early-coordinates and equal-degree equations force y_t=a_t); hence y(e_t)=0 for every retained monomial. Thus the hypothesis 'no common zero on the unit sphere' implies a_t=d and a_j=0 for all j<t: the cutoff is the terminal pure monomial, so every degree-d monomial is retained (exactly Lean's all_degree_of_no_common_zero). In that case the retained span is all homogeneous forms of degree 2d, the tail is empty, and the prefix variety is the full Veronese cone. Every nonnegative form has a symmetric Gram representation, so C_i=P; hence M_i=r_i(P*)=r_i(C_i*)=E_i automatically. Consequently the advertised no-common-zero/mass-bound criterion is nonvacuous only at the full-monomial bottom cutoff, where the equality is trivial and cannot distinguish the intermediate cutoffs (such as level seven for octics or level four for sextics) where the interesting strict inclusion/nonclosedness examples live.",
+      "proposed_fix": "Qualify README lines 5 and 13 and lean/README lines 35-41: state that in the lex-prefix setup the no-common-zero condition forces the full degree-d monomial column (all_degree_of_no_common_zero), in which case M_i=E_i is immediate from C_i=P; present the mass-bound theorem as the general closedness criterion rather than as evidence of nontrivial equality for intermediate lex cutoffs. Keep the Lean theorem and examples unchanged.",
+      "duplicate_check": "Only ISSUE-013 (build step) and general metadata issues touch this record; no issue discusses all_degree_of_no_common_zero or the vacuity of the no-common-zero clause. Wave12 slice-10 compared the general statement and closure/equality signatures and recorded no candidate; formal-scope likewise found no weaker theorem. Grep of issues/issues.json, issue drafts and wave12-15 candidate JSONs found no match for no_common_zero, 'common zero', or 'retained squares'."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "sharp-sdp-regularizer",
+      "reason": "README Theorems/factor-two, sharp scalar ratio 2/(1+g), planar finite-infimum/unattained claim, and joint-strict-feasibility attainment agree with Bounds.factor_two, Sharpness.sharp_examples/no_smaller_factor/sharp_ratio_at_sdp_optimum, and Nonattainment.plane_nonattainment; checked boundary limits g→0/g→1 and compact-sublevel hypotheses. Existing ISSUE-013 is build-step only."
+    },
+    {
+      "record": "small-noise-recovery",
+      "reason": "README, note and Lean Basic/Euclidean/Dimensions agree on the four-dimensional model, Q, selected errors 1+η²/2 and 1+5η²/4, and all-decoder minimax lower/upper attained value; boundary η→0 and η=1 checked. Existing ISSUE-159 covers only the (36)/(38) citation numbering."
+    },
+    {
+      "record": "spider-path-covers",
+      "reason": "Statement/Main/Lower/Tree implementations match the README upper bound 3n², lower bound k(k-1)m²≥n²/8 on 2mk-vertex paths, reachability, and boundary k≥2; the spider definition and witness n=4,k=3 agree. Existing ISSUE-010/032/033/053 are metadata/shared-scope items."
+    },
+    {
+      "record": "token-sliding-distances",
+      "reason": "README/note match Model/HalfGraph, CompleteHalfGraphShortest, and ExampleH5: exact distance characterization, shortest lifted route, fixed-token reduction preserving distances, operation count after sorting, exponential closer-state lower bound, and H_5/H_10/H_30 examples, including k=0 boundary. Existing ISSUE-013/047/052/182 do not raise a scientific defect."
+    },
+    {
+      "record": "two-moves-on-bipartite-polytopes",
+      "reason": "RouteCorrectness/Threshold/MeasuredTiming prove the README's Chvátal criterion, middle-vertex search, positive and negative certification, star distance-2 example, and O(n(n+m))/O(n+m) comparable timing bounds; checked empty/singleton/small bipartite and comparability cases. Existing ISSUE-010/013 are metadata/build items."
+    },
+    {
+      "record": "word-hankel-rank-one",
+      "reason": "README/note statements match Basic/Singular/Automaton/Projection: attained one-state error √2, unrestricted rank-one error 1, singular values 2,1,1,1, unique empty-word optimizer, and projection-away behavior; boundary empty-word and rank-zero cases checked. Existing ISSUE-013/044 are build/dependency metadata."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "sharp-sdp-regularizer",
+      "existing_issue": "ISSUE-013",
+      "reason": "Only cache-get build-step docs; no candidate on factor-two, scalar sharpness, or planar nonattainment in wave12-15 or formal-scope."
+    },
+    {
+      "record": "small-maximal-sidon-sets",
+      "existing_issue": "ISSUE-033",
+      "reason": "ISSUE-033 is author-map metadata, ISSUE-012 is the catalogue hedge, and wave12 slice-10/formal-scope verified the formal theorems; no prior hit for the root summary's F_{2^m} field or r=4,5 curve attribution."
+    },
+    {
+      "record": "small-noise-recovery",
+      "existing_issue": "ISSUE-013, ISSUE-159",
+      "reason": "ISSUE-159 covers the Foucart-Liao (36)/(38) numbering; ISSUE-013 covers cache-get. No issue or wave12-15 candidate covers the model/error statements, which match Lean."
+    },
+    {
+      "record": "sparse-moment-extensions",
+      "existing_issue": "ISSUE-013",
+      "reason": "ISSUE-013 is build-step metadata; wave12 slice-10 and formal-scope compared the theorem signatures but did not flag that all_degree_of_no_common_zero forces a full monomial column. No matching prior candidate."
+    },
+    {
+      "record": "spider-path-covers",
+      "existing_issue": "ISSUE-010, ISSUE-032, ISSUE-033, ISSUE-053",
+      "reason": "Existing items are author/open-problem metadata and generic Statement.lean disclosure; wave12 slice-12/formal-scope found no math defect, and our bound/hypothesis checks agree."
+    },
+    {
+      "record": "token-sliding-distances",
+      "existing_issue": "ISSUE-013, ISSUE-047, ISSUE-052, ISSUE-182",
+      "reason": "Existing items are site metadata, headings, build steps, and shared-library disclosure; wave12 slice-12/formal-scope found no mathematical defect, consistent with our check."
+    },
+    {
+      "record": "two-moves-on-bipartite-polytopes",
+      "existing_issue": "ISSUE-010, ISSUE-013",
+      "reason": "Existing items are author/cache-get metadata; wave12 slice-12/formal-scope found no defect, and our timing/correctness check matches README."
+    },
+    {
+      "record": "vicinal-prefix-counting",
+      "existing_issue": "ISSUE-013",
+      "reason": "Only cache-get docs; wave12 slice-12 and formal-scope matched half_cap_count to the half-graph construction but did not flag README line 13's missing existential quantifier. No prior candidate mentions the counterexample or line wording."
+    },
+    {
+      "record": "witsenhausen-cheap-control-rate",
+      "existing_issue": "ISSUE-032, ISSUE-161",
+      "reason": "ISSUE-161 is the stale matching-lower-side/Ganz attribution; ISSUE-032 is the unnamed open-problem list. No prior issue notes the false pointwise second-stage wording in README line 22; formal-scope matched Lemma 3 additive form only at the theorem level."
+    },
+    {
+      "record": "word-hankel-rank-one",
+      "existing_issue": "ISSUE-013, ISSUE-044",
+      "reason": "Existing items are cache-get and Mathlib tag metadata; wave12 slice-12/formal-scope found no mathematical defect, matching our singular-value/optimizer check."
+    }
+  ]
+}
