@@ -106,8 +106,8 @@ Duplicate checks:
   timeout, and `LEAN_IMPORT_WORKERS=8`; heavy roots (ExactGapFamilyTwo,
   ExactUnbalanceEight, exact-query-unbalance-seven/eight, G1Window,
   binary-rota, borcea, G1 heavy variants) are isolated for sequential handling.
-  At the 2026-12-27T01:50Z report snapshot, 17/202 normal projects had completed
-  with 17/17 successes (no failures); the supervised `lean-rebuild-normal`
+  At the 2026-12-27T02:11Z report snapshot, 70/202 normal projects had completed
+  with 70/70 successes (no failures); the supervised `lean-rebuild-normal`
   service is continuing through the remaining normal roots and the eight heavy
   roots remain queued for sequential handling. Per-project records are in
   `/Volumes/GitVault/Local/caches/lean-rebuild-results.jsonl`; logs are in
@@ -122,3 +122,22 @@ Duplicate checks:
   `MERGEABLE`.
 - Audit repo gates and local rebuild final counts are recorded after the last
   edits in the closing verification run.
+
+## Follow-up priority/statement pass (2026-12-27)
+
+A second priority/statement pass added four validated math issues and one new
+PR; all four issues were submitted live and the affected open PRs were updated:
+
+| Issue | Live | Severity | Finding |
+|---|---|---:|---|
+| ISSUE-134 | https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/182 | medium | `zaremba-two-seven-family` omits Wang's Hexagon `2612.03262v1` (17 December 2026) and the public `inazuma-7` repository (20 December 2026) for powers-of-seven partial-quotient bounds. |
+| ISSUE-135 | https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/183 | minor | `switched-observability-conjecture` says Engelaar has no example against the extended-range "if" direction, but Example 5.4.3 already contradicts it via its observable scalar tail. |
+| ISSUE-136 | https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/184 | minor | `switched-minimal-realization` and `switched-minimal-generic` omit that Hossain-Trenn Example 19 asserts minimality for `tau_1 != k*pi/2`, which their calculations and Lean declarations contradict. |
+| ISSUE-137 | https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/issues/185 | minor | `zaremba-bound-five-powers-of-seven` omits the earlier public `inazuma-7` computational claim through odd part 99, citing Wang only through 73. |
+
+- PR fixes: updated #90 (`21201db`), #153 (`a0f376d`), #166 (`2d2cdb2`), and opened
+  #186 (`a40430f`) for the switched-minimal disclosure; all reported
+  `MERGEABLE`.
+- A statement-fidelity control slice covering 15 switched/system and
+  numeric/certificate records found no net-new high-confidence statement
+  defect.
