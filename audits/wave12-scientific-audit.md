@@ -58,9 +58,10 @@
 
 ## Local Lean/Lake rebuild
 
-- Resume-aware service `lean-rebuild-all` continues the comprehensive build over the Mathlib-cached snapshot with `LEAN_IMPORT_WORKERS=8`, bounded concurrency, and persisted per-project results.
-- At the latest pre-closing snapshot, **207/210 Lake roots** had completed with **207 successes and 0 failures**: all 202 normal roots plus heavy roots `circulant-copositive-six-parrilo`, `G1Window`, `binary-rota-basis-ranks-four-five`, `borcea-one-variance-degree-four`, and `exact-query-unbalance-seven`. Remaining roots are `ExactUnbalanceEight` (Base32 compiling), its identical-source companion `exact-query-unbalance-eight` (intended for artifact reuse), and `ExactGapFamilyTwo` (prebuild modules running in parallel).
-- Results: `/Volumes/GitVault/Local/caches/lean-rebuild-results.jsonl`; logs: `/Volumes/GitVault/Local/caches/lean-rebuild-logs/`.
+- Resume-aware service `lean-rebuild-all` completed the comprehensive local build over the Mathlib-cached snapshot with `LEAN_IMPORT_WORKERS=8`, bounded concurrency, and persisted per-project results.
+- **Final local math-results rebuild: 210/210 Lake roots passed, 210 successes, 0 failures.** This includes all 202 normal roots and all 8 heavy roots (`ExactGapFamilyTwo`, `ExactUnbalanceEight`, `G1Window`, `binary-rota-basis-ranks-four-five`, `borcea-one-variance-degree-four`, `circulant-copositive-six-parrilo`, `exact-query-unbalance-eight`, `exact-query-unbalance-seven`). The identical-source `exact-query-unbalance-eight` companion reused the verified `ExactUnbalanceEight` build artifacts and completed in 18.8s; `ExactGapFamilyTwo` completed after parallel prebuilds in 212.6s final build time. The slowest roots were `ExactUnbalanceEight` (5634s), `borcea-one-variance-degree-four` (1904.8s), and `G1Window` (1478.3s).
+- Results archived at `audits/wave12-lean-rebuild-results.jsonl` and `audits/wave12-lean-rebuild-summary.json`; raw logs at `/Volumes/GitVault/Local/caches/lean-rebuild-logs/`.
+- No Lean/build defect was found in this comprehensive math-results run; RNT-LIGHT's independent local build, docs, provenance, stats, and 24 reference tests passed as recorded above.
 
 ## Verification
 
