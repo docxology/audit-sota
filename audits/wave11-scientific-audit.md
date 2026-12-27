@@ -96,15 +96,22 @@ Duplicate checks:
   import probe from ~10.3s to ~4.6s; B3's 9 modules built locally in 135.8s
   with the shared internal cache.
 - RNT-LIGHT: `lake build` completed successfully (2,678 jobs, 76.4s after the
-  first partial run; `scripts/check_docs.py` run separately). RNT full
-  provenance/release tests were pending final capture.
+  first partial run). Full `scripts/check_docs.py` passed (14 external links),
+  `scripts/check_provenance.py` passed (7 workstreams, 8 claims, novelty gate
+  open), `scripts/generate_stats.py --check` passed, and
+  `tests/reference/test_provenance.py` + `test_release_integrity.py` passed
+  (24/24).
 - Math-results: comprehensive runner launched for all 202 non-heavy Lake roots
   with two workers, a one-large-project memory gate, 1,800s per-project
   timeout, and `LEAN_IMPORT_WORKERS=8`; heavy roots (ExactGapFamilyTwo,
   ExactUnbalanceEight, exact-query-unbalance-seven/eight, G1Window,
   binary-rota, borcea, G1 heavy variants) are isolated for sequential handling.
-  Per-project results and logs are in the rebuild result files; final counts
-  are recorded in the wave-11 verification section below.
+  At the 2026-12-27T01:50Z report snapshot, 17/202 normal projects had completed
+  with 17/17 successes (no failures); the supervised `lean-rebuild-normal`
+  service is continuing through the remaining normal roots and the eight heavy
+  roots remain queued for sequential handling. Per-project records are in
+  `/Volumes/GitVault/Local/caches/lean-rebuild-results.jsonl`; logs are in
+  `/Volumes/GitVault/Local/caches/lean-rebuild-logs/`.
 
 ## Verification
 
