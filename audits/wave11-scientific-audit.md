@@ -106,10 +106,11 @@ Duplicate checks:
   timeout, and `LEAN_IMPORT_WORKERS=8`; heavy roots (ExactGapFamilyTwo,
   ExactUnbalanceEight, exact-query-unbalance-seven/eight, G1Window,
   binary-rota, borcea, G1 heavy variants) are isolated for sequential handling.
-  At the 2026-12-27T02:11Z report snapshot, 70/202 normal projects had completed
-  with 70/70 successes (no failures); the supervised `lean-rebuild-normal`
-  service is continuing through the remaining normal roots and the eight heavy
-  roots remain queued for sequential handling. Per-project records are in
+  At the 2026-12-27T02:13Z report snapshot, 74/202 normal projects had completed
+  with 74/74 successes (no failures); the supervised resume-aware
+  `lean-rebuild-all` service is continuing through the remaining 128 normal
+  roots and will then process the eight heavy roots sequentially. Per-project
+  records are in
   `/Volumes/GitVault/Local/caches/lean-rebuild-results.jsonl`; logs are in
   `/Volumes/GitVault/Local/caches/lean-rebuild-logs/`.
 
