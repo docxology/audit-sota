@@ -21,5 +21,6 @@ Private per-lens audit reports for the pinned SOTA RESEARCH catalogue snapshot:
 - [wave15-scientific-audit.md](wave15-scientific-audit.md)
 - [wave16-scientific-audit.md](wave16-scientific-audit.md)
 - [wave17-scientific-audit.md](wave17-scientific-audit.md)
+- [wave18-scientific-audit.md](wave18-scientific-audit.md)
 
 See `README.md`, `ERRATA.md`, `METHOD_MATRIX.md`, and `results/` for the reconciled findings and corrections.

@@ -1,9 +1,11 @@
-# Itemized issues — wave-17 scientific audit integrated
+# Itemized issues — wave-18 scientific audit integrated
 
-**Status:** **205 validated issues submitted live** (188 math-results #1–35, #37–83, #96–99, #115–121, #129–132, #136–140, #146–150, #154–161, #169–185, #187–206, #209–216, #218–228, #231–236, #238–241, and #243–#249; 17 RNT-LIGHT #1–9, #11–13, and #16–20), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 205 submit-ready drafts were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#128, #133–#135, #141–#145, #151–#153, #162–#168, #186, #207, #208, #217, #229, #230, #237, #242, and #243; RNT-LIGHT #15 (tracked in `issues/issues.json` and `audits/wave5-scientific-audit.md` through `audits/wave17-scientific-audit.md`).
+**Status:** **206 validated issues submitted live** (189 math-results #1–35, #37–83, #96–99, #115–121, #129–132, #136–140, #146–150, #154–161, #169–185, #187–206, #209–216, #218–228, #231–236, #238–241, #243–#249, and #251; 17 RNT-LIGHT #1–9, #11–13, and #16–20), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 206 submit-ready drafts were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#128, #133–#135, #141–#145, #151–#153, #162–#168, #186, #207, #208, #217, #229, #230, #237, #242, #243, and #250; RNT-LIGHT #15 (tracked in `issues/issues.json` and `audits/wave5-scientific-audit.md` through `audits/wave18-scientific-audit.md`).
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
-Issues: **209** · severity: major=11, medium=73, minor=125 · submit-ready: 205 · held/resolved: 4 · **submitted: 205**
+Issues: **210** · severity: major=11, medium=73, minor=126 · submit-ready: 206 · held/resolved: 4 · **submitted: 206**
+
+Wave-18 formal adversarial audit (2026-12-27): five read-only adversarial slices audited 20 additional high-risk records across statements, definitions, notes, and Lean declarations for major/critical scientific errors. No critical or major false theorem, mismatched definition, vacuous statement, or proof-trust defect was confirmed; one minor/P3 statement-fidelity issue (ISSUE-194, Toeplitz item (iii) missing the `gamma_0 = 0` zero-denominator convention) was submitted live as #251 and fixed in PR #207. See `audits/wave18-scientific-audit.md`.
 
 Wave-17 recent-record deep audit (2026-12-27): seven net-new minor/P3 statement-fidelity and attribution issues were validated across the 18 newest 2026-12-23/24 records and submitted live as math-results #243–#249 (ISSUE-187 through ISSUE-193): binary-rota Proposition 7(d) dropped hypotheses; depolarizing-threshold Goel 0.22139222 and finite-use threshold omissions; exact-query Xu et al. priority omission; Hadwiger December t=7 and 3t−2 omissions; PPT-squared high-dimensional refutation omission; pair-mortality Mortality(2) status; and mub-ten Lemma 7 dropped hypotheses. No critical/major false theorem or vacuity was found. PRs #90, #101, #123, #124, #125, and #166 were updated, and PR #250 was opened; see `audits/wave17-scientific-audit.md`.
 
@@ -190,7 +192,7 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 ## Files
 
 - `issues/issues.json` — manifest + counts + continuation metadata + live `submission_url` values
-- `issues/submission-result.json` — live issue creation results for 205 submitted issues
+- `issues/submission-result.json` — live issue creation results for 206 submitted issues
 - `audits/remaining-issues-audit.md` — 2026-12-26 remaining-issue sanitization and submission report
 - `issues/drafts/ISSUE-NNN-*.md` — math-results drafts
 - `issues/rnt-drafts/RNT-NNN-*.md` — RNT-LIGHT drafts

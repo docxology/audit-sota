@@ -1,0 +1,53 @@
+{
+  "slice": "wave18-sci/formal-00",
+  "records_checked": [
+    "four-point-fuglede",
+    "hyperplane-cells-circumradius",
+    "harmonic-cubic-chebyshev-four",
+    "sector-three-by-three-excess"
+  ],
+  "candidates": [],
+  "no_issue_records": [
+    {
+      "record": "four-point-fuglede",
+      "reason": "Adversarially checked the full formal statement (`FourPointFuglede.Statement`, `Main.main` and all supporting declarations) against the README/note. The four components of `Statement` match the mathematical theorem: (a) `fourConstants` is least `3/2` across all orders and already at order 4; (b) for every injective `a : Fin 4 → ℂ`, `ptolemyConstant a` is least both for `spectrumConstants (range a)` across all orders and for the single diagonal matrix (`matrixConstants`); (c)/(d) pairs with union spectrum `ncard`/`encard ≤ 4` in every unitarily invariant seminorm and in arbitrary complex Hilbert spaces. Checked the angle convention in `ptolemyConstant` (angle between `side a k` and `-side a (k+1)`, exactly the triangle interior angle), the three side products, the equality/extreme characterizations (`ptolemyConstant_eq_one_iff`, `ptolemyConstant_eq_three_halves_iff`), the lower-bound witness (`exists_extremal`) and its handling of negative candidate constants in `le_of_mem_matrixConstants`, the C*-algebra unitary three-term decomposition, the extension from ≤4 points, and the explicit extremal matrix with commutator norms 6 and 9 (`extremal_commutators`). Zero/singleton the lower dimensions are harmless (n=4 fixes the constant in part (a)); `IsLeast` correctly encodes attainment, not just a bound. No formal encoding mismatch, missing hypothesis, vacuity, or changed constant found."
+    },
+    {
+      "record": "hyperplane-cells-circumradius",
+      "reason": "Checked `HyperplaneCells.Statement` and `Main.main` against the theorem. `bits` uses `0 ≤ ⟪a i, x⟫ + τ i` (matching the README's ≥ convention), `Recovers` quantifies over all `‖x‖ ≤ 1` with a total decoder on bit patterns, and `errors n m` is the set of achievable worst-case errors; `IsLeast (errors n n) √(1-1/n)` and `IsLeast (errors n m) 1` correctly assert attainment of the infima for n ≥ 2. Checked the boundary/open-cell handling (`cellsBounded_of_recovers` only bounds cells with a point strictly off all hyperplanes, correctly because boundary points are limits), the rank-deficient case (ρ ≥ 1 via `one_le_of_orthogonal`), the m < n case including m=0 (`one_le_of_lt`), the n=1 exclusion (formula would wrongly give 0), the coordinate-hyperplane upper bound (ties at x_i=0 assigned bit 1 with decoder ±1/n still satisfy the error bound), and the water-filling lower bound. No quantifier, strictness, normalization, or off-by-one defect."
+    },
+    {
+      "record": "harmonic-cubic-chebyshev-four",
+      "reason": "Checked `HarmonicCubicFour.Statement`, `Main.main`, `Three.three`, and the key definitions (`IsHarmonicCubic`, `supNorm`, `meanSq`, `ratio`, `IsSmallestRatio`, `lawson`). `IsHarmonicCubic` is homogeneous degree 3 with zero `laplacian`; `supNorm` is the sup of |p| on the unit sphere; `meanSq` is the average `⨍ ... ∂ volume.toSphere` — a subtle point is that `Measure.toSphere` is itself unnormalized (a surface measure), but the `⨍` average divides by the total measure, so this is exactly the normalized probability σ used in the README and Tkachev's conjecture. `IsSmallestRatio` correctly encodes attainment (`IsLeast` over ratios of nonzero harmonic cubics) and the equality case as p = c·q(A·) with c ≠ 0 and a linear isometry A (`Space n ≃ₗᵢ[ℝ] Space n`), covering orthogonal rotations/reflections. The Lawson cubic `(X0^2-X1^2)X2 - 2X0X1X3 = Re(z²o)` matches the note; `lawson_facts` proves ratio 32/9 and the dimension-three companion uses `prodForm = X0*X1*X2` with ratio 35/9. The three-dimensional maximum/mean (1/27, 1/105) and four-dimensional (4/27, 1/24) are consistent. No vacuous domain, scaling issue, or statement mismatch."
+    },
+    {
+      "record": "sector-three-by-three-excess",
+      "reason": "Checked `SectorThree.Statement`, `Main.main`, `Sector.lean`, `Phi.lean` and `Data.lean`. `sector` is `{0} ∪ {|arg z| ≤ α}`; `numRange` is `{x* A x : ‖x‖ = 1}`; `phi` matches the quoted formula `tanh(πy/4)(sin α + √(sin²α + sinh²(αy)))/sinh(αy)` exactly. `Statement` asserts `BddAbove (phi (π/16) '' Ioi 0)` and the existence of A, p, q with `numRange A ⊆ sector`, `q.eval z ≠ 0` and `‖p.eval z‖ ≤ ‖q.eval z‖` on the closed sector, `IsUnit (aeval A q)` (q(A) invertible), and x ≠ 0 with the strict norm comparison against `sSup`. Checked the certificate against the README: B, E, τ=1989/10000, g1=2.44−1.91i, g2=0.31−0.24i, w, and A=BEB agree with `Bz`, `ez`, `g1`, `g2`, `wz`, `Ac`; the scaling factors in `Pz`, `Qz`, `aeval_pA`, `aeval_qA` are consistent, and direct computation gives ‖p(A)q(A)^{-1}x‖/‖x‖ ≈ 1.5784. `key_ineq` plus `phi_le` (≤197/125=1.576) proves the strict comparison. No missing invertibility hypothesis, wrong quantifier, or mismatched data."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "four-point-fuglede",
+      "existing_issue": "ISSUE-012, ISSUE-032, ISSUE-033, ISSUE-034",
+      "reason": "Existing issues only concern catalogue-summary hedge wording, unnamed open-problem list attribution, author-evidence links and hyperlinked citations. Prior wave14 lit-a/proof-trust, wave15 frontier/shared-lean and wave16 formal-scope/statement-semantics/triviality/contradictions checked the declarations and found no scientific defect. No candidate duplicate."
+    },
+    {
+      "record": "hyperplane-cells-circumradius",
+      "existing_issue": "ISSUE-012, ISSUE-032, ISSUE-034",
+      "reason": "Existing mentions are the same generic attribution/documentation items plus the catalogue hedge; no mathematical issue. Prior wave14 lit-a/proof-trust, wave15 frontier/shared-lean and wave16 formal-scope/statement-semantics etc. recorded no scientific issue. No candidate duplicate."
+    },
+    {
+      "record": "harmonic-cubic-chebyshev-four",
+      "existing_issue": "ISSUE-012, ISSUE-032, ISSUE-034, ISSUE-053, ISSUE-148",
+      "reason": "Existing issues cover hedge wording, citations, documentation uniformity, and the stale lean-README Scope note about Del Gobbo's later unrefereed Hsiang-attainment counterexample claim; Del Gobbo corroborates the 35/9 and 32/9 ratio theorem and does not contradict it. Prior wave14 cross-rnt/proof-trust and wave15 frontier/shared-lean plus wave16 formal-scope etc. found no scientific defect. No candidate duplicate."
+    },
+    {
+      "record": "sector-three-by-three-excess",
+      "existing_issue": "ISSUE-012, ISSUE-032, ISSUE-034, ISSUE-053",
+      "reason": "Existing mentions are attribution/citation/documentation items. Prior wave14 lit-c/proof-trust, wave15 frontier/shared-lean and wave16 formal-scope/statement-semantics/triviality/contradictions checked the same declarations and found no scientific defect. No candidate duplicate."
+    }
+  ],
+  "unverified_notes": [
+    "External literature attributions (Kamowitz, Moore-Weiss, Aleksandrov-Peller; Knudson-Saab-Ward; Tkachev and Del Gobbo; Putinar-Tsikalas and Crouzeix) were not re-read; they were verified against prior wave12/14/16 audit notes. The four Lean projects contain no sorry, admit, custom axiom, unsafe, extern or native_decide declarations; no builds or tests were run per assignment constraints."
+  ]
+}

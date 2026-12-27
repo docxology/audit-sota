@@ -1,0 +1,98 @@
+{
+  "slice": "wave18-sci/formal-01",
+  "records_checked": [
+    "sector-two-by-two-constant",
+    "toeplitz-splitting-explicit",
+    "sinkhorn-uniform-contraction",
+    "triangular-two-paving-limit"
+  ],
+  "candidates": [
+    {
+      "id": "W18-F01-01",
+      "record": "toeplitz-splitting-explicit",
+      "title": "toeplitz-splitting README item (iii) omits the gamma_0 = 0 exception when s = 0 or S(c) = 0",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "affected": [
+        "problems/toeplitz-splitting-explicit/README.md:11"
+      ],
+      "evidence": [
+        {
+          "path": "problems/toeplitz-splitting-explicit/README.md",
+          "line": 11,
+          "quote": "- (iii) If $`d=d_1(c)\\gt0`$ and $`c_m=0`$ for $`|m|\\gt s`$, then with $`\\gamma_0=\\frac1s\\log\\bigl(1+\\frac d{2\\sum_{m\\ne0}|c_m|}\\bigr)`$, $`\\sigma_i(T_n(b))\\le\\frac{2\\|c\\|_1^2}d\\,q_n(\\gamma_0)`$ if $`n\\le i+|\\kappa|`$."
+        },
+        {
+          "path": "problems/toeplitz-splitting-explicit/toeplitz-splitting-explicit.pdf",
+          "line": null,
+          "quote": "(iii) Let d = d_1(c) > 0, and let s >= 0 be an integer such that c_m = 0 for |m| > s. Put gamma_0 = (1/s) log(1 + d/(2 S(c))), and gamma_0 = 0 if s = 0 or S(c) = 0."
+        },
+        {
+          "path": "problems/toeplitz-splitting-explicit/GUIDE.pdf",
+          "line": null,
+          "quote": "(iii) If d = d_1(c) > 0 and c_m = 0 for |m| > s, put gamma_0 = (1/s) log(1 + d/(2 S(c))) (gamma_0 = 0 if s = 0 or S(c) = 0); then sigma_i(T_n(b)) <= (2 ||c||_1^2 / d) q_n(gamma_0) if n <= i + |kappa|."
+        },
+        {
+          "path": "problems/toeplitz-splitting-explicit/lean/ToeplitzSplitting/Statement.lean",
+          "line": "55-58,69-72",
+          "quote": "3. an admissible exponent in terms of the coefficients: if `c` is supported in `[-s, s]` and `d = gap c 1 > 0`, the last `|κ|` singular values are at most `(2 ‖c‖_∞² / d) e^{-γ(n+1-|κ|)}` with `γ = log (1 + d / (2 ∑_{m ≠ 0} |c_m|)) / s` (with `x / 0 = 0`); ... (0 < gap c 1 → ∀ s : ℕ, (∀ m : ℤ, c m ≠ 0 → m.natAbs ≤ s) → ∀ i : ℕ, n ≤ i + κ.natAbs → sv ... ≤ 2 * supNorm c 1 ^ 2 / gap c 1 * decay κ n (Real.log (1 + gap c 1 / (2 * offSum c)) / s))"
+        },
+        {
+          "path": "problems/toeplitz-splitting-explicit/lean/README.md",
+          "line": "54-55",
+          "quote": "Orders `n ≤ |κ|` and `κ = 0` are included. Division by zero is zero in Lean: for `offSum c = 0` or `s = 0` the exponent of item 3 is `0`."
+        }
+      ],
+      "external_evidence": [],
+      "claim": "README item (iii) prints gamma_0 = 1/s * log(1 + d / (2 * sum_{m != 0} |c_m|)) with no zero-denominator convention. The research note and Guide state gamma_0 = 0 if s = 0 or S(c) = 0, and the Lean docstring/README say division by zero is zero and item 3's exponent is 0 when offSum c = 0 or s = 0.",
+      "why_wrong": "The formula is undefined (division by s and by 2 * sum_{m != 0}|c_m|) in the nonempty degenerate class allowed by the stated hypotheses. Take c = 1 (a Laurent polynomial), d = d_1(c) = 1 > 0, and s = 0: c_m = 0 for |m| > s, while sum_{m != 0}|c_m| = 0 and s = 0. Even choosing s = 1, the denominator sum_{m != 0}|c_m| remains 0. The note and Guide use gamma_0 = 0 there, so q_n(0) = 1 and the bound 2 * 1^2 / 1 * 1 = 2 holds trivially (indeed T_n(1) has all singular values 1 or 0, and its last |kappa| singular values are 0 for nonzero kappa). Lean's Statement also evaluates the displayed expression to 0 via the x / 0 = 0 convention documented in Statement.lean and lean/README.md. Thus the formal theorem, note, and Guide are correct; only the root README's displayed definition of gamma_0 drops the degenerate-case convention and is incomplete as written.",
+      "proposed_fix": "In problems/toeplitz-splitting-explicit/README.md:11, state s >= 0 as an integer and add '(with gamma_0 = 0 if s = 0 or sum_{m != 0}|c_m| = 0)', matching the note, Guide, Statement.lean docstring and lean/README.md. No Lean statement, note, Guide, or proof change is needed.",
+      "duplicate_check": "ISSUE-155 covers only README item (v) at line 13 (missing kappa*gamma <= 0); ISSUE-012 concerns the 'precise form / stated by us' summary hedge; ISSUE-032/034/053 concern generic attribution/citations/documentation. A text search of issues/issues.json, issue drafts, audits and wave12-17 candidate JSON/MD files for 'offSum', 'gamma_0', 'item (iii)', 's = 0' and 'S(c) = 0' found no issue or candidate for this zero-denominator omission. Wave14 statement checked item (iii) and noted only the Lean x/0 = 0 convention in lean/README.md; no candidate was filed for the missing README exception."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "sector-two-by-two-constant",
+      "reason": "Adversarially checked `SectorTwo.Statement`, `Main.main`, `phi_le`, `taylor_sign`, `three_lt`, `sin_sq_le`, `pow_sub_pow_ge`, and `Sanity` (`bound_at_quarter`, `phi_pos`, `statement_witness`) against the README, lean/README, Guide and note. `phi` and `bound` match the source-printed formula and b(alpha) exactly; `Statement` asserts for every 0 < alpha < pi/4 the pointwise bound phi alpha y <= bound alpha for all y > 0, bound alpha < 2^(1-2alpha/pi), BddAbove (phi alpha '' Ioi 0), and sSup ... < 2^(1-2alpha/pi). Checked the pi/4 endpoint (both constants sqrt 2), strict interior exponential inequality (true by concavity/numerical probing), nonempty Ioi 0, no vacuous quantifier, no coercion/formula typo. Outside-Lean limitation (the formula is not identified with a matrix/operator constant) and Crouzeix attribution are explicitly disclosed; prior wave14/16 literature checks verified the Putinar-Tsikalas quote. No formal falsehood, missing hypothesis, or net-new defect."
+    },
+    {
+      "record": "sinkhorn-uniform-contraction",
+      "reason": "Adversarially checked `SinkhornUniform.Statement`, `IsFactor`, `Kernel`, `osc`, `halfStep`, `localFactor`, `secondValue`, `Final.main`, `exists_kernel`, `exists_kernel_second`, `exists_unique_factor`, `Kernel.contr`, `Odds.sub_le_factor`, `Local.localFactor_le`/`le_localFactor`, `Spectral.secondValue_le`/`le_secondValue` against README, note and Guide. Verified n >= 2, kappa >= 1; branch condition `Even n ∨ (n-1)^2 <= kappa (n-3)^2` (both casts agree for n >= 2); quadratic branch existence/uniqueness with 0 <= t and t(n-2) < 1; `localFactor` is the infimum/limsup ratio and `IsGreatest` includes attainment by an extremal block kernel; second-singular-value clause is restricted to `Even n ∨ n = 3`; cross-ratio quantification over all quadruples is equivalent to 'all cross ratios at most kappa' for kappa >= 1; n=2, n=3, kappa=1 boundaries all behave correctly. The only overreach is the README/Guide headline claim that the quadratic root is 'strictly smaller' without kappa > 1 and beyond the n=3 Lean comparison, already tracked by ISSUE-151. No net-new theorem, definition, quantifier, or hypothesis defect."
+    },
+    {
+      "record": "triangular-two-paving-limit",
+      "reason": "Adversarially checked `TriangularLimit.Statement`, `Main.main`, `exists_matrix`, `supBeta₂`, `beta₂`, `compress`, `IsStrictUpper`, `Good`, `exists_unitary`, `block_dichotomy`, `le_max_compress` against README Theorem 1/2, note and Guide. `supBeta₂` is the sSup over the nonzero strictly upper triangular matrices of order n, with empty sSup = 0 for n <= 1; `beta₂` includes empty/full index sets only adding the value one; `Good` matches the README delta-good block definition. `main` proves Tendsto supBeta₂ atTop (nhds 1) along N with an explicit sqrt(1-delta^2) lower bound for every n >= 6m; the xPos/yPos maps are injective with yPos < xPos, order 12 for m=2, and `le_max_compress` covers all S (including empty/full via complements). Checked the fixed Hadamard m=2 construction: the matrix is independent of delta > 1/sqrt 2, so the construction yields beta_2 >= 1/sqrt 2; numeric finite-subset check also gives beta_2 = 1/sqrt 2. No vacuity, missing hypothesis, wrong quantifier, or cross-record contradiction with the companion no-attainment theorem. No net-new issue."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "sector-two-by-two-constant",
+      "existing_issue": "ISSUE-032, ISSUE-034, ISSUE-053",
+      "reason": "Existing issues are generic attribution/citation/documentation items only (unnamed open-problem list, hyperlink metadata, uniformizing Statement/notes). Prior wave12 slice-06/09, wave14 lit-c/proof-trust/frontier, wave15 shared-lean/zero-issue and wave16 formal-scope/statement-semantics/triviality/contradictions checked this record and found no scientific defect. No candidate duplicate."
+    },
+    {
+      "record": "toeplitz-splitting-explicit",
+      "existing_issue": "ISSUE-012, ISSUE-155",
+      "reason": "ISSUE-155 covers README item (v) at line 13 (missing kappa*gamma <= 0); ISSUE-012 covers the catalogue-summary 'precise form / stated by us' hedge. Prior wave12 slice-11, wave14 statement, wave15 frontier/shared-lean and wave16 formal-scope/statement-semantics checked Statement/Main and found no other defect. Search for gamma_0/offSum/s=0/item (iii) found no candidate for the item (iii) zero-denominator convention; the new candidate is distinct."
+    },
+    {
+      "record": "sinkhorn-uniform-contraction",
+      "existing_issue": "ISSUE-012, ISSUE-032, ISSUE-151",
+      "reason": "ISSUE-151 covers the README/Guide 'strictly smaller' comparison at kappa=1 and the unproved general odd n comparison; ISSUE-012/032 are generic summary/attribution items. Prior wave12 slice-09, wave14 proof-trust/statement, wave15 frontier/shared-lean and wave16 formal-scope/statement-semantics checked Statement/Main and found no formal defect. No net-new candidate."
+    },
+    {
+      "record": "triangular-two-paving-limit",
+      "existing_issue": "",
+      "reason": "No issue in issues/issues.json mentions this record. Prior wave12 slice-11, wave14 cross-rnt/lit-d, wave15 zero-issue and wave16 formal-scope/statement-semantics/triviality/contradictions record no scientific issue. No candidate duplicate."
+    }
+  ],
+  "unverified_notes": [
+    "No builds, tests, or formatters were run per assignment. The four Lean projects contain no project-level sorry/admit/axiom/opaque/unsafe/extern/native_decide declarations (dependency packages do contain their own sorry/test files); earlier wave12 rebuild logs report success for all four records, but that evidence was not rerun.",
+    "External literature attributions (Putinar-Tsikalas/Crouzeix; Böttcher/Reichel-Trefethen/Roch-Silbermann; Peyré-Cuturi/Birkhoff/Gaubert-Qu; Weiss-Zarikian/Casazza et al.) were not re-read from primary sources in this pass; they were checked against prior wave12/14/16 audit notes.",
+    "Numerical probing was used only to sanity-check constants (sector b(alpha)/2^(1-2alpha/pi) gap, triangular m=2 beta_2); it is not part of the proofs, which are read from the Lean statements and prior verified builds."
+  ]
+}

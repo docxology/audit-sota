@@ -1,0 +1,55 @@
+{
+  "slice": "wave18-sci/formal-03",
+  "records_checked": [
+    "bipartite-three-moves",
+    "vertex-cover-reconfiguration-kernel",
+    "two-colour-rado-numbers",
+    "lattice-irreducible-transference"
+  ],
+  "candidates": [],
+  "no_issue_records": [
+    {
+      "record": "bipartite-three-moves",
+      "reason": "Adversarially checked Statement, StatementGreatest, StatementDecision, Criterion, IntervalTest, Roof, Zigzag, base, roofRound, zigzagRound, roofLargest, zigzagLargest, decideThree, Main.main/three_iff, Greatest.greatest, Decision.decision/decideThree_snd, Anchors, Sanity and Polytope.skeletonIso/criterion_polytope against the note and README. The eight lazy-step words map exactly to P=Q, the two interval tests, the four roof tests (including the R^c complements) and the two zigzag tests; anchors u=w are allowed; base is exactly (B union {u,w}) \\ A, so its nonemptiness and the Proposition 15 counterexample match; the roof and zigzag rounds, fixed-point extraction and counts match the note's clauses. Checked degenerate cases: empty V (all counts 0 and P=Q), singleton symmetric differences, isolated vertices and either bipartition choice, and n=1. The round arithmetic 2(n^4+n^3)+4n^2(3n^2+2n+1)+2n^2(4n^2+3n+2)=22n^4+16n^3+8n^2 <= 46n^4 is exact and matches decideThree_snd. RouteWithin uses nonempty connected symmetric difference (Chvatal adjacency), and Polytope proves exposure of the actual stable-set polytope segment, including the single-vertex difference case. Source reading checked against arXiv:2604.24132v2: Theorem 1, Theorem 6, Theorem 29, Theorem 30, Observations 4, 5 and 27, Section 4.4 and the exact Section 6 quotation all match. No mismatch, missing hypothesis, wrong quantifier or false formalized statement found."
+    },
+    {
+      "record": "vertex-cover-reconfiguration-kernel",
+      "reason": "Adversarially checked joint_kernel, EndpointCrown.joint_kernel/tar_iff/tj_iff/project_card/lift_cover/remainder_card, pad_jump, two_k_kernel, tar_kernel, constructKernel_correct, kernelWork_poly, computedCrown_correct, BipartiteMatching.crown_certificate, residual_crown_of_flow and the SubdividedClique example. The refined maximum-flow crown gives exactly the two required saturations and H subset S intersect T; the induced R=V\\(W union H) satisfies |S intersect R|+h=|S|, |T intersect R|+h=|T| and |R| <= |S intersect R|+|T intersect R| (hence |R|<=2k'<=2k for equal-size endpoints). Both path equivalences hold for every length bound: TAR for all capacities K>=max(|S|,|T|) with shift K-h, and TJ by the direct pad_jump argument (not dependent on the cited conversion). Edge cases V empty, k=0, disjoint endpoints, unequal endpoint sizes, empty U/W/H and K=0 behave correctly. kernelWork_poly bounds the actual executable residual-augmentation construction by a polynomial in n (Point card 4(n+1), boundary <= U+D+UD <= 2n+n^2). The reading of Bousquet-Cranston STACS 2026 (open status for linear kernel of TJ vertex-cover reconfiguration, quadratic bound of Mouawad et al.) and of Kaminski-Medvedev-Milanic Theorem 3.1 was checked: KMvM's TAR parameter s permits independent sets of size at least s-1, so under complementation this is exactly cover capacity k+1, making the note's factor-two identity and capacity bookkeeping correct. The subdivided-clique sizes and m=5 nuance match the Lean statements. No scientific defect found."
+    },
+    {
+      "record": "two-colour-rado-numbers",
+      "reason": "Adversarially checked Forces, IsRadoNumber, StatementSquare, StatementProduct, value_eq, forces_square, main_square, not_forces_square, lower_arith, not_forces_product, main_product, solution_iff, family_min and the Sanity examples. Forces quantifies over all two-colourings of the natural numbers with x,y,z in {1,...,N}; this is equivalent to colouring {1,...,N}, allows repeated variables as claimed, and IsRadoNumber is IsLeast, so existence and minimality are both formalized. The lower-bound arithmetic 2*floor(N/q)+1 <= q^2 is equivalent to 2*floor(N/q) < q^2 and holds for every N < q*ceil(q^2/2), including q=2,3; the Boolean red predicate is the exact complement of the note's blue condition. The product colouring is exactly Lemma 3 with v+T<b^2, and at N=(mb)^2 gives v+T=m^2b+mb+m<b^2 for m>=2, b>=m^2+m+1; the m=2,b=7 case gives x+14y=98z on {1,...,196}. Source Conjecture 3.7, Conjecture 6.1, Theorems 3.5 and 3.6 were checked against arXiv:1206.4885v1 and match. The q=1 degeneracy is explicitly acknowledged in the README/note (so the 'as conjectured' wording is qualified), and the dropped Banerjee a>=2 hypothesis is existing ISSUE-156. No false theorem, wrong quantifier or formalization gap found."
+    },
+    {
+      "record": "lattice-irreducible-transference",
+      "reason": "Adversarially checked HermiteStatement, Statement, IdealStatement, TwoBlockStatement, NTRUStatement, hermite_main, main, ideal_main, ideal_linear_bound, twoBlock_main, ntru_main, ntru_linear_bound, hermiteConstant_even_le, successiveMinimum, dualLattice, ActsIrreducibly, hermiteConstant, idealLattice, ntruLattice and the Sanity witnesses. Definitions match the note: successiveMinimum via real span finrank, dualLattice by integral inner products, Hermite constant as supremum, irreducibility over all nonzero G-invariant subgroups of L, coefficient embedding and NTRU congruence g=hf mod q. Checked non-degeneracy and boundary cases: Nontrivial E forces dimension >=1 for Theorems 2 and 4; the ideal linear bound (n+2)/pi correctly requires n>=2 (Lean uses k+1), since it fails at n=1; NTRU accepts q=1 and k=0 (n=1) correctly; gamma_1=1 and the N=1 Hermite bound are sharp. Verified the mathematical mechanisms: dual irreducibility via the annihilator argument, two-block stretch covolume (ab)^-n and covol(L)=q^n from isoduality, finrank decomposition over ideals giving invariant-subgroup ranks 0,n,2n, the isoduality M*=q^-1 phi(M) for phi(f,g)=(bar g,-bar f), and m! <= ((m+1)/2)^m for the linear bound. External attributions rechecked: Fukshansky-Petersen Corollary 1.3 (all cyclotomic ideal lattices are well-rounded), Oggier-Liu-Liu gamma'_N<=gamma_N, Peikert-Rosen dual ideal lattices; de Boer et al. Lemmas 2.12-2.14, Banaszczyk/Bost and Gama-Howgrave-Graham-Nguyen were confirmed in prior wave checks. No false theorem, missing hypothesis or definition mismatch found."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "bipartite-three-moves",
+      "existing_issue": "ISSUE-032, ISSUE-091",
+      "reason": "ISSUE-032 is the unnamed open-problem-list attribution item; ISSUE-091 concerns the catalogue summary's greatest-feasible-set wording, not the note or Lean theorem. Prior wave12 slice-02, wave14 proof-trust, wave15 frontier/shared-lean and wave16 formal-scope/statement-semantics/triviality all checked the declarations and recorded no scientific defect. No candidate duplicate."
+    },
+    {
+      "record": "vertex-cover-reconfiguration-kernel",
+      "existing_issue": "ISSUE-013, ISSUE-071, ISSUE-182",
+      "reason": "ISSUE-013 is the cross-cutting missing lake exe cache get step in this record's README; ISSUE-071 and ISSUE-182 cover the shared/renamed ResidualFlow support library and disclosure inventory, not the kernel theorem. Prior wave12 slice-12, wave14 proof-trust, wave15 frontier/shared-lean/shared-review and wave16 formal-scope/statement-semantics/triviality recorded no scientific defect. No candidate duplicate."
+    },
+    {
+      "record": "two-colour-rado-numbers",
+      "existing_issue": "ISSUE-156",
+      "reason": "ISSUE-156 concerns the README's citation of Banerjee's bound a^3-a^2 without the hypothesis a>=2; the note and Lean theorem statements are unaffected. Prior wave12 slice-11 (W12-S11-03), wave14 statement/proof-trust, wave15 frontier/shared-lean and wave16 formal-scope/statement-semantics/triviality checked the theorems and found no scientific defect. No candidate duplicate."
+    },
+    {
+      "record": "lattice-irreducible-transference",
+      "existing_issue": "ISSUE-012, ISSUE-032",
+      "reason": "ISSUE-012 is the dropped 'precise form / stated by us' hedge in catalogue summaries; ISSUE-032 is the unnamed open-problem-list provenance item. Neither concerns the mathematics. Prior wave12 slice-06, wave14 lit-b/proof-trust, wave15 frontier/shared-lean and wave16 formal-scope/statement-semantics/triviality checked the declarations and external citations and found no scientific defect. No candidate duplicate."
+    }
+  ],
+  "unverified_notes": [
+    "Static source/declaration/definition comparison against snapshot d4a06d49ec8641a3e308f8447216cdc5d2685bb2 only; per assignment no builds, tests, formatters, target edits or axiom-print runs were performed. All four Lean projects were scanned for sorry, admit, axiom, opaque, unsafe, native_decide, implemented_by, extern and partial declarations: none found.",
+    "External sources checked directly: Cardinal et al. arXiv:2604.24132v2 (Theorems 1, 6, 29, 30, Observations 4, 5, 27, Sections 4.4 and 6), Gasarch-Moriarty-Tumma arXiv:1206.4885v1 (Conjectures 3.7 and 6.1, Theorems 3.5 and 3.6), Bousquet-Cranston arXiv:2506.03319 / STACS 2026 (open TJ vertex-cover linear-kernel status), Kaminski-Medvedev-Milanic arXiv:1008.4563v3 Theorem 3.1, Fukshansky-Petersen arXiv:1101.4442v3 Corollary 1.3, Oggier-Liu-Liu arXiv:2501.08105 abstract, and Aliniaeifard et al. arXiv:1804.00360v3 Proposition 16. Remaining literature (Stanley, Lee, Ikebe-Tamura, Hibi-Li, Peikert-Rosen, Bost, de Boer et al., Gama et al.) was relied on prior wave checks or standard attribution.",
+    "The two-colour README phrase 'each exactly as they posed it' sits beside an explicit q>=2 range and the note's own q=1 explanation; the source Conjecture 6.1 prints q in N without excluding q=1. This is a minor wording/qualification nuance already adjacent to ISSUE-156, not promoted as a new scientific finding for this major/critical wave."
+  ]
+}
