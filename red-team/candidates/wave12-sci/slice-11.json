@@ -1,0 +1,258 @@
+{
+  "slice": "slice-11",
+  "records_checked": [
+    "thrackle-pattern-laws-even-eight",
+    "three-position-memory",
+    "threshold-entropy-product-measures",
+    "toeplitz-splitting-explicit",
+    "token-sliding-distances",
+    "totient-pair-omega",
+    "tree-cover-degeneracy",
+    "tree-path-covers",
+    "tree-slides-not-quadratic",
+    "triangular-two-paving",
+    "triangular-two-paving-limit",
+    "tridisc-tetrablock-least-size-three",
+    "two-colour-rado-numbers",
+    "two-column-equality",
+    "two-moves-on-bipartite-polytopes",
+    "unitary-evolution-dilations",
+    "varopoulos-quadratic-constant"
+  ],
+  "candidates": [
+    {
+      "id": "W12-S11-01",
+      "record": "tree-cover-degeneracy",
+      "title": "README's component inequality 2M_+(G) >= n + kappa fails for connected graphs",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "affected": [
+        "problems/tree-cover-degeneracy/README.md:11"
+      ],
+      "evidence": [
+        {
+          "path": "problems/tree-cover-degeneracy/README.md",
+          "line": 11,
+          "quote": "In particular the inequality holds when the minimum degree is at least $`\\lceil n/2\\rceil\\ge1`$. For connected $`G`$ the proof is the chain $`T(G)\\le\\lceil n/2\\rceil\\le l(G)\\le M_+(G)`$; with $`\\kappa`$ connected components it becomes $`2T(G)\\le n+\\kappa\\le2M_+(G)`$."
+        },
+        {
+          "path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Disconnected.lean",
+          "line": 19,
+          "quote": "theorem two_mul_treeCoverNumber_le (G : SimpleGraph V) :\n    2 * treeCoverNumber G \u2264 Fintype.card V + Nat.card G.ConnectedComponent := by"
+        },
+        {
+          "path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Disconnected.lean",
+          "line": 60,
+          "quote": "theorem maxPsdNullity_component_le (G : SimpleGraph V) (c : G.ConnectedComponent)\n    [Fintype c.supp] :\n    maxPsdNullity (G.induce c.supp) + Nat.card G.ConnectedComponent \u2264 maxPsdNullity G + 1 := by"
+        },
+        {
+          "path": "problems/tree-cover-degeneracy/lean/TreeCoverDegeneracy/Disconnected.lean",
+          "line": 163,
+          "quote": "theorem main_all {V : Type*} [Fintype V] (G : SimpleGraph V)\n    (h : DegeneracyAtLeast G ((Fintype.card V + 1) / 2)) :\n    treeCoverNumber G \u2264 maxPsdNullity G := by"
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "The README says the connected proof extends to kappa components as the chain 2T(G) <= n + kappa <= 2M_+(G). The last inequality is false for connected graphs (kappa = 1). For the 4-cycle C4, n = 4, kappa = 1, T(C4) = 2 and M_+(C4) = 2 (the Gram matrix of (1,0), (1,1), (0,1), (1,-1) is positive semidefinite of rank 2 with the C4 zero pattern), so 2T = 4 <= n + kappa = 5 but n + kappa = 5 > 2M_+ = 4. The actual note handles kappa = 1 and kappa >= 2 separately: for kappa = 1, T <= ceil(n/2) <= M_+; for kappa >= 2, 2T <= n + kappa <= n + 2kappa - 2 <= 2M_+. The Lean component lemma gives the required weaker bound M_+(G[c]) + kappa <= M_+(G) + 1, i.e. M_+(G) >= ceil(n/2) + kappa - 1, so the theorem and Lean proof are unaffected; only the added README chain is wrong. This claim is not mentioned in any existing issue.",
+      "suggested_fix": "Replace the false chain by a case split matching the note and Lean: state `2T(G) <= n + kappa`, use `T(G) <= ceil(n/2) <= M_+(G)` when kappa = 1, and `n + kappa <= n + 2*kappa - 2 <= 2M_+(G)` when kappa >= 2 (or write `2T(G) <= n + kappa <= 2M_+(G) + 1` and explain the parity step)."
+    },
+    {
+      "id": "W12-S11-02",
+      "record": "toeplitz-splitting-explicit",
+      "title": "README item (v) omits the requirement kappa*gamma <= 0 and is false as written",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "affected": [
+        "problems/toeplitz-splitting-explicit/README.md:13"
+      ],
+      "evidence": [
+        {
+          "path": "problems/toeplitz-splitting-explicit/README.md",
+          "line": 13,
+          "quote": "- (v) For a Toeplitz perturbation $`T_n(e)`$ the lower bound holds up to $`\\|e\\|_1`$. The last $`|\\kappa|`$ singular values remain exponentially small whenever $`e^{-\\kappa\\gamma}\\|e\\|_{e^\\gamma}\\lt d_{e^\\gamma}(c)`$."
+        },
+        {
+          "path": "problems/toeplitz-splitting-explicit/lean/ToeplitzSplitting/Statement.lean",
+          "line": 81,
+          "quote": "      (\u2200 \u03b3 : \u211d, (\u03ba : \u211d) * \u03b3 \u2264 0 \u2192\n        Real.exp (-((\u03ba : \u211d) * \u03b3)) * supNorm e (Real.exp \u03b3) < gap c (Real.exp \u03b3) \u2192\n        \u2200 i : \u2115, n \u2264 i + \u03ba.natAbs \u2192\n          sv (toeplitz n (shift \u03ba c) + toeplitz n e) i \u2264\n            (supNorm c 1 + supNorm e 1) ^ 2 /\n              (gap c (Real.exp \u03b3) - Real.exp (-((\u03ba : \u211d) * \u03b3)) * supNorm e (Real.exp \u03b3)) *\n              decay \u03ba n \u03b3))"
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "The note and Lean statement of item (v) quantify only over real gamma with kappa*gamma <= 0; the root README drops that restriction. Without it the README claim fails. Take e = 0, kappa = 1, c(z) = 1 + z^{-1} (a Laurent polynomial), so b = z^kappa c = 1 + z, and gamma = 1. On |z| = e^1, c(z) = 1 + z^{-1} has values in the circle of centre 1 and radius e^{-1} < 1, so d_{e^gamma}(c) = 1 - e^{-1} > 0, while e^{-kappa*gamma} ||e||_{e^gamma} = e^{-1} * 0 = 0 < 1 - e^{-1}. Thus the README condition holds, but T_n(1 + z) is bidiagonal with singular values 2 cos(k*pi/(2n+1)); its last singular value is 2 sin(pi/(4n+2)) = O(1/n), not exponentially small. The omitted hypothesis is exactly kappa*gamma <= 0 (for kappa > 0 this excludes gamma = 1). The root item (iii)'s division by s is separately handled in Lean by the x/0 = 0 convention, but item (v)'s missing domain condition is a genuine false claim. No existing issue or prior candidate mentions item (v) or kappa*gamma.",
+      "suggested_fix": "Restore the quantifier `for every real gamma with kappa*gamma <= 0` in item (v), matching the note and `ToeplitzSplitting/Statement.lean:81`; if the qualitative phrase `remain exponentially small` is kept, state `gamma != 0` or write the actual quantitative bound with `q_n(gamma)` and the perturbation denominator."
+    },
+    {
+      "id": "W12-S11-03",
+      "record": "two-colour-rado-numbers",
+      "title": "README omits Banerjee's hypothesis a >= 2 from the cited upper bound a^3 - a^2",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "citations",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "affected": [
+        "problems/two-colour-rado-numbers/README.md:33"
+      ],
+      "evidence": [
+        {
+          "path": "problems/two-colour-rado-numbers/README.md",
+          "line": 33,
+          "quote": "The statements about the literature, namely the wording of the two conjectures, Theorems 3.5 and 3.6 of the source and the upper bound $`a^3-a^2`$ of Banerjee for $`x+ay=a^2z`$, are cited and lie outside Lean."
+        },
+        {
+          "path": "problems/two-colour-rado-numbers/README.md",
+          "line": 20,
+          "quote": "Pairs $`a\\ge2b-1`$ outside the family of Theorem 2 are not treated."
+        }
+      ],
+      "external_evidence": [
+        {
+          "url": "https://www.cs.umd.edu/~gasarch/RADOSTUD/hrid-rado.pdf",
+          "identifier": "H. Banerjee, General upper and lower bounds for some Rado numbers, September 1, 2026, Corollary 7",
+          "date": "2026-09-01",
+          "claim": "Corollary 7 states R_2(1, a, -a^2) <= a^3 - a^2 for a in N and a >= 2; the hypothesis a >= 2 is required."
+        }
+      ],
+      "analysis": "The root README cites Banerjee's bound without the hypothesis a >= 2. The note itself records the bound as `for a >= 2` in the Section 1 Remark, and Banerjee's Corollary 7 likewise states `a >= 2`. Without the hypothesis the printed bound is false: at a = 1 the equation x + ay = a^2 z is x + y = z and the bound reads R(x + y = z) <= 0, whereas the two-colour Rado number is 5 (positive; the README's own sentence notes 1 is not the Rado number). This is a concrete dropped side condition in a cited literature bound, not a styling issue; it is not covered by an existing issue.",
+      "suggested_fix": "Add the hypothesis: change `the upper bound a^3 - a^2 of Banerjee for x + ay = a^2 z` to `the upper bound a^3 - a^2 of Banerjee for x + ay = a^2 z with a >= 2`."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "thrackle-pattern-laws-even-eight",
+      "reason": "The unproved def Statement/Conway table row is ISSUE-026 and state-of-question omissions are ISSUE-077/095; the other numbered statements, block tables and declaration links checked here add no net-new defect."
+    },
+    {
+      "record": "three-position-memory",
+      "reason": "ExactGap.exact_gap and PastActions.exact_gap_with_past_actions match the README formula on Sensor q,p in [0,1] and gamma in [0,1); the stationary deterministic attainment and endpoints are present, and no new priority issue was found."
+    },
+    {
+      "record": "threshold-entropy-product-measures",
+      "reason": "ThresholdEntropy.Statement/Main entropyConst match the README constant 2(2c0+8+16 ln 2+264 ln 4+10)/ln 2; the worked sgn(x1+x2-1) example is the conjunction under sgn(0)=1. Uyar's later answer is already ISSUE-113."
+    },
+    {
+      "record": "token-sliding-distances",
+      "reason": "The complete-half-graph interval-demand characterization, exponential closer-state family and shortest lifted route declarations match the README/Lean README; no concrete statement or priority defect was found."
+    },
+    {
+      "record": "totient-pair-omega",
+      "reason": "TotientOmega.Statement and the Theorem 1/2 corollaries match the README, including n=0 and the c >= 2m parameter; worked values and the attribution to the Erdős Problem a Day report check out."
+    },
+    {
+      "record": "tree-path-covers",
+      "reason": "TreePathCovers.Statement/Main prove Theorems 1 and 2 and the least-exponent corollary consistently; the companion note and Hoang source statements match. Existing ISSUE-084/129 cover the attribution wording."
+    },
+    {
+      "record": "tree-slides-not-quadratic",
+      "reason": "Statement/Main and the valve/lock lemmas match Theorems 1 and 2, the n formulas, degree bounds and least exponent 3; no net-new scientific defect beyond existing ISSUE-084/129."
+    },
+    {
+      "record": "triangular-two-paving",
+      "reason": "Statement.lean and Main prove the three parts with the stated further-field and height-function generality; the C3 cyclic-shift example and β2 definitions are consistent with the note."
+    },
+    {
+      "record": "triangular-two-paving-limit",
+      "reason": "TriangularLimit.Statement (Tendsto supBeta2 atTop 1) and Main match Theorem 1; the s_n convention for n <= 1, empty-block remark and root/nat limit are all consistent with the note."
+    },
+    {
+      "record": "tridisc-tetrablock-least-size-three",
+      "reason": "The GammaN/RowThree/Tetra/SizeTwo declarations match Theorems 1-5 and the explicit tuples, and `main_exact` matches d0(Ebar)=3. Pal-Tomar's post-date result is already ISSUE-099."
+    },
+    {
+      "record": "two-column-equality",
+      "reason": "Statement/Main prove x2 <= y2 and equality for two columns for every n >= 5; the S_m bases, inverse-function and Krylov constructions match the note. Shared Lean provenance is ISSUE-071 and the catalogue hedge is ISSUE-012."
+    },
+    {
+      "record": "two-moves-on-bipartite-polytopes",
+      "reason": "RouteCorrectness and the measured/listed algorithms match the README statements and O(n(n+m))/O(n+m) bounds; no new statement or priority defect found."
+    },
+    {
+      "record": "unitary-evolution-dilations",
+      "reason": "Criterion.lean/StrongStar/FiniteTarget/Counterexample match the adjoint-slice criterion and the translation-projection counterexample; the exact V0* adjoint-identity step is present in README line 13. The stale v4 source pin is ISSUE-036."
+    },
+    {
+      "record": "varopoulos-quadratic-constant",
+      "reason": "Statement/Main prove the three IsLeast clauses and the numerical constants match; the attainment sentence is in isGreatest_norm and its main-Statement omission is already ISSUE-072. Grinshpan/Gupta-Ray citations verify."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "thrackle-pattern-laws-even-eight",
+      "existing_issue": "ISSUE-026",
+      "reason": "Already covers the thrackle table listing Conway's conjecture as proved Theorem 1 via an unproved def Statement; not repeated."
+    },
+    {
+      "record": "thrackle-pattern-laws-even-eight",
+      "existing_issue": "ISSUE-095",
+      "reason": "Existing state-of-question update (related ISSUE-077) covers intervening Filkovic/Houlberg bounds; no new thrackle candidate."
+    },
+    {
+      "record": "threshold-entropy-product-measures",
+      "existing_issue": "ISSUE-113",
+      "reason": "Already covers the omitted 12 December 2026 Uyar answer with constant 35/4; no duplicate threshold candidate."
+    },
+    {
+      "record": "toeplitz-splitting-explicit",
+      "existing_issue": "ISSUE-012",
+      "reason": "Catalogue-summary hedge coverage; does not address README item (v)'s missing kappa*gamma <= 0 restriction."
+    },
+    {
+      "record": "tree-cover-degeneracy",
+      "existing_issue": "ISSUE-033",
+      "reason": "Generic site author-evidence map mismatch only; does not address the false component inequality chain at README line 11."
+    },
+    {
+      "record": "tree-path-covers",
+      "existing_issue": "ISSUE-084",
+      "reason": "Summary calling the cubic companion note 'subsequent' only; not repeated."
+    },
+    {
+      "record": "tree-slides-not-quadratic",
+      "existing_issue": "ISSUE-129",
+      "reason": "Existing exact-detours issue uses tree-slides-not-quadratic as evidence; the present record's own statements are clean."
+    },
+    {
+      "record": "tridisc-tetrablock-least-size-three",
+      "existing_issue": "ISSUE-099",
+      "reason": "Covers the post-record Pal-Tomar arXiv:2612.40098v1 result; no duplicate."
+    },
+    {
+      "record": "two-column-equality",
+      "existing_issue": "ISSUE-071",
+      "reason": "Covers shared/embedded SeidelVolumeSampling Lean files; no duplicate."
+    },
+    {
+      "record": "unitary-evolution-dilations",
+      "existing_issue": "ISSUE-036",
+      "reason": "Covers the stale arXiv v4 source pin (v6 current); README line 13 has the correct V0* identity, so no candidate was warranted."
+    },
+    {
+      "record": "varopoulos-quadratic-constant",
+      "existing_issue": "ISSUE-072",
+      "reason": "Covers omission of the attainment/maximum sentence from main Statement; the theorem and side declaration match the README."
+    }
+  ],
+  "unverified_notes": [
+    {
+      "record": "threshold-entropy-product-measures",
+      "note": "Uyar's 12 Dec 2026 Zenodo answer and Takeyama's related work are covered by ISSUE-113; their proofs were not independently checked in this slice."
+    },
+    {
+      "record": "tridisc-tetrablock-least-size-three",
+      "note": "Pal-Tomar arXiv:2612.40098v1 (24 Dec 2026) post-dates the record and is covered by ISSUE-099; only metadata/abstract were checked here, not its proof."
+    },
+    {
+      "record": "two-colour-rado-numbers",
+      "note": "Priority search was best-effort with search backends rate-limited; the only cited source version found is Gasarch-Moriarty-Tumma arXiv:1206.4885v1 (2012), and no earlier nondegenerate refutation of Conjecture 3.7 was located."
+    }
+  ],
+  "limitations": "Read-only audit of the snapshot d4a06d4 at 2026-12-24; no builds, tests, git operations or target edits were run. Lean theorem/definition statements and links were inspected rather than kernel-rechecked; external priority verification was best-effort (arXiv metadata/abstracts and accessible primary PDFs), and the Banerjee Corollary 7 check used the author's September 1, 2026 PDF. The three candidates are minor README/statement-fidelity or citation defects; no new false/vacuous Lean theorem or major priority claim was confirmed."
+}

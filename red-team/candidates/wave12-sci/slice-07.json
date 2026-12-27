@@ -1,0 +1,207 @@
+{
+  "slice": "slice-07",
+  "records_checked": [
+    "lipsdp-exactness",
+    "low-rank-kalman-bucy",
+    "matrix-completion-threshold",
+    "matrix-moments-crossed-lines",
+    "matrix-moments-least-rank",
+    "metzler-reachable-reduction",
+    "mub-ten-six-parity-classes",
+    "nuclear-bias-dimension",
+    "nuclear-bias-pairs",
+    "odd-coefficient-lehmer-constant",
+    "oja-subspace-tracking",
+    "order-convexity-of-exact-masses",
+    "orthonormal-bases-dimensions",
+    "orthonormal-bases-sharpness",
+    "orthonormal-bases-spark",
+    "pair-mortality-rational-parameters",
+    "partition-polytope-diameter"
+  ],
+  "candidates": [
+    {
+      "id": "W12-S07-01",
+      "record": "mub-ten-six-parity-classes",
+      "title": "README Theorem 9 omits the hypothesis m >= 3 in the conference-matrix anticommutation clause, which is false at d = 2",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "statement-fidelity",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "affected": [
+        "problems/mub-ten-six-parity-classes/README.md:32",
+        "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Turyn.lean:148-154"
+      ],
+      "evidence": [
+        {
+          "path": "problems/mub-ten-six-parity-classes/README.md",
+          "line": 32,
+          "quote": "9. **Theorem 9** (two triples). No Gaussian Hadamard matrix of odd order $`m\\ge3`$ exists; for a conference matrix $`C`$ of order $`2m`$, $`m`$ odd, the sign involutions of $`\\mathbf 1`$ and $`(C+i\\mathbf 1)/\\sqrt{2m}`$ never anticommute; ..."
+        },
+        {
+          "path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Turyn.lean",
+          "line": 151,
+          "quote": "theorem turyn_not_anticomm {m : ℕ} (hm : Odd m) (h3 : 3 ≤ m)\n    {C : Matrix (Fin (2 * m)) (Fin (2 * m)) ℤ} (hC : IsConference C) ... :\n    ¬ (signInv 1 e₀ * signInv (turyn C) e₁ = -(signInv (turyn C) e₁ * signInv 1 e₀))"
+        },
+        {
+          "path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Turyn.lean",
+          "line": 13,
+          "quote": "* `turyn_not_anticomm` (for every odd `m ≥ 3` and every conference matrix of order `2 m`):\n  for every pair of balanced sign vectors `e₀, e₁`, `diag(e₀)` and `W diag(e₁) Wᴴ / n` do not\n  anticommute."
+        },
+        {
+          "path": "problems/mub-ten-six-parity-classes/lean/MubTenMaximum/MubTenMaximum/Turyn.lean",
+          "line": 38,
+          "quote": "structure IsConference {n : ℕ} (C : Matrix (Fin n) (Fin n) ℤ) : Prop where\n  symm : Cᵀ = C\n  entries : C ⊙ C = Matrix.of fun a b => if a = b then (0 : ℤ) else 1\n  sq : C * C = ((n : ℤ) - 1) • (1 : Matrix (Fin n) (Fin n) ℤ)"
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "The README's numbered Theorem 9 clause states the conference-matrix non-anticommutation result for every odd m, i.e. every order 2m, but the Lean theorem `MubTenMaximum.turyn_not_anticomm` (Turyn.lean:151) requires both `Odd m` and `3 ≤ m`, and its docstring (line 13) says 'for every odd m ≥ 3'. The research note itself is careful: mub-ten-six-parity-classes.pdf, Theorem 9(c), reads 'For odd m ≥ 3, a conference matrix C of order 2m and balanced e0, e1, s(1,e0) and s(turyn(C),e1) do not anticommute'. The omitted boundary case m = 1 is a genuine counterexample, not a vacuous one: by the Lean `IsConference` definition, C = [[0,1],[1,0]] is an integer conference matrix of order 2 (symmetric, zero diagonal, ±1 off the diagonal, C*C = 1 = (2-1)I). Balanced signs on two entries are e0,e1 = ±(1,-1), so signInv 1 e0 = ±diag(1,-1). With U = (C+iI)/sqrt(2) = (1/sqrt(2))[[i,1],[1,i]], one has U diag(1,-1) U^* = [[0,i],[-i,0]], and diag(1,-1) anticommutes with [[0,i],[-i,0]]. Thus the README's unqualified claim is false at m = 1. This is distinct from ISSUE-096 (which concerns the omission of OpenAI's N(6)=3 paper).",
+      "suggested_fix": "Add the missing `m\\ge3` condition to the conference-matrix clause of README.md:32, e.g. 'for a conference matrix $`C`$ of order $`2m`$, $`m\\ge3`$ odd, the sign involutions ... never anticommute', matching note Theorem 9(c) and `turyn_not_anticomm`. No Lean changes are needed."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "lipsdp-exactness",
+      "reason": "README Theorem 1 and Proposition 2 match `LipSDPExactness.Statement` and Sanity declarations, including depth zero, zero widths, the dead-neuron non-attainment example (W0=(1,0)^T, W1=(1,1)), the balanced sign-pair gap, and the unbalanced (1,1)^T/(2,-4) witness in Extras.lean; no math/statement mismatch found."
+    },
+    {
+      "record": "low-rank-kalman-bucy",
+      "reason": "`stochastic_witness_actual_divergence` proves `Real.exp (2*t) <= ‖V t‖` and `V 0 = 1` on every horizon with the actual stochastic error covariance, matching the README's `e^{2t}` bound; `exact_actual_filtering_certificate` matches the README formula for μ, h, b, the 4bh<1 test and the V0=P0 bound; no mismatch found."
+    },
+    {
+      "record": "matrix-completion-threshold",
+      "reason": "`CompletionThreshold.Statement` matches Theorem 1 (all graphs, maximum independent sets, ε∈[0,1], the cubic threshold and the local-minimum clause); `StatementComplexity` matches Theorem 8's stronger condition and the 2×2 {0}∪[1/3,1] witness; m=3 root numerically checked between 0.133 and 0.134; source Conjecture 1 definition is consistent with the ℓ1 closure-distance reading."
+    },
+    {
+      "record": "matrix-moments-crossed-lines",
+      "reason": "`CrossMoments.Statement` matches Theorem 1's PSD+recursiveness criterion and `StatementRank` matches the positive-definite rank formula `(2k+1)q + max{0, dim ker A + dim ker B - q}`; both sanity examples match the described moments and rank/no-representation claims; no defect found."
+    },
+    {
+      "record": "matrix-moments-least-rank",
+      "reason": "`CrossRank.Statement` and `excess`/`nullX`/`rho` definitions match the README excess formula, including `r = rank M - rank P - rank Q` and the `max{0,...}` via natural subtraction; Proposition 4's moments and masses match (S0, a2, b2 verified). ISSUE-079 already covers the explicit-witness formal-status inconsistency, so no new issue."
+    },
+    {
+      "record": "metzler-reachable-reduction",
+      "reason": "`positive_reachable_reduction_criterion` proves exactly the row-selector ↔ nonnegative retraction equivalence and the Metzler/positivity/impulse-response identities; `exact_perturbed_reduction`, `compressed_hurwitz` and the Example double-pole/one-state obstruction match the README formal-scope claims."
+    },
+    {
+      "record": "nuclear-bias-dimension",
+      "reason": "`NuclearBiasDimension.Statement` is exactly `∀ n, NuclearConjecture n ↔ n ≤ 2`; Example3 measurements A1=E22−E33, A2=E11+(3/2)(E12+E21), A3=(1/2)(E12+E21)−E22 match X22−X33, X11+3X12, X12−X22, and E/Z traces 1 and 3/4 match; no mismatch found."
+    },
+    {
+      "record": "nuclear-bias-pairs",
+      "reason": "`IndependentStatement`, `MeasurementStatement`, `CompletionStatement` match README Theorems 1–3; Completion3's u'=(3−uv)v, v'=((3−uv)u+(1−v²)v)/2, critical points and trace comparison 11 vs 10 verified; no new defect."
+    },
+    {
+      "record": "odd-coefficient-lehmer-constant",
+      "reason": "`main_explicit` states the exact 2649/6180 n/(n+1) bound for `OddCoeffs` and `NoCyclotomicFactor`; certificate degree 1545 and factor exponents sum correctly, numerical roots satisfy the stated 14-gap ordering, and the resultant arithmetic yields 2649/6180; no defect found."
+    },
+    {
+      "record": "oja-subspace-tracking",
+      "reason": "`uniform_tracking_of_moving_dominant_subspace_of_connection_bounds` matches the README's graph radius R, μ=g/ε−k(2+R), b<μR, exponential bound, and κ·||Z|| angle bound; the source's future-work status for time-varying tracking was checked against arXiv:2510.00801v2 (says rigorous guarantees for time-varying matrices remain future work)."
+    },
+    {
+      "record": "order-convexity-of-exact-masses",
+      "reason": "`twoSite_spectral_orderConvex_iff` matches the interval criterion; `twoSite_orderConvex_of_semidefinite` covers ±PSD; `twoSite_spectral_positive_rank_one` supplies positive-definite endpoints and rank-one increment; `measured_orderConvex_minimality` and Example verified; source Question 6.15 definition (written as 'matrix convex' but with X1⪰X⪰X2⇒X∈M) matches the order-convexity reading."
+    },
+    {
+      "record": "orthonormal-bases-dimensions",
+      "reason": "`BasesDim.Statement` matches parts (a)/(b), the coherence/spark conversion z=dm and n≥((d−1)m)²; existing ISSUE-068 already records the false 'trivial case d=2 (one basis taken twice)' proof-description phrase, so no new issue."
+    },
+    {
+      "record": "orthonormal-bases-sharpness",
+      "reason": "`BasesSharp.Statement` matches the real/complex iff characterization μ=1/((L−1)m); blocks/reflection construction matches; existing ISSUE-090 covers the summary wording (every shortest dependence, Lm vectors), so no new issue."
+    },
+    {
+      "record": "orthonormal-bases-spark",
+      "reason": "`BasesSpark.Statement` matches Theorem parts (a),(b),(c), including prime-power complex and power-of-two real cases in dimension (L−1)²; L=3 F2 example and dimension bound checks match; no defect found."
+    },
+    {
+      "record": "pair-mortality-rational-parameters",
+      "reason": "`PairMortalityOrbit.Statement` matches Part I's orbit equivalence, p-adic trap and m=0/1 witnesses; `PairMortalityFinite.Statement` matches the two valuation inequalities, `archBound H = 1 + 2K(|h11|+K|h21|)/|h12|`, and finiteness; `denBound` matches README's N(H) and `den_dvd` proves b|N(H); no new defect."
+    },
+    {
+      "record": "partition-polytope-diameter",
+      "reason": "`StatementDiameter` and `StatementAsymptotic` match the README's Theorems 1 and 2, `edgeSurvey`/`Move` match cyclic exchange and `maxOutDegree` is the desired clustering-difference out-degree; `main_diameter`, `main_asymptotic`, `main_seventeen_twelfths` and the equivalence theorem match; no defect found."
+    }
+  ],
+  "duplicates_checked": [
+    {"record": "lipsdp-exactness", "existing_issue": "ISSUE-012", "reason": "Summary-layer hedge removal; does not concern the README/Statement content checked here."},
+    {"record": "low-rank-kalman-bucy", "existing_issue": "ISSUE-013", "reason": "Cross-cutting missing lake cache-get step; not a math content issue."},
+    {"record": "low-rank-kalman-bucy", "existing_issue": "ISSUE-034", "reason": "Cross-cutting citation hyperlink formatting; not a math content issue."},
+    {"record": "low-rank-kalman-bucy", "existing_issue": "ISSUE-044", "reason": "Cross-cutting lakefile Mathlib tag pin; unrelated to the theorem claims."},
+    {"record": "matrix-moments-crossed-lines", "existing_issue": "ISSUE-012", "reason": "Summary hedge wording only; theorem/README content unaffected."},
+    {"record": "matrix-moments-crossed-lines", "existing_issue": "ISSUE-032", "reason": "Unnamed 'list of open problems' citation phrasing; not a mathematical defect."},
+    {"record": "matrix-moments-least-rank", "existing_issue": "ISSUE-079", "reason": "Covers the explicit rank-four mass witness formal-status/link inconsistency; checked and excluded from promotion here."},
+    {"record": "matrix-moments-least-rank", "existing_issue": "ISSUE-012", "reason": "Summary hedge wording only."},
+    {"record": "matrix-moments-least-rank", "existing_issue": "ISSUE-032", "reason": "Unnamed list citation phrasing only."},
+    {"record": "metzler-reachable-reduction", "existing_issue": "ISSUE-013", "reason": "Cross-cutting build-step wording; not math."},
+    {"record": "metzler-reachable-reduction", "existing_issue": "ISSUE-034", "reason": "Cross-cutting citation hyperlinks; not math."},
+    {"record": "metzler-reachable-reduction", "existing_issue": "ISSUE-044", "reason": "Cross-cutting lakefile pin; not math."},
+    {"record": "mub-ten-six-parity-classes", "existing_issue": "ISSUE-096", "reason": "Concerns omission of OpenAI's N(6)=3 proof; does not cover Theorem 9's missing m≥3 hypothesis (our W12-S07-01)."},
+    {"record": "mub-ten-six-parity-classes", "existing_issue": "ISSUE-004", "reason": "Withdrawn-release provenance; unrelated."},
+    {"record": "mub-ten-six-parity-classes", "existing_issue": "ISSUE-038", "reason": "Catalogue summary omissions; no overlap with the conference-matrix boundary clause."},
+    {"record": "mub-ten-six-parity-classes", "existing_issue": "ISSUE-042", "reason": "Canonical title metadata; unrelated."},
+    {"record": "mub-ten-six-parity-classes", "existing_issue": "ISSUE-053", "reason": "Statement.lean/notes uniformity; unrelated."},
+    {"record": "mub-ten-six-parity-classes", "existing_issue": "ISSUE-034", "reason": "Citation hyperlinks; unrelated."},
+    {"record": "nuclear-bias-dimension", "existing_issue": "ISSUE-012", "reason": "Summary hedge wording only."},
+    {"record": "nuclear-bias-pairs", "existing_issue": "ISSUE-012", "reason": "Summary hedge wording only."},
+    {"record": "odd-coefficient-lehmer-constant", "existing_issue": "ISSUE-012", "reason": "Summary hedge wording only."},
+    {"record": "odd-coefficient-lehmer-constant", "existing_issue": "ISSUE-034", "reason": "Citation hyperlinks only."},
+    {"record": "odd-coefficient-lehmer-constant", "existing_issue": "ISSUE-042", "reason": "Title metadata only."},
+    {"record": "oja-subspace-tracking", "existing_issue": "ISSUE-013", "reason": "Build-step wording only."},
+    {"record": "oja-subspace-tracking", "existing_issue": "ISSUE-034", "reason": "Citation hyperlinks only."},
+    {"record": "oja-subspace-tracking", "existing_issue": "ISSUE-044", "reason": "Lakefile pin only."},
+    {"record": "order-convexity-of-exact-masses", "existing_issue": "ISSUE-013", "reason": "Build-step wording only."},
+    {"record": "orthonormal-bases-dimensions", "existing_issue": "ISSUE-068", "reason": "Already covers the 'trivial case d=2 (one basis taken twice)' README proof-description error; no duplicate filed."},
+    {"record": "orthonormal-bases-dimensions", "existing_issue": "ISSUE-033", "reason": "Author-evidence map; unrelated."},
+    {"record": "orthonormal-bases-sharpness", "existing_issue": "ISSUE-090", "reason": "Already covers the summary's 'every shortest dependence'/'m prescribed vectors' count error; no duplicate filed."},
+    {"record": "orthonormal-bases-sharpness", "existing_issue": "ISSUE-010", "reason": "Coauthor credit metadata; unrelated."},
+    {"record": "orthonormal-bases-sharpness", "existing_issue": "ISSUE-033", "reason": "Author-evidence map; unrelated."},
+    {"record": "orthonormal-bases-spark", "existing_issue": "ISSUE-033", "reason": "Author-evidence map; unrelated."},
+    {"record": "pair-mortality-rational-parameters", "existing_issue": "ISSUE-011", "reason": "Ownership/precise-form caveat restoration; unrelated to Theorem 9-type boundary issue (none found here)."},
+    {"record": "pair-mortality-rational-parameters", "existing_issue": "ISSUE-001", "reason": "Independent-audit guide claim; unrelated."},
+    {"record": "pair-mortality-rational-parameters", "existing_issue": "ISSUE-004", "reason": "Withdrawn release provenance; unrelated."},
+    {"record": "pair-mortality-rational-parameters", "existing_issue": "ISSUE-010", "reason": "Coauthor credits; unrelated."},
+    {"record": "pair-mortality-rational-parameters", "existing_issue": "ISSUE-053", "reason": "Statement.lean uniformity; unrelated."},
+    {"record": "pair-mortality-rational-parameters", "existing_issue": "ISSUE-057", "reason": "Lean target naming; unrelated."},
+    {"record": "partition-polytope-diameter", "existing_issue": "ISSUE-012", "reason": "Summary hedge wording only."}
+  ],
+  "unverified_notes": [
+    {
+      "record": "odd-coefficient-lehmer-constant",
+      "note": "Checked arXiv:2610.33631 (Jha–Thangadurai, 24 Oct 2026) and searched 2026 literature; their result gives a degree-independent c_{r,m}>1 for monic reciprocal irreducible inner coefficients congruent to r mod m, but the abstract does not state a constant exceeding exp(0.42864) and it does not cover the record's full class; not promoted as a priority defect."
+    },
+    {
+      "record": "low-rank-kalman-bucy",
+      "note": "Searched Ohki's later arXiv:2612.41024 (24 Dec 2026) and Tsuzuki–Ohki arXiv:2510.00801v2; the former is a transfer-error/model-reduction paper and the latter explicitly leaves rigorous time-varying tracking guarantees as future work. No preemption found."
+    },
+    {
+      "record": "oja-subspace-tracking",
+      "note": "Same source check as low-rank-kalman-bucy: arXiv:2510.00801v2 says rigorous analytical guarantees for time-varying matrices are future work, and arXiv:2612.41024 postdates the record and addresses transfer-error model reduction; no priority defect verified."
+    },
+    {
+      "record": "matrix-moments-crossed-lines",
+      "note": "Searched 2025–2026 literature for matrix-valued truncated moment problems on xy=0/crossing lines; found only scalar bivariate curve results and matrix results on other supports (e.g. arXiv:2507.01357 interval-plus-point, arXiv:2511.19247 Hamburger). No earlier matrix-valued crossing-line solution verified."
+    },
+    {
+      "record": "matrix-moments-least-rank",
+      "note": "Same literature search as matrix-moments-crossed-lines; no earlier q≥2 least-rank result on xy=0 verified."
+    },
+    {
+      "record": "order-convexity-of-exact-masses",
+      "note": "Verified source Question 6.15 in arXiv:2311.10179v1 (its condition X1⪰X⪰X2 ⇒ X∈M is the order-convexity condition; paper calls it 'matrix convex'), and LAA 702 (2024) 63–97 metadata. No later answer to the two-site case found in searched 2025–2026 literature."
+    },
+    {
+      "record": "pair-mortality-rational-parameters",
+      "note": "Hexagon:2612.07300v1 (2026-12-24) proves undecidability for two 3×3 integer matrices with a different family and postdates the record (2026-12-23); it does not affect the bounded-parameter finiteness theorem. Not promoted."
+    },
+    {
+      "record": "orthonormal-bases-spark",
+      "note": "Rechecked arXiv:2401.15571 and arXiv:2109.07782; prior results cover L=2^r+1 and Problem 1, while the record's theorem for all L and prime-power dimension is not preempted in checked sources. Wave 11 also reported no priority issue."
+    }
+  ],
+  "limitations": "Read-only inspection of the target snapshot at d4a06d4; no lake build, tests, git, or edits were run. READMEs, Lean Statement/main declarations, linked Lean definitions, note PDFs and GUIDE PDFs were inspected; selected external sources were checked via arXiv HTML/abs, DOI metadata, and web search. Priority searches are bounded by the tool/search index and do not claim exhaustive literature coverage; unverified external claims are listed above rather than promoted. The candidate W12-S07-01 was verified from exact README and Lean text plus an explicit 2×2 counterexample within the Lean `IsConference` definition."
+}

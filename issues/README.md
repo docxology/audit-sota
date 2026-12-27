@@ -1,9 +1,11 @@
-# Itemized issues — wave-11 scientific audit integrated
+# Itemized issues — wave-12 scientific audit integrated
 
-**Status:** **148 validated issues submitted live** (132 math-results #1–35, #37–83, #96–99, #115–121, #129–132, #136–140, #146–150, #154–161, and #169–185; 16 RNT-LIGHT #1–9, #11–13, and #16–19), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 148 submit-ready drafts were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#128, #133–#135, #141–#145, #151–#153, #162–#168, #186; RNT-LIGHT #15 (tracked in `issues/issues.json` and `audits/wave5-scientific-audit.md` through `audits/wave11-scientific-audit.md`).
+**Status:** **169 validated issues submitted live** (152 math-results #1–35, #37–83, #96–99, #115–121, #129–132, #136–140, #146–150, #154–161, #169–185, and #187–206; 17 RNT-LIGHT #1–9, #11–13, and #16–20), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 169 submit-ready drafts were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#128, #133–#135, #141–#145, #151–#153, #162–#168, #186, #207; RNT-LIGHT #15 (tracked in `issues/issues.json` and `audits/wave5-scientific-audit.md` through `audits/wave12-scientific-audit.md`).
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
-Issues: **152** · severity: major=11, medium=68, minor=73 · submit-ready: 148 · held/resolved: 4 · **submitted: 148**
+Issues: **173** · severity: major=11, medium=70, minor=92 · submit-ready: 169 · held/resolved: 4 · **submitted: 169**
+
+Wave-12 exhaustive scientific audit (2026-12-27): 13 parallel read-only audit slices covered all 202 math records plus RNT-LIGHT, with four independent adversarial validators reviewing 23 raw candidates; one candidate was rejected and 21 issues were validated and submitted live as #187–#206 (20 math; 2 medium, 18 minor) and RNT-LIGHT #20 (minor). PR #207 was opened for nine non-overlapping documentation fixes. No critical/major scientific defect, false theorem, or vacuous Lean theorem was confirmed. See `audits/wave12-scientific-audit.md`.
 
 Wave-11 scientific audit (2026-12-26/27): priority/literature scouts, two statement/vacuity scouts, and a local Lean/Lake rebuild covered RNT-LIGHT and math records; six net-new math priority/literature findings (ISSUE-132/#180 power-domination MathDB, ISSUE-133/#181 seidel The Blank Beyond, ISSUE-134/#182 zaremba-two-seven Wang/inazuma, ISSUE-135/#183 Engelaar Example 5.4.3, ISSUE-136/#184 Hossain-Trenn Example 19, ISSUE-137/#185 zaremba-bound inazuma-7) and one RNT-LIGHT provenance finding (RNT-016/#19) were validated and submitted live. Statement/vacuity scouts found no net-new statement defect. PRs #90, #152, #153, #166, and #168 were updated for these fixes, and PR #186 was opened. RNT-LIGHT `lake build` completed locally with Lean 4.21.0-rc3 and Mathlib 48cebe31; math-results comprehensive local Lake rebuild is tracked separately. See `audits/wave11-scientific-audit.md`.
 
@@ -178,7 +180,7 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 ## Files
 
 - `issues/issues.json` — manifest + counts + continuation metadata + live `submission_url` values
-- `issues/submission-result.json` — live issue creation results for 148 submitted issues
+- `issues/submission-result.json` — live issue creation results for 169 submitted issues
 - `audits/remaining-issues-audit.md` — 2026-12-26 remaining-issue sanitization and submission report
 - `issues/drafts/ISSUE-NNN-*.md` — math-results drafts
 - `issues/rnt-drafts/RNT-NNN-*.md` — RNT-LIGHT drafts

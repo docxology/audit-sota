@@ -1,0 +1,268 @@
+{
+  "slice": "slice-01",
+  "records_checked": [
+    "adversarial-estimation-radius",
+    "affine-recovery-gap",
+    "aliquot-smooth-totients",
+    "almost-periodic-cesaro",
+    "alternating-projections-quadratic",
+    "anderson-numerical-radius",
+    "arborescence-exchange-distances",
+    "arborescence-packing-distances",
+    "atomic-dual-ternary-sextics",
+    "b3-liminf-limsup-block-law",
+    "b3-lower-limit",
+    "balanced-nyman-positive-gain",
+    "barrier-degree-margin",
+    "barycenter-support-three",
+    "bcmp-k1-h1",
+    "bcmp-k10-reset-uniformisation",
+    "bcmp-k11-landing-ambiguity"
+  ],
+  "candidates": [
+    {
+      "id": "W12-S01-01",
+      "record": "bcmp-k1-h1",
+      "title": "bcmp-k1-h1 omits the earlier companion record bcmp-k7-hs-memory whose s=1 special case is exactly H1",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "attribution",
+      "relationship": "expands",
+      "related_issue_id": "ISSUE-127",
+      "confidence": "high",
+      "affected": [
+        "problems/bcmp-k1-h1/README.md:3",
+        "problems/bcmp-k1-h1/lean/README.md:73"
+      ],
+      "evidence": [
+        {
+          "path": "problems/bcmp-k7-hs-memory/README.md",
+          "line": 34,
+          "quote": "For $`s=1`$, at $`q_1`$ every edge has priority $`1`$ and goes to $`q_1`$ in either direction or to $`p`$ in direction $`c_1`$, and $`W_3`$ is the set of branches with $`c_2`$ infinitely often: a two-state game in which Eve needs two memory states."
+        },
+        {
+          "path": "problems/bcmp-k7-hs-memory/lean/BCMPK7/Statement.lean",
+          "line": 125,
+          "quote": "def HsMemory : Prop :=\n  ∀ (s : ℕ) (hs : 0 < s),\n    Fintype.card (HState s) = s + 1 ∧\n    (Hs s hs).IsBorel ∧\n    WinsWithMemory (Hs s hs).toGame .eve (Fin (s + 1)) ∧\n    ∀ (M : Type) [Fintype M], Fintype.card M ≤ s → ¬ WinsWithMemory (Hs s hs).toGame .eve M"
+        },
+        {
+          "path": "problems/bcmp-k7-hs-memory/lean/BCMPK7/Main.lean",
+          "line": 14,
+          "quote": "theorem main : Statement := ⟨hsMemory, binaryLowerBoundN_of_sim BCMPK5.binarySimulation⟩"
+        },
+        {
+          "path": "problems/bcmp-k1-h1/README.md",
+          "line": 3,
+          "quote": "$`H_1`$ is our two-state variant of their game $`G_1`$, with its two Adam states merged into one."
+        },
+        {
+          "path": "problems/bcmp-k1-h1/lean/README.md",
+          "line": 73,
+          "quote": "* The sentence of Section 2 that `H_1` is not in the paper and is a two-state variant of `G_1` with the Adam states `q̂` and `q_1` merged."
+        },
+        {
+          "path": "problems/bcmp-k1-h1/lean/BCMPK1/Statement.lean",
+          "line": 64,
+          "quote": "def Statement : Prop :=\n  H1.IsBorel ∧\n  WinsWithMemory H1.toGame .eve (Fin 2) ∧\n  ∀ (M : Type) [Fintype M], Fintype.card M ≤ 1 → ¬ WinsWithMemory H1.toGame .eve M"
+        }
+      ],
+      "external_evidence": [
+        {
+          "url": "https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/d4a06d49ec8641a3e308f8447216cdc5d2685bb2/problems/bcmp-k7-hs-memory",
+          "identifier": "record bcmp-k7-hs-memory at commit d4a06d4",
+          "date": "2026-12-04",
+          "claim": "The earlier companion record bcmp-k7-hs-memory (dated 2026-12-04, one week before bcmp-k1-h1 on 2026-12-11) defines H_s on branching 2s for every s ≥ 1, proves HsMemory (s+1 states, Borel, Eve wins with Fin(s+1) memory and with no memory set of size ≤ s), and explicitly states that its s=1 specialization is the two-state game with Adam's filler/request from q_1 to q_1 in either direction or to p in direction c_1, Eve's two answers c_2/c_1 back to q_1, and W_3 equal to branches with c_2 infinitely often, in which Eve needs two memory states."
+        }
+      ],
+      "analysis": "bcmp-k1-h1 is dated 2026-12-11 and proves that its two-state kite game H1 (states q,p; binary directions c1,c2; W1 full, W2 empty, W3 = branches with c2 infinitely often) is Borel, Eve wins with two memory states, and no memory set of size ≤1 suffices. The earlier record bcmp-k7-hs-memory is dated 2026-12-04 and defines H_s for all s ≥ 1; at s=1, HState 1 has exactly two states p,q_1, branching 2, the same reachable edges and the same W3 (GsW3 1 reduces to c2 occurring infinitely often), and HsMemory together with Main.main gives exactly Borel + Fin2 win + no memory ≤1. Thus the entire bcmp-k1-h1 theorem is already a special case of the earlier companion record, whose README itself calls out the s=1 two-state/two-memory game. bcmp-k1-h1's README and Lean README cite only the arXiv source and do not mention bcmp-k7-hs-memory. Existing ISSUE-127 addresses only the external published LICS 2026 paper (where G_1=H_1) and Manthe's thesis, not this same-collection companion prior, so this is a distinct attribution/duplication expansion. The theorem and Lean proof remain valid; the defect is missing disclosure/cross-reference to the earlier corpus record.",
+      "suggested_fix": "In problems/bcmp-k1-h1/README.md:3 and problems/bcmp-k1-h1/lean/README.md:73, add a dated cross-reference to the earlier companion record bcmp-k7-hs-memory (2026-12-04), noting that H1 is its s=1 specialization (two directions, two states) and that HsMemory already states the two-state/two-memory result; present bcmp-k1-h1's contribution as its dedicated standalone treatment/precise form and its published-LICS/thesis attribution required by ISSUE-127. Leave all statements, proofs and Lean declarations unchanged."
+    },
+    {
+      "id": "W12-S01-02",
+      "record": "b3-lower-limit",
+      "title": "b3-lower-limit's Parobek comparison and Lean literature list omit Voskresenskii's later 53/46 bound",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "attribution",
+      "relationship": "expands",
+      "related_issue_id": "ISSUE-121",
+      "confidence": "high",
+      "affected": [
+        "problems/b3-lower-limit/README.md:3",
+        "problems/b3-lower-limit/lean/README.md:49-50"
+      ],
+      "evidence": [
+        {
+          "path": "problems/b3-lower-limit/README.md",
+          "line": 3,
+          "quote": "L. Parobek (November 2026) proved $`\\ell\\le1.199856`$ by another method; the constant $`(2/(T^2+\\frac12))^{1/3}\\approx1.1603`$ here is smaller."
+        },
+        {
+          "path": "problems/b3-lower-limit/lean/README.md",
+          "line": 49,
+          "quote": "* The statements quoted in the remark of Section 1: Problem 41 of erdosproblems.com and its record there, the bounds"
+        },
+        {
+          "path": "problems/b3-lower-limit/lean/README.md",
+          "line": 50,
+          "quote": "  `ℓ(A) ≤ 3^(1/3)` and `ℓ(A) ≤ 1.199856` of Parobek, the sentence of O'Bryant on odd `h`, and the constants of White"
+        }
+      ],
+      "external_evidence": [
+        {
+          "url": "https://zenodo.org/records/25465347",
+          "identifier": "DOI:10.5281/zenodo.25465347",
+          "date": "2026-12-21",
+          "claim": "Aleksei Voskresenskii, 'Upper Bounds, Coupling Laws, and First-Moment Barriers for Lower Densities of Infinite B_{2k+1} Sets and Sidon Sequences (Erdos Problems #41 and #1191)', Zenodo record created 2026-12-20 and published 2026-12-21, proves an unconditional sharper bound for every infinite B_3 set; the record is unrefereed and its claimed Lean formalization was not checked here."
+        },
+        {
+          "url": "https://zenodo.org/records/25465347/files/main.tex?download=1",
+          "identifier": "Voskresenskii main.tex, Theorem thm:b3_bound",
+          "date": "2026-12-21",
+          "claim": "Theorem thm:b3_bound proves, for every infinite B_3 set A, liminf |A∩[1,N]|^3/N ≤ inf_{0<λ≤1} ... < 1529/1000 < (53/46)^3, hence liminf |A∩[1,N]|/N^{1/3} < 53/46 ≈ 1.152174, which is smaller than both Parobek's 1.199856 and this record's 1.1603; it also proves a quantitative liminf-limsup coupling law for all odd h≥3."
+        }
+      ],
+      "analysis": "The b3-lower-limit record is dated 2026-12-04. Its README line 3 explicitly compares its constant 1.1603 with Parobek's 1.199856 and says 'the constant here is smaller', while its Lean README's literature list cites only Parobek's bounds (and White/Rechnitzer/O'Bryant) and no later B3 liminf bound. Voskresenskii's Zenodo posting of 2026-12-21 proves liminf |A∩[1,N]|/N^{1/3} < 53/46 ≈ 1.152174, which is smaller than 1.1603, as well as an explicit coupling law for odd h. Thus the record's own theorem remains correct and its comparison with Parobek remains literally true, but its state-of-the-question comparison and Lean literature list are stale after a later independent posting. Existing ISSUE-121 covers the same Voskresenskii omission for the sibling record b3-liminf-limsup-block-law only (README.md:31,35 and lean/README.md:27-31), and does not list b3-lower-limit's own README:3 or lean/README.md:49-50. Since b3-lower-limit makes its own explicit numerical comparison and has its own Lean literature list, expanding ISSUE-121 to this record adds a distinct affected record and claim; this is a post-date literature disclosure, not a priority claim against the 2026-12-04 result.",
+      "suggested_fix": "In problems/b3-lower-limit/README.md:3, after the Parobek comparison, add a dated note that after this record (2026-12-04) Aleksei Voskresenskii posted on 2026-12-21 (Zenodo DOI 10.5281/zenodo.25465347) a sharper unconditional bound liminf |A∩[1,N]|/N^{1/3} < 53/46 ≈ 1.152174, together with an explicit quantitative liminf-limsup coupling law for odd h≥3, qualifying it as an unrefereed preprint whose claimed Lean formalization was not independently checked. In problems/b3-lower-limit/lean/README.md under 'Cited from the literature' (lines 49-50), add the same dated reference and qualification. Keep all theorem statements, the 59/50 and 1.1603 constants, proofs, Lean declarations and build instructions unchanged."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "adversarial-estimation-radius",
+      "reason": "Statement.lean's sup Chebyshev-radius equals half sup diameter matches the README; Main.lean proves it. Existing ISSUE-123 already covers the model-attribution qualification."
+    },
+    {
+      "record": "affine-recovery-gap",
+      "reason": "Risk ratio bound sqrt(N/24) and both cube/simplex models match the README and Lean declarations; no new statement or post-date priority issue found."
+    },
+    {
+      "record": "aliquot-smooth-totients",
+      "reason": "Statement.lean's condition bounds prime factors of M by phi(M)^eta, matching the theorem; ISSUE-088 already covers the catalogue summary wording."
+    },
+    {
+      "record": "almost-periodic-cesaro",
+      "reason": "Periodic-family and almost-periodic counterexample statements match the README; ISSUE-028 already covers the explicit-witness statement omission."
+    },
+    {
+      "record": "alternating-projections-quadratic",
+      "reason": "Statement, StatementDegree and StatementErrorBound consistently use D=2 floor(d/2) and match the README headline claims; the proof outline's d shorthand is an effective-degree convention/weaker bound, not a false headline claim."
+    },
+    {
+      "record": "anderson-numerical-radius",
+      "reason": "UniformlyBelow ceiling and StatementCeiling TFAE match the README and source question; no new defect found."
+    },
+    {
+      "record": "arborescence-exchange-distances",
+      "reason": "Timing.lean's probe bound and component-product distance match the README; the absent Statement.lean is a generic packaging/documentation matter, not a new scientific defect."
+    },
+    {
+      "record": "arborescence-packing-distances",
+      "reason": "StatementMaximum, StatementExact, StatementAttained, StatementNever and StatementFour match the README's exact formula and boundary question."
+    },
+    {
+      "record": "atomic-dual-ternary-sextics",
+      "reason": "Atomic46 iff dual-sextic characterization and the rational/algebraic decision statements match the README; the ideal-membership argument outside Lean is explicitly disclosed."
+    },
+    {
+      "record": "b3-liminf-limsup-block-law",
+      "reason": "Block law and divergence statements match the README; the Voskresenskii omission is already covered by ISSUE-121 and no separate new defect was found."
+    },
+    {
+      "record": "balanced-nyman-positive-gain",
+      "reason": "Statement matches the quantitative gain formula; ISSUE-122 already covers the Burnol sum error."
+    },
+    {
+      "record": "barrier-degree-margin",
+      "reason": "Threshold, degree bounds and finite-dimensional obstruction match the README; ISSUE-092 already covers the two December 2026 preprints."
+    },
+    {
+      "record": "barycenter-support-three",
+      "reason": "Upper and lower geometry match the README; ISSUE-028 already covers the omitted d=18 and distinct-point conditions in Statement."
+    },
+    {
+      "record": "bcmp-k10-reset-uniformisation",
+      "reason": "Reset-at-top theorem and its consequences match the README; the published-LICS version citation omission is already tracked by ISSUE-128."
+    },
+    {
+      "record": "bcmp-k11-landing-ambiguity",
+      "reason": "Last-landing multiplicity theorem, 3-public bound and priority-4 example match the README; the published-LICS citation omission is already tracked by ISSUE-128."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "bcmp-k1-h1",
+      "existing_issue": "ISSUE-127",
+      "reason": "ISSUE-127 covers only the external published LICS 2026 paper (G_1=H_1) and Manthe thesis; candidate W12-S01-01 expands it with the internal earlier companion record bcmp-k7-hs-memory."
+    },
+    {
+      "record": "b3-lower-limit",
+      "existing_issue": "ISSUE-121",
+      "reason": "ISSUE-121 covers b3-liminf-limsup-block-law and Voskresenskii's 53/46 bound/coupling law; candidate W12-S01-02 expands it to b3-lower-limit's own README comparison and Lean literature list."
+    },
+    {
+      "record": "b3-liminf-limsup-block-law",
+      "existing_issue": "ISSUE-121",
+      "reason": "The Voskresenskii omission is already reported for this record; no additional net-new defect."
+    },
+    {
+      "record": "adversarial-estimation-radius",
+      "existing_issue": "ISSUE-123",
+      "reason": "The model-attribution qualification is already tracked; no new issue."
+    },
+    {
+      "record": "aliquot-smooth-totients",
+      "existing_issue": "ISSUE-088",
+      "reason": "The catalogue summary phi(M)/M wording error is already tracked; no new issue."
+    },
+    {
+      "record": "almost-periodic-cesaro",
+      "existing_issue": "ISSUE-028",
+      "reason": "The explicit-witness omission in Statement is already tracked; no new issue."
+    },
+    {
+      "record": "barycenter-support-three",
+      "existing_issue": "ISSUE-028",
+      "reason": "The d=18 and distinct-point omissions in Statement are already tracked; no new issue."
+    },
+    {
+      "record": "alternating-projections-quadratic",
+      "existing_issue": "ISSUE-010",
+      "reason": "The coauthor omission is already tracked in ISSUE-010; no new scientific defect."
+    },
+    {
+      "record": "barrier-degree-margin",
+      "existing_issue": "ISSUE-092",
+      "reason": "The omitted December 2026 preprints are already tracked; no new issue."
+    },
+    {
+      "record": "balanced-nyman-positive-gain",
+      "existing_issue": "ISSUE-122",
+      "reason": "The Burnol sum error is already tracked; no new issue."
+    },
+    {
+      "record": "bcmp-k10-reset-uniformisation",
+      "existing_issue": "ISSUE-128",
+      "reason": "The published-LICS DOI/version-correction omission is already tracked for this record; no new issue."
+    },
+    {
+      "record": "bcmp-k11-landing-ambiguity",
+      "existing_issue": "ISSUE-128",
+      "reason": "The published-LICS DOI/version-correction omission is already tracked for this record; no new issue."
+    }
+  ],
+  "unverified_notes": [
+    {
+      "record": "b3-lower-limit",
+      "note": "The GitHub repository tanoy2k/erdos-41-partial-bounds (2026-12-21) also claims liminf < 22771/20000 ≈ 1.13855 with Lean 4 kernels; it is self-published/AI-assisted and was not used as candidate evidence or independently checked."
+    },
+    {
+      "record": "alternating-projections-quadratic",
+      "note": "README proof-outline bullets write d^{ -p } and 1/(2d^{n-1}-2) while the formal theorem uses D=2 floor(d/2); this reads as effective even-degree shorthand (or a weaker bound when d is odd) and was not promoted as a defect."
+    },
+    {
+      "record": "bcmp-k1-h1",
+      "note": "bcmp-k14-public-bound's H_s^pub also appears to specialize to H1 at s=1 (PEdge/pubBound with s=1) and proves two memory states/no one on the same 2026-12-11 release date; this same-day overlap is additional context but not needed for the earlier bcmp-k7-hs-memory prior."
+    }
+  ],
+  "limitations": "Static read-only audit of all 17 records at snapshot d4a06d49ec8641a3e308f8447216cdc5d2685bb2; no Lean builds, tests, formatters or git commands were run. Candidate W12-S01-01 is based on direct comparison of the Lean definitions/statements of bcmp-k7-hs-memory and bcmp-k1-h1 and catalogue dates in data/records.json. Candidate W12-S01-02 uses Voskresenskii's Zenodo API metadata and archived TeX theorem text; his preprint and claimed Lean formalization were not independently proved or rebuilt. Both promoted candidates are attribution/state-of-question expansions, not mathematical defects in the proved theorems."
+}

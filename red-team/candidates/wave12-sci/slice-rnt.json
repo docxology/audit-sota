@@ -1,0 +1,171 @@
+{
+  "slice": "slice-rnt",
+  "records_checked": [
+    "RNT-LIGHT"
+  ],
+  "candidates": [
+    {
+      "id": "W12-RNT-01",
+      "record": "RNT-LIGHT",
+      "title": "Equivariant-star-compliance manifest anchors extend beyond the README claim-ledger row, including liftedStarLoad_fixed which is absent from the README checked surface",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "verification",
+      "relationship": "expands",
+      "related_issue_id": "RNT-014",
+      "confidence": "high",
+      "affected": [
+        "README.md:197-199",
+        "README.md:354",
+        "README.md:433-440",
+        "artifacts/provenance-manifest-v2.json:134-178",
+        "scripts/check_provenance.py:268-309",
+        "scripts/check_docs.py:331-352,791-851",
+        "RNTTest/PublicSurface.lean:270",
+        "RNTTest/V2/Axioms.lean:779-780"
+      ],
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 354,
+          "quote": "| Named star equilibrium and dense/occupation coefficient equality for every finite n | `starBaseMatrix_posDef`, `starSolve_spec`, `StarResponse.liftedStarMatrix_solution_unique`, `StarResponse.denseStarCompliance_eq_starCompliance`, `StarResponse.invariantStarCompliance_eq_starOccupationEvaluator` | **Machine-checked** |"
+        },
+        {
+          "path": "README.md",
+          "line": 198,
+          "quote": "the lifted equilibrium, permutation equivariance, and equality between its"
+        },
+        {
+          "path": "README.md",
+          "line": 436,
+          "quote": "#check RNT.StarResponse.liftedStarApply_equivariant"
+        },
+        {
+          "path": "README.md",
+          "line": 437,
+          "quote": "#check RNT.StarResponse.liftedStarSolution_fixed"
+        },
+        {
+          "path": "artifacts/provenance-manifest-v2.json",
+          "line": 134,
+          "quote": "\"id\": \"equivariant-star-compliance\","
+        },
+        {
+          "path": "artifacts/provenance-manifest-v2.json",
+          "line": 149,
+          "quote": "\"public\": \"RNT.StarResponse.liftedStarApply_equivariant\","
+        },
+        {
+          "path": "artifacts/provenance-manifest-v2.json",
+          "line": 154,
+          "quote": "\"public\": \"RNT.StarResponse.liftedStarLoad_fixed\","
+        },
+        {
+          "path": "artifacts/provenance-manifest-v2.json",
+          "line": 164,
+          "quote": "\"public\": \"RNT.StarResponse.liftedStarSolution_fixed\","
+        },
+        {
+          "path": "scripts/check_provenance.py",
+          "line": 268,
+          "quote": "\"equivariant-star-compliance\": {"
+        },
+        {
+          "path": "scripts/check_provenance.py",
+          "line": 290,
+          "quote": "\"RNT.StarResponse.liftedStarLoad_fixed\","
+        },
+        {
+          "path": "scripts/check_docs.py",
+          "line": 331,
+          "quote": "def machine_checked_ledger_declarations(readme: str) -> set[str]:"
+        },
+        {
+          "path": "scripts/check_docs.py",
+          "line": 849,
+          "quote": "ledger_kernel_declarations <= guarded_declarations,"
+        },
+        {
+          "path": "RNTTest/PublicSurface.lean",
+          "line": 270,
+          "quote": "#check RNT.StarResponse.liftedStarLoad_fixed"
+        },
+        {
+          "path": "RNTTest/V2/Axioms.lean",
+          "line": 779,
+          "quote": "/-- info: 'RNT.V2.StarResponse.liftedStarLoad_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/"
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "The README claim-ledger row for the star equilibrium (`README.md:354`) names five declarations, while the corresponding provenance-manifest claim `equivariant-star-compliance` (`artifacts/provenance-manifest-v2.json:134-178`) locks eight theorem anchors and `scripts/check_provenance.py:268-309` hardcodes that eight-anchor set. The three extra anchors are `RNT.StarResponse.liftedStarApply_equivariant`, `RNT.StarResponse.liftedStarLoad_fixed`, and `RNT.StarResponse.liftedStarSolution_fixed`. README prose does claim `permutation equivariance` (`README.md:198`) and the README #check block lists the first and third (`README.md:436-437`), but the row itself neither names any equivariance theorem nor mentions the claim title 'equivariant-star-compliance'; `liftedStarLoad_fixed` is in the manifest anchors, checker binding, `RNTTest/PublicSurface.lean:270`, and axiom guards `RNTTest/V2/Axioms.lean:779-780`, yet occurs nowhere in `README.md`. `scripts/check_docs.py:331-352` derives required README theorem names only from Machine-checked ledger rows, and lines 791-851 neither require manifest anchors in the README checked surface nor cross-check README ledger rows against manifest claims. All named Lean theorems exist and are axiom-guarded, so this is a provenance/traceability defect, not an unproven result. It is net-new relative to RNT-014 (which concerns the `star-radial-center-compliance` row and `radialOccupationFiberEquiv`), RNT-016 (missing manifest claim for the response-algebra row), and RNT-002 (64-site response-jet evidence paths); here the affected claim is `equivariant-star-compliance` and the mismatch involves three distinct equivariance declarations.",
+      "suggested_fix": "Make the README claim-ledger mapping and manifest/checker anchor set agree for `equivariant-star-compliance`: either rename/expand `README.md:354` and add `StarResponse.liftedStarApply_equivariant`, `StarResponse.liftedStarLoad_fixed`, and `StarResponse.liftedStarSolution_fixed` (with `RNT.StarResponse.liftedStarLoad_fixed` added to the README #check block), or narrow the manifest claim content/anchors and `EXPECTED_MACHINE_BINDINGS` to the five declarations actually listed while moving the equivariance anchors to their own ledger row and manifest claim. Add a checker cross-check that manifest theorem anchors appear in the corresponding README ledger row/#check surface, and refresh affected manifest/release-statistics hashes."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "RNT-LIGHT",
+      "reason": "Exhaustive read-only check at commit db2a296f6ef853bbe250fe3136a0d1a35d7607ba of README, docs/TECHNICAL_VALIDATION.md, docs/PROVENANCE.md, docs/PRIOR_ART.md, main Lean star chain (StarCompliance, StarLifted, StarMatrix, StarMatrixBridge, StarEquivariance, StarSchur, StarDenseCompliance, StarOccupationRecurrence, StarRadialBridge, StarRadialQuotient, StarRadialFibers, StarRadialCanaries), response-jet and star artifacts, and provenance/checker code found no net-new mathematical, numeric, or prior-art defect. Verified: the Schur expression S=(n+2)/2+(1/4)sum(x_i+y_i+x_iy_i) matches StarSchur/StarLifted; the three-branch table values 2/5, -1/25, -4/125, 1/125 match starClosedCoefficient_three_table and the physical J(k,g) derivation; the 4^n -> C(n+3,3) -> C(n+2,2) ledger and n=11/14/17/20/32 table values and ratios check arithmetically against Lean theorems; the n=11 timing medians and paired ratio 245844.60684856673 with lower bound 245391.44114210916 decode exactly from the artifact; all documented star and response-jet numeric observations match artifact fields; 960 raw timing samples and n=4..11 coverage check out; cited external source metadata (Vaccarino, Rydh, Godsil 2010, Bernard et al., Buchholz, Dörfler-Bullo, Fike-Alonso, Smola-Fleuriot, Li-Sun-Bu, Watanabe) matches Crossref/arXiv/AFP records. Existing RNT-010..RNT-016 issues account for the known oracle-scope, orientation-canary, stats-wording, Godsil-author, anchor-divergence, ratio-gate, and lineage-binding defects."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "RNT-LIGHT",
+      "existing_issue": "RNT-002",
+      "reason": "Covers the unbound 64-site response-jet claim/evidence files in the manifest; distinct from the equivariant-star-compliance anchor mismatch reported here."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "existing_issue": "RNT-010",
+      "reason": "Covers qualification of exact-oracle comparisons for the n=6..11 binary64 sweep; checked against README/TECHNICAL wording and not duplicated."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "existing_issue": "RNT-011",
+      "reason": "Covers the tautological permutation-orientation negative control; verified present in the artifact/validator and not duplicated."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "existing_issue": "RNT-012",
+      "reason": "Covers README 'regenerates statistics' vs generate_stats.py --check; checked and not duplicated."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "existing_issue": "RNT-013",
+      "reason": "Covers PRIOR_ART Godsil author attribution W. vs C. D.; verified still present and not duplicated."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "existing_issue": "RNT-014",
+      "reason": "Covers the star-radial-center-compliance README row vs manifest/checker anchor-set divergence (radialOccupationFiberEquiv/ratio theorems). W12-RNT-01 is an expansion to a different claim (equivariant-star-compliance) and distinct missing anchors."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "existing_issue": "RNT-015",
+      "reason": "Covers the vacuous linear-inverse ratio gate in the response-jet runner; checked against current code and not duplicated."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "existing_issue": "RNT-016",
+      "reason": "Covers the response-algebra Machine-checked ledger row having no manifest claim or checker binding; W12-RNT-01 concerns the equivariant-star-compliance row's anchor-set mismatch rather than a wholly missing claim."
+    }
+  ],
+  "unverified_notes": [
+    {
+      "record": "RNT-LIGHT",
+      "note": "README final claim-ledger row (README.md:362, 'PDE, optimization, graph, quantum, lattice, action, cascade, and synthesis extensions') has no corresponding provenance-manifest claim either; not promoted separately because it is a Research frontier roll-up row whose evidence is docs/RESEARCH_PROGRAM.md and it sits adjacent to RNT-016's checker cross-check gap."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "note": "Manifest claim canonical-rnt-facade has no README claim-ledger row; this is noted for completeness and not promoted because it is an Executable validation facade claim rather than a scientific result."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "note": "The historical 21 May 2025 RNT snapshot and recorded Git commit/tree ancestry were not independently replayed because git operations were prohibited; manifest values were inspected only as recorded evidence."
+    },
+    {
+      "record": "RNT-LIGHT",
+      "note": "External priority checking was best-effort metadata/abstract verification of the sources cited in docs/PRIOR_ART.md; no closer primary publication containing the full named-star/Lean/executable conjunction was located by 2026-12-26."
+    }
+  ],
+  "limitations": "Read-only audit of the live RNT-LIGHT working tree at commit db2a296f6ef853bbe250fe3136a0d1a35d7607ba; no builds, tests, formatters, git commands, or target edits were run. Formal conclusions rest on source inspection of Lean definitions/theorems and artifact decoding, not a fresh kernel build. External checks were limited to Crossref/arXiv/AFP metadata and abstracts; the bounded priority claims in docs/PRIOR_ART.md remain scoped as stated there."
+}

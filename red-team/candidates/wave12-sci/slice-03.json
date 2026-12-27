@@ -1,0 +1,427 @@
+{
+  "slice": "slice-03",
+  "records_checked": [
+    "borsuk-projectors-eleven",
+    "casas-alvero-support-f1",
+    "cell-gramian-output-control",
+    "chebyshev-center-location",
+    "chebyshev-center-regularization",
+    "chowla-cosine-doubling",
+    "chromatic-memory-borel-games",
+    "circulant-copositive-six-parrilo",
+    "coatom-fiber-certificates",
+    "common-compact-support",
+    "commuting-dilation-lower-bound",
+    "cone-filtrations-general",
+    "copositive-hierarchy-strictness",
+    "coprime-density-bound",
+    "cyclic-sign-ppt-squared-four",
+    "depolarizing-threshold-bracket",
+    "direct-lifts-of-flow-moves"
+  ],
+  "candidates": [
+    {
+      "id": "W12-S03-01",
+      "record": "chebyshev-center-location",
+      "title": "Chebyshev-center existence and prior-separation claims are not in the linked Lean declarations or root proof links",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "relationship": "expands",
+      "related_issue_id": "ISSUE-041",
+      "confidence": "high",
+      "affected": [
+        "problems/chebyshev-center-location/README.md:5,17,19",
+        "problems/chebyshev-center-location/lean/CenterLocation/Basic.lean:251-252,293-294,304-306",
+        "problems/chebyshev-center-location/lean/CenterLocation/Prior.lean:89-94",
+        "problems/chebyshev-center-location/lean/README.md:25,29"
+      ],
+      "evidence": [
+        {
+          "path": "problems/chebyshev-center-location/README.md",
+          "line": 5,
+          "quote": "For every $`\\lVert y-(7/4,0)\\rVert\\le1/100`$, this set has a Chebyshev center and every such center lies outside $`\\ker P+\\mathop{\\mathrm{ran}}\\nolimits\\Lambda^*`$, the plane $`z=0`$."
+        },
+        {
+          "path": "problems/chebyshev-center-location/README.md",
+          "line": 17,
+          "quote": "Lean verifies the model maps, strict feasibility, existence of a center and the quantitative displacement estimate. It also proves that for an oblique projection on a real Hilbert space the norm prior and the distance-to-kernel prior give different sets at every positive radius."
+        },
+        {
+          "path": "problems/chebyshev-center-location/README.md",
+          "line": 19,
+          "quote": "[Exclusion of every center from the proposed plane in Lean](lean/CenterLocation/Basic.lean#L293) · [Strict improvement in squared worst-case radius](lean/CenterLocation/Basic.lean#L282)"
+        },
+        {
+          "path": "problems/chebyshev-center-location/lean/CenterLocation/Basic.lean",
+          "line": 293,
+          "quote": "theorem center_outside_proposed_plane (y : Report) (hy : ‖y - datum‖ ≤ 1 / 100)\n    (c : State) (hc : IsCenter y c) : c ∉ modelProjection.ker ⊔ observation.adjoint.range := by"
+        },
+        {
+          "path": "problems/chebyshev-center-location/lean/CenterLocation/Basic.lean",
+          "line": 251,
+          "quote": "theorem exists_center (y : Report) (hy : ‖y - datum‖ ≤ 1 / 100) :\n    ∃ c : State, IsCenter y c := by"
+        },
+        {
+          "path": "problems/chebyshev-center-location/lean/CenterLocation/Prior.lean",
+          "line": 91,
+          "quote": "theorem prior_ne_distancePrior (P : E →L[ℝ] E) (hP : P.comp P = P)\n    (hobl : ContinuousLinearMap.adjoint P ≠ P) {ε : ℝ} (hε : 0 < ε) :\n    {f : E | ‖P f‖ ≤ ε} ≠ {f : E | infDist f (P.ker : Set E) ≤ ε} :="
+        },
+        {
+          "path": "problems/chebyshev-center-location/lean/README.md",
+          "line": 25,
+          "quote": "| strict_feasibility, compact_fiber, exists_center | Every datum within distance 1/100 of the reference datum has a strictly feasible point, a compact feasible set, and a Chebyshev center. |"
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "The displayed Theorem in README:5 asserts both existence of a Chebyshev center for every datum in the disc and exclusion of every center from the plane. The two declarations linked by the root README footer (Basic.lean:293 and :282) only prove exclusion conditional on an existing center (`hc : IsCenter y c`) and the displacement gain; neither asserts existence. Existence is proved by `exists_center` (Basic.lean:251-252) and combined with exclusion by `counterexample` (Basic.lean:304-306), but neither declaration appears in the root README footer or in data/papers.json's declaration list (which contains only center_outside_proposed_plane and squared_worstDistance_improves). Likewise README:17's claim that Lean proves the norm-prior/distance-to-kernel separation is proved in Prior.lean:91 (`prior_ne_distancePrior`) and :101 (`modelPrior_ne_distancePrior`), but no Prior.lean declaration is linked from the root README or paper metadata; only lean/README.md:25,29 maps them. This is the same root-link/partial-declaration pattern as ISSUE-041 and the main-Statement packaging pattern of ISSUE-072, for a record not covered by either issue; the theorems are true and formally proved, so this is a documentation/statement-fidelity defect, not a falsity.",
+      "suggested_fix": "Add exists_center/counterexample and prior_ne_distancePrior/modelPrior_ne_distancePrior to the root README Lean links (or a small declaration table) and to data/papers.json declarations, so the displayed existence and prior-separation claims point to declarations whose types contain them; keep the existing exclusion/improvement links as secondary."
+    },
+    {
+      "id": "W12-S03-02",
+      "record": "chebyshev-center-regularization",
+      "title": "Theorem 1's equal-tolerance counterexample clause is outside the linked Statement/main and unlinked in the root README",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "relationship": "expands",
+      "related_issue_id": "ISSUE-072",
+      "confidence": "high",
+      "affected": [
+        "problems/chebyshev-center-regularization/README.md:15,32,34",
+        "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Statement.lean:64-71",
+        "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Main.lean:97-103",
+        "problems/chebyshev-center-regularization/lean/README.md:17"
+      ],
+      "evidence": [
+        {
+          "path": "problems/chebyshev-center-regularization/README.md",
+          "line": 15,
+          "quote": "**Theorem 1.** Regularization recovers the center for $`(P,\\Lambda)`$ for every $`m`$ and every $`\\Lambda`$ with $`\\Lambda\\Lambda^*=\\mathrm{Id}_m`$ and $`\\ker P\\cap\\ker\\Lambda=\\{0\\}`$ if and only if $`P`$ is a scaled projection. If $`P`$ is not a scaled projection, a counterexample exists with $`\\eta=1`$."
+        },
+        {
+          "path": "problems/chebyshev-center-regularization/README.md",
+          "line": 34,
+          "quote": "[Fixed model map: recovery exactly for scaled projections](lean/ChebyshevRegularization/Main.lean#L228 \"ChebyshevRegularization.main\") · [Fixed observation map: recovery exactly for scaled projections](lean/ChebyshevRegularization/Main.lean#L255 \"ChebyshevRegularization.observation_main\") · [Scaled projections recover the center](lean/ChebyshevRegularization/Positive.lean#L242 \"ChebyshevRegularization.recovers_of_scaled\") · [Plane example: center off the regularization path](lean/ChebyshevRegularization/Sanity.lean#L301 \"ChebyshevRegularization.plane_not_mem\")"
+        },
+        {
+          "path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Statement.lean",
+          "line": 68,
+          "quote": "    (∀ (m : ℕ) (Λ : H →ₗ[ℝ] EuclideanSpace ℝ (Fin m)),\n      Λ ∘ₗ LinearMap.adjoint Λ = LinearMap.id → LinearMap.ker P ⊓ LinearMap.ker Λ = ⊥ →\n        RegularizationRecovers P Λ) ↔\n      IsScaledProjection P"
+        },
+        {
+          "path": "problems/chebyshev-center-regularization/lean/ChebyshevRegularization/Main.lean",
+          "line": 97,
+          "quote": "theorem exists_observation {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    [FiniteDimensional ℝ H] {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] {P : H →ₗ[ℝ] E} (hP : ¬ IsScaledProjection P) :\n    ∃ (m : ℕ) (Λ : H →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) (y : EuclideanSpace ℝ (Fin m)) (ε : ℝ) (c : H),\n      Λ ∘ₗ LinearMap.adjoint Λ = LinearMap.id ∧ LinearMap.ker P ⊓ LinearMap.ker Λ = ⊥ ∧ 0 < ε ∧\n        (feasible P Λ y ε 1).Nonempty ∧ IsChebyshevCenter (feasible P Λ y ε 1) c ∧\n          c ∉ closure (regularizers P Λ y) := by"
+        },
+        {
+          "path": "problems/chebyshev-center-regularization/lean/README.md",
+          "line": 17,
+          "quote": "| `thm:model` | `ChebyshevRegularization.Statement`, `ChebyshevRegularization.main`, `ChebyshevRegularization.exists_observation` |"
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "README:15's Theorem 1 contains a displayed quantitative existence clause ('If P is not a scaled projection, a counterexample exists with η=1'). That clause is not part of the `Statement` type (Statement.lean:64-71 only states the iff `(∀ m Λ ... RegularizationRecovers P Λ) ↔ IsScaledProjection P`) and hence not of the linked `main` (:228). It is proved separately by `exists_observation` (Main.lean:97-103, with `(feasible P Λ y ε 1).Nonempty`), which the lean README maps at line 17 but the root README footer at line 34 and data/papers.json's declaration list omit. Thus a reader following the advertised main theorem links sees only the equivalence and cannot locate the equal-tolerance counterexample clause. The fact is proved in an auxiliary declaration; this is an ISSUE-072-style statement-packaging/link-fidelity defect for a record not listed in ISSUE-072 (ISSUE-075 concerns only the catalogue summary of Theorem 2).",
+      "suggested_fix": "Expose the equal-tolerance counterexample clause in a named theorem/Statement (or explicitly link `ChebyshevRegularization.exists_observation` in the root README footer and data/papers.json) and state that Main.Statement covers the equivalence while exists_observation supplies η=1."
+    },
+    {
+      "id": "W12-S03-03",
+      "record": "copositive-hierarchy-strictness",
+      "title": "Theorem 1(c)'s r = 0 strictness for all n >= 5 is absent from linked StatementAll/main_all (which require r >= 1)",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "relationship": "expands",
+      "related_issue_id": "ISSUE-072",
+      "confidence": "high",
+      "affected": [
+        "problems/copositive-hierarchy-strictness/README.md:20,44,46",
+        "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Statement.lean:51-54",
+        "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Main.lean:12-21",
+        "problems/copositive-hierarchy-strictness/lean/README.md:30-37"
+      ],
+      "evidence": [
+        {
+          "path": "problems/copositive-hierarchy-strictness/README.md",
+          "line": 20,
+          "quote": "- (c) $`\\mathcal K_n^{(r)}\\subsetneq\\mathcal K_n^{(r+1)}`$ for every $`n\\ge5`$ and every $`r\\ge0`$."
+        },
+        {
+          "path": "problems/copositive-hierarchy-strictness/README.md",
+          "line": 44,
+          "quote": "and $`\\mathcal K_n^{(r)}\\subsetneq\\mathcal K_n^{(r+1)}`$ for all $`n\\ge5`$, for every $`r\\ge0`$ and so in the range $`r\\ge1`$ of the question."
+        },
+        {
+          "path": "problems/copositive-hierarchy-strictness/README.md",
+          "line": 46,
+          "quote": "[Strictness for every n ≥ 5](lean/CopositiveHierarchy/Main.lean#L21 \"CopositiveHierarchy.main_all\")"
+        },
+        {
+          "path": "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Statement.lean",
+          "line": 53,
+          "quote": "def StatementAll : Prop :=\n  ∀ n : ℕ, 5 ≤ n → ∀ r : ℕ, 1 ≤ r → parrilo n r ⊂ parrilo n (r + 1)"
+        },
+        {
+          "path": "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Main.lean",
+          "line": 12,
+          "quote": "/-- All inclusions are strict, `r = 0` included. -/\ntheorem ssubset_all {n : ℕ} (hn : 5 ≤ n) (r : ℕ) : parrilo n r ⊂ parrilo n (r + 1) := by"
+        },
+        {
+          "path": "problems/copositive-hierarchy-strictness/lean/CopositiveHierarchy/Main.lean",
+          "line": 21,
+          "quote": "theorem main_all : StatementAll := fun _ hn r _ => ssubset_all hn r"
+        },
+        {
+          "path": "problems/copositive-hierarchy-strictness/lean/README.md",
+          "line": 37,
+          "quote": "| `thm:main` (c) | `CopositiveHierarchy.ssubset_all`, `CopositiveHierarchy.main_all` |"
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "README Theorem 1(c) explicitly claims strictness for every r >= 0, and README:44 repeats 'for every r >= 0'. The linked main declaration in the root README footer, `CopositiveHierarchy.main_all` (Main.lean:21), has type `StatementAll`, whose quantifier is only `∀ r, 1 ≤ r → ...` (Statement.lean:53-54); it omits the r = 0 case. The full statement including r = 0 is proved by `ssubset_all` (Main.lean:13), and lean/README.md:37 maps both declarations, but the root README footer and data/papers.json's four-declaration list name only `main_all` for part (c), not `ssubset_all`. This is a distinct clause from the one-parameter diagonal clause already covered by ISSUE-072 (which concerns Theorem 1(b) and does not mention r = 0 or StatementAll). The theorem is true and formally proved; the defect is only the weaker linked statement type.",
+      "suggested_fix": "Either strengthen `StatementAll` to `∀ n r, 5 ≤ n → parrilo n r ⊂ parrilo n (r + 1)` (so `main_all` matches Theorem 1(c)), or change the root README footer/data/papers.json to link `CopositiveHierarchy.ssubset_all` as the r >= 0 statement alongside main_all."
+    },
+    {
+      "id": "W12-S03-04",
+      "record": "chromatic-memory-borel-games",
+      "title": "Root README's 'positional strategy wins' link is a conditional path statement, not the completed positional-strategy theorem",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "verification",
+      "relationship": "expands",
+      "related_issue_id": "ISSUE-041",
+      "confidence": "high",
+      "affected": [
+        "problems/chromatic-memory-borel-games/README.md:7,17,19",
+        "problems/chromatic-memory-borel-games/lean/BorelVisibility.lean:650-656",
+        "problems/chromatic-memory-borel-games/lean/BorelVisibility/Bitwise.lean:1113-1128,1133-1146,1153-1168",
+        "problems/chromatic-memory-borel-games/lean/README.md:54-56"
+      ],
+      "evidence": [
+        {
+          "path": "problems/chromatic-memory-borel-games/README.md",
+          "line": 7,
+          "quote": "Every finite nonempty graph occurs as $`G_R`$ with at most two compatible symbols per observation. With the full address visible, a positional strategy wins."
+        },
+        {
+          "path": "problems/chromatic-memory-borel-games/README.md",
+          "line": 17,
+          "quote": "Lean checks the coding threshold, the all-history counterstrategy, the bitwise equivalence, measurability of the specified reports, and the positional strategy for our arena with the full address visible."
+        },
+        {
+          "path": "problems/chromatic-memory-borel-games/README.md",
+          "line": 19,
+          "quote": "[Exact chromatic threshold for legal bitwise controllers in Lean](lean/BorelVisibility/Bitwise.lean#L873) · [Full-address positional strategy](lean/BorelVisibility.lean#L650)"
+        },
+        {
+          "path": "problems/chromatic-memory-borel-games/lean/BorelVisibility.lean",
+          "line": 650,
+          "quote": "theorem full_address_positional_win {a o : ℕ} (ca : BinaryCode A a) (co : BinaryCode O o)\n    (x : ℕ → Bool)\n    (legal : ∀ n, legalEdge R ca co (branchPrefix x n) (branchPrefix x (n + 1)))\n    (follows : ∀ r (i : Fin a), x ((a + 1 + o + a + a) * r + (a + 1 + o) + i.val) =\n      positionalBit a o (branchPrefix x ((a + 1 + o + a + a) * r + (a + 1 + o) + i.val))) :\n    ((infinitelyOften fun t => priorityTwoAtChild a o (branchPrefix x (t + 1))) ↔\n      infinitelyOften (echoMatchesChallenge a o x)) := by"
+        },
+        {
+          "path": "problems/chromatic-memory-borel-games/lean/BorelVisibility/Bitwise.lean",
+          "line": 1155,
+          "quote": "theorem completedFullAddressBit_wins (ca : BinaryCode A a) (co : BinaryCode O o)\n    [Nonempty A] (total : ∀ x, ∃ s, R x s) (x : ℕ → Bool)\n    (path : ∀ n, completedEdge R ca co (branchPrefix x n) (branchPrefix x (n + 1)))\n    (choices : ∀ r (i : Fin a),\n      let t := (a + 1 + o + a + a) * r + (a + 1 + o) + i.val\n      x t = completedFullAddressBit R ca co (branchPrefix x t)) :\n    ((infinitelyOften fun t =>\n      completedPriorityTwo R ca co (branchPrefix x t) (branchPrefix x (t + 1))) ↔\n      infinitelyOften (echoMatchesChallenge a o x)) := by"
+        },
+        {
+          "path": "problems/chromatic-memory-borel-games/lean/BorelVisibility/Bitwise.lean",
+          "line": 1144,
+          "quote": "theorem completedFullAddressBit_legal (ca : BinaryCode A a) (co : BinaryCode O o)\n    (v : List Bool) :\n    completedEdge R ca co v (v ++ [completedFullAddressBit R ca co v]) := by"
+        },
+        {
+          "path": "problems/chromatic-memory-borel-games/lean/README.md",
+          "line": 54,
+          "quote": "- `completedFullAddressBit_legal` and `completedFullAddressBit_wins`\n  verify legality of the positional choice on the completed tree and\n  its winning condition on every path from the root that follows it."
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "README:7 and :17 state that Lean verifies a winning positional strategy with the full address visible, and the root footer link labelled 'Full-address positional strategy' points to `full_address_positional_win` (BorelVisibility.lean:650). That theorem is conditional on an already-given legal infinite path x and a `follows` equation for its bits; it neither defines a strategy on all positions nor proves that the positional choice is legal/available at every reachable state. The declarations that state the completed positional policy and its legality/winning are in Bitwise.lean: `completedFullAddressBit` (:1133), `completedFullAddressBit_legal` (:1144), `fullAddressBit_wins_on_completed_tree` (:1113), and `completedFullAddressBit_wins` (:1155); they are mapped only in lean/README.md:54-56 and are absent from the root README footer and data/papers.json's two-declaration list (winning_bitController_onItsPaths_iff_chromatic_le and full_address_positional_win). This is the same partial-declaration root-link defect as ISSUE-041, now for a fourth project; the strategy result itself is proved, so the issue is link/claim fidelity.",
+      "suggested_fix": "Link `BorelVisibility.Bitwise.completedFullAddressBit_legal` and `completedFullAddressBit_wins` (and/or `fullAddressBit_wins`) from the root README as the positional-strategy theorem, keep `full_address_positional_win` as the path-level corollary, and add the strategy declarations to data/papers.json."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "borsuk-projectors-eleven",
+      "reason": "Theorem 1 matches BorsukEleven.Statement/main (diameter sqrt 2 plus 11 smaller-diameter cells); cell constants and cover bounds checked; lower bound/earlier certificate explicitly outside Lean; existing ISSUE-070 and ISSUE-126 cover the priority/credit complaints."
+    },
+    {
+      "record": "casas-alvero-support-f1",
+      "reason": "Statement matches q >= 15, a,b,c != 0 over algebraically closed char 0; polynomial-normal-form and arithmetic claims checked; AI4Maths/Wu-Peng overlap and non-Lean extensions disclosed; existing ISSUE-004/011/083 cover re-release and summary caveats."
+    },
+    {
+      "record": "cell-gramian-output-control",
+      "reason": "Fixed-cell theorem matches the physical amplitude/cap statement and mean-value fixed point; variance identity and three-qubit Pauli example declarations exist and Lean README maps them; only source title singular/plural difference noted separately (not promoted)."
+    },
+    {
+      "record": "chowla-cosine-doubling",
+      "reason": "Theorems 1, 2 (energy and sum-in-A), and 3 match ChowlaDoubling statements; smoothing constants and interval arithmetic checked; existing ISSUE-107 covers omitted author, ISSUE-034 links."
+    },
+    {
+      "record": "circulant-copositive-six-parrilo",
+      "reason": "Instantiations and Fourier/curve certificates checked numerically; Extras proves exact level 2; existing ISSUE-027 covers main Statement level packaging and ISSUE-042 title metadata."
+    },
+    {
+      "record": "coatom-fiber-certificates",
+      "reason": "Prescribed-size criterion, family size 2+3m+2^n, frequency count, minimumTags formula and examples checked and match Lean; Pulaj-Wood Theorem 5.2 and its Section 6 question verified in arXiv:2301.01331v2; no new defect."
+    },
+    {
+      "record": "common-compact-support",
+      "reason": "Scalar theorem matches all_representing_measures_supported and common_support_of_nonmeagre_complex; Baire/parallelogram/tail argument checked; Curto et al. 2025 Remark 3.4(3) verified; existing ISSUE-131 covers the omitted every-measure theorem link."
+    },
+    {
+      "record": "commuting-dilation-lower-bound",
+      "reason": "Theorem statements, symbolMax/universalConstant definitions, 5/12 and 181/437 constants, certificate count (220 list entries, 219 distinct weights, 218 kernel-checked triples) and Thompson comparison checked; existing ISSUE-012/032 cover wording hedges."
+    },
+    {
+      "record": "cone-filtrations-general",
+      "reason": "Four-part Statement matches README Theorem 1; proof outline and Motzkin example checked; Goel-Hess-Kuhlmann Open Problem 5 wording verified; existing ISSUE-089 covers summary omission."
+    },
+    {
+      "record": "coprime-density-bound",
+      "reason": "Theorems 1-3 statements match CoprimeDensity; construction details consistent; existing ISSUE-061 already covers the major Majchrzak priority/Theorem 3 defect."
+    },
+    {
+      "record": "cyclic-sign-ppt-squared-four",
+      "reason": "Statement, cyclic covariance/Choi conventions, composition formulas and witness arithmetic checked; two kernel decision lemmas disclosed; existing ISSUE-118 covers omitted December DOC preprints."
+    },
+    {
+      "record": "depolarizing-threshold-bracket",
+      "reason": "Theorem/Proposition statements match Lean declarations; Proposition 4 descent and constants checked; existing ISSUE-093 (latest lower bound), ISSUE-035, ISSUE-038, ISSUE-042 cover remaining priority/metadata defects."
+    },
+    {
+      "record": "direct-lifts-of-flow-moves",
+      "reason": "directLift_iff criterion, graph vertex count 4k+3, no-loop/no-parallel facts and bypass increments 3-k and 3 checked; existing ISSUE-041 covers missing directLift_iff link and ISSUE-124 covers Goel omission."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "borsuk-projectors-eleven",
+      "existing_issue": "ISSUE-070",
+      "reason": "Already covers the erdosproblemaday exact-certificate credit/opening priority complaint; not repeated."
+    },
+    {
+      "record": "borsuk-projectors-eleven",
+      "existing_issue": "ISSUE-126",
+      "reason": "Already covers the Kalai conditional proposal omission; not repeated."
+    },
+    {
+      "record": "casas-alvero-support-f1",
+      "existing_issue": "ISSUE-083",
+      "reason": "Existing summary notation complaint (abc != 0 vs a,b,c != 0); no new scientific defect."
+    },
+    {
+      "record": "casas-alvero-support-f1",
+      "existing_issue": "ISSUE-004",
+      "reason": "Release-history/withdrawn-record caveat issue; record-specific math statement is aligned."
+    },
+    {
+      "record": "cell-gramian-output-control",
+      "existing_issue": "ISSUE-013",
+      "reason": "Cache-step/build instruction issue shared across records; not a scientific defect."
+    },
+    {
+      "record": "chebyshev-center-location",
+      "existing_issue": "ISSUE-013",
+      "reason": "Only shared cache-step build issue; the existence/prior link defect in W12-S03-01 is distinct."
+    },
+    {
+      "record": "chebyshev-center-regularization",
+      "existing_issue": "ISSUE-075",
+      "reason": "Covers only the catalogue summary omission of Theorem 2's scaled-projection condition; W12-S03-02 concerns a different clause/declaration link in the record."
+    },
+    {
+      "record": "chebyshev-center-regularization",
+      "existing_issue": "ISSUE-013",
+      "reason": "Shared cache-step/build issue; not a scientific duplicate."
+    },
+    {
+      "record": "chromatic-memory-borel-games",
+      "existing_issue": "ISSUE-128",
+      "reason": "Cites the same arXiv:2611.10136v1 source as five bcmp records covered by ISSUE-128, but this record cites Example 22 and Propositions 24/40 (not the changed Proposition 28/Lemma 29/G_s); no distinct LICS-correction defect confirmed. W12-S03-04 is a different root-link defect (ISSUE-041 family)."
+    },
+    {
+      "record": "chowla-cosine-doubling",
+      "existing_issue": "ISSUE-107",
+      "reason": "Existing author-list omission already covers the known citation defect; no new priority/math issue found."
+    },
+    {
+      "record": "circulant-copositive-six-parrilo",
+      "existing_issue": "ISSUE-027",
+      "reason": "Already covers main Statement missing fixed level K_6^(2); Extras supplies level 2; no new defect."
+    },
+    {
+      "record": "coatom-fiber-certificates",
+      "existing_issue": "ISSUE-013",
+      "reason": "Only shared build instruction issue; formulas and source citations verified."
+    },
+    {
+      "record": "common-compact-support",
+      "existing_issue": "ISSUE-131",
+      "reason": "Already covers root link pointing to preselected-family theorem and omitting all_representing_measures_supported; no new defect."
+    },
+    {
+      "record": "commuting-dilation-lower-bound",
+      "existing_issue": "ISSUE-032",
+      "reason": "Existing unnamed-open-problems-list complaint; no new scientific defect."
+    },
+    {
+      "record": "cone-filtrations-general",
+      "existing_issue": "ISSUE-089",
+      "reason": "Existing summary omission of residual-Gram nonnegativity/iff; no new defect."
+    },
+    {
+      "record": "copositive-hierarchy-strictness",
+      "existing_issue": "ISSUE-125",
+      "reason": "Already covers omission of Omega trureturing earlier Lean proof; not repeated."
+    },
+    {
+      "record": "copositive-hierarchy-strictness",
+      "existing_issue": "ISSUE-072",
+      "reason": "Covers Theorem 1(b)'s one-parameter diagonal clause; W12-S03-03 is a distinct r = 0 / StatementAll clause and is filed as an expansion."
+    },
+    {
+      "record": "coprime-density-bound",
+      "existing_issue": "ISSUE-061",
+      "reason": "Already covers the major Majchrzak omission and Theorem 3 conclusion; no new defect."
+    },
+    {
+      "record": "cyclic-sign-ppt-squared-four",
+      "existing_issue": "ISSUE-118",
+      "reason": "Already covers omitted December 2026 DOC-conjecture disproof preprints; cyclic-sign statement remains verified."
+    },
+    {
+      "record": "depolarizing-threshold-bracket",
+      "existing_issue": "ISSUE-093",
+      "reason": "Already covers stale positive-capacity lower bound 0.2029161 vs 0.2196699; other priority/metadata issues 004/034/035/038/042 also exist."
+    },
+    {
+      "record": "direct-lifts-of-flow-moves",
+      "existing_issue": "ISSUE-041",
+      "reason": "Already covers root link pointing to obstruction_and_bypass instead of directLift_iff; W12-S03-04 is the same pattern in chromatic only."
+    },
+    {
+      "record": "direct-lifts-of-flow-moves",
+      "existing_issue": "ISSUE-124",
+      "reason": "Already covers omission of Goel Hexagon arbitrary-c criterion and k=6 theorem; no new defect."
+    }
+  ],
+  "unverified_notes": [
+    {
+      "record": "cell-gramian-output-control",
+      "note": "arXiv:2610.38415 (fetched 2026-12-26) titles the source 'Controllability-Based Input Allocation in Quantum System' singular while README:3 italicises 'Quantum Systems' plural. Bibliographic plural only; not promoted as a candidate."
+    },
+    {
+      "record": "chebyshev-center-location",
+      "note": "A public Lean4Human PR merged 2026-12-19 (after this record's 2026-11-27 date) disproves Foucart-Liao subspace membership with an invertible P; the record makes no priority/open-state claim that this would contradict, so not promoted."
+    },
+    {
+      "record": "chromatic-memory-borel-games",
+      "note": "The source paper has a published LICS 2026 DOI and later arXiv versions; ISSUE-128 records the version/DOI omission for five sibling bcmp records. This record's cited Example 22/Propositions 24/40 were not shown to be affected by the listed corrections, so no separate defect promoted."
+    },
+    {
+      "record": "chebyshev-center-regularization",
+      "note": "The TruReTuring live dossier page was checked 2026-12-26: its two surviving restrictions (ΛΛ*=Id with P not a projector; P projector with ΛΛ*=αId) match the record's two theorems; the page still labels them open because it does not incorporate this record, which is a status/indexing matter rather than a contradiction."
+    }
+  ],
+  "limitations": "Read-only audit at snapshot d4a06d49; no builds, tests, git commands, or proof-kernel rechecks were run. Statements and README claims were compared statically and key numerical constants/formulas were checked; external claims were verified against primary arXiv/DOI pages where available. Four candidates are statement/verification link-fidelity expansions (all minor, confidence high); no false theorem or vacuous Lean theorem was confirmed in this slice. Prior issues were checked by record/topic but some old issue bodies may have been updated since the snapshot."
+}

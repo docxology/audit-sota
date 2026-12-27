@@ -1,0 +1,296 @@
+{
+  "slice": "slice-09",
+  "records_checked": [
+    "quantum-reset-speed-limit",
+    "qubit-mub-blocks",
+    "qubit-mub-incompatibility",
+    "qubit-ppt-no-symmetric-extension",
+    "qutrit-superactivation-certificate",
+    "rational-plateau-gap",
+    "reachable-predecessors",
+    "real-complex-output-feedback",
+    "ridge-depth-separation",
+    "root-lines-grothendieck",
+    "scalar-target-sdp",
+    "sector-three-by-three-excess",
+    "sector-two-by-two-constant",
+    "sectorial-product-eigenvalues",
+    "seidel-volume-sampling",
+    "sharp-sdp-regularizer",
+    "sinkhorn-uniform-contraction"
+  ],
+  "candidates": [
+    {
+      "id": "W12-S09-01",
+      "record": "sinkhorn-uniform-contraction",
+      "title": "Headline asserts strict improvement over Birkhoff's constant in the quadratic branch, but Lean proves that comparison only for n=3 and the formal-verification note does not disclose the restriction",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "verification",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "affected": [
+        "problems/sinkhorn-uniform-contraction/README.md:3",
+        "problems/sinkhorn-uniform-contraction/README.md:31",
+        "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Statement.lean:43-46,51-55",
+        "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Sanity.lean:37-39"
+      ],
+      "evidence": [
+        {
+          "path": "problems/sinkhorn-uniform-contraction/README.md",
+          "line": 3,
+          "quote": "for even $`n`$ and for odd $`n`$ with $`(n-1)^2\\le\\kappa(n-3)^2`$, and otherwise the root of an explicit quadratic equation, which is strictly smaller."
+        },
+        {
+          "path": "problems/sinkhorn-uniform-contraction/README.md",
+          "line": 31,
+          "quote": "Lean verifies the theorem as stated: for every $`n\\ge2`$ and $`\\kappa\\ge1`$, existence and uniqueness of $`t`$, that $`t`$ is the greatest local factor over the class, and, for even $`n`$ and $`n=3`$, the greatest second singular value; it verifies every lemma, the extremal kernels and $`t\\lt T`$ for $`n=3`$."
+        },
+        {
+          "path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Statement.lean",
+          "line": 43,
+          "quote": "def IsFactor (n : ℕ) (κ t : ℝ) : Prop := if Even n ∨ (n - 1 : ℝ) ^ 2 ≤ κ * (n - 3) ^ 2 then t = (√κ - 1) / (√κ + 1) else 0 ≤ t ∧ t * (n - 2) < 1 ∧ κ * ((n - 1 - 2 * t) * (n + 1 - 2 * (n - 1) * t)) = (n - 1) * (1 + 2 * t) * (n + 1 + 2 * t)"
+        },
+        {
+          "path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Statement.lean",
+          "line": 51,
+          "quote": "def Statement : Prop := ∀ (n : ℕ) (κ : ℝ), 2 ≤ n → 1 ≤ κ → ∃ t, IsFactor n κ t ∧ (∀ t', IsFactor n κ t' → t' = t) ∧ IsGreatest {c | ∃ P : Matrix (Fin n) (Fin n) ℝ, Kernel n κ P ∧ localFactor P = c} t ∧ (Even n ∨ n = 3 → IsGreatest {c | ∃ P : Matrix (Fin n) (Fin n) ℝ, Kernel n κ P ∧ secondValue P = c} t)"
+        },
+        {
+          "path": "problems/sinkhorn-uniform-contraction/lean/SinkhornUniform/Sanity.lean",
+          "line": 37,
+          "quote": "/-- For `n = 3` the factor is smaller than Birkhoff's constant when `κ > 1`. -/\ntheorem three_lt_birkhoff {κ t : ℝ} (hκ : 1 < κ) (ht : IsFactor 3 κ t) : t < (√κ - 1) / (√κ + 1)"
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "The boxed theorem's Lean `Statement` contains only existence/uniqueness of `t`, extremality of the local factor, and the second-singular-value clause for even n and n=3; `IsFactor` does not compare the quadratic-branch root with T=(√κ−1)/(√κ+1). In the project the only strict-comparison theorem found is `three_lt_birkhoff` for n=3. The README headline nevertheless states unconditionally that in the remaining odd-n case the root is 'strictly smaller' than Birkhoff's constant, and the formal-verification paragraph lists `t<T` only for n=3 without saying the general odd-n comparison is left outside Lean. The mathematical inequality is true (numerically checked for n=5,7,9,11 over the admissible κ range), so this is a formal-verification-completeness/attribution defect rather than a false theorem.",
+      "suggested_fix": "Either add and link a Lean proof of the general odd-n comparison `IsFactor n κ t → (n odd ∧ (n-1)^2 > κ(n-3)^2) → t < (√κ-1)/(√κ+1)`, or qualify line 3 ('strictly smaller, checked in Lean for n=3 and argued/verified in the note for general odd n') and record the general comparison under Outside/Argued in the note in the formal-verification section."
+    },
+    {
+      "id": "W12-S09-02",
+      "record": "real-complex-output-feedback",
+      "title": "README headline and catalogue summary drop the existential quantifier 'some', stating a false universal claim about real plants",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "medium",
+      "affected": [
+        "problems/real-complex-output-feedback/README.md:3",
+        "data/records.json:41505",
+        "problems/real-complex-output-feedback/README.md:9",
+        "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Statement.lean:55-57,68"
+      ],
+      "evidence": [
+        {
+          "path": "problems/real-complex-output-feedback/README.md",
+          "line": 3,
+          "quote": "We prove, in a precise form stated by us, that a real linear plant with one input and one output can be stabilized by a complex static output feedback gain and by no real gain exactly in the state dimensions $`n\\ge3`$, also among controllable and observable plants, and the same for any numbers of inputs and outputs."
+        },
+        {
+          "path": "data/records.json",
+          "line": 41505,
+          "quote": "A real linear plant with one input and one output can be stabilized by a complex static output feedback gain and by no real gain exactly when its state dimension is at least three, also among controllable and observable plants and for any numbers of inputs and outputs."
+        },
+        {
+          "path": "problems/real-complex-output-feedback/README.md",
+          "line": 9,
+          "quote": "**Theorem 1.** For $`n\\ge1`$ the following are equivalent: (i) some real plant with one input, one output and $`n`$ states is stabilized by a complex gain and by no real gain; (ii) some controllable and observable such plant is; (iii) $`n\\ge3`$."
+        },
+        {
+          "path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Statement.lean",
+          "line": 55,
+          "quote": "def HasGap (n : ℕ) : Prop := ∃ (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin 1) ℝ) (C : Matrix (Fin 1) (Fin n) ℝ), ComplexStabilizable A B C ∧ ¬ RealStabilizable A B C"
+        },
+        {
+          "path": "problems/real-complex-output-feedback/lean/OutputFeedbackGap/Statement.lean",
+          "line": 68,
+          "quote": "def Statement : Prop := ∀ n : ℕ, (HasGap n ↔ 3 ≤ n) ∧ (HasMinimalGap n ↔ 3 ≤ n)"
+        }
+      ],
+      "external_evidence": [],
+      "analysis": "The precise theorem and the Lean declaration are existential over plants (`some real plant`, `HasGap` begins with `∃ A B C`). The H1 paragraph and the catalogue summary omit 'some'/'there exists': as literally written, 'a real linear plant ... can be stabilized by a complex gain and by no real gain exactly when its state dimension is at least three' reads as a universal assertion about arbitrary real plants. That universal reading is false: e.g. a 3-state plant with A=-I, B=1, C=1 (or B=0) is stabilized by the real gain k=0, hence is not 'stabilized by a complex gain and by no real gain'; likewise unstable uncontrollable plants need not be complex stabilizable at all. The theorem itself is fine; the defect is the dropped existential in the two headline-level statements.",
+      "suggested_fix": "Insert 'some' (or 'there exists') in README.md:3 and in the catalogue summary, matching Theorem 1 line 9 and the Lean `HasGap` definition."
+    },
+    {
+      "id": "W12-S09-03",
+      "record": "quantum-reset-speed-limit",
+      "title": "Post-record arXiv:2612.31474v1 already identifies the replacer-Lindbladian minimum time with the max-relative entropy, unimplemented in the record's literature remark",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "citations",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "affected": [
+        "problems/quantum-reset-speed-limit/README.md:3",
+        "problems/quantum-reset-speed-limit/README.md:39",
+        "problems/quantum-reset-speed-limit/lean/README.md:74"
+      ],
+      "evidence": [
+        {
+          "path": "problems/quantum-reset-speed-limit/README.md",
+          "line": 3,
+          "quote": "In the sources we read we found neither the quantum question for this class of generators nor the formula; the replacement path used for sufficiency appears, without optimality, in the proof of Theorem 4.3 of [Cai, Govindarajan and Junge](https://arxiv.org/abs/2504.04883v2)."
+        },
+        {
+          "path": "problems/quantum-reset-speed-limit/README.md",
+          "line": 39,
+          "quote": "The results quoted in the remark on the literature, including the classical case, are cited, not formalized; the readings of the cited normalisations and of the classical case as the diagonal case of Theorem 1 are ours."
+        }
+      ],
+      "external_evidence": [
+        {
+          "url": "https://arxiv.org/abs/2612.31474",
+          "identifier": "arXiv:2612.31474v1",
+          "date": "2026-12-18",
+          "claim": "In the Example 'Replacer dynamics' (between Eqs. (7) and (8)), the authors state that for unit-strength replacer generators L(ρ)=κ(ξ−ρ), the minimum conversion time is T(ρ,σ)=log(|ρ−ξ|/|σ−ξ|)=log λ_max(σ^{-1/2}ρσ^{-1/2}), explicitly identifying the quantum minimum time with the max-relative entropy for this constant-channel subclass."
+        }
+      ],
+      "analysis": "The record is dated 11 December 2026 and says no source read contains the quantum question or formula; arXiv:2612.31474v1 (18 December 2026, same authors as the classical paper cited by the record) explicitly derives the same max-relative-entropy value for unit-strength replacer Lindbladians (constant replacement channel, rate 1), which is a special case of the record's Theorem 1. It does not prove the record's full finite-time reachability criterion for arbitrary time-dependent channels or the Hamiltonian theorem, so this is not a pre-record priority defect and not a duplicate of the theorem; it is a post-record literature overlap that makes the current README's 'neither the quantum question nor the formula' statement stale relative to the 26 December snapshot. This follows the same post-record literature-update logic as existing ISSUE-117.",
+      "suggested_fix": "Add arXiv:2612.31474v1 (18 Dec 2026), Example 'Replacer dynamics', Eq. (8), to the literature remark, noting that it gives the max-relative-entropy minimum time for unit-strength time-independent replacer Lindbladians (a subclass of the present model) and that the present theorem adds the finite-time reachability criterion and arbitrary channels/Hamiltonian."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "qubit-mub-blocks",
+      "reason": "README Theorem (a)-(c) matches QubitMubBlocks.Statement and Main.main; local blocks/upper-bound formulas and the C4 example checked; only prior shared-project/metadata issues apply."
+    },
+    {
+      "record": "qubit-mub-incompatibility",
+      "reason": "Statement and StatementEvery match Theorems 1 and 2, including the 697/1000 and 681/1000 thresholds and d>=1 quantifiers; C12 comparison and upper-bound dual verified in Extras.lean; no new mathematical defect."
+    },
+    {
+      "record": "qubit-ppt-no-symmetric-extension",
+      "reason": "Statement matches Theorem 1 and the explicit n=6 rational data; checked the 72 diagonal-position certificate, c coefficients, -52 sum and minimum 4823/16; no new defect beyond existing metadata issues."
+    },
+    {
+      "record": "qutrit-superactivation-certificate",
+      "reason": "All four Statement clauses match the README Theorem; both integer tables, input weights and cross-product conditions were checked numerically/exactly; no new defect."
+    },
+    {
+      "record": "rational-plateau-gap",
+      "reason": "Gap/Height/Exclusion statements match Theorem 1 including the 2H^2 bound and H=(8 sigma^4)^q; slope 2/5 example and H value verified exactly; no new defect."
+    },
+    {
+      "record": "reachable-predecessors",
+      "reason": "README claims match Basic/QueryCount/GraphSearch declarations: predecessor test iff progress consistency, k-1 vs k(k-1)/2 query counts, losing lasso, normalization/quotient; no new defect."
+    },
+    {
+      "record": "ridge-depth-separation",
+      "reason": "Statement, RidgeStatement, Corollary 2 and all numbered clauses match Main/Sanity; only the already-filed post-record priority omission ISSUE-117 applies."
+    },
+    {
+      "record": "root-lines-grothendieck",
+      "reason": "Statement and StatementParameter match Theorems 1-2; exact values and k=3 example verified; only the already-filed prior-proof omission ISSUE-060 applies."
+    },
+    {
+      "record": "scalar-target-sdp",
+      "reason": "All planar fiber, SDP optimizer intervals, target-center and strict-gap claims match SDPCenter declarations; numerical/identity checks agree; no new defect."
+    },
+    {
+      "record": "sector-three-by-three-excess",
+      "reason": "Explicit A,p,q,x data match Data.lean/Main.lean (BEB scaling, z^8 factors, Gaussian integers); numerical ratio 1.578398 and sup phi 1.574981 match README; exact certificate inequality present; no new defect."
+    },
+    {
+      "record": "sector-two-by-two-constant",
+      "reason": "Statement matches the theorem for every 0<alpha<pi/4 including b(alpha)<2^(1-2alpha/pi) and sSup bound; endpoint and pi/8 checks agree; no new defect."
+    },
+    {
+      "record": "sectorial-product-eigenvalues",
+      "reason": "All seven Statement parts match the README Theorem; example at pi/6,n=2 gives 4/9 and diag(1,1/9); only the already-filed ISSUE-086 summary/README wording defect applies."
+    },
+    {
+      "record": "seidel-volume-sampling",
+      "reason": "StatementR42 and Statement match R(4,2)=6/(3+sqrt5), equality criteria, Seidel cases and distinct spectra; lower-bound formula and q=3 example checked; only existing ISSUE-133 priority omission applies."
+    },
+    {
+      "record": "sharp-sdp-regularizer",
+      "reason": "Bounds.factor_two, Sharpness.scalar_sdp_optimum/sharp_examples/no_smaller_factor and Nonattainment.plane_nonattainment match the README claims; scalar ratio 2/(1+g) and planar infimum claims agree; no new defect."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "qubit-mub-blocks",
+      "existing_issue": "ISSUE-071",
+      "reason": "Shared QubitMub Lean project with qubit-mub-incompatibility already filed; not re-reported."
+    },
+    {
+      "record": "qubit-mub-incompatibility",
+      "existing_issue": "ISSUE-071",
+      "reason": "Shared Lean project disclosure already filed; no distinct scientific defect in this record."
+    },
+    {
+      "record": "qubit-ppt-no-symmetric-extension",
+      "existing_issue": "ISSUE-010",
+      "reason": "Credited-coauthor omissions and title/hedge metadata already tracked by ISSUE-010/012/042; no new statement defect."
+    },
+    {
+      "record": "qutrit-superactivation-certificate",
+      "existing_issue": "ISSUE-010",
+      "reason": "Missing credited coauthors and unnamed-list citation already tracked by ISSUE-010/032; Statement matches README."
+    },
+    {
+      "record": "rational-plateau-gap",
+      "existing_issue": "ISSUE-010",
+      "reason": "Coauthor and hedge metadata issues already tracked; no new mathematical defect."
+    },
+    {
+      "record": "ridge-depth-separation",
+      "existing_issue": "ISSUE-117",
+      "reason": "Post-record Zhu-Ren optimal support-radius omission already filed; theorem/Statement otherwise aligned."
+    },
+    {
+      "record": "root-lines-grothendieck",
+      "existing_issue": "ISSUE-060",
+      "reason": "Prior Pokutta proof and priority reframing already filed; no additional math defect found."
+    },
+    {
+      "record": "sectorial-product-eigenvalues",
+      "existing_issue": "ISSUE-086",
+      "reason": "Dropped 'positive' in Theorem (vi) summary/README wording already filed; theorem clauses themselves match Lean."
+    },
+    {
+      "record": "seidel-volume-sampling",
+      "existing_issue": "ISSUE-133",
+      "reason": "Prior Blank Beyond R(4,2) proof already filed; equality/R42 statements match Lean."
+    },
+    {
+      "record": "sector-three-by-three-excess",
+      "existing_issue": "ISSUE-034",
+      "reason": "Citation hyperlink and unnamed-list issues already tracked; no new defect found."
+    },
+    {
+      "record": "sector-two-by-two-constant",
+      "existing_issue": "ISSUE-032",
+      "reason": "Unnamed list-of-open-problems citation already tracked; no new defect found."
+    },
+    {
+      "record": "sinkhorn-uniform-contraction",
+      "existing_issue": "ISSUE-032",
+      "reason": "Unnamed open-problems citation and search-protocol caveats already tracked; candidate W12-S09-01 is a distinct Lean-coverage/formal-verification issue."
+    },
+    {
+      "record": "quantum-reset-speed-limit",
+      "existing_issue": "ISSUE-032",
+      "reason": "Unnamed open-problems citation already tracked; candidate W12-S09-03 is a distinct post-record literature overlap."
+    }
+  ],
+  "unverified_notes": [
+    {
+      "record": "sector-three-by-three-excess",
+      "note": "A post-record GitHub repository lluiseriksson/crouzeix-corner-unbounded-attainment (created 2026-12-15) treats sector constants and exact C(S_{pi/4},2)=sqrt2, but does not state the pi/16 3x3 matrix certificate; no pre-record priority conflict established."
+    },
+    {
+      "record": "scalar-target-sdp",
+      "note": "Lean4Human question repositories created 2026-12-11 register the Foucart-Liao Chebyshev-center/regularizer questions; these postdate both 27 November 2026 records (scalar-target-sdp and sharp-sdp-regularizer) and contain no proved prior result found in the retrieved material."
+    },
+    {
+      "record": "sharp-sdp-regularizer",
+      "note": "Lean4Human repository L4H-20261211-142135-2213-SemidefiniteRelaxationNearOptimalLocalRecovery records the same Question 4, but was created 11 December 2026 after the 27 November 2026 record and no proof was found."
+    }
+  ],
+  "limitations": "Read-only audit of snapshot d4a06d49ec8641a3e308f8447216cdc5d2685bb2; no Lean builds, kernel checks, git operations or target edits were run. Mathematical statements were checked against Statement/Main declarations and selected exact/numerical computations; external priority checks used arXiv/DOI/GitHub pages accessible on 2026-12-26, with some search providers intermittently rate-limited. Post-record literature is distinguished from pre-record priority and no claim is made that post-record overlaps prove the records' stronger statements."
+}
