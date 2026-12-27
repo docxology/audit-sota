@@ -1,9 +1,11 @@
-# Itemized issues — wave-19 scientific audit integrated
+# Itemized issues — wave-20 scientific audit integrated
 
-**Status:** **208 validated issues submitted live** (191 math-results #1–35, #37–83, #96–99, #115–121, #129–132, #136–140, #146–150, #154–161, #169–185, #187–206, #209–216, #218–228, #231–236, #238–241, #243–#249, #251, #252 and #253; 17 RNT-LIGHT #1–9, #11–13, and #16–20), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 208 submit-ready drafts were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#128, #133–#135, #141–#145, #151–#153, #162–#168, #186, #207, #208, #217, #229, #230, #237, #242, #243, #250, and #254; RNT-LIGHT #15 (tracked in `issues/issues.json` and `audits/wave5-scientific-audit.md` through `audits/wave19-scientific-audit.md`).
+**Status:** **210 validated issues submitted live** (193 math-results #1–35, #37–83, #96–99, #115–121, #129–132, #136–140, #146–150, #154–161, #169–185, #187–206, #209–216, #218–228, #231–236, #238–241, #243–#249, #251, #252, #253, #256 and #257; 17 RNT-LIGHT #1–9, #11–13, and #16–20), recorded in `issues/submission-result.json`; **4 drafts resolved/withdrawn and not submitted** (ISSUE-005, ISSUE-006, ISSUE-056 fixed at d4a06d4; ISSUE-037 withdrawn false positive). All 210 submit-ready drafts were public-sanitized and submitted. Open docs/governance PRs: math-results #36, #84–#95, #100–#114, #122–#128, #133–#135, #141–#145, #151–#153, #162–#168, #186, #207, #208, #217, #229, #230, #237, #242, #243, #250, #254, and #258; RNT-LIGHT #15 (tracked in `issues/issues.json` and `audits/wave5-scientific-audit.md` through `audits/wave20-scientific-audit.md`).
 Target repos: `continuable-intelligence/continuable-intelligence-mathematical-results` and `continuable-intelligence/RNT-LIGHT`.
 
-Issues: **212** · severity: major=11, medium=73, minor=128 · submit-ready: 208 · held/resolved: 4 · **submitted: 208**
+Issues: **214** · severity: major=12, medium=73, minor=129 · submit-ready: 210 · held/resolved: 4 · **submitted: 210**
+
+Wave-20 verification-trust and deep-math audit (2026-12-27): a workflow/corrections audit and a ten-record deep-math slice found one major/P1 workflow-integrity issue (ISSUE-197, live #256: the required `Lean verification` check can be produced by a PR-edited workflow with no CODEOWNERS/path review) and one minor/P3 documentation issue (ISSUE-198, live #257: README says “on each push” although pushes trigger the workflow only on `main`). The deep-math slice found zero net-new defects. PR #258 adds CODEOWNERS and fixes the README wording. See `audits/wave20-scientific-audit.md`.
 
 Wave-19 new-commit and critical scientific audit (2026-12-27): seven parallel read-only slices reviewed the new target commit `a6b1f8c` (README, CORRECTIONS, all 202 GUIDE PDFs), ten high-risk math records, RNT-LIGHT, and the open-PR surface. No new critical/major scientific error was found; two confirmed minor/P3 statement-fidelity issues were submitted live as math-results `#252` and `#253` (ISSUE-195 Theorem 14 weight/shift hypothesis; ISSUE-196 Theorem 11 FrameResidues self-equation/index restrictions). PRs #124/#125 were updated with the two fixes, #101/#123/#166 with missing live commits, and **PR #254** opened for the feasible documentation part of major ISSUE-004 (21 December withdrawal and 23 December composition). See `audits/wave19-scientific-audit.md`.
 
@@ -194,7 +196,7 @@ Fresh wave-2 (2026-12-26): 202 root-summary comparisons yielded 4 validated math
 ## Files
 
 - `issues/issues.json` — manifest + counts + continuation metadata + live `submission_url` values
-- `issues/submission-result.json` — live issue creation results for 208 submitted issues
+- `issues/submission-result.json` — live issue creation results for 210 submitted issues
 - `audits/remaining-issues-audit.md` — 2026-12-26 remaining-issue sanitization and submission report
 - `issues/drafts/ISSUE-NNN-*.md` — math-results drafts
 - `issues/rnt-drafts/RNT-NNN-*.md` — RNT-LIGHT drafts
