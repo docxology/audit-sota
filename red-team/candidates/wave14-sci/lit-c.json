@@ -1,0 +1,238 @@
+{
+  "slice": "wave14-sci/lit-c",
+  "records_checked": [
+    "path-cover-route-search",
+    "pauli-layer-t-count",
+    "polyak-target-misspecification",
+    "ppt-squared-four-cptp-bridge",
+    "quadratic-line-coprime-mappings",
+    "qubit-mub-incompatibility",
+    "qubit-ppt-no-symmetric-extension",
+    "qutrit-superactivation-certificate",
+    "rational-plateau-gap",
+    "sector-three-by-three-excess",
+    "sector-two-by-two-constant",
+    "small-maximal-sidon-sets",
+    "spider-path-covers"
+  ],
+  "candidates": [
+    {
+      "id": "W14-LIT-C-01",
+      "record": "pauli-layer-t-count",
+      "title": "pauli-layer-t-count omits Masoudi's prior Theorem 4.3 for the consecutive-anticommutation Corollary 2 and says no such multi-layer statement was found",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "attribution",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "affected": [
+        "problems/pauli-layer-t-count/README.md:3",
+        "problems/pauli-layer-t-count/lean/README.md:24-29,53-58",
+        "problems/pauli-layer-t-count/pauli-layer-t-count.pdf (Corollary 2; Remark on sources)",
+        "https://summit.sfu.ca/item/40971",
+        "https://summit.sfu.ca/_flysystem/fedora/2026-11/etd24540.pdf",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2 (snapshot checked)"
+      ],
+      "evidence": [
+        {
+          "path": "problems/pauli-layer-t-count/README.md",
+          "line": 3,
+          "quote": "For one layer the T-count is Lemma 2.4 of [Kliuchnikov](https://arxiv.org/abs/2202.04163v1); for $`n\\ge2`$ and at least two nonempty layers the statement was not found in the sources read in a search of 24 November 2026."
+        },
+        {
+          "path": "problems/pauli-layer-t-count/lean/README.md",
+          "line": 24,
+          "quote": "No source read asks this question; the formulation is ours."
+        },
+        {
+          "path": "problems/pauli-layer-t-count/pauli-layer-t-count.pdf",
+          "line": null,
+          "quote": "Corollary 2. Let P1, . . . , PN be nonidentity Pauli operators such that Pi and Pi+1 anticommute for all i < N. For all signs the T-count of R(±P1) · · · R(±PN) is N. If moreover PN and P1 anticommute, or N = 0, the T-count of the m-th power of this product is mN."
+        },
+        {
+          "path": "problems/pauli-layer-t-count/pauli-layer-t-count.pdf",
+          "line": null,
+          "quote": "Remark (sources; not checked in Lean) ... Corollary 2 for n = 1 is the induction in the proof of their Theorem 1 ... For n ≥ 2 and at least two nonempty layers we found no statement of Theorem 1 in the sources we read (search of 24 November 2026)."
+        }
+      ],
+      "external_evidence": [
+        {
+          "url": "https://summit.sfu.ca/item/40971",
+          "identifier": "Kasra Masoudi, The Channel Representation and Non-Clifford Resources, M.Sc. thesis, Simon Fraser University (Summer 2026), Summit item 40971; PDF https://summit.sfu.ca/_flysystem/fedora/2026-11/etd24540.pdf",
+          "date": "dc:date 2026-08-10; PDF Last-Modified Fri, 06 Nov 2026 05:00:44 GMT",
+          "claim": "Theorem 4.3 (p. 83): Let U = e^{i phi} R(P1)R(P2)...R(Pm)C, where C in C_n, P1,...,Pm in P_n minus {I}, and [Pj,Pj+1] != 0 for all j=1,...,m-1. Then T(U) = sde(U_hat) = m. In particular, the displayed Pauli exponential decomposition is T-count optimal. The abstract also advertises that 'consecutive anti-commutation yields directly checkable certificates of T-optimality for decompositions of arbitrary length, including families whose T-count grows without bound for a fixed number of qubits'."
+        },
+        {
+          "url": "https://summit.sfu.ca/item/40971",
+          "identifier": "Masoudi thesis Section 4.2.1, Lemma 4.2 and Theorem 4.3",
+          "date": "2026-08-10 (available PDF posted 2026-11-06, before the record's 24 November 2026 search and 4 December 2026 release)",
+          "claim": "Lemma 4.2 proves sde(Vm) = m for any chain with [Pj,Pj+1] != 0, and Theorem 4.3 turns this into exact T-count m for all n and all signs; this is precisely the record's Corollary 2 first sentence (take C = I and zero phase), with n >= 2 and m >= 2 corresponding to at least two one-operator nonempty layers. Repeating the cyclic chain when PN anticommutes with P1 gives the m-th-power clause, the record's second sentence."
+        }
+      ],
+      "proposed_fix": "In problems/pauli-layer-t-count/README.md:3, the PDF Remark on sources/Corollary 2 discussion, and lean/README.md:24-29, credit Kasra Masoudi's 2026 SFU M.Sc. thesis, Lemma 4.2 and Theorem 4.3 (Theorem 4.3, p. 83), for the consecutive-anticommutation exact T-count that is the record's Corollary 2. Replace the novelty sentence 'for n >= 2 and at least two nonempty layers the statement was not found' with a statement that the new part is Theorem 1 for multi-operator linked layers, while Corollary 2 and its powers are the one-operator-per-layer special case of Masoudi Theorem 4.3. The main theorem and Lean declarations need no change.",
+      "duplicate_check": "No entry in issues/issues.json or issues/drafts mentions Masoudi, SFU Summit, Lemma 4.2 or Theorem 4.3. Existing pauli-layer-t-count issues are ISSUE-012 (precise-form hedge wording) and ISSUE-032 (unnamed list of open problems), neither about prior literature. Wave12 slice-08 checked statement fidelity only and listed pauli-layer-t-count as no net-new issue while checking Kliuchnikov/Kam/Gosset; wave12 literature slices, deep-priority and fresh-citation audits contain no Masoudi candidate. Raw grep of red-team/candidates for Masoudi and 'Theorem 4.3' paired with pauli-layer-t-count returned no hit."
+    },
+    {
+      "id": "W14-LIT-C-02",
+      "record": "rational-plateau-gap",
+      "title": "rational-plateau-gap presents degree-at-most-two algebraicity of the plateau endpoint in Theorem 1(i) without crediting Morris and Sidorov's explicit observation",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "attribution",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "affected": [
+        "problems/rational-plateau-gap/README.md:3,15-17",
+        "problems/rational-plateau-gap/rational-plateau-gap.pdf (Abstract; Theorem 1(i); Remark on sources)",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2 (snapshot checked)"
+      ],
+      "evidence": [
+        {
+          "path": "problems/rational-plateau-gap/README.md",
+          "line": 3,
+          "quote": "We prove a precise form, stated by us, of a Diophantine step toward Question 3 of Hare, Morris, Sidorov and Theys: for all integer $`2\\times2`$ matrices $`B_1,B_2\\ge I`$ (entrywise) of determinant one with $`\\mathop{\\mathrm{tr}}\\nolimits (B_1B_2)\\gt 2`$ and all natural numbers $`q_1\\le q`$, the number $`e=\\rho(B_1P)^q/\\rho(B_1B_2)^{q_1}`$ of the closed formula of Morris and Sidorov for the left plateau endpoint is a root of an integer quadratic with coefficients at most $`2H^2`$, $`H=(8\\sigma^4)^q`$, and every rational $`a/b`$ with $`|a/b-e|\\lt 1/(3b^2H^2)`$ equals $`e`$."
+        },
+        {
+          "path": "problems/rational-plateau-gap/README.md",
+          "line": 15,
+          "quote": "**Theorem 1.** (i) There are integers $`c_2\\ne0`$, $`c_1`$, $`c_0`$ with $`c_2e^2+c_1e+c_0=0`$ and $`|c_i|\\le2H^2`$. (ii) If $`a\\in\\mathbb Z`$, $`b\\ge1`$ and $`|a/b-e|\\lt 1/(3b^2H^2)`$, then $`a/b=e`$."
+        },
+        {
+          "path": "problems/rational-plateau-gap/README.md",
+          "line": 17,
+          "quote": "For a standard pair $`(u,v)`$ of a rational $`p/q`$, with $`B_1=\\mathcal A(u)`$, $`B_2=\\mathcal A(v)`$, $`q=|u|+|v|`$ and $`q_1=|u|`$, the number $`e`$ is the left endpoint of the plateau $`\\mathfrak r^{-1}(p/q)`$ (Morris and Sidorov, Theorem 2.3(ii)). The theorem is stated on wider data: the pair need not be standard, and $`q,q_1`$ are not tied to word lengths."
+        }
+      ],
+      "external_evidence": [
+        {
+          "url": "https://arxiv.org/abs/1107.3506v3",
+          "identifier": "I. D. Morris and N. Sidorov, On a Devil's staircase associated to the joint spectral radii of a family of pairs of matrices, arXiv:1107.3506v3, Section 2, p. 8, paragraph immediately after Theorem 2.3(ii)",
+          "date": "v3 10 June 2013 (v1 18 July 2011; cited as arXiv:1107.3506v3 in record note)",
+          "claim": "Quote: 'Note that a direct consequence of Theorem 2.3(ii) is that when all of the entries of A0 and A1 are rational, the endpoints of r^{-1}(p/q) are algebraic numbers of degree either 1 or 2. In the latter case both endpoints belong to the same quadratic field.' For the standard pair (u,v) identified at README.md:17, the source's A0,A1 are rational/integer, so the qualitative quadratic algebraicity of e is already stated explicitly by Morris and Sidorov."
+        }
+      ],
+      "proposed_fix": "In the sources remark of problems/rational-plateau-gap/README.md and the research note, add that Morris and Sidorov already observe immediately after Theorem 2.3(ii) that rational standard pairs give endpoints algebraic of degree 1 or 2; frame Theorem 1(i) as making that observation effective (explicit coefficients and height 2H^2) and extending it to non-standard integer B1,B2 and q,q1 not tied to word lengths. No Lean or theorem-statement change is needed.",
+      "duplicate_check": "No existing issue or draft mentions Morris-Sidorov's post-Theorem 2.3(ii) algebraicity paragraph or rational-plateau-gap degree-at-most-two prior. Existing rational-plateau-gap issues are ISSUE-010 (author index) and ISSUE-012 (precise-form hedge), unrelated. Wave12 slice-09 checked only statement/numeric fidelity and recorded no issue; deep-sci/deep-pdf audits checked numerical example and PDF drift; fresh-citation audit checked author index only. Grep of issues.json, issue drafts and red-team candidate JSON found no hit for algebraicity, degree either 1 or 2, or Morris-Sidorov Theorem 2.3(ii) remark."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "path-cover-route-search",
+      "reason": "Hoang arXiv:2610.31261v1 Section 6 quote and first open question checked live (v1 Oct 2026; Hoang publication page updated 24 Dec 2026 still lists the preprint); declared cost model, fixed-k scope, k>=2 extension and 14100(n+1)^9 / 18n^3 claims match the source's question; no later intervening paper found in live arXiv/author-page check. Existing ISSUE-032 covers only the unnamed open-problem list phrase."
+    },
+    {
+      "record": "polyak-target-misspecification",
+      "reason": "Orabona and D'Orazio arXiv:2505.20219v2 (21 Jan 2026) Section 6/7 and Proposition 6 checked: they prove the Polyak step is repelled from a sharp minimizer in a small region and leave tight neighborhoods open, but give no last-iterate radius or exact square-distance contraction. Polyak 1969 Theorem 4 gives only a best-iterate bound; live search found no prior exact-radius theorem. Record's exact-radius formulation and theorem are accurately scoped; ISSUE-012/032 unrelated."
+    },
+    {
+      "record": "ppt-squared-four-cptp-bridge",
+      "reason": "Christandl-Muller-Hermes-Wolf arXiv:1807.01266v2 Conjectures I.1/IV.1, Kennedy-Manor-Paulsen arXiv:1710.08475v2, Rahaman-Jaques-Paulsen arXiv:1801.05542v2 Section 7, and Correia arXiv:2612.04757v1/Zenodo v3.0 (11 Dec 2026) Theorem D checked. Correia's Theorem D is a support-restricted matrix-ball inequality in a normalization on the range of the marginal; record explicitly credits it and distinguishes its full-space normalization. v3 still leaves complex d=4 open. Existing ISSUE-001/004/011 are unrelated."
+    },
+    {
+      "record": "quadratic-line-coprime-mappings",
+      "reason": "Carlos-Iwanojko-Keller-Robertson, Integers 23 (2023) #A66 (published 15 Sep 2023; doi:10.5281/zenodo.8349070), Section 4-5, Theorem 11 and the 'predict that a bound BL will similarly exist' quote checked. Record accurately notes the nine class-number-one fields, D=-4 companion, that Section 4 excludes Delta=0, that explicit BL values are left open, and that other quadratic rings are not considered. No later/all-ring prior paper found. ISSUE-015 metadata only, no literature duplicate."
+    },
+    {
+      "record": "qubit-mub-incompatibility",
+      "reason": "Designolle-Farkas-Kaniewski arXiv:1906.00448v5 (31 Mar 2020) Section VII/Eq. (80) conjecture under depolarising robustness eta^d and the d=2 MUB value verified. Designolle arXiv:2509.10381v4 (17 Jun 2026) proves pair optimality under generalised robustness eta^g and cites Eq. (59), not eta^d; Designolle-Farkas arXiv:2609.20728v1 treats k-fold unbiased measurements and does not preempt d=3 two-basis eta^d. Live arXiv search through 27 Dec 2026 found no earlier d=3 proof. Existing ISSUE-032/071 unrelated."
+    },
+    {
+      "record": "qubit-ppt-no-symmetric-extension",
+      "reason": "Myhr-Lutkenhaus arXiv:0812.3667v1, Terhal-Doherty-Schwab arXiv:quant-ph/0210053, Chen-Djokovic arXiv:1210.0111, Paddock-Chen arXiv:1712.03399, Parentin-Bergh-Datta-Wilde arXiv:2604.27042v2 and Louvet et al. arXiv:2411.16461v2 checked. No prior PPT 2 x n state with no unconstrained symmetric extension for all n>=6 found; Louvet's 5-qubit SAPPT 2 x 16 state is only shown to lack a 2-copy PPT symmetric extension, and Parentin's PPT channel lives on 4 x 4. Record explicitly leaves n=4,5 open. Existing ISSUE-010/012/042 unrelated."
+    },
+    {
+      "record": "qutrit-superactivation-certificate",
+      "reason": "Ozols-Smith-Smolin arXiv:1305.0848v2 and Phys. Rev. Lett. 112 (2014) 110502 checked: Table II quote, 3x3 PAB, 50% erasure with 4-dimensional input and 'smallest known example' wording match. Record's integer table (sum 381), explicit input, and exact 3/2000, 3/1000 lower bounds are not in OSS; live arXiv/Hexagon search found no prior exact rational certificate or smaller qutrit example. ISSUE-010/032 unrelated."
+    },
+    {
+      "record": "sector-three-by-three-excess",
+      "reason": "Putinar-Tsikalas arXiv:2611.01503v2 (9 Nov 2026; v1/v2 only as of 27 Dec 2026) Remark 5.16 and Corollary 5.17, plus Crouzeix 2004 as quoted and Crouzeix arXiv:1601.06159 Section 8 sector tests checked. Crouzeix 2016 reports numerical d=4 sector tests, not this 3x3 alpha=pi/16 counterexample; record's Gaussian-rational data are new. ISSUE-012/032/034/053 are formatting/list/citation-tooling issues, no literature duplicate."
+    },
+    {
+      "record": "sector-two-by-two-constant",
+      "reason": "Putinar-Tsikalas arXiv:2611.01503v2 Remark 5.16 quote and Crouzeix 2004/2016 references checked; no v3 revision exists. Record accurately cites the quoted formula as the 2x2 constant and proves the new bound sup phi_alpha < 2^(1-2alpha/pi) for alpha<pi/4; no prior proof or pending issue found. ISSUE-032/034/053 unrelated."
+    },
+    {
+      "record": "small-maximal-sidon-sets",
+      "reason": "Struik 1994 Remark 4.29 quote, Etzion-Mounits 2020 Section IV quote on (3,5) codes and r=1,3 mod 6, Redman-Rose-Walker arXiv:2109.00292v3 Theorem 3.1/Section 3, and Davydov et al. arXiv:2609.16078v2 covering-code families checked. No prior exact [3*2^(m-1)-2, ..., 5]_2 3 or [3*2^m-3, ..., 5]_2 3 linear code family or 3-curve maximal Sidon constant construction found; Davydov's families are minimum distance >=3/any distance, matching record's qualification. ISSUE-033 is author-map metadata only."
+    },
+    {
+      "record": "spider-path-covers",
+      "reason": "Hoang arXiv:2610.31261v1 Section 6 and author publication page through 24 Dec 2026 checked; Hoang leaves O(n^2) for all trees open and does not single out spiders. Record's path-pair lower bound k(k-1)m^2 >= n^2/8 (n=2mk) checked, and companion path-cover-route-search/tree-path-covers declarations are consistent. Existing ISSUE-010/032/033/053 unrelated."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "pauli-layer-t-count",
+      "existing_issue": "ISSUE-012, ISSUE-032",
+      "reason": "ISSUE-012 covers precise-form hedge wording in the catalogue; ISSUE-032 covers unnamed list of open problems. Neither mentions Masoudi or the multi-layer Corollary 2. Wave12 slice-08 said statement fidelity only; grep of issues.json, drafts and candidate JSON found no Masoudi candidate."
+    },
+    {
+      "record": "rational-plateau-gap",
+      "existing_issue": "ISSUE-010, ISSUE-012",
+      "reason": "ISSUE-010 is the author-index omission and ISSUE-012 the precise-form hedge; neither mentions Morris-Sidorov's direct algebraicity observation after Theorem 2.3(ii). Wave12 slice-09 and deep audits checked numerical/PDF fidelity; grep found no prior candidate for this omission."
+    },
+    {
+      "record": "path-cover-route-search",
+      "existing_issue": "ISSUE-032",
+      "reason": "Only the unnamed-list phrase is covered; no literature/priority issue for the Hoang question."
+    },
+    {
+      "record": "polyak-target-misspecification",
+      "existing_issue": "ISSUE-012, ISSUE-032",
+      "reason": "Hedge wording and unnamed-list phrase only; no prior-radius or exact-contraction candidate."
+    },
+    {
+      "record": "ppt-squared-four-cptp-bridge",
+      "existing_issue": "ISSUE-001, ISSUE-004, ISSUE-011",
+      "reason": "Audit-evidence, release-history and ownership-caveat items; no prior Correia/Theorem-D normalization duplicate."
+    },
+    {
+      "record": "quadratic-line-coprime-mappings",
+      "existing_issue": "ISSUE-015",
+      "reason": "Synthetic PDF timestamp metadata only; no literature duplicate."
+    },
+    {
+      "record": "qubit-mub-incompatibility",
+      "existing_issue": "ISSUE-032, ISSUE-071",
+      "reason": "Unnamed-list phrase and embedded/shared Lean project duplication; no prior d=3 eta^d result candidate."
+    },
+    {
+      "record": "qubit-ppt-no-symmetric-extension",
+      "existing_issue": "ISSUE-010, ISSUE-012, ISSUE-042",
+      "reason": "Author index, hedge wording and canonical title metadata only; no prior 2 x n counterexample candidate."
+    },
+    {
+      "record": "qutrit-superactivation-certificate",
+      "existing_issue": "ISSUE-010, ISSUE-032",
+      "reason": "Author index and unnamed-list phrase only; no exact-certificate/priority duplicate."
+    },
+    {
+      "record": "sector-three-by-three-excess",
+      "existing_issue": "ISSUE-012, ISSUE-032, ISSUE-034, ISSUE-053",
+      "reason": "Hedge, unnamed list, hyperlink tooling and citation metadata only; no sector example prior-result duplicate."
+    },
+    {
+      "record": "sector-two-by-two-constant",
+      "existing_issue": "ISSUE-032, ISSUE-034, ISSUE-053",
+      "reason": "Unnamed list, hyperlink tooling and citation metadata only; no formula/proof priority duplicate."
+    },
+    {
+      "record": "small-maximal-sidon-sets",
+      "existing_issue": "ISSUE-033",
+      "reason": "Site author-evidence map only; no maximal Sidon / covering-code literature duplicate."
+    },
+    {
+      "record": "spider-path-covers",
+      "existing_issue": "ISSUE-010, ISSUE-032, ISSUE-033, ISSUE-053",
+      "reason": "Author index, unnamed list, site author map and citation metadata only; no spider O(n^2) literature duplicate."
+    },
+    {
+      "record": "wave12/deep/wave13 literature audits",
+      "existing_issue": "audits/wave11-scientific-audit.md, audits/wave12-sci/slice-*.json, audits/wave13-scientific-audit.md, red-team/candidates/deep-priority.json",
+      "reason": "Prior waves checked the same records for statement fidelity, PDF drift and selected priority items; no existing issue or candidate records Masoudi's Theorem 4.3 or Morris-Sidorov's algebraicity observation. Wave12 slice-08/09 no-issue notes were statement/numeric checks only. The two candidates here are net-new relative to all listed audits and issue drafts."
+    }
+  ]
+}

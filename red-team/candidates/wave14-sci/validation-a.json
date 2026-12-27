@@ -1,0 +1,357 @@
+{
+  "slice": "wave14-sci/lit-a+lit-b+lit-c",
+  "source_files": [
+    "red-team/candidates/wave14-sci/lit-a.json",
+    "red-team/candidates/wave14-sci/lit-b.json",
+    "red-team/candidates/wave14-sci/lit-c.json"
+  ],
+  "target_snapshot": "/Volumes/GitVault/Local/caches/sota-rebuild-d4a06d4/problems",
+  "target_commit": "d4a06d49ec8641a3e308f8447216cdc5d2685bb2",
+  "validated_at": "2026-12-27",
+  "validations": [
+    {
+      "candidate_id": "W14-LITA-01",
+      "record": "commuting-dilation-lower-bound",
+      "verdict": "ACCEPT",
+      "final_title": "commuting-dilation-lower-bound omits Dhang-Mukherjee's 18 December 2026 C_2 <= pi/2 upper bound and still calls upper bounds beyond 2d open",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "attribution",
+      "confidence": "high",
+      "affected": [
+        "problems/commuting-dilation-lower-bound/README.md:23",
+        "problems/commuting-dilation-lower-bound/lean/README.md:64-70,85",
+        "problems/commuting-dilation-lower-bound/GUIDE.pdf p.2 §3 and p.5 §8(i),(iii) (also repeats C_2 <= 2/sqrt(phi) and 'Upper bounds for C_d other than 2d')",
+        "https://arxiv.org/abs/2612.30405",
+        "https://arxiv.org/abs/2606.12506",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "evidence_summary": "All three quoted target lines match exactly at the snapshot: README.md:23 gives only Thompson's C_2 <= 2/sqrt(phi) = 1.572... upper bound; lean/README.md:68-69 cites Thompson's C_2 <= 2/sqrt(phi); lean/README.md:85 says 'Upper bounds other than `2 d` are the next question.' The live arXiv check confirms Atanu Dhang and Mithun Mukherjee, arXiv:2612.30405v1, submitted 2026-12-18 (only v1), proves C_2 <= pi/2 (abstract and Section 1), explicitly improves Thompson's 2/sqrt(phi), says 'To the best of our knowledge, the bound pi/2 is new', gives 1.5438 ~ c_{theta_s} <= C_2 <= pi/2 ~ 1.5708, and via Thompson's recursion gives C_3 <= 2.0243 (Remark 3.3). Live Thompson arXiv:2606.12506v1 (submitted 2026-06-10) Theorem B(i) proves sqrt(d) < C_d < sqrt(2d) for every d >= 2, and Theorem A proves C_2 <= 2/sqrt(phi); thus line 85 was already stale against the record's own Thompson citation independently of Dhang-Mukherjee. Target record was first added 2026-12-11 (commit 13e636e); the Dhang-Mukherjee preprint postdates it and predates snapshot commit d4a06d4 (2026-12-25), so this is a literature/status update rather than a priority contradiction. The missing affected location GUIDE.pdf p.5 §8(iii) repeats the stale 'Upper bounds for C_d other than 2d' question and §3/p.5 §8(i) repeat C_2 <= 2/sqrt(phi).",
+      "duplicate_check": "Checked issues/issues.json (181 issues), issues/drafts, audits/wave*.md, and all red-team/candidates outside wave14-sci. Only cross-cutting ISSUE-012 (precise-form hedge; lists commuting-dilation-lower-bound) and ISSUE-032 (unnamed open-problem list; lists commuting-dilation-lower-bound) mention the record. No issue, draft, audit, or prior candidate mentions Dhang, Mukherjee, arXiv:2612.30405, 2612.30405, or this upper-bound/status defect. Wave10 statement-fidelity slice listed the record as matched; wave12 slice-03 checked statement constants/certificates only. Net-new.",
+      "corrections": [
+        "Core title, severity, priority, category, quotes, dates, and duplicate check all confirmed.",
+        "Extend the affected list/proposed fix to GUIDE.pdf p.2 §3 and p.5 §8(i),(iii), which repeat the same C_2 <= 2/sqrt(phi) and 'Upper bounds for C_d other than 2d' wording; note PDF p.2 Remark also cites only C_2 <= 2/sqrt(phi) if the note PDF is regenerated."
+      ],
+      "recommended_issue_draft": {
+        "title": "commuting-dilation-lower-bound omits Dhang-Mukherjee's 18 December 2026 C_2 <= pi/2 upper bound and still calls upper bounds beyond 2d open",
+        "severity": "minor",
+        "priority": "P3",
+        "category": "attribution",
+        "labels": ["attribution", "literature"],
+        "confidence": "high",
+        "summary": "The record's literature remark and Scope bullets present Thompson's C_2 <= 2/sqrt(phi) = 1.572... as the C_2 upper-bound frontier and list upper bounds other than 2d as a next question. On 18 December 2026 Dhang and Mukherjee posted arXiv:2612.30405v1 proving C_2 <= pi/2 ~ 1.5708, improving Thompson's bound, and C_3 <= 2.0243 via Thompson's recursion. Moreover Thompson's own Theorem B(i) already gives sqrt(d) < C_d < sqrt(2d) for every d >= 2, so the Scope bullet is stale against the record's cited source even before the new preprint. The record's rigorous lower bounds, certificates, proofs and Lean declarations are unaffected.",
+        "impact": "Readers and citers see an outdated C_2 upper bound and a false statement that upper bounds other than 2d remain open, missing both Thompson's general sqrt(2d) bound and the 18 December improvement. This is a literature/state-of-question update only; no theorem, proof or Lean declaration is challenged.",
+        "evidence": [
+          "problems/commuting-dilation-lower-bound/README.md:23 - 'These are lower bounds only. Gerhold and Shalit obtain C_2 >= 4/phi^2 = 1.527... ... and Thompson shows C_2 <= 2/sqrt(phi) = 1.572... .'",
+          "problems/commuting-dilation-lower-bound/lean/README.md:66-69 - cites Thompson (arXiv:2606.12506), 'his upper bound C_2 <= 2 / sqrt(phi) = 1.572...'.",
+          "problems/commuting-dilation-lower-bound/lean/README.md:85 - '* Upper bounds other than `2 d` are the next question.'",
+          "problems/commuting-dilation-lower-bound/GUIDE.pdf p.5 §8(iii) - 'Upper bounds for Cd other than 2d.'; §3 and §8(i) repeat C_2 <= 2/sqrt(phi).",
+          "https://arxiv.org/abs/2612.30405 (Atanu Dhang and Mithun Mukherjee, 'The universal commuting dilation constant for pairs is at most pi/2', arXiv:2612.30405v1, submitted 2026-12-18) - abstract and Section 1: C_2 <= pi/2 improves Thompson's 2/sqrt(phi); '1.5438 ~ c_{theta_s} <= C_2 <= pi/2 ~ 1.5708'; 'the bound pi/2 is new'; Remark 3.3 gives C_3 <= 2.0243.",
+          "https://arxiv.org/abs/2606.12506 (Ian Thompson, 'On the universal commuting dilation constant', arXiv:2606.12506v1, submitted 2026-06-10) - Theorem A: C_2 <= 2/sqrt(phi); Theorem B(i): sqrt(d) < C_d < sqrt(2d) for every d >= 2."
+        ],
+        "reproduction": "git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git && cd continuable-intelligence-mathematical-results && git checkout d4a06d49ec8641a3e308f8447216cdc5d2685bb2 && nl -ba problems/commuting-dilation-lower-bound/README.md | sed -n '23p' && nl -ba problems/commuting-dilation-lower-bound/lean/README.md | sed -n '64,70p;82,85p' && pdftotext -layout problems/commuting-dilation-lower-bound/GUIDE.pdf - | grep -n -A5 'Further questions' && curl -sSL https://arxiv.org/pdf/2612.30405 | pdftotext -layout - - | sed -n '1,120p' && curl -sSL https://arxiv.org/pdf/2606.12506 | pdftotext -raw - - | sed -n '90,105p'",
+        "expected_vs_actual": {
+          "expected": "The literature remark and Scope/GUIDE bullets state the current upper-bound frontier: Thompson's C_d < sqrt(2d) for every d >= 2 and C_2 <= 2/sqrt(phi), plus Dhang-Mukherjee's 18 December 2026 C_2 <= pi/2 and C_3 <= 2.0243; residual open questions concern sharper bounds for d >= 3 and closing the C_2 interval, not 'upper bounds other than 2d'.",
+          "actual": "README.md:23 and GUIDE §3/§8(i) quote only Thompson's C_2 <= 2/sqrt(phi); lean/README.md:68-69 does the same; lean/README.md:85 and GUIDE p.5 §8(iii) still say upper bounds other than 2d are the next question. No mention of Dhang-Mukherjee or Thompson's C_d < sqrt(2d)."
+        },
+        "proposed_fix": "Update literature/status prose only. In problems/commuting-dilation-lower-bound/README.md:23, add that Dhang and Mukherjee (arXiv:2612.30405v1, 18 December 2026) prove C_2 <= pi/2 ~ 1.5708, improving Thompson's 2/sqrt(phi) ~ 1.5723, and C_3 <= 2.0243, so the record's rigorous lower bound gives 1.5437775995... < C_2 <= pi/2. In lean/README.md:64-70, cite Dhang-Mukherjee and Thompson's C_d < sqrt(2d) (already in the cited source); at :85 replace 'Upper bounds other than `2 d` are the next question' with the remaining question of sharper upper bounds for d >= 3 and closing the C_2 gap. Update GUIDE.pdf p.2 §3 and p.5 §8(i),(iii) consistently (and the note PDF p.2 remark if regenerated). Do not change the lower-bound theorems, certificates, note proof outline or Lean declarations.",
+        "acceptance_criteria": [
+          "README.md:23, lean/README.md:64-70,85, and GUIDE.pdf §3/§8 state Dhang-Mukherjee arXiv:2612.30405v1 (18 December 2026), C_2 <= pi/2, C_3 <= 2.0243, and Thompson's C_d < sqrt(2d) for d >= 2.",
+          "No document still presents 'upper bounds other than 2d' or C_2 <= 2/sqrt(phi) as the complete C_2 upper-bound frontier.",
+          "Lower-bound theorems, certificates, proof text and all Lean declarations are unchanged."
+        ],
+        "notes_uncertainty": "The Dhang-Mukherjee preprint postdates the record's 11 December 2026 first release but predates the 25 December snapshot; this is a post-record literature/status disclosure, not a priority finding against the record's lower bounds. The arXiv record shows only v1 as of 2026-12-27."
+      }
+    },
+    {
+      "candidate_id": "W14-LITA-02",
+      "record": "inexact-gradient-worst-case",
+      "verdict": "REVISE",
+      "final_title": "inexact-gradient-worst-case still calls more than one step a further question without noting an unrefereed 20 December 2026 Zenodo candidate claiming the exact every-horizon worst case",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "attribution",
+      "confidence": "medium",
+      "affected": [
+        "problems/inexact-gradient-worst-case/lean/README.md:90-93",
+        "problems/inexact-gradient-worst-case/GUIDE.pdf p.5 §8 Further questions (1),(3)",
+        "problems/inexact-gradient-worst-case/inexact-gradient-worst-case.pdf p.5 Further questions",
+        "https://doi.org/10.5281/zenodo.25459820",
+        "https://doi.org/10.5281/zenodo.25459819",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "evidence_summary": "The target line lean/README.md:93 matches exactly: '* Worst cases in dimension one, and more than one step, are further questions.' The note PDF p.5 Further questions also calls 'the exact multistep constant in the middle regime and in a part of the right regime' the next question, and GUIDE.pdf p.5 §8 lists '(1) The least C_N ... after N >= 2 steps ...' and '(3) Worst cases in dimension one.' Live Zenodo API/PDF check confirms record 10.5281/zenodo.25459820 (concept DOI 10.5281/zenodo.25459819), version 0.1.0-candidate, publication date 2026-12-20, creator Anonymous, title 'Relatively inexact gradient descent: the exact worst case for every horizon and the choice of step'. Its description labels it 'Unrefereed research candidate', says 'The literature search was bounded; no priority claim is made', and Assurance says 'AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant'. Its Theorem 1 reports the exact worst-case score C_N(h,delta) for every N >= 2, 0 < delta < 1 and 0 < h < 2/(1+delta), attained in dimension at most three, with worst functions needing two or three dimensions inside the two-threshold window. The target record was first published 2026-12-04/05 (commit 99d5fe0); the Zenodo candidate is post-record (20 December 2026) and predates snapshot commit d4a06d4 (25 December 2026). The candidate's own title calls this an every-horizon 'result' without the caveat; the issue must be framed as a qualified disclosure of an unrefereed, anonymous, AI-assisted, non-formalised candidate that makes no priority claim, not as an established theorem or priority defect.",
+      "duplicate_check": "Checked issues/issues.json, issues/drafts, audits/wave*.md, and prior red-team candidates. Only cross-cutting ISSUE-034 (bare arXiv/DOI citations; lists inexact-gradient-worst-case) mentions the record. No issue or draft mentions 25459820, 'every horizon', 'relatively inexact', or this scope bullet; wave12 slice-06 checked statement fidelity only and marked the record no-issue. Net-new.",
+      "corrections": [
+        "REVISE title: qualify the 20 December 2026 Zenodo item as an unrefereed, anonymous, AI-assisted candidate that makes no priority claim, not an unqualified 'result'.",
+        "Lower confidence from high to medium for the normative recommendation, because the underlying source is unreviewed and the record's own theorem and Lean code are unaffected.",
+        "Add GUIDE.pdf p.5 §8 Further questions (1),(3) and note PDF p.5 Further questions to the affected list/proposed fix; the candidate listed only lean/README.md:93.",
+        "Revise proposed fix wording from 'proves' to 'claims/reports a written proof' and keep the caveats explicit; do not ask the record to endorse the candidate's theorem as established.",
+        "Keep the record's genuinely open endpoint cases h = 0 and h = 2/(1+delta) distinct; the candidate's Theorem 1 treats 0 < h < 2/(1+delta), and a one-step dimension-one question should remain only if the maintainers intend that narrower question."
+      ],
+      "recommended_issue_draft": {
+        "title": "inexact-gradient-worst-case still calls more than one step a further question without noting an unrefereed 20 December 2026 Zenodo candidate claiming the exact every-horizon worst case",
+        "severity": "minor",
+        "priority": "P3",
+        "category": "attribution",
+        "labels": ["attribution", "literature"],
+        "confidence": "medium",
+        "summary": "problems/inexact-gradient-worst-case/lean/README.md:93 says 'Worst cases in dimension one, and more than one step, are further questions.' The note PDF p.5 and GUIDE.pdf p.5 §8 repeat that the exact multistep constant is the next question. An anonymous, unrefereed, AI-assisted Zenodo research candidate posted 20 December 2026 (10.5281/zenodo.25459820, v0.1.0-candidate; concept DOI ...819) states a written proof of the exact worst-case C_N(h,delta) for every horizon N >= 2, 0 < delta < 1 and 0 < h < 2/(1+delta), and reports that extremal functions need two or three dimensions inside the intermediate window. The candidate is not peer reviewed, is not formalised in a proof assistant and explicitly makes no priority claim; the record itself predates it (4/5 December 2026) and its own one-step theorem and Lean code are unaffected. The issue is a qualified literature/status disclosure, not an endorsement of the candidate or a priority claim.",
+        "impact": "Readers of the Lean README, note and GUIDE are told the multistep/dimension-one problems remain further questions without seeing that a public December 2026 candidate claims exact answers for every horizon. Conversely, the record should not be described as preempted or refuted, because the candidate is unreviewed, anonymous, AI-assisted, unformalised, makes no priority claim, and leaves endpoint and narrower one-step cases outside its scope. The record's one-step theorems and Lean declarations remain valid.",
+        "evidence": [
+          "problems/inexact-gradient-worst-case/lean/README.md:93 - '* Worst cases in dimension one, and more than one step, are further questions.'",
+          "problems/inexact-gradient-worst-case/GUIDE.pdf p.5 §8 - 'Further questions. (1) The least C_N with ... after N >= 2 steps at a fixed stepsize in the middle regime and a part of the right regime ... (3) Worst cases in dimension one.'",
+          "problems/inexact-gradient-worst-case/inexact-gradient-worst-case.pdf p.5 Further questions - 'The next question is the exact multistep constant in the middle regime and in a part of the right regime ...'",
+          "https://zenodo.org/api/records/25459820 and https://doi.org/10.5281/zenodo.25459820 - id 25459820, conceptrecid 25459819, publication_date 2026-12-20, version 0.1.0-candidate, creator Anonymous, title 'Relatively inexact gradient descent: the exact worst case for every horizon and the choice of step'.",
+          "Zenodo description/PDF - 'Unrefereed research candidate', 'The literature search was bounded; no priority claim is made', 'AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant'. Theorem 1 reports exact C_N(h,delta) for every N >= 2, 0 < delta < 1, 0 < h < 2/(1+delta); worst functions need two or three dimensions inside the window; the extremal supremum is attained in dimension at most three.",
+          "Target record first added by commit 99d5fe0 (2026-12-04/05); snapshot commit d4a06d4 is 2026-12-25."
+        ],
+        "reproduction": "git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git && cd continuable-intelligence-mathematical-results && git checkout d4a06d49ec8641a3e308f8447216cdc5d2685bb2 && nl -ba problems/inexact-gradient-worst-case/lean/README.md | sed -n '88,95p' && pdftotext -layout problems/inexact-gradient-worst-case/GUIDE.pdf - | grep -n -A5 'Further questions' && pdftotext -layout problems/inexact-gradient-worst-case/inexact-gradient-worst-case.pdf - | grep -n -A6 'Further questions' && curl -sSL https://zenodo.org/api/records/25459820 | jq '{id,conceptrecid,doi:.doi,date:.metadata.publication_date,version:.metadata.version,creators:.metadata.creators}' && curl -sSL https://doi.org/10.5281/zenodo.25459820 | grep -i -E 'Unrefereed|no priority|AI-assisted|not peer reviewed'",
+        "expected_vs_actual": {
+          "expected": "The Scope/Further-questions prose notes, with explicit caveats, that a 20 December 2026 anonymous, unrefereed, AI-assisted, non-formalised Zenodo candidate claims an exact every-horizon multistep worst case for 0 < h < 2/(1+delta), while retaining the endpoint cases and any genuinely open narrower questions; the record does not adopt the candidate's claims unqualified.",
+          "actual": "lean/README.md:93, GUIDE.pdf p.5 §8 and note PDF p.5 list multistep (and dimension-one) worst cases as further questions with no mention of DOI 10.5281/zenodo.25459820 or its scope and caveats."
+        },
+        "proposed_fix": "Add a qualified literature/status note to problems/inexact-gradient-worst-case/lean/README.md:90-93 and consistently in GUIDE.pdf p.5 §8 and the note PDF p.5 Further questions. State that an anonymous, unrefereed, AI-assisted Zenodo candidate (DOI 10.5281/zenodo.25459820, v0.1.0-candidate, 20 December 2026; concept DOI ...819), not formalised in a proof assistant and making no priority claim, reports a written proof of the exact worst-case C_N(h,delta) for every N >= 2, 0 < delta < 1 and 0 < h < 2/(1+delta), with three-dimensional worst functions in the intermediate window. Keep the endpoint cases h = 0 and h = 2/(1+delta) and any genuinely open one-step dimension-one question distinct; do not state the candidate's result as established in the record's own voice. Do not alter Theorem 2, the Lean statements, proofs or certificates.",
+        "acceptance_criteria": [
+          "lean/README.md:90-93, GUIDE.pdf p.5 §8 and the note PDF p.5 acknowledge the 20 December 2026 Zenodo candidate with DOI, date and scope (every horizon N >= 2, 0 < h < 2/(1+delta), two/three-dimensional worst functions in the window).",
+          "The disclosure explicitly says the candidate is anonymous, unrefereed, AI-assisted, not formalised and makes no priority claim, and does not adopt its claims as the record's established result.",
+          "The record's own Theorem 2, proofs, examples and Lean declarations are unchanged; endpoint cases and any narrower open questions remain accurately stated."
+        ],
+        "notes_uncertainty": "The candidate's title in the raw JSON ('after the 20 December 2026 every-horizon result') overstates an unrefereed source; final issue should use 'candidate claims/reports'. Confidence is medium because the source is unreviewed and anonymous; existing wave13 precedent ISSUE-148/ISSUE-153 uses minor/P3 qualified disclosure for unrefereed post-record claims. The Zenodo record postdates the target record but precedes the 25 December snapshot."
+      }
+    },
+    {
+      "candidate_id": "W14-LITA-03",
+      "record": "arborescence-packing-distances",
+      "verdict": "ACCEPT",
+      "final_title": "arborescence-packing-distances Lean README calls finding any polynomial-time reconfiguration sequence open although source Theorem 1.1 gives one",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "attribution",
+      "confidence": "high",
+      "affected": [
+        "problems/arborescence-packing-distances/lean/README.md:133",
+        "https://arxiv.org/abs/2304.13217v2",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "evidence_summary": "The quote at lean/README.md:133 matches exactly: '* Finding a shortest sequence, or any sequence, in polynomial time is the next question, stated in \"Further questions\".' The record's own README.md:3 calls only 'the second question of the same paragraph, finding a shortest sequence in polynomial time' not addressed; the note PDF p.6 Further questions and GUIDE.pdf p.5 §8 likewise ask only whether a shortest sequence can be found in polynomial time. Live source check of Kobayashi, Mahara and Schwarcz, arXiv:2304.13217v2 (v2 online 2023-11-15; journal Algorithmica 87 (2025) 1040-1059, DOI 10.1007/s00453-025-01310-2), confirms Theorem 1.1: for any S,T in F_{k,r} there is a reconfiguration sequence and 'Furthermore, such a sequence can be found in polynomial time'; Theorem 1.2 gives the same for free roots. The proof text (Section 3.4) repeats that the reconfiguration sequence can be computed in polynomial time, and Section 9 leaves only shortest sequences open: 'It is also open whether we can find a shortest reconfiguration sequence from S to T in polynomial time if S and T are given as input.' Thus the Lean README's 'or any sequence' clause is wrong both against the source and against the record's own README/note/GUIDE; only the shortest-sequence polynomial-time question is open.",
+      "duplicate_check": "Checked issues/issues.json, issues/drafts, audits/wave*.md, and prior red-team candidates. Only cross-cutting ISSUE-032 (unnamed open-problem list; lists arborescence-packing-distances) mentions the record. No issue, draft, audit or prior candidate mentions arXiv:2304.13217, the polynomial-time scope bullet, or 'any sequence'. Wave11 priority/literature scout listed the record among covered records without an issue; wave12 slice-01 checked statement fidelity only. Net-new.",
+      "corrections": [],
+      "recommended_issue_draft": {
+        "title": "arborescence-packing-distances Lean README calls finding any polynomial-time reconfiguration sequence open although source Theorem 1.1 gives one",
+        "severity": "minor",
+        "priority": "P3",
+        "category": "attribution",
+        "labels": ["attribution", "literature"],
+        "confidence": "high",
+        "summary": "problems/arborescence-packing-distances/lean/README.md:133 says 'Finding a shortest sequence, or any sequence, in polynomial time is the next question, stated in \"Further questions\".' The source paper Kobayashi-Mahara-Schwarcz (arXiv:2304.13217v2) already proves in Theorem 1.1 (and Theorem 1.2 for free roots) that a reconfiguration sequence can be found in polynomial time; only finding a shortest sequence in polynomial time is left open in Section 9. The record's README.md:3, note PDF p.6 and GUIDE.pdf p.5 all correctly ask only the shortest-sequence question, so the Lean README bullet is an internal and source-fidelity contradiction.",
+        "impact": "Readers of the Lean README are told that finding any polynomial-time reconfiguration sequence is still open, contradicting the cited source and the record's own other documentation. The record's distance theorems, proofs and Lean declarations are unaffected.",
+        "evidence": [
+          "problems/arborescence-packing-distances/lean/README.md:133 - '* Finding a shortest sequence, or any sequence, in polynomial time is the next question, stated in \"Further questions\".'",
+          "problems/arborescence-packing-distances/README.md:3 - 'the second question of the same paragraph, finding a shortest sequence in polynomial time, is not addressed.'",
+          "problems/arborescence-packing-distances/arborescence-packing-distances.pdf p.6 Further questions - 'The second one, whether a shortest sequence can be found in polynomial time for given S and T, is the next question ...'",
+          "problems/arborescence-packing-distances/GUIDE.pdf p.5 §8 - '(1) The second sentence of the same paragraph: given S and T, can a shortest sequence be found in polynomial time?'",
+          "https://arxiv.org/abs/2304.13217v2 (Yusuke Kobayashi, Ryoga Mahara and Tamas Schwarcz, 'Reconfiguration of the Union of Arborescences'; journal Algorithmica 87 (2025) 1040-1059) - Theorem 1.1: 'Furthermore, such a sequence can be found in polynomial time.' Theorem 1.2 states the same for free roots; Section 3.4 says the reconfiguration sequence can be computed in polynomial time.",
+          "Section 9 of arXiv:2304.13217v2 - 'It is also open whether we can find a shortest reconfiguration sequence from S to T in polynomial time if S and T are given as input.'"
+        ],
+        "reproduction": "git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git && cd continuable-intelligence-mathematical-results && git checkout d4a06d49ec8641a3e308f8447216cdc5d2685bb2 && nl -ba problems/arborescence-packing-distances/lean/README.md | sed -n '130,136p' && nl -ba problems/arborescence-packing-distances/README.md | sed -n '3p' && pdftotext -layout problems/arborescence-packing-distances/GUIDE.pdf - | grep -n -A4 'Further questions' && curl -sSL https://arxiv.org/pdf/2304.13217v2 | pdftotext -layout - - | sed -n '/Theorem 1.1/,/We also prove/p' && curl -sSL https://arxiv.org/pdf/2304.13217v2 | pdftotext -layout - - | sed -n '/9 *Concluding Remarks/,+14p'",
+        "expected_vs_actual": {
+          "expected": "The Scope bullet states that finding a shortest reconfiguration sequence in polynomial time is open (per Section 9 and README.md:3), while noting that the source's Theorem 1.1/1.2 already gives a polynomial-time algorithm for some reconfiguration sequence for fixed k.",
+          "actual": "lean/README.md:133 says 'Finding a shortest sequence, or any sequence, in polynomial time is the next question', incorrectly including 'any sequence'."
+        },
+        "proposed_fix": "Correct the Scope bullet at problems/arborescence-packing-distances/lean/README.md:133 to say that finding a shortest reconfiguration sequence in polynomial time is open (as the record's README.md:3 and note §6/GUIDE §8 say), and that the source's Theorem 1.1 and 1.2 already provide a polynomial-time algorithm for some reconfiguration sequence for fixed k. Do not alter the theorem statements, note, GUIDE, proofs or Lean declarations.",
+        "acceptance_criteria": [
+          "lean/README.md:133 no longer says 'or any sequence'; it limits the open question to shortest sequences and acknowledges the source's polynomial-time existence algorithm.",
+          "The corrected wording is consistent with README.md:3, the note's Further questions and GUIDE §8.",
+          "No theorem, proof, note PDF, or Lean source is changed."
+        ],
+        "notes_uncertainty": "None material. The source's v2 online date is 2023-11-15, and the journal version Algorithmica 87 (2025) 1040-1059; the target already cites arXiv:2304.13217v2. The journal link to the accepted manuscript was not needed to establish Theorem 1.1 because the arXiv v2 PDF contains the theorem and proof text."
+      }
+    },
+    {
+      "candidate_id": "W14-LITB-01",
+      "record": "matrix-moments-crossed-lines",
+      "verdict": "REVISE",
+      "final_title": "matrix-moments-crossed-lines Lean README, note PDF and GUIDE still call singular least total rank a next question although same-release companion matrix-moments-least-rank proves it",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "attribution",
+      "confidence": "high",
+      "affected": [
+        "problems/matrix-moments-crossed-lines/lean/README.md:70-72",
+        "problems/matrix-moments-crossed-lines/matrix-moments-crossed-lines.pdf p.3 §4 final paragraph",
+        "problems/matrix-moments-crossed-lines/GUIDE.pdf p.5 §8 Further questions (1)",
+        "problems/matrix-moments-crossed-lines/GUIDE.pdf p.1 §1 (already acknowledges the companion extends Theorem 2)",
+        "problems/matrix-moments-least-rank/README.md:3,15,21,34",
+        "problems/matrix-moments-least-rank/matrix-moments-least-rank.pdf p.1 Abstract and Theorem 1",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "evidence_summary": "Target quotes are confirmed: lean/README.md:70-72 says 'The least total rank for singular moment matrices, real symmetric masses in StatementRank (the matrices are complex Hermitian), and infinitely supported measures are the next questions, stated at the end of Section 4'; the note PDF p.3 Section 4 final paragraph says 'Theorem 2 covers positive definite M; the least total rank for singular M, real symmetric masses in Theorem 2, and measures with infinite support are the next questions'; and GUIDE.pdf p.5 §8 Further questions (1) repeats the singular-M least-total-rank question. The companion record matrix-moments-least-rank was added in the same commit 13e636e (2026-12-11, target snapshot d4a06d4), and the crossed-lines GUIDE p.1 §1 itself says 'The package The least total rank of a representing matrix measure on two crossing lines of the same authors extends Theorem 2 to every solvable moment matrix and copies code from this one.' The companion README.md line 15 (Theorem 1) states: 'For all q and k: if M is positive semidefinite and recursive along both axes, the least total rank of a representation is rank M + e, and it is attained'; its line 21 gives a singular 2x2 example of rank 4 with e = 0 and least total rank 4; line 34 credits copied/adapted Lean code. Thus the singular least-total-rank question in crossed-lines is already answered within the same release for every solvable (PSD recursive) moment matrix. The candidate's quotes of companion README.md:3 and :15 were not literal substrings because they stripped the $ math delimiters; final issue evidence must use the literal quoted text.",
+      "duplicate_check": "Checked issues/issues.json, issues/drafts, audits/wave*.md, and prior red-team candidates. ISSUE-079 concerns the formal status/Lean link of the explicit rank-four mass witness in matrix-moments-least-rank, not the crossed-lines singular next-question wording; ISSUE-012 and ISSUE-032 list these records only as cross-cutting hedge/open-list items. No issue/draft mentions the crossed-lines singular least-total-rank next question, GUIDE p.5 item (1), or companion resolution. Wave13's cross-record next-question slice created ISSUE-162..165 only for bcmp-k2-gs-memory, exact-query-unbalance-four..seven, orthonormal-bases-spark and nuclear-bias-dimension. Net-new.",
+      "corrections": [
+        "Add problems/matrix-moments-crossed-lines/GUIDE.pdf p.5 §8 Further questions (1) to affected paths/proposed fix; the candidate omitted this stale occurrence.",
+        "Correct the companion README.md:3 and :15 evidence quotes: the record uses $`...`$ math delimiters; the candidate's plain-backtick fragments are not literal substrings. Use the exact Theorem 1 sentence and exact abstract fragment in the issue.",
+        "Add the companion GUIDE/README singular example (Proposition 4) as direct evidence that Theorem 1 covers singular M, while retaining the companion's requirement that M be positive semidefinite and recursive (the solvable data)."
+      ],
+      "recommended_issue_draft": {
+        "title": "matrix-moments-crossed-lines Lean README, note PDF and GUIDE still call singular least total rank a next question although same-release companion matrix-moments-least-rank proves it",
+        "severity": "minor",
+        "priority": "P3",
+        "category": "attribution",
+        "labels": ["attribution", "literature"],
+        "confidence": "high",
+        "summary": "problems/matrix-moments-crossed-lines/lean/README.md:70-72, the note PDF p.3 §4 final paragraph and GUIDE.pdf p.5 §8(1) list the least total rank for singular moment matrices as a next question. The same-release companion problem matrix-moments-least-rank (same 11 December 2026 commit 13e636e) proves Theorem 1 for every positive semidefinite moment matrix recursive along both axes, i.e. every solvable moment matrix including singular M, giving least total rank rank M + e and a singular rank-4 example with e = 0. The crossed-lines GUIDE p.1 §1 already acknowledges that the companion extends Theorem 2 to every solvable moment matrix, so the remaining next-question wording is internally stale. Real symmetric masses and infinite-support measures remain open.",
+        "impact": "Readers of the crossed-lines Lean README, note or GUIDE are told the singular least-total-rank problem is open even though the same collection's companion record answers it for all solvable data. The crossed-lines theorems, proofs and Lean declarations remain valid; this is a cross-record state-of-question attribution defect.",
+        "evidence": [
+          "problems/matrix-moments-crossed-lines/lean/README.md:70-72 - 'The least total rank for singular moment matrices, real symmetric masses in StatementRank (the matrices are complex Hermitian), and infinitely supported measures are the next questions, stated at the end of Section 4.'",
+          "problems/matrix-moments-crossed-lines/matrix-moments-crossed-lines.pdf p.3 §4 final paragraph - 'Theorem 2 covers positive definite M; the least total rank for singular M, real symmetric masses in Theorem 2, and measures with infinite support are the next questions.'",
+          "problems/matrix-moments-crossed-lines/GUIDE.pdf p.5 §8(1) - 'Further questions. (1) The least total rank for a singular M that is positive semidefinite and recursive along both axes.'",
+          "problems/matrix-moments-crossed-lines/GUIDE.pdf p.1 §1 - 'The package The least total rank of a representing matrix measure on two crossing lines of the same authors extends Theorem 2 to every solvable moment matrix and copies code from this one.'",
+          "problems/matrix-moments-least-rank/README.md:15 - '**Theorem 1.** For all $`q`$ and $`k`$: if $`M`$ is positive semidefinite and recursive along both axes, the least total rank of a representation is $`\\mathrm{rank}\\,M+e`$, and it is attained.'",
+          "problems/matrix-moments-least-rank/README.md:21 - Proposition 4 gives a singular q=2, k=1 moment matrix of rank 4 with e = 0 and least total rank 4.",
+          "problems/matrix-moments-least-rank/README.md:34 - states the definitions and parts of the Lean construction are copied and adapted from the crossed-lines Lean project.",
+          "Both records first appear in commit 13e636e (2026-12-11); snapshot commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2 includes both."
+        ],
+        "reproduction": "git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git && cd continuable-intelligence-mathematical-results && git checkout d4a06d49ec8641a3e308f8447216cdc5d2685bb2 && nl -ba problems/matrix-moments-crossed-lines/lean/README.md | sed -n '64,76p' && pdftotext -layout problems/matrix-moments-crossed-lines/matrix-moments-crossed-lines.pdf - | sed -n '/positive definite M/,+3p' && pdftotext -layout problems/matrix-moments-crossed-lines/GUIDE.pdf - | grep -n -A4 'Further questions' && nl -ba problems/matrix-moments-least-rank/README.md | sed -n '3p;15p;21p;34p'",
+        "expected_vs_actual": {
+          "expected": "Crossed-lines lean/README.md:70-72, note PDF p.3 §4 and GUIDE.pdf p.5 §8(1) cross-reference matrix-moments-least-rank Theorem 1 (and its singular example) as settling the least total rank for singular solvable M, retaining only real symmetric masses and infinite-support measures (and any genuinely open non-solvable/generalizations) as next questions.",
+          "actual": "All three crossed-lines documents still list the singular least-total-rank case as a next/further question without citing the same-release companion, although GUIDE p.1 §1 already acknowledges that the companion extends Theorem 2 to every solvable moment matrix."
+        },
+        "proposed_fix": "In problems/matrix-moments-crossed-lines/lean/README.md:70-72, GUIDE.pdf p.5 §8(1), and the final paragraph of Section 4 of matrix-moments-crossed-lines.pdf, remove the singular least-total-rank case from the next-questions list and cross-reference problems/matrix-moments-least-rank Theorem 1 / CrossRank.main (for every PSD moment matrix recursive along both axes, including singular M, with least total rank rank M + e and Proposition 4's singular rank-4 example). Retain real symmetric masses and infinite-support measures as open next questions, and optionally add the companion note to the crossed-lines README outside-Lean remarks. Do not alter any theorem statement, proof or Lean declaration.",
+        "acceptance_criteria": [
+          "Crossed-lines Lean README Scope, note PDF §4 final paragraph, and GUIDE §8(1) no longer present the singular least-total-rank case as open without acknowledging matrix-moments-least-rank.",
+          "Each updated location names the companion record and its Theorem 1 scope (positive semidefinite and recursive along both axes, including singular M), while retaining only genuinely open questions.",
+          "No theorem, proof, note theorem statement or Lean source in either record is changed."
+        ],
+        "notes_uncertainty": "This is a cross-record state-of-question/attribution correction, not a mathematical defect or priority dispute; both records were added in the same 11 December 2026 commit 13e636e. The crossed-lines GUIDE p.1 §1 already discloses the companion, which strengthens the inconsistency. The companion's singular example (Proposition 4) is itself the subject of existing ISSUE-079 concerning formal status/link wording, so avoid duplicating that issue's claims."
+      }
+    },
+    {
+      "candidate_id": "W14-LIT-C-01",
+      "record": "pauli-layer-t-count",
+      "verdict": "REVISE",
+      "final_title": "pauli-layer-t-count omits Masoudi's 2026 SFU thesis Theorem 4.3, which already proves the one-operator-layer consecutive-anticommutation Corollary 2 for all n",
+      "severity": "medium",
+      "priority": "P2",
+      "category": "attribution",
+      "confidence": "high",
+      "affected": [
+        "problems/pauli-layer-t-count/README.md:3",
+        "problems/pauli-layer-t-count/lean/README.md:24-29,53-58,63-68",
+        "problems/pauli-layer-t-count/pauli-layer-t-count.pdf p.1 Corollary 2 and p.2 Remark (sources)",
+        "problems/pauli-layer-t-count/GUIDE.pdf p.2 §3 and p.2 §4 (Corollary 2)",
+        "https://summit.sfu.ca/item/40971",
+        "https://summit.sfu.ca/_flysystem/fedora/2026-11/etd24540.pdf",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "evidence_summary": "Target quotes confirmed: README.md:3 says 'For one layer the T-count is Lemma 2.4 of [Kliuchnikov]; for n>=2 and at least two nonempty layers the statement was not found in the sources read in a search of 24 November 2026'; lean/README.md:24 says 'No source read asks this question; the formulation is ours'; the note PDF p.2 Remark says 'Corollary 2 for n = 1 is the induction in the proof of their Theorem 1 ... For n >= 2 and at least two nonempty layers we found no statement of Theorem 1 in the sources we read (search of 24 November 2026)'; GUIDE p.2 §3 repeats the 24 November search wording. Live primary-source check: Kasra Masoudi, 'The Channel Representation and Non-Clifford Resources', M.Sc. thesis, Simon Fraser University, Summer 2026, Summit item 40971; page citation_publication_date 2026-08-10, PDF link https://summit.sfu.ca/_flysystem/fedora/2026-11/etd24540.pdf with HTTP Last-Modified Fri, 06 Nov 2026 05:00:44 GMT, i.e. public 18 days before the record's 24 November 2026 search and before the record's 4 December 2026 first commit. Thesis Lemma 4.2 (printed p.81-83) proves sde(V_m)=m for V_m=R(P_1)...R(P_m) with P_j in P_n\\{I} and [P_j,P_{j+1}] != 0; Theorem 4.3 (printed p.83) states: U=e^{i phi} R(P_1)...R(P_m)C with C in C_n, P_j in P_n\\{I}, consecutive anticommutation, then T(U)=sde(U_hat)=m, so the displayed decomposition is T-count optimal. As the thesis shows (R(-P)=R(P)e^{i pi P/4} with e^{i pi P/4} Clifford), all signs can be absorbed into the trailing Clifford; Corollary 2 of the target with C=I and zero phase is exactly the one-operator-per-layer special case, and the m-th power with P_N,P_1 anticommuting is the repeated cyclic chain of length mN. The target's main Theorem 1 for general multi-operator linked layers and its T-depth clause, proofs and Lean declarations are not covered by Masoudi and remain distinct.",
+      "duplicate_check": "Checked issues/issues.json (181 issues), issues/drafts, audits/wave*.md, and prior red-team candidates. No entry mentions Masoudi, SFU Summit item 40971, etd24540, Lemma 4.2, Theorem 4.3, or the pauli consecutive-anticommutation prior; existing pauli-layer-t-count issues are only cross-cutting ISSUE-012 (precise-form hedge) and ISSUE-032 (unnamed open-problem list). Wave12 slice-08 checked statement fidelity only and marked the record no-issue; no earlier literature slice contains this candidate. Net-new.",
+      "corrections": [
+        "REVISE title to scope the prior result precisely: Masoudi Theorem 4.3 preempts/answers the one-operator-layer consecutive-anticommutation Corollary 2 for all n (and its m-th power under the cyclic condition), not the target's general multi-operator layered Theorem 1 or T-depth clause.",
+        "The candidate's phrase 'says no such multi-layer statement was found' should be stated carefully: the target's PDF/Lean/GUIDE wording is explicitly about Theorem 1 for n >= 2 and at least two nonempty layers, and Masoudi's theorem is a statement of that corollary/special case. Do not claim Masoudi preempts the general Theorem 1.",
+        "Add GUIDE.pdf p.2 §3 and §4 Corollary 2 to affected/proposed fix, plus lean/README.md:63-68 (the 24 November search sentence).",
+        "Document the availability chronology: thesis publication date 2026-08-10, PDF posted 2026-11-06, before the 24 November 2026 search and 4 December 2026 release; the target's 'sources read' hedge does not remove the missing attribution.",
+        "Keep severity medium/P2 as the closest analogue to existing ISSUE-114 (prior public determination of a named example/corollary while a broader theorem remains distinct), but note the main Theorem 1 and all Lean proofs are unaffected; if maintainers treat Corollary 2 as a minor corollary only, minor/P3 would be an acceptable downgrade."
+      ],
+      "recommended_issue_draft": {
+        "title": "pauli-layer-t-count omits Masoudi's 2026 SFU thesis Theorem 4.3, which already proves the one-operator-layer consecutive-anticommutation Corollary 2 for all n",
+        "severity": "medium",
+        "priority": "P2",
+        "category": "attribution",
+        "labels": ["attribution", "literature", "priority"],
+        "confidence": "high",
+        "summary": "problems/pauli-layer-t-count/README.md:3, lean/README.md:24,63-68, the note PDF p.2 Remark (sources) and GUIDE p.2 §3 say that for n >= 2 and at least two nonempty layers no statement was found in the sources read in the 24 November 2026 search, and lean/README.md:24 says 'No source read asks this question; the formulation is ours.' Kasra Masoudi's 2026 Simon Fraser University M.Sc. thesis 'The Channel Representation and Non-Clifford Resources' (Summit item 40971; publication date 2026-08-10; PDF posted 2026-11-06) proves Lemma 4.2 and Theorem 4.3 (printed p.83): for U=e^{i phi} R(P_1)...R(P_m)C with C Clifford, P_j nonidentity Paulis and consecutive anticommutation [P_j,P_{j+1}] != 0, T(U)=sde(U_hat)=m. Signs are absorbed into the trailing Clifford, so this exactly gives the target's Corollary 2 for all n and all signs, and the cyclic repeated chain gives the m-th-power clause. The target's main Theorem 1 for general multi-operator linked layers and its T-depth clause remain new; the missing attribution is to the named consecutive-anticommutation Corollary 2 and the overbroad search/no-source wording.",
+        "impact": "Readers and citers are led to believe the n >= 2 consecutive-anticommutation Corollary 2 and its powers were first proved by this record, although a public 2026 M.Sc. thesis posted before the record's 24 November 2026 search and 4 December 2026 release states the exact T-count theorem for all n and signs with the same channel-denominator proof. The target's general multi-operator linked-layer Theorem 1, T-depth result, proofs and Lean declarations are not preempted and remain valid; this is an attribution/priority-scope correction.",
+        "evidence": [
+          "problems/pauli-layer-t-count/README.md:3 - 'For one layer the T-count is Lemma 2.4 of [Kliuchnikov] ...; for n >= 2 and at least two nonempty layers the statement was not found in the sources read in a search of 24 November 2026.'",
+          "problems/pauli-layer-t-count/lean/README.md:24 - 'No source read asks this question; the formulation is ours.'",
+          "problems/pauli-layer-t-count/lean/README.md:67-68 - 'no statement of Theorem 1 for `n ≥ 2` and at least two nonempty layers was found in the sources read (search of 24 November 2026).'",
+          "problems/pauli-layer-t-count/pauli-layer-t-count.pdf p.1 Corollary 2 and p.2 Remark (sources) - Corollary 2 states the all-n consecutive-anticommutation T-count N and cyclic-power mN claims; the Remark says Corollary 2 for n = 1 is the induction in Gosset et al. and for n >= 2 no statement of Theorem 1 was found in the 24 November 2026 search.",
+          "problems/pauli-layer-t-count/GUIDE.pdf p.2 §3 - repeats 'for n >= 2 and two or more nonempty layers it was not found in a search of 24 November 2026'; §4 states Corollary 2 for one-operator layers without crediting Masoudi.",
+          "https://summit.sfu.ca/item/40971 and https://summit.sfu.ca/_flysystem/fedora/2026-11/etd24540.pdf - Kasra Masoudi, 'The Channel Representation and Non-Clifford Resources', M.Sc. thesis, Simon Fraser University, Summer 2026; citation_publication_date 2026-08-10; HTTP Last-Modified 2026-11-06.",
+          "Thesis Lemma 4.2 (printed p.81-83): sde(V_m)=m for V_m=R(P_1)...R(P_m) with P_j in P_n\\{I} and consecutive anticommutation; Theorem 4.3 (printed p.83): for U=e^{i phi} R(P_1)...R(P_m)C with C in C_n, nonidentity P_j and consecutive anticommutation, T(U)=sde(U_hat)=m. Thesis lines around p.27 note R(-P)=R(P)e^{i pi P/4}, with e^{i pi P/4} Clifford, so signs are absorbed into the trailing Clifford; Corollary 4.4 gives a large family of such sequences.",
+          "Target record first added by commit 99d5fe0 (2026-12-04/05); thesis PDF existed 2026-11-06, before the 24 November 2026 search and release."
+        ],
+        "reproduction": "git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git && cd continuable-intelligence-mathematical-results && git checkout d4a06d49ec8641a3e308f8447216cdc5d2685bb2 && nl -ba problems/pauli-layer-t-count/README.md | sed -n '3p' && nl -ba problems/pauli-layer-t-count/lean/README.md | sed -n '22,30p;63,69p' && pdftotext -layout problems/pauli-layer-t-count/pauli-layer-t-count.pdf - | sed -n '30,72p' && curl -sSL https://summit.sfu.ca/item/40971 | grep -i -E 'citation_publication_date|Masoudi|Title' && curl -sSI https://summit.sfu.ca/_flysystem/fedora/2026-11/etd24540.pdf | grep -i 'Last-Modified' && curl -sSL https://summit.sfu.ca/_flysystem/fedora/2026-11/etd24540.pdf -o /tmp/masoudi.pdf && pdftotext -layout /tmp/masoudi.pdf - | sed -n '/Lemma 4.2/,/Corollary 4.4/p'",
+        "expected_vs_actual": {
+          "expected": "The README, note Remark (sources), GUIDE §3/§4 and Lean README literature list cite Masoudi's 2026 SFU thesis Lemma 4.2 and Theorem 4.3 as the prior source for the all-n consecutive-anticommutation Corollary 2 (and its cyclic powers), distinguish the remaining new part (general multi-operator linked-layer Theorem 1 and T-depth), and qualify the 24 November 2026 search/no-source wording accordingly.",
+          "actual": "The record credits only the n=1 Corollary 2 to Gosset et al. and states that no statement was found for n >= 2 and at least two nonempty layers, with no mention of Masoudi or the thesis; lean/README.md:24 says no source read asks the question. The main Theorem 1 and Lean declarations remain correct and are not preempted."
+        },
+        "proposed_fix": "Update only attribution/status prose in problems/pauli-layer-t-count/README.md:3, the PDF Remark (sources)/Corollary 2 discussion, lean/README.md:24-29,53-58,63-68, and GUIDE.pdf p.2 §3/§4. Cite Kasra Masoudi, 'The Channel Representation and Non-Clifford Resources', M.Sc. thesis, Simon Fraser University, Summer 2026 (Summit item 40971; publication date 2026-08-10; PDF posted 2026-11-06), Lemma 4.2 and Theorem 4.3, for the all-n consecutive-anticommutation T-count N and cyclic m-th-power clauses that are Corollary 2 (all signs absorbed into the trailing Clifford). Replace the blanket 'no source read asks this question'/'not found for n >= 2 and at least two nonempty layers' wording with a dated, scoped attribution stating that the remaining new part is Theorem 1 for general multi-operator linked layers and the T-depth clause. Keep every theorem, proof, certificate, note result and Lean declaration unchanged.",
+        "acceptance_criteria": [
+          "README.md:3, note PDF Remark (sources)/Corollary 2 discussion, GUIDE p.2 §3/§4 and lean/README.md:24-29,63-68 credit Masoudi's thesis Lemma 4.2/Theorem 4.3 with Summit item 40971, publication date 2026-08-10 and PDF posting 2026-11-06.",
+          "The documents present Corollary 2 and its cyclic powers as the one-operator-per-layer special case already covered by Masoudi Theorem 4.3 for all n and signs, while retaining the general multi-operator linked-layer Theorem 1 and T-depth as the remaining new contribution.",
+          "No theorem statement, proof, Lean declaration, certificate or build instruction is changed."
+        ],
+        "notes_uncertainty": "The thesis is a master's thesis, not a peer-reviewed journal article, but it is public (posted 2026-11-06, before the record's 24 November 2026 search and 4 December 2026 release) and its Theorem 4.3 statement applies exactly to the one-operator layered Corollary 2. Main Theorem 1 (multi-operator layers) and the T-depth result are not preempted; this is why severity is medium/P2 rather than major. Existing ISSUE-114 is a near analogue (prior public example/corollary, broader theorem unaffected)."
+      }
+    },
+    {
+      "candidate_id": "W14-LIT-C-02",
+      "record": "rational-plateau-gap",
+      "verdict": "ACCEPT",
+      "final_title": "rational-plateau-gap presents degree-at-most-two algebraicity of the plateau endpoint in Theorem 1(i) without crediting Morris and Sidorov's explicit observation",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "attribution",
+      "confidence": "high",
+      "affected": [
+        "problems/rational-plateau-gap/README.md:3,15-17",
+        "problems/rational-plateau-gap/rational-plateau-gap.pdf p.1 Abstract, Theorem 1(i), Remark (sources)",
+        "problems/rational-plateau-gap/GUIDE.pdf p.2 §2 and p.5 §8 Predecessors and attributions",
+        "https://arxiv.org/abs/1107.3506v3",
+        "commit d4a06d49ec8641a3e308f8447216cdc5d2685bb2"
+      ],
+      "evidence_summary": "All three target README quotes match exactly: README.md:3 and :15 present Theorem 1(i) as an integer quadratic c_2 e^2+c_1 e+c_0=0 with coefficients <= 2H^2, and README.md:17 credits Morris and Sidorov Theorem 2.3(ii) only for identifying e as the left plateau endpoint for a standard pair. Live check of Morris and Sidorov, arXiv:1107.3506v3 (v3 online 2013-06-10; v1 2011-07-18; J. Eur. Math. Soc. 15 (2013) 1747-1782), Section 2 p.8, paragraph after Theorem 2.3(iii) (still immediately in the theorem's discussion and explicitly a consequence of Theorem 2.3(ii)): 'Note that a direct consequence of Theorem 2.3(ii) is that when all of the entries of A_0 and A_1 are rational, the endpoints of r^{-1}(p/q) are algebraic numbers of degree either 1 or 2. In the latter case both endpoints belong to the same quadratic field.' The source family (1.1) A_0, A_1 is integer for the target's pair, and target README.md:17 identifies e with the left endpoint for a standard pair, so the qualitative degree <= 2 algebraicity of e is explicitly prior for standard pairs. Theorem 1(i) adds explicit coefficient/height bounds 2H^2 and extends to arbitrary integer B_1,B_2 and q,q_1 not tied to word lengths. The target's sources remarks and GUIDE attributions omit this algebraicity observation. Minor location correction: the source paragraph appears after Theorem 2.3(iii) on p.8, not immediately after Theorem 2.3(ii).",
+      "duplicate_check": "Checked issues/issues.json, issues/drafts, audits/wave*.md, and prior red-team candidates. Existing rational-plateau-gap issues are ISSUE-010 (coauthor/author index) and ISSUE-012 (precise-form hedge), both unrelated; ISSUE-037 is a withdrawn Morris UCLA talk citation for other records. No issue, draft, audit or prior candidate mentions Morris-Sidorov's post-Theorem 2.3(ii) algebraicity paragraph, degree 1 or 2 endpoints, or this attribution omission. Wave12 slice-09 checked statement/numeric fidelity only; fresh-citation audit checked the author index. Net-new.",
+      "corrections": [
+        "Correct the external-evidence location: the algebraicity paragraph is on p.8 immediately after Theorem 2.3(iii) (and says 'direct consequence of Theorem 2.3(ii)'), not immediately after Theorem 2.3(ii).",
+        "Add GUIDE.pdf p.2 §2 and p.5 §8 Predecessors and attributions to affected/final prose fix so the attribution is consistent across the record."
+      ],
+      "recommended_issue_draft": {
+        "title": "rational-plateau-gap presents degree-at-most-two algebraicity of the plateau endpoint in Theorem 1(i) without crediting Morris and Sidorov's explicit observation",
+        "severity": "minor",
+        "priority": "P3",
+        "category": "attribution",
+        "labels": ["attribution", "literature"],
+        "confidence": "high",
+        "summary": "problems/rational-plateau-gap/README.md:15 states Theorem 1(i): there are integers c_2 != 0, c_1, c_0 with c_2 e^2+c_1 e+c_0=0 and |c_i| <= 2H^2. README.md:17 credits Morris and Sidorov Theorem 2.3(ii) only for the closed formula/identification of e with the left plateau endpoint of a standard pair. Morris and Sidorov's arXiv:1107.3506v3, Section 2 p.8, explicitly observe immediately after Theorem 2.3: 'a direct consequence of Theorem 2.3(ii) is that when all of the entries of A_0 and A_1 are rational, the endpoints of r^{-1}(p/q) are algebraic numbers of degree either 1 or 2. In the latter case both endpoints belong to the same quadratic field.' The target's fixed A_0,A_1 are integer, so for standard pairs the qualitative degree <= 2 algebraicity of e is prior. The target contribution is the effective height bound 2H^2 and extension to arbitrary integer B_1,B_2 and q,q_1 not tied to word lengths; this should be framed as making the prior observation effective rather than presenting the algebraicity as wholly new. No theorem or Lean declaration change is required.",
+        "impact": "Readers of the README, note and GUIDE see Theorem 1(i) and the source discussion without learning that Morris and Sidorov already observed degree-1/2 algebraicity of the endpoints for rational matrices; the record's effective coefficient bound and wider-data extension are still new, so this is a small attribution/scope correction rather than a mathematical defect.",
+        "evidence": [
+          "problems/rational-plateau-gap/README.md:15 - '**Theorem 1.** (i) There are integers c_2 != 0, c_1, c_0 with c_2 e^2+c_1 e+c_0=0 and |c_i| <= 2H^2.'",
+          "problems/rational-plateau-gap/README.md:17 - 'For a standard pair (u,v) of a rational p/q, with B_1=A(u), B_2=A(v), q=|u|+|v| and q_1=|u|, the number e is the left endpoint of the plateau ... (Morris and Sidorov, Theorem 2.3(ii)). The theorem is stated on wider data ...'",
+          "problems/rational-plateau-gap/rational-plateau-gap.pdf p.1 Remark (sources) - credits Theorem 2.3(ii) only for the endpoint identification; does not mention the degree 1/2 observation.",
+          "problems/rational-plateau-gap/GUIDE.pdf p.2 §2 - 'Morris and Sidorov show that for special choices ... this e is the left endpoint ...'; p.5 §8 Predecessors lists Theorem 2.3(ii), 2.3(iii) and Corollary 6.6 only.",
+          "https://arxiv.org/abs/1107.3506v3 (I. D. Morris and N. Sidorov, 'On a Devil's staircase associated to the joint spectral radii of a family of pairs of matrices', v3 2013-06-10, v1 2011-07-18; JEMS 15 (2013) 1747-1782) - Section 2 p.8 after Theorem 2.3(iii): 'Note that a direct consequence of Theorem 2.3(ii) is that when all of the entries of A_0 and A_1 are rational, the endpoints of r^{-1}(p/q) are algebraic numbers of degree either 1 or 2. In the latter case both endpoints belong to the same quadratic field.'",
+          "Source family (1.1) has integer A_0,A_1; the target README.md:17 identifies e as the left plateau endpoint for a standard pair."
+        ],
+        "reproduction": "git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git && cd continuable-intelligence-mathematical-results && git checkout d4a06d49ec8641a3e308f8447216cdc5d2685bb2 && nl -ba problems/rational-plateau-gap/README.md | sed -n '3p;15,17p' && pdftotext -layout problems/rational-plateau-gap/rational-plateau-gap.pdf - | sed -n '/Remark (sources/,+5p' && curl -sSL https://arxiv.org/pdf/1107.3506v3 | pdftotext -layout - - | sed -n '/Note that a direct consequence/,+3p'",
+        "expected_vs_actual": {
+          "expected": "The README sources remark, note PDF Remark (sources) and GUIDE attribution prose credit Morris and Sidorov's explicit observation that rational A_0,A_1 give endpoints algebraic of degree 1 or 2 in the same quadratic field, and frame Theorem 1(i) as making that observation effective (explicit coefficients <= 2H^2) and extending it to wider integer B_1,B_2 and arbitrary q,q_1.",
+          "actual": "The record credits Morris and Sidorov Theorem 2.3(ii) only for the closed formula and endpoint identification; the degree <= 2 algebraicity observation is not mentioned in README, note sources remark or GUIDE."
+        },
+        "proposed_fix": "Add a sentence to the sources remark of problems/rational-plateau-gap/README.md (near :17), the note PDF Remark (sources), and GUIDE.pdf p.2 §2/p.5 §8 attributions stating that Morris and Sidorov already observed after Theorem 2.3 (p.8 of arXiv:1107.3506v3) that rational A_0,A_1 give endpoints of r^{-1}(p/q) algebraic of degree 1 or 2 in the same quadratic field. Frame Theorem 1(i) as making that observation effective with explicit coefficients/height 2H^2 and extending it to arbitrary integer B_1,B_2 and q,q_1 not tied to word lengths. Keep all theorem statements, proofs, examples and Lean declarations unchanged.",
+        "acceptance_criteria": [
+          "README sources remark, note PDF Remark (sources) and GUIDE attributions cite the Morris-Sidorov degree-1/2 algebraicity observation and distinguish it from the new effective bound and wider-data theorem.",
+          "No theorem statement, proof, example or Lean declaration is changed."
+        ],
+        "notes_uncertainty": "The source observation is explicitly called a direct consequence of Theorem 2.3(ii) and applies to rational A_0,A_1; the target extends beyond standard pairs, so this is a partial prior attribution rather than a preemption of the whole Theorem 1. The paragraph is on p.8 after Theorem 2.3(iii) in the v3 PDF."
+      }
+    }
+  ],
+  "accepted_count": 3,
+  "revised_count": 3,
+  "rejected_count": 0,
+  "revised_rejected_count": 3,
+  "accepted_ids": [
+    "W14-LITA-01",
+    "W14-LITA-03",
+    "W14-LIT-C-02"
+  ],
+  "revised_ids": [
+    "W14-LITA-02",
+    "W14-LITB-01",
+    "W14-LIT-C-01"
+  ],
+  "rejected_ids": []
+}
