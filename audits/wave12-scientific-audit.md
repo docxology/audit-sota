@@ -4,7 +4,7 @@
 
 - Target math snapshot: `continuable-intelligence/continuable-intelligence-mathematical-results` at `d4a06d49ec8641a3e308f8447216cdc5d2685bb2`.
 - Target RNT snapshot: `continuable-intelligence/RNT-LIGHT` at `db2a296f6ef853bbe250fe3136a0d1a35d7607ba`.
-- Built a 202-record + RNT coverage matrix against all prior audit reports and the 152-issue manifest; identified 38 math records with no prior scientific-audit mention and 100 with only one prior scientific-audit mention.
+- Built a 202-record + RNT coverage matrix against all prior audit reports and the 152-issue manifest (`audits/wave12-record-coverage.tsv`); identified 38 math records with no prior scientific-audit mention and 100 with only one prior scientific-audit mention.
 - Dispatched **13 parallel read-only audit slices** covering all 202 math records (12 disjoint slices of 15–17 records) plus RNT-LIGHT. Each slice checked README/Lean/catalogue statements, proof and formal-verification disclosures, priority/state-of-question claims, attribution, and edge cases, and checked the existing issue manifest for duplicates.
 - Dispatched **four independent adversarial validators** over the 23 raw candidates. One candidate was rejected, six required revisions, and all retained findings were submitted only after revision.
 - Local Lean/Lake rebuild and reproduction evidence are tracked separately in this report; the audit slices did not run builds or modify target files.
@@ -58,7 +58,7 @@
 ## Local Lean/Lake rebuild
 
 - Resume-aware service `lean-rebuild-all` continues the comprehensive build over the Mathlib-cached snapshot with `LEAN_IMPORT_WORKERS=8`, bounded concurrency, and persisted per-project results.
-- At the latest pre-closing snapshot, **195/210 Lake roots** had completed with **195 successes and 0 failures**; remaining roots are the large normal projects (`HadwigerAndPlane`, `HadwigerNelsonSeven`, `hamiltonian-cayley-p-times-two`, `isoholonomic-exact-minimum`, `thrackle-pattern-laws-even-eight`, `wigner-dilation-bounds`, `zaremba-bound-five-powers-of-seven`) and the eight queued heavy roots (`ExactGapFamilyTwo`, `ExactUnbalanceEight`, `G1Window`, `binary-rota-basis-ranks-four-five`, `borcea-one-variance-degree-four`, `circulant-copositive-six-parrilo`, `exact-query-unbalance-eight`, `exact-query-unbalance-seven`).
+- At the latest pre-closing snapshot, **203/210 Lake roots** had completed with **203 successes and 0 failures**: all 202 normal roots plus the first heavy root (`circulant-copositive-six-parrilo`). Remaining heavy roots are `ExactGapFamilyTwo`, `ExactUnbalanceEight`, `G1Window` (in progress), `binary-rota-basis-ranks-four-five`, `borcea-one-variance-degree-four`, `exact-query-unbalance-eight`, `exact-query-unbalance-seven`.
 - Results: `/Volumes/GitVault/Local/caches/lean-rebuild-results.jsonl`; logs: `/Volumes/GitVault/Local/caches/lean-rebuild-logs/`.
 
 ## Verification
