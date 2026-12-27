@@ -1,0 +1,98 @@
+{
+  "slice": "wave17-sci/recent-00",
+  "records_checked": [
+    "binary-rota-basis-ranks-four-five",
+    "borcea-one-variance-degree-four",
+    "bordered-horn-copositive-six-parrilo",
+    "casas-alvero-support-f1"
+  ],
+  "candidates": [
+    {
+      "id": "W17-R00-01",
+      "record": "binary-rota-basis-ranks-four-five",
+      "title": "binary-rota README Proposition 7(d) drops the c != d and x_j(c)=0 hypotheses, making the column-law equivalence false as written",
+      "severity": "minor",
+      "priority": "P3",
+      "category": "statement-fidelity",
+      "relationship": "new",
+      "related_issue_id": "",
+      "confidence": "high",
+      "lean_declarations": [
+        "RotaBinary.cons_single_indep_iff_restrict",
+        "RotaBinary.restrict_indep_iff_not_mem_span"
+      ],
+      "affected": [
+        "problems/binary-rota-basis-ranks-four-five/README.md:13,38",
+        "problems/binary-rota-basis-ranks-four-five/binary-rota-basis-ranks-four-five.pdf, Proposition 7(d)",
+        "problems/binary-rota-basis-ranks-four-five/GUIDE.pdf, Section 5 (Proposition 7 summary)",
+        "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnLaw.lean:25-28",
+        "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFrameRado.lean:30-34"
+      ],
+      "evidence": [
+        {
+          "path": "problems/binary-rota-basis-ranks-four-five/README.md",
+          "line": 38,
+          "quote": "**Proposition 7 (column laws).** ... the column law: $`(e_d,x)`$ is independent iff the restrictions of $`x`$ off $`\\{c,d\\}`$ are, iff $`x`$ is independent and $`e_d\\notin\\mathop{\\mathrm{span}}\\nolimits x`$ (any field), ..."
+        },
+        {
+          "path": "problems/binary-rota-basis-ranks-four-five/binary-rota-basis-ranks-four-five.pdf",
+          "line": null,
+          "quote": "Proposition 7 (Column laws). ... (d) Over any field, for c ≠ d and vectors with x_j(c) = 0: (e_d, x_0, ..., x_{m-1}) is independent iff the restrictions of the x_j off {c, d} are, iff the x_j are independent and e_d ∉ span(x)."
+        },
+        {
+          "path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/ColumnLaw.lean",
+          "line": "25-28",
+          "quote": "theorem cons_single_indep_iff_restrict {K : Type*} [Field K] {n m : ℕ} (c d : Fin n) (hcd : c ≠ d) (x : Fin m → Fin n → K) (hx : ∀ j, x j c = 0) : LinearIndependent K (Fin.cons (Pi.single d 1) x : Fin (m + 1) → Fin n → K) ↔ LinearIndependent K (fun j (t : {t : Fin n // t ≠ c ∧ t ≠ d}) => x j t)"
+        },
+        {
+          "path": "problems/binary-rota-basis-ranks-four-five/lean/RotaBinary/CycleFrameRado.lean",
+          "line": "30-33",
+          "quote": "theorem restrict_indep_iff_not_mem_span {K : Type*} [Field K] {n m : ℕ} (c d : Fin n) (hcd : c ≠ d) (x : Fin m → Fin n → K) (hx : ∀ j, x j c = 0) : LinearIndependent K (fun j (t : {t : Fin n // t ≠ c ∧ t ≠ d}) => x j t) ↔ LinearIndependent K x ∧ (Pi.single d 1 : Fin n → K) ∉ Submodule.span K (Set.range x)"
+        }
+      ],
+      "external_evidence": [],
+      "claim": "The README states Proposition 7(d)'s column law unconditionally over any field: (e_d,x) is independent iff the restrictions of x off {c,d} are independent. The note and both Lean declarations require c != d and x_j(c) = 0 for every j (and the second Lean theorem also carries these hypotheses).",
+      "why_wrong": "Without x_j(c) = 0 the first equivalence is false, and without c != d the objects in the statement are degenerate. Over any field, take n = 3, m = 1, c = 0, d = 1 and x_0 = (1,0,0). Then (e_1, x_0) = ((0,1,0),(1,0,0)) is linearly independent, but restricting x_0 to the coordinates off {0,1} gives the single zero vector 0 in the one-dimensional coordinate space, which is linearly dependent. Thus the README's unconditional iff fails, and its assertion that this is the column law 'over any field' is not the lemma formalized in RotaBinary.cons_single_indep_iff_restrict or stated as Proposition 7(d) of the note. The Lean theorem and note are correct; this is a dropped-hypothesis defect in the root README summary.",
+      "counterexample": "K = Q (or F_2), n=3, m=1, c=0, d=1, x_0=(1,0,0). Family (e_1, x_0) is linearly independent, while the restriction of x_0 to coordinates t != 0,1 is the single zero vector in K^1, which is not linearly independent.",
+      "proposed_fix": "In problems/binary-rota-basis-ranks-four-five/README.md:38 (and optionally the summary bullet at line 13), state the hypothesis as in the note: 'for c != d and vectors x_j with x_j(c)=0, (e_d,x) is independent iff the restrictions of x off {c,d} are, iff x is independent and e_d notin span x (any field)'. No note, Lean statement, or proof change is needed; the note's Proposition 7(d), ColumnLaw.cons_single_indep_iff_restrict and restrict_indep_iff_not_mem_span already have both hypotheses.",
+      "duplicate_check": "No existing issue covers this: ISSUE-025 concerns rank-five occupancy conditionality, ISSUE-074 the Lean rank-at-most-four claim, ISSUE-097 the omitted Petkov/Correia rank-five literature, and ISSUE-141 Theorem 8(a)'s a_i=2i qualification. None mentions Proposition 7(d), cons_single_indep_iff_restrict, or the x_j(c)=0 hypothesis. A text search of issues/issues.json, issues/drafts and wave12-16 candidate JSONs for 'cons_single_indep_iff_restrict', 'restrictions of x off', 'column law' and 'x_j(c)' found no matching candidate. Wave12 slice-02 (W12-S02-02) is ISSUE-141; wave14-16 slices list binary-rota in records_checked only and record no Proposition 7(d) issue."
+    }
+  ],
+  "no_issue_records": [
+    {
+      "record": "borcea-one-variance-degree-four",
+      "reason": "Checked Statement, pVariance, main (Pieces.lean), main_all_p (AllP.lean), main_real_extreme (RealExtreme.lean), the exact rational Gram certificates and the note/README claims. The Lean statements match Theorem 1, Corollary 1 and Theorem 2 (quartic degree 4, all p >= 1, real-rooted extreme zero); the infimum formulation and roots-with-multiplicity are correct; pVariance_one_le_pVariance and power-mean inequality are correctly used; the equality example z(z-1)^3 and the circular-deviation comparison with Schubr are correct. No false, vacuous or hypothesis-mismatched mathematical claim found beyond the already-filed literature/provenance issues ISSUE-102 (Zhang all-degree preprint omitted) and ISSUE-158 (Schubr concept-DOI/date mismatch)."
+    },
+    {
+      "record": "bordered-horn-copositive-six-parrilo",
+      "reason": "Checked Statement, main (existential r), main_explicit (r=1), Extras.copositive_iff_mem_borderPoly/copositive_iff_mem_parrilo_one/perm_mem_parrilo_one, NEC, DEC, borderedHorn_zero_mem, borderedHorn_vtx_mem and the note/README. The Horn ordering, ten inequalities, necessity test vectors (e0+e5 and e0+e2+tau e5) and decomposition identity/coefficients are correct; the explicit level-one sum-of-squares identities match the checks; the Baek-Vargas coverage claim was verified against arXiv:2609.01010v2 (Theorem 3.2/Hoffman-Pereira and Lemma 3.10, at most four zero entries per row), and the nonzero {-1,0,1} borders satisfy the row-zero condition while the zero border does not. No net-new scientific defect found; the already-filed ISSUE-027 covers main Statement being existential instead of fixed level."
+    },
+    {
+      "record": "casas-alvero-support-f1",
+      "reason": "Checked Statement, Main.main/normalForm_of_poly, Sanity (witness, non-vacuity, statement_of_conjecture), NormalForm_of_hasCA, Trans.normalForm_complex, Arch.archSystem_F1 and ArchE.not_normalForm_F1_complex (q >= 15, support (2q,2,q,2q-1)), plus the note/README arithmetic at q=15 (A=435, C=105, K_q=47009, N=155117520, 8q^3 <= 2^q fails at q=14 and holds at q=15). The field quantifier, characteristic-zero/algebraically-closed hypotheses, nonzero a,b,c restriction, complex transfer and non-vacuity are aligned. Literature credit for Graf von Bothmer et al., Marashdeh, Wu-Peng and Cuixjnoob/AI4Maths is accurately scoped and explicitly states no priority claim. No net-new issue beyond ISSUE-083 (catalogue notation abc != 0 vs a,b,c != 0) and broad docs issues."
+    }
+  ],
+  "duplicates_checked": [
+    {
+      "record": "binary-rota-basis-ranks-four-five",
+      "existing_issue": "ISSUE-025, ISSUE-053, ISSUE-074, ISSUE-097, ISSUE-141, ISSUE-004, ISSUE-010, ISSUE-034, ISSUE-038, ISSUE-042",
+      "reason": "Existing issues cover rank-five occupancy conditionality (025), missing lean literature section (053), rank-at-most-four Lean claim (074), omitted Petkov/Correia rank-five results (097), Theorem 8(a) a_i=2i qualification (141), release/governance/citation hyperlinking/catalogue metadata issues. None covers Proposition 7(d)'s missing c != d and x_j(c)=0 hypotheses in README.md:13,38. Wave12 slice-02 (W12-S02-02/ISSUE-141), wave14 proof-trust/statement, wave15 frontier/shared-lean and wave16 formal-scope/statement-semantics checked this record but recorded no Proposition 7(d) finding."
+    },
+    {
+      "record": "borcea-one-variance-degree-four",
+      "existing_issue": "ISSUE-102, ISSUE-158, ISSUE-004, ISSUE-010, ISSUE-011, ISSUE-038, ISSUE-053",
+      "reason": "Existing issues cover omitted Zhang all-degree preprint (102), Schubr DOI/date mismatch (158), release restoration and governance/citation/catalogue issues (004,010,011,038,053). Wave12 slice-02, wave14 statement/proof-trust and wave15 frontier/shared-lean found no statement or proof defect; our recheck found none beyond those."
+    },
+    {
+      "record": "bordered-horn-copositive-six-parrilo",
+      "existing_issue": "ISSUE-027, ISSUE-004, ISSUE-011, ISSUE-053",
+      "reason": "ISSUE-027 covers the weaker existential main Statement vs fixed level; ISSUE-004/011/053 cover re-release caveats and site/statement uniformity. Wave10 statement-fidelity slice-1, wave14 proof-trust and wave15 frontier/shared-lean recorded no further defect; our recheck of NEC, DEC and explicit certificates found none."
+    },
+    {
+      "record": "casas-alvero-support-f1",
+      "existing_issue": "ISSUE-083, ISSUE-004, ISSUE-011, ISSUE-053",
+      "reason": "ISSUE-083 covers catalogue summary notation abc != 0; ISSUE-004/011/053 cover release caveats and metadata/uniformization. Wave10 priority/literature no-issue list and wave14/15 checks recorded no mathematical defect; our recheck of statements, normal form, transfer and q>=15 bounds found none."
+    }
+  ],
+  "unverified_notes": "No Lean builds, tests, formatters or target-repo edits were performed, per instructions; Lean declarations were checked statically and the documented audit build results were not rerun. Public web searches were used for state-of-question checks (Petkov/Correia/Hexagon Rota results, Zhang/Schubr/Li/Eriksson Borcea results, Casas-Alvero December 2026 literature, Baek-Vargas arXiv:2609.01010v2); the Baek-Vargas PDF was fetched and its Theorem 3.2/Lemma 3.10 text checked. The single candidate W17-R00-01 is a self-contained README/note/Lean hypothesis mismatch and requires no external evidence."
+}
