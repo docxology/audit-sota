@@ -12,5 +12,7 @@ Private per-lens audit reports for the pinned SOTA RESEARCH catalogue snapshot:
 - [lean-verification.md](lean-verification.md)
 - [remaining-issues-audit.md](remaining-issues-audit.md)
 - [site-and-entity.md](site-and-entity.md)
+- [wave12-record-coverage.tsv](wave12-record-coverage.tsv)
+- [wave12-scientific-audit.md](wave12-scientific-audit.md)
 
 See `README.md`, `ERRATA.md`, `METHOD_MATRIX.md`, and `results/` for the reconciled findings and corrections.

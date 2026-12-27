@@ -52,13 +52,14 @@
 ## PR fix batch
 
 - Opened [#207](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/pull/207) (`fix/wave12-scientific-docs-batch1`, `MERGEABLE`) addressing nine non-overlapping documentation issues: #187, #188, #195, #200–#205.
+- Updated existing overlapping PRs with focused wave-12 fixes: #90 (ISSUE-157/#206), #101 (ISSUE-141/#190), #124 (ISSUE-149/#198), and #125 (ISSUE-147/#196).
 - Overlapping records remain for maintainers/other open PRs (e.g. BCMP/Chebyshev/Zaremba PRs); PDF/GUIDE and public site-mirror copies still need regeneration where applicable.
 - RNT-LIGHT existing PR #15 already covers the overlapping provenance/documentation files; RNT-017 is filed for its manifest/ledger reconciliation.
 
 ## Local Lean/Lake rebuild
 
 - Resume-aware service `lean-rebuild-all` continues the comprehensive build over the Mathlib-cached snapshot with `LEAN_IMPORT_WORKERS=8`, bounded concurrency, and persisted per-project results.
-- At the latest pre-closing snapshot, **203/210 Lake roots** had completed with **203 successes and 0 failures**: all 202 normal roots plus the first heavy root (`circulant-copositive-six-parrilo`). Remaining heavy roots are `ExactGapFamilyTwo`, `ExactUnbalanceEight`, `G1Window` (in progress), `binary-rota-basis-ranks-four-five`, `borcea-one-variance-degree-four`, `exact-query-unbalance-eight`, `exact-query-unbalance-seven`.
+- At the latest pre-closing snapshot, **207/210 Lake roots** had completed with **207 successes and 0 failures**: all 202 normal roots plus heavy roots `circulant-copositive-six-parrilo`, `G1Window`, `binary-rota-basis-ranks-four-five`, `borcea-one-variance-degree-four`, and `exact-query-unbalance-seven`. Remaining roots are `ExactUnbalanceEight` (Base32 compiling), its identical-source companion `exact-query-unbalance-eight` (intended for artifact reuse), and `ExactGapFamilyTwo` (prebuild modules running in parallel).
 - Results: `/Volumes/GitVault/Local/caches/lean-rebuild-results.jsonl`; logs: `/Volumes/GitVault/Local/caches/lean-rebuild-logs/`.
 
 ## Verification
