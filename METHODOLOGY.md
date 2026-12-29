@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-24 (America/Los_Angeles; evidence snapshots 2026-12-25 UTC)
 **Target:** `https://sotaresearch.org/catalogue.html` and `continuable-intelligence/continuable-intelligence-mathematical-results` at pinned commit `fa9259a13ae1a2f902e2bbe50e4909ff180f4154`
-**Audit repository:** `docxology/audit-sota` (private) at `/Volumes/GitVault/Username/docxology/Private/audit-sota`
+**Audit repository** [docxology/audit-sota](https://github.com/docxology/audit-sota)
 **Errata:** red-team corrections to this methodology and the audit figures are authoritative in [`ERRATA.md`](ERRATA.md).
 
 ## 1. Question and boundaries
@@ -109,8 +109,11 @@ forced into findings.
 - **Dataset builder** (`scripts/build_dataset.py`): deterministic extraction of
   `data/catalogue.json`, `data/papers.json`, `data/records/<id>.json`,
   `data/chunks/chunk-01…20.json`, `data/file_inventory.json`,
-  `data/source_manifest.json`; deep validation re-hashes 404 PDFs and rescans
-  4,232 Lean files (`checks/validate_dataset.py` → 54 checks pass).
+  `data/source_manifest.json`. The default `python3 checks/validate_dataset.py`
+  has 45 structural and cross-file checks. With the pinned source checkout,
+  `--deep --source PATH` adds nine checks (54 total on success), including
+  re-hashing the 404 PDFs, rescanning 4,232 Lean files and checking declaration
+  link line numbers. Use the command's verdict for the actual run.
 - **Consolidation & validation** (`scripts/consolidate_results.py`,
   `scripts/build_method_matrix.py`, `scripts/consolidate_findings.py`,
   `checks/validate_audit.py`): schema/coverage checks for 202 records, 20 chunks,

@@ -1,6 +1,6 @@
 # Getting started
 
-Status: private audit · Audit date: 2026-12-24 (America/LosAngeles; snapshots 2026-12-25 UTC) Target: <https://sotaresearch.org/catalogue.html and continuable-intelligence/continuable-intelligence-mathematical-results at pinned commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154 Meth
+CogSecSkills audit of the SOTA RESEARCH catalogue and its mathematical-results repository at commit fa9259a13ae1a2f902e2bbe50e4909ff180f4154.
 
 ## Run the local checks
 

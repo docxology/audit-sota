@@ -1,9 +1,9 @@
 # audit-sota — comprehensive CogSecSkills audit of the SOTA RESEARCH catalogue
 
-**Status:** private audit · **Audit date:** 2026-12-24 (America/Los_Angeles; snapshots 2026-12-25 UTC)
+**Audit date** 2026-12-24 (America/Los_Angeles, snapshots 2026-12-25 UTC)
 **Target:** <https://sotaresearch.org/catalogue.html> and `continuable-intelligence/continuable-intelligence-mathematical-results` at pinned commit `fa9259a13ae1a2f902e2bbe50e4909ff180f4154`
 **Method library:** [CogSecSkills](https://github.com/docxology/CogSecSkills) v1.8.0 — **100/100 methods applied** across 7 groups
-**Repository:** `docxology/audit-sota` (private) · local GitVault path `/Volumes/GitVault/Username/docxology/Private/audit-sota`
+**Public repository** [docxology/audit-sota](https://github.com/docxology/audit-sota). The [manuscript publication restriction](docs/manuscript/README.md) remains in place.
 **Errata:** this README reflects the 2026-12-25 red-team corrections; see [`ERRATA.md`](ERRATA.md) for all 63 errors, canonical figures, and the superseded stale values retained in original source reports.
 
 ---
@@ -44,7 +44,7 @@ The catalogue is a **real, structurally complete, unusually clean Lean-formalize
 | CogSecSkills | **100/100 methods** across SAT (34), cognitive_security (24), critical_review (12), osint_integrity (10), counterintelligence (8), information_environment (7), research_methods (5) — see [`METHOD_MATRIX.md`](METHOD_MATRIX.md) |
 | Technical audits | site/entity, GitHub history & CI, Lean formalization, citations/provenance, catalogue integrity, cross-result consistency, statement faithfulness (`audits/`) |
 | Evidence snapshot | pinned source clone (15 commits, 5,684 blobs, 187 MB), site pages/assets (27 hashed), GitHub API runs/jobs/7 logs, WHOIS/DNS/TLS, live citation probes |
-| Validation | `python3 checks/validate_dataset.py` (54 checks pass), `python3 checks/validate_audit.py` (final gate), 202/202 per-result schema + coverage validation |
+| Validation | `python3 checks/validate_dataset.py` (45 default checks), `python3 checks/validate_audit.py` (final gate), 202/202 per-result schema + coverage validation |
 
 **Method and limitations** are detailed in [`METHODOLOGY.md`](METHODOLOGY.md). Key limits: no local Lean 4.33.1 kernel rebuild (host has 4.35/4.36); citation resolution is metadata-level and time-stamped; novelty search was a bounded 15-claim sample; no internal records (generation logs, audit artifacts, funding, intent). The audit is **defensive and evidence-first**; intent is not inferred where benign explanations exist. Two candidate anomalies dissolved under testing: the withdrawal was editorial consolidation (content preserved), and the 23 Dec CI failures were three 100-character lint errors, not suppression.
 
@@ -133,20 +133,25 @@ audit-sota/
 ### Reproduce and verify
 
 ```sh
-# from the audit repo (requires python3, node, git, gh auth for snapshots)
-python3 checks/validate_dataset.py --deep     # 54 checks: records, PDF hashes, Lean rescan, links
-python3 scripts/consolidate_results.py        # 202/202 chunks, 0 errors
-python3 checks/validate_audit.py              # full audit validation: coverage, methods, hashes, JSON
-python3 scripts/build_method_matrix.py        # 100/100 methods
-python3 scripts/consolidate_findings.py       # findings.json + FINDINGS.md
+# From the repository root, using the tracked evidence
+python3 checks/validate_dataset.py
+python3 checks/validate_audit.py
+python3 scripts/consolidate_findings.py --check
+python3 scripts/render_issue_pack.py --check-index
 ```
 
-`scripts/build_dataset.py` deterministically rebuilds `data/` from a pinned read-only clone and the site snapshot. Recreate the scratch clone with:
+The default dataset validator checks the tracked JSON, record and chunk consistency,
+inventory and manifest totals. Its final summary reports passes, failures and file
+exceptions. Deep validation adds nine checks (54 total on a complete successful run).
+It needs the target source tree at `fa9259a13ae1a2f902e2bbe50e4909ff180f4154`.
+Set `SOTA_SOURCE` to that read-only checkout before running the optional command.
 
 ```sh
-git clone https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results.git /Volumes/GitVault/Local/tmp/sota-source
-git -C /Volumes/GitVault/Local/tmp/sota-source checkout --detach fa9259a13ae1a2f902e2bbe50e4909ff180f4154
+python3 checks/validate_dataset.py --deep --source "${SOTA_SOURCE:?set SOTA_SOURCE to the pinned checkout}"
 ```
+
+To regenerate derived artifacts, see [verification](docs/verification.md).
+`scripts/build_dataset.py` rebuilds `data/` from the pinned checkout and site snapshot.
 
 Network-dependent live checks (citations, live probes, search samples) are cached in `data/citation_cache.json`; reruns vary with live state. Snapshot provenance and SHA-256 manifests are in `sources/site/MANIFEST.json`, `sources/github/SNAPSHOT.json`, and `data/source_manifest.json`.
 
