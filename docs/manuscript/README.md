@@ -10,4 +10,6 @@ Sources for the `audit-sota` manuscript:
 Validate and render offline; rendered output belongs under `output/` and is
 never hand-edited.
 
-This is a private repository manuscript; publication is forbidden and rendered outputs must remain under ignored `output/`.
+The repository is public. The manuscript publication setting remains
+`forbidden`. Keep rendered outputs under ignored `output/` and respect the
+terms for embedded third-party materials.

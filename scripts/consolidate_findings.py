@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Aggregate top-level findings from audit data, method reports, and result chunks.
 
-Writes findings.json and FINDINGS.md. Keeps source IDs and paths so every
-finding remains traceable; does not silently merge distinct findings.
+Writes findings.json and FINDINGS.md, or compares them without writing with
+--check. Keep original reports intact and apply the reviewed guide correction
+only to its recorded source fields.
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 import re
 from collections import Counter
@@ -154,7 +157,43 @@ def normalize_findings(findings: list, source: str, scope: str) -> list[dict]:
     return out
 
 
+def apply_guide_correction(findings: list[dict]) -> dict:
+    """Require the audited census and exact prior text before applying any edits."""
+    edits = json.loads((ROOT / "red-team/guide-register-edits.json").read_text(encoding="utf-8"))
+    corrections = json.loads((ROOT / "red-team/CORRECTIONS.json").read_text(encoding="utf-8"))
+    census_path = "red-team/live/guide_claims_canonical.json"
+    raw = (ROOT / census_path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != edits["census_sha256"]:
+        raise ValueError("guide census changed, review the register corrections")
+    if not any(item["error_id"] == "RT-SATINFO-01" for item in corrections["errors_found"]):
+        raise ValueError("missing guide correction RT-SATINFO-01")
+    by_id = {f["id"]: f for f in findings}
+    if len(by_id) != len(findings):
+        raise ValueError("ambiguous finding IDs")
+    for iid, change in edits["changes"].items():
+        finding = by_id[iid]
+        before, after = change["before"], change["after"]
+        if (
+            finding["source"] != change["source"]
+            or not before
+            or before.keys() != after.keys()
+            or not before.keys() <= {"title", "detail", "evidence", "next_check"}
+            or any(finding[key] != value for key, value in before.items())
+        ):
+            raise ValueError(f"guide correction no longer matches the original finding {iid}")
+        finding.update(after)
+    return {
+        "correction": "RT-SATINFO-01",
+        "evidence": census_path,
+        "affected_ids": sorted(edits["changes"]),
+        **json.loads(raw),
+    }
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare both registers without writing")
+    args = parser.parse_args()
     all_findings: list[dict] = []
     sources_used = {}
 
@@ -227,6 +266,7 @@ def main() -> int:
         )
     )
 
+    guide = apply_guide_correction(all_findings)
     sev_counts = Counter(f["severity"] for f in all_findings)
     src_counts = Counter(f["source"] for f in all_findings)
     out = {
@@ -243,13 +283,10 @@ def main() -> int:
                 "Findings retain their source IDs and may overlap across "
                 "audits; duplicates are not silently merged."
             ),
+            "guide_claims": guide,
         },
         "findings": all_findings,
     }
-    (ROOT / "findings.json").write_text(
-        json.dumps(out, ensure_ascii=False, indent=1) + "\n"
-    )
-
     lines = [
         "# Consolidated Findings Register",
         "",
@@ -265,6 +302,21 @@ def main() -> int:
         "and high/critical per-record findings. Source IDs are preserved; "
         "overlapping findings across independent reports are left visible as "
         "convergence evidence rather than deduplicated. Machine-readable: `findings.json`.",
+        "",
+        "## Guide claim correction",
+        "",
+        f"The [canonical census]({guide['evidence']}) found the independent-audit phrase in "
+        f"**{guide['independent_audit_claim']}/{guide['total']}** GUIDE PDFs. "
+        f"**{guide['detailed_footnote']}** include the detailed footnote and "
+        f"**{guide['generic_only']}** contain only the generic claim. "
+        "`lieb-thirring-sum-three` contains the phrase.",
+        "",
+        f"**{guide['absent']}** lack the phrase — "
+        + ", ".join(f"`{name}`" for name in guide["absent_ids"]) + ".",
+        "",
+        "See [ERRATA.md](ERRATA.md) and [RT-SATINFO-01](red-team/CORRECTIONS.json) for the extraction difference. "
+        "The [register edits](red-team/guide-register-edits.json) preserve the previous fields for "
+        + ", ".join(guide["affected_ids"]) + ". Other corrections remain in the errata.",
         "",
         "## Findings by severity",
         "",
@@ -309,10 +361,21 @@ def main() -> int:
         "```",
         "",
     ]
-    (ROOT / "FINDINGS.md").write_text("\n".join(lines))
+    outputs = {
+        "findings.json": json.dumps(out, ensure_ascii=False, indent=1) + "\n",
+        "FINDINGS.md": "\n".join(lines),
+    }
+    if args.check:
+        stale = [name for name, text in outputs.items() if (ROOT / name).read_bytes() != text.encode()]
+        if stale:
+            print("Stale findings register:", ", ".join(stale))
+            return 1
+    else:
+        for name, text in outputs.items():
+            (ROOT / name).write_bytes(text.encode())
     print("findings:", len(all_findings), "by severity:", dict(sev_counts))
     return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

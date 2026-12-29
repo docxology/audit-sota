@@ -6,6 +6,14 @@ All notable changes to `audit-sota` are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Separate repository visibility from the existing manuscript publication restriction.
+- Protect existing issue packs from reconstruction and index every manifest draft.
+- Keep the original branch-protection captures alongside parseable response bodies.
+- Apply the guide census correction to both findings registers with reversible field edits.
+- Distinguish the default dataset checks from the optional pinned-source checks.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

@@ -1,6 +1,6 @@
 # audit-sota documentation index
 
-This private repository records the 2026-12-24 CogSecSkills audit of the SOTA RESEARCH catalogue and its formal-artifact repository.
+This public repository records the 2026-12-24 CogSecSkills audit of the SOTA RESEARCH catalogue and its formal-artifact repository.
 
 | Document | Purpose |
 | --- | --- |

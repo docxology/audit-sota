@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Render curated issue JSON into private GitHub issue drafts + manifest.
+"""Bootstrap a new issue pack or refresh the existing manifest's index.
+
+Without flags, refuse to replace existing drafts, manifests or reports.
+Use --check-index for a read-only comparison or --index-only to refresh
+the multi-wave README tables without touching drafts or submission records.
 
 Inputs:
   issues/candidates-pool.json
@@ -15,9 +19,11 @@ Outputs:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -112,12 +118,24 @@ def render_md(issue: dict) -> str:
     return "\n".join(fm)
 
 
-def main() -> int:
+def _write_new(path: Path, text: str) -> None:
+    with path.open("x", encoding="utf-8") as out:
+        out.write(text)
+
+
+def _bootstrap() -> int:
+    # Curator inputs predate review edits, merges, later waves and submissions.
+    for path in (DRAFTS, ISSUES / "rnt-drafts"):
+        if path.is_symlink() or (path.exists() and any(path.iterdir())):
+            raise ValueError(f"refusing to replace existing drafts in {path.name}")
+    for name in ("issues.json", "README.md", "COVERAGE.md", "submission-result.json"):
+        path = ISSUES / name
+        if path.exists() or path.is_symlink():
+            raise ValueError(f"refusing to replace an existing issue pack ({name})")
+
     pool = json.loads((ISSUES / "candidates-pool.json").read_text())
     cand_by_id = {c["candidate_id"]: c for c in pool["candidates"]}
     all_cand_ids = set(cand_by_id)
-    CURATED.mkdir(parents=True, exist_ok=True)
-    DRAFTS.mkdir(parents=True, exist_ok=True)
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -203,6 +221,9 @@ def main() -> int:
             if cid in {x.get("candidate_id") for x in dropped}:
                 errors.append(f"candidate {cid} both in issue {iss['_temp_id']} and dropped")
 
+    if errors or not issues:
+        raise ValueError("invalid or empty curator input: " + "; ".join(errors[:10]))
+
     issues.sort(
         key=lambda x: (
             SEV_ORDER.get(x.get("severity"), 9),
@@ -237,11 +258,9 @@ def main() -> int:
         iss.setdefault("submit_ready", True)
         final_issues.append(iss)
 
-    # remove old drafts and write new
-    for old in DRAFTS.glob("ISSUE-*.md"):
-        old.unlink()
+    DRAFTS.mkdir(exist_ok=True)
     for iss in final_issues:
-        (ROOT / iss["draft_file"]).write_text(render_md(iss))
+        _write_new(ROOT / iss["draft_file"], render_md(iss))
 
     counts = {
         "total": len(final_issues),
@@ -282,7 +301,7 @@ def main() -> int:
             "ok": not errors,
         },
     }
-    (ISSUES / "issues.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    _write_new(ISSUES / "issues.json", json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
 
     # README
     lines = [
@@ -341,7 +360,7 @@ def main() -> int:
         "- `issues/ISSUE_SCHEMA.md`, `issues/CURATOR_SCHEMA.md` — schemas and editorial rules",
         "",
     ]
-    (ISSUES / "README.md").write_text("\n".join(lines))
+    _write_new(ISSUES / "README.md", "\n".join(lines))
 
     # coverage map
     cand_to_issue = {}
@@ -382,7 +401,7 @@ def main() -> int:
         f"- warnings: {len(warnings)}",
         "",
     ]
-    (ISSUES / "COVERAGE.md").write_text("\n".join(cov_lines))
+    _write_new(ISSUES / "COVERAGE.md", "\n".join(cov_lines))
 
     print(
         f"issues={len(final_issues)} major={counts['by_severity'].get('major',0)} "
@@ -394,6 +413,116 @@ def main() -> int:
     for w in warnings[:20]:
         print("WARN:", w)
     return 0 if not errors else 1
+
+
+def _replace_table(text: str, heading: str, rows: list[str]) -> str:
+    marker = (
+        f"## {heading}\n\n"
+        "| ID | Title | Severity | Priority | Submit-ready | Review | Target |\n"
+        "|---|---|---|---|---|---|---|\n"
+    )
+    if text.count(marker) != 1:
+        raise ValueError(f"missing or ambiguous table for {heading}")
+    before, after = text.split(marker)
+    old, separator, rest = after.partition("\n\n")
+    if not separator or any(not row.startswith("| [") or not row.endswith(" |") for row in old.splitlines()):
+        raise ValueError(f"unexpected text in {heading} table")
+    return before + marker + "\n".join(rows) + separator + rest
+
+
+def render_index(directory: Path, text: str) -> str:
+    """Use the full manifest as the index source, preserving the authored wave notes."""
+    source = directory / "issues.json"
+    if source.is_symlink() or not source.is_file():
+        raise ValueError("expected a regular issues.json")
+    records = json.loads(source.read_text(encoding="utf-8"))["issues"]
+    if not isinstance(records, list) or not records:
+        raise ValueError("expected a nonempty issue manifest")
+    seen: set[str] = set()
+    paths: set[Path] = set()
+    tables: dict[str, list[str]] = {"Math-results issues": [], "RNT-LIGHT issues": []}
+    for issue in sorted(records, key=lambda item: item["id"]):
+        iid = issue["id"]
+        if not re.fullmatch(r"(ISSUE|RNT)-[0-9]{3,}", iid) or iid in seen:
+            raise ValueError(f"invalid or duplicate issue ID {iid}")
+        seen.add(iid)
+        if iid.startswith("RNT-"):
+            folder, heading, target = "rnt-drafts", "RNT-LIGHT issues", "RNT-LIGHT"
+        else:
+            folder, heading, target = "drafts", "Math-results issues", "math-results"
+        if not re.fullmatch(rf"issues/{folder}/{iid}-[a-z0-9-]+\.md", issue["draft_file"]):
+            raise ValueError(f"invalid draft path for {iid}")
+        relative = issue["draft_file"].removeprefix("issues/")
+        path = directory / relative
+        if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
+            raise ValueError(f"missing or redirected draft for {iid}")
+        paths.add(path)
+        if type(issue["submit_ready"]) is not bool:
+            raise ValueError(f"invalid readiness flag for {iid}")
+        title = " ".join(issue["title"].splitlines()).replace("|", r"\|")
+        ready = "yes" if issue["submit_ready"] else "no"
+        tables[heading].append(
+            f"| [{iid}]({relative}) | {title} | {issue['severity']} | {issue['priority']} | "
+            f"{ready} | {issue['red_team_verdict']} | {target} |"
+        )
+    drafts = set(directory.glob("drafts/ISSUE-*.md")) | set(directory.glob("rnt-drafts/RNT-*.md"))
+    if paths != drafts:
+        raise ValueError("the manifest does not cover every draft")
+    for heading, rows in tables.items():
+        text = _replace_table(text, heading, rows)
+
+    counts = Counter(i["severity"] for i in records)
+    ready_count = sum(i["submit_ready"] for i in records)
+    urls = sum(bool(i.get("submission_url")) for i in records)
+    summary = (
+        f"Issues: **{len(records)}** · severity: "
+        + ", ".join(f"{key}={counts[key]}" for key in SEV_ORDER)
+        + f" · submit-ready: {ready_count} · held/resolved: {len(records) - ready_count}"
+        + f" · recorded submission URLs: {urls}"
+    )
+    text, summaries = re.subn(r"^Issues: \*\*\d+\*\* .*", lambda _: summary, text, flags=re.M)
+    labels = Counter(label for i in records for label in i["labels"])
+    listing = ", ".join(f"`{name}` ({count})" for name, count in labels.most_common())
+    text, lists = re.subn(r"(?<=## Labels used\n\n)`[^\n]+", lambda _: listing, text)
+    if summaries != 1 or lists != 1:
+        raise ValueError("expected one issue summary and label list")
+    return text
+
+
+def _update_index(check: bool) -> int:
+    path = ISSUES / "README.md"
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("expected a regular issues/README.md")
+    original = path.read_text(encoding="utf-8")
+    rendered = render_index(ISSUES, original)
+    if rendered == original:
+        return 0
+    if check:
+        raise ValueError("stale issue index, run with --index-only")
+    with tempfile.TemporaryDirectory(dir=ISSUES) as tmp:
+        candidate = Path(tmp) / "README.md"
+        candidate.write_text(rendered, encoding="utf-8")
+        if path.is_symlink() or path.read_text(encoding="utf-8") != original:
+            raise ValueError("issue index changed during rendering")
+        candidate.replace(path)
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--index-only", action="store_true", help="refresh the manifest-based index only")
+    mode.add_argument("--check-index", action="store_true", help="check the index without writing")
+    args = parser.parse_args()
+    try:
+        if ISSUES.is_symlink():
+            raise ValueError("refusing a redirected issues directory")
+        if args.index_only or args.check_index:
+            return _update_index(args.check_index)
+        return _bootstrap()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"Cannot render issue pack: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
