@@ -26,11 +26,21 @@ def _run(*args: str) -> str:
     return run.stdout
 
 
-def test_public_visibility_preserves_manuscript_and_citation_controls() -> None:
+def test_manuscript_publication_and_citation_policy() -> None:
     publication = yaml.safe_load(_text("docs/manuscript/config.yaml"))["publication"]
     assert publication["visibility"] == "public"
-    assert publication["publication"] == "forbidden"
-    assert "owner's approval" in yaml.safe_load(_text("CITATION.cff"))["message"]
+    assert publication["publication"] == "allowed"
+    guidance = _text("docs/manuscript/README.md")
+    assert "## Publication" in guidance.splitlines()
+    assert "allows publication of the manuscript." in guidance
+    assert "Third-party materials remain subject to their own licenses and permissions." in guidance
+    assert "Obtain any required permission or omit the material." in guidance
+    assert "/output/manuscript/" in _text(".gitignore").splitlines()
+    for path in ("README.md", "AGENTS.md"):
+        assert "docs/manuscript/README.md#publication" in _text(path)
+    assert yaml.safe_load(_text("CITATION.cff"))["message"] == (
+        "Cite this audit record only with the repository owner's approval."
+    )
     assert (
         tomllib.loads(_text("pyproject.toml"))["project"]["description"]
         == json.loads(_text("codemeta.json"))["description"]

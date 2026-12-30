@@ -8,7 +8,7 @@ All notable changes to `audit-sota` are documented here. The format follows
 
 ### Fixed
 
-- Separate repository visibility from the existing manuscript publication restriction.
+- Record public repository visibility and allow manuscript publication subject to third-party rights (#6).
 - Protect existing issue packs from reconstruction and index every manifest draft.
 - Keep the original branch-protection captures alongside parseable response bodies.
 - Apply the guide census correction to both findings registers with reversible field edits.

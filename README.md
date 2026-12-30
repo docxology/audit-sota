@@ -3,7 +3,7 @@
 **Audit date** 2026-12-24 (America/Los_Angeles, snapshots 2026-12-25 UTC)
 **Target:** <https://sotaresearch.org/catalogue.html> and `continuable-intelligence/continuable-intelligence-mathematical-results` at pinned commit `fa9259a13ae1a2f902e2bbe50e4909ff180f4154`
 **Method library:** [CogSecSkills](https://github.com/docxology/CogSecSkills) v1.8.0 — **100/100 methods applied** across 7 groups
-**Public repository** [docxology/audit-sota](https://github.com/docxology/audit-sota). The [manuscript publication restriction](docs/manuscript/README.md) remains in place.
+**Public repository** [docxology/audit-sota](https://github.com/docxology/audit-sota). The [manuscript may be published](docs/manuscript/README.md#publication) subject to third-party rights.
 **Errata:** this README reflects the 2026-12-25 red-team corrections; see [`ERRATA.md`](ERRATA.md) for all 63 errors, canonical figures, and the superseded stale values retained in original source reports.
 
 ---
