@@ -7,6 +7,8 @@ Public repository for the CogSecSkills audit. Read `README.md`, `METHODOLOGY.md`
 - Preserve original reports, drafts and submission records. Use `python3 scripts/render_issue_pack.py --check-index` to check the issue tables without rewriting the pack.
 - The manuscript metadata allows publication subject to third-party rights. Check [the publication guidance](docs/manuscript/README.md#publication) before reuse. Keep submission and distribution separate from validation.
 - Do not commit credentials, private personal data, or unverified claims.
+- Keep secrets out of tracked files. Never force-push, move tags, bypass
+  failing gates, or hand-edit generated artifacts.
 - Run the validation checks before committing:
 
 ```bash
